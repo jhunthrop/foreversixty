@@ -29,6 +29,7 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/jhunthrop/foreversixty/sim/leveling"
 )
@@ -119,7 +120,7 @@ func checkPublishedSpecFile(t *testing.T, path string) {
 			itemFactionRestriction[c.ID] = c.FactionRestriction
 		}
 	}
-	lootIdx, questFloors, err := loadGatedLootIndex(publishedRepoRoot, buildDir, itemFactionRestriction, io.Discard)
+	lootIdx, questFloors, err := loadGatedLootIndex(publishedRepoRoot, buildDir, time.Now(), itemFactionRestriction, io.Discard)
 	if err != nil {
 		t.Fatalf("%s: loadLootIndex: %v", path, err)
 	}

@@ -38,6 +38,7 @@ import (
 	"path/filepath"
 	"strconv"
 	"testing"
+	"time"
 
 	"github.com/jhunthrop/foreversixty/sim/leveling"
 )
@@ -125,7 +126,7 @@ func checkKnownGoodSpec(t *testing.T, buildDir, specName string, byBand map[stri
 			itemFactionRestriction[c.ID] = c.FactionRestriction
 		}
 	}
-	lootIdx, questFloors, err := loadGatedLootIndex(publishedRepoRoot, buildDir, itemFactionRestriction, io.Discard)
+	lootIdx, questFloors, err := loadGatedLootIndex(publishedRepoRoot, buildDir, time.Now(), itemFactionRestriction, io.Discard)
 	if err != nil {
 		t.Fatalf("loadLootIndex: %v", err)
 	}

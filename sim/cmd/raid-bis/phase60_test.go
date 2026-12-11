@@ -35,7 +35,7 @@ func bannedWhileClosed(t *testing.T) map[int]string {
 	if err := json.Unmarshal(b, &list); err != nil {
 		t.Fatalf("decoding %s: %v", launchBannedPath, err)
 	}
-	g, err := loadContentGates(publishedRepoRoot)
+	g, err := loadContentGates(publishedRepoRoot, launchDay)
 	if err != nil {
 		t.Fatalf("loadContentGates: %v", err)
 	}

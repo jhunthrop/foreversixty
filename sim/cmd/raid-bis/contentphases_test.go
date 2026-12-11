@@ -7,7 +7,14 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 )
+
+// launchDay is a clock inside the launch phase, before raids-1 starts.
+var launchDay = time.Date(2026, 11, 5, 0, 0, 0, 0, time.UTC)
+
+// raidNight is a clock after raids-1 starts.
+var raidNight = time.Date(2026, 12, 10, 0, 0, 0, 0, time.UTC)
 
 // testPhases is a phases.json with the three boundaries the gate needs.
 const testPhases = `[
@@ -18,7 +25,7 @@ const testPhases = `[
 
 func testGates(t *testing.T, gates string) contentGates {
 	t.Helper()
-	g, err := parseContentGates([]byte(`{"sources": [], "notes": "n", "gates": `+gates+`}`), []byte(testPhases))
+	g, err := parseContentGates([]byte(`{"sources": [], "notes": "n", "gates": `+gates+`}`), []byte(testPhases), launchDay)
 	if err != nil {
 		t.Fatalf("parseContentGates: %v", err)
 	}
@@ -48,7 +55,7 @@ func opensOf(t *testing.T, idx lootIndex, item int) []string {
 }
 
 func TestTheCuratedContentPhasesLoad(t *testing.T) {
-	g, err := loadContentGates(publishedRepoRoot)
+	g, err := loadContentGates(publishedRepoRoot, launchDay)
 	if err != nil {
 		t.Fatalf("loadContentGates: %v", err)
 	}
@@ -77,7 +84,7 @@ func TestTheCuratedContentPhasesLoad(t *testing.T) {
 // live at launch and Darkspear Islands is a launch battleground, so the
 // battleground reputation, quartermaster and Creeg Bothunk sources are open.
 func TestTheBattlegroundGatesOpenAtLaunch(t *testing.T) {
-	g, err := loadContentGates(publishedRepoRoot)
+	g, err := loadContentGates(publishedRepoRoot, launchDay)
 	if err != nil {
 		t.Fatalf("loadContentGates: %v", err)
 	}
@@ -111,7 +118,7 @@ func TestTheBattlegroundGatesOpenAtLaunch(t *testing.T) {
 // The Watchers stays gated: round 10 (owner ruling 3) found it tied to the
 // Barrow Deeps, a raid that opens after launch, and no launch way to earn it.
 func TestTheForeverZoneReputationsFollowTheLaunchEvidence(t *testing.T) {
-	g, err := loadContentGates(publishedRepoRoot)
+	g, err := loadContentGates(publishedRepoRoot, launchDay)
 	if err != nil {
 		t.Fatalf("loadContentGates: %v", err)
 	}
@@ -127,7 +134,7 @@ func TestTheForeverZoneReputationsFollowTheLaunchEvidence(t *testing.T) {
 // brought back for Forever, so her stock opens with the dungeons. The other four
 // Undermine traders' currency is still unknown, so they stay gated.
 func TestPixXizzixOpensWithTheRealsAndTheOtherTradersStayGated(t *testing.T) {
-	g, err := loadContentGates(publishedRepoRoot)
+	g, err := loadContentGates(publishedRepoRoot, launchDay)
 	if err != nil {
 		t.Fatalf("loadContentGates: %v", err)
 	}
@@ -154,7 +161,7 @@ func TestParseContentGatesFailsFast(t *testing.T) {
 		"duplicate gate": `[{"key": "a", "phase": "later", "kinds": ["pvp"]}, {"key": "a", "phase": "later", "kinds": ["rep"]}]`,
 	}
 	for name, gates := range cases {
-		if _, err := parseContentGates([]byte(`{"sources": [], "notes": "n", "gates": `+gates+`}`), []byte(testPhases)); err == nil {
+		if _, err := parseContentGates([]byte(`{"sources": [], "notes": "n", "gates": `+gates+`}`), []byte(testPhases), launchDay); err == nil {
 			t.Errorf("%s: parseContentGates succeeded, want an error", name)
 		}
 	}
@@ -346,7 +353,7 @@ func activeItemFactionRestrictions(t *testing.T) map[int]string {
 func activeGatedLootIndex(t *testing.T) lootIndex {
 	t.Helper()
 	buildDir := activeBuildDir(t)
-	idx, _, err := loadGatedLootIndex(publishedRepoRoot, buildDir, nil, io.Discard)
+	idx, _, err := loadGatedLootIndex(publishedRepoRoot, buildDir, launchDay, nil, io.Discard)
 	if err != nil {
 		t.Fatalf("loadGatedLootIndex(%s): %v", buildDir, err)
 	}
@@ -374,7 +381,7 @@ func TestAClassicItemWithNoHonorRankIsNoRankReward(t *testing.T) {
 	if err := writeFile(t, filepath.Join(dir, classicItemTemplate), extract); err != nil {
 		t.Fatal(err)
 	}
-	idx, _, err := loadGatedLootIndex(repoRootFixture, dir, nil, io.Discard)
+	idx, _, err := loadGatedLootIndex(repoRootFixture, dir, launchDay, nil, io.Discard)
 	if err != nil {
 		t.Fatalf("loadGatedLootIndex: %v", err)
 	}
@@ -388,5 +395,65 @@ func TestAClassicItemWithNoHonorRankIsNoRankReward(t *testing.T) {
 	}
 	if len(idx[16517]) != 1 || idx[16517][0].Kind != "pvp" {
 		t.Errorf("a real rank-12 reward lost its pvp source: %+v", idx[16517])
+	}
+}
+
+// A raid tier opens on its phases.json date: the source keeps its phase
+// before then and loses it after, so the ranker can pick raid loot.
+func TestARaidOpensOnItsPhaseDate(t *testing.T) {
+	dir := t.TempDir()
+	loot := `{
+		"sources": [
+			{"id": "raid:onyxias-lair", "kind": "raid", "name": "Onyxia's Lair", "opens": "raids-1", "bosses": [{"id": "raid:onyxias-lair:10184", "name": "Onyxia", "npc_id": 10184, "items": [17078]}]},
+			{"id": "raid:molten-core", "kind": "raid", "name": "Molten Core", "opens": "later", "bosses": [{"id": "raid:molten-core:11502", "name": "Ragnaros", "npc_id": 11502, "items": [17104]}]}
+		],
+		"quests": {}
+	}`
+	if err := writeFile(t, filepath.Join(dir, "loot.json"), loot); err != nil {
+		t.Fatal(err)
+	}
+	idx, _, err := loadLootIndex(dir, nil)
+	if err != nil {
+		t.Fatalf("loadLootIndex: %v", err)
+	}
+	for _, tc := range []struct {
+		name     string
+		now      time.Time
+		ony, rag string
+	}{
+		{"launch day", launchDay, "raids-1", "later"},
+		{"raid night", raidNight, "", "later"},
+	} {
+		g, err := parseContentGates([]byte(`{"sources": [], "notes": "n", "gates": []}`), []byte(testPhases), tc.now)
+		if err != nil {
+			t.Fatalf("parseContentGates: %v", err)
+		}
+		got, _ := g.apply(idx)
+		if o := opensOf(t, got, 17078); len(o) != 1 || o[0] != tc.ony {
+			t.Errorf("%s: Onyxia's loot opens = %v, want %q", tc.name, o, tc.ony)
+		}
+		if o := opensOf(t, got, 17104); len(o) != 1 || o[0] != tc.rag {
+			t.Errorf("%s: Molten Core loot opens = %v, want %q", tc.name, o, tc.rag)
+		}
+	}
+}
+
+// A content gate on a phase that has started no longer closes anything.
+func TestAGateOnAStartedPhaseIsOpen(t *testing.T) {
+	gates := `[{"key": "wb", "phase": "raids-1", "npcs": [{"id": 12397, "name": "Lord Kazzak"}]}]`
+	doc := []byte(`{"sources": [], "notes": "n", "gates": ` + gates + `}`)
+	before, err := parseContentGates(doc, []byte(testPhases), launchDay)
+	if err != nil {
+		t.Fatalf("parseContentGates: %v", err)
+	}
+	after, err := parseContentGates(doc, []byte(testPhases), raidNight)
+	if err != nil {
+		t.Fatalf("parseContentGates: %v", err)
+	}
+	if !before.gateClosed["wb"] {
+		t.Error("the raids-1 gate is open on launch day, want closed")
+	}
+	if after.gateClosed["wb"] {
+		t.Error("the raids-1 gate is closed after raids-1 started, want open")
 	}
 }

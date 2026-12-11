@@ -211,12 +211,17 @@ def test_the_real_curated_overlays_all_load_and_apply_cleanly():
 GENERATED_RAID_IDS = [
     "raid:ahnqiraj",
     "raid:blackwing-lair",
+    "raid:hyjal-summit",
     "raid:molten-core",
     "raid:naxxramas",
     "raid:onyxias-lair",
     "raid:ruins-of-ahnqiraj",
+    "raid:the-barrow-deeps",
     "raid:zulgurub",
 ]
+#: The first raid tier, opening 9 December: Onyxia's Lair, Barrow Deeps
+#: and Hyjal Summit.
+FIRST_TIER_RAID_IDS = {"raid:hyjal-summit", "raid:onyxias-lair", "raid:the-barrow-deeps"}
 #: api/internal/phase/phase.go's names, plus contract 10.4's sentinel.
 PHASES = {"pre-beta", "beta", "launch", "raids-1"}
 OPENS_LATER = "later"
@@ -229,7 +234,7 @@ def raid_phase_overlay():
     raise AssertionError("no forever-raid-phases.json under curated/loot")
 
 
-def test_the_seven_generated_raids_are_all_patched_not_added():
+def test_the_generated_raids_are_all_patched_not_added():
     """Every raid the generator itself emits -- Onyxia's Lair included,
     src-classicdb-fixes lane, 2026-09-29 -- gets only its phase patched
     here, never re-added: `apply_overlays.add` is an error on a source
@@ -239,12 +244,14 @@ def test_the_seven_generated_raids_are_all_patched_not_added():
     assert document.add == []
 
 
-def test_six_raids_are_gated_as_unreleased_and_onyxia_carries_the_announced_date():
+def test_six_raids_are_gated_as_unreleased_and_the_first_tier_carries_the_announced_date():
     document = raid_phase_overlay()
     by_id = {patch.id: patch for patch in document.replace}
-    assert by_id["raid:onyxias-lair"].opens == "raids-1"
+    assert {raid: by_id[raid].opens for raid in FIRST_TIER_RAID_IDS} == dict.fromkeys(
+        FIRST_TIER_RAID_IDS, "raids-1"
+    )
     unreleased = {
-        patch.id: patch.opens for patch in document.replace if patch.id != "raid:onyxias-lair"
+        patch.id: patch.opens for patch in document.replace if patch.id not in FIRST_TIER_RAID_IDS
     }
     assert set(unreleased.values()) == {OPENS_LATER}
     assert len(unreleased) == 6

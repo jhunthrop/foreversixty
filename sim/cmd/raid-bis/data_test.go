@@ -9,6 +9,7 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/jhunthrop/foreversixty/sim/leveling"
 )
@@ -684,7 +685,7 @@ func TestLoadLootIndexGatesCenarionCircleRepToLaterPhase(t *testing.T) {
 	if err := writeFile(t, filepath.Join(dir, "loot.json"), lootJSON); err != nil {
 		t.Fatal(err)
 	}
-	idx, _, err := loadGatedLootIndex(publishedRepoRoot, dir, nil, io.Discard)
+	idx, _, err := loadGatedLootIndex(publishedRepoRoot, dir, time.Now(), nil, io.Discard)
 	if err != nil {
 		t.Fatalf("loadGatedLootIndex: %v", err)
 	}
@@ -720,7 +721,7 @@ func TestLoadLootIndexGatesBroodOfNozdormuRepToLaterPhase(t *testing.T) {
 	if err := writeFile(t, filepath.Join(dir, "loot.json"), lootJSON); err != nil {
 		t.Fatal(err)
 	}
-	idx, _, err := loadGatedLootIndex(publishedRepoRoot, dir, nil, io.Discard)
+	idx, _, err := loadGatedLootIndex(publishedRepoRoot, dir, time.Now(), nil, io.Discard)
 	if err != nil {
 		t.Fatalf("loadGatedLootIndex: %v", err)
 	}
@@ -780,7 +781,7 @@ func TestLoadLootIndexGatesWorldBossesToRaidsOnePhase(t *testing.T) {
 	if err := writeFile(t, filepath.Join(dir, "loot.json"), lootJSON); err != nil {
 		t.Fatal(err)
 	}
-	idx, _, err := loadGatedLootIndex(publishedRepoRoot, dir, nil, io.Discard)
+	idx, _, err := loadGatedLootIndex(publishedRepoRoot, dir, launchDay, nil, io.Discard)
 	if err != nil {
 		t.Fatalf("loadGatedLootIndex: %v", err)
 	}

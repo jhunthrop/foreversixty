@@ -403,7 +403,7 @@ func runSpecInStyle(runner engineRunner, repoRoot, buildDir, activeBuild, outDir
 			itemFactionRestriction[c.ID] = c.FactionRestriction
 		}
 	}
-	lootIdx, questFloors, err := loadGatedLootIndex(repoRoot, buildDir, itemFactionRestriction, os.Stderr)
+	lootIdx, questFloors, err := loadGatedLootIndex(repoRoot, buildDir, time.Now(), itemFactionRestriction, os.Stderr)
 	if err != nil {
 		return err
 	}

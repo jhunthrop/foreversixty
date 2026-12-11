@@ -8,6 +8,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"time"
 )
 
 // contentphases.go applies data/curated/content-phases.json - which
@@ -23,8 +24,9 @@ import (
 const (
 	contentPhasesFile = "content-phases.json"
 	phasesFile        = "phases.json"
-	// launchPhase is what every gate is measured against: a gate whose
-	// phase is at or before it is open.
+	// launchPhase is the earliest phase a gate is measured against: a gate
+	// whose phase is at or before the current phase (the latest phase
+	// whose start has passed, never earlier than launch) is open.
 	launchPhase = "launch"
 	// opensLater is the sentinel for a phase with no announced date.
 	opensLater = "later"
@@ -86,7 +88,9 @@ type listedID struct {
 
 // contentGates is every CLOSED gate, by key type.
 type contentGates struct {
-	rank       map[string]int
+	rank map[string]int
+	// current is the rank of the latest phase that has started (never before launch).
+	current    int
 	npcs       map[int]gateRef
 	npcNames   map[string]gateRef
 	quests     map[int]gateRef
@@ -98,7 +102,7 @@ type contentGates struct {
 	listed     []listedID
 }
 
-func loadContentGates(repoRoot string) (contentGates, error) {
+func loadContentGates(repoRoot string, now time.Time) (contentGates, error) {
 	dir := filepath.Join(repoRoot, "data", "curated")
 	file, err := os.ReadFile(filepath.Join(dir, contentPhasesFile))
 	if err != nil {
@@ -108,33 +112,42 @@ func loadContentGates(repoRoot string) (contentGates, error) {
 	if err != nil {
 		return contentGates{}, fmt.Errorf("reading %s: %w", phasesFile, err)
 	}
-	g, err := parseContentGates(file, phases)
+	g, err := parseContentGates(file, phases, now)
 	if err != nil {
 		return contentGates{}, fmt.Errorf("%s: %w", contentPhasesFile, err)
 	}
 	return g, nil
 }
 
-func phaseRanks(phases []byte) (map[string]int, error) {
+// phaseRanks ranks phases.json's phases in order, with opensLater after
+// them all, and returns the rank of the current phase: the latest phase
+// whose start is at or before now, never earlier than launch.
+func phaseRanks(phases []byte, now time.Time) (map[string]int, int, error) {
 	var rows []struct {
-		Name string `json:"name"`
+		Name  string    `json:"name"`
+		Start time.Time `json:"start"`
 	}
 	if err := json.Unmarshal(phases, &rows); err != nil {
-		return nil, fmt.Errorf("decoding %s: %w", phasesFile, err)
+		return nil, 0, fmt.Errorf("decoding %s: %w", phasesFile, err)
 	}
 	rank := make(map[string]int, len(rows)+1)
+	started := -1
 	for i, row := range rows {
 		rank[row.Name] = i
+		if !row.Start.After(now) {
+			started = i
+		}
 	}
-	if _, ok := rank[launchPhase]; !ok {
-		return nil, fmt.Errorf("%s names no %q phase to gate against", phasesFile, launchPhase)
+	launch, ok := rank[launchPhase]
+	if !ok {
+		return nil, 0, fmt.Errorf("%s names no %q phase to gate against", phasesFile, launchPhase)
 	}
 	rank[opensLater] = len(rows)
-	return rank, nil
+	return rank, max(started, launch), nil
 }
 
-func parseContentGates(file, phases []byte) (contentGates, error) {
-	rank, err := phaseRanks(phases)
+func parseContentGates(file, phases []byte, now time.Time) (contentGates, error) {
+	rank, current, err := phaseRanks(phases, now)
 	if err != nil {
 		return contentGates{}, err
 	}
@@ -145,7 +158,7 @@ func parseContentGates(file, phases []byte) (contentGates, error) {
 		return contentGates{}, fmt.Errorf("decoding: %w", err)
 	}
 	g := contentGates{
-		rank: rank, npcs: map[int]gateRef{}, npcNames: map[string]gateRef{}, quests: map[int]gateRef{},
+		rank: rank, current: current, npcs: map[int]gateRef{}, npcNames: map[string]gateRef{}, quests: map[int]gateRef{},
 		factions: map[int]gateRef{}, zones: map[int]gateRef{}, items: map[int]gateRef{}, kinds: map[string]gateRef{},
 		gateClosed: map[string]bool{},
 	}
@@ -166,7 +179,7 @@ func (g *contentGates) addGate(gate contentGate, seen map[string]string) error {
 	if !ok {
 		return fmt.Errorf("gate %q names unknown phase %q", gate.Key, gate.Phase)
 	}
-	closed := phaseRank > g.rank[launchPhase]
+	closed := phaseRank > g.current
 	g.gateClosed[gate.Key] = closed
 	// "reagent" is validated and claimed here but never indexed (below):
 	// the pipeline applies reagent gates to the crafts that consume them.
@@ -351,9 +364,21 @@ func (g contentGates) apply(idx lootIndex) (lootIndex, []string) {
 			s.Opens = g.strictest(append([]string{s.Opens}, g.gatesFor(item, s, repFaction, repStanding, m)...)...)
 			gated[i] = s
 		}
-		out[item] = g.closeDuplicateQuests(gated)
+		out[item] = g.withOpenedPhasesCleared(g.closeDuplicateQuests(gated))
 	}
 	return out, g.missing(m)
+}
+
+// withOpenedPhasesCleared drops the phase from every source whose phase
+// has started, so sourceObtainable's "any Opens is closed" holds: a raid
+// tier opens on its phases.json date without anyone editing the overlay.
+func (g contentGates) withOpenedPhasesCleared(srcs []itemSource) []itemSource {
+	for i, s := range srcs {
+		if s.Opens != "" && g.rankOf(s.Opens) <= g.current {
+			srcs[i].Opens = ""
+		}
+	}
+	return srcs
 }
 
 // closeDuplicateQuests gives every copy of one quest the strictest phase
@@ -401,7 +426,7 @@ func (g contentGates) missing(m matchedIDs) []string {
 // (classicranks.go) and data/curated/content-phases.json applied: the index
 // the ranker picks from. Any listed id the build's
 // loot.json does not name is written to warn, and its gate is kept.
-func loadGatedLootIndex(repoRoot, buildDir string, itemFactionRestriction map[int]string, warn io.Writer) (lootIndex, map[int]int, error) {
+func loadGatedLootIndex(repoRoot, buildDir string, now time.Time, itemFactionRestriction map[int]string, warn io.Writer) (lootIndex, map[int]int, error) {
 	idx, questFloors, err := loadLootIndex(buildDir, itemFactionRestriction)
 	if err != nil {
 		return nil, nil, err
@@ -410,7 +435,7 @@ func loadGatedLootIndex(repoRoot, buildDir string, itemFactionRestriction map[in
 	if err != nil {
 		return nil, nil, err
 	}
-	gates, err := loadContentGates(repoRoot)
+	gates, err := loadContentGates(repoRoot, now)
 	if err != nil {
 		return nil, nil, err
 	}
