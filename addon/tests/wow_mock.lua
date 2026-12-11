@@ -393,7 +393,7 @@ function mock.install(state)
 	--- Any PascalCase key the factory did not define becomes a recording
 	--- no-op. Only PascalCase: WoW's methods are all PascalCase and its
 	--- data fields are not, so `frame.nodeID` stays nil rather than turning
-	--- into a function TalentGlow would then compare against a node id.
+	--- into a function a caller would then compare against a node id.
 	local function methodFactory(missing)
 		return function(self, key)
 			if type(key) ~= "string" or not key:match("^%u") or missing[key] then
@@ -668,8 +668,7 @@ function mock.install(state)
 		if name ~= nil then
 			state.widgets[name] = frame
 			-- The real client publishes a named frame as a global of that
-			-- name, which is the whole of TalentGlow's classic mapping:
-			-- _G["TalentFrameTalent<n>"]. Recorded so uninstall takes it
+			-- name (_G["TalentFrameTalent<n>"]). Recorded so uninstall takes it
 			-- back out again and one spec's frames cannot reach the next.
 			_G[name] = frame
 			state.extraGlobals[#state.extraGlobals + 1] = name

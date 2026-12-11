@@ -2,7 +2,7 @@
 -- The addon's windows draw on whole pixels (2026-11-13, "every dialog box looks kind of blurry"). A
 -- texture's corners blend across the pixels they straddle unless it snaps to the pixel grid (off by
 -- default), and at most UI scales a unit is not a whole pixel, so every flat edge, rule and outline
--- drew soft. Every texture in the tour, the Builds dialog and the panel snaps; an outline is a whole
+-- drew soft. Every texture in the tour, the window's tabs and the panel snaps; an outline is a whole
 -- number of pixels thick, never under one.
 local helper = require("spec_helper")
 local mock = require("wow_mock")
@@ -103,14 +103,10 @@ describe("the addon's windows on the pixel grid", function()
 		end
 		helper.load("Talents")
 		helper.load("Gear")
-		helper.load("Follow")
 		helper.load("Chip")
 		helper.load("ItemTooltip")
-		helper.load("BuildsPane")
-		helper.load("BuildDialog")
 		helper.load("MeTab")
-		package.loaded.MeFrame = nil
-		require("MeFrame")
+		helper.load("MeFrame")
 		return helper.load("Onboarding")
 	end
 
@@ -122,14 +118,6 @@ describe("the addon's windows on the pixel grid", function()
 	it("snaps every texture of Me's Set up, the first open", function()
 		local Onboarding = start(1440, 1)
 		assert.is_true(Onboarding.open())
-		assert.are.same({}, unsnapped(state))
-	end)
-
-	it("snaps every texture in the Builds dialog", function()
-		start(1440, 1)
-		local BuildDialog = require("BuildDialog")
-		assert.is_true(BuildDialog.open("paste"))
-		mock.runTimers(state)
 		assert.are.same({}, unsnapped(state))
 	end)
 
@@ -177,20 +165,6 @@ describe("the addon's windows on the pixel grid", function()
 				end }
 		end
 		assert.are.equal("gear", require("Hub").open("gear"))
-	end)
-
-	it("snaps every texture on the Rotation tab", function()
-		start(1440, 1)
-		local data = { rotations = { ["warrior-arms"] = {
-			{ level = 10, lines = { { spellId = 772, name = "Rend", condition = "when Rend is off the target" } } },
-		} }, classes = { warrior = { tabs = { { name = "Arms", talents = {} } } } } }
-		local Hub = require("Hub")
-		Hub.data = data
-		package.loaded.RotationTab = nil
-		require("RotationTab").data = data
-		assert.are.equal("rotation", Hub.open("rotation"))
-		mock.runTimers(state)
-		assert.are.same({}, unsnapped(state))
 	end)
 
 	it("snaps every texture on the Settings page, Reset's button among them", function()

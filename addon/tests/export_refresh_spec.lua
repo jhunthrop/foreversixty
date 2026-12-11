@@ -117,13 +117,9 @@ describe("the export kept while in the world", function()
 		Export = helper.load("Export")
 		helper.load("Gear")
 		helper.load("ItemTooltip")
-		helper.load("Follow")
-		helper.load("TalentGlow")
 		helper.load("Chip")
-		helper.load("TalentMarks")
 		helper.load("Minimap")
 		helper.load("Comms")
-		helper.load("BuildDialog")
 		helper.load("Settings")
 		helper.load("RewardMarks")
 		helper.load("PanelTab")
@@ -337,7 +333,7 @@ describe("the export kept while in the world", function()
 			guildName = "Olympus"
 			local Comms = require("Comms")
 			Comms.seen = { ["Bob-Ashbringer"] = { channel = "GUILD", level = 21, spec = "paladin-holy",
-				gearGap = 3, buildName = "Holy", time = 100 } }
+				gearGap = 3, time = 100 } }
 			Export.refresh(DATA)
 			guildName = nil
 			Comms.seen = {}

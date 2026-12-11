@@ -1,9 +1,9 @@
 -- addon/ForeverSixty/surfaces/CopyBox.lua
--- The copy box's rules (raid first, Task 0.8): what the box holds (the export, or /fs link's page), the
--- lines under it (the copy claim, the site's ack, the sim's state, the companion's explanation), the
--- clock every surface tells a time with, and the one way to open the box: /fs copy, /fs link and the Me
--- tab's links all call CopyBox.open or CopyBox.openLink. Until the Builds tab goes (Task A2) the box is
--- drawn in that tab's right column.
+-- The copy box's rules (raid first, Task A2): what the box holds (the export, or /fs link's page), the
+-- lines under it (the copy claim, the site's ack, the sim's state, the companion's explanation), the clock
+-- every surface tells a time with, and the one way to open the box: /fs copy, /fs link and the Me tab's
+-- links all call CopyBox.open or CopyBox.openLink, which open the Me tab with the box drawn in its right
+-- column (CopyBoxFrame).
 local _, ns = ...
 ns = type(ns) == "table" and ns or {}
 local L = ns.L or require("Locale")
@@ -27,15 +27,19 @@ function CopyBox.joined(...)
 	return table.concat(kept, L.dialogSeparator)
 end
 
---- Open the window with the copy box selected for Ctrl+C: the export, or `link`'s page (CopyBox.openLink).
---- False when the window turned itself off earlier and a link was asked for (the caller prints the address).
+--- The tab the box is drawn on.
+CopyBox.TAB = "me"
+
+--- Open the window on the Me tab with the copy box selected for Ctrl+C: the export, or `link`'s page
+--- (CopyBox.openLink). False when the window turned itself off earlier and a link was asked for (the caller
+--- prints the address).
 function CopyBox.open(link)
 	-- The window module as it is now, looked up when called (the hub is rebuilt with its tabs).
 	local Hub = ns.Hub or require("Hub")
 	if Hub.disabled and link ~= nil then
 		return false
 	end
-	return Hub.open("builds", { focus = "copy", link = link }) == "builds"
+	return Hub.open(CopyBox.TAB, { focus = "copy", link = link }) == CopyBox.TAB
 end
 
 -- Pure rules: the clock ------------------------------------------------------------------

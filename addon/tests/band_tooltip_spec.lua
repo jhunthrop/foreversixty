@@ -1,11 +1,11 @@
 -- addon/tests/band_tooltip_spec.lua
--- The worn item's band lines over the shipped data (owner's report 2026-11-13, a level 42 hunter):
--- hovering what is worn always names the current band's pick for the slot, says whether it is
--- worn ("Best for 40 to 49", gold), beaten ("Better than the 40 to 49 pick: <pick>") or matched
--- ("As good as the 40 to 49 pick: <pick>"), then the next band whose pick differs ("At level 50:
--- <pick>"). Swept over every armour slot and every band edge for the hunter, both factions. The
--- data contract is a floor: the sweep reads whatever the nightly picked, it never pins an item,
--- except the owner's own case, which pins the shape of the bug it fixed.
+-- The worn item's band lines over the shipped data (owner's report 2026-11-13, a level 42 hunter).
+-- Raid first, the one band is level 60: hovering what is worn at 60 always names the level 60 pick
+-- for the slot, says whether it is worn ("Best at level 60", gold), beaten ("Better than the level
+-- 60 pick: <pick>") or matched ("As good as the level 60 pick: <pick>"); below 60 it says where the
+-- picks start ("Picks start at level 60") and names the level 60 pick ("At level 60: <pick>").
+-- Swept over every armour slot for the hunter, both factions. The data contract is a floor: the
+-- sweep reads whatever the nightly picked, it never pins an item.
 local ItemTooltip = require("ItemTooltip")
 local Gear = require("Gear")
 local L = require("Locale")
@@ -22,8 +22,8 @@ local LOCATION = {
 	legs = "INVTYPE_LEGS", feet = "INVTYPE_FEET", finger1 = "INVTYPE_FINGER", finger2 = "INVTYPE_FINGER",
 	trinket1 = "INVTYPE_TRINKET", trinket2 = "INVTYPE_TRINKET",
 }
---- The band edges and the owner's own level, with the levels just under each edge.
-local LEVELS = { 20, 29, 30, 39, 40, 42, 49, 50, 59, 60 }
+--- Levels under the one band: the first, the old band edges, the owner's own and the one just under 60.
+local LEVELS_BELOW = { 1, 20, 42, 59 }
 local DUMMY = 1
 
 local function pickId(spec, band, faction, slot)
@@ -109,151 +109,138 @@ describe("the band word and the lines built from it", function()
 	end)
 end)
 
-describe("the owner's level 42 Beast Mastery hunter, Brigade Girdle of the Bandit on", function()
+describe("the owner's Beast Mastery hunter, Brigade Girdle of the Bandit on", function()
+	local SPEC = "hunter-beast-mastery"
 	local BANDIT = { itemId = 9931,
 		link = "|cff1eff00|Hitem:9931:0:0:0:0:0:1203::42:::::|h[Brigade Girdle of the Bandit]|h|r",
 		equipLocation = "INVTYPE_WAIST", itemClass = 4, itemSubClass = 3,
 		stats = { agility = 4, stamina = 9, attack_power = 11 } }
-	-- items/hunter.json: Stalker's Leather Belt (252521), 9 Agility, 6 Intellect, 4 Spirit, 6 Stamina.
-	local BELT = { [252521] = { agility = 9, intellect = 6, spirit = 4, stamina = 6 } }
 
-	it("has Stalker's Leather Belt as the 40 band's waist pick and Stalker's Mail Belt at 50, both factions", function()
-		for _, faction in ipairs(FACTIONS) do
-			assert.are.equal(252521, pickId("hunter-beast-mastery", 40, faction, "waist"), faction)
-			assert.are.equal("Stalker's Leather Belt", Data.bisNames[252521])
-			assert.are.equal(252588, pickId("hunter-beast-mastery", 50, faction, "waist"), faction)
-		end
-	end)
+	--- The level 60 waist pick for `faction`, its name, and stats the worn belt beats.
+	local function waistPick(faction)
+		local id = pickId(SPEC, 60, faction, "waist")
+		assert.is_number(id, faction)
+		return id, Data.bisNames[id], { [id] = { agility = 1 } }
+	end
 
-	it("names the 40 to 49 pick the worn belt beats, then the 50 pick, never No upgrade", function()
+	it("names the level 60 pick the worn belt beats, never No upgrade", function()
 		for _, faction in ipairs(FACTIONS) do
-			local lines = ItemTooltip.section(ctx("hunter-beast-mastery", 42, faction, "waist", BANDIT, BELT))
-			assert.are.same({
-				"Better than the 40 to 49 pick: Stalker's Leather Belt",
-				string.format(L.tooltipAtBandName, 50, "Stalker's Mail Belt"),
-			}, texts(lines), faction)
+			local _, name, stats = waistPick(faction)
+			local lines = ItemTooltip.section(ctx(SPEC, 60, faction, "waist", BANDIT, stats))
+			assert.are.same({ ItemTooltip.holdText(60, nil, name, -1) }, texts(lines), faction)
+			assert.are.equal("Better than the level 60 pick: " .. name, texts(lines)[1])
 			assert.are.equal("hold", lines[1].kind)
 			assert.are.equal("tooltipBody", lines[1].color)
-			assert.are.equal("at", lines[2].kind)
-			-- Shift: the pick's own figure under the floor, its source (the 50 pick's is the same
-			-- profession, said once), then the attribution.
-			assert.are.same({ "figure", "source", "attribution" }, kinds(lines, "shift"))
+			-- Shift: the pick's own figure first, the attribution last.
+			local shift = kinds(lines, "shift")
+			assert.are.equal("figure", shift[1])
+			assert.are.equal("attribution", shift[#shift])
 			-- The figure is the pick's, said so: "Pick: −0.3 DPS" never reads as the worn belt losing.
 			local prefix = string.format(L.tooltipPickFigure, L.tooltipMinus)
-			assert.are.equal(prefix, lines[3].text:sub(1, #prefix))
+			assert.are.equal(prefix, lines[2].text:sub(1, #prefix))
 		end
 	end)
 
 	it("shortens the pick's name before the band word when the line is too wide", function()
-		local lines = ItemTooltip.section(ctx("hunter-beast-mastery", 42, "alliance", "waist", BANDIT, BELT))
+		local _, _, stats = waistPick("alliance")
+		local lines = ItemTooltip.section(ctx(SPEC, 60, "alliance", "waist", BANDIT, stats))
 		local fitted = ItemTooltip.fitNamed(lines[1], function(text) return #text end, 40)
-		assert.is_truthy(fitted:find("^Better than the 40 to 49 pick: "))
+		assert.is_truthy(fitted:find("^Better than the level 60 pick: "))
 		assert.is_truthy(fitted:find(L.tooltipNamePending, 1, true))
 	end)
 
-	it("says Best for 40 to 49 in gold once the belt is worn, then the 50 pick", function()
-		local belt = worn("waist", 252521, BELT[252521])
-		local lines = ItemTooltip.section(ctx("hunter-beast-mastery", 42, "alliance", "waist", belt, BELT))
-		assert.are.same({ "Best for 40 to 49", string.format(L.tooltipAtBandName, 50, "Stalker's Mail Belt") },
-			texts(lines))
+	it("says Best at level 60 in gold once the pick is worn, and nothing after it", function()
+		local id, _, stats = waistPick("alliance")
+		local lines = ItemTooltip.section(ctx(SPEC, 60, "alliance", "waist", worn("waist", id, stats[id]), stats))
+		assert.are.same({ "Best at level 60" }, texts(lines))
 		assert.are.equal("clientGold", lines[1].color)
 	end)
 
-	it("spans the bands a pick holds: the belt worn at 35 is Best for 30 to 49, then the 50 pick", function()
-		assert.are.equal(252521, pickId("hunter-beast-mastery", 30, "alliance", "waist"))
-		local belt = worn("waist", 252521, BELT[252521])
-		local lines = ItemTooltip.section(ctx("hunter-beast-mastery", 35, "alliance", "waist", belt, BELT))
-		assert.are.same({ "Best for 30 to 49", string.format(L.tooltipAtBandName, 50, "Stalker's Mail Belt") },
-			texts(lines))
+	it("leads with the pick as the next upgrade when it beats the worn belt", function()
+		local id, name = waistPick("alliance")
+		local lines = ItemTooltip.section(ctx(SPEC, 60, "alliance", "waist", BANDIT, { [id] = { agility = 40 } }))
+		assert.is_truthy(texts(lines)[1]:find(L.tooltipNextLabel, 1, true))
+		assert.is_truthy(texts(lines)[1]:find(name, 1, true))
 	end)
 
-	it("leads with the pick as the next upgrade when it beats the worn belt", function()
-		local lines = ItemTooltip.section(ctx("hunter-beast-mastery", 42, "alliance", "waist", BANDIT,
-			{ [252521] = { agility = 40 } }))
-		assert.is_truthy(texts(lines)[1]:find(L.tooltipNextLabel, 1, true))
-		assert.is_truthy(texts(lines)[1]:find("Stalker's Leather Belt", 1, true))
+	-- The owner's report was at level 42: below 60 there is no pick to hold against, only where the
+	-- picks start and the level 60 pick.
+	it("says where the picks start at level 42, then the level 60 pick, never a lower band's", function()
+		for _, faction in ipairs(FACTIONS) do
+			local _, name, stats = waistPick(faction)
+			local lines = ItemTooltip.section(ctx(SPEC, 42, faction, "waist", BANDIT, stats))
+			assert.are.same({ string.format(L.tooltipUntilFirstBand, 60), string.format(L.tooltipAtBandName, 60, name) },
+				texts(lines), faction)
+		end
 	end)
 end)
 
-describe("every hunter slot at every band edge, both factions", function()
-	--- The first band after `band` whose pick for `slot` is not `itemId`, or nil at the top.
-	local function nextDiffering(spec, faction, slot, band, itemId)
-		for candidate = band + 10, 60, 10 do
-			if Data.bis[spec][candidate] ~= nil and pickId(spec, candidate, faction, slot) ~= itemId then
-				return candidate
-			end
-		end
-		return nil
-	end
-
-	local function atLine(spec, faction, slot, after)
-		if after == nil then
-			return nil
-		end
-		return string.format(L.tooltipAtBandName, after, Data.bisNames[pickId(spec, after, faction, slot)])
-	end
-
-	local function expectedLines(first, at)
-		local out = { first }
-		if at ~= nil then
-			out[2] = at
-		end
-		return out
-	end
-
+describe("every hunter slot at level 60, both factions", function()
 	local function sweep(check)
 		local count = 0
 		for _, spec in ipairs(SPECS) do
 			for _, faction in ipairs(FACTIONS) do
-				for _, level in ipairs(LEVELS) do
-					local band = Gear.bandFor(Data.bis[spec], level)
-					assert.is_number(band, spec .. " " .. level)
+				local band = Gear.bandFor(Data.bis[spec], 60)
+				assert.are.equal(60, band, spec)
+				for slot in pairs(LOCATION) do
+					local id = pickId(spec, band, faction, slot)
+					if id ~= nil then
+						count = count + 1
+						check(spec, faction, slot, id, spec .. " " .. faction .. " " .. slot)
+					end
+				end
+			end
+		end
+		assert.is_true(count > 50, tostring(count))
+	end
+
+	it("says Best at level 60, gold, on the worn pick", function()
+		sweep(function(spec, faction, slot, id, label)
+			local lines = ItemTooltip.section(ctx(spec, 60, faction, slot, worn(slot, id, { agility = 10 }), {},
+				{ agility = 10 }))
+			assert.are.same({ ItemTooltip.bestText(60, nil) }, texts(lines), label)
+			assert.are.equal("clientGold", lines[1].color, label)
+		end)
+	end)
+
+	it("names the level 60 pick a better worn item beats", function()
+		sweep(function(spec, faction, slot, id, label)
+			local lines = ItemTooltip.section(ctx(spec, 60, faction, slot, worn(slot, DUMMY, { agility = 100 }), {},
+				{ agility = 1 }))
+			assert.are.same({ ItemTooltip.holdText(60, nil, Data.bisNames[id], -1) }, texts(lines), label)
+			assert.are.equal("tooltipBody", lines[1].color, label)
+		end)
+	end)
+
+	it("leads with the level 60 pick as the next upgrade over a worn item it beats", function()
+		sweep(function(spec, faction, slot, id, label)
+			local lines = ItemTooltip.section(ctx(spec, 60, faction, slot, worn(slot, DUMMY, {}), {},
+				{ agility = 100 }))
+			local shown = texts(lines)
+			assert.is_truthy(shown[1]:find(L.tooltipNextLabel, 1, true), label .. ": " .. tostring(shown[1]))
+			assert.is_truthy(shown[1]:find(Data.bisNames[id], 1, true), label)
+		end)
+	end)
+end)
+
+describe("every hunter slot below level 60, both factions", function()
+	it("says where the picks start, then the slot's level 60 pick, whatever is worn", function()
+		for _, spec in ipairs(SPECS) do
+			for _, faction in ipairs(FACTIONS) do
+				for _, level in ipairs(LEVELS_BELOW) do
+					assert.is_nil(Gear.bandFor(Data.bis[spec], level), spec .. " " .. level)
 					for slot in pairs(LOCATION) do
-						local id = pickId(spec, band, faction, slot)
+						local id = pickId(spec, 60, faction, slot)
 						if id ~= nil then
-							count = count + 1
-							check(spec, faction, level, band, slot, id, spec .. " " .. faction .. " " .. level .. " " .. slot)
+							local label = spec .. " " .. faction .. " " .. level .. " " .. slot
+							local lines = ItemTooltip.section(ctx(spec, level, faction, slot,
+								worn(slot, DUMMY, { agility = 1 }), {}, { agility = 100 }))
+							assert.are.same({ string.format(L.tooltipUntilFirstBand, 60),
+								string.format(L.tooltipAtBandName, 60, Data.bisNames[id]) }, texts(lines), label)
 						end
 					end
 				end
 			end
 		end
-		assert.is_true(count > 300, tostring(count))
-	end
-
-	it("says Best for the pick's own span, gold, then the next band whose pick differs, on the worn pick", function()
-		sweep(function(spec, faction, level, band, slot, id, label)
-			local lines = ItemTooltip.section(ctx(spec, level, faction, slot, worn(slot, id, { agility = 10 }), {},
-				{ agility = 10 }))
-			local after = nextDiffering(spec, faction, slot, band, id)
-			assert.are.same(expectedLines(ItemTooltip.bestText(band, after), atLine(spec, faction, slot, after)),
-				texts(lines), label)
-			assert.are.equal("clientGold", lines[1].color, label)
-		end)
-	end)
-
-	it("names the band's pick a better worn item beats, then the next band whose pick differs", function()
-		sweep(function(spec, faction, level, band, slot, id, label)
-			local lines = ItemTooltip.section(ctx(spec, level, faction, slot, worn(slot, DUMMY, { agility = 100 }), {},
-				{ agility = 1 }))
-			local after = nextDiffering(spec, faction, slot, band, id)
-			assert.are.same(expectedLines(ItemTooltip.holdText(band, after, Data.bisNames[id], -1),
-				atLine(spec, faction, slot, after)), texts(lines), label)
-			assert.are.equal("tooltipBody", lines[1].color, label)
-		end)
-	end)
-
-	it("leads with the band's pick as the next upgrade over a worn item it beats, then the next band's", function()
-		sweep(function(spec, faction, level, band, slot, id, label)
-			local lines = ItemTooltip.section(ctx(spec, level, faction, slot, worn(slot, DUMMY, {}), {},
-				{ agility = 100 }))
-			local shown = texts(lines)
-			assert.is_truthy(shown[1]:find(L.tooltipNextLabel, 1, true), label .. ": " .. tostring(shown[1]))
-			assert.is_truthy(shown[1]:find(Data.bisNames[id], 1, true), label)
-			local at = atLine(spec, faction, slot, nextDiffering(spec, faction, slot, band, id))
-			if at ~= nil then
-				assert.are.equal(at, shown[2], label)
-			end
-		end)
 	end)
 end)

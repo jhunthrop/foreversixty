@@ -6,8 +6,8 @@ and why. Everything else on a board comes from the addon's own Lua over `velisan
 ## The world
 
 - Velisandre wears Eaglehorn Long Bow; Striker's Mark is the sim's top gain (`V.SIM`), the loot board's
-  open drop and the setup board's upgrade line. Spent talents follow the Beast Mastery raid build point
-  by point (`V.followBeastMastery`, every point unless a shot says otherwise).
+  open drop and the setup board's upgrade line. Spent talents are the Beast Mastery raid build's
+  (`V.spendBeastMastery`, every point unless a shot says otherwise).
 - Weapon damage, speed and DPS lines are not in `.cache/world.json`, so a stand-in item tooltip carries
   the name, binding, armor and level only, then the addon's own lines.
 - The Me tab's Set up steps react to the scenario: hovering the bow in 01b ticks step 2, as it does in
@@ -17,10 +17,9 @@ and why. Everything else on a board comes from the addon's own Lua over `velisan
 
 - **Focus rings (09).** No widget has a focus state yet; the sheet draws rest, hover, pressed and
   disabled, which come from the widgets' own OnEnter and OnMouseDown.
-- **Marks on the client's frames (07).** Slot and bag marks (SlotMarks, BagAddons), the talent window
-  badges and strip (TalentMarks, TalentGlow), quest reward and roll marks (RewardMarks) and the doors on
+- **Marks on the client's frames (07).** Slot and bag marks (SlotMarks, BagAddons), quest reward and roll marks (RewardMarks) and the doors on
   the guild frame and character pane (GuildTab, PanelTab) hang on client frames (CharacterFrame, the bag
-  frames, PlayerTalentFrame, QuestInfoRewardsFrame, GuildFrame) the mock does not build.
+  frames, QuestInfoRewardsFrame, GuildFrame) the mock does not build.
 - **The chip in combat (07).** The chip draws nothing once `Chip.setCombat(true)` runs in the mock;
   whether the faded "After combat" face needs a client call the mock lacks is open.
 - **The chip's bag upgrade (07).** Gloves of Holy Might in the bags do not make an upgrade for a level 60

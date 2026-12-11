@@ -11,13 +11,13 @@ local L = require("Locale")
 
 local SPEC = "warrior-fury"
 
---- A level 30 Fury warrior's band (horde): a dungeon helm with a drop chance, a crafted chest, vendor
+--- A level 60 Fury warrior's list (horde only): a dungeon helm with a drop chance, a crafted chest, vendor
 --- gloves, quest legs and boots, a dungeon sword and shield, a crafted ring, a dungeon trinket.
 local DATA = {
 	-- The source filter's places (Gear.pick filters only a Data.lua that carries them).
 	bisSources = { "World drop" },
 	bis = { [SPEC] = {
-		[30] = { horde = {
+		[60] = { horde = {
 			head = "10|D|Scarlet Monastery: Herod|0.2",
 			chest = "11|C|Blacksmithing",
 			hands = "12|V|Kelm Hargunth",
@@ -28,24 +28,23 @@ local DATA = {
 			finger1 = "17|C|Blacksmithing",
 			trinket1 = "18|D|Scarlet Monastery: Arcanist Doan",
 		} },
-		[40] = { alliance = { head = "40|D|Uldaman: Archaedas" } },
 	} },
 }
 
---- DATA with a Raid-ready list at 30 (horde): a better helm (19) ranked under raid buffs, the rest the bare
+--- DATA with a Raid-ready list at 60 (horde): a better helm (19) ranked under raid buffs, the rest the bare
 --- list's; the hit cap per condition, and what Raid-ready assumes.
 local RAID_DATA = {}
 for key, value in pairs(DATA) do
 	RAID_DATA[key] = value
 end
-RAID_DATA.bisRaid = { [SPEC] = { [30] = { horde = {
+RAID_DATA.bisRaid = { [SPEC] = { [60] = { horde = {
 	head = "19|D|Scarlet Monastery: Herod",
 	chest = "11|C|Blacksmithing",
 	legs = "13|Q|The Ravaged Caravan",
 } } } }
 RAID_DATA.hitToCap = { [SPEC] = {
-	bare = { [30] = { horde = { hit = { 2, 9 }, white = { 21, 28 } } } },
-	raid = { [30] = { horde = { hit = { 0, 9 }, white = { 19, 28 } } } },
+	bare = { [60] = { horde = { hit = { 2, 9 }, white = { 21, 28 } } } },
+	raid = { [60] = { horde = { hit = { 0, 9 }, white = { 19, 28 } } } },
 } }
 RAID_DATA.bisConditions = { [SPEC] = { label = "Raid-ready, Phase 1", buffs = "Battle Shout, Mark of the Wild",
 	debuffs = "Sunder Armor", consumes = "Juju Might" } }
@@ -61,11 +60,11 @@ local function worn(itemId, equipLoc, strength)
 	return { itemId = itemId, link = "item:" .. itemId, equipLoc = equipLoc, stats = { strength = strength } }
 end
 
---- Ashvale, level 30: an older helm, the chest the list names, no gloves (the pick in the bags), legs
+--- Ashvale, level 60: an older helm, the chest the list names, no gloves (the pick in the bags), legs
 --- with no enchant, old boots, a one-handed sword, a shield, one ring, no trinket.
 local function input(overrides)
 	local base = {
-		data = DATA, spec = SPEC, level = 30, faction = "horde",
+		data = DATA, spec = SPEC, level = 60, faction = "horde",
 		current = { weights = { strength = 1 }, dpsPerPoint = 0.5, spec = SPEC, tag = "default" },
 		equipped = {
 			head = worn(100, "INVTYPE_HEAD", 10), chest = worn(11, "INVTYPE_CHEST", 15),
@@ -99,7 +98,7 @@ describe("the Gear tab's model (GearTab)", function()
 	local GearTab, Sources
 
 	before_each(function()
-		mock.install({ class = { name = "Warrior", token = "WARRIOR" }, level = 30, playerName = "Ashvale" })
+		mock.install({ class = { name = "Warrior", token = "WARRIOR" }, level = 60, playerName = "Ashvale" })
 		_G.ForeverSixtyDB = {}
 		helper.load("Theme").reset()
 		helper.load("Prefs")
@@ -113,7 +112,7 @@ describe("the Gear tab's model (GearTab)", function()
 	end)
 
 	it("lays the doll out as the character pane does, the off hand after a one-handed main hand", function()
-		local doll = GearTab.doll(input(), 30)
+		local doll = GearTab.doll(input(), 60)
 		assert.are.same({ "head", "neck", "shoulder", "back", "chest", "wrist", "main_hand", "off_hand", "ranged" },
 			slots(doll.left))
 		assert.are.same({ "hands", "waist", "legs", "feet", "finger1", "finger2", "trinket1", "trinket2" },
@@ -125,14 +124,14 @@ describe("the Gear tab's model (GearTab)", function()
 		local equipped = input().equipped
 		equipped.main_hand = worn(105, "INVTYPE_2HWEAPON", 20)
 		equipped.off_hand = nil
-		local doll = GearTab.doll(input({ equipped = equipped }), 30)
+		local doll = GearTab.doll(input({ equipped = equipped }), 60)
 		assert.are.same({ "head", "neck", "shoulder", "back", "chest", "wrist", "main_hand", "ranged" }, slots(doll.left))
 		assert.is_nil(doll.cells.off_hand)
 	end)
 
 	it("says Best in slot, the gain, in your bags and No enchant per cell", function()
 		local GearTabView = helper.load("GearTabView")
-		local doll = GearTab.doll(input(), 30)
+		local doll = GearTab.doll(input(), 60)
 		local cells = doll.cells
 		-- The chest is the list's own: Best in slot, muted.
 		assert.is_true(cells.chest.holds)
@@ -155,7 +154,7 @@ describe("the Gear tab's model (GearTab)", function()
 	end)
 
 	it("lists the top four upgrades by gain, with every slot's gain in the total", function()
-		local upgrades = GearTab.upgrades(GearTab.doll(input(), 30))
+		local upgrades = GearTab.upgrades(GearTab.doll(input(), 60))
 		local order = {}
 		for index, cell in ipairs(upgrades.rows) do
 			order[index] = { cell.slot, cell.gain }
@@ -167,7 +166,7 @@ describe("the Gear tab's model (GearTab)", function()
 	end)
 
 	it("names where an upgrade comes from, with its drop chance only where the data carries one", function()
-		local doll = GearTab.doll(input(), 30)
+		local doll = GearTab.doll(input(), 60)
 		assert.are.equal("Head · Scarlet Monastery · Herod · 20% drop", GearTab.whereLine(doll.cells.head))
 		assert.are.equal("Legs · The Ravaged Caravan · Quest", GearTab.whereLine(doll.cells.legs))
 		assert.are.equal("Main Hand · Razorfen Downs · Amnennar the Coldbringer", GearTab.whereLine(doll.cells.main_hand))
@@ -176,7 +175,7 @@ describe("the Gear tab's model (GearTab)", function()
 	end)
 
 	it("lets the slot, then the chance, then the place's last words give way, never a word cut in two", function()
-		local doll = GearTab.doll(input(), 30)
+		local doll = GearTab.doll(input(), 60)
 		local function measure(text)
 			return #text
 		end
@@ -203,72 +202,81 @@ describe("the Gear tab's model (GearTab)", function()
 		assert.are.equal("Hands · Kelm Hargunth", GearTab.whereLine(cell))
 		cell.pick = { item_id = 12, kind = "V", source = "Kelm Hargunth", standing = "honored" }
 		assert.are.equal("Hands · Kelm Hargunth · Honored", GearTab.whereLine(cell))
-		assert.are.equal("Legs · The Ravaged Caravan · Quest", GearTab.whereLine(GearTab.doll(input(), 30).cells.legs))
+		assert.are.equal("Legs · The Ravaged Caravan · Quest", GearTab.whereLine(GearTab.doll(input(), 60).cells.legs))
 	end)
 
 	it("keeps the ranks after Upgrades' four for under the doll, and names the slots missing an enchant", function()
-		local doll = GearTab.doll(input(), 30)
+		local doll = GearTab.doll(input(), 60)
 		local upgrades = GearTab.upgrades(doll)
 		assert.are.same({ "main_hand", "feet", "finger1", "off_hand" }, slots(upgrades.rest))
 		assert.are.same({ { slot = "legs", plan = LEG_KIT, missing = true } }, GearTab.enchantRows(doll))
-		assert.are.same({}, GearTab.enchantRows(GearTab.doll(input({ enchants = {} }), 30)))
+		assert.are.same({}, GearTab.enchantRows(GearTab.doll(input({ enchants = {} }), 60)))
 	end)
 
 	it("counts the header's best in slot and the enchants missing", function()
-		local doll = GearTab.doll(input(), 30)
+		local doll = GearTab.doll(input(), 60)
 		assert.are.same({ "1 of 9 best in slot", L.gearEnchantMissing }, GearTab.figures(doll))
-		local none = GearTab.doll(input({ enchants = {} }), 30)
+		local none = GearTab.doll(input({ enchants = {} }), 60)
 		assert.are.same({ "1 of 9 best in slot" }, GearTab.figures(none))
 	end)
 
-	it("says a band without a list has none, the worn items kept", function()
-		local doll = GearTab.doll(input(), 50)
+	it("says a faction without a list has none, the worn items kept", function()
+		local doll = GearTab.doll(input({ faction = "alliance" }), 60)
 		assert.is_false(doll.list)
 		assert.are.equal(100, doll.cells.head.worn.itemId)
 		assert.is_nil(doll.cells.head.pick)
 		assert.are.same({}, GearTab.upgrades(doll).rows)
-		assert.are.equal(30, GearTab.ownBand(input()))
+	end)
+
+	it("always shows band 60, a leveler's included, and none with no list for the spec", function()
+		for _, level in ipairs({ 10, 30, 59, 60 }) do
+			assert.are.equal(60, GearTab.ownBand(input({ level = level })), "level " .. level)
+		end
+		assert.is_nil(GearTab.ownBand(input({ data = { bis = {} } })))
+		assert.is_nil(GearTab.ownBand(input({ data = { bis = { [SPEC] = { [50] = DATA.bis[SPEC][60] } } } })))
 	end)
 
 	it("re-picks under the source choice: a kind off, its slots take the next kind or none", function()
 		Sources.choose({ "dungeon", "raid", "world", "crafted", "rep", "vendor", "pvp" })
-		local doll = GearTab.doll(input(), 30)
+		local doll = GearTab.doll(input(), 60)
 		assert.is_nil(doll.cells.legs.pick)
 		assert.is_nil(doll.cells.feet.pick)
-		local sources = GearTab.sources(DATA, SPEC, 30, "horde")
+		local sources = GearTab.sources(DATA, SPEC, 60, "horde")
 		assert.are.equal(string.format(L.sourcesSome, 7, 8), sources.words)
 		assert.are.equal(string.format(L.sourcesOffTip, L.sourcesKindQuest), sources.off)
 		assert.are.equal("2", sources.choice.rows[4].count)
 		assert.is_true(sources.choice.showDefault)
 	end)
 
-	it("offers Raid-ready only at a band with that list, and opens on it", function()
+	it("offers Raid-ready only where the data has that list, and opens on it", function()
 		local raid = input({ data = RAID_DATA })
-		assert.is_true(GearTab.hasRaidList(raid, 30))
-		assert.is_false(GearTab.hasRaidList(raid, 40))
-		assert.is_false(GearTab.hasRaidList(input(), 30))
-		assert.is_false(GearTab.hasRaidList(input({ data = RAID_DATA, faction = "alliance" }), 30))
-		assert.are.equal(GearTab.RAID, GearTab.conditionAt(raid, 30, nil))
-		assert.are.equal(GearTab.BARE, GearTab.conditionAt(raid, 30, GearTab.BARE))
-		assert.are.equal(GearTab.BARE, GearTab.conditionAt(raid, 40, GearTab.RAID))
+		local allianceRaid = input({ data = RAID_DATA, faction = "alliance" })
+		assert.is_true(GearTab.hasRaidList(raid, 60))
+		assert.is_false(GearTab.hasRaidList(raid, nil))
+		assert.is_false(GearTab.hasRaidList(input(), 60))
+		assert.is_false(GearTab.hasRaidList(allianceRaid, 60))
+		assert.are.equal(GearTab.RAID, GearTab.conditionAt(raid, 60, nil))
+		assert.are.equal(GearTab.BARE, GearTab.conditionAt(raid, 60, GearTab.BARE))
+		assert.are.equal(GearTab.BARE, GearTab.conditionAt(allianceRaid, 60, GearTab.RAID))
 		assert.are.same({ GearTab.RAID, GearTab.BARE }, GearTab.CONDITIONS)
 	end)
 
 	it("reads the Raid-ready list through the one pick path and never changes the data", function()
 		local raid = input({ data = RAID_DATA })
-		local shown = GearTab.withCondition(raid, 30, GearTab.RAID)
-		local doll = GearTab.doll(shown, 30)
+		local shown = GearTab.withCondition(raid, 60, GearTab.RAID)
+		local doll = GearTab.doll(shown, 60)
 		-- The raid helm: (24 - 10) strength at 0.5 DPS a point; slots the raid list leaves out have no pick.
 		assert.are.same({ 19, 7 }, { doll.cells.head.pick.item_id, doll.cells.head.gain })
 		assert.is_nil(doll.cells.hands.pick)
 		-- The source counts are the raid list's: one quest pick, where the bare list has two.
-		assert.are.equal(1, GearTab.sources(shown.data, SPEC, 30, "horde").counts.quest)
-		assert.are.equal(2, GearTab.sources(DATA, SPEC, 30, "horde").counts.quest)
+		assert.are.equal(1, GearTab.sources(shown.data, SPEC, 60, "horde").counts.quest)
+		assert.are.equal(2, GearTab.sources(DATA, SPEC, 60, "horde").counts.quest)
 		-- The bare list is untouched, and Bare is the input itself.
-		assert.are.equal("10|D|Scarlet Monastery: Herod|0.2", RAID_DATA.bis[SPEC][30].horde.head)
-		assert.are.equal(10, GearTab.doll(raid, 30).cells.head.pick.item_id)
-		assert.are.equal(raid, GearTab.withCondition(raid, 30, GearTab.BARE))
-		assert.are.equal(raid, GearTab.withCondition(raid, 40, GearTab.RAID))
+		assert.are.equal("10|D|Scarlet Monastery: Herod|0.2", RAID_DATA.bis[SPEC][60].horde.head)
+		assert.are.equal(10, GearTab.doll(raid, 60).cells.head.pick.item_id)
+		assert.are.equal(raid, GearTab.withCondition(raid, 60, GearTab.BARE))
+		local allianceRaid = input({ data = RAID_DATA, faction = "alliance" })
+		assert.are.equal(allianceRaid, GearTab.withCondition(allianceRaid, 60, GearTab.RAID))
 	end)
 
 	it("says what Raid-ready assumes and what Bare leaves out", function()
@@ -290,15 +298,15 @@ describe("the Gear tab's model (GearTab)", function()
 
 	it("words the hit cap per part the band publishes, against the list's own figures", function()
 		assert.are.same({ "Melee hit: 2% to the 9% cap", "White swings: 21% to the 28% cap" },
-			GearTab.hitCap(RAID_DATA, SPEC, 30, "horde", GearTab.BARE).lines)
-		local raid = GearTab.hitCap(RAID_DATA, SPEC, 30, "horde", GearTab.RAID)
+			GearTab.hitCap(RAID_DATA, SPEC, 60, "horde", GearTab.BARE).lines)
+		local raid = GearTab.hitCap(RAID_DATA, SPEC, 60, "horde", GearTab.RAID)
 		assert.are.same({ "Melee hit: at the 9% cap", "White swings: 19% to the 28% cap" }, raid.lines)
 		assert.are.equal(L.gearHitCapTitle, raid.tip[1])
 		assert.is_truthy(raid.tip[2].text:find("Improves your chance to hit by 1.0%.", 1, true))
-		local caster = { hitToCap = { ["priest-shadow"] = { bare = { [40] = { alliance = {
+		local caster = { hitToCap = { ["priest-shadow"] = { bare = { [60] = { alliance = {
 			spell = { 9.5, 16 }, school = { 3, "Shadow" } } } } } } }
 		assert.are.same({ "Spell hit: 9.5% to the 16% cap", "Shadow spells: 3% to the 16% cap" },
-			GearTab.hitCap(caster, "priest-shadow", 40, "alliance", GearTab.BARE).lines)
+			GearTab.hitCap(caster, "priest-shadow", 60, "alliance", GearTab.BARE).lines)
 		local hybrid = { hitToCap = { [SPEC] = { bare = { [60] = { horde = {
 			hit = { 2.9, 9 }, spell = { 9.9, 16 } } } } } } }
 		assert.are.same({ "Melee hit: 2.9% to the 9% cap", "Spell hit: 9.9% to the 16% cap" },
@@ -315,10 +323,10 @@ describe("the Gear tab's model (GearTab)", function()
 		end
 		assert.are.same({ "Melee hit: 2% to the 9% cap", "Spell hit: 9% to the 16% cap" },
 			GearTab.hitCap(hunter, "hunter-survival", 60, "horde", GearTab.BARE).lines)
-		-- A healer's band, another faction, another band: nothing to say.
-		assert.is_nil(GearTab.hitCap(DATA, SPEC, 30, "horde", GearTab.BARE))
-		assert.is_nil(GearTab.hitCap(RAID_DATA, SPEC, 30, "alliance", GearTab.BARE))
-		assert.is_nil(GearTab.hitCap(RAID_DATA, SPEC, 40, "horde", GearTab.BARE))
+		-- A list with no hit figures (a healer's), another faction, no band: nothing to say.
+		assert.is_nil(GearTab.hitCap(DATA, SPEC, 60, "horde", GearTab.BARE))
+		assert.is_nil(GearTab.hitCap(RAID_DATA, SPEC, 60, "alliance", GearTab.BARE))
+		assert.is_nil(GearTab.hitCap(RAID_DATA, SPEC, nil, "horde", GearTab.BARE))
 	end)
 
 	it("has the best bag upgrade waiting, in the chip's words", function()
@@ -336,7 +344,7 @@ describe("the Gear tab in the window", function()
 	local state, Hub, GearTab, GearTabView, Sources, SlotMarks, current
 
 	before_each(function()
-		state = mock.install({ class = { name = "Warrior", token = "WARRIOR" }, level = 30, playerName = "Ashvale",
+		state = mock.install({ class = { name = "Warrior", token = "WARRIOR" }, level = 60, playerName = "Ashvale",
 			globals = { UnitFactionGroup = function()
 				return "Horde"
 			end } })
@@ -374,17 +382,40 @@ describe("the Gear tab in the window", function()
 		assert.is_false(Hub.isAvailable(Hub.tab("gear")))
 	end)
 
-	it("draws the doll, the upgrades and the sources, the band picked by the Level control", function()
+	it("draws the doll, the upgrades and the sources", function()
 		assert.are.equal("gear", Hub.open("gear"))
 		local view = GearTabView.view
 		assert.is_truthy(view.cells.legs.status:GetText():find("+10.0 DPS", 1, true))
 		assert.is_truthy(view.upgrades.rows[1].gain:GetText():find("+10.0 DPS", 1, true))
 		assert.is_true(view.upgrades.rows[1].name:IsShown())
 		assert.is_true(view.sources.rows[1].toggle.frame:IsShown())
-		assert.are.equal(30, GearTabView.band)
-		-- 50 has no list: the doll keeps what is worn and says so.
-		view.bands[4]:GetScript("OnClick")(view.bands[4])
-		assert.are.equal(50, GearTabView.band)
+		assert.is_false(view.noList:IsShown())
+	end)
+
+	it("no Level control", function()
+		Hub.open("gear")
+		local view = GearTabView.view
+		assert.is_nil(view.bands)
+		assert.is_nil(view.levelLabel)
+		assert.is_nil(GearTab.BANDS)
+	end)
+
+	it("shows a level 30 character the level 60 list", function()
+		GearTab.read = function()
+			return input({ level = 30 })
+		end
+		Hub.open("gear")
+		local view = GearTabView.view
+		assert.is_false(view.noList:IsShown())
+		assert.is_truthy(view.cells.legs.status:GetText():find("+10.0 DPS", 1, true))
+	end)
+
+	it("keeps what is worn and says so where the data has no list", function()
+		GearTab.read = function()
+			return input({ faction = "alliance" })
+		end
+		Hub.open("gear")
+		local view = GearTabView.view
 		assert.is_true(view.noList:IsShown())
 		assert.are.equal(L.gearNoList, view.upgrades.empty:GetText())
 	end)
@@ -399,7 +430,7 @@ describe("the Gear tab in the window", function()
 		assert.is_true(quest.checked)
 		quest.frame:GetScript("OnClick")(quest.frame)
 		assert.is_false(quest.checked)
-		assert.is_true(Sources.state(30).saved)
+		assert.is_true(Sources.state().saved)
 		assert.are.equal(1, surfaces)
 		-- The legs' quest pick is gone from the doll at once.
 		assert.is_falsy(GearTabView.view.cells.legs.status:GetText():find("DPS", 1, true))
@@ -480,6 +511,9 @@ describe("the Gear tab in the window", function()
 		local raidReady, bare = view.conditions[1], view.conditions[2]
 		assert.is_true(view.conditionsLabel:IsShown())
 		assert.are.equal(L.gearConditions, view.conditionsLabel:GetText())
+		-- The Conditions row is the top row; the doll starts under it.
+		assert.are.equal(0, select(5, raidReady:GetPoint()))
+		assert.is_true(select(5, view.cells.head.frame:GetPoint()) < 0)
 		assert.are.same({ L.gearRaidReady, L.gearBare }, { raidReady:GetText(), bare:GetText() })
 		assert.is_true(raidReady.foreverSixtySelected)
 		assert.is_false(bare.foreverSixtySelected)
@@ -493,11 +527,15 @@ describe("the Gear tab in the window", function()
 		assert.is_true(bare.foreverSixtySelected)
 		assert.is_truthy(view.cells.head.status:GetText():find("+5.0 DPS", 1, true))
 		assert.are.equal("Melee hit: 2% to the 9% cap", view.weights.hit[1]:GetText())
-		-- 40 has no Raid-ready list: no Conditions row.
-		view.bands[3]:GetScript("OnClick")(view.bands[3])
+		-- Data with no Raid-ready list: no Conditions row, and the doll starts at the top.
+		GearTab.read = function()
+			return input()
+		end
+		GearTabView.draw()
 		assert.is_false(view.conditionsLabel:IsShown())
 		assert.is_false(raidReady:IsShown())
 		assert.is_false(view.weights.hit[1]:IsShown())
+		assert.are.equal(0, select(5, view.cells.head.frame:GetPoint()))
 	end)
 
 	it("opens on a slot from an Alt-click, its cell on the hover ground for two seconds", function()

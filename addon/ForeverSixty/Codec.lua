@@ -1,13 +1,11 @@
 -- addon/ForeverSixty/Codec.lua
--- The two string formats, both directions, pure: this file touches no WoW API
--- and no addon state, so busted runs it as ordinary Lua.
+-- The character export, both directions, and the companion inbox's typed messages, pure: this file
+-- touches no WoW API and no addon state, so busted runs it as ordinary Lua.
 --
 --   FS1  (addon -> site)  the character export; the site's own
 --                         web/src/lib/planner/fs1.ts is the reference
 --                         implementation and the shared fixture vectors are
 --                         generated from it, so the two cannot drift.
---   FSB1 (site -> addon)  the build code; Follow and Gear read it. See
---                         Codec.decodeFSB1 (added in its own task).
 --
 -- Every refusal names its reason, from ns.L. "That code is FS2, this addon
 -- reads FS1" tells someone what to do; "invalid code" does not.
@@ -41,7 +39,6 @@ for _, slot in ipairs(Codec.SLOTS) do
 end
 
 Codec.FS1_PREFIX = "FS1"
-Codec.FSB1_PREFIX = "FSB1"
 --- Matches the site's MAX_CODE_LENGTH: a full bank is several thousand
 --- characters, and this is checked before any splitting so a hostile string
 --- does no real work.
@@ -71,11 +68,11 @@ end
 --- Split on one literal separator, keeping empty fields. Lua has no split.
 --- Bounded at MAX_CODE_LENGTH iterations: a string cannot contain more parts
 --- than it has characters, so this can never fire for input a caller has
---- already checked against MAX_CODE_LENGTH (decodeFS1 and decodeFSB1 both
---- do). It exists because split is a public `_`-prefixed helper that other
---- callers may consume directly with unchecked, player-supplied text; if the
---- cap is ever hit, returning what was parsed so far is fine since the
---- grammar checks downstream will refuse the result.
+--- already checked against MAX_CODE_LENGTH (decodeFS1 does). It exists
+--- because split is a public `_`-prefixed helper that other callers may
+--- consume directly with unchecked, player-supplied text; if the cap is ever
+--- hit, returning what was parsed so far is fine since the grammar checks
+--- downstream will refuse the result.
 local function split(text, separator)
 	local parts, position = {}, 1
 	for _ = 1, Codec.MAX_CODE_LENGTH do
@@ -93,23 +90,6 @@ end
 
 local function isDigits(text)
 	return text ~= "" and text:match("^%d+$") ~= nil
-end
-
---- The canonical integer grammar, `^(?:0|-?[1-9]\d*)$`: zero or a sign-optional
---- run of digits with no leading zero, so "0" and "-15" are readable but
---- "-0", "+3", "007" and "--3" are refused. This is for FSB1 stat values
---- only -- a stat value can be negative once itemization enters it (43
---- items in data/builds carry a negative stat, e.g. parry: -15), so a
---- digits-only check makes those items unencodable. FS1 gear entries keep
---- isDigits: the shipped site decoder (fs1.ts:186) uses /^\d+$/ there, which
---- accepts "007" and refuses "-15", and an item id is never negative, so
---- FS1 must not switch to this grammar even though it is the more correct
---- one in the abstract.
-local function isCanonicalInteger(text)
-	if text == "0" then
-		return true
-	end
-	return text:match("^%-?[1-9]%d*$") ~= nil
 end
 
 local function urlEncode(text)
@@ -663,180 +643,8 @@ function Codec.decodeFS1(code)
 	return build
 end
 
--- Shared with the FSB1 half of this module, added in its own task.
+-- Exposed for codec_fs1_spec's bound checks on the splitter decodeFS1 uses.
 Codec._split = split
-Codec._isDigits = isDigits
-Codec._isCanonicalInteger = isCanonicalInteger
-Codec._fromBase36 = fromBase36
-Codec._toBase36 = toBase36
-Codec._SLOT_SET = SLOT_SET
-
--- ------------------------------------------------------------------ FSB1 --
---
--- FSB1:<data-build>:<class-slug>:<order>:<gear>
---
---   <order>  one triple per point spent -- tab, tier, column -- each a single
---            base-36 character, all 1-based, concatenated with no separator.
---            A 1-based tab means a leading "0" is a malformed code rather
---            than a silently wrong tree.
---   <gear>   entries joined by "," ; each entry is
---            <slot>=<item_id>[:<stat>=<value>[;<stat>=<value>]…]
---            The stat names are the engine's own vocabulary (parity contract
---            10.8), the same names Data.lua's weights table is keyed by, so a
---            planned item and a weight meet without a translation table.
-
-local function encodeStats(stats)
-	local names = {}
-	for name in pairs(stats or {}) do
-		names[#names + 1] = name
-	end
-	-- By name, not by some vocabulary's display order: "sort by name" is a
-	-- rule both this file and [web]'s TypeScript decoder can implement
-	-- identically with no table shared between them, and decode never reads
-	-- the order back out -- only encode needs one build to make one string.
-	table.sort(names)
-	local parts = {}
-	for index, name in ipairs(names) do
-		parts[index] = string.format("%s=%d", name, math.floor(stats[name] + 0.5))
-	end
-	return table.concat(parts, ";")
-end
-
-function Codec.encodeFSB1(build)
-	local order = {}
-	for index, point in ipairs(build.order or {}) do
-		order[index] = toBase36(point.tab) .. toBase36(point.tier) .. toBase36(point.column)
-	end
-	local gear = {}
-	for index, entry in ipairs(build.gear or {}) do
-		local stats = encodeStats(entry.stats)
-		gear[index] = entry.slot .. "=" .. tostring(entry.itemId)
-		if stats ~= "" then
-			gear[index] = gear[index] .. ":" .. stats
-		end
-	end
-	return table.concat({
-		Codec.FSB1_PREFIX,
-		build.dataBuild,
-		build.classSlug,
-		table.concat(order),
-		table.concat(gear, ","),
-	}, ":")
-end
-
-local function parseOrder(field)
-	local order = {}
-	if field == "" then
-		return order
-	end
-	if #field % 3 ~= 0 then
-		return nil, L.codecOrderLength
-	end
-	for position = 1, #field, 3 do
-		local triple = field:sub(position, position + 2)
-		local tab = fromBase36(triple:sub(1, 1))
-		local tier = fromBase36(triple:sub(2, 2))
-		local column = fromBase36(triple:sub(3, 3))
-		-- 1-based everywhere: a zero here is a code written against a
-		-- different convention, and decoding it would put points on the
-		-- wrong tree without a word.
-		if tab == nil or tier == nil or column == nil or tab < 1 or tier < 1 or column < 1 then
-			return nil, refuse(L.codecOrderCell, triple)
-		end
-		order[#order + 1] = { tab = tab, tier = tier, column = column }
-	end
-	return order
-end
-
-local function parseStats(field)
-	local stats = {}
-	if field == "" then
-		return stats
-	end
-	for _, pair in ipairs(split(field, ";")) do
-		local at = pair:find("=", 1, true)
-		if at == nil then
-			return nil, refuse(L.codecStatPair, pair)
-		end
-		local name, value = pair:sub(1, at - 1), pair:sub(at + 1)
-		-- Canonical integer, not isDigits: a stat value is real data that
-		-- can be negative (parry: -15 on Fletcher's Gloves), so digits-only
-		-- would make every negative-stat item unencodable.
-		if name == "" or not isCanonicalInteger(value) then
-			return nil, refuse(L.codecStatPair, pair)
-		end
-		stats[name] = tonumber(value)
-	end
-	return stats
-end
-
-local function parseFSB1Gear(field)
-	local gear = {}
-	if field == "" then
-		return gear
-	end
-	for _, entry in ipairs(split(field, ",")) do
-		local at = entry:find("=", 1, true)
-		if at == nil then
-			return nil, refuse(L.codecGearEntry, entry)
-		end
-		local slot = entry:sub(1, at - 1)
-		if not SLOT_SET[slot] then
-			return nil, refuse(L.codecSlot, slot)
-		end
-		local rest = split(entry:sub(at + 1), ":")
-		if not isDigits(rest[1]) then
-			return nil, refuse(L.codecGearEntry, entry)
-		end
-		local stats, message = parseStats(table.concat(rest, ":", 2))
-		if stats == nil then
-			return nil, message
-		end
-		gear[#gear + 1] = { slot = slot, itemId = tonumber(rest[1]), stats = stats }
-	end
-	return gear
-end
-
-function Codec.decodeFSB1(code)
-	if #code > Codec.MAX_CODE_LENGTH then
-		return nil, L.codecTooLong
-	end
-	local parts = split(code:match("^%s*(.-)%s*$"), ":")
-	if parts[1] ~= Codec.FSB1_PREFIX then
-		return nil, L.codecWrongPrefix
-	end
-	if #parts < 5 then
-		return nil, L.codecShort
-	end
-	-- Positional fields, each refused by name: an empty data build or class
-	-- would otherwise carry through as an FSB1 build that loadBuild and
-	-- decodeFSB1's own callers cannot use (compareBuilds against "" is not
-	-- meaningful, and data.classes[""] is never a real class), failing far
-	-- from the field that was actually wrong. FS1 accepts an empty field in
-	-- either position (the shipped site decoder does too, so this is
-	-- parity, not a gap) -- this check is FSB1-only.
-	if parts[2] == "" then
-		return nil, refuse(L.codecEmptyField, L.codecFieldDataBuild)
-	end
-	if parts[3] == "" then
-		return nil, refuse(L.codecEmptyField, L.codecFieldClass)
-	end
-	local order, message = parseOrder(parts[4])
-	if order == nil then
-		return nil, message
-	end
-	local gear
-	gear, message = parseFSB1Gear(table.concat(parts, ":", 5))
-	if gear == nil then
-		return nil, message
-	end
-	return {
-		dataBuild = parts[2],
-		classSlug = parts[3],
-		order = order,
-		gear = gear,
-	}
-end
 
 --- Compare two dotted build strings numerically, field by field.
 --- Returns -1, 0 or 1. A non-numeric field compares as 0, so a build string
@@ -855,137 +663,13 @@ local function compareBuilds(left, right)
 end
 Codec.compareBuilds = compareBuilds
 
---- An order reconstructed from a final tree, lowest tier first, left to
---- right: the fallback for an FS1 code only. The site's FSB1 codes carry the
---- site's own `orderFromRanks` order (main tree first, each talent the moment
---- its row opens), which needs the prerequisite links this table does not
---- ship. The order is approximated because nothing in the game records the
---- order a build was actually spent in.
-local function approximateOrder(tabs, treeRanks)
-	local order = {}
-	for tabIndex, tab in ipairs(tabs) do
-		local wanted = {}
-		local ranks = treeRanks[tabIndex] or {}
-		for position, talent in ipairs(tab.talents) do
-			local rank = math.min(ranks[position] or 0, talent.maxRank)
-			if rank > 0 then
-				wanted[#wanted + 1] = { talent = talent, rank = rank }
-			end
-		end
-		table.sort(wanted, function(left, right)
-			if left.talent.tier ~= right.talent.tier then
-				return left.talent.tier < right.talent.tier
-			end
-			return left.talent.column < right.talent.column
-		end)
-		for _, entry in ipairs(wanted) do
-			for _ = 1, entry.rank do
-				order[#order + 1] = {
-					tab = tabIndex,
-					tier = entry.talent.tier,
-					column = entry.talent.column,
-				}
-			end
-		end
-	end
-	return order
-end
-
---- A class slug as a player reads it: the client's own name from `names` (keyed by the
---- class token, LOCALIZED_CLASS_NAMES_MALE's shape) when given, else the slug in title case.
-local function className(slug, names)
-	local named = type(names) == "table" and names[slug:upper()] or nil
-	if type(named) == "string" then
-		return named
-	end
-	return (slug:gsub("^%l", string.upper):gsub("%-(%l)", function(letter)
-		return " " .. letter:upper()
-	end))
-end
-
---- Load a build from either format.
----
---- FSB1 is the site's own addon code and is taken as it stands. FS1 is the
---- character export, which the site's Top Gear also hands out as "Copy to
---- addon": it carries a final tree and no stats, so the order is
---- approximated and `statsUnknown` is set, which is what stops Gear from
---- scoring a planned item at zero and calling that a downgrade.
----
---- `player` ({ classSlug, classNames }, optional) is the character logged in: a code for
---- another class is refused by name (L3.4 fix 18). Without it no class is checked, so a
---- saved build restores as it always did.
-function Codec.loadBuild(code, data, player)
-	-- Length-checked first, before any trimming or splitting: `code` is
-	-- the one genuinely untrusted input in the system (Follow.load is
-	-- called from Options.readInbox on a saved-variables file the addon
-	-- does not own), so a hostile string must be refused before it is
-	-- touched at all, not merely before decodeFS1/decodeFSB1 parse it.
-	if #code > Codec.MAX_CODE_LENGTH then
-		return nil, L.codecTooLong
-	end
-	-- Trimmed once, here, before the prefix is sniffed: a pasted code
-	-- commonly carries leading or trailing whitespace from the chat edit
-	-- box it was copied out of, and reading the prefix off the untrimmed
-	-- string would route a perfectly valid FSB1 code into the FS1 branch.
-	-- decodeFSB1 and decodeFS1 both trim again internally, but trimming an
-	-- already-trimmed string is a no-op, not a second trim.
-	code = code:match("^%s*(.-)%s*$")
-	-- A plain pattern match reads element one without allocating the
-	-- table `split` would build for it.
-	local prefix = code:match("^([^:]*)")
-	local build, message
-	if prefix == Codec.FSB1_PREFIX then
-		build, message = Codec.decodeFSB1(code)
-		if build == nil then
-			return nil, message
-		end
-		build.format = Codec.FSB1_PREFIX
-		build.statsUnknown = false
-	else
-		local exported
-		exported, message = Codec.decodeFS1(code)
-		if exported == nil then
-			return nil, message
-		end
-		local class = data.classes[exported.classSlug]
-		if class == nil then
-			return nil, refuse(L.codecUnknownClass, exported.classSlug)
-		end
-		local gear = {}
-		for index, entry in ipairs(exported.gearSlots) do
-			gear[index] = { slot = entry.slot, itemId = entry.itemId, stats = {} }
-		end
-		build = {
-			dataBuild = exported.dataBuild,
-			classSlug = exported.classSlug,
-			order = approximateOrder(class.tabs, exported.treeRanks),
-			gear = gear,
-			format = Codec.FS1_PREFIX,
-			statsUnknown = true,
-		}
-	end
-
-	if data.classes[build.classSlug] == nil then
-		return nil, refuse(L.codecUnknownClass, build.classSlug)
-	end
-	if type(player) == "table" and type(player.classSlug) == "string" and player.classSlug ~= build.classSlug then
-		local mine = className(player.classSlug, player.classNames)
-		return nil, string.format(L.codecWrongClass, className(build.classSlug, player.classNames), mine, mine)
-	end
-	if compareBuilds(build.dataBuild, data.build) > 0 then
-		-- Plain words, no build ids (L3.4 ruling): the build dialog shows this as it stands.
-		return nil, L.codecNewerBuild
-	end
-	return build
-end
-
 -- -------------------------------------------------------------- inbox --
 --
 -- Wave C's typed inbox messages (docs/superpowers/specs/2026-09-28-addon-
 -- character-aware-design.md §3, §4): upgrade, weights, guild. The
--- companion writes them into ForeverSixtyInbox.messages beside the
--- existing .builds (companion/internal/addon/addon.go's Message), each
--- one carrying an optional `character` exactly like a build does.
+-- companion writes them into ForeverSixtyInbox.messages
+-- (companion/internal/addon/addon.go's Message), each one carrying an
+-- optional `character`.
 --
 --- The words a realm's name spells a ruleset with, as the site reads them
 --- (web/src/lib/characters.ts RULESET_WORDS): the ruleset itself on Forever, PvE/PvP on the beta.
@@ -1102,23 +786,21 @@ end
 --- The message kinds this addon build understands. A message whose
 --- `type` is not one of these -- a future kind the site started sending
 --- before this addon was updated -- is silently dropped by
---- Codec.inboxMessages, the same forward-compatibility rule Follow.inbox
---- already applies to a build the addon does not recognise.
---- `last_raid` (contract 3) is read by the chip's last-night line and the character-panel
---- tab's last-raid region; `build` and `ack` by the build dialog (its "from the site" rows and
---- its "Seen by the site" line); `sim_result` by the panel tab's sim region (its DPS, L4.3).
+--- Codec.inboxMessages (forward compatibility).
+--- `last_raid` (contract 3) is read by the Me tab and the character-panel tab's last-raid
+--- region; `ack` by /fs diag and the Me tab ("Seen by the site"); `sim_result` by the panel
+--- tab's sim region (its DPS, L4.3).
 --- `loot_values` (L5.3) by the loot council helper: the player's own row and /fs loot, "(site)".
 --- `raid_roster` (hub L9) by the Guild tab's Sign-ups and the Officer tab's roster and
 --- readiness, through Codec.raidRosters.
-Codec.MESSAGE_TYPES = { upgrade = true, weights = true, guild = true, last_raid = true, build = true, ack = true,
+Codec.MESSAGE_TYPES = { upgrade = true, weights = true, guild = true, last_raid = true, ack = true,
 	loot_values = true,
 	sim_result = true,
 	raid_roster = true }
 
 --- Messages of `kind` from `inbox.messages`, addressed to `key` or to no
 --- one in particular, in the order the companion wrote them. Pure: never
---- reads or writes ForeverSixtyInbox itself, mirroring Follow.inbox's
---- own contract for builds. An unknown `kind` (a typo, not a message
+--- reads or writes ForeverSixtyInbox itself. An unknown `kind` (a typo, not a message
 --- from the wire) and a malformed or missing `inbox.messages` both
 --- answer an empty list rather than erroring, since a spec that fires
 --- this before the addon has ever synced must see "nothing waiting",

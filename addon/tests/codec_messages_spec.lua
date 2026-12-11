@@ -1,8 +1,7 @@
 -- addon/tests/codec_messages_spec.lua
--- Codec.inboxMessages: Wave C's typed inbox messages, read the same way
--- Follow.inbox already reads builds -- addressed to one character, or to
--- none (site-wide) -- but filtered by `type` as well, since the inbox now
--- carries three kinds in one list.
+-- Codec.inboxMessages: Wave C's typed inbox messages, addressed to one
+-- character or to none (site-wide), filtered by `type`, since the inbox
+-- carries several kinds in one list.
 local helper = require("spec_helper")
 
 describe("Codec.inboxMessages", function()

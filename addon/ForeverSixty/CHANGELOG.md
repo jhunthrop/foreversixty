@@ -1,5 +1,17 @@
 # Forever Sixty
 
+## 2.1.0
+
+Raid first. The addon is now about your level 60 raid character: your gear, your raid, your guild.
+
+- Your spec comes from your own talents. Gear, upgrades, stat weights, loot council and your guild row all use the spec your points are in. There is no build to follow, so the Builds tab, the talent window marks, the talent glow and Push a build are gone.
+- The Rotation tab is gone, and the last raid no longer shows how closely you followed a rotation.
+- Best in slot is your level 60 list, and bag upgrades start at level 60.
+- The copy box for the site now opens on the Me tab: `/fs copy` and `/fs link` open it there, and Esc goes back.
+- Me shows your spec where it showed your build. Set up's first step asks you to spend your talent points.
+- Your guild sees your level, spec and gear gap. The sharing switch now reads "Share my spec and gear with my guild".
+- Removed commands: `/fs builds`, `/fs rotation`, `/fs build` and `/fs inbox`.
+
 ## 2.0.67
 
 Brings out the weapon pricing from 2.0.66, which never reached the download sites.

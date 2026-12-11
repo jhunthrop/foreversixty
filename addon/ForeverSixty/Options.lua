@@ -14,13 +14,11 @@ local L = ns.L or require("Locale")
 local Data = ns.Data or require("Data")
 local Compat = ns.Compat or require("Compat")
 local Export = ns.Export or require("Export")
-local Follow = ns.Follow or require("Follow")
 local Context = ns.Context or require("Context")
 local Inspect = ns.Inspect or require("Inspect")
 local ItemTooltip = ns.ItemTooltip or require("ItemTooltip")
 local PlayerTooltip = ns.PlayerTooltip or require("PlayerTooltip")
 local ChatBadges = ns.ChatBadges or require("ChatBadges")
-local TalentGlow = ns.TalentGlow or require("TalentGlow")
 local Talents = ns.Talents or require("Talents")
 local Prefs = ns.Prefs or require("Prefs")
 local Recorder = ns.Recorder or require("Recorder")
@@ -28,11 +26,9 @@ local Theme = ns.Theme or require("Theme")
 local Comms = ns.Comms or require("Comms")
 local MinimapButton = ns.Minimap or require("Minimap")
 local Chip = ns.Chip or require("Chip")
-local TalentMarks = ns.TalentMarks or require("TalentMarks")
 local SlotMarks = ns.SlotMarks or require("SlotMarks")
 local RewardMarks = ns.RewardMarks or require("RewardMarks")
 local Score = ns.Score or require("Score")
-local BuildDialog = ns.BuildDialog or require("BuildDialog")
 local Hub = ns.Hub or require("Hub")
 local SettingsPage = ns.SettingsPage or require("Settings")
 local PanelTab = ns.PanelTab or require("PanelTab")
@@ -55,28 +51,13 @@ local Options = {}
 Options.data = Data
 
 --- The character's current spec, Gear.specOf's own slug, or nil with no
---- resolvable class (no build loaded is not a bar here -- Talents.
---- readRanks and playerClassSlug read the client directly, same as the
---- rotation card's own specTitle lookup does).
+--- resolvable class (Talents.readRanks and playerClassSlug read the client directly).
 local function currentSpec(data)
 	local classSlug = Talents.playerClassSlug()
 	if classSlug == nil or data == nil or data.classes == nil then
 		return nil
 	end
 	return Context.currentSpec(data, classSlug)
-end
-
---- Whether the client answered at least one talent rank (Talents.readRanks): before the
---- trait config is readable every rank reads 0.
-function Options.ranksReadable(data)
-	for _, ranks in pairs(Talents.readRanks(data)) do
-		for _, rank in pairs(ranks) do
-			if rank > 0 then
-				return true
-			end
-		end
-	end
-	return false
 end
 
 --- The weights every item verdict reads (Gear.currentWeights): the
@@ -97,21 +78,11 @@ end
 --- `companion/internal/addon/addon.go` owns that file; writing to it here
 --- would race the ten-minute sync and lose a build.
 ---
---- It refreshes the item tooltip's weights and counts the builds the site sent this
---- character that the player has not used or dismissed and that load (the build dialog's
---- own "from the site" rows, BuildDialog.inboxRows). It never loads one: the player picks
---- a build in the dialog (L3.4 ruling 4), so nothing changes the chip behind their back.
---- With nothing to count, the first refusal met comes back as the second value.
+--- It refreshes the item tooltip's weights from the companion's sim message.
 function Options.readInbox()
 	Options.refreshWeightsMessage()
 	-- The panel tab's sim and last-raid regions read the inbox (L4.3): an open flyout redraws.
 	PanelTab.refresh(Options.data)
-	local rows, refusal = BuildDialog.inboxRows(Follow.inboxBuilds(ForeverSixtyInbox, Export.characterKey()),
-		Follow.dismissedSet(), Options.data, BuildDialog.player())
-	if #rows == 0 then
-		return 0, refusal
-	end
-	return #rows
 end
 
 --- Send the player's hello on GUILD, read against the data Options holds. True when sent,
@@ -142,56 +113,14 @@ function Options.helpLines()
 	return copy(L.settingsCommands)
 end
 
---- /fs build <slot>: the build a slot holds becomes the one followed; an empty slot changes nothing.
-function Options.buildCommand(rest)
-	local wanted = tostring(rest or ""):lower():match("^(%S+)")
-	for _, slot in ipairs(Follow.slotsFor()) do
-		if slot.id == wanted then
-			-- A slot whose saved code no longer decodes is as good as empty: nothing is switched to,
-			-- so the build in force stays in force and the reply never says "Now following".
-			if not slot.hasBuild or Follow.slotBuild(Options.data, slot.id) == nil then
-				return { string.format(L.buildSlotEmpty, slot.name) }
-			end
-			local build = Follow.setActiveSlot(Options.data, slot.id)
-			Options.refreshSurfaces(Options.data)
-			return { string.format(L.buildSwitched, build ~= nil and Follow.buildName(Options.data, build)
-				or slot.name, slot.name) }
-		end
-	end
-	return { L.buildUsage }
-end
-
---- An officer's (or the group leader's) `push` that Comms let through: the build is queued for the
---- build dialog to list, only when this character can load it (L3.7 item 44), and one chat line
---- says it arrived. Nothing is followed, loaded or changed until the player chooses it.
-function Options.onPush(named, sender)
-	local code = named.buildCode
-	local verdict = BuildDialog.evaluate(code, Options.data, BuildDialog.player())
-	if not verdict.ok then
-		return false
-	end
-	local name = type(named.buildName) == "string" and named.buildName ~= "" and named.buildName or nil
-	local from = tostring(sender):match("^(.-)%-") or tostring(sender)
-	Follow.addPushed(code, name, from)
-	BuildDialog.data = Options.data
-	BuildDialog.refreshRows()
-	Theme.say(string.format(L.pushArrived, from, name or Follow.buildName(Options.data, verdict.build)))
-	return true
-end
-
 --- `/fs <tab>` (spec 2026-11-13-addon-hub 10): the window on that tab, printing nothing; a tab that
---- cannot open now says why in one line ("Officers only."). /fs builds keeps the paste box ready.
+--- cannot open now says why in one line ("Officers only.").
 function Options.openTab(id)
-	BuildDialog.data = Options.data
 	local reason = Hub.reason(id)
 	if reason ~= nil then
 		return { reason }
 	end
-	if id == "builds" then
-		BuildDialog.open("paste")
-	else
-		Hub.open(id)
-	end
+	Hub.open(id)
 	return {}
 end
 
@@ -201,25 +130,14 @@ function Options.handle(input)
 		-- The Forever Sixty window, toggled; it opens on the first thing waiting that the player has not
 		-- seen, else the tab they last had (Hub.landing). It prints nothing; if it cannot show itself it
 		-- prints the commands instead (Hub.fallback).
-		BuildDialog.data = Options.data
 		Hub.toggle()
 		return {}
 	elseif Hub.ORDER[command] ~= nil then
 		return Options.openTab(command)
 	elseif command == "copy" then
 		-- The copy box, its export selected for Ctrl+C.
-		BuildDialog.data = Options.data
 		CopyBox.open()
 		return {}
-	elseif command == "inbox" then
-		local count, message = Options.readInbox()
-		if count == 0 then
-			return { message or L.inboxEmpty }
-		end
-		return { string.format(L.inboxCount, count) }
-	elseif command == "build" then
-		-- Switch the active build slot (L3.7 item 32): a paste leaves the raid build in its slot.
-		return Options.buildCommand(rest)
 	elseif command == "record" then
 		return Recorder.command(rest)
 	elseif command == "tour" then
@@ -276,12 +194,9 @@ function Options.handle(input)
 		if Comms.failed > 0 then
 			broken[#broken + 1] = string.format(L.diagCommsFailedCount, Comms.failed)
 		end
-		-- The build in force first (L3.8): default, saved, or none and why.
-		local surfaces = { Follow.diagLine(Options.data) }
 		-- Dual spec: both talent window tabs and the spec each names; nothing with one spec.
-		surfaces[#surfaces + 1] = Context.specGroupsLine(Options.data)
+		local surfaces = { Context.specGroupsLine(Options.data) }
 		surfaces[#surfaces + 1] = Chip.diagLine()
-		surfaces[#surfaces + 1] = TalentMarks.diagLine()
 		-- A bag addon whose buttons the bag hook has not reached (L4.1 ruling 3).
 		surfaces[#surfaces + 1] = SlotMarks.diagLine()
 		-- The character-panel tab (L4.3 ruling 7): open or closed, its targets and rotation rows.
@@ -295,7 +210,7 @@ function Options.handle(input)
 		-- What the site will get (X.2 ruling 4): when the export was built, its slots and talents.
 		surfaces[#surfaces + 1] = Export.diagLine()
 		-- What the site has and what waits in the inbox (X.3 ruling 1).
-		local siteLines, siteHealthy = SiteStatus.diag(Options.data)
+		local siteLines, siteHealthy = SiteStatus.diag()
 		for _, line in ipairs(siteLines) do
 			surfaces[#surfaces + 1] = line
 		end
@@ -349,7 +264,6 @@ end
 function Options.link(rest)
 	local name, realm = Options.linkTarget(rest)
 	local url = PlayerTooltip.siteLink(name, realm)
-	BuildDialog.data = Options.data
 	if CopyBox.openLink(url, name) then
 		return {}
 	end
@@ -421,8 +335,7 @@ function Options.openSettings()
 	return false
 end
 
---- Redraw every surface for `data`: the chip, the talent marks (which draw the
---- talent glow first), the paper-doll and bag marks, and the quest reward and roll
+--- Redraw every surface for `data`: the chip, the paper-doll and bag marks, and the quest reward and roll
 --- marks shown (L4.2); each surface Lanes L3-L5 add
 --- calls its own refresh from here. The item tooltip draws on hover, so its cached
 --- sections are dropped instead, first (the slot marks read them): what is worn,
@@ -430,7 +343,6 @@ end
 function Options.refreshSurfaces(data, event)
 	ItemTooltip.resetCache()
 	Chip.refresh(data)
-	TalentMarks.refresh(data)
 	-- The event: a bag update keeps the slots' own targets (SlotMarks.refresh).
 	SlotMarks.refresh(data, event)
 	RewardMarks.refresh(data)
@@ -468,7 +380,7 @@ Options.EVENTS = {
 	"LOOT_OPENED", "LOOT_CLOSED",
 }
 
---- The talent window's own clicks, which only the talent marks follow:
+--- The talent window's own clicks, which only the panel tab follows:
 --- registered quietly (a client without them is simply not followed between
 --- clicks, and nothing is wrong).
 Options.TRAIT_EVENTS = { "TRAIT_NODE_CHANGED", "TRAIT_TREE_CURRENCY_INFO_UPDATED" }
@@ -499,16 +411,10 @@ function Options.keepExport(event)
 	end
 end
 
---- A dual spec switch (ACTIVE_TALENT_GROUP_CHANGED): the spec group now active follows its own
---- build (its saved one, else the default its points or its picked spec name), so the BiS, the
---- weights and every suggestion follow it; the export (keepExport, before this) already carries
---- it. The new group's talents may answer only at the next TRAIT_CONFIG_UPDATED: the default is
---- read again then, as at login.
+--- A dual spec switch (ACTIVE_TALENT_GROUP_CHANGED): the BiS, the weights and every suggestion
+--- follow the spec group now active (Context.currentSpec reads its talents); the export
+--- (keepExport, before this) already carries it.
 function Options.onSpecSwitch()
-	Follow.build = nil
-	Follow.restore(Options.data)
-	Follow.ensureDefault(Options.data, Chip.chosenPath())
-	Options.defaultPending = true
 	Options.refreshWeightsMessage()
 	ItemTooltip.resetCache()
 	Options.sayHello()
@@ -517,9 +423,9 @@ end
 function Options.onEvent(_, event, ...)
 	Options.keepExport(event)
 	if event == "PLAYER_ENTERING_WORLD" then
-		-- X.3: after the export's own refresh (queued above), the one login line that is true
-		-- (X.5: told whether this is a login, a /reload or a loading screen, the event's own arguments).
-		SiteStatus.afterEnteringWorld(Options.data, ...)
+		-- X.3: a login keeps its time for /fs diag's inbox line (X.5: the event's own arguments tell
+		-- a login from a /reload or a loading screen).
+		SiteStatus.afterEnteringWorld(...)
 		-- The first open: Me's Set up on the first login of a new tour version (spec 4.1).
 		Hub.afterEnteringWorld(...)
 		-- Guild support: this character's one thank-you line in guild chat per new support.
@@ -533,8 +439,7 @@ function Options.onEvent(_, event, ...)
 		return
 	end
 	if event == "TRAIT_NODE_CHANGED" or event == "TRAIT_TREE_CURRENCY_INFO_UPDATED" then
-		-- A staged click before Apply Changes: the marks follow it, once per frame.
-		TalentMarks.requestRefresh(Options.data)
+		-- A staged click before Apply Changes: the panel tab follows it, once per frame.
 		PanelTab.requestRefresh(Options.data)
 		return
 	end
@@ -614,9 +519,7 @@ function Options.onEvent(_, event, ...)
 		return
 	end
 	if event == "ADDON_LOADED" then
-		-- The talent window arrives as its own addon; hook it when it does.
-		TalentGlow.watch(Options.data)
-		-- So does the guild frame (Blizzard_Communities): the guild tab's button is made on it.
+		-- The guild frame arrives as its own addon (Blizzard_Communities): the guild tab's button is made on it.
 		GuildTab.refresh(Options.data)
 		-- Baganator draws its own bags: the bag arrow goes in as its corner widget.
 		SlotMarks.onAddonLoaded((...))
@@ -654,15 +557,10 @@ function Options.onEvent(_, event, ...)
 		return
 	end
 	if event == "PLAYER_LOGIN" then
-		TalentGlow.watch(Options.data)
-		-- A record saved under the key before it carried the region moves to it
-		-- before anything reads one (Export.adoptKey).
+		-- The build follower's saved keys go first (2.1.0), then a record saved under the key
+		-- before it carried the region moves to it before anything reads one (Export.adoptKey).
+		Context.migrate(ForeverSixtyDB)
 		Export.adoptKey(ForeverSixtyDB, Export.characterKey())
-		Follow.restore(Options.data)
-		-- A character that picked a spec follows that spec's default.
-		Follow.ensureDefault(Options.data, Chip.chosenPath())
-		-- The trait config may not answer yet: the ranks are read again once, below.
-		Options.defaultPending = true
 		Options.readInbox()
 		-- The band's picks, asked for once so the tooltip's next upgrade is ready.
 		ItemTooltip.warmPicks(Options.data)
@@ -674,20 +572,9 @@ function Options.onEvent(_, event, ...)
 		Theme.registerAddonPrefix(Comms.PREFIX)
 		Options.sayHello()
 	end
-	if Options.defaultPending and (event == "PLAYER_ENTERING_WORLD" or event == "TRAIT_CONFIG_UPDATED") then
-		-- L3.8: the ranks PLAYER_LOGIN could not read are read again. The retry ends at the
-		-- first of these that reads a rank, or at the first TRAIT_CONFIG_UPDATED (the config
-		-- has answered); a PLAYER_ENTERING_WORLD that still reads none keeps it. After that a
-		-- respec never swaps the default mid-session. Idempotent (the same spec's default is
-		-- kept, not decoded again) and a saved build is never replaced.
-		if event == "TRAIT_CONFIG_UPDATED" or Options.ranksReadable(Options.data) then
-			Options.defaultPending = false
-		end
-		Follow.ensureDefault(Options.data, Chip.chosenPath())
-	end
 	if event == "PLAYER_LEVEL_UP" then
 		Chip.onLevelUp(...)
-		-- A new band reads its own DPS figures (Gear.dpsFigure), at the event's
+		-- Reaching 60 turns the DPS figures on (Gear.dpsFigure), at the event's
 		-- level: the client may not have caught up with it yet.
 		Options.refreshWeightsMessage((...))
 		-- The tooltip cache is keyed by item link alone (surfaces/ItemTooltip.lua); a
@@ -722,7 +609,6 @@ function Options.register()
 	-- The key binding toggles the Forever Sixty window as /fs does (Hub.landing's tab, else the last; spec
 	-- 2026-11-13-addon-hub 10). Its name stays FOREVERSIXTY_TOGGLE so a key the player bound keeps working.
 	FOREVERSIXTY_TOGGLE_WINDOW = function()
-		BuildDialog.data = Options.data
 		return Hub.toggle()
 	end
 
@@ -752,10 +638,6 @@ function Options.register()
 	-- The guild tab (L5.1): its button once the guild frame loads, its flyout on the first
 	-- click; it listens for the guild's snapshot! answers. Nothing on the guild frame is hooked.
 	GuildTab.data = Options.data
-	-- A build an officer pushes (L3.7 item 44): queued for the build dialog, never applied.
-	Comms.on("push", function(named, sender)
-		Options.onPush(named, sender)
-	end)
 	-- The Officer tab's models and the ready check read the shipped data; the master loot session
 	-- follows LootCouncil and gives the chip its loot lines.
 	ReadyCheck.data, GroupMembers.data, Officer.data, OfficerLoot.data = Options.data, Options.data, Options.data,
@@ -780,19 +662,11 @@ function Options.register()
 	Sources.listen("surfaces", function()
 		Options.refreshSurfaces(Options.data)
 	end)
-	BuildDialog.data = Options.data
 	Hub.data = Options.data
 	Hub.fallback = Options.showHint
-	BuildDialog.afterUse = function()
-		Options.refreshSurfaces(Options.data)
-	end
 	Chip.afterChoice = function()
 		Options.refreshSurfaces(Options.data)
 	end
-	-- The talent window's own show and hide (TalentGlow.watch's sentinel frame) draw
-	-- and clear every talent mark, the ring included.
-	TalentGlow.onShow = TalentMarks.onShow
-	TalentGlow.onHide = TalentMarks.clear
 
 	local frame = CreateFrame("Frame", "ForeverSixtyEventFrame", UIParent)
 	Theme.noteFrame("Event frame", "login")

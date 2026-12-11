@@ -42,7 +42,7 @@ describe("the Me tab", function()
 		local input = {
 			level = 60, record = RECORD, pack = CURRENT, packDays = 1, lastRaid = LAST_RAID, raidName = "Molten Core",
 			companion = true, syncedAgo = "14 min ago", sim = SIM, upgrades = {}, spec = "hunter-beast-mastery",
-			leads = {}, urgentOrder = { "guild", "officer", "builds", "gear", "me" },
+			leads = {}, urgentOrder = { "guild", "officer", "gear", "me" },
 		}
 		for key, value in pairs(extra or {}) do
 			if value == NONE then
@@ -158,25 +158,33 @@ describe("the Me tab", function()
 			return { tab = tab, label = label, lead = lead, waiting = waiting or {} }
 		end
 
-		it("puts the tabs with something waiting first in the hub's order, then the others, four at most", function()
+		it("puts the tabs with something waiting first in the hub's order, then the others in the calm order",
+			function()
 			local rows = MeTab.rightNow({
-				entry("builds", "Builds", { line = "Beast Mastery raid build", sub = "51 of 51 on plan", icon = "spec" }),
+				entry("officer", "Officer", { line = "Loot council ready", sub = "3 items priced" }),
 				entry("gear", "Gear", { line = "Gloves of Holy Might +11.2 DPS", sub = "Hands · in your bags", itemId = 867 },
 					{ { key = "bag", line = "Equip Gloves of Holy Might +11.2" } }),
-				entry("rotation", "Rotation", { line = "Garr: 74% followed", sub = "Your weakest boss on Tuesday" }),
 				entry("guild", "Guild", nil, { { key = "tonight", line = "Onyxia's Lair 20:00 · Sign up" } }),
-				entry("officer", "Officer", nil, {}),
-			}, { "guild", "officer", "builds", "gear", "me" })
-			assert.are.equal(4, #rows)
-			assert.are.same({ "guild", "gear", "rotation", "builds" }, { rows[1].tab, rows[2].tab, rows[3].tab, rows[4].tab })
+			}, { "guild", "officer", "gear", "me" })
+			assert.are.equal(3, #rows)
+			assert.are.same({ "guild", "gear", "officer" }, { rows[1].tab, rows[2].tab, rows[3].tab })
 			-- A tab without a lead shows its first waiting line; a lead is the tab's own two lines.
 			assert.are.equal("Onyxia's Lair 20:00 · Sign up", rows[1].line)
 			assert.is_nil(rows[1].sub)
 			assert.is_true(rows[1].urgent)
 			assert.are.equal(867, rows[2].itemId)
 			assert.are.equal("Hands · in your bags", rows[2].sub)
-			assert.is_false(rows[4].urgent)
-			assert.are.equal("Builds", rows[4].label)
+			assert.is_false(rows[3].urgent)
+			assert.are.equal("Officer", rows[3].label)
+		end)
+
+		it("keeps four rows at most", function()
+			local entries = {}
+			for index = 1, 6 do
+				entries[index] = entry("tab" .. index, "Tab " .. index, { line = "Line " .. index })
+			end
+			assert.are.equal(4, MeTab.MAX_NOW)
+			assert.are.equal(MeTab.MAX_NOW, #MeTab.rightNow(entries, {}))
 		end)
 
 		it("leaves out a tab with neither a lead nor anything waiting", function()
@@ -225,8 +233,7 @@ describe("the Me tab", function()
 	end)
 
 	describe("with no site activity yet (2026-11-14-me-empty.md)", function()
-		local BUILD = { name = "Beast Mastery leveling", matched = 15, allowed = 16,
-			next = { name = "Improved Aspect of the Hawk", icon = "Interface\\Icons\\Spell_Nature_RavenForm", level = 26 } }
+		local SPEC_ICON = "Interface\\Icons\\Ability_Hunter_BeastTaming"
 		local CHEST = { slot = "chest", missing = true, plan = { id = 1, name = "Enchant Chest - Greater Stats" } }
 		local BRACER = { slot = "wrist", missing = true, plan = { id = 2, name = "Enchant Bracer - Strength" } }
 		local BOOTS = { slot = "feet", missing = false, worn = "+3 Agility",
@@ -245,8 +252,8 @@ describe("the Me tab", function()
 		end
 
 		local function own(extra)
-			local found = { level = 25, maxLevel = 60, xp = 6200, xpMax = 10000, rested = 4000, build = BUILD,
-				nextBand = 30, gear = GEAR }
+			local found = { level = 25, maxLevel = 60, xp = 6200, xpMax = 10000, rested = 4000,
+				specName = "Beast Mastery", specIcon = SPEC_ICON, nextBand = 30, gear = GEAR }
 			for key, value in pairs(extra or {}) do
 				found[key] = value ~= NONE and value or nil
 			end
@@ -261,45 +268,34 @@ describe("the Me tab", function()
 			assert.is_false(MeTab.isQuiet({ sim = SIM }))
 		end)
 
-		it("at 25 with a build: experience and rested, the build on plan, the next point, the next list", function()
+		it("at 25 with a spec read: experience and rested, the spec with its icon, the next list", function()
 			local model = quiet(own())
 			assert.is_nil(model.score)
 			assert.is_nil(model.lastRaid)
 			local rows = model.standing.rows
-			assert.are.equal(4, #rows)
+			assert.are.equal(3, #rows)
 			assert.are.same({ key = "xp", label = "Experience", fill = 0.62, value = "62%", note = "Rested 40%" }, rows[1])
-			assert.are.same({ key = "build", label = "Build", value = "Beast Mastery leveling", note = "15 of 16 on plan" },
-				rows[2])
-			assert.are.equal("Improved Aspect of the Hawk", rows[3].value)
-			assert.are.equal("Level 26", rows[3].note)
-			assert.are.equal(BUILD.next.icon, rows[3].icon)
-			assert.are.same({ key = "unlock", label = "New gear list", value = "Level 30", muted = true }, rows[4])
+			assert.are.same({ key = "spec", label = "Spec", value = "Beast Mastery", icon = SPEC_ICON }, rows[2])
+			assert.are.same({ key = "unlock", label = "New gear list", value = "Level 30", muted = true }, rows[3])
 		end)
 
-		it("says Now for a point waiting, in plain text (Right now owns the gold)", function()
-			local waiting = { name = BUILD.name, matched = 15, allowed = 16, next = { name = "Spirit Bond", now = true } }
-			local row = quiet(own({ build = waiting })).standing.rows[3]
-			assert.are.equal("Now", row.note)
-			assert.is_nil(row.note:find("|c", 1, true))
-		end)
-
-		it("at 5 with no build: experience, no build followed, the first talent point, no gear", function()
-			local model = quiet(own({ level = 5, build = NONE, nextBand = 20, gear = NONE, rested = NONE }))
+		it("at 5 with no spec: experience, No spec yet, the first talent point, no gear", function()
+			local model = quiet(own({ level = 5, specName = NONE, specIcon = NONE, nextBand = 20, gear = NONE,
+				rested = NONE }))
 			local rows = model.standing.rows
 			assert.are.equal(3, #rows)
 			assert.is_nil(rows[1].note)
-			assert.are.same({ key = "build", label = "Build", value = "No build followed", muted = true }, rows[2])
+			assert.are.same({ key = "spec", label = "Spec", value = "No spec yet", muted = true }, rows[2])
 			assert.are.equal("First talent", rows[3].label)
 			assert.are.equal("Level 10", rows[3].value)
 			assert.is_nil(model.gear)
 		end)
 
-		it("at 60: no bar, the build and the professions, nothing next, and nothing to chase", function()
-			local done = { name = "Beast Mastery raid build", matched = 51, allowed = 51 }
-			local model = quiet(own({ level = 60, build = done, nextBand = NONE,
+		it("at 60: no bar, the spec and the professions, nothing next, and nothing to chase", function()
+			local model = quiet(own({ level = 60, nextBand = NONE,
 				professions = { { name = "Engineering", rank = 300 }, { name = "Skinning", rank = 285 } },
 				gear = { band = 60, best = 16, scored = 16, upgrades = {}, enchants = {} } }))
-			assert.are.same({ { key = "build", label = "Build", value = "Beast Mastery raid build", note = "51 of 51 on plan" },
+			assert.are.same({ { key = "spec", label = "Spec", value = "Beast Mastery", icon = SPEC_ICON },
 				{ key = "professions", label = "Professions", value = "Engineering 300, Skinning 285" } },
 				model.standing.rows)
 			assert.are.same({ note = "16 of 16 best in slot", rows = {}, enchants = {}, empty = "Nothing to chase at 60." },
@@ -324,20 +320,6 @@ describe("the Me tab", function()
 				assert.is_nil(setup.site)
 				assert.is_nil(setup.lastRaid)
 			end)
-
-		it("leaves the Builds lead out of Right now (Where you stand says it) unless something waits there", function()
-			local calm = { tab = "builds", label = "Builds", lead = { line = "Beast Mastery leveling" }, waiting = {} }
-			assert.are.same({}, quiet(own(), { leads = { calm } }).rightNow)
-			local waiting = { tab = "builds", label = "Builds", lead = { line = "Beast Mastery leveling" },
-				waiting = { { line = "Spend 1 point" } } }
-			local rows = quiet(own(), { leads = { waiting } }).rightNow
-			assert.are.equal(1, #rows)
-			assert.are.equal("Spend 1 point", rows[1].line)
-			waiting.waiting[1] = { line = "Spend 1 point: Spirit Bond", short = "Spend 1 point" }
-			assert.are.equal("Spend 1 point", quiet(own(), { leads = { waiting } }).rightNow[1].line)
-			assert.are.equal("Beast Mastery leveling", MeTab.model(full({ leads = { waiting } })).rightNow[1].line)
-			assert.are.equal(1, #MeTab.model(full({ leads = { calm } })).rightNow)
-		end)
 
 		it("words an enchant row short: the slot, then the enchant without its lead", function()
 			local GearEnchants = require("GearEnchants")
@@ -407,8 +389,6 @@ describe("the Me tab in the window", function()
 		helper.load("Prefs")
 		helper.load("Widgets")
 		helper.load("Export")
-		helper.load("Follow")
-		helper.load("BuildDialog")
 		helper.load("Score")
 		helper.load("MeTab")
 		package.loaded.MeFrame = nil
@@ -496,7 +476,7 @@ describe("the Me tab in the window", function()
 		assert.are.equal("Experience", parts.standing.rows[1].label:GetText())
 		assert.are.equal("62%", parts.standing.rows[1].value:GetText())
 		assert.is_true(parts.standing.rows[1].fill:IsShown())
-		assert.are.equal(L.meNoBuild, parts.standing.rows[2].value:GetText())
+		assert.are.equal(L.meSpecUnread, parts.standing.rows[2].value:GetText())
 		assert.are.equal("Engineering 155", parts.standing.rows[3].value:GetText())
 		assert.are.equal(L.meSiteApp, parts.site.line:GetText())
 		assert.is_true(parts.site.link:IsShown())

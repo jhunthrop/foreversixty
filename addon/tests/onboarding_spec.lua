@@ -50,7 +50,8 @@ describe("Set up, the pure model", function()
 		assert.is_number(_G.ForeverSixtyDB.welcomedAt)
 	end)
 
-	it("numbers three steps, each its object and the tab it opens, with nothing done yet", function()
+	it("numbers three steps, each its object and the tab it opens (none for the spec), with nothing done yet",
+		function()
 		local model = Onboarding.steps({ specs = SPECS, classToken = "HUNTER", example = EXAMPLE, gearOpen = true })
 		assert.is_nil(model.note)
 		local spec, hover, app = model.rows[1], model.rows[2], model.rows[3]
@@ -59,7 +60,8 @@ describe("Set up, the pure model", function()
 		assert.are.equal("Beast Mastery · Marksmanship · Survival", spec.sub)
 		assert.are.equal("HUNTER", spec.crest)
 		assert.is_nil(spec.icon)
-		assert.are.equal("builds", spec.tab)
+		-- The spec is the player's own talents: no Builds tab to send them to.
+		assert.is_nil(spec.tab)
 		assert.are.equal("Hover an item you wear", hover.line)
 		assert.are.equal("Slashclaw Bracers, below", hover.sub)
 		assert.are.equal(19587, hover.itemId)
@@ -71,12 +73,13 @@ describe("Set up, the pure model", function()
 		assert.are.equal(EXAMPLE, model.example)
 	end)
 
-	it("ticks a step once it is done: the build followed, a hover, the companion", function()
-		local model = Onboarding.steps({ specs = SPECS, classToken = "HUNTER", build = {}, buildName = "Beast Mastery raid",
-			specIcon = "bm", example = EXAMPLE, gearOpen = true, hovered = true, companion = true })
+	it("ticks a step once it is done: the spec read, a hover, the companion", function()
+		local model = Onboarding.steps({ specs = SPECS, classToken = "HUNTER", spec = "hunter-beast-mastery",
+			specName = "Beast Mastery", specIcon = "bm", example = EXAMPLE, gearOpen = true, hovered = true,
+			companion = true })
 		assert.are.equal("3 of 3 done", model.note)
 		assert.is_true(model.rows[1].done)
-		assert.are.equal("Beast Mastery raid", model.rows[1].sub)
+		assert.are.equal("Beast Mastery", model.rows[1].sub)
 		assert.are.equal("bm", model.rows[1].icon)
 		assert.is_nil(model.rows[1].crest)
 		assert.is_true(model.rows[2].done)
@@ -152,12 +155,9 @@ describe("Set up in the window", function()
 		helper.load("Prefs")
 		helper.load("Widgets")
 		helper.load("Export")
-		helper.load("Follow")
-		helper.load("BuildDialog")
 		helper.load("MeTab")
-		-- The Builds tab first (its load gives a fresh window), then Me into that same window.
-		package.loaded.MeFrame = nil
-		MeFrame = require("MeFrame")
+		-- Me through the helper, so the window is a fresh one, then Set up into that same window.
+		MeFrame = helper.load("MeFrame")
 		Hub = require("Hub")
 		Onboarding = helper.load("Onboarding")
 		Onboarding.register()
@@ -211,11 +211,14 @@ describe("Set up in the window", function()
 		assert.is_false(Onboarding.section.tooltip:IsShown())
 	end)
 
-	it("opens a step's tab from its gold link", function()
+	it("opens a step's tab from its gold link, and step 1 has none", function()
+		Hub.register({ id = "gear", label = "Gear", build = function() end, show = function() end })
 		Onboarding.open()
-		local row = Onboarding.section.rows[1]
+		assert.is_false(Onboarding.section.rows[1].open:IsShown())
+		local row = Onboarding.section.rows[2]
+		assert.is_true(row.open:IsShown())
 		row.open:GetScript("OnClick")(row.open)
-		assert.are.equal("builds", Hub.active)
+		assert.are.equal("gear", Hub.active)
 	end)
 
 	it("ticks step 2 after the player's own hover, never after its own picture's", function()

@@ -16,6 +16,7 @@ local ItemTooltip = ns.ItemTooltip or require("ItemTooltip")
 local SlotMarks = ns.SlotMarks or require("SlotMarks")
 local HubFrame = ns.HubFrame or require("HubFrame")
 local Hub = ns.Hub or require("Hub")
+local Gear = ns.Gear or require("Gear")
 local GearTab = ns.GearTab or require("GearTab")
 local StatWeights = ns.StatWeights or require("StatWeights")
 local GearEnchants = ns.GearEnchants or require("GearEnchants")
@@ -24,12 +25,12 @@ local HubDraw = ns.HubDraw or require("HubDraw")
 
 local GearTabView = {}
 
---- Pixel layout: the Level row and its label column and buttons, the gap to the Conditions row; the doll's
+--- Pixel layout: the Conditions row, its label column and the gap between its buttons; the doll's
 --- cells (pitch, icon, the gap to the text, the gap between the columns); the Upgrades rows; the hit-cap
 --- lines under the weights and the room above them; the Sources rows and their columns' gap; the room
 --- between sections.
 GearTabView.LAYOUT = {
-	control = 20, controlLabel = 66, band = 32, bandGap = 4, controlGap = 10, dollTop = 12,
+	control = 20, controlLabel = 66, buttonGap = 4, dollTop = 12,
 	cell = 36, cellIcon = 28, cellGap = 6, columnGap = 6, moreRow = 18, moreIcon = 16,
 	upgrade = 36, upgradeIcon = 24,
 	hitRow = 18, hitGap = 6,
@@ -237,7 +238,7 @@ local function buildUpgrades(parent, width)
 	return section
 end
 
---- The Stat weights block (StatWeights, the Rotation tab's own) with the hit-cap lines under it.
+--- The Stat weights block (StatWeights) with the hit-cap lines under it.
 local function buildWeights(parent, width)
 	local section = StatWeights.build(parent, width)
 	section.hit = {}
@@ -292,7 +293,7 @@ local function buildSources(parent, width)
 	for index, kind in ipairs(Sources.KINDS) do
 		local row = { kind = kind }
 		row.toggle = Widgets.toggle(parent, Sources.label(kind), false, function()
-			Sources.toggle(kind, GearTabView.band)
+			Sources.toggle(kind)
 		end)
 		row.toggle.frame:SetWidth(column)
 		row.count = text(parent, "muted")
@@ -336,35 +337,20 @@ end
 
 -- Build -------------------------------------------------------------------------------------------
 
---- The tab's body, once: the rule between the columns, the Level control, the doll, the right column.
+--- The tab's body, once: the rule between the columns, the Conditions control, the doll, the right column.
 function GearTabView.build(content)
 	local G = GearTabView.LAYOUT
 	local view = { content = content }
 	GearTabView.view = view
 	view.left, view.right = Hub.columns(content)
-	view.levelLabel = text(view.left, "muted", G.controlLabel)
-	view.levelLabel:SetText(L.gearLevel)
-	view.bands = {}
-	for index, band in ipairs(GearTab.BANDS) do
-		local button = Widgets.clientButton(view.left, tostring(band), function()
-			GearTabView.band = band
-			GearTabView.draw()
-		end, "tab")
-		button:SetWidth(G.band)
-		button:SetPoint("TOPLEFT", view.left, "TOPLEFT", G.controlLabel + (index - 1) * (G.band + G.bandGap), 0)
-		view.bands[index] = button
-	end
-	place(view.levelLabel, view.left, 0, (G.control - textHeight(view.levelLabel)) / 2)
-	-- The slot list's plate, from the level row down, is the Gear tab's lead plate.
-	HubPlates.mark(view.left, view.levelLabel, 0, HubPlates.LEAD)
 	view.conditionsLabel = text(view.left, "muted", G.controlLabel)
 	view.conditionsLabel:SetText(L.gearConditions)
 	view.conditions = {}
 	local x = G.controlLabel
 	for index, condition in ipairs(GearTab.CONDITIONS) do
 		local button = conditionButton(view, condition, condition == GearTab.RAID and L.gearRaidReady or L.gearBare)
-		button:SetPoint("TOPLEFT", view.left, "TOPLEFT", x, -(G.control + G.controlGap))
-		x = x + button:GetWidth() + G.bandGap
+		button:SetPoint("TOPLEFT", view.left, "TOPLEFT", x, 0)
+		x = x + button:GetWidth() + G.buttonGap
 		view.conditions[index] = button
 	end
 	view.noList = text(view.left, "muted", S.windowLeft)
@@ -375,6 +361,9 @@ function GearTabView.build(content)
 			view.cells[slot] = buildCell(view.left, slot, side[2])
 		end
 	end
+	-- The slot list's plate, from the top of the column down, is the Gear tab's lead plate (the head
+	-- cell always draws).
+	HubPlates.mark(view.left, view.cells.head.frame, 0, HubPlates.LEAD)
 	view.more = HubDraw.buildSection(view.left, S.windowLeft, { text = text }, L.gearMoreUpgrades, nil)
 	view.more.rows = {}
 	for index = 1, GearTabView.MORE_ROWS do
@@ -406,10 +395,9 @@ local function drawConditions(view, input, band, condition)
 			button:Hide()
 		end
 		view.conditionTips = nil
-		return G.control + G.dollTop
+		return 0
 	end
-	local row = G.control + G.controlGap
-	place(view.conditionsLabel, view.left, 0, row + (G.control - textHeight(view.conditionsLabel)) / 2)
+	place(view.conditionsLabel, view.left, 0, (G.control - textHeight(view.conditionsLabel)) / 2)
 	view.conditionTips = {}
 	for index, shown in ipairs(GearTab.CONDITIONS) do
 		local button = view.conditions[index]
@@ -418,7 +406,7 @@ local function drawConditions(view, input, band, condition)
 		button:Show()
 		view.conditionTips[shown] = GearTab.conditionsTip(input.data, input.spec, shown)
 	end
-	return row + G.control + G.dollTop
+	return G.control + G.dollTop
 end
 
 local function drawDoll(view, doll, top)
@@ -580,7 +568,7 @@ local function drawSources(section, parent, width, y, sources)
 		return y
 	end
 	-- The switches stay shown across a redraw: the one clicked is under the cursor (2.0.51's lesson).
-	-- Nothing to say at All sources; the leveling default's own words carry its off kinds.
+	-- Nothing to say at All sources.
 	y = HubDraw.drawSection(section, parent, width, y, not sources.state.all and sources.words or nil, fit,
 		textHeight) + G.under
 	local column = (width - G.sourceGap) / 2
@@ -596,7 +584,7 @@ local function drawSources(section, parent, width, y, sources)
 	end
 	y = y + half * G.sourceRow + G.under
 	local x = 0
-	local off = not sources.state.levelingDefault and sources.off or nil
+	local off = sources.off
 	if off ~= nil then
 		section.off:SetText(off .. (sources.choice.showDefault and L.dialogSeparator or ""))
 		place(section.off, parent, 0, y + 2)
@@ -611,17 +599,8 @@ local function drawSources(section, parent, width, y, sources)
 	return y
 end
 
-local function drawBands(view, input, band)
-	for index, button in ipairs(view.bands) do
-		local shown = GearTab.BANDS[index]
-		Widgets.setSelected(button, shown == band)
-		Widgets.resetButtonLabel(button, tostring(shown))
-	end
-	return input
-end
-
---- Draw the tab now from what the client says (GearTab.read), at the band picked (the character's own
---- by default). The body's height, or nil before the tab is built.
+--- Draw the tab now from what the client says (GearTab.read), at the level 60 band (GearTab.ownBand).
+--- The body's height, or nil before the tab is built.
 function GearTabView.draw()
 	local view = GearTabView.view
 	if view == nil then
@@ -629,9 +608,7 @@ function GearTabView.draw()
 	end
 	local G = GearTabView.LAYOUT
 	local input = GearTab.read(Hub.data or ns.Data)
-	local band = GearTabView.band or GearTab.ownBand(input) or GearTab.BANDS[1]
-	GearTabView.band = band
-	drawBands(view, input, band)
+	local band = GearTab.ownBand(input) or Gear.BIS_LEVEL
 	local condition = GearTab.conditionAt(input, band, GearTabView.condition)
 	local dollTop = drawConditions(view, input, band, condition)
 	local shown = GearTab.withCondition(input, band, condition)
@@ -642,7 +619,7 @@ function GearTabView.draw()
 	local left = drawMore(view, upgrades.rest, doll.unit, drawDoll(view, doll, dollTop))
 	local width = S.windowRight
 	local y = drawUpgrades(view.upgrades, view.right, width, 0, upgrades, doll)
-	y = drawWeights(view.weights, view.right, width, y + G.sectionGap, StatWeights.model(input.current, band),
+	y = drawWeights(view.weights, view.right, width, y + G.sectionGap, StatWeights.model(input.current),
 		GearTab.hitCap(input.data, input.spec, band, input.faction, condition))
 	y = drawSources(view.sources, view.right, width, y + G.sectionGap, GearTabView.sourcesModel)
 	local body = math.max(left, y)
@@ -668,7 +645,6 @@ end
 
 function GearTabView.show(options)
 	GearTabView.shown = true
-	GearTabView.band = nil
 	GearTabView.condition = nil
 	Hub.setHints(nil, L.gearShiftLink)
 	GearTabView.draw()

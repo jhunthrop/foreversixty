@@ -34,7 +34,6 @@ local Prefs = ns.Prefs or require("Prefs")
 local Compat = ns.Compat or require("Compat")
 local Talents = ns.Talents or require("Talents")
 local Export = ns.Export or require("Export")
-local Follow = ns.Follow or require("Follow")
 local Context = ns.Context or require("Context")
 local Gear = ns.Gear or require("Gear")
 local ItemTooltip = ns.ItemTooltip or require("ItemTooltip")
@@ -190,10 +189,9 @@ local function readClient(data)
 	local spec = classSlug ~= nil and Context.currentSpec(data, classSlug, ranks) or nil
 	local bagLinks = Gear.bagLinks()
 	local upgrades = {}
-	local build = Follow.build
-	if build ~= nil then
+	if spec ~= nil then
 		upgrades = Chip.scoredUpgrades(data, spec, Gear.dpsFigure(data, spec, level), ForeverSixtyInbox,
-			Export.characterKey(), build, ranks, bagLinks, base.equipped, level)
+			Export.characterKey(), bagLinks, base.equipped, level)
 	end
 	return { base = base, upgrades = upgrades, bagLinks = bagLinks }
 end

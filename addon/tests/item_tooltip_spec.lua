@@ -14,9 +14,14 @@ local L = require("Locale")
 local WORN_LINK = "|cff1eff00|Hitem:50::::::::20:::::|h[Chausses of Westfall]|h|r"
 local ARROW = Theme.arrowMarkup()
 
--- The shipped Arms band-20 figures. The nightly owns them, so a test builds
--- its expected values from these and never quotes the numbers themselves.
-local ARMS_BAND20 = require("Data").dpsPerPoint["warrior-arms"][20]
+-- The shipped Arms figure (level 60) under the shipped Arms weights. The nightly owns them, so a
+-- test builds its expected values from these and never quotes the numbers themselves. The figure
+-- is copied without `hands`: the two-hand gap is not what these tests price.
+local SHIPPED_ARMS = Gear.dpsFigure(require("Data"), "warrior-arms", 60)
+local ARMS_FIGURE = { reference = SHIPPED_ARMS.reference, dps = SHIPPED_ARMS.dps,
+	weaponDps = SHIPPED_ARMS.weaponDps, healing = false }
+local ARMS_DATA = { weights = { ["warrior-arms"] = require("Data").weights["warrior-arms"] },
+	dpsPerPoint = { ["warrior-arms"] = ARMS_FIGURE } }
 
 -- The Downgrade line a hovered item `delta` DPS below the worn item reads.
 local function downLine(delta)
@@ -265,8 +270,6 @@ describe("ItemTooltip.attributionText", function()
 			ItemTooltip.attributionText("Arms", nil))
 		assert.are.equal(string.format(L.tooltipAttrSim, "Arms"),
 			ItemTooltip.attributionText("Arms", "sim"))
-		assert.are.equal(string.format(L.tooltipAttrBuild, "Arms"),
-			ItemTooltip.attributionText("Arms", "build"))
 		assert.are.equal(L.addonName, ItemTooltip.attributionText(nil, "sim"))
 		assert.are.equal("8a8a8a", Theme.HEX.tooltipDim)
 	end)
@@ -362,50 +365,33 @@ describe("Gear.currentWeights", function()
 	end)
 end)
 
--- L3.6 ruling 1: DPS per point is read per band (contract 1's dpsPerPoint[spec][band]),
--- by the chip's band rule (Gear.bandFor), band 20 below level 20; the spec-level
--- figure only when no band entry is there; a sim's own dps_per_point over both.
-describe("the band's DPS figures", function()
-	local BANDED = {
+-- L3.6 ruling 1, raid first: DPS per point is the spec's one level-60 figure (contract 1's
+-- dpsPerPoint[spec]); a character below level 60 has none and counts in score; a sim's own
+-- dps_per_point wins over it.
+describe("the spec's DPS figure", function()
+	local FIGURES = {
 		weights = { ["warrior-arms"] = { attack_power = 1, strength = 2 } },
 		dpsPerPoint = {
-			["warrior-arms"] = { reference = "attack_power", dps = 0.2, healing = false, weaponDps = 3,
-				[20] = { reference = "attack_power", dps = 0.04, weaponDps = 0.6 },
-				[30] = { reference = "attack_power", dps = 0.08, weaponDps = 1.2 },
-			},
-			["warrior-fury"] = { reference = "attack_power", dps = 0.25, healing = false, weaponDps = 2,
-				[30] = { reference = "attack_power", dps = 0.07, weaponDps = 0.6 },
-			},
+			["warrior-arms"] = { reference = "attack_power", dps = 0.04, healing = false, weaponDps = 0.6 },
 		},
 	}
-	BANDED.weights["warrior-fury"] = BANDED.weights["warrior-arms"]
 
-	it("reads the band at the character's level by the chip's band rule", function()
-		assert.are.equal(0.04, Gear.dpsFigure(BANDED, "warrior-arms", 25).dps)
-		assert.are.equal(0.04, Gear.dpsFigure(BANDED, "warrior-arms", 20).dps)
-		assert.are.equal(0.08, Gear.dpsFigure(BANDED, "warrior-arms", 30).dps)
-		-- Gear.bandFor rounds down to the highest band at or below the level.
-		assert.are.equal(0.08, Gear.dpsFigure(BANDED, "warrior-arms", 47).dps)
-		assert.are.equal(0.08, Gear.dpsFigure(BANDED, "warrior-arms", 60).dps)
+	it("reads the spec's one figure from level 60 up", function()
+		assert.are.equal(0.04, Gear.dpsFigure(FIGURES, "warrior-arms", 60).dps)
+		assert.are.equal(0.6, Gear.dpsFigure(FIGURES, "warrior-arms", 60).weaponDps)
 	end)
 
-	it("reads band 20 below level 20, never the spec-level figure", function()
-		for _, level in ipairs({ 1, 12, 19 }) do
-			assert.are.equal(0.04, Gear.dpsFigure(BANDED, "warrior-arms", level).dps)
+	-- L3.7 item 8: the figure is the level-60 raid character's; a leveler has none, never that one.
+	it("answers nil below level 60, and for a spec with no entry", function()
+		for _, level in ipairs({ 1, 12, 25, 59 }) do
+			assert.is_nil(Gear.dpsFigure(FIGURES, "warrior-arms", level), level)
 		end
-	end)
-
-	-- L3.7 item 8: the spec-level figure is the level-60 raid character's; a leveler whose
-	-- bands do not reach down to it has no figure, never that one.
-	it("answers nil for a leveler with no band, never the spec-level figure", function()
-		assert.is_nil(Gear.dpsFigure(BANDED, "warrior-fury", 25))
-		assert.are.equal(0.07, Gear.dpsFigure(BANDED, "warrior-fury", 35).dps)
 		assert.is_nil(Gear.dpsFigure(WEIGHTS_DATA, "warrior-arms", 25))
-		assert.is_nil(Gear.dpsFigure(WEIGHTS_DATA, "warrior-arms", 59))
-		assert.is_nil(Gear.dpsFigure(BANDED, "warrior-protection", 25))
-		local current = Gear.currentWeights(BANDED, "warrior-fury", nil, KEY, 25)
+		assert.is_nil(Gear.dpsFigure(FIGURES, "warrior-protection", 60))
+		local current = Gear.currentWeights(FIGURES, "warrior-arms", nil, KEY, 25)
 		assert.is_nil(current.dpsPerPoint)
 		assert.is_nil(current.weapon)
+		assert.is_nil(current.weaponDps)
 	end)
 
 	it("keeps the spec-level figure at the cap, and with no level to judge by", function()
@@ -415,44 +401,43 @@ describe("the band's DPS figures", function()
 
 	-- Forever's druid deep dive (Blizzard, 2026-09-30): a form swings at the equipped
 	-- weapon's DPS, and Shred, Claw and Ravage use that swing, so a cat prices a
-	-- weapon's DPS by its band's measured term like any melee.
+	-- weapon's DPS by its measured term like any melee.
 	it("prices a feral druid's weapon DPS on the main hand", function()
 		local CAT = {
 			weights = { ["druid-feral"] = { attack_power = 1, agility = 2 } },
-			dpsPerPoint = { ["druid-feral"] = { reference = "attack_power", dps = 0.2, healing = false,
-				weaponDps = 2.3, [20] = { reference = "attack_power", dps = 0.07, weaponDps = 0.8 } } },
+			dpsPerPoint = { ["druid-feral"] = { reference = "attack_power", dps = 0.07, healing = false,
+				weaponDps = 0.8 } },
 		}
-		local current = Gear.currentWeights(CAT, "druid-feral", nil, KEY, 25)
+		local current = Gear.currentWeights(CAT, "druid-feral", nil, KEY, 60)
 		assert.are.equal("main_hand", current.weapon.slot)
 		assert.is_true(math.abs(Progress.itemScore({ weapon_dps = 10 }, current.weights, "main_hand",
 			current.weapon) * current.dpsPerPoint - 10 * 0.8) < 1e-9)
 	end)
 
-	it("hands the tooltip the band's DPS per point and its measured weapon term", function()
-		local current = Gear.currentWeights(BANDED, "warrior-arms", nil, KEY, 25)
+	it("hands the tooltip the figure's DPS per point and its measured weapon term", function()
+		local current = Gear.currentWeights(FIGURES, "warrior-arms", nil, KEY, 60)
 		assert.are.equal(0.04, current.dpsPerPoint)
 		assert.are.equal(0.6, current.weaponDps)
 		assert.are.equal("main_hand", current.weapon.slot)
 		-- In reference-stat points, so that x DPS per point it is weaponDps a weapon DPS.
 		assert.is_true(math.abs(current.weapon.weight * current.dpsPerPoint - 0.6) < 1e-12)
-		assert.are.equal(0.08, Gear.currentWeights(BANDED, "warrior-arms", nil, KEY, 31).dpsPerPoint)
-		assert.are.equal(0.04, Gear.currentWeights(BANDED, "warrior-arms", nil, KEY, 9).dpsPerPoint)
+		assert.is_nil(current.measuredBand)
 	end)
 
-	it("lets a sim's own DPS per point win over the band and the spec figure", function()
-		local current = Gear.currentWeights(BANDED, "warrior-arms", inbox({
+	it("lets a sim's own DPS per point win over the spec figure", function()
+		local current = Gear.currentWeights(FIGURES, "warrior-arms", inbox({
 			type = "weights", character = KEY, spec = "warrior-arms",
 			weights = { { stat = "attack_power", weight = 1 } }, dps_per_point = 0.5,
-		}), KEY, 25)
+		}), KEY, 60)
 		assert.are.equal(0.5, current.dpsPerPoint)
 		assert.are.equal("sim", current.tag)
-		-- The weapon term stays the band's measured one: +1 weapon DPS is still 0.6 DPS.
+		-- The weapon term stays the measured one: +1 weapon DPS is still 0.6 DPS.
 		assert.is_true(math.abs(current.weapon.weight * 0.5 - 0.6) < 1e-12)
-		-- A sim that names no DPS per point counts in score: the band's own ratio.
-		local score = Gear.currentWeights(BANDED, "warrior-arms", inbox({
+		-- A sim that names no DPS per point counts in score: the figure's own ratio.
+		local score = Gear.currentWeights(FIGURES, "warrior-arms", inbox({
 			type = "weights", character = KEY, spec = "warrior-arms",
 			weights = { { stat = "attack_power", weight = 1 } },
-		}), KEY, 25)
+		}), KEY, 60)
 		assert.is_nil(score.dpsPerPoint)
 		assert.is_true(math.abs(score.weapon.weight - 0.6 / 0.04) < 1e-12)
 	end)
@@ -475,31 +460,31 @@ describe("the band's DPS figures", function()
 		local Data = require("Data")
 
 		it("measures a ranged-attack-power hunter's weapon term on the ranged slot, never the melee weapon", function()
-			local current = Gear.currentWeights(Data, "hunter-marksmanship", nil, KEY, 25)
-			local band = Data.dpsPerPoint["hunter-marksmanship"][20]
-			assert.are.equal(band.dps, current.dpsPerPoint)
+			local current = Gear.currentWeights(Data, "hunter-marksmanship", nil, KEY, 60)
+			local figure = Data.dpsPerPoint["hunter-marksmanship"]
+			assert.are.equal(figure.dps, current.dpsPerPoint)
 			assert.are.equal("ranged", current.weapon.slot)
 			local bow = { weapon_dps = 10 }
 			assert.is_true(math.abs(Progress.itemScore(bow, current.weights, "ranged", current.weapon)
-				* current.dpsPerPoint - 10 * band.weaponDps) < 1e-9)
+				* current.dpsPerPoint - 10 * figure.weaponDps) < 1e-9)
 			assert.are.equal(0, Progress.itemScore(bow, current.weights, "main_hand", current.weapon))
 		end)
 
 		it("ignores a caster's and a healer's weapon DPS", function()
 			for _, spec in ipairs({ "mage-frost", "priest-holy" }) do
-				assert.is_nil(Gear.currentWeights(Data, spec, nil, KEY, 25).weapon, spec)
+				assert.is_nil(Gear.currentWeights(Data, spec, nil, KEY, 60).weapon, spec)
 			end
 		end)
 
-		-- The figures themselves are the nightly's; the test holds the band rule.
-		it("reads Arms at 12 and 21 as band 20's measured figures, and at 60 as band 60's", function()
-			local bands = Data.dpsPerPoint["warrior-arms"]
-			local current = Gear.currentWeights(Data, "warrior-arms", nil, KEY, 21)
-			assert.is_true(bands[20].dps > 0 and bands[20].weaponDps > 0)
-			assert.are.equal(bands[20].dps, current.dpsPerPoint)
-			assert.are.equal(bands[20].weaponDps, current.weaponDps)
-			assert.are.equal(bands[20].dps, Gear.currentWeights(Data, "warrior-arms", nil, KEY, 12).dpsPerPoint)
-			assert.are.equal(bands[60].dps, Gear.currentWeights(Data, "warrior-arms", nil, KEY, 60).dpsPerPoint)
+		-- The figures themselves are the nightly's; the test holds the level rule.
+		it("reads Arms at 60 as the spec's measured figure, and at 12 and 21 as none", function()
+			local figure = Data.dpsPerPoint["warrior-arms"]
+			local current = Gear.currentWeights(Data, "warrior-arms", nil, KEY, 60)
+			assert.is_true(figure.dps > 0 and figure.weaponDps > 0)
+			assert.are.equal(figure.dps, current.dpsPerPoint)
+			assert.are.equal(figure.weaponDps, current.weaponDps)
+			assert.is_nil(Gear.currentWeights(Data, "warrior-arms", nil, KEY, 21).dpsPerPoint)
+			assert.is_nil(Gear.currentWeights(Data, "warrior-arms", nil, KEY, 12).dpsPerPoint)
 		end)
 	end)
 end)
@@ -510,7 +495,7 @@ describe("ItemTooltip.section", function()
 		weights = { ["warrior-arms"] = { attack_power = 1, strength = 2 } },
 		dpsPerPoint = { ["warrior-arms"] = { reference = "attack_power", dps = 0.5, healing = false } },
 		bis = { ["warrior-arms"] = {
-			[20] = { alliance = {
+			[60] = { alliance = {
 				chest = "100|D|The Deadmines: Defias Overseer|0.14|101|Q|A Quest|102|V|Some Vendor",
 				finger1 = "400|Q|Ring Quest",
 				finger2 = "400|Q|Ring Quest",
@@ -518,7 +503,6 @@ describe("ItemTooltip.section", function()
 				main_hand = "500|D|Shadowfang Keep: Sever||501|D|Wailing Caverns: Verdan the Everliving"
 					.. "|502|D|Shadowfang Keep: Son of Arugal",
 			} },
-			[30] = { alliance = { chest = "200|D|Scarlet Monastery: Herod|0.2" } },
 		} },
 	}
 	local NAMES = { [100] = "Defias Overseer Chest", [101] = "Quest Chest", [200] = "Herod's Chest",
@@ -530,7 +514,7 @@ describe("ItemTooltip.section", function()
 	-- A key set to false in `overrides` stands for "the client gave nothing".
 	local function ctx(overrides)
 		local base = {
-			data = DATA, classToken = "WARRIOR", level = 20, spec = "warrior-arms", faction = "alliance",
+			data = DATA, classToken = "WARRIOR", level = 60, spec = "warrior-arms", faction = "alliance",
 			current = Gear.currentWeights(DATA, "warrior-arms", nil, KEY),
 			equipped = { chest = { itemId = 50, link = WORN_LINK, stats = { strength = 4 } } },
 			nameOf = function(id) return NAMES[id] end,
@@ -628,65 +612,55 @@ describe("ItemTooltip.section", function()
 		assert.is_true(pending[100])
 	end)
 
-	it("reads a later band's pick as any other item now: no plan line", function()
+	it("reads an item the band names nowhere as any other item: no plan line", function()
 		local lines = texts(ItemTooltip.section(ctx({ item = { itemId = 200, link = "item:200",
 			equipLocation = "INVTYPE_CHEST", itemClass = 4, itemSubClass = 3, stats = { strength = 10 } } })))
 		assert.are.same({ upLine(6), BETTER_100 }, lines)
 		assert.is_nil(L.tooltipPlanned)
 	end)
 
-	-- Case 8: the band's pick, an upgrade: its gain, then gold under it.
-	it("says Best for the band, in gold, under the band's pick", function()
+	-- Case 8: the band's pick, an upgrade: its gain, then gold under it, with no span (one band).
+	it("says Best at level 60, in gold, under the band's pick", function()
 		local lines = ItemTooltip.section(ctx({ item = { itemId = 100, link = "item:100",
 			equipLocation = "INVTYPE_CHEST", itemClass = 4, itemSubClass = 3, stats = { strength = 20 } } }))
-		assert.are.same({ upLine(16), ItemTooltip.bestText(20, 30) }, texts(lines))
-		assert.are.equal("Best for 20 to 29", texts(lines)[2])
+		assert.are.same({ upLine(16), ItemTooltip.bestText(60, nil) }, texts(lines))
+		assert.are.equal("Best at level 60", texts(lines)[2])
 		assert.are.equal("clientGold", lines[2].color)
 		assert.are.equal("ffd100", Theme.HEX.clientGold)
 		assert.are.same({ "breakdown", "alternatives", "attribution" }, shiftKinds(lines))
 		assert.are.equal("Quest Chest", find(lines, "alternatives").entries[1].name)
 	end)
 
-	it("says Best for the band alone, in gold, for the band's pick that gains under the floor", function()
+	it("says Best at level 60 alone, in gold, for the band's pick that gains under the floor", function()
 		local lines = ItemTooltip.section(ctx({ item = { itemId = 100, link = "item:100",
 			equipLocation = "INVTYPE_CHEST", itemClass = 4, itemSubClass = 3, stats = { strength = 4.5 } } }))
-		assert.are.same({ ItemTooltip.bestText(20, 30) }, texts(lines))
+		assert.are.same({ ItemTooltip.bestText(60, nil) }, texts(lines))
 		assert.are.equal("clientGold", lines[1].color)
 		-- Its size waits under Shift with the breakdown.
 		assert.are.equal("figure", shifted(lines)[1].kind)
 	end)
 
-	it("says Best at the level, with no span, in the top band", function()
-		local lines = texts(ItemTooltip.section(ctx({ level = 35, item = { itemId = 200, link = "item:200",
-			equipLocation = "INVTYPE_CHEST", itemClass = 4, itemSubClass = 3, stats = { strength = 10 } } })))
-		assert.are.same({ upLine(6), ItemTooltip.bestText(30, nil) }, lines)
-		assert.are.equal("Best at level 30", lines[2])
-	end)
-
 	-- Case 10: an upgrade the character cannot wear until a level.
 	it("names the level for an upgrade the character cannot wear yet", function()
-		local lines = texts(ItemTooltip.section(ctx({ faction = false, item = { itemId = 900, link = "item:900",
-			equipLocation = "INVTYPE_CHEST", itemClass = 4, itemSubClass = 3, stats = { strength = 10 },
+		local lines = texts(ItemTooltip.section(ctx({ level = 20, faction = false, item = { itemId = 900,
+			link = "item:900", equipLocation = "INVTYPE_CHEST", itemClass = 4, itemSubClass = 3, stats = { strength = 10 },
 			requiredLevel = 27 } })))
 		assert.are.same({ ARROW .. string.format(L.tooltipUpgradeAt, ItemTooltip.figure(6, "dps"), 27) }, lines)
 	end)
 
 	describe("a worn item", function()
-		local AT_30 = string.format(L.tooltipAtBandName, 30, "Herod's Chest")
-		local AT_30_SOURCE = "Scarlet Monastery · Herod · 20% drop"
 		local WORN = { itemId = 50, link = WORN_LINK, equipLocation = "INVTYPE_CHEST", itemClass = 4,
 			itemSubClass = 3, stats = { strength = 4 } }
 
-		-- Case 16: the band's pick as the next upgrade, then the next band's pick with its level (owner,
-		-- 2026-11-13); the upgrade's source and the At pick's own under Shift.
-		it("leads with the next upgrade in white, the next band's pick under it, the details under Shift", function()
+		-- Case 16: the band's pick as the next upgrade; with no later band, its source under it.
+		it("leads with the next upgrade in white, its source under it, the details under Shift", function()
 			local lines, target, _, head = ItemTooltip.section(ctx({ item = WORN }))
 			assert.is_true(head.equipped)
-			assert.are.same({ ItemTooltip.nextLine("Defias Overseer Chest", 16, "dps"), AT_30 }, texts(lines))
+			assert.are.same({ ItemTooltip.nextLine("Defias Overseer Chest", 16, "dps"), NEXT_SOURCE }, texts(lines))
 			assert.are.equal("tooltipBody", lines[1].color)
-			assert.are.equal("at", lines[2].kind)
-			assert.are.same({ "breakdown", "source", "source", "alternatives", "attribution" }, shiftKinds(lines))
-			assert.are.equal(NEXT_SOURCE, find(lines, "source").text)
+			assert.are.equal("source", lines[2].kind)
+			assert.is_nil(find(lines, "at"))
+			assert.are.same({ "breakdown", "alternatives", "attribution" }, shiftKinds(lines))
 			assert.are.equal(100, target.itemId)
 		end)
 
@@ -707,14 +681,14 @@ describe("ItemTooltip.section", function()
 		end)
 
 		-- tip2-chest.jpg: Abomination Bones against Mutant Scale Breastplate under the shipped
-		-- Arms weights: well under the 1.0 floor. Case 19 in the top band.
-		it("names the band's pick the worn chest is as good as, in the top band: the live chest", function()
+		-- Arms weights and a small DPS per point: well under the 1.0 floor. Case 19.
+		it("names the band's pick the worn chest is as good as: the live chest", function()
 			local Data = require("Data")
 			local live = {
 				classes = DATA.classes,
 				weights = { ["warrior-arms"] = Data.weights["warrior-arms"] },
-				dpsPerPoint = { ["warrior-arms"] = Data.dpsPerPoint["warrior-arms"] },
-				bis = { ["warrior-arms"] = { [20] = { alliance = {
+				dpsPerPoint = { ["warrior-arms"] = { reference = "attack_power", dps = 0.047, healing = false } },
+				bis = { ["warrior-arms"] = { [60] = { alliance = {
 					chest = "6627|D|Wailing Caverns: Mutanus the Devourer|0.33|101|Q|A Quest",
 				} } } },
 			}
@@ -727,7 +701,7 @@ describe("ItemTooltip.section", function()
 				item = { itemId = 51, link = bones.link, equipLocation = "INVTYPE_CHEST", itemClass = 4,
 					itemSubClass = 3, stats = bones.stats },
 			}))
-			assert.are.same({ "As good as the level 20 pick: Mutant Scale Breastplate" }, texts(lines))
+			assert.are.same({ "As good as the level 60 pick: Mutant Scale Breastplate" }, texts(lines))
 			assert.are.equal("tooltipBody", lines[1].color)
 			assert.are.equal(6627, lines[1].itemId)
 			-- The pick's small gain under Shift, then its source.
@@ -735,38 +709,36 @@ describe("ItemTooltip.section", function()
 			assert.is_nil(target)
 		end)
 
-		-- Case 19 below the top band.
-		it("names the band's pick as As good as when its gain cannot be computed, then the next rung", function()
+		-- Case 19 with no figure: the band names nothing after 60, so no At line.
+		it("names the band's pick as As good as when its gain cannot be computed, its source under Shift", function()
 			local lines = ItemTooltip.section(ctx({ item = WORN, statsOf = function() return nil end }))
-			assert.are.same({ ItemTooltip.holdText(20, 30, "Defias Overseer Chest", nil), AT_30 }, texts(lines))
-			assert.are.equal("As good as the 20 to 29 pick: Defias Overseer Chest", texts(lines)[1])
-			assert.are.equal("at", lines[2].kind)
-			assert.are.equal("muted", lines[2].color)
-			assert.are.same({ NEXT_SOURCE, AT_30_SOURCE, ATTRIBUTION }, shiftTexts(lines))
+			assert.are.same({ ItemTooltip.holdText(60, nil, "Defias Overseer Chest", nil) }, texts(lines))
+			assert.are.equal("As good as the level 60 pick: Defias Overseer Chest", texts(lines)[1])
+			assert.is_nil(find(lines, "at"))
+			assert.are.same({ NEXT_SOURCE, ATTRIBUTION }, shiftTexts(lines))
 		end)
 
 		-- Case 18.
-		it("says Best for the band, gold, then the next rung's pick when it is the band's pick", function()
+		it("says Best at level 60, gold, alone when it is the band's pick", function()
 			local lines, target = ItemTooltip.section(ctx({
 				equipped = { chest = { itemId = 100, link = "item:100:worn", stats = { strength = 20 } } },
 				item = { itemId = 100, link = "item:100:worn", equipLocation = "INVTYPE_CHEST", itemClass = 4,
 					itemSubClass = 3, stats = { strength = 20 } },
 			}))
-			assert.are.same({ ItemTooltip.bestText(20, 30), AT_30 }, texts(lines))
+			assert.are.same({ ItemTooltip.bestText(60, nil) }, texts(lines))
 			assert.are.equal("clientGold", lines[1].color)
-			assert.are.equal("muted", lines[2].color)
-			assert.are.same({ AT_30_SOURCE, ATTRIBUTION }, shiftTexts(lines))
+			assert.are.same({ ATTRIBUTION }, shiftTexts(lines))
 			assert.is_nil(target)
 		end)
 
-		it("says No upgrade until the next rung when the pick is worn in the item's other slot", function()
+		it("says No upgrade for this slot when the pick is worn in the item's other slot", function()
 			local ring = { itemId = 61, link = "|Hitem:61|h[Strong Ring]|h", stats = { strength = 8 } }
 			local lines = texts(ItemTooltip.section(ctx({
 				equipped = { finger1 = ring, finger2 = { itemId = 400, link = "item:400", stats = {} } },
 				item = { itemId = 61, link = ring.link, equipLocation = "INVTYPE_FINGER", itemClass = 4,
 					itemSubClass = 0, stats = { strength = 8 } },
 			})))
-			assert.are.same({ string.format(L.tooltipNoUpgradeUntil, 30) }, lines)
+			assert.are.same({ L.tooltipNoUpgradeSlot }, lines)
 		end)
 
 		it("scores a second copy with a different link as an item not worn", function()
@@ -778,43 +750,13 @@ describe("ItemTooltip.section", function()
 		end)
 	end)
 
-	describe("round 4: the At line's gain, the top band, missing picks, alternatives with their gains", function()
+	describe("round 4: missing picks, alternatives with their gains", function()
 		local worn = { itemId = 50, link = WORN_LINK, equipLocation = "INVTYPE_CHEST", itemClass = 4,
 			itemSubClass = 3, stats = { strength = 4 } }
 
-		it("keeps the next rung's gain under Shift, or none under the floor", function()
-			local worn100 = { itemId = 100, link = "item:100:w", stats = { strength = 20 } }
-			local hovered = { itemId = 100, link = "item:100:w", equipLocation = "INVTYPE_CHEST", itemClass = 4,
-				itemSubClass = 3, stats = { strength = 20 } }
-			local function sectionOf(stats200)
-				return ItemTooltip.section(ctx({ equipped = { chest = worn100 }, item = hovered,
-					statsOf = function(id) return id == 200 and stats200 or nil end }))
-			end
-			-- (30 - 20) x 2 x 0.5 = 10.0 DPS.
-			local lines = sectionOf({ strength = 30 })
-			assert.are.equal(10, find(lines, "at").gain)
-			assert.is_nil(find(lines, "at").text:find("10.0", 1, true))
-			assert.are.same({ "source", "figure", "attribution" }, shiftKinds(lines))
-			assert.are.equal(ItemTooltip.figure(10, "dps"), shifted(lines)[2].text)
-			assert.is_nil(find(sectionOf({ strength = 20.5 }), "at").gain)
-			assert.is_nil(find(sectionOf(nil), "at").gain)
-		end)
-
-		it("names the top band's pick alone, by its level, with no At line", function()
-			local lines = texts(ItemTooltip.section(ctx({ level = 35, item = worn,
-				statsOf = function() return nil end })))
-			assert.are.same({ "As good as the level 30 pick: Herod's Chest" }, lines)
-		end)
-
-		it("leaves the At line out when the next rung's pick cannot be shown", function()
-			local lines = texts(ItemTooltip.section(ctx({ item = worn, statsOf = function() return nil end,
-				isMissing = function(id) return id == 200 end })))
-			assert.are.same({ ItemTooltip.holdText(20, 30, "Defias Overseer Chest", nil) }, lines)
-		end)
-
-		it("says No upgrade until the next rung when the band's pick and its alternatives cannot be shown", function()
+		it("says No upgrade for this slot when the band's pick and its alternatives cannot be shown", function()
 			local lines = texts(ItemTooltip.section(ctx({ item = worn, isMissing = function() return true end })))
-			assert.are.same({ string.format(L.tooltipNoUpgradeUntil, 30) }, lines)
+			assert.are.same({ L.tooltipNoUpgradeSlot }, lines)
 			assert.is_nil(L.tooltipBestKnown)
 		end)
 
@@ -1032,7 +974,7 @@ describe("ItemTooltip.section", function()
 	end)
 
 	-- Case 14.
-	it("says Not for your build for gear no weights score and no pick names", function()
+	it("says Not for your spec for gear no weights score and no pick names", function()
 		local lines = ItemTooltip.section(ctx({ item = { itemId = 90, link = "item:90", equipLocation = "INVTYPE_NECK",
 			itemClass = 4, itemSubClass = 0, stats = { spirit = 4 } } }))
 		assert.are.same({ L.tooltipNotForBuild }, texts(lines))
@@ -1132,8 +1074,7 @@ describe("ItemTooltip.section", function()
 			assert.is_nil(find(wornWith(nil), "enchant"))
 			local noted = wornWith(true)
 			assert.are.equal(ItemTooltip.nextLine("Defias Overseer Chest", 16, "dps"), noted[1].text)
-			assert.are.same({ "breakdown", "source", "source", "alternatives", "enchant", "attribution" },
-				shiftKinds(noted))
+			assert.are.same({ "breakdown", "alternatives", "enchant", "attribution" }, shiftKinds(noted))
 			assert.are.equal(L.tooltipEnchantNote, find(noted, "enchant").text)
 		end)
 	end)
@@ -1163,7 +1104,7 @@ describe("ItemTooltip.section", function()
 
 		it("names that alternative as the band's pick the worn weapon is as good as", function()
 			local lines = texts(ItemTooltip.section(worn2H({ statsOf = function() return { strength = 20 } end })))
-			assert.are.same({ ItemTooltip.holdText(20, 30, "Living Root", 0) }, lines)
+			assert.are.same({ ItemTooltip.holdText(60, nil, "Living Root", 0) }, lines)
 		end)
 
 		it("learns an item is missing from the client's failed answer", function()
@@ -1179,18 +1120,16 @@ describe("ItemTooltip.section", function()
 		local COLD = {
 			classes = DATA.classes,
 			weights = { ["warrior-arms"] = { attack_power = 1, strength = 2 } },
-			dpsPerPoint = { ["warrior-arms"] = { reference = "attack_power", dps = 0.2, healing = false, weaponDps = 3,
-				[20] = { reference = "attack_power", dps = 0.5, weaponDps = 2 } } },
+			dpsPerPoint = { ["warrior-arms"] = { reference = "attack_power", dps = 0.5, healing = false, weaponDps = 2 } },
 			bis = { ["warrior-arms"] = {
-				[20] = { alliance = { main_hand = "600|D|Shadowfang Keep: Arugal|0.1|601|Q|A Quest" } },
-				[30] = { alliance = { main_hand = "610|D|Scarlet Monastery: Herod|0.2" } },
+				[60] = { alliance = { main_hand = "600|D|Shadowfang Keep: Arugal|0.1|601|Q|A Quest" } },
 			} },
-			bisNames = { [600] = "Arugal's Axe", [601] = "Quest Blade", [610] = "Herod's Axe" },
-			bisDps = { [600] = 30, [601] = 25, [610] = 40 },
+			bisNames = { [600] = "Arugal's Axe", [601] = "Quest Blade" },
+			bisDps = { [600] = 30, [601] = 25 },
 		}
 		local function cold(worn, overrides)
 			local base = {
-				data = COLD, current = Gear.currentWeights(COLD, "warrior-arms", nil, KEY, 20),
+				data = COLD, current = Gear.currentWeights(COLD, "warrior-arms", nil, KEY, 60),
 				equipped = { main_hand = worn },
 				nameOf = function() return nil end,
 				statsOf = function() return nil end,
@@ -1214,9 +1153,9 @@ describe("ItemTooltip.section", function()
 			assert.are.equal(ItemTooltip.nextLine("Arugal's Axe", nil, "dps"), shown[1])
 			assert.are.equal(L.tooltipNextLabel .. " Arugal's Axe", ItemTooltip.stripEscapes(shown[1]))
 			assert.is_nil(lines[1].upgrade.gain)
-			-- The next band's pick under it; the upgrade's source waits under Shift.
-			assert.are.equal(string.format(L.tooltipAtBandName, 30, "Herod's Axe"), shown[2])
-			assert.are.equal(string.format(L.tooltipSourceDrop, "Shadowfang Keep", "Arugal", 10), find(lines, "source").text)
+			-- The upgrade's source under it: no band follows 60.
+			assert.are.equal(string.format(L.tooltipSourceDrop, "Shadowfang Keep", "Arugal", 10), shown[2])
+			assert.are.equal("source", lines[2].kind)
 			assert.are.equal(ItemTooltip.fitAlternatives({ { name = "Quest Blade", unit = "dps" } })[1],
 				find(lines, "alternatives").text)
 			for _, line in ipairs(lines) do
@@ -1239,20 +1178,20 @@ describe("ItemTooltip.section", function()
 			assert.is_nil(pending[600])
 		end)
 
-		-- Worn: Arugal's Axe itself. At 30, Herod's Axe is a cold weapon too: no gain until its
-		-- stats arrive.
-		it("names its At line from the data with no gain while the weapon's stats are pending", function()
-			local worn = { itemId = 600, link = "item:600", equipLoc = "INVTYPE_2HWEAPON", stats = { weapon_dps = 30 } }
-			local lines, _, pending = ItemTooltip.section(cold(worn))
-			assert.are.same({ ItemTooltip.bestText(20, 30), string.format(L.tooltipAtBandName, 30, "Herod's Axe") },
-				texts(lines))
+		-- Below level 60 the band's cold weapon is the At line, named from the data, with no gain.
+		it("names its At line from the data with no gain below level 60", function()
+			local worn = { itemId = 70, link = "item:70", equipLoc = "INVTYPE_2HWEAPON",
+				stats = { strength = 20, weapon_dps = 10 } }
+			local lines = ItemTooltip.section(cold(worn, { level = 40,
+				current = Gear.currentWeights(COLD, "warrior-arms", nil, KEY, 40) }))
+			assert.are.same({ string.format(L.tooltipUntilFirstBand, 60),
+				string.format(L.tooltipAtBandName, 60, "Arugal's Axe") }, texts(lines))
 			assert.is_nil(find(lines, "at").gain)
-			assert.is_true(pending[610])
 		end)
 
 		it("waits for a cold armour pick instead of naming it as good as what is worn", function()
 			local armour = { classes = DATA.classes, weights = DATA.weights, dpsPerPoint = DATA.dpsPerPoint,
-				bis = DATA.bis, bisNames = { [100] = "Defias Overseer Chest", [200] = "Herod's Chest" } }
+				bis = DATA.bis, bisNames = { [100] = "Defias Overseer Chest" } }
 			local worn = { itemId = 50, link = WORN_LINK, equipLoc = "INVTYPE_CHEST", stats = { strength = 4 } }
 			local lines, _, pending = ItemTooltip.section(ctx({
 				data = armour, equipped = { chest = worn },
@@ -1272,20 +1211,9 @@ describe("ItemTooltip.section", function()
 				item = { itemId = 50, link = WORN_LINK, equipLocation = "INVTYPE_CHEST", itemClass = 4,
 					itemSubClass = 3, stats = { strength = 4 } },
 			}))
-			assert.are.equal("As good as the 20 to 29 pick: Defias Overseer Chest", texts(cached)[1])
+			assert.are.equal("As good as the level 60 pick: Defias Overseer Chest", texts(cached)[1])
 		end)
 
-		it("names the next rung's pick from the data with no figure when the data has no DPS for it", function()
-			local worn = { itemId = 600, link = "item:600", equipLoc = "INVTYPE_2HWEAPON", stats = { weapon_dps = 30 } }
-			local data = {}
-			for key, value in pairs(COLD) do
-				data[key] = value
-			end
-			data.bisDps = {}
-			local lines = ItemTooltip.section(cold(worn, { data = data }))
-			assert.are.same({ ItemTooltip.bestText(20, 30), string.format(L.tooltipAtBandName, 30, "Herod's Axe") },
-				texts(lines))
-		end)
 	end)
 
 	-- The invariant behind tip3-worn-mainhand: a worn item in a covered slot with band data has
@@ -1362,7 +1290,7 @@ describe("ItemTooltip.section", function()
 					case.item[3])
 				assert.are.equal(case.answer, answer)
 				assert.are.equal(case.unlock, unlock)
-				local lines = ItemTooltip.section(ctx({ classToken = case.class, faction = false,
+				local lines = ItemTooltip.section(ctx({ classToken = case.class, level = case.level, faction = false,
 					item = { itemId = 900, link = "item:900", itemClass = case.item[1], itemSubClass = case.item[2],
 						equipLocation = case.item[3], stats = { strength = 10 } } }))
 				if answer == "ok" then
@@ -1395,16 +1323,22 @@ describe("ItemTooltip.section", function()
 			assert.are.same({ ItemTooltip.refusalReason("SHAMAN", "never", reason) }, shiftTexts(lines))
 		end)
 
-		it("says only the refusal for the band's own pick the character cannot wear yet", function()
-			local lines = ItemTooltip.section(ctx({ classToken = "SHAMAN",
+		-- Below 60 the band's own pick is planned for 60 (case 11), where the class wears it: never a
+		-- refusal for a type the character unlocks on the way.
+		it("says Best in slot at level 60 for the band's own pick the character cannot wear yet", function()
+			local lines = ItemTooltip.section(ctx({ classToken = "SHAMAN", level = 30,
 				data = { classes = { shaman = { tabs = { { name = "Elemental" }, { name = "Enhancement" } } } },
-					weights = {}, bis = { ["shaman-enhancement"] = { [20] = { alliance = {
+					weights = {}, bis = { ["shaman-enhancement"] = { [60] = { alliance = {
 						chest = "900|D|The Deadmines: Defias Overseer|0.14" } } } } },
 				spec = "shaman-enhancement",
 				item = { itemId = 900, link = "item:900", equipLocation = "INVTYPE_CHEST", itemClass = 4,
 					itemSubClass = 3, stats = { strength = 10 } } }))
-			assert.are.same({ ItemTooltip.untilLine("SHAMAN", "until", 40, "mail armor") }, texts(lines))
-			assert.are.same({}, shiftKinds(lines))
+			assert.are.same({ string.format(L.tooltipYourBisAt, 60) }, texts(lines))
+			assert.are.equal("planned", lines[1].kind)
+			for _, line in ipairs(lines) do
+				assert.are_not.equal("refusal", line.kind)
+				assert.are_not.equal("gain", line.color)
+			end
 		end)
 	end)
 
@@ -1413,7 +1347,7 @@ describe("ItemTooltip.section", function()
 		local BOW = { itemId = 59, link = "|Hitem:59|h[Worn Bow]|h", equipLoc = "INVTYPE_RANGED",
 			stats = { agility = 1 } }
 		local RANGED = { classes = DATA.classes, weights = DATA.weights, dpsPerPoint = DATA.dpsPerPoint,
-			bis = { ["warrior-arms"] = { [20] = { alliance = {
+			bis = { ["warrior-arms"] = { [60] = { alliance = {
 				ranged = "600|B|World drop||601|B|World drop|602|B|World drop" } } } } }
 		local NAMES5 = { [600] = "Ranger Bow", [601] = "Lil Timmy's Peashooter", [602] = "Hunting Bow" }
 		local STATS5 = { [600] = { strength = 20 }, [601] = { strength = 15 }, [602] = { strength = 10 } }
@@ -1469,7 +1403,7 @@ describe("ItemTooltip.section", function()
 	-- Case 21: every worn item gets a line.
 	describe("a worn item the band names no pick for", function()
 		local NO_WEAPON = { classes = DATA.classes, weights = DATA.weights, dpsPerPoint = DATA.dpsPerPoint,
-			bis = { ["warrior-arms"] = { [20] = { alliance = { chest = "100|D|The Deadmines: Defias Overseer|0.14" } } } } }
+			bis = { ["warrior-arms"] = { [60] = { alliance = { chest = "100|D|The Deadmines: Defias Overseer|0.14" } } } } }
 		local SWORD = { itemId = 71, link = "|Hitem:71|h[Short Sword]|h", equipLoc = "INVTYPE_WEAPON",
 			stats = { strength = 3 } }
 		local function wornSword(overrides)
@@ -1492,19 +1426,18 @@ describe("ItemTooltip.section", function()
 		end)
 
 		-- Case 20.
-		it("says where picks start below the band floor", function()
-			for _, level in ipairs({ 6, 9, 15 }) do
-				assert.are.same({ string.format(L.tooltipUntilFirstBand, 20) },
+		it("says where picks start below level 60", function()
+			for _, level in ipairs({ 6, 9, 15, 59 }) do
+				assert.are.same({ string.format(L.tooltipUntilFirstBand, 60) },
 					texts((ItemTooltip.section(wornSword({ level = level })))))
 			end
 		end)
 
-		it("says Best for the band for the worn pick, and a Next line for a pick it trails", function()
-			local withPick = setmetatable({ bis = { ["warrior-arms"] = { [20] = { alliance = {
-				main_hand = "71|V|Sword Vendor" } }, [30] = { alliance = { main_hand = "500|V|Later Vendor" } } } } },
-				{ __index = NO_WEAPON })
-			assert.are.equal(ItemTooltip.bestText(20, 30), texts((ItemTooltip.section(wornSword({ data = withPick }))))[1])
-			local trailing = setmetatable({ bis = { ["warrior-arms"] = { [20] = { alliance = {
+		it("says Best at level 60 for the worn pick, and a Next line for a pick it trails", function()
+			local withPick = setmetatable({ bis = { ["warrior-arms"] = { [60] = { alliance = {
+				main_hand = "71|V|Sword Vendor" } } } } }, { __index = NO_WEAPON })
+			assert.are.equal(ItemTooltip.bestText(60, nil), texts((ItemTooltip.section(wornSword({ data = withPick }))))[1])
+			local trailing = setmetatable({ bis = { ["warrior-arms"] = { [60] = { alliance = {
 				main_hand = "501|D|Wailing Caverns: Verdan the Everliving" } } } } }, { __index = NO_WEAPON })
 			assert.are.equal("next", ItemTooltip.section(wornSword({ data = trailing }))[1].kind)
 		end)
@@ -1595,14 +1528,13 @@ describe("ItemTooltip.section", function()
 		end)
 	end)
 
-	-- Below the spec's first band (the shipped bands start at 20), the first band's picks are
-	-- upcoming: "Picks start at level 20" and the At line (case 20), "Your best in slot at level
-	-- 20" on a bag item the first band names (case 11).
-	describe("below the first band (level 1 to 19)", function()
+	-- Below level 60 (the one band), its picks are upcoming: "Picks start at level 60" and the At
+	-- line (case 20), "Best in slot at level 60" on a bag item the band names (case 11).
+	describe("below level 60 (level 1 to 59)", function()
 		local CHEST_ITEM = { itemId = 50, link = WORN_LINK, equipLocation = "INVTYPE_CHEST", itemClass = 4,
 			itemSubClass = 3, stats = { strength = 4 } }
-		local AT = string.format(L.tooltipAtBandName, 20, "Defias Overseer Chest")
-		local STARTS = string.format(L.tooltipUntilFirstBand, 20)
+		local AT = string.format(L.tooltipAtBandName, 60, "Defias Overseer Chest")
+		local STARTS = string.format(L.tooltipUntilFirstBand, 60)
 
 		local function kinds(lines)
 			local out = {}
@@ -1613,12 +1545,13 @@ describe("ItemTooltip.section", function()
 		end
 
 		it("pins the wording", function()
-			assert.are.equal("Picks start at level 20", STARTS)
-			assert.are.equal("Best in slot at level 20", string.format(L.tooltipYourBisAt, 20))
+			assert.are.equal("Picks start at level 60", STARTS)
+			assert.are.equal("At level 60: Defias Overseer Chest", AT)
+			assert.are.equal("Best in slot at level 60", string.format(L.tooltipYourBisAt, 60))
 		end)
 
-		it("prints Picks start at level 20, muted, then the At line, its source under Shift", function()
-			local lines, target = ItemTooltip.section(ctx({ level = 18, item = CHEST_ITEM }))
+		it("prints Picks start at level 60, muted, then the At line, its source under Shift", function()
+			local lines, target = ItemTooltip.section(ctx({ level = 59, item = CHEST_ITEM }))
 			assert.are.same({ STARTS, AT }, texts(lines))
 			assert.are.equal("muted", lines[1].color)
 			assert.are.equal("at", lines[2].kind)
@@ -1627,7 +1560,7 @@ describe("ItemTooltip.section", function()
 			assert.is_nil(target)
 		end)
 
-		it("prints only the first line when the worn item is the first band's pick", function()
+		it("prints only the first line when the worn item is the band's pick", function()
 			local worn = { chest = { itemId = 100, link = "item:100", stats = { strength = 20 } } }
 			local lines = ItemTooltip.section(ctx({ level = 10, equipped = worn, item = { itemId = 100,
 				link = "item:100", equipLocation = "INVTYPE_CHEST", itemClass = 4, itemSubClass = 3,
@@ -1643,17 +1576,17 @@ describe("ItemTooltip.section", function()
 		end)
 
 		-- Case 11.
-		it("says Your best in slot at level 20, gold, on a bag item the first band names: no arrow, no gain", function()
+		it("says Best in slot at level 60, gold, on a bag item the band names: no arrow, no gain", function()
 			local lines, target = ItemTooltip.section(ctx({ level = 18, item = { itemId = 100, link = "item:100",
 				equipLocation = "INVTYPE_CHEST", itemClass = 4, itemSubClass = 3, stats = { strength = 20 } } }))
-			assert.are.same({ string.format(L.tooltipYourBisAt, 20) }, texts(lines))
+			assert.are.same({ string.format(L.tooltipYourBisAt, 60) }, texts(lines))
 			assert.are.equal("clientGold", lines[1].color)
 			assert.are.same({ "planned" }, kinds(lines))
 			assert.are.same({ "attribution" }, shiftKinds(lines))
 			assert.is_nil(target)
 		end)
 
-		it("scores a bag item only a later band picks as any other item", function()
+		it("scores a bag item the band does not name as any other item", function()
 			local lines = texts(ItemTooltip.section(ctx({ level = 18, item = { itemId = 200, link = "item:200",
 				equipLocation = "INVTYPE_CHEST", itemClass = 4, itemSubClass = 3, stats = { strength = 10 } } })))
 			assert.are.same({ upLine(6) }, lines)
@@ -1673,16 +1606,16 @@ describe("ItemTooltip.section", function()
 			end
 		end)
 
-		it("keeps No pick with no faction, and says nothing new from the first band up", function()
+		it("keeps No pick with no faction, and says nothing new from level 60 up", function()
 			assert.are.same({ L.tooltipNoPick }, texts((ItemTooltip.section(ctx({ level = 18, faction = false,
 				item = CHEST_ITEM, equipped = { chest = { itemId = 50, link = WORN_LINK, stats = {} } } })))))
-			local atBand = texts(ItemTooltip.section(ctx({ level = 20, item = CHEST_ITEM })))
+			local atBand = texts(ItemTooltip.section(ctx({ level = 60, item = CHEST_ITEM })))
 			for _, text in ipairs(atBand) do
 				assert.is_nil(text:find(STARTS, 1, true))
 			end
 		end)
 
-		it("prints the first band's pick on an empty slot: Picks start, then At, no Next line, no target", function()
+		it("prints the band's pick on an empty slot: Picks start, then At, no Next line, no target", function()
 			local lines, target, _, head = ItemTooltip.emptySlotSection(ctx({ level = 15, item = false,
 				equipped = {} }), "chest")
 			assert.are.same({ STARTS, AT }, texts(lines))
@@ -1695,20 +1628,20 @@ describe("ItemTooltip.section", function()
 			local named = function(id) return id == 400 and "Quest Ring" or NAMES[id] end
 			local first = texts((ItemTooltip.emptySlotSection(ctx({ level = 15, item = false, equipped = {},
 				nameOf = named }), "finger1")))
-			assert.are.equal(string.format(L.tooltipAtBandName, 20, "Quest Ring"), first[2])
+			assert.are.equal(string.format(L.tooltipAtBandName, 60, "Quest Ring"), first[2])
 			assert.are.same({ STARTS }, texts((ItemTooltip.emptySlotSection(ctx({ level = 15, item = false,
 				equipped = {} }), "head"))))
 		end)
 	end)
 end)
 
--- The tip2-mace figure under the shipped Arms figures for band 20 (L3.6): the
--- stat line at the band's DPS per attack power, the weapon's own DPS at the
--- band's measured DPS per weapon DPS, never through attack power. The figures
--- are the nightly's, so the expected values are built from them, never quoted.
-describe("the weapon figure under the shipped Arms band-20 figures", function()
+-- The tip2-mace figure under the shipped Arms figure (L3.6): the stat line at
+-- its DPS per attack power, the weapon's own DPS at its measured DPS per weapon
+-- DPS, never through attack power. The figures are the nightly's, so the
+-- expected values are built from them, never quoted.
+describe("the weapon figure under the shipped Arms figure", function()
 	local Data = require("Data")
-	local current = Gear.currentWeights(Data, "warrior-arms", nil, KEY, 21)
+	local current = Gear.currentWeights(ARMS_DATA, "warrior-arms", nil, KEY, 60)
 	local weights, perPoint, weapon = current.weights, current.dpsPerPoint, current.weapon
 	local hammer = { itemId = 7230, link = "|Hitem:7230|h[Smite's Mighty Hammer]|h", equipLoc = "INVTYPE_2HWEAPON",
 		stats = { strength = 11, agility = 4, weapon_dps = 19.7 } }
@@ -1719,27 +1652,27 @@ describe("the weapon figure under the shipped Arms band-20 figures", function()
 		assert.are.equal("weapon_dps", Rules.STAT_KEYS.ITEM_MOD_DAMAGE_PER_SECOND_SHORT)
 	end)
 
-	-- Hammer over Tenderizer: 11 Str x 2 + 4 Agi x 0.6 = 24.4 AP at the band's
-	-- DPS per attack power, plus (19.7 - 13.9) = 5.8 weapon DPS at the band's
-	-- DPS per weapon DPS.
-	it("nets 24.4 AP and 5.8 weapon DPS at the band's two figures into a Downgrade", function()
-		assert.are.equal(ARMS_BAND20.dps, perPoint)
+	-- Hammer over Tenderizer: 11 Str x 2 + 4 Agi x 0.6 = 24.4 AP at the figure's
+	-- DPS per attack power, plus (19.7 - 13.9) = 5.8 weapon DPS at its DPS per
+	-- weapon DPS.
+	it("nets 24.4 AP and 5.8 weapon DPS at the figure's two numbers into a Downgrade", function()
+		assert.are.equal(ARMS_FIGURE.dps, perPoint)
 		assert.are.equal("main_hand", weapon.slot)
 		local verdict = Progress.itemVerdict("main_hand", tenderizer, { main_hand = hammer }, weights, perPoint, weapon)
 		assert.are.equal("better", verdict.state)
-		local expected = 24.4 * ARMS_BAND20.dps + 5.8 * ARMS_BAND20.weaponDps
+		local expected = 24.4 * ARMS_FIGURE.dps + 5.8 * ARMS_FIGURE.weaponDps
 		assert.is_true(math.abs(verdict.delta - expected) < 1e-9)
 		assert.are.equal(downLine(expected, "Smite's Mighty Hammer"),
 			ItemTooltip.verdictLine(verdict, "dps", "Smite's Mighty Hammer").text)
 	end)
 
 	-- The pair as worn in game, Smite's "Weapon Damage +4" at 3.50 netted (tip4):
-	-- the enchant's 4 / 3.5 weapon DPS adds to the weapon term at the band's
+	-- the enchant's 4 / 3.5 weapon DPS adds to the weapon term at the figure's
 	-- measured DPS per weapon DPS, never through attack power.
 	it("prices the enchanted pair with the enchant's weapon DPS added", function()
 		local smite = Gear.netEnchant(hammer, { stats = { weapon_dps = 4 / 3.5 }, unparsed = false })
 		local verdict = Progress.itemVerdict("main_hand", tenderizer, { main_hand = smite }, weights, perPoint, weapon)
-		local expected = 24.4 * ARMS_BAND20.dps + (5.8 + 4 / 3.5) * ARMS_BAND20.weaponDps
+		local expected = 24.4 * ARMS_FIGURE.dps + (5.8 + 4 / 3.5) * ARMS_FIGURE.weaponDps
 		assert.is_true(math.abs(verdict.delta - expected) < 1e-9)
 		assert.are.equal(downLine(expected, "Smite's Mighty Hammer"),
 			ItemTooltip.verdictLine(verdict, "dps", "Smite's Mighty Hammer").text)
@@ -1747,7 +1680,7 @@ describe("the weapon figure under the shipped Arms band-20 figures", function()
 
 	it("ignores a weapon's DPS for a caster", function()
 		local staff = { weapon_dps = 30, spell_power = 10 }
-		local mage = Gear.currentWeights(Data, "mage-frost", nil, KEY, 25)
+		local mage = Gear.currentWeights(Data, "mage-frost", nil, KEY, 60)
 		assert.are.equal(10, Progress.itemScore(staff, { spell_power = 1, attack_power = 1 }, "main_hand", mage.weapon))
 	end)
 
@@ -1787,13 +1720,13 @@ describe("the item hook", function()
 			classes = { warrior = { tabs = { { name = "Arms" } } } },
 			weights = { ["warrior-arms"] = { strength = 2 } },
 			dpsPerPoint = { ["warrior-arms"] = { reference = "attack_power", dps = 0.5, healing = false } },
-			bis = { ["warrior-arms"] = { [20] = { alliance = { chest = "100|D|The Deadmines: Defias Overseer|0.14" } } } },
+			bis = { ["warrior-arms"] = { [60] = { alliance = { chest = "100|D|The Deadmines: Defias Overseer|0.14" } } } },
 		}
 		ItemTooltip.resetCache()
 		ItemTooltip.contextFor = function(data, link)
 			local worn = { itemId = 50, link = "item:50", stats = { strength = 4 } }
 			return {
-				data = data, classToken = "WARRIOR", level = 20, spec = "warrior-arms", faction = "alliance",
+				data = data, classToken = "WARRIOR", level = 60, spec = "warrior-arms", faction = "alliance",
 				current = Gear.currentWeights(data, "warrior-arms", nil, KEY),
 				equipped = { chest = worn },
 				nameOf = function(id) return NAMES[id] end,
@@ -1964,8 +1897,6 @@ end)
 describe("one floor for the chip and the tooltip", function()
 	local data = { classes = { warrior = { tabs = { { name = "Arms" } } } },
 		weights = { ["warrior-arms"] = { strength = 1 } } }
-	-- One Arms point in the plan names the spec (Follow.buildSpec); the character has no points of its own.
-	local build = { classSlug = "warrior", order = { { tab = 1, tier = 1, column = 1 } }, gear = {} }
 	local worn = { chest = { itemId = 50, link = "item:50", stats = { strength = 4 } } }
 	local cases = {
 		{ strength = 100, gain = 0.96, upgrade = true },
@@ -1976,7 +1907,7 @@ describe("one floor for the chip and the tooltip", function()
 		it(string.format("agree at %.2f DPS", case.gain), function()
 			local bag = { link = "item:900", itemId = 900, equipLocation = "INVTYPE_CHEST", itemClass = 4,
 				itemSubClass = 3, stats = { strength = case.strength } }
-			local listed = Progress.bagUpgrades(data, build, {}, { bag }, worn, 0.01, 20)
+			local listed = Progress.bagUpgrades(data, "warrior-arms", { bag }, worn, 0.01, 60)
 			local verdict = Progress.itemVerdict("chest", bag, worn, data.weights["warrior-arms"], 0.01)
 			local line = ItemTooltip.verdictLine(verdict, "dps", "Chausses")
 			assert.is_true(math.abs(-verdict.delta - case.gain) < 1e-9)
@@ -2034,15 +1965,15 @@ describe("fitting each line to the client's width", function()
 		}, ItemTooltip.fitAlternatives(entries, visible, 200))
 	end)
 
-	it("prints the At line as the next rung's pick alone, its source and gain kept for Shift", function()
-		local at = { band = 30, name = "Herod's Chest", source = "Scarlet Monastery", gain = 4, unit = "dps" }
-		assert.are.same({ string.format(L.tooltipAtBandName, 30, "Herod's Chest") }, ItemTooltip.fitAt(at, visible, 200))
+	it("prints the At line as the band's pick alone, its source and gain kept for Shift", function()
+		local at = { band = 60, name = "Herod's Chest", source = "Scarlet Monastery", gain = 4, unit = "dps" }
+		assert.are.same({ string.format(L.tooltipAtBandName, 60, "Herod's Chest") }, ItemTooltip.fitAt(at, visible, 200))
 		assert.is_nil(L.tooltipAtBand)
 	end)
 
 	it("cuts the At line's name only when the line is wider than the room", function()
-		local at = { band = 30, name = "Herod's Chest" }
-		assert.are.same({ string.format(L.tooltipAtBandName, 30, "Hero" .. L.tooltipNamePending) },
+		local at = { band = 60, name = "Herod's Chest" }
+		assert.are.same({ string.format(L.tooltipAtBandName, 60, "Hero" .. L.tooltipNamePending) },
 			ItemTooltip.fitAt(at, visible, 20))
 	end)
 
@@ -2112,14 +2043,14 @@ describe("the worn item's enchant", function()
 		assert.are.equal(4, Gear.score(enchant.stats, arms))
 	end)
 
-	it("reads 'Weapon Damage +4' at speed 3.50 as 4 / 3.5 weapon DPS, at the band's DPS per weapon DPS", function()
+	it("reads 'Weapon Damage +4' at speed 3.50 as 4 / 3.5 weapon DPS, at the figure's DPS per weapon DPS", function()
 		local enchant = Gear.enchantOf({ { left = "Two-Hand", right = "Mace" },
 			{ left = "65 - 99 Damage", right = "Speed 3.50" },
 			{ left = "Enchanted: Weapon Damage +4" } }, words)
 		assert.is_true(math.abs(enchant.stats.weapon_dps - 4 / 3.5) < 1e-9)
-		local band20 = Gear.currentWeights(require("Data"), "warrior-arms", nil, KEY, 25)
-		assert.is_true(math.abs(Progress.itemScore(enchant.stats, arms, "main_hand", band20.weapon)
-			* band20.dpsPerPoint - 4 / 3.5 * ARMS_BAND20.weaponDps) < 1e-9)
+		local arms60 = Gear.currentWeights(ARMS_DATA, "warrior-arms", nil, KEY, 60)
+		assert.is_true(math.abs(Progress.itemScore(enchant.stats, arms, "main_hand", arms60.weapon)
+			* arms60.dpsPerPoint - 4 / 3.5 * ARMS_FIGURE.weaponDps) < 1e-9)
 	end)
 
 	it("keeps the note for an enchant it cannot read, and has nothing to say with none", function()
@@ -2141,22 +2072,22 @@ describe("the worn item's enchant", function()
 	it("nets the chest's enchant into the next upgrade's gain", function()
 		local worn = Gear.netEnchant({ itemId = 51, link = "|Hitem:51:1843|h[Abomination Bones]|h",
 			stats = { strength = 8 } }, { stats = { attack_power = 4, armor = 16 }, unparsed = false })
-		local band20 = Gear.currentWeights(require("Data"), "warrior-arms", nil, KEY, 25)
+		local arms60 = Gear.currentWeights(ARMS_DATA, "warrior-arms", nil, KEY, 60)
 		local verdict = Progress.itemVerdict("chest", { itemId = 6627, stats = { strength = 10, stamina = 4 } },
-			{ chest = worn }, arms, band20.dpsPerPoint, band20.weapon)
+			{ chest = worn }, arms, arms60.dpsPerPoint, arms60.weapon)
 		assert.are.equal(0, verdict.delta)
 	end)
 
-	-- tip4-mace with Smite's "Weapon Damage +4" at 3.50 netted, at band 20: 24.4
-	-- AP and (5.8 + 4 / 3.5) weapon DPS at the band's two figures.
+	-- tip4-mace with Smite's "Weapon Damage +4" at 3.50 netted, at level 60: 24.4
+	-- AP and (5.8 + 4 / 3.5) weapon DPS at the figure's two numbers.
 	it("nets the worn weapon's enchant into the mace's verdict", function()
 		local smite = Gear.netEnchant({ itemId = 7230, equipLoc = "INVTYPE_2HWEAPON",
 			stats = { strength = 11, agility = 4, weapon_dps = 19.7 } }, { stats = { weapon_dps = 4 / 3.5 }, unparsed = false })
 		local mace = { itemId = 5197, equipLocation = "INVTYPE_WEAPON", stats = { spirit = 4, weapon_dps = 13.9 } }
-		local band20 = Gear.currentWeights(require("Data"), "warrior-arms", nil, KEY, 25)
-		local verdict = Progress.itemVerdict("main_hand", mace, { main_hand = smite }, arms, band20.dpsPerPoint,
-			band20.weapon)
-		local expected = 24.4 * ARMS_BAND20.dps + (5.8 + 4 / 3.5) * ARMS_BAND20.weaponDps
+		local arms60 = Gear.currentWeights(ARMS_DATA, "warrior-arms", nil, KEY, 60)
+		local verdict = Progress.itemVerdict("main_hand", mace, { main_hand = smite }, arms, arms60.dpsPerPoint,
+			arms60.weapon)
+		local expected = 24.4 * ARMS_FIGURE.dps + (5.8 + 4 / 3.5) * ARMS_FIGURE.weaponDps
 		assert.is_true(math.abs(verdict.delta - expected) < 1e-9)
 		assert.are.equal(downLine(expected, "Smite's Mighty Hammer"),
 			ItemTooltip.verdictLine(verdict, "dps", "Smite's Mighty Hammer").text)
@@ -2183,10 +2114,10 @@ describe("the two-hander against a pair, with weapon DPS", function()
 	end)
 end)
 
--- D3: the worn-item invariant over the real data, every slot the Arms band 20
+-- D3: the worn-item invariant over the real data, every slot the Arms level-60
 -- picks name, both factions: a worn item there ends with exactly one primary
 -- line, whatever the pick's figure.
-describe("the worn-item invariant over the real Arms band 20", function()
+describe("the worn-item invariant over the real Arms band 60", function()
 	local Data = require("Data")
 	local LOCATION = {
 		head = "INVTYPE_HEAD", neck = "INVTYPE_NECK", shoulder = "INVTYPE_SHOULDER", back = "INVTYPE_CLOAK",
@@ -2212,8 +2143,8 @@ describe("the worn-item invariant over the real Arms band 20", function()
 	for _, faction in ipairs({ "alliance", "horde" }) do
 		for _, figure in ipairs({ 1000, 0 }) do
 			it(string.format("%s, a pick worth %d", faction, figure), function()
-				local band = Data.bis["warrior-arms"][20][faction]
-				local current = Gear.currentWeights(Data, "warrior-arms", nil, KEY, 20)
+				local band = Data.bis["warrior-arms"][60][faction]
+				local current = Gear.currentWeights(Data, "warrior-arms", nil, KEY, 60)
 				local checked = 0
 				for slot, packed in pairs(band) do
 					local pick = Gear.decodePick(packed)
@@ -2222,7 +2153,7 @@ describe("the worn-item invariant over the real Arms band 20", function()
 					local worn = { itemId = 9990 + #slot, link = wornLink, equipLoc = LOCATION[slot],
 						stats = { strength = 1 } }
 					local lines, _, _, head = ItemTooltip.section({
-						data = Data, spec = "warrior-arms", classToken = "WARRIOR", level = 20, faction = faction,
+						data = Data, spec = "warrior-arms", classToken = "WARRIOR", level = 60, faction = faction,
 						current = current, equipped = { [slot] = worn },
 						nameOf = function(id) return "Item " .. id end,
 						statsOf = function() return { strength = figure } end,
@@ -2243,18 +2174,18 @@ describe("the worn-item invariant over the real Arms band 20", function()
 		-- itself from Data.bisNames (never "…"); a weapon is named on its Next line
 		-- with no figure (case 17) and each other pick waits (L3.7 item 7), never saying "No upgrade".
 		it(faction .. ", every pick cold", function()
-			local band = Data.bis["warrior-arms"][20][faction]
-			local current = Gear.currentWeights(Data, "warrior-arms", nil, KEY, 20)
+			local band = Data.bis["warrior-arms"][60][faction]
+			local current = Gear.currentWeights(Data, "warrior-arms", nil, KEY, 60)
 			for slot, packed in pairs(band) do
 				-- The slot's pick as the tooltip names it: the band's default sources re-pick a reputation
 				-- item above Friendly (Sources.lua), so the pick waited on is the re-picked one.
-				local pick = Gear.pick("warrior-arms", 20, faction, slot, Data) or Gear.decodePick(packed)
+				local pick = Gear.pick("warrior-arms", 60, faction, slot, Data) or Gear.decodePick(packed)
 				assert.is_string(Data.bisNames[pick.item_id], slot)
 				local class = CLASS[slot] or { 4, 3 }
 				local wornLink = "item:999" .. #slot .. ":0"
 				local worn = { itemId = 9990 + #slot, link = wornLink, equipLoc = LOCATION[slot], stats = { strength = 1 } }
 				local lines, _, pending = ItemTooltip.section({
-					data = Data, spec = "warrior-arms", classToken = "WARRIOR", level = 20, faction = faction,
+					data = Data, spec = "warrior-arms", classToken = "WARRIOR", level = 60, faction = faction,
 					current = current, equipped = { [slot] = worn },
 					nameOf = function() return nil end, statsOf = function() return nil end,
 					isCached = function() return false end, qualityHex = function() return nil end,
@@ -2471,11 +2402,11 @@ describe("the hook's width contract and enchant wiring", function()
 			ItemTooltip.data = { classes = { warrior = { tabs = { { name = "Arms" } } } },
 				weights = { ["warrior-arms"] = { strength = 2 } },
 				dpsPerPoint = { ["warrior-arms"] = { reference = "attack_power", dps = 0.5 } },
-				bis = { ["warrior-arms"] = { [20] = { alliance = {
+				bis = { ["warrior-arms"] = { [60] = { alliance = {
 					chest = "100|D|The Deadmines: Defias Overseer|0.14|101|Q|A Quest|102|V|Some Vendor" } } } } }
 			ItemTooltip.contextFor = function(data)
 				return {
-					data = data, spec = "warrior-arms", classToken = "WARRIOR", level = 20, faction = "alliance",
+					data = data, spec = "warrior-arms", classToken = "WARRIOR", level = 60, faction = "alliance",
 					current = Gear.currentWeights(data, "warrior-arms", nil, KEY),
 					equipped = { chest = { itemId = 50, link = "item:50", stats = { strength = 4 } } },
 					nameOf = function(id) return ({ [100] = "Mutant Chest", [101] = "Quest Chest", [102] = "Vendor Chest" })[id] end,
@@ -2559,10 +2490,10 @@ describe("the hook's width contract and enchant wiring", function()
 		ItemTooltip.data = { classes = { warrior = { tabs = { { name = "Arms" } } } },
 			weights = { ["warrior-arms"] = { strength = 2 } },
 			dpsPerPoint = { ["warrior-arms"] = { reference = "attack_power", dps = 0.5 } },
-			bis = { ["warrior-arms"] = { [20] = { alliance = { chest = "100|D|The Deadmines: Defias Overseer|0.14" } } } } }
+			bis = { ["warrior-arms"] = { [60] = { alliance = { chest = "100|D|The Deadmines: Defias Overseer|0.14" } } } } }
 		ItemTooltip.contextFor = function(data)
 			return {
-				data = data, spec = "warrior-arms", classToken = "WARRIOR", level = 20, faction = "alliance",
+				data = data, spec = "warrior-arms", classToken = "WARRIOR", level = 60, faction = "alliance",
 				current = Gear.currentWeights(data, "warrior-arms", nil, KEY),
 				equipped = { chest = { itemId = 50, link = "item:50", stats = { strength = 4 } } },
 				nameOf = function() return "A Very Long Breastplate Of The Defias Overseer" end,
@@ -2616,10 +2547,10 @@ describe("the hook's width contract and enchant wiring", function()
 			weights = { ["warrior-arms"] = { strength = 2 } },
 			dpsPerPoint = { ["warrior-arms"] = { reference = "attack_power", dps = 0.5 } },
 			bisSources = Data.bisSources,
-			bis = { ["warrior-arms"] = { [20] = { alliance = { chest = longestPacked } } } } }
+			bis = { ["warrior-arms"] = { [60] = { alliance = { chest = longestPacked } } } } }
 		ItemTooltip.contextFor = function(data)
 			return {
-				data = data, spec = "warrior-arms", classToken = "WARRIOR", level = 20, faction = "alliance",
+				data = data, spec = "warrior-arms", classToken = "WARRIOR", level = 60, faction = "alliance",
 				current = Gear.currentWeights(data, "warrior-arms", nil, KEY),
 				equipped = { chest = { itemId = 50, link = "item:50", stats = { strength = 4 } } },
 				nameOf = function(id) return id == pick.item_id and longestName or nil end,
@@ -2659,13 +2590,11 @@ describe("the hook's width contract and enchant wiring", function()
 		assert.are.same({ strength = 8, attack_power = 4, armor = 16 }, equipped.chest.stats)
 		local data = { classes = { warrior = { tabs = { { name = "Arms" } } } },
 			weights = { ["warrior-arms"] = { strength = 2, attack_power = 1 } } }
-		-- One Arms point in the plan names the spec (Follow.buildSpec); the character has no points of its own.
-	local build = { classSlug = "warrior", order = { { tab = 1, tier = 1, column = 1 } }, gear = {} }
 		local bag = { link = "item:900", itemId = 900, equipLocation = "INVTYPE_CHEST", itemClass = 4,
 			itemSubClass = 3, stats = { strength = 9 } }
 		local bare = { chest = { itemId = 51, link = link, stats = { strength = 8 } } }
-		assert.are.equal(1, #Progress.bagUpgrades(data, build, {}, { bag }, bare, nil, 21))
-		assert.are.equal(0, #Progress.bagUpgrades(data, build, {}, { bag }, equipped, nil, 21))
+		assert.are.equal(1, #Progress.bagUpgrades(data, "warrior-arms", { bag }, bare, nil, 60))
+		assert.are.equal(0, #Progress.bagUpgrades(data, "warrior-arms", { bag }, equipped, nil, 60))
 	end)
 
 	-- (c) Reading a worn item through the hidden scan frame must never enter the
@@ -2692,16 +2621,15 @@ describe("the hook's width contract and enchant wiring", function()
 			weights = { ["warrior-arms"] = { strength = 2, attack_power = 1 } },
 			dpsPerPoint = { ["warrior-arms"] = { reference = "attack_power", dps = 0.5 } },
 			bis = { ["warrior-arms"] = {
-				[20] = { alliance = { chest = "100|D|The Deadmines: Defias Overseer|0.14" } },
-				[30] = { alliance = { chest = "200|D|Scarlet Monastery: Herod|0.2" } },
+				[60] = { alliance = { chest = "100|D|The Deadmines: Defias Overseer|0.14" } },
 			} } }
 
-		local function hover(item, equipped, current, client)
+		local function hover(item, equipped, current, client, level)
 			local tip, rows = specTip(client or { { left = "Abomination Bones" } })
 			ItemTooltip.data = DATA6
 			ItemTooltip.contextFor = function(data)
 				return {
-					data = data, spec = "warrior-arms", classToken = "WARRIOR", level = 20, faction = "alliance",
+					data = data, spec = "warrior-arms", classToken = "WARRIOR", level = level or 60, faction = "alliance",
 					current = current or Gear.currentWeights(data, "warrior-arms", nil, KEY),
 					equipped = equipped or {},
 					nameOf = function(id) return id == 200 and "Herod's Chest" or nil end,
@@ -2724,14 +2652,14 @@ describe("the hook's width contract and enchant wiring", function()
 		end
 
 		it("fits a refusal, alone, straight after the client's rows", function()
-			local rows = hover({ itemId = 100, link = "item:100", equipLocation = "INVTYPE_CHEST", itemClass = 4,
-				itemSubClass = 4, stats = { strength = 10 } })
+			local rows = hover({ itemId = 900, link = "item:900", equipLocation = "INVTYPE_CHEST", itemClass = 4,
+				itemSubClass = 4, stats = { strength = 10 } }, nil, nil, nil, 20)
 			assert.are.equal(2, #rows)
 			assert.is_truthy(ItemTooltip.stripEscapes(rows[2].left):find("^Plate armor"))
 			assertFitted(rows)
 		end)
 
-		it("fits Best for the band and the At line, the cap waiting under Shift", function()
+		it("fits Best at level 60, the cap waiting under Shift", function()
 			local current = Gear.currentWeights(DATA6, "warrior-arms", { messages = { { type = "weights",
 				spec = "warrior-arms", weights = { { stat = "strength", weight = 2 } }, caps = { "hit" },
 				dps_per_point = 0.5 } } }, KEY)
@@ -2739,9 +2667,8 @@ describe("the hook's width contract and enchant wiring", function()
 			local item = { itemId = 100, link = "item:100:w", equipLocation = "INVTYPE_CHEST", itemClass = 4,
 				itemSubClass = 3, stats = { strength = 20, hit = 1 } }
 			local rows = hover(item, { chest = worn }, current)
-			assert.are.equal(ItemTooltip.bestText(20, 30), ItemTooltip.stripEscapes(rows[2].left))
-			assert.is_truthy(ItemTooltip.stripEscapes(rows[3].left):find("^At level 30"))
-			assert.are.equal(3, #rows)
+			assert.are.equal(ItemTooltip.bestText(60, nil), ItemTooltip.stripEscapes(rows[2].left))
+			assert.are.equal(2, #rows)
 			assertFitted(rows)
 			withShift(function()
 				ItemTooltip.resetCache()
@@ -2762,9 +2689,8 @@ describe("the hook's width contract and enchant wiring", function()
 		local F6 = "Press F6 to submit an issue for this Item"
 		local DATA7 = { classes = { warrior = { tabs = { { name = "Arms" } } } },
 			weights = { ["warrior-arms"] = { strength = 2, attack_power = 1 } },
-			dpsPerPoint = { ["warrior-arms"] = { reference = "attack_power", dps = 0.55,
-				[20] = { reference = "attack_power", dps = 0.55 } } },
-			bis = { ["warrior-arms"] = { [20] = { alliance = {
+			dpsPerPoint = { ["warrior-arms"] = { reference = "attack_power", dps = 0.55 } },
+			bis = { ["warrior-arms"] = { [60] = { alliance = {
 				waist = "300|D|The Deadmines: Captain Greenskin|0.3",
 				ranged = "400|B|World drop",
 			} } } } }
@@ -2776,8 +2702,8 @@ describe("the hook's width contract and enchant wiring", function()
 			ItemTooltip.data = DATA7
 			ItemTooltip.contextFor = function(data)
 				return {
-					data = data, spec = "warrior-arms", classToken = "WARRIOR", level = 24, faction = "alliance",
-					current = Gear.currentWeights(data, "warrior-arms", nil, KEY, 24),
+					data = data, spec = "warrior-arms", classToken = "WARRIOR", level = 60, faction = "alliance",
+					current = Gear.currentWeights(data, "warrior-arms", nil, KEY, 60),
 					equipped = { [slot] = worn },
 					nameOf = function(id) return NAMES7[id] end, statsOf = function(id) return STATS7[id] end,
 					isCached = function() return false end, qualityHex = function() return nil end,
@@ -2840,8 +2766,8 @@ end)
 describe("the breakdown under a figure", function()
 	local Data = require("Data")
 	local arms = Data.weights["warrior-arms"]
-	local band20 = Gear.currentWeights(Data, "warrior-arms", nil, KEY, 25)
-	local perPoint, weapon = band20.dpsPerPoint, band20.weapon
+	local arms60 = Gear.currentWeights(ARMS_DATA, "warrior-arms", nil, KEY, 60)
+	local perPoint, weapon = arms60.dpsPerPoint, arms60.weapon
 
 	-- tip7 mace: Smite's Mighty Hammer (Str 11, Agi 4, 19.7 DPS, "Weapon Damage
 	-- +4" at 3.50 netted) against Cookie's Tenderizer (Spi 4, 13.9 DPS).
@@ -2896,8 +2822,8 @@ end)
 
 describe("the At line's gain", function()
 	it("is never printed on the At line: it waits under Shift", function()
-		local at = { band = 30, name = "Manual Crowd Pummeler", source = "Gnomeregan", gain = 12.3, unit = "dps" }
-		assert.are.same({ string.format(L.tooltipAtBandName, 30, "Manual Crowd Pummeler") },
+		local at = { band = 60, name = "Manual Crowd Pummeler", source = "Gnomeregan", gain = 12.3, unit = "dps" }
+		assert.are.same({ string.format(L.tooltipAtBandName, 60, "Manual Crowd Pummeler") },
 			ItemTooltip.fitAt(at, visible, 200))
 	end)
 end)

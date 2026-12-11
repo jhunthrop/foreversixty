@@ -247,7 +247,7 @@ describe("Export", function()
 		assert.are.equal("1.60.1.69893", record.build)
 	end)
 
-	it("saves the character record under Export.characterKey(), the same key Follow indexes by", function()
+	it("saves the character record under Export.characterKey(), the key the inbox addresses", function()
 		character({})
 		_G.ForeverSixtyDB = nil
 		Export.save(DATA)

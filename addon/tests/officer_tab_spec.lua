@@ -2,8 +2,8 @@
 -- The Forever Sixty window's Officer tab (design/specs/2026-11-13-addon-hub.md 4.6, 8; lane L7): the officer
 -- gate both ways and the master looter without it, the roster (raiders by rank or level 60, by sign-up then
 -- Score, a heading click, the filters, the cap), Tonight's readiness from live and inspected members, the
--- site's approvals, Push a build (the guild flyout's push, rebuilt; disabled without a build), the master
--- loot session (gains largest first, Won and Att., Give twice) and the guild's rank names in the export.
+-- site's approvals, the master loot session (gains largest first, Won and Att., Give twice) and the guild's
+-- rank names in the export.
 local helper = require("spec_helper")
 local mock = require("wow_mock")
 local L = require("Locale")
@@ -69,10 +69,10 @@ describe("Officer, the Officer tab's model", function()
 			roster = ROSTER, record = function(name)
 				return recs[name]
 			end, seen = {
-				["Kethra-ClassicBetaPvP"] = { spec = "rogue-combat", gearGap = 14, buildName = "Combat raid", time = now - 60,
+				["Kethra-ClassicBetaPvP"] = { spec = "rogue-combat", gearGap = 14, time = now - 60,
 					readiness = { addonVersion = "2.0.45", attuned = { ["raid:onyxias-lair"] = true }, encounterItems = {},
 						supplies = { flask = 2, food = 20, fire_protection = 3 } } },
-				["Dravik-ClassicBetaPvP"] = { spec = "warlock-destruction", gearGap = 18.6, buildName = "Destruction raid",
+				["Dravik-ClassicBetaPvP"] = { spec = "warlock-destruction", gearGap = 18.6,
 					time = now - 120, readiness = { addonVersion = "2.0.40", attuned = {}, encounterItems = {},
 						supplies = { flask = 1, food = 10 } } },
 				["Ysolde-ClassicBetaPvP"] = { spec = "priest-holy", gearGap = 0, time = now - 7200 },
@@ -82,7 +82,7 @@ describe("Officer, the Officer tab's model", function()
 				end
 				return nil
 			end, own = { short = "Velisandre", spec = "hunter-beast-mastery", gearGap = 40.4, unit = "dps",
-				buildName = "Beast Mastery raid build", readiness = { addonVersion = "2.0.45", attuned = {},
+				readiness = { addonVersion = "2.0.45", attuned = {},
 					encounterItems = {}, supplies = { flask = 1, food = 5 } } },
 			members = MEMBERS, ranks = { 1, 3 }, now = now, data = {},
 		}
@@ -153,7 +153,7 @@ describe("Officer, the Officer tab's model", function()
 		assert.are.equal(18.6, byName.Dravik.gap)
 	end)
 
-	it("counts tonight's readiness over the members coming: addon, version, build, enchants, attunement, supplies",
+	it("counts tonight's readiness over the members coming: addon, version, enchants, attunement, supplies",
 		function()
 			local rows = Officer.rows(input())
 			local coming = {}
@@ -164,7 +164,6 @@ describe("Officer, the Officer tab's model", function()
 			end
 			local ready = Officer.readiness(coming, { zone = "Onyxia's Lair", data = { encounterNeeds = {
 				[10184] = { consumables = { "fire_protection" } } } }, version = "2.0.45",
-				pushes = { hunter = { name = "Beast Mastery raid build" }, warlock = { name = "Affliction raid" } },
 				roster = { jobs = { held = 1, total = 2 }, assignments = { { label = "Main tank", count = 1,
 					holders = { "Brannoc" } }, { label = "Off tank", count = 1, holders = {} } } } })
 			local byKey = {}
@@ -175,9 +174,7 @@ describe("Officer, the Officer tab's model", function()
 			assert.are.same({ 3, 5 }, { byKey.addon.count, byKey.addon.of })
 			assert.are.same({ "Brannoc", "Ysolde" }, shorts(byKey.addon.names))
 			assert.are.same({ "Dravik" }, shorts(byKey.version.names))
-			-- The hunter follows the pushed build; the warlock is off it.
-			assert.are.same({ 1, 2 }, { byKey.build.count, byKey.build.of })
-			assert.are.same({ "Dravik" }, shorts(byKey.build.names))
+			assert.is_nil(byKey.build)
 			assert.are.equal(1, byKey.enchants.count)
 			assert.are.same({ "Velisandre", "Dravik" }, shorts(byKey.attuned.names))
 			assert.are.equal("No fire prot.", byKey.supplyfire_protection.label)
@@ -209,26 +206,6 @@ describe("Officer, the Officer tab's model", function()
 	it("words the guild chat reminder with the raid, its time and how many have not signed up", function()
 		assert.are.equal("Onyxia's Lair, Thu 10 Dec 20:00: 16 raiders have not signed up yet.",
 			Officer.remindText("Onyxia's Lair", "Thu 10 Dec", "20:00", 16))
-	end)
-
-	it("keeps the newest push per class and knows the build each class was told to follow", function()
-		_G.ForeverSixtyDB = {}
-		Officer.keepPush("Thornwake Company", { "FSB1:a", "Beast Mastery raid build" }, "hunter", 10)
-		Officer.keepPush("Thornwake Company", { "FSB1:b", "Arms raid" }, "warrior", 20)
-		Officer.keepPush("Thornwake Company", { "FSB1:c", "Marksmanship raid" }, "hunter", 30)
-		local sent = Officer.sentPushes("Thornwake Company")
-		assert.are.same({ "FSB1:c", "FSB1:b" }, { sent[1].code, sent[2].code })
-		local byClass = Officer.pushesByClass(sent, { { code = "FSB1:d", name = "Survival raid", at = 40 } }, "hunter")
-		assert.are.equal("Survival raid", byClass.hunter.name)
-		assert.are.equal("Arms raid", byClass.warrior.name)
-		assert.are.equal("Marksmanship raid", Officer.pushesByClass(sent, {}, "hunter").hunter.name)
-	end)
-
-	it("cannot push without a build, and says why", function()
-		local model = Officer.pushModel({}, nil, {}, {})
-		assert.is_false(model.canPush)
-		assert.are.equal(L.offPushNoBuild, model.why)
-		assert.is_nil(Officer.pushFields({}, nil))
 	end)
 
 	it("tells an older addon version from a newer one", function()
@@ -439,19 +416,16 @@ describe("the Officer tab in the window", function()
 		assert.are.equal("officer", Hub.open("officer"))
 	end)
 
-	it("draws the roster by sign-up, readiness, sign-ups with the site's queue and Remind, and the push", function()
+	it("draws the roster by sign-up, readiness, sign-ups with the site's queue and Remind", function()
 		start()
 		Hub.open("officer")
 		local text, buttons = drawn()
 		for _, words in ipairs({ L.offRoster, L.offBySignup, L.offReadiness, L.guildSignups, "3 approvals on the site",
-			L.offPush, L.offLoot, L.offLootIdle, "Off tank open" }) do
+			L.offLoot, L.offLootIdle, "Off tank open" }) do
 			assert.is_truthy(text:find(words, 1, true), words)
 		end
 		assert.is_truthy(text:find("7 of 7 shown", 1, true))
 		assert.is_not_nil(buttons["Remind 1 in chat"])
-		assert.is_not_nil(buttons[L.offSend])
-		-- No build loaded: Send to guild cannot go.
-		assert.is_false(buttons[L.offSend]:IsEnabled())
 		assert.are.equal(L.offWhisperHint, Hub.footer.enter.text)
 		assert.is_truthy(Hub.headerFor(Hub.tab("officer")).identity:find("Thornwake Company", 1, true))
 	end)

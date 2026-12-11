@@ -17,10 +17,9 @@ local DATA = {
 		{ name = "Protection", talents = {} },
 	} } },
 	weights = { ["warrior-arms"] = { strength = 2, attack_power = 1 } },
-	dpsPerPoint = { ["warrior-arms"] = { reference = "attack_power", dps = 0.1, healing = false, weaponDps = 0.5,
-		[20] = { reference = "attack_power", dps = 0.1, weaponDps = 0.5 } } },
+	dpsPerPoint = { ["warrior-arms"] = { reference = "attack_power", dps = 0.1, healing = false, weaponDps = 0.5 } },
 	bis = { ["warrior-arms"] = {
-		[20] = { alliance = {
+		[60] = { alliance = {
 			chest = "300|D|Wailing Caverns: Mutanus the Devourer|0.33",
 			legs = "400|V|Bernard Brubaker",
 			finger1 = "500|Q|The Ring Quest",
@@ -28,19 +27,18 @@ local DATA = {
 			trinket1 = "600|W|Sludge Beast",
 			trinket2 = "600|W|Sludge Beast",
 		} },
-		[30] = { alliance = { chest = "310|V|Bernard Brubaker" } },
 	} },
 	bisNames = { [300] = "Mutant Scale Breastplate", [400] = "Chausses of Westfall", [500] = "Quest Ring",
-		[501] = "Other Quest Ring", [600] = "Sludge Charm", [310] = "Later Chest" },
+		[501] = "Other Quest Ring", [600] = "Sludge Charm" },
 }
 
 local function link(id, name)
-	return "|Hitem:" .. id .. "::::::::21:::::|h[" .. name .. "]|h"
+	return "|Hitem:" .. id .. "::::::::60:::::|h[" .. name .. "]|h"
 end
 
 local WORN_CHEST = link(200, "Worn Chest")
 local BAG_CHEST = link(201, "Bag Chest")
-local PLATE_CHEST = link(202, "Plate Chest")
+local LIBRAM = link(202, "Libram of Might")
 local WORN_MAIN = link(210, "Short Sword")
 local WORN_OFF = link(211, "Buckler")
 local BAG_AXE = link(212, "Great Axe")
@@ -56,7 +54,7 @@ local ITEMS = {
 		stats = { ITEM_MOD_STRENGTH_SHORT = 5 } },
 	[BAG_CHEST] = { id = 201, slot = "INVTYPE_CHEST", class = 4, sub = 3, name = "Bag Chest",
 		stats = { ITEM_MOD_STRENGTH_SHORT = 15 } },
-	[PLATE_CHEST] = { id = 202, slot = "INVTYPE_CHEST", class = 4, sub = 4, name = "Plate Chest",
+	[LIBRAM] = { id = 202, slot = "INVTYPE_RELIC", class = 4, sub = 7, name = "Libram of Might",
 		stats = { ITEM_MOD_STRENGTH_SHORT = 40 } },
 	[WORN_MAIN] = { id = 210, slot = "INVTYPE_WEAPON", class = 2, sub = 7, name = "Short Sword",
 		stats = { ITEM_MOD_STRENGTH_SHORT = 5 } },
@@ -104,7 +102,7 @@ end
 --- The client's English item type subtypes, by class and subclass id.
 local SUBTYPES = {
 	[2] = { [1] = "Two-Handed Axes", [7] = "One-Handed Swords" },
-	[4] = { [0] = "Miscellaneous", [3] = "Mail", [4] = "Plate", [6] = "Shields" },
+	[4] = { [0] = "Miscellaneous", [3] = "Mail", [6] = "Shields", [7] = "Librams" },
 }
 
 --- Item ids the client has not sent yet (GetItemInfo answers nil for them).
@@ -114,7 +112,7 @@ local SLOT_IDS = { head = 1, chest = 5, legs = 7, finger1 = 11, finger2 = 12, tr
 	main_hand = 16, off_hand = 17 }
 
 describe("SlotMarks", function()
-	local SlotMarks, ItemTooltip, Chip, Theme, Prefs, Follow, BagAddons
+	local SlotMarks, ItemTooltip, Chip, Theme, Prefs, BagAddons
 	local state
 
 	--- `worn` is { [slot] = link }, `bag` a list of links in bag 0, `extra` more client globals.
@@ -152,7 +150,7 @@ describe("SlotMarks", function()
 		end
 		state = mock.install({
 			class = { name = "Warrior", token = "WARRIOR" },
-			level = level or 21,
+			level = level or 60,
 			talents = helper.decidedTalents({ "Arms", "Fury", "Protection" }),
 			equipped = equipped,
 			bags = { [0] = bag or {} },
@@ -166,13 +164,11 @@ describe("SlotMarks", function()
 		helper.load("Gear")
 		helper.load("Talents")
 		Prefs = helper.load("Prefs")
-		Follow = helper.load("Follow")
 		helper.load("Progress")
 		ItemTooltip = helper.load("ItemTooltip")
 		Chip = helper.load("Chip")
 		BagAddons = helper.load("BagAddons")
 		SlotMarks = helper.load("SlotMarks")
-		Follow.build = { classSlug = "warrior", gear = {}, order = {} }
 		ItemTooltip.data = DATA
 		SlotMarks.data = DATA
 		return SlotMarks
@@ -283,11 +279,11 @@ describe("SlotMarks", function()
 		end)
 
 		-- Ruling 4: Rules.canEquip gates the chip's list, so neither mark shows.
-		it("never marks a plate chest at 21: no chip line, a refusal on the tooltip, no slot or bag mark", function()
-			start({ chest = WORN_CHEST }, { PLATE_CHEST })
+		it("never marks a libram on a warrior: no chip line, a refusal on the tooltip, no slot or bag mark", function()
+			start({ chest = WORN_CHEST }, { LIBRAM })
 			assert.is_nil(chipLine())
-			local lines = ItemTooltip.section(ItemTooltip.contextFor(DATA, PLATE_CHEST))
-			assert.are.equal(string.format(L.tooltipNotUntil, "Plate armor", 40), lines[1].text)
+			local lines = ItemTooltip.section(ItemTooltip.contextFor(DATA, LIBRAM))
+			assert.are.equal(string.format(L.tooltipNotFor, "warriors"), lines[1].text)
 			local marks = SlotMarks.compute(DATA)
 			assert.are.same({}, marks.arrows)
 			assert.are.same({}, marks.links)
@@ -301,10 +297,12 @@ describe("SlotMarks", function()
 			assert.is_false(arrowOn(_G.ContainerFrame1Item1))
 		end)
 
-		it("draws no arrow with no build loaded, as the chip offers none", function()
+		-- Raid first, ruling 1: the arrows read the player's own talents, over an old saved pick.
+		it("arrows show with a read spec and no followed build", function()
 			start({ chest = WORN_CHEST }, { BAG_CHEST })
-			Follow.build = nil
-			assert.are.same({}, SlotMarks.compute(DATA).arrows)
+			assert.is_true(SlotMarks.compute(DATA).arrows.chest)
+			Prefs.chipCharacter(require("Export").characterKey(), nil, true).pathChosen = "warrior-fury"
+			assert.is_true(SlotMarks.compute(DATA).arrows.chest)
 		end)
 	end)
 
@@ -336,8 +334,8 @@ describe("SlotMarks", function()
 			assert.is_nil(marks.targets.legs)
 		end)
 
-		it("leaves a worn slot that holds until the next rung (no Next line on its hover)", function()
-			-- The bag chest (15 Str) worn beats the pick (10): "No upgrade until level 30".
+		it("leaves a worn slot that holds against the pick (no Next line on its hover)", function()
+			-- The bag chest (15 Str) worn beats the pick (10): "Better than the level 60 pick".
 			start({ chest = BAG_CHEST }, {})
 			assert.is_nil(SlotMarks.compute(DATA).targets.chest)
 		end)
@@ -356,11 +354,11 @@ describe("SlotMarks", function()
 		end)
 	end)
 
-	-- Hotfix 2.0.2: below the first band (the data's bands start at 20) nothing is an upgrade yet, so
-	-- no arrow, no bag arrow and no gold corner: the hover says where picks start instead.
-	describe("below the first band (level 18)", function()
+	-- Raid first: below level 60 nothing is an upgrade yet, so no arrow, no bag arrow and no gold
+	-- corner: the hover says where picks start instead.
+	describe("below level 60 (level 59)", function()
 		it("draws no arrow, no bag mark and no target corner, and the chip has no gear line", function()
-			start({ chest = WORN_CHEST }, {}, nil, 18)
+			start({ chest = WORN_CHEST }, {}, nil, 59)
 			local marks = SlotMarks.compute(DATA)
 			assert.are.same({}, marks.arrows)
 			assert.are.same({}, marks.links)
@@ -373,24 +371,26 @@ describe("SlotMarks", function()
 			assert.is_false(targetOn(legs))
 		end)
 
-		it("draws no gold corner for the first band's picks, though a bag item beating the worn one still arrows", function()
-			-- The arrow is the bag-versus-worn verdict (band-independent, real leveling gear); the corner
-			-- is the band's pick, which does not exist yet.
-			start({ chest = WORN_CHEST }, { BAG_CHEST }, nil, 18)
+		it("draws no arrow either for a bag item that beats the worn one, and no gold corner", function()
+			-- Upgrades start at 60 (Progress.bagUpgrades): the bag chest that wins there arrows nothing at 59.
+			start({ chest = WORN_CHEST }, { BAG_CHEST }, nil, 59)
 			local marks = SlotMarks.compute(DATA)
-			assert.are.same({ chest = true }, marks.arrows)
+			assert.are.same({}, marks.arrows)
+			assert.are.same({}, marks.links)
 			assert.are.same({}, marks.targets)
+			assert.is_nil(chipLine())
 		end)
 
 		it("keeps the empty slot's hover a Picks start line, never a Next line", function()
-			start({ chest = WORN_CHEST }, {}, nil, 18)
+			start({ chest = WORN_CHEST }, {}, nil, 59)
 			local lines = ItemTooltip.emptySlotSection(ItemTooltip.baseContext(DATA), "legs")
 			assert.are.equal("firstBand", lines[1].kind)
+			assert.are.equal(string.format(L.tooltipUntilFirstBand, 60), lines[1].text)
 			assert.are.equal("at", lines[2].kind)
 		end)
 
-		it("serves the same marks from level 20", function()
-			start({ chest = WORN_CHEST }, { BAG_CHEST }, nil, 20)
+		it("serves the marks from level 60", function()
+			start({ chest = WORN_CHEST }, { BAG_CHEST }, nil, 60)
 			assert.are.same({ chest = true }, SlotMarks.compute(DATA).arrows)
 		end)
 	end)
@@ -660,7 +660,7 @@ describe("SlotMarks", function()
 			_G.HandleModifiedItemClick(BAG_CHEST)
 			-- What is worn, or an item with no arrow, keeps the client's own click.
 			_G.HandleModifiedItemClick(WORN_CHEST)
-			_G.HandleModifiedItemClick(PLATE_CHEST)
+			_G.HandleModifiedItemClick(LIBRAM)
 			assert.are.same({ "chest" }, opened)
 			assert.are.equal("chest", SlotMarks.bagSlotOf(BAG_CHEST, { { link = BAG_CHEST, slot = "chest" } }))
 			assert.is_nil(SlotMarks.bagSlotOf(nil, { { link = BAG_CHEST, slot = "chest" } }))
@@ -789,7 +789,7 @@ describe("SlotMarks", function()
 
 		it("puts the arrow in Baganator's top right corner on the bag item the chip lists, and only there", function()
 			local fake = baganator()
-			start({ chest = WORN_CHEST }, { BAG_CHEST, PLATE_CHEST }, { Baganator = fake,
+			start({ chest = WORN_CHEST }, { BAG_CHEST, LIBRAM }, { Baganator = fake,
 				C_AddOns = loaded("Baganator") })
 			SlotMarks.register()
 			local widget = fake.widgets[BagAddons.BAGANATOR_WIDGET]
@@ -801,7 +801,7 @@ describe("SlotMarks", function()
 			assert.are.equal(Theme.SIZES.mark, glyph:GetWidth())
 			assert.are.equal(Theme.SIZES.mark, glyph:GetHeight())
 			assert.is_true(widget.onUpdate(glyph, { itemLink = BAG_CHEST }))
-			assert.is_false(widget.onUpdate(glyph, { itemLink = PLATE_CHEST }))
+			assert.is_false(widget.onUpdate(glyph, { itemLink = LIBRAM }))
 			assert.is_false(widget.onUpdate(glyph, {}))
 			-- The paper doll and the bag agree: the chest slot carries the arrow too.
 			assert.is_true(SlotMarks.current().arrows.chest == true)
@@ -854,9 +854,9 @@ describe("SlotMarks", function()
 
 		it("puts the arrow on the bag item the chip lists, and only there", function()
 			local fake = bagnon()
-			start({ chest = WORN_CHEST }, { BAG_CHEST, PLATE_CHEST }, { Bagnon = fake, C_AddOns = loaded("Bagnon") })
+			start({ chest = WORN_CHEST }, { BAG_CHEST, LIBRAM }, { Bagnon = fake, C_AddOns = loaded("Bagnon") })
 			SlotMarks.register()
-			local upgrade, other = bagnonButton(BAG_CHEST), bagnonButton(PLATE_CHEST)
+			local upgrade, other = bagnonButton(BAG_CHEST), bagnonButton(LIBRAM)
 			fake.Item.Update(upgrade)
 			fake.Item.Update(other)
 			assert.is_true(arrowOn(upgrade))
@@ -916,7 +916,7 @@ describe("SlotMarks", function()
 			end })
 			local marks
 			assert.has_no.errors(function()
-				marks = SlotMarks.marks({}, { chest = 202, legs = 400 }, { PLATE_CHEST })
+				marks = SlotMarks.marks({}, { chest = 202, legs = 400 }, { LIBRAM })
 			end)
 			assert.is_nil(marks.targets.chest)
 			assert.are.equal(400, marks.targets.legs)
@@ -1026,21 +1026,15 @@ describe("SlotMarks", function()
 			assert.are.equal(string.format(L.diagBagAddon, "Baganator"), SlotMarks.diagLine())
 		end)
 
-		-- M3: a carried pick the character cannot equip yet is not "carried": the corner shows.
-		it("keeps the corner for a carried pick the character cannot wear yet (M3)", function()
-			local plateData = setmetatable({ bis = { ["warrior-arms"] = { [20] = { alliance = {
-				chest = "202|V|Plate Vendor" } } } } }, { __index = DATA })
-			start({ chest = WORN_CHEST }, { PLATE_CHEST })
-			SlotMarks.data, ItemTooltip.data = plateData, plateData
-			local marks = SlotMarks.compute(plateData)
-			assert.are.equal(202, marks.targets.chest)
-			assert.is_nil(marks.arrows.chest)
-			-- At 40 the plate chest is wearable: it is carried, so no corner, and it is an upgrade.
-			start({ chest = WORN_CHEST }, { PLATE_CHEST }, nil, 40)
-			SlotMarks.data, ItemTooltip.data = plateData, plateData
-			local at40 = SlotMarks.compute(plateData)
-			assert.is_nil(at40.targets.chest)
-			assert.is_true(at40.arrows.chest)
+		-- M3: a carried pick the character cannot equip is not "carried": the corner shows.
+		it("keeps the corner for a carried pick the character cannot wear (M3)", function()
+			local relicData = setmetatable({ bis = { ["warrior-arms"] = { [60] = { alliance = {
+				ranged = "202|V|Relic Vendor" } } } } }, { __index = DATA })
+			start({ chest = WORN_CHEST }, { LIBRAM })
+			SlotMarks.data, ItemTooltip.data = relicData, relicData
+			local marks = SlotMarks.compute(relicData)
+			assert.are.equal(202, marks.targets.ranged)
+			assert.is_nil(marks.arrows.ranged)
 		end)
 
 		-- M4: one failure turns the marks off until /reload, says so once, never spams.
@@ -1066,7 +1060,7 @@ describe("SlotMarks", function()
 
 		-- N1: an empty off hand under a worn two-hander says so on its hover and has no corner.
 		it("draws no corner on an empty off hand under a worn two-hander (N1)", function()
-			local offData = setmetatable({ bis = { ["warrior-arms"] = { [20] = { alliance = {
+			local offData = setmetatable({ bis = { ["warrior-arms"] = { [60] = { alliance = {
 				off_hand = "211|V|Shield Vendor" } } } } }, { __index = DATA })
 			start({ main_hand = BAG_AXE }, {})
 			SlotMarks.data, ItemTooltip.data = offData, offData
@@ -1079,14 +1073,12 @@ describe("SlotMarks", function()
 
 	-- Fix round 3 (hunter-9/10).
 	describe("fix round 3", function()
-		-- 1: the corner means a next target for THIS band, never a later band's At line.
-		it("draws no corner on a slot whose hover names the band's pick it holds against, with a later band's At line",
-			function()
+		-- 1: the corner means a next target, never the pick a worn item already holds against.
+		it("draws no corner on a slot whose hover names the band's pick it holds against", function()
 			start({ chest = BAG_CHEST }, {})
 			local lines = ItemTooltip.sectionFor(BAG_CHEST, ItemTooltip.baseContext(DATA)).lines
 			assert.are.equal("hold", lines[1].kind)
-			assert.is_truthy(lines[1].text:find("the 20 to 29 pick: ", 1, true), lines[1].text)
-			assert.are.equal("at", lines[2].kind)
+			assert.is_truthy(lines[1].text:find("the level 60 pick: ", 1, true), lines[1].text)
 			local chest = slotButton("CharacterChestSlot")
 			SlotMarks.drawPaperDoll()
 			assert.is_false(targetOn(chest))
@@ -1179,25 +1171,21 @@ describe("SlotMarks", function()
 	end)
 
 	-- Fix round 4, ruling 1 (hunter-12): the hunter wears the band's own Hands pick, so the
-	-- hover reads "Best until level 30 / At level 30: <the 30 band's pick> / Planned for
-	-- Beast Mastery at 20". The picks are read from the shipped Data, which the nightly
-	-- regenerates (the pick moved from Gloves of the Fang to the Serpent's Gloves when the
-	-- 2026-10-31 pet rework changed the hunter's weights), so only the behaviour is pinned.
-	-- Through the real section path with the real Data: no Next line, so no corner; the At
-	-- line's later pick never becomes a target.
-	describe("fix round 4: the hunter's Best until slot, from the real data", function()
+	-- hover reads "Best at level 60". The picks are read from the shipped Data's level 60 band,
+	-- which the nightly regenerates, so only the behaviour is pinned. Through the real section
+	-- path with the real Data: no Next line, so no corner.
+	describe("fix round 4: the hunter's Best slot, from the real data", function()
 		local SHIPPED = require("Data")
 		local function bandPick(band, slot)
 			local entry = SHIPPED.bis["hunter-beast-mastery"][band].alliance[slot]
 			local id = tonumber(entry:match("^(%d+)|"))
 			return id, SHIPPED.bisNames[id]
 		end
-		local GLOVES_ID, GLOVES_NAME = bandPick(20, "hands")
-		local BELT_PICK_ID, BELT_PICK_NAME = bandPick(20, "waist")
-		local BELT_PICK_LINK = string.format("|cff1eff00|Hitem:%d::::::::24:::::|h[%s]|h|r", BELT_PICK_ID, BELT_PICK_NAME)
-		local _, NEXT_HANDS_NAME = bandPick(30, "hands")
-		local GLOVES = string.format("|cff1eff00|Hitem:%d::::::::24:::::|h[%s]|h|r", GLOVES_ID, GLOVES_NAME)
-		local BELT = "|cff1eff00|Hitem:4999::::::::24:::::|h[Azora's Will]|h|r"
+		local GLOVES_ID, GLOVES_NAME = bandPick(60, "hands")
+		local BELT_PICK_ID, BELT_PICK_NAME = bandPick(60, "waist")
+		local BELT_PICK_LINK = string.format("|cff1eff00|Hitem:%d::::::::60:::::|h[%s]|h|r", BELT_PICK_ID, BELT_PICK_NAME)
+		local GLOVES = string.format("|cff1eff00|Hitem:%d::::::::60:::::|h[%s]|h|r", GLOVES_ID, GLOVES_NAME)
+		local BELT = "|cff1eff00|Hitem:4999::::::::60:::::|h[Azora's Will]|h|r"
 		local REAL = {
 			[GLOVES] = { id = GLOVES_ID, slot = "INVTYPE_HAND", name = GLOVES_NAME,
 				stats = { ITEM_MOD_STRENGTH_SHORT = 4, ITEM_MOD_AGILITY_SHORT = 6 } },
@@ -1210,7 +1198,7 @@ describe("SlotMarks", function()
 			local itemStats = { [GLOVES] = REAL[GLOVES].stats, [BELT] = REAL[BELT].stats,
 				[BELT_PICK_LINK] = REAL_BY_ID[BELT_PICK_ID].stats }
 			mock.install({
-				class = { name = "Hunter", token = "HUNTER" }, level = 24,
+				class = { name = "Hunter", token = "HUNTER" }, level = 60,
 				talents = helper.decidedTalents({ "Beast Mastery", "Marksmanship", "Survival" }),
 				equipped = { [10] = GLOVES, [6] = BELT },
 				itemStats = itemStats,
@@ -1238,7 +1226,6 @@ describe("SlotMarks", function()
 			helper.load("Gear")
 			helper.load("Talents")
 			helper.load("Prefs")
-			helper.load("Follow")
 			helper.load("Progress")
 			ItemTooltip = helper.load("ItemTooltip")
 			helper.load("Chip")
@@ -1248,7 +1235,7 @@ describe("SlotMarks", function()
 			return Data
 		end
 
-		it("draws no corner on the Hands: the section is Best until with an At line, never a Next line", function()
+		it("draws no corner on the Hands: the section is Best at level 60, never a Next line", function()
 			local Data = hunter()
 			local base = ItemTooltip.baseContext(Data)
 			assert.are.equal("hunter-beast-mastery", base.spec)
@@ -1257,11 +1244,8 @@ describe("SlotMarks", function()
 			for index, line in ipairs(lines) do
 				texts[index] = line.text
 			end
-			local after = ItemTooltip.bandAfter(Data, base.spec, base.faction, "hands", 20, GLOVES_ID)
-			assert.are.equal(ItemTooltip.bestText(20, after), texts[1])
-			assert.are.equal("at", lines[2].kind)
-			assert.are.equal("support", lines[2].role)
-			assert.is_truthy(texts[2]:find(NEXT_HANDS_NAME, 1, true))
+			assert.are.equal(ItemTooltip.bestText(60, nil), texts[1])
+			assert.are.equal(string.format(L.tooltipBestAtCap, 60), texts[1])
 			assert.is_nil(SlotMarks.nextOf(lines))
 			assert.is_nil(SlotMarks.compute(Data).targets.hands)
 			local hands = _G.CreateFrame("Button", "CharacterHandsSlot")

@@ -300,11 +300,10 @@ function Export.dropAliases(characters)
 end
 
 --- name, realm, region as both Export.characterKey and Export.save need
---- them -- one path, so the key ForeverSixtyDB.characters and
---- ForeverSixtyDB.follows both index by can never drift from the record
---- Export.save writes. Guarded rather than called straight (unlike
---- characterInfo above): Follow reaches this on every load/restore/forget,
---- including from specs that never install the client mock at all.
+--- them -- one path, so the key ForeverSixtyDB.characters indexes by can
+--- never drift from the record Export.save writes. Guarded rather than
+--- called straight (unlike characterInfo above): specs that never install
+--- the client mock at all reach this too.
 local function characterParts()
 	local name = Compat.playerName() or "player"
 	local realm = type(GetRealmName) == "function" and GetRealmName() or ""
@@ -323,8 +322,8 @@ local characterKeyOf = Export.keyFor
 --- The account-wide key this client's saved data indexes by: the same
 --- region/realm/name Export.save has always written into
 --- ForeverSixtyDB.characters (realm stands in for ruleset, spike check
---- 12). Follow's per-character state and inbox filter use this so a
---- second character logging in never reads the first one's build.
+--- 12). The inbox filter and every per-character pref use this so a second
+--- character logging in never reads the first one's.
 function Export.characterKey()
 	return characterKeyOf(characterParts())
 end
@@ -606,7 +605,7 @@ local function rosterSnapshot(guild, members, codes)
 	return { guild = guild, members = members, optout_codes = #codes > 0 and codes or nil }
 end
 
---- The members of `guild` this session heard on GUILD, by name: the seven contract fields,
+--- The members of `guild` this session heard on GUILD, by name: the six contract fields,
 --- `seen_at` as local wall time. `seen` is Comms.seen (its `time` is the game clock), `now`
 --- the game clock and `wallNow` the wall clock at the same moment; `classes` is the class
 --- token by name, and a name it lacks leaves `class` out.
@@ -619,7 +618,6 @@ local function rosterMembers(seen, now, wallNow, classes)
 				level = entry.level or 0,
 				spec = entry.spec or "-",
 				gear_gap = entry.gearGap or 0,
-				build = entry.buildName or "",
 				seen_at = date(Export.SAVED_AT_FORMAT, wallNow - (now - (entry.time or now))),
 				class = (classes or {})[(name:gsub("%-.*$", ""))],
 			}

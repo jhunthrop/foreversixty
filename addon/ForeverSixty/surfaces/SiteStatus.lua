@@ -1,30 +1,23 @@
 -- addon/ForeverSixty/surfaces/SiteStatus.lua
--- What the site has of this character and what the inbox holds (X.3): the two /fs diag lines,
--- the headline's verdict, the one chat line at login (builds the site sent; the companion's freshness
--- is the window's Me tab footer, design/specs/2026-11-13-addon-hub.md 3.4), and the chip's "a build is
--- waiting".
--- Reads the companion's inbox (the per-character "ack" and the builds), the character's
--- record in ForeverSixtyDB, and the clock. Writes no frame and runs no OnUpdate: the login
--- line is one timer through Theme.after.
+-- What the site has of this character and what the inbox holds (X.3): the two /fs diag lines and
+-- the headline's verdict (the companion's freshness is the window's Me tab footer,
+-- design/specs/2026-11-13-addon-hub.md 3.4).
+-- Reads the companion's inbox (the per-character "ack" and the messages), the character's
+-- record in ForeverSixtyDB, and the clock. Writes no frame and runs no OnUpdate.
 local _, ns = ...
 ns = type(ns) == "table" and ns or {}
 
 local L = ns.L or require("Locale")
-local Theme = ns.Theme or require("Theme")
 local Codec = ns.Codec or require("Codec")
-local Follow = ns.Follow or require("Follow")
 local Context = ns.Context or require("Context")
 local Export = ns.Export or require("Export")
 local Compat = ns.Compat or require("Compat")
-local BuildDialog = ns.BuildDialog or require("BuildDialog")
 local CopyBox = ns.CopyBox or require("CopyBox")
 
 local SiteStatus = {}
 
 --- The site has seen the character "recently" within a day.
 SiteStatus.FRESH_SECONDS = 24 * 3600
---- Seconds after PLAYER_ENTERING_WORLD of the login line: with the export's first refresh.
-SiteStatus.LOGIN_DELAY = 5
 
 local function record()
 	local characters = ForeverSixtyDB and ForeverSixtyDB.characters
@@ -54,21 +47,12 @@ local function ackedCharacters()
 	return count
 end
 
---- The builds waiting for this character: the inbox's rows nobody has used or dismissed.
-function SiteStatus.waiting(data)
-	local ok, rows = pcall(function()
-		return (BuildDialog.inboxRows(Follow.inboxBuilds(ForeverSixtyInbox, Export.characterKey()),
-			Follow.dismissedSet(), data, BuildDialog.player()))
-	end)
-	return ok and type(rows) == "table" and rows or {}
-end
-
---- The messages (other than builds and acks) addressed to this character or to none, counted by
---- kind: { guild = 1 }.
+--- The messages (other than acks) addressed to this character or to none, counted by kind:
+--- { guild = 1 }.
 local function messageCounts()
 	local counts = {}
 	for kind in pairs(Codec.MESSAGE_TYPES) do
-		if kind ~= "ack" and kind ~= "build" then
+		if kind ~= "ack" then
 			local found = #Codec.inboxMessages(ForeverSixtyInbox, Export.characterKey(), kind)
 			if found > 0 then
 				counts[kind] = found
@@ -94,8 +78,7 @@ local function messageWords(counts)
 end
 
 --- What the addon remembers of this character's logins, in ForeverSixtyDB.site[key] so a /reload
---- keeps it: { loginAt (epoch of the last login), said (the login line said last) }. Nil when nothing
---- is kept and `create` is not set.
+--- keeps it: { loginAt (epoch of the last login) }. Nil when nothing is kept and `create` is not set.
 function SiteStatus.memory(create)
 	if type(ForeverSixtyDB) ~= "table" then
 		if not create then
@@ -163,39 +146,18 @@ function SiteStatus.siteLine(facts)
 	return string.format(L.diagSiteSeen, stamp, facts.characters)
 end
 
-local function nameList(rows)
-	local names = {}
-	for index, row in ipairs(rows) do
-		names[index] = tostring(row.name):gsub("|", "||")
-	end
-	return table.concat(names, ", ")
-end
-
 --- "Inbox: ..." for /fs diag. The inbox is read at login only, so an empty one says as of when (the
 --- client clock at login, in the chat's own format) and that /reload does not read it again.
-function SiteStatus.inboxLine(data, facts)
-	local rows, counts = SiteStatus.waiting(data), messageCounts()
-	if #rows == 0 and next(counts) == nil then
+function SiteStatus.inboxLine(facts)
+	local counts = messageCounts()
+	if next(counts) == nil then
 		facts = facts or SiteStatus.facts()
 		if facts.loginAt == nil then
 			return L.diagInboxEmptyNoLogin
 		end
 		return string.format(L.diagInboxEmpty, CopyBox.when(facts.loginAt, facts.clock))
 	end
-	-- With no message to count, the builds alone (never "0 messages").
-	if next(counts) == nil then
-		if #rows == 1 then
-			return string.format(L.diagInboxBuildAlone, nameList(rows))
-		end
-		return string.format(L.diagInboxBuildsAlone, #rows, nameList(rows))
-	end
-	local words = messageWords(counts)
-	if #rows == 0 then
-		return string.format(L.diagInboxNoBuilds, words)
-	elseif #rows == 1 then
-		return string.format(L.diagInboxBuildOne, nameList(rows), words)
-	end
-	return string.format(L.diagInboxBuilds, #rows, nameList(rows), words)
+	return string.format(L.diagInboxHolds, messageWords(counts))
 end
 
 --- Whether "Everything is working." may be said: the export has gear and the site has seen
@@ -205,58 +167,21 @@ function SiteStatus.healthy(facts)
 end
 
 --- The /fs diag lines after the Export line, and the headline for the all-clear.
-function SiteStatus.diag(data)
+function SiteStatus.diag()
 	local facts = SiteStatus.facts()
-	return { SiteStatus.siteLine(facts), SiteStatus.inboxLine(data, facts) }, SiteStatus.healthy(facts)
+	return { SiteStatus.siteLine(facts), SiteStatus.inboxLine(facts) }, SiteStatus.healthy(facts)
 end
 
---- The one chat line at login (the text after the addon's prefix): the builds the site sent that wait,
---- named with the character they are for; nil with none. Everything else the site and the companion
---- say is on the window's Me tab, not in chat.
-function SiteStatus.loginLine(data)
-	local rows = SiteStatus.waiting(data)
-	if #rows == 0 then
-		return nil
-	end
-	local who = BuildDialog.player()
-	who = who ~= nil and who.name or nil
-	who = who ~= nil and who ~= "" and who or L.siteLoginSelf
-	if #rows == 1 then
-		return string.format(L.siteLoginBuild, who, nameList(rows))
-	end
-	return string.format(L.siteLoginBuilds, #rows, who, nameList(rows))
-end
-
---- PLAYER_ENTERING_WORLD (`initial`: a login from the character screen, `reloading`: a /reload; both
---- false: a loading screen in the world, which says nothing): five seconds in (after the export's
---- refresh, queued first), say the one line that is true, if any. The rule, so the same line is
---- never said twice in a row for the same inbox: a login always says its line (the inbox was just
---- read, and a build waiting is news at every login until it is used); a /reload says it only when
---- it differs from the line said last (the client writes the old inbox back on a reload, so nothing
---- new can have arrived, and the walk's "it never arrives on /reload" must not be answered with the
---- same sentence again). Using a build says nothing here: this runs on entering the world only. A
---- client that passes neither flag counts as a login once, and as a reload after.
-function SiteStatus.afterEnteringWorld(data, initial, reloading)
+--- PLAYER_ENTERING_WORLD (`initial`: a login from the character screen, `reloading`: a /reload): a login
+--- keeps its time for the inbox line ("as of your login at"). A client that passes neither flag counts as a
+--- login once, and as a reload after.
+function SiteStatus.afterEnteringWorld(initial, reloading)
 	local legacy = initial == nil and reloading == nil
-	if initial == false and reloading == false then
-		return
-	end
 	local login = initial == true or (legacy and not SiteStatus.announced)
 	SiteStatus.announced = true
-	local remembered = SiteStatus.memory(true)
 	if login then
-		remembered.loginAt = CopyBox.liveClock().now
+		SiteStatus.memory(true).loginAt = CopyBox.liveClock().now
 	end
-	Theme.after(SiteStatus.LOGIN_DELAY, function()
-		local line = SiteStatus.loginLine(data)
-		local again = not login and line == remembered.said
-		if line ~= nil and not again then
-			Theme.say(line)
-		end
-		if line ~= nil or login then
-			remembered.said = line
-		end
-	end)
 end
 
 ns.SiteStatus = SiteStatus

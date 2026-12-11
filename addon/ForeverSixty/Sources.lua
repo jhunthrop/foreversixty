@@ -7,8 +7,7 @@
 -- the chip and the tooltips follow one rule.
 --
 -- The choice is per character: Prefs' gearSources.byCharacter[key].on, a list of kind ids, or no
--- entry. No entry is the site's default for the band looked at (below 60 every kind but
--- Reputation, standings up to Friendly still counting; at 60 every kind). A saved list is literal.
+-- entry. No entry is the site's default at 60: every kind. A saved list is literal.
 local _, ns = ...
 ns = type(ns) == "table" and ns or {}
 local L = ns.L or require("Locale")
@@ -33,15 +32,9 @@ Sources.LABEL_KEYS = { dungeon = "sourcesKindDungeon", raid = "sourcesKindRaid",
 --- The standing letters of the packed tail (pipeline.addonlua.STANDING_CODES), their order, and
 --- each standing's word as a Locale key.
 Sources.STANDING_OF_CODE = { n = "neutral", f = "friendly", h = "honored", r = "revered", e = "exalted" }
-local STANDING_RANK = { neutral = 0, friendly = 1, honored = 2, revered = 3, exalted = 4 }
 Sources.STANDING_KEYS = { neutral = "sourcesStandingNeutral", friendly = "sourcesStandingFriendly",
 	honored = "sourcesStandingHonored", revered = "sourcesStandingRevered", exalted = "sourcesStandingExalted" }
 
---- The leveling default keeps reputation items up to this standing (page-state.ts's defaultSources,
---- source-choice.ts's repCap).
-Sources.REP_CAP = "friendly"
---- At this band and up the default is every kind (page-state.ts's MAX_BAND).
-Sources.MAX_BAND = 60
 --- The kinds the site's Pre-raid view turns off (pre-raid.ts's PRE_RAID_OFF).
 Sources.PRE_RAID_OFF = { raid = true, pvp = true }
 --- The second slot of each pair and its first (source-filter.ts's PAIR_FIRST): the second slot steers
@@ -82,34 +75,16 @@ function Sources.ordered(list)
 	return out
 end
 
---- The kinds on with no saved choice (page-state.ts's defaultSources): below MAX_BAND every kind but
---- Reputation, at it every kind. Pure.
-function Sources.defaultOn(band)
+--- The kinds on with no saved choice (page-state.ts's defaultSources at 60): every kind. Pure.
+function Sources.defaultOn()
 	local out = {}
-	for _, kind in ipairs(Sources.KINDS) do
-		if kind ~= "rep" or (type(band) == "number" and band >= Sources.MAX_BAND) then
-			out[#out + 1] = kind
-		end
+	for index, kind in ipairs(Sources.KINDS) do
+		out[index] = kind
 	end
 	return out
 end
 
-local function isLevelingDefault(on, band)
-	if not (type(band) == "number" and band < Sources.MAX_BAND) or #on ~= #Sources.KINDS - 1 then
-		return false
-	end
-	for _, kind in ipairs(on) do
-		if kind == "rep" then
-			return false
-		end
-	end
-	return true
-end
-
-local function isPreRaid(on, band)
-	if not (type(band) == "number" and band >= Sources.MAX_BAND) then
-		return false
-	end
+local function isPreRaid(on)
 	local wanted = 0
 	for _, kind in ipairs(Sources.KINDS) do
 		if not Sources.PRE_RAID_OFF[kind] then
@@ -127,33 +102,27 @@ local function isPreRaid(on, band)
 	return true
 end
 
---- A filter state from the kinds on and the band (source-choice.ts's sourceChoiceFor): { on (the
---- kinds, in order), set (kind -> true, Reputation included under the cap), repCap ("friendly" for
---- the leveling default only), all (every kind on: the published picks), levelingDefault, preRaid,
---- saved, id (a key for caches) }. Pure.
-function Sources.stateOf(on, band, saved)
+--- A filter state from the kinds on (source-choice.ts's sourceChoiceFor): { on (the kinds, in
+--- order), set (kind -> true), all (every kind on: the published picks), preRaid, saved, id (a key
+--- for caches) }. Pure.
+function Sources.stateOf(on, saved)
 	on = Sources.ordered(on)
 	local state = { on = on, set = {}, saved = saved == true }
 	for _, kind in ipairs(on) do
 		state.set[kind] = true
 	end
 	state.all = #on == #Sources.KINDS
-	state.levelingDefault = isLevelingDefault(on, band)
-	state.preRaid = isPreRaid(on, band)
-	if state.levelingDefault then
-		state.repCap = Sources.REP_CAP
-		state.set.rep = true
-	end
-	state.id = table.concat(on, ",") .. (state.repCap ~= nil and "|" .. state.repCap or "")
+	state.preRaid = isPreRaid(on)
+	state.id = table.concat(on, ",")
 	return state
 end
 
 --- Every kind on, as the published picks are ranked: the state for another player's gear (the group
 --- panel, the loot council, the hello's gap), never filtered by this character's choice.
-Sources.ALL = Sources.stateOf(Sources.KINDS, Sources.MAX_BAND)
+Sources.ALL = Sources.stateOf(Sources.KINDS)
 
 --- This character's key (Export.characterKey), read late (Export loads before this file); nil where
---- the client cannot say yet, which reads as no saved choice: the band's default.
+--- the client cannot say yet, which reads as no saved choice: the default.
 function Sources.characterKey()
 	local Export = ns.Export or require("Export")
 	local ok, key = pcall(Export.characterKey)
@@ -180,27 +149,23 @@ end
 
 --- Bumped on every change, so a state cached under an older choice is never served.
 Sources.version = 0
-local cache = { version = -1, key = nil, states = {} }
+local cache = { version = -1, key = nil }
 
---- The state for `band` (Sources.stateOf over the saved kinds, else the band's default) of `key`
---- (this character's by default). Cached until the choice or the character changes.
-function Sources.state(band, key)
+--- The state (Sources.stateOf over the saved kinds, else the default) of `key` (this character's
+--- by default). Cached until the choice or the character changes.
+function Sources.state(key)
 	key = key or Sources.characterKey()
-	local defaulted = not (type(band) == "number" and band >= Sources.MAX_BAND)
 	-- The saved table itself is part of the key: a SavedVariables reload (or a spec's fresh one) is a
 	-- new table, and a state read from the old one is never served.
 	local byCharacter = Prefs.current().gearSources.byCharacter
 	if cache.version ~= Sources.version or cache.key ~= key or cache.byCharacter ~= byCharacter then
-		cache = { version = Sources.version, key = key, byCharacter = byCharacter, states = {} }
+		cache = { version = Sources.version, key = key, byCharacter = byCharacter }
 	end
-	local slot = defaulted and "below" or "cap"
-	local state = cache.states[slot]
-	if state == nil then
+	if cache.state == nil then
 		local saved = Sources.saved(key)
-		state = Sources.stateOf(saved or Sources.defaultOn(band), band, saved ~= nil)
-		cache.states[slot] = state
+		cache.state = Sources.stateOf(saved or Sources.defaultOn(), saved ~= nil)
 	end
-	return state
+	return cache.state
 end
 
 --- What runs after the choice changes (the panel, the flyout, the Settings group and every surface
@@ -251,10 +216,10 @@ function Sources.choose(on, key)
 	return entry.on
 end
 
---- Turn one kind on or off from what `band` shows now, and save the result.
-function Sources.toggle(kind, band, key)
+--- Turn one kind on or off from what shows now, and save the result.
+function Sources.toggle(kind, key)
 	local next, found = {}, false
-	for _, current in ipairs(Sources.state(band, key).on) do
+	for _, current in ipairs(Sources.state(key).on) do
 		if current == kind then
 			found = true
 		else
@@ -281,14 +246,12 @@ end
 
 -- The words ----------------------------------------------------------------------------------------
 
---- The state in words (source-choice.ts's sourcesFieldLabel): "All sources", "No rep above Friendly",
---- "Pre-raid", "Dungeon only", "6 of 8 sources", "No sources". Pure.
+--- The state in words (source-choice.ts's sourcesFieldLabel): "All sources", "Pre-raid", "Dungeon only",
+--- "6 of 8 sources", "No sources". Pure.
 function Sources.words(state)
 	local count = #state.on
 	if state.all then
 		return L.sourcesAll
-	elseif state.levelingDefault then
-		return L.sourcesLevelingDefault
 	elseif state.preRaid then
 		return L.sourcesPreRaid
 	elseif count == 1 then
@@ -299,13 +262,10 @@ function Sources.words(state)
 	return string.format(L.sourcesSome, count, #Sources.KINDS)
 end
 
---- The hover on the words: "Off: Reputation, PvP" (the leveling default's own line), nil at All
---- sources. Pure.
+--- The hover on the words: "Off: Reputation, PvP", nil at All sources. Pure.
 function Sources.offLine(state)
 	if state.all then
 		return nil
-	elseif state.levelingDefault then
-		return L.sourcesOffLevelingTip
 	end
 	local off = {}
 	for _, kind in ipairs(Sources.KINDS) do
@@ -318,33 +278,22 @@ end
 
 -- The re-pick --------------------------------------------------------------------------------------
 
-local function aboveCap(standing)
-	return (STANDING_RANK[standing or ""] or math.huge) > STANDING_RANK[Sources.REP_CAP]
-end
-
 --- The kinds a PvP gate (the packed tail's `^`: a PvP rank's or a battleground faction's item) also
 --- holds to PvP: buying it or earning it by standing; a drop of the same item is never gated.
 Sources.PVP_GATED = { vendor = true, rep = true }
 
 --- Whether the Reputation switch lets an item asking `standing` through: an item that asks any
 --- standing is a Reputation item whatever its own kind (a quartermaster's goods are), so it needs
---- Reputation on; under the leveling default's cap only up to Friendly.
+--- Reputation on.
 local function repGateOpen(state, standing)
-	if standing == nil then
-		return true
-	end
-	return state.set.rep == true and (state.repCap == nil or not aboveCap(standing))
+	return standing == nil or state.set.rep == true
 end
 
 --- Whether an item of filter `kind` asking `standing` (and held to PvP when `pvp`) counts under `state`:
---- every source class it needs is on. Its own kind; Reputation for any standing it asks (under the
---- leveling default's cap a Reputation item with no known standing is out, as doll-view.ts's capped);
---- PvP for a PvP-gated vendor or reputation item (Sources.PVP_GATED).
+--- every source class it needs is on. Its own kind; Reputation for any standing it asks; PvP for a
+--- PvP-gated vendor or reputation item (Sources.PVP_GATED).
 function Sources.allows(state, kind, standing, pvp)
 	if not state.set[kind] then
-		return false
-	end
-	if kind == "rep" and standing == nil and state.repCap ~= nil then
 		return false
 	end
 	if pvp == true and Sources.PVP_GATED[kind] and not state.set.pvp then
@@ -573,17 +522,15 @@ function Sources.counts(picks)
 end
 
 --- What the Sources flyout and the Settings group show for a state and the band's counts
---- (Sources.counts, nil when the band has none): { rows = { { kind, label, checked, count, empty, tip } },
+--- (Sources.counts, nil when the band has none): { rows = { { kind, label, checked, count, empty } },
 --- showDefault }. A count reads "-" with no counts; `empty` is a kind with no option at the band (its
---- row is muted, still a switch); at the leveling default the Reputation row is off and says what
---- still counts. Pure.
+--- row is muted, still a switch). Pure.
 function Sources.choiceRows(state, counts)
 	local rows = {}
 	for index, kind in ipairs(Sources.KINDS) do
 		local count = counts ~= nil and tostring(counts[kind] or 0) or L.sourcesCountNone
-		rows[index] = { kind = kind, label = Sources.label(kind), checked = state.set[kind] == true
-			and not (kind == "rep" and state.repCap ~= nil), count = count, empty = count == "0",
-			tip = kind == "rep" and state.repCap ~= nil and L.sourcesRepTip or nil }
+		rows[index] = { kind = kind, label = Sources.label(kind), checked = state.set[kind] == true,
+			count = count, empty = count == "0" }
 	end
 	return { rows = rows, showDefault = state.saved == true }
 end

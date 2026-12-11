@@ -25,16 +25,13 @@ local DATA = {
 	weights = {},
 	bis = {
 		["paladin-holy"] = {
-			[20] = {
+			[60] = {
 				alliance = {
 					head = "111|Q",
 					-- Data.lua's packed pick (task L1.2): item_id|kind|source|
 					-- chance|alternatives..., decoded by Gear.pick.
 					chest = "333|D|Wailing Caverns: Mutanus the Devourer|0.14|444|Q|A Quest",
 				},
-			},
-			[30] = {
-				alliance = { head = "222|C|Leatherworking" },
 			},
 		},
 	},
@@ -143,7 +140,7 @@ describe("Tooltip's slot hovers", function()
 	describe("the item hook, for an equipped slot", function()
 		it("appends the verdict after the client's lines, one blank row and the block's header", function()
 			start({
-				level = 20,
+				level = 60,
 				equipped = { [1] = "item:111:link" }, -- slot id 1 is head
 				itemStats = { ["item:111:link"] = { __itemId = 111, __slot = "INVTYPE_HEAD" } },
 				globals = { GetItemInfo = function() return nil, "item:111:link" end },
@@ -151,16 +148,15 @@ describe("Tooltip's slot hovers", function()
 			Tooltip.data = DATA
 			local tooltip, calls = recordingTooltip()
 			Tooltip.onTooltip(tooltip, "item:111:link")
-			-- The worn item is the band's pick: "Best for 20 to 29", gold (case 18). The next rung's
-			-- pick has no name yet, so no At line; nothing else without Shift.
-			assert.are.same({ { kind = "line", text = require("ItemTooltip").bestText(20, 30) } }, calls)
-			assert.are.equal("Best for 20 to 29", calls[1].text)
+			-- The worn item is the band's pick: "Best at level 60", gold (case 18); nothing else without Shift.
+			assert.are.same({ { kind = "line", text = require("ItemTooltip").bestText(60, nil) } }, calls)
+			assert.are.equal("Best at level 60", calls[1].text)
 		end)
 
 		-- Round-2 ruling 1, adopted: a bag item gets the slot's next pick too.
 		it("draws the section for a bag item too, once its equip location maps to a tracked slot", function()
 			start({
-				level = 20,
+				level = 60,
 				itemStats = {
 					["item:bag:link"] = { __itemId = 999, __slot = "INVTYPE_HEAD", ITEM_MOD_INTELLECT_SHORT = 4 },
 					["item:111:link"] = { __itemId = 111, __slot = "INVTYPE_HEAD", ITEM_MOD_INTELLECT_SHORT = 10 },
@@ -184,7 +180,7 @@ describe("Tooltip's slot hovers", function()
 		end)
 
 		it("still adds nothing for an item whose equip location this band does not track at all", function()
-			start({ level = 20, globals = { GetItemInfo = function() return nil end } })
+			start({ level = 60, globals = { GetItemInfo = function() return nil end } })
 			Tooltip.data = DATA
 			local tooltip, calls = recordingTooltip()
 			-- No itemStats entry at all: Compat.itemInfoInstant answers no
@@ -230,7 +226,7 @@ describe("Tooltip's slot hovers", function()
 		end)
 
 		it("draws the section onto GameTooltip: the slot's name, then the Next line", function()
-			start({ level = 20, globals = { GetItemInfo = namedItems, HEADSLOT = "Head" } })
+			start({ level = 60, globals = { GetItemInfo = namedItems, HEADSLOT = "Head" } })
 			Tooltip.data = DATA
 			local button = headButton()
 			Tooltip.registerSlotButtons()
@@ -245,7 +241,7 @@ describe("Tooltip's slot hovers", function()
 		end)
 
 		it("prints the pick's source on its own muted line under the Next line", function()
-			start({ level = 20, globals = { GetItemInfo = namedItems } })
+			start({ level = 60, globals = { GetItemInfo = namedItems } })
 			Tooltip.data = DATA
 			local button = _G.CreateFrame("Button", "CharacterChestSlot")
 			Tooltip.registerSlotButtons()
@@ -257,7 +253,7 @@ describe("Tooltip's slot hovers", function()
 
 		-- L4.1 fix round 1 (the hunter's empty trinkets showed nothing): never silence.
 		it("draws No pick for this slot yet on an empty slot the band names no pick for", function()
-			start({ level = 20, globals = { GetItemInfo = namedItems, TRINKET0SLOT = "Trinket" } })
+			start({ level = 60, globals = { GetItemInfo = namedItems, TRINKET0SLOT = "Trinket" } })
 			Tooltip.data = DATA
 			local button = _G.CreateFrame("Button", "CharacterTrinket0Slot")
 			Tooltip.registerSlotButtons()
@@ -269,7 +265,7 @@ describe("Tooltip's slot hovers", function()
 		end)
 
 		it("keeps the client's own tooltip when the client already drew it for this slot", function()
-			start({ level = 20, globals = { GetItemInfo = namedItems } })
+			start({ level = 60, globals = { GetItemInfo = namedItems } })
 			Tooltip.data = DATA
 			local button = headButton()
 			_G.GameTooltip.GetOwner = function() return button end
@@ -282,7 +278,7 @@ describe("Tooltip's slot hovers", function()
 
 		it("does nothing when the slot actually has an item -- the item hook's job", function()
 			start({
-				level = 20,
+				level = 60,
 				equipped = { [1] = "item:111:link" },
 				globals = { GetItemInfo = function() return nil, "item:111:link" end },
 			})
@@ -295,7 +291,7 @@ describe("Tooltip's slot hovers", function()
 		end)
 
 		it("does nothing while the tooltip pref is off", function()
-			start({ level = 20, globals = { GetItemInfo = namedItems } })
+			start({ level = 60, globals = { GetItemInfo = namedItems } })
 			Tooltip.data = DATA
 			Prefs.setFlag("tooltip", false)
 			local button = headButton()
@@ -304,17 +300,18 @@ describe("Tooltip's slot hovers", function()
 			assert.are.equal(0, mock.countCalls(_G.GameTooltip, "SetOwner"))
 		end)
 
-		it("says nothing below the ladder's own floor", function()
-			start({ level = 9, globals = { GetItemInfo = namedItems } })
+		it("prints no Next line below level 60, only where the picks start", function()
+			start({ level = 59, globals = { GetItemInfo = namedItems } })
 			Tooltip.data = DATA
 			local button = headButton()
 			Tooltip.registerSlotButtons()
 			mock.firstCall(button, "HookScript")[2](button)
 			assert.are.equal(0, count(addedLines(), Tooltip.nextLine("Helm of the Pathfinder")))
+			assert.are.equal(1, count(addedLines(), string.format(L.tooltipUntilFirstBand, 60)))
 		end)
 
 		it("disables itself after one failure rather than erroring again", function()
-			start({ level = 20, globals = { GetItemInfo = function() error("boom") end } })
+			start({ level = 60, globals = { GetItemInfo = function() error("boom") end } })
 			Tooltip.data = DATA
 			local button = headButton()
 			Tooltip.registerSlotButtons()
@@ -346,7 +343,7 @@ describe("Tooltip's slot hovers", function()
 		end)
 
 		it("redraws the section after Blizzard's own OnUpdate rebuild clears it", function()
-			start({ level = 20, globals = { GetItemInfo = namedItems } })
+			start({ level = 60, globals = { GetItemInfo = namedItems } })
 			Tooltip.data = DATA
 			local button = headButton()
 			Tooltip.registerSlotButtons()
@@ -363,7 +360,7 @@ describe("Tooltip's slot hovers", function()
 		end)
 
 		it("never appends the section twice for one tooltip cycle", function()
-			start({ level = 20, globals = { GetItemInfo = namedItems } })
+			start({ level = 60, globals = { GetItemInfo = namedItems } })
 			Tooltip.data = DATA
 			local button = headButton()
 			Tooltip.registerSlotButtons()
@@ -380,7 +377,7 @@ describe("Tooltip's slot hovers", function()
 
 		it("does nothing on OnShow when the slot actually has an item", function()
 			start({
-				level = 20,
+				level = 60,
 				equipped = { [1] = "item:111:link" },
 				globals = { GetItemInfo = function() return nil, "item:111:link" end },
 			})
@@ -393,7 +390,7 @@ describe("Tooltip's slot hovers", function()
 		end)
 
 		it("does nothing for a tooltip owned by something other than a slot button", function()
-			start({ level = 20 })
+			start({ level = 60 })
 			Tooltip.data = DATA
 			Tooltip.registerEmptySlotRefresh()
 			_G.GameTooltip.GetOwner = function() return _G.UIParent end
@@ -402,7 +399,7 @@ describe("Tooltip's slot hovers", function()
 		end)
 
 		it("disables itself after one failure rather than erroring again", function()
-			start({ level = 20, globals = { GetItemInfo = function() error("boom") end } })
+			start({ level = 60, globals = { GetItemInfo = function() error("boom") end } })
 			Tooltip.data = DATA
 			local button = headButton()
 			Tooltip.registerEmptySlotRefresh()
@@ -420,7 +417,7 @@ describe("Tooltip's slot hovers", function()
 		end
 
 		it("shows the compare tooltip beside GameTooltip for an empty slot's pick", function()
-			start({ level = 20, globals = { GetItemInfo = namedItems } })
+			start({ level = 60, globals = { GetItemInfo = namedItems } })
 			Tooltip.data = DATA
 			local button = headButton()
 			Tooltip.registerSlotButtons()
@@ -434,7 +431,7 @@ describe("Tooltip's slot hovers", function()
 
 		it("shows no compare tooltip for the worn pick, which is best for now", function()
 			start({
-				level = 20,
+				level = 60,
 				equipped = { [1] = "item:111:link" },
 				itemStats = { ["item:111:link"] = { __itemId = 111, __slot = "INVTYPE_HEAD" } },
 				globals = { GetItemInfo = function() return nil, "item:111:link" end },
@@ -443,14 +440,14 @@ describe("Tooltip's slot hovers", function()
 			local tooltip = recordingTooltip()
 			Tooltip.onTooltip(tooltip, "item:111:link")
 			assert.is_nil(Theme.compareTooltipFrame)
-			-- L3.3 fix round 4: the hover still waits for the next rung's pick name
-			-- (its "At level 30" line), never for a compare item.
-			assert.is_nil(Tooltip.activeHover.itemId)
+			-- L3.3 fix round 4: the hover never waits for a compare item; with no later rung to name,
+			-- it waits on nothing at all.
+			assert.is_nil(Tooltip.activeHover)
 		end)
 
 		it("shows the next upgrade's compare tooltip, with its tab, once the client holds it", function()
 			start({
-				level = 20,
+				level = 60,
 				itemStats = {
 					["item:bag:link"] = { __itemId = 999, __slot = "INVTYPE_HEAD", ITEM_MOD_INTELLECT_SHORT = 4 },
 					["item:111:link"] = { __itemId = 111, __slot = "INVTYPE_HEAD", ITEM_MOD_INTELLECT_SHORT = 10 },
@@ -469,7 +466,7 @@ describe("Tooltip's slot hovers", function()
 		end)
 
 		it("redraws the empty-slot hover once the client's data for that id arrives", function()
-			start({ level = 20, globals = { GetItemInfo = namedItems } })
+			start({ level = 60, globals = { GetItemInfo = namedItems } })
 			Tooltip.data = DATA
 			local button = headButton()
 			Tooltip.registerSlotButtons()
@@ -480,7 +477,7 @@ describe("Tooltip's slot hovers", function()
 		end)
 
 		it("does nothing for an id that is not the one currently on screen", function()
-			start({ level = 20, globals = { GetItemInfo = namedItems } })
+			start({ level = 60, globals = { GetItemInfo = namedItems } })
 			Tooltip.data = DATA
 			local button = headButton()
 			Tooltip.registerSlotButtons()
@@ -491,7 +488,7 @@ describe("Tooltip's slot hovers", function()
 		end)
 
 		it("does nothing when the client answers the request with a failure", function()
-			start({ level = 20, globals = { GetItemInfo = namedItems } })
+			start({ level = 60, globals = { GetItemInfo = namedItems } })
 			Tooltip.data = DATA
 			local button = headButton()
 			Tooltip.registerSlotButtons()

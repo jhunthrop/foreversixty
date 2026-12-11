@@ -120,10 +120,9 @@ describe("Codec FS1", function()
 		end)
 	end)
 
-	-- _split is exposed as a public `_`-prefixed helper (Codec's own FSB1
-	-- half calls it directly) rather than being purely internal to decodeFS1
-	-- and decodeFSB1, which both bound input length before calling it. These
-	-- exercise the helper's own bound directly, independent of those callers.
+	-- _split is exposed as a public `_`-prefixed helper rather than being purely
+	-- internal to decodeFS1, which bounds input length before calling it. These
+	-- exercise the helper's own bound directly, independent of that caller.
 	describe("_split", function()
 		it("splits normal input the same as always", function()
 			assert.are.same({ "a", "b", "c" }, Codec._split("a,b,c", ","))

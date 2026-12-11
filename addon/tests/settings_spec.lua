@@ -4,8 +4,8 @@
 -- command list (one Locale table; /fs help adds the testers line), /fs options, the two
 -- data lines and the title's warning line, Reset's feedback, the page's layout numbers (rows
 -- measured from their hints), the compartment's click, the settings registration and open,
--- the talent-marks switch, and the hello and snapshot answers
--- that "Share my build with my guild" stops. No frames: the canvas itself is
+-- and the hello and snapshot answers
+-- that "Share my spec and gear with my guild" stops. No frames: the canvas itself is
 -- settings_frame_spec's.
 local helper = require("spec_helper")
 
@@ -26,33 +26,34 @@ describe("SettingsPage, the switches", function()
 	end)
 
 	-- design/specs/2026-11-08-addon-ux.md 3.3: "Tooltips only" first; 2026-11-13-addon-hub 7: three sections.
-	it("lists twelve switches in page order, Tooltips only first, in three sections", function()
+	it("lists eleven switches in page order, Tooltips only first, in three sections", function()
 		local keys = {}
 		for index, switch in ipairs(SettingsPage.switches()) do
 			keys[index] = switch.key .. "@" .. switch.section
 		end
-		assert.are.same({ "tooltipsOnly@world", "tooltip@world", "slotMarks@world", "talentMarks@world",
+		assert.are.same({ "tooltipsOnly@world", "tooltip@world", "slotMarks@world",
 			"badges@world", "chip.shown@line", "chip.combatHide@line", "minimap.shown@line", "broadcast@shared",
 			"showScore@shared", "autoSave@shared", "lootRares@shared" }, keys)
 		assert.are.same({
-			{ id = "world", heading = "Tooltips and marks", first = 1, last = 5 },
-			{ id = "line", heading = "The Forever Sixty line", first = 6, last = 8 },
-			{ id = "shared", heading = "Guild and the site", first = 9, last = 12 },
+			{ id = "world", heading = "Tooltips and marks", first = 1, last = 4 },
+			{ id = "line", heading = "The Forever Sixty line", first = 5, last = 7 },
+			{ id = "shared", heading = "Guild and the site", first = 8, last = 11 },
 		}, SettingsPage.sections())
 	end)
 
-	it("turns the chip, the talent marks and the slot marks off in one step with Tooltips only", function()
+	it("turns the chip and the slot marks off in one step with Tooltips only", function()
+		assert.are.same({ "chip.shown", "slotMarks" }, SettingsPage.TOOLTIPS_ONLY_OFF)
 		assert.is_false(SettingsPage.defaultOf("tooltipsOnly"))
 		SettingsPage.apply("tooltipsOnly", true)
 		assert.is_true(Prefs.flag("tooltipsOnly"))
 		assert.is_false(Prefs.get("chip", "shown"))
-		assert.is_false(Prefs.flag("talentMarks"))
 		assert.is_false(Prefs.flag("slotMarks"))
 		assert.is_true(Prefs.flag("tooltip"))
 		-- Each keeps its own switch: one can come back alone.
-		SettingsPage.apply("talentMarks", true)
-		assert.is_true(Prefs.flag("talentMarks"))
+		SettingsPage.apply("slotMarks", true)
+		assert.is_true(Prefs.flag("slotMarks"))
 		assert.is_false(Prefs.get("chip", "shown"))
+		SettingsPage.apply("slotMarks", false)
 		-- Turning it off changes nothing else.
 		SettingsPage.apply("tooltipsOnly", false)
 		assert.is_false(Prefs.get("chip", "shown"))
@@ -82,12 +83,11 @@ describe("SettingsPage, the switches", function()
 			{ "Gear tips on item tooltips",
 				"Hold Shift for the details. Off also hides player scores and the quest and roll marks." },
 			{ "Marks on your bags and character pane", "Green arrow: beats what you wear. Gold corner: an upgrade to chase." },
-			{ "Marks on the talent window", "Numbers your build in order and rings the next talent." },
 			{ "Score badges in chat", "In LFG, Trade, guild chat and whispers." },
 			{ "Show the Forever Sixty line", "Shift-drag moves it." },
 			{ "Hide the Forever Sixty line in combat", "When off, it fades to 25% and reads After combat." },
 			{ "Show the minimap button", "Adds a button on the minimap's edge that works like the line." },
-			{ "Share my build with my guild", "Guildmates see your level, spec, build and gear gap." },
+			{ "Share my spec and gear with my guild", "Guildmates see your level, spec and gear gap." },
 			{ "Show my Forever Score to others", "Applies after the companion's next upload." },
 			{ "Save my character for the companion app", "Written at logout for the companion app." },
 			{ "Ask the group about rare drops too", "As master looter, rares as well as epics." },
@@ -160,8 +160,10 @@ describe("SettingsPage, the switches", function()
 		assert.is_nil(Prefs.withDefaults({ chat = true }).chat)
 	end)
 
-	it("turns the talent marks on by default", function()
-		assert.is_true(Prefs.DEFAULTS.talentMarks)
+	it("has no talent marks switch or pref", function()
+		assert.is_nil(Prefs.DEFAULTS.talentMarks)
+		assert.is_nil(SettingsPage.defaultOf("talentMarks"))
+		assert.is_nil(L.settingsTalentMarks)
 	end)
 
 	it("reads each switch from the live prefs", function()
@@ -184,12 +186,10 @@ describe("SettingsPage, the switches", function()
 
 	it("writes the flags and the combat choice as given", function()
 		SettingsPage.apply("chip.combatHide", false)
-		SettingsPage.apply("talentMarks", false)
 		SettingsPage.apply("tooltip", false)
 		SettingsPage.apply("broadcast", false)
 		SettingsPage.apply("autoSave", false)
 		assert.is_false(Prefs.get("chip", "combatHide"))
-		assert.is_false(Prefs.flag("talentMarks"))
 		assert.is_false(Prefs.flag("tooltip"))
 		assert.is_false(Prefs.flag("broadcast"))
 		assert.is_false(Prefs.flag("autoSave"))
@@ -244,13 +244,13 @@ describe("SettingsPage, the command list", function()
 	end)
 
 	-- Fix round 2, item 10: the list word for word. The hub (spec 2026-11-13-addon-hub 10): /fs opens the
-	-- window and a tab's name opens that tab; /fs job is gone; /fs build and /fs inspect are the testers';
+	-- window and a tab's name opens that tab; /fs job is gone; /fs inspect is the testers';
 	-- /fs chip went with the chip lane, /fs group and /fs floor with the Officer lane.
 	it("words the ten player commands as ruled", function()
 		assert.are.same({
 			"/fs: open the Forever Sixty window",
 			"/fs copy: copy my character for the site",
-			"/fs me, builds, gear, rotation, guild, officer: open that tab",
+			"/fs me, gear, guild, officer: open that tab",
 			"/fs link: copy a player's site page",
 			"/fs tour: the Set up steps on Me again",
 				"/fs ready: check flasks, food and buffs now",
@@ -265,7 +265,7 @@ describe("SettingsPage, the command list", function()
 	-- others for options; /fs record's arguments live in its own usage.
 	it("names every tester command in two short chat lines, no pipes", function()
 		assert.are.same({ "For testers: /fs diag verbose",
-			"For testers: /fs inbox, /fs hello, /fs seen, /fs record, /fs drops, /fs inspect, /fs build" },
+			"For testers: /fs hello, /fs seen, /fs record, /fs drops, /fs inspect" },
 			L.helpTesters)
 		for _, line in ipairs(L.helpTesters) do
 			assert.is_nil(line:find("|", 1, true))
@@ -275,8 +275,8 @@ describe("SettingsPage, the command list", function()
 	it("draws each command's /fs token in body and its words muted", function()
 		assert.are.equal(Theme.inlineColor("body", "/fs copy:") .. " copy my character for the site",
 			SettingsPage.commandText("/fs copy: copy my character for the site"))
-		assert.are.equal(Theme.inlineColor("body", "/fs:") .. " paste or copy a build",
-			SettingsPage.commandText("/fs: paste or copy a build"))
+		assert.are.equal(Theme.inlineColor("body", "/fs:") .. " open the Forever Sixty window",
+			SettingsPage.commandText("/fs: open the Forever Sixty window"))
 	end)
 
 	it("keeps no second command list in Locale, and no string that prints a build number", function()
@@ -474,10 +474,10 @@ describe("SettingsPage, the layout", function()
 	end)
 
 	it("puts each row under the one before by that row's measured height", function()
-		local heights = { 44, 44, 44, 56, 44 }
+		local heights = { 44, 44, 56, 44, 44 }
 		local plain, measured = SettingsPage.layout(600), SettingsPage.layout(600, heights)
-		assert.are.equal(-56, measured.rows[5] - measured.rows[4])
-		assert.are.equal(plain.rows[4], measured.rows[4])
+		assert.are.equal(-56, measured.rows[4] - measured.rows[3])
+		assert.are.equal(plain.rows[3], measured.rows[3])
 		assert.are.equal(plain.reset - 12, measured.reset)
 		assert.are.equal(plain.height + 12, measured.height)
 	end)
@@ -587,7 +587,7 @@ describe("SettingsPage, the layout", function()
 		assert.are.same({
 			"/fs: open the Forever Sixty window",
 			"/fs copy: copy my character for the site",
-			"/fs me, builds, gear, rotation, guild, officer: open that tab",
+			"/fs me, gear, guild, officer: open that tab",
 			"/fs link: copy a player's site page",
 			"/fs tour: the Set up steps on Me again",
 			"/fs help: all the commands",
@@ -619,7 +619,6 @@ describe("SettingsPage, Reset positions", function()
 		Prefs = helper.load("Prefs")
 		helper.load("Chip")
 		helper.load("Minimap")
-		helper.load("BuildDialog")
 		SettingsPage = helper.load("Settings")
 		L = require("Locale")
 	end)
@@ -813,54 +812,7 @@ describe("Theme, registering and opening the Settings page", function()
 	end)
 end)
 
-describe("TalentMarks, the Marks on the talent window switch", function()
-	local TalentMarks, TalentGlow, Prefs
-
-	before_each(function()
-		_G.ForeverSixtyDB = {}
-		Prefs = helper.load("Prefs")
-		TalentGlow = helper.load("TalentGlow")
-		TalentMarks = helper.load("TalentMarks")
-	end)
-
-	after_each(function()
-		_G.ForeverSixtyDB = nil
-	end)
-
-	it("draws nothing with the switch off: no ring, no badges, no strip", function()
-		Prefs.setFlag("talentMarks", false)
-		local cleared, drawn = 0, 0
-		-- Fix round 2, item 10: the badges and the strip a marks-on pass left are hidden too.
-		local function shownRegion()
-			return { shown = true, Hide = function(self) self.shown = false end }
-		end
-		local badges, strip = { shownRegion(), shownRegion() }, shownRegion()
-		TalentMarks.badges, TalentMarks.strip = badges, strip
-		TalentGlow.openFrame = function()
-			return {}, "PlayerTalentFrame"
-		end
-		TalentGlow.clear = function()
-			cleared = cleared + 1
-		end
-		TalentGlow.refresh = function()
-			drawn = drawn + 1
-		end
-		assert.is_false(TalentMarks.enabled())
-		assert.is_nil(TalentMarks.refresh({}))
-		assert.are.equal(1, cleared)
-		assert.are.equal(0, drawn)
-		assert.is_nil(TalentMarks.placed)
-		assert.is_false(badges[1].shown)
-		assert.is_false(badges[2].shown)
-		assert.is_false(strip.shown)
-	end)
-
-	it("is on by default", function()
-		assert.is_true(TalentMarks.enabled())
-	end)
-end)
-
-describe("Comms, Share my build with my guild", function()
+describe("Comms, Share my spec and gear with my guild", function()
 	local Comms, Prefs, L
 
 	before_each(function()
@@ -883,7 +835,7 @@ describe("Comms, Share my build with my guild", function()
 
 	-- Fix round 2, item 8: the refusal names the way back.
 	it("words the refusal with the command that turns sharing on", function()
-		assert.are.equal("Not sent: \"Share my build with my guild\" is off. Type /fs options to turn it on.",
+		assert.are.equal("Not sent: \"Share my spec and gear with my guild\" is off. Type /fs options to turn it on.",
 			L.commsSharingOff)
 	end)
 

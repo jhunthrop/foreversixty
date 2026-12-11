@@ -191,11 +191,11 @@ describe("Prefs, the v2 keys", function()
 		-- L3.4: an empty point is the centre of the screen; a drag saves CENTER and the offset. The tab the
 		-- player last had is a choice, not a placement: a reset keeps it.
 		assert.are.same({ point = "", x = 0, y = 0, tab = "", seen = {} }, Prefs.withDefaults(nil).hub)
-		_G.ForeverSixtyDB = { ui = { hub = { point = "CENTER", x = 40, y = -12, tab = "builds",
-			seen = { ["Bob|builds:spend"] = "13:1" } } } }
+		_G.ForeverSixtyDB = { ui = { hub = { point = "CENTER", x = 40, y = -12, tab = "gear",
+			seen = { ["Bob|gear:upgrade"] = "13:1" } } } }
 		Prefs.resetPositions()
 		-- The seen items are choices too: a reset keeps them.
-		assert.are.same({ point = "", x = 0, y = 0, tab = "builds", seen = { ["Bob|builds:spend"] = "13:1" } },
+		assert.are.same({ point = "", x = 0, y = 0, tab = "gear", seen = { ["Bob|gear:upgrade"] = "13:1" } },
 			_G.ForeverSixtyDB.ui.hub)
 	end)
 
@@ -228,5 +228,96 @@ describe("Prefs, the v2 keys", function()
 
 	it("drops the window's placement now the window is gone", function()
 		assert.is_nil(Prefs.withDefaults({ window = { x = 120 } }).window)
+	end)
+
+	it("talentMarks is not a pref", function()
+		-- The talent window marks went with the followed build: no default, and a value an older
+		-- version saved is dropped on the next read.
+		assert.is_nil(Prefs.DEFAULTS.talentMarks)
+		assert.is_nil(Prefs.withDefaults({ talentMarks = false }).talentMarks)
+		_G.ForeverSixtyDB = { ui = { talentMarks = false } }
+		assert.is_nil(Prefs.current().talentMarks)
+		assert.is_nil(_G.ForeverSixtyDB.ui.talentMarks)
+	end)
+end)
+
+-- Raid first, Task A6: a 2.0 install's build follower, Push a build and talent marks leave
+-- SavedVariables at the first login on 2.1.0.
+describe("the 2.1.0 SavedVariables cleanup", function()
+	local KEY = "us/pvp/Tester"
+
+	--- A 2.0 ForeverSixtyDB holding every retired key.
+	local function oldDb()
+		return {
+			follows = { [KEY] = { name = "Arms raid", code = "FSB1:x" } }, follow = { code = "FSB1:x" },
+			pushed = { { name = "Arms raid" } }, officerPushes = { warrior = { name = "Arms raid" } },
+			characters = { [KEY] = { export = "FS1:keep" } },
+			ui = {
+				talentMarks = false,
+				chip = { shown = true, combatHide = true, pathChosen = "", pathFor = "", byCharacter = {
+					[KEY] = { pathChosen = "warrior-arms", pathKind = "raid",
+						groupPaths = { [2] = { pathChosen = "warrior-fury", pathKind = "leveling" } } },
+				} },
+				hub = { point = "", x = 0, y = 0, tab = "builds", seen = {
+					[KEY .. "|builds:next"] = "12", [KEY .. "|rotation:level"] = "20", [KEY .. "|gear:bag"] = "6627",
+				} },
+			},
+		}
+	end
+
+	after_each(function()
+		_G.ForeverSixtyDB = nil
+		mock.uninstall()
+	end)
+
+	it("retired keys are dropped on login", function()
+		mock.install({ class = { name = "Warrior", token = "WARRIOR" }, level = 60 })
+		_G.ForeverSixtyDB = oldDb()
+		require("Theme").reset()
+		for _, name in ipairs({ "Prefs", "Context", "Hub", "Widgets", "Export", "Talents", "Gear", "ItemTooltip",
+			"Chip", "Minimap", "Comms", "Settings", "SiteStatus" }) do
+			helper.load(name)
+		end
+		-- The Gear tab (its load brings a fresh Hub to register with).
+		helper.load("GearTabView")
+		local Options = helper.load("Options")
+		Options.register()
+		assert.has_no.errors(function()
+			Options.onEvent(Options.frame, "PLAYER_LOGIN")
+		end)
+		local db = _G.ForeverSixtyDB
+		for _, key in ipairs({ "follows", "follow", "pushed", "officerPushes" }) do
+			assert.is_nil(db[key], key)
+		end
+		assert.are.equal("FS1:keep", db.characters[KEY].export)
+		local ui = db.ui
+		assert.is_nil(ui.talentMarks)
+		local mine = ui.chip.byCharacter[KEY]
+		assert.are.equal("warrior-arms", mine.pathChosen)
+		assert.is_nil(mine.pathKind)
+		assert.is_nil(mine.groupPaths[2].pathKind)
+		assert.are.equal("gear", ui.hub.tab)
+		assert.are.same({ [KEY .. "|gear:bag"] = "6627" }, ui.hub.seen)
+		-- The remembered tab the window falls back to is a real one again.
+		assert.are.equal("gear", require("Hub").resolveTab(nil, require("Prefs").get("hub", "tab")))
+	end)
+
+	it("is idempotent, and leaves a 2.1.0 table as it was", function()
+		mock.install({})
+		local Prefs = helper.load("Prefs")
+		local Context = helper.load("Context")
+		local db = oldDb()
+		Context.migrate(db)
+		Context.migrate(db)
+		assert.is_nil(db.follows)
+		local ui = Prefs.withDefaults(db.ui)
+		ui.hub.tab = "rotation"
+		Prefs.migrateRetired(ui)
+		Prefs.migrateRetired(ui)
+		assert.are.equal("gear", ui.hub.tab)
+		ui.hub.tab = "officer"
+		Prefs.migrateRetired(ui)
+		assert.are.equal("officer", ui.hub.tab)
+		assert.is_nil(Context.migrate(nil))
 	end)
 end)

@@ -27,7 +27,6 @@ local L = ns.L or require("Locale")
 local Theme = ns.Theme or require("Theme")
 local Compat = ns.Compat or require("Compat")
 local Export = ns.Export or require("Export")
-local Follow = ns.Follow or require("Follow")
 local Context = ns.Context or require("Context")
 local Gear = ns.Gear or require("Gear")
 local Progress = ns.Progress or require("Progress")
@@ -338,7 +337,7 @@ function LootCouncil.ownWho(data)
 	local spec
 	local ranks = type(data) == "table" and type(data.classes) == "table" and Talents.readRanks(data) or {}
 	if type(data) == "table" then
-		spec = Comms.ownSpec(data, Follow.build, Talents.playerClassSlug(), ranks)
+		spec = Comms.ownSpec(data, Talents.playerClassSlug(), ranks)
 	end
 	local level = Compat.playerLevel()
 	local current = spec ~= nil and Hands.playerWeights(data, spec, ForeverSixtyInbox, Export.characterKey(), level)

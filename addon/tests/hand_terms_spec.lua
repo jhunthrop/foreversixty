@@ -16,19 +16,18 @@ local REFS = {
 	offHand = { weapon_dps = 45.59 },
 }
 
---- Data.lua with the measured band-60 figures and hands of Arms and Fury.
+--- Data.lua's weights with the measured level 60 figures and hands of Arms and Fury, one entry per
+--- spec (the nightly's shape: `hands` at spec level, no band keys).
 local function measuredData()
 	local data = {}
 	for key, value in pairs(Data) do
 		data[key] = value
 	end
 	data.dpsPerPoint = {
-		["warrior-arms"] = { reference = "attack_power", dps = 0.2736, healing = false, weaponDps = 4.8359,
-			[60] = { reference = "attack_power", dps = 0.1291, weaponDps = 2.3425,
-				hands = { twoHand = 2.3425, mainHand = 1.8242, offHand = 0.3564, gap = 41.9619, refs = REFS } } },
-		["warrior-fury"] = { reference = "attack_power", dps = 0.3054, healing = false, weaponDps = 3.1808,
-			[60] = { reference = "attack_power", dps = 0.1471, weaponDps = 1.4135,
-				hands = { twoHand = 1.5201, mainHand = 1.4135, offHand = 0.7051, gap = -72.3123, refs = REFS } } },
+		["warrior-arms"] = { reference = "attack_power", dps = 0.1291, healing = false, weaponDps = 2.3425,
+			hands = { twoHand = 2.3425, mainHand = 1.8242, offHand = 0.3564, gap = 41.9619, refs = REFS } },
+		["warrior-fury"] = { reference = "attack_power", dps = 0.1471, healing = false, weaponDps = 1.4135,
+			hands = { twoHand = 1.5201, mainHand = 1.4135, offHand = 0.7051, gap = -72.3123, refs = REFS } },
 	}
 	return data
 end
@@ -73,8 +72,12 @@ describe("a weapon priced by its own hand type", function()
 		assert.is_true(math.abs(gain - 10 * 2.3425) < 1e-6, "gain " .. tostring(gain))
 	end)
 
-	it("keeps the single weapon term where a band has no hands", function()
-		local current = Gear.currentWeights(Data, "rogue-combat", nil, nil, 60)
+	it("keeps the single weapon term where a spec has no hands", function()
+		local data = { weights = { ["rogue-combat"] = { agility = 1 } }, dpsPerPoint = {
+			["rogue-combat"] = { reference = "attack_power", dps = 0.12, healing = false, weaponDps = 2.1 } } }
+		local current = Gear.currentWeights(data, "rogue-combat", nil, nil, 60)
 		assert.is_nil(current.weapon.byHand)
+		-- One weapon DPS in points: 2.1 DPS over 0.12 DPS a point.
+		assert.is_true(math.abs(current.weapon.weight - 2.1 / 0.12) < 1e-9)
 	end)
 end)

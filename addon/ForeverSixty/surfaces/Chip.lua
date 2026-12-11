@@ -11,8 +11,8 @@
 -- Chip.hoverLines turns a model into the hover; Chip.inputs gathers the table from the hub and the
 -- client; Chip.refresh draws it. The frame is built on first need, never at load.
 --
--- The file also keeps the small shared rules other surfaces read through it (the talent's name and
--- rank, the spec picked, the cut that fits a line, a percentile's ordinal).
+-- The file also keeps the small shared rules other surfaces read through it (a class's specs, the spec
+-- picked before, the cut that fits a line, a percentile's ordinal).
 local _, ns = ...
 ns = type(ns) == "table" and ns or {}
 local L = ns.L or require("Locale")
@@ -22,21 +22,14 @@ local Prefs = ns.Prefs or require("Prefs")
 local Compat = ns.Compat or require("Compat")
 local Talents = ns.Talents or require("Talents")
 local Export = ns.Export or require("Export")
-local Follow = ns.Follow or require("Follow")
 local Context = ns.Context or require("Context")
 local Style = ns.Style or require("Style")
 local Progress = ns.Progress or require("Progress")
-local TalentClick = ns.TalentClick or require("TalentClick")
-local TalentGlow = ns.TalentGlow or require("TalentGlow")
 local Hands = ns.Hands or require("Hands")
 
 local Chip = {}
 
 Chip.FRAME_NAME = "ForeverSixtyChip"
---- The secure cover that opens the talent window from the chip (Chip.syncTalentButton).
-Chip.TALENT_BUTTON_NAME = "ForeverSixtyChipTalents"
---- How far over the chip the secure button sits.
-Chip.TALENT_BUTTON_RAISE = 20
 --- The chip's alpha in combat when it stays shown (the "Hide in combat" switch off).
 Chip.COMBAT_ALPHA = 0.25
 --- The first-run pulse (2026-11-08-addon-ux.md 3.2): a gold ring breathing 0.3 to 1.0 and back over
@@ -51,12 +44,7 @@ Chip.FALLBACK_X = -200
 Chip.FALLBACK_Y = -16
 --- The chip's frame level inside its strata: over the buff icons and the minimap's own furniture.
 Chip.FRAME_LEVEL = 100
---- The waiting item whose click is the talent window too: the Builds tab's points to spend.
-Chip.TALENT_ITEM = { tab = "builds", key = "spend" }
-
---- Injection points Options fills: what to redraw after a spec is picked (every surface, so the
---- talent marks follow the new build too), and the Settings page (a right-click).
-Chip.afterChoice = nil
+--- Injection point Options fills: the Settings page (a right-click).
 Chip.openSettings = nil
 
 --- A module loaded after this file in the TOC (the hub and its tabs), looked up when it is needed;
@@ -71,39 +59,6 @@ local function late(name)
 end
 
 -- Shared rules other surfaces read ------------------------------------------------------------
-
---- A talent's name, or nil for one the data cannot name; never a cell like "3:2".
-function Chip.talentName(talent)
-	if type(talent) == "table" and type(talent.name) == "string" and talent.name ~= "" then
-		return talent.name
-	end
-	return nil
-end
-
---- The next talent with the rank a click takes, "Improved Heroic Strike (1 of 3)", where the plan
---- wants more than one rank there and the cell is not yet full (`rank` is { have, want } from
---- Progress.cells, counting a click staged in the talent window); else the name. The talent strip's
---- leading talent and the Builds tab read it.
-function Chip.pointLabel(name, rank)
-	if type(rank) == "table" and (rank.want or 0) > 1 and (rank.have or 0) < rank.want then
-		return string.format(L.chipPointRank, name, (rank.have or 0) + 1, rank.want)
-	end
-	return name
-end
-
---- The plan's { have, want } at the committed next point's cell, `have` read from `ranks`
---- (Talents.readStagedRanks' in the game, so a staged click counts); nil without a point. Pure.
-function Chip.pointRankAt(build, ranks, data, point)
-	if point == nil then
-		return nil
-	end
-	for _, cell in ipairs(Progress.cells(build, ranks, data)) do
-		if cell.tab == point.tab and cell.tier == point.tier and cell.column == point.column then
-			return { have = cell.have, want = cell.want }
-		end
-	end
-	return nil
-end
 
 --- "71st": a percentile as a player reads it, rounded to a whole number.
 function Chip.ordinal(number)
@@ -191,13 +146,11 @@ local function treeIndex(class, part)
 	return math.huge
 end
 
---- The specs a class can pick: every spec the data has a default build for, in talent-tree order,
---- each { slug, name, playstyle, next }. A spec that shares a tree ("feral-bear") sits beside it.
---- `next` (the talent the character would take next on that spec's default, Follow.defaultNext) is
---- filled only when `ranks` is given.
-function Chip.pathSpecs(data, classSlug, ranks, level)
+--- The specs a class plays: every spec the data has a raid build for (data.raidBuilds), in talent-tree order, each
+--- { slug, name, playstyle }. A spec that shares a tree ("feral-bear") sits beside it. Set up names them.
+function Chip.pathSpecs(data, classSlug)
 	local list = {}
-	local builds = type(data) == "table" and type(data.defaultBuilds) == "table" and data.defaultBuilds or nil
+	local builds = type(data) == "table" and type(data.raidBuilds) == "table" and data.raidBuilds or nil
 	if builds == nil or type(classSlug) ~= "string" then
 		return list
 	end
@@ -212,7 +165,6 @@ function Chip.pathSpecs(data, classSlug, ranks, level)
 				name = Talents.titleCase(part),
 				playstyle = L.specPlaystyle[slug],
 				tree = treeIndex(class, part),
-				next = ranks ~= nil and Follow.defaultNext(data, slug, ranks, level) or nil,
 			}
 		end
 	end
@@ -252,33 +204,22 @@ end
 
 --- Where the spec answer is kept for the active spec group (Talents.specGroups): the character's
 --- own prefs for the first group (the shape before dual spec), `groupPaths[group]` inside them for
---- another, so each spec of a dual spec remembers its own answer. nil when `create` is false and
---- nothing is kept yet.
-local function pathPrefs(create)
-	local mine = characterPrefs(create)
+--- another, so each spec of a dual spec keeps its own answer. nil when nothing is kept.
+local function pathPrefs()
+	local mine = characterPrefs(false)
 	local group = Talents.specGroups().active
 	if mine == nil or group <= 1 then
 		return mine
 	end
-	if type(mine.groupPaths) ~= "table" then
-		if not create then
-			return nil
-		end
-		mine.groupPaths = {}
-	end
-	if mine.groupPaths[group] == nil and create then
-		mine.groupPaths[group] = {}
-	end
-	return mine.groupPaths[group]
+	return type(mine.groupPaths) == "table" and mine.groupPaths[group] or nil
 end
 
---- What Follow.ensureDefault takes at login for a character that picked a spec: { spec = slug, kind },
---- or nil to let the points decide (kind nil: the level decides). The pref is account-wide, so it
---- counts only for the character that chose it, and only for its class; with dual spec, only for
---- the spec group it was chosen in.
+--- The spec this character picked before the Builds window went, { spec = slug }, or nil: Context.currentSpec's
+--- fallback while the talents read no spec. The pref is account-wide, so it counts only for the character
+--- that chose it, and only for its class; with dual spec, only for the spec group it was chosen in.
 function Chip.chosenPath()
 	local classSlug = Talents.playerClassSlug()
-	local mine = pathPrefs(false)
+	local mine = pathPrefs()
 	local slug = mine ~= nil and mine.pathChosen or nil
 	if type(slug) ~= "string" or slug == "" then
 		return nil
@@ -286,44 +227,20 @@ function Chip.chosenPath()
 	if classSlug ~= nil and slug:sub(1, #classSlug + 1) ~= classSlug .. "-" then
 		return nil
 	end
-	local kind = mine.pathKind
-	return { spec = slug, kind = (kind == "leveling" or kind == "raid") and kind or nil }
-end
-
---- The player's answer to the spec question: follow the default build for `slug` (Follow.chooseDefault,
---- over a saved build too) and remember the choice for this character, and its playstyle while the
---- spec shows more than one (Context.rememberStyle). `slug` may be a style's key ("hunter-survival:weave",
---- the Builds window's style rows). The build followed.
-function Chip.choosePath(slug, kind)
-	local data = Chip.data or ns.Data
-	local build = Follow.chooseDefault(data, slug, nil, kind)
-	if type(build) == "table" then
-		Context.rememberStyle(data, build.spec, build.style)
-	end
-	local mine = pathPrefs(true)
-	if mine ~= nil then
-		-- The kind only when the player picked one (the Builds tab's rows); else the level decides.
-		mine.pathChosen, mine.pathKind = slug, kind
-	end
-	if Chip.afterChoice ~= nil then
-		Chip.afterChoice()
-	else
-		Chip.refresh()
-	end
-	return build
+	return { spec = slug }
 end
 
 --- The bag upgrades scored as the tooltip scores them (Gear.currentWeights at `level`): the sim's
 --- weights and its DPS per point while a weights message for `spec` is in use, else the shipped
 --- weights and the band's DPS per point (`perPoint`, Gear.dpsFigure's), with the player's own
 --- hands (Hands.playerWeights: a two-hander is no upgrade for a player who fights with a pair).
-function Chip.scoredUpgrades(data, spec, perPoint, inbox, key, build, ranks, bagLinks, equipped, level)
+function Chip.scoredUpgrades(data, spec, perPoint, inbox, key, bagLinks, equipped, level)
 	local current = Hands.playerWeights(data, spec, inbox, key, level)
 	local dps = type(perPoint) == "table" and tonumber(perPoint.dps) or nil
 	if type(current) == "table" and (current.tag == "sim" or current.dpsPerPoint ~= nil) then
 		dps = current.dpsPerPoint
 	end
-	return Progress.bagUpgrades(data, build, ranks, bagLinks, equipped, dps, level, current)
+	return Progress.bagUpgrades(data, spec, bagLinks, equipped, dps, level, current)
 end
 
 -- The launcher (pure) ----------------------------------------------------------------------------
@@ -354,10 +271,9 @@ function Chip.entries(urgent, raidDay)
 end
 
 --- The chip from a plain table: { entries (Chip.entries'), landing (the tab an open with nothing
---- waiting lands on, for the hover), starts (tonight's raid's countdown, for the hover), talentsOpen,
---- inCombat, combatHide, shown }. Answers { line, muted, more, opens (the tab a click asks for; nil: the
---- hub's own landing), hintTab (the tab the hover names), entries, starts, talent (the click opens the
---- talent window too: a point to spend, the window not open yet), visible, hiddenBy, alpha, mouse }. Pure.
+--- waiting lands on, for the hover), starts (tonight's raid's countdown, for the hover), inCombat,
+--- combatHide, shown }. Answers { line, muted, more, opens (the tab a click asks for; nil: the hub's own
+--- landing), hintTab (the tab the hover names), entries, starts, visible, hiddenBy, alpha, mouse }. Pure.
 function Chip.model(input)
 	local entries = input.entries or {}
 	local first = entries[1]
@@ -368,8 +284,6 @@ function Chip.model(input)
 		model.line, model.muted, model.hintTab = L.addonName, true, input.landing
 	else
 		model.line, model.opens, model.hintTab, model.more = first.line, first.tab, first.tab, #entries - 1
-		model.talent = first.tab == Chip.TALENT_ITEM.tab and first.key == Chip.TALENT_ITEM.key
-			and not input.talentsOpen
 	end
 	if input.shown == false then
 		model.visible, model.hiddenBy = false, "player"
@@ -386,8 +300,8 @@ end
 
 --- The hover (spec 6): titled Forever Sixty, every item in order with the tab it opens on the right
 --- (`labelOf` gives a tab's label), how long until tonight's raid under its first line, then what a
---- click does ("Click: open on Guild", the tab the line names, and the talent window with a point to
---- spend), the right-click and, when there is one, `dragHint` (the chip's "Shift-drag: move"). Pure.
+--- click does ("Click: open on Guild", the tab the line names), the right-click and, when there is one,
+--- `dragHint` (the chip's "Shift-drag: move"). Pure.
 function Chip.hoverLines(model, labelOf, dragHint)
 	local lines = { L.addonName }
 	local startsShown = false
@@ -399,8 +313,7 @@ function Chip.hoverLines(model, labelOf, dragHint)
 		end
 	end
 	local label = model.hintTab ~= nil and labelOf ~= nil and labelOf(model.hintTab) or nil
-	local click = model.talent and L.chipHintOpenTalents or L.chipHintOpenOn
-	lines[#lines + 1] = hinted(label ~= nil and string.format(click, label) or L.chipHintOpen)
+	lines[#lines + 1] = hinted(label ~= nil and string.format(L.chipHintOpenOn, label) or L.chipHintOpen)
 	lines[#lines + 1] = hinted(L.chipHintSettings)
 	if dragHint ~= nil then
 		lines[#lines + 1] = hinted(dragHint)
@@ -432,7 +345,6 @@ function Chip.inputs()
 		entries = Chip.entries(urgent, raidDay),
 		starts = raidDay ~= nil and raidDay.starts or nil,
 		landing = hub ~= nil and hub.resolveTab(hub.landing(), Prefs.get("hub", "tab")) or nil,
-		talentsOpen = TalentGlow.openFrame() ~= nil,
 		inCombat = Chip.combat == true or Theme.inCombat(),
 		combatHide = Prefs.get("chip", "combatHide"),
 		shown = Prefs.get("chip", "shown"),
@@ -470,11 +382,6 @@ function Chip.click(mouseButton)
 		return nil
 	end
 	local model = Chip.current or Chip.model(Chip.inputs())
-	if model.talent then
-		-- A client without the talent micro button has no secure cover: the window opens from here
-		-- (TalentClick.open does nothing where the cover took the click).
-		TalentClick.open()
-	end
 	local opened = hub.toggle(model.opens)
 	Chip.refresh()
 	return opened
@@ -492,8 +399,6 @@ function Chip.setCombat(inCombat)
 	if Chip.combat then
 		Chip.stopPulse()
 	end
-	-- Combat is starting and the lockdown is not on yet: the last moment the secure button can go.
-	Chip.syncTalentButton()
 end
 
 -- Where it sits --------------------------------------------------------------------------------
@@ -656,55 +561,12 @@ function Chip.onDragStop(frame)
 	end
 end
 
--- The talent click ----------------------------------------------------------------------------
--- While the line is a point to spend, a click opens the talent window as well as the Builds tab. The
--- window opens only through a secure cover (TalentClick), never from the chip's own code.
-
---- After the cover's click: the left click was the client's own (the talent window); the chip's own
---- click follows (the Builds tab), and a right click is the chip's right click.
-function Chip.onTalentCoverPostClick(_, mouseButton)
-	Chip.click(mouseButton)
-end
-
-Chip.talentCover = TalentClick.new(Chip.TALENT_BUTTON_NAME, { "LeftButtonUp", "RightButtonUp" }, {
-	PostClick = function(self, mouseButton)
-		Chip.onTalentCoverPostClick(self, mouseButton)
-	end,
-	OnEnter = function()
-		Chip.onEnter(Chip.frame)
-	end,
-	OnLeave = function()
-		Chip.onLeave()
-	end,
-	OnDragStart = function()
-		Chip.onDragStart(Chip.frame)
-	end,
-	OnDragStop = function()
-		Chip.onDragStop(Chip.frame)
-	end,
-})
-
---- Whether the cover belongs over the chip now: the chip is up, takes the mouse, its line is a point
---- to spend with the talent window not open (a click never closes it), and combat is not on.
-local function talentCoverWanted()
-	local frame, model = Chip.frame, Chip.current
-	return frame ~= nil and frame:IsShown() == true and model ~= nil and model.talent == true
-		and model.mouse ~= false and not (Chip.combat or Chip.disabled or Chip.inCinematic)
-end
-
---- Put the cover over the chip, or take it away (TalentClick.sync: never in the lockdown).
-function Chip.syncTalentButton()
-	local target = talentCoverWanted() and Chip.frame or nil
-	return TalentClick.sync(Chip.talentCover, target, Chip.TALENT_BUTTON_RAISE)
-end
-
 local function onEvent(_, event)
 	if event == "CINEMATIC_START" then
 		Chip.inCinematic = true
 		if Chip.frame ~= nil then
 			Chip.frame:Hide()
 		end
-		Chip.syncTalentButton()
 	elseif event == "CINEMATIC_STOP" then
 		Chip.inCinematic = false
 		Chip.refresh()
@@ -921,13 +783,11 @@ function Chip.refresh(data)
 		if Chip.frame ~= nil then
 			Chip.frame:Hide()
 		end
-		Chip.syncTalentButton()
 		return model
 	end
 	draw(model)
 	Chip.startPulse(model)
 	Chip.selfCheck()
-	Chip.syncTalentButton()
 	return model
 end
 

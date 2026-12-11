@@ -1,9 +1,9 @@
 ## Interface: 16001
 ## Title: Forever Sixty
-## Notes: Gear upgrades, BiS, talents, rotation and raid sign-ups. A green arrow on gear that beats yours and your next talent marked. /fs opens it.
+## Notes: Raid gear upgrades, level 60 BiS and raid sign-ups. A green arrow on gear that beats yours. /fs opens it.
 ## Category: Class
 ## Author: foreversixty.gg
-## Version: 2.0.67
+## Version: 2.1.0
 ## IconTexture: Interface\AddOns\ForeverSixty\icon
 ## X-Curse-Project-ID: 1706689
 ## X-Wago-ID: XKqEdoKy
@@ -24,23 +24,19 @@ Prefs.lua
 Theme.lua
 Ledger.lua
 Widgets.lua
-TalentClick.lua
 Cards.lua
 RaidPrep.lua
 RaidDrops.lua
 Export.lua
 Context.lua
-Follow.lua
 Sources.lua
 EquipPercent.lua
 Gear.lua
 Progress.lua
 Hands.lua
-Rotation.lua
 RaidAssign.lua
 Score.lua
 Support.lua
-LastRaid.lua
 Comms.lua
 Inspect.lua
 EnchantPlan.lua
@@ -48,21 +44,17 @@ LootCouncil.lua
 surfaces\ItemTooltip.lua
 surfaces\PlayerTooltip.lua
 surfaces\ChatBadges.lua
-TalentGlow.lua
 Minimap.lua
 surfaces\Chip.lua
-surfaces\TalentMarks.lua
 surfaces\BagAddons.lua
 surfaces\SlotMarks.lua
 surfaces\RewardMarks.lua
 surfaces\HubPlates.lua
-surfaces\BuildsPane.lua
-surfaces\BuildsWindow.lua
 surfaces\HubFrame.lua
 surfaces\Hub.lua
 surfaces\HubDraw.lua
 surfaces\CopyBox.lua
-surfaces\BuildDialog.lua
+surfaces\CopyBoxFrame.lua
 surfaces\MeTab.lua
 surfaces\MeFrame.lua
 surfaces\StatWeights.lua
@@ -71,7 +63,6 @@ surfaces\GearEnchants.lua
 surfaces\GearTabView.lua
 surfaces\SiteStatus.lua
 surfaces\Settings.lua
-surfaces\RotationTab.lua
 surfaces\PanelTab.lua
 surfaces\TourExample.lua
 surfaces\Onboarding.lua

@@ -17,7 +17,7 @@ Prefs.DEFAULTS = {
 	-- The chip (design/specs/2026-11-13-addon-hub.md 6). Choices: shown (the Settings switch), hidden in
 	-- combat (else faded). Placement: `point` "" is the default anchor beside the minimap; a shift-drag
 	-- saves the chip's TOPRIGHT against UIParent's. `byCharacter` keeps one entry per character key,
-	-- { pathChosen, pathKind }: the spec picked, so an alt's choice never overwrites a main's.
+	-- { pathChosen }: the spec picked, so an alt's choice never overwrites a main's.
 	-- `pathChosen` and `pathFor` are the OLD shared slot (L3.7, "" for none: a saved nil would be
 	-- dropped by normalise); Prefs.current moves it into its character's entry once and empties it.
 	chip = {
@@ -33,13 +33,10 @@ Prefs.DEFAULTS = {
 	-- the item's fact.
 	hub = { point = "", x = 0, y = 0, tab = "", seen = {} },
 	-- Score badges in chat ("Score badges in chat", L4.4, surfaces/ChatBadges.lua), and this
-	-- player's own hello on GUILD and answer to a snapshot request ("Share my build with my
-	-- guild").
+	-- player's own hello on GUILD and answer to a snapshot request ("Share my spec and gear
+	-- with my guild").
 	badges = true,
 	broadcast = true,
-	-- The talent window's marks (spec section 4.2): the ring, the badges and the strip, all
-	-- or none ("Marks on the talent window"; TalentMarks.enabled is the one reader).
-	talentMarks = true,
 	-- The minimap button: where it sits on the ring, and the "Show the minimap button" switch.
 	-- Off for new installs (design/specs/2026-11-08-addon-ux.md 1.6: the chip is the one door); an install
 	-- that saved its choice keeps it.
@@ -47,7 +44,7 @@ Prefs.DEFAULTS = {
 	-- The green arrow and gold corner on the bags and the character pane ("Marks on your bags and
 	-- character pane"; SlotMarks.enabled is the one reader).
 	slotMarks = true,
-	-- "Tooltips only" (spec 3.3): on, it turned the chip, the talent marks and the slot marks off in one
+	-- "Tooltips only" (spec 3.3): on, it turned the chip and the slot marks off in one
 	-- step; each keeps its own switch afterwards.
 	tooltipsOnly = false,
 	-- "Show my Forever Score to others" (design/specs/2026-11-08-addon-ux.md 3.1, owner ruling): on by
@@ -164,6 +161,50 @@ local function migrateChip(chip)
 	end
 end
 
+--- The hub tabs that went with 2.1.0 (raid first): a saved one opens Gear instead.
+Prefs.RETIRED_TABS = { builds = true, rotation = true }
+--- The landing tab for a retired one.
+Prefs.RETIRED_TAB_LANDING = "gear"
+
+local function dropPathKind(entry)
+	if type(entry) == "table" then
+		entry.pathKind = nil
+	end
+end
+
+--- Whether a hub `seen` key ("<character>|<tab>:<key>") names a retired tab.
+local function retiredSeen(name)
+	local tab = type(name) == "string" and name:match("|([^|:]+):") or nil
+	return tab ~= nil and Prefs.RETIRED_TABS[tab] == true
+end
+
+--- The 2.1.0 cleanup of a saved ui table, in place and idempotent: the chip's `pathKind` (a build
+--- kind, now that nothing follows one) leaves every character entry and its spec groups' entries,
+--- a saved Builds or Rotation tab becomes Gear, and the seen facts of those tabs go. The talent
+--- marks switch (`talentMarks`) is not in DEFAULTS, so normalise has already dropped it.
+function Prefs.migrateRetired(ui)
+	for _, entry in pairs(ui.chip.byCharacter) do
+		dropPathKind(entry)
+		if type(entry) == "table" and type(entry.groupPaths) == "table" then
+			for _, group in pairs(entry.groupPaths) do
+				dropPathKind(group)
+			end
+		end
+	end
+	if Prefs.RETIRED_TABS[ui.hub.tab] then
+		ui.hub.tab = Prefs.RETIRED_TAB_LANDING
+	end
+	for name in pairs(ui.hub.seen) do
+		if retiredSeen(name) then
+			ui.hub.seen[name] = nil
+		end
+	end
+	return ui
+end
+
+--- The ui tables Prefs.migrateRetired has cleaned this session (weak keys: a reloaded table is new).
+local cleaned = setmetatable({}, { __mode = "k" })
+
 --- The live table. Normalised on every call, so a caller that took a
 --- reference before a reload still reads through this one.
 function Prefs.current()
@@ -173,10 +214,15 @@ function Prefs.current()
 	end
 	local ui = normalise(ForeverSixtyDB.ui, Prefs.DEFAULTS)
 	migrateChip(ui.chip)
+	-- Once per saved table: Prefs.current runs on every read, the cleanup walks every entry.
+	if not cleaned[ui] then
+		cleaned[ui] = true
+		Prefs.migrateRetired(ui)
+	end
 	return ui
 end
 
---- This character's chip entry ({ pathChosen, pathKind }), or nil. `same`
+--- This character's chip entry ({ pathChosen }), or nil. `same`
 --- (Context.sameCharacter) lets a key saved before the client said its region still count;
 --- `create` makes the entry under `key` when none matches.
 function Prefs.chipCharacter(key, same, create)
@@ -219,7 +265,7 @@ function Prefs.set(section, key, value)
 	return value
 end
 
---- A top-level boolean: tooltip, badges, broadcast, autoSave, talentMarks.
+--- A top-level boolean: tooltip, badges, broadcast, autoSave.
 function Prefs.flag(name)
 	return Prefs.current()[name]
 end
@@ -229,11 +275,11 @@ function Prefs.setFlag(name, value)
 	return value
 end
 
---- What runs after Reset positions: each surface that is on screen moves at once (the
---- build dialog adds its own place). Functions taking no argument.
+--- What runs after Reset positions: each surface that is on screen moves at once.
+--- Functions taking no argument.
 Prefs.onReset = {}
 
---- Put the chip, the minimap button and the build dialog back where they started.
+--- Put the chip, the minimap button and the Forever Sixty window back where they started.
 function Prefs.resetPositions()
 	local ui = Prefs.current()
 	local fresh = Prefs.withDefaults(nil)

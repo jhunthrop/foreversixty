@@ -63,8 +63,8 @@ local function bootWalk(chipOverride, welcomed)
 		_G.ForeverSixtyDB.welcomedAt = 1793000000
 	end
 	require("Theme").reset()
-	for _, name in ipairs({ "Prefs", "Widgets", "Export", "Talents", "Gear", "ItemTooltip", "Follow", "TalentGlow",
-		"Chip", "TalentMarks", "Minimap", "Comms", "BuildDialog", "Settings", "SiteStatus" }) do
+	for _, name in ipairs({ "Prefs", "Hub", "Widgets", "Export", "Talents", "Gear", "ItemTooltip", "Chip", "Minimap",
+		"Comms", "Settings", "SiteStatus" }) do
 		helper.load(name)
 	end
 	local Options = helper.load("Options")
@@ -91,7 +91,7 @@ describe("the line at a first login (the fresh-account walk)", function()
 		assert.is_nil(Chip.current.hiddenBy)
 		assert.is_true(Chip.frame:IsShown())
 		assert.is_true(Chip.isDrawn())
-		-- Every point spent and nothing else waiting: the addon's name, muted, never an empty crest.
+		-- Nothing waiting: the addon's name, muted, never an empty crest.
 		assert.are.equal(L.addonName, Chip.current.line)
 		assert.is_true(Chip.current.muted)
 		assert.are.equal(L.addonName, Chip.text:GetText())

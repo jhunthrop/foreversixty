@@ -1,10 +1,10 @@
 -- addon/tests/style_surfaces_spec.lua
 -- Playstyles on the addon's surfaces (design/specs/2026-12-07-survival-playstyles.md 4.7), all behind
--- the style's `enabled` flag in Data.lua's specStyles. Off (the shipped data today): the builds window,
--- the build's name, the hub footer and the BiS reads are exactly as before. On (a test Data table with
--- the weave style switched on and its data under "hunter-survival:weave"): the Survival block splits
--- into "Survival, melee" and "Survival, weave", following the weave build saves the style and names it
--- "Survival (weave)", the hub footer carries the one muted marker line, and BiS reads the weave band.
+-- the style's `enabled` flag in Data.lua's specStyles. Off (the shipped data today): the hub footer and
+-- the BiS reads are exactly as before and no style is saved. On (a test Data table with the weave style
+-- switched on and its data under "hunter-survival:weave"): the spec list never offers the weave as a
+-- spec of its own, a saved weave choice puts the one muted marker line in the hub footer, and BiS reads
+-- the weave band. The spec itself always comes from the player's own talents (Context.currentSpec).
 local helper = require("spec_helper")
 local mock = require("wow_mock")
 local Data = require("Data")
@@ -20,40 +20,31 @@ local function copy(source)
 	return out
 end
 
---- The shipped data with Survival's styles listed (weave `enabled` as given) and, when enabled, the
---- weave's own builds and BiS beside the spec's. The weave raid build is the melee raid build less its
---- last point: a different plan, so Following can only mark one of the two.
+--- The shipped data with the hunter's raid builds (the nightly's shape: tree point totals, never read
+--- from the real Data.lua, which the regen replaces), Survival's styles listed (weave `enabled` as
+--- given) and, when enabled, the weave's own raid build and BiS beside the spec's.
 local function styledData(enabled)
 	local data = copy(Data)
+	data.raidBuilds = {
+		["hunter-beast-mastery"] = { points = { 31, 20, 0 } },
+		["hunter-marksmanship"] = { points = { 0, 31, 20 } },
+		[SPEC] = { points = { 0, 20, 31 } },
+	}
 	data.specStyles = { [SPEC] = {
 		{ id = "melee", label = "Melee", default = true, fromLevel = 1, logChecked = true, enabled = true },
 		{ id = "weave", label = "Weave", default = false, fromLevel = 60, logChecked = false, enabled = enabled,
 			detect = { tab = 2, ownTab = 3, minPoints = 15 } },
 	} }
 	if enabled then
-		local raid = Data.defaultBuilds[SPEC].raid
-		local order = {}
-		for index = 1, #raid.order - 1 do
-			order[index] = raid.order[index]
-		end
-		data.defaultBuilds = copy(Data.defaultBuilds)
-		data.defaultBuilds[WEAVE_KEY] = { raid = { name = "Survival raid", why = "Melee weaving Aimed Shot", order = order } }
+		data.raidBuilds[WEAVE_KEY] = { points = { 0, 20, 31 } }
 		data.bis = copy(Data.bis)
 		data.bis[WEAVE_KEY] = Data.bis[SPEC]
 	end
 	return data
 end
 
-local function blockNames(blocks)
-	local names = {}
-	for _, block in ipairs(blocks) do
-		names[#names + 1] = block.name
-	end
-	return names
-end
-
 describe("playstyles on the addon's surfaces", function()
-	local Follow, Chip, BuildsPane, Hub, ItemTooltip
+	local Chip, Context, Hub, ItemTooltip
 
 	local function load(data, level)
 		mock.install({ class = { name = "Hunter", token = "HUNTER" }, level = level or 60,
@@ -65,14 +56,19 @@ describe("playstyles on the addon's surfaces", function()
 		for _, name in ipairs({ "Prefs", "Widgets", "Cards", "Export", "Talents", "Style", "Gear", "Progress" }) do
 			helper.load(name)
 		end
-		Follow = helper.load("Follow")
+		Context = helper.load("Context")
 		Chip = helper.load("Chip")
 		Chip.data = data
-		Chip.afterChoice = function() end
 		ItemTooltip = helper.load("ItemTooltip")
-		BuildsPane = helper.load("BuildsPane")
 		Hub = helper.load("Hub")
 		Hub.data = data
+	end
+
+	--- The hub open on a tab of its own, its footer drawn.
+	local function openHub()
+		Hub.register({ id = "me", label = "Me", build = function() end })
+		Hub.open()
+		Hub.setHints(nil, nil)
 	end
 
 	after_each(function()
@@ -88,41 +84,21 @@ describe("playstyles on the addon's surfaces", function()
 			load(data)
 		end)
 
-		it("lists Survival as one block, as today", function()
-			local names = blockNames(BuildsPane.blocks(data, "hunter", 60, nil, {}))
-			assert.are.same({ "Beast Mastery", "Marksmanship", "Survival" }, names)
-			local shipped = blockNames(BuildsPane.blocks(Data, "hunter", 60, nil, {}))
-			assert.are.same(shipped, names)
-		end)
-
-		it("names the Survival build as today and saves no style", function()
-			local build = Chip.choosePath(SPEC, "raid")
-			assert.are.equal(SPEC, build.spec)
-			assert.is_nil(build.style)
-			assert.are.equal("Survival raid build", Follow.buildName(data, build))
-			assert.is_nil(_G.ForeverSixtyDB.style)
-		end)
-
-		it("never follows a weave build the data does not switch on", function()
-			local build = Chip.choosePath(WEAVE_KEY, "raid")
-			assert.is_not_nil(build)
-			assert.are.equal(SPEC, build.spec)
-			assert.is_nil(build.style)
+		it("reads the spec from the player's own talents and saves no style", function()
+			assert.are.equal(SPEC, Context.currentSpec(data))
+			assert.are.equal("melee", Context.currentStyle(data, SPEC))
+			assert.is_false(Context.rememberStyle(data, SPEC, "weave"))
 			assert.is_nil(_G.ForeverSixtyDB.style)
 		end)
 
 		it("shows no marker in the hub footer", function()
-			Chip.choosePath(SPEC, "raid")
 			assert.is_nil(Hub.styleMarker(data, SPEC, "weave"))
-			Hub.register({ id = "builds", label = "builds", order = 1, build = function() end })
-			Hub.open()
-			Hub.setHints(nil, nil)
+			openHub()
 			assert.is_false(Hub.footer.marker:IsShown())
 		end)
 
 		it("reads the spec's own BiS", function()
-			Chip.choosePath(SPEC, "raid")
-			assert.are.equal(SPEC, require("Context").bisSpec(data, SPEC))
+			assert.are.equal(SPEC, Context.bisSpec(data, SPEC))
 			assert.are.equal(SPEC, ItemTooltip.baseContext(data).bisSpec)
 		end)
 	end)
@@ -135,61 +111,42 @@ describe("playstyles on the addon's surfaces", function()
 			load(data)
 		end)
 
-		it("lists the spec's builds by style, never the weave as a spec of its own", function()
-			local blocks = BuildsPane.blocks(data, "hunter", 60, nil, {})
-			assert.are.same({ "Beast Mastery", "Marksmanship", "Survival, melee", "Survival, weave" }, blockNames(blocks))
-			local weave = blocks[4]
-			assert.are.equal(WEAVE_KEY, weave.spec)
-			assert.are.equal(WEAVE_KEY, weave.rows[1].spec)
-			for _, spec in ipairs(Chip.pathSpecs(data, "hunter", nil, 60)) do
+		it("never lists the weave as a spec of its own", function()
+			local slugs = {}
+			for _, spec in ipairs(Chip.pathSpecs(data, "hunter")) do
 				assert.are_not.equal(WEAVE_KEY, spec.slug)
+				slugs[#slugs + 1] = spec.slug
 			end
+			assert.is_true(#slugs > 0)
 		end)
 
-		it("hides the weave block below its level", function()
-			local names = blockNames(BuildsPane.blocks(data, "hunter", 42, nil, {}))
-			assert.are.same({ "Beast Mastery", "Marksmanship", "Survival" }, names)
-		end)
-
-		it("follows the weave build, saves the style and names it Survival (weave)", function()
-			local build = Chip.choosePath(WEAVE_KEY, "raid")
-			assert.are.equal(SPEC, build.spec)
-			assert.are.equal("weave", build.style)
+		it("saves the weave and going back to melee", function()
+			assert.is_true(Context.rememberStyle(data, SPEC, "weave"))
 			assert.are.equal("weave", _G.ForeverSixtyDB.style[SPEC])
-			assert.are.equal("Survival (weave) raid build", Follow.buildName(data, build))
-			local blocks = BuildsPane.blocks(data, "hunter", 60, build, {})
-			assert.is_true(blocks[4].rows[1].following)
-			assert.is_false(blocks[3].rows[#blocks[3].rows].following)
-		end)
-
-		it("goes back to melee and saves that too, the name as today", function()
-			Chip.choosePath(WEAVE_KEY, "raid")
-			local build = Chip.choosePath(SPEC, "raid")
-			assert.is_nil(build.style)
+			assert.are.equal("weave", Context.currentStyle(data, SPEC))
+			assert.is_true(Context.rememberStyle(data, SPEC, nil))
 			assert.are.equal("melee", _G.ForeverSixtyDB.style[SPEC])
-			assert.are.equal("Survival raid build", Follow.buildName(data, build))
+			assert.are.equal("melee", Context.currentStyle(data, SPEC))
 		end)
 
-		it("shows the marker line in the hub footer while the weave is followed", function()
+		it("shows the marker line in the hub footer while the weave is shown", function()
 			assert.are.equal("Weave is simmed, not yet checked against logs.", Hub.styleMarker(data, SPEC, "weave"))
 			assert.is_nil(Hub.styleMarker(data, SPEC, "melee"))
-			Hub.register({ id = "builds", label = "builds", order = 1, build = function() end })
-			Chip.choosePath(WEAVE_KEY, "raid")
-			Hub.open()
-			Hub.setHints(nil, nil)
+			Context.rememberStyle(data, SPEC, "weave")
+			openHub()
 			assert.is_true(Hub.footer.marker:IsShown())
 			assert.are.equal("Weave is simmed, not yet checked against logs.", Hub.footer.marker:GetText())
-			Chip.choosePath(SPEC, "raid")
+			Context.rememberStyle(data, SPEC, "melee")
 			Hub.setHints(nil, nil)
 			assert.is_false(Hub.footer.marker:IsShown())
 		end)
 
 		it("reads the weave band for the BiS gap and the tooltips", function()
-			Chip.choosePath(WEAVE_KEY, "raid")
-			assert.are.equal(WEAVE_KEY, require("Context").bisSpec(data, SPEC))
+			Context.rememberStyle(data, SPEC, "weave")
+			assert.are.equal(WEAVE_KEY, Context.bisSpec(data, SPEC))
 			assert.are.equal(WEAVE_KEY, ItemTooltip.baseContext(data).bisSpec)
-			Chip.choosePath(SPEC, "raid")
-			assert.are.equal(SPEC, require("Context").bisSpec(data, SPEC))
+			Context.rememberStyle(data, SPEC, "melee")
+			assert.are.equal(SPEC, Context.bisSpec(data, SPEC))
 		end)
 	end)
 end)

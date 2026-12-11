@@ -11,66 +11,57 @@ describe("the TOC", function()
 		-- Playstyles (spec 2026-12-07): reads Talents for the detect rule.
 		"Style.lua", "Prefs.lua",
 		-- The dark ledger's atlases and slices (Ledger) draw every surface Widgets builds.
-		"Theme.lua", "Ledger.lua", "Widgets.lua",
-		-- The secure talent click (TalentClick): the chip and the panel cover their buttons with it.
-		"TalentClick.lua", "Cards.lua",
+		"Theme.lua", "Ledger.lua", "Widgets.lua", "Cards.lua",
 		-- The raid-prep reads (D14): Export writes them into the code.
 		"RaidPrep.lua",
 		-- What dropped in a raid (guild slice 7): Export writes it into the code as drops=.
 		"RaidDrops.lua", "Export.lua",
 		-- Who the player is (raid first, ruling 1): spec, style, BiS key and messages; reads Codec, Talents, Style.
-		"Context.lua", "Follow.lua",
-		-- The gear source filter: reads Prefs, Export and Follow; Gear.pick resolves through it.
+		"Context.lua",
+		-- The gear source filter: reads Prefs and Export; Gear.pick resolves through it.
 		"Sources.lua",
 		-- An on-equip spell's literal percent (Trueaim Gauntlets' 3% hit): Gear.statsOf reads it.
 		"EquipPercent.lua", "Gear.lua",
-		-- The hands the player fights with (Hands): reads Gear, Follow and Talents; the player's verdicts read it.
-		"Progress.lua", "Hands.lua", "Rotation.lua",
-		-- The raid jobs (guild assignments): read Codec, Theme and the inbox; /fs job prints them.
+		-- The hands the player fights with (Hands): reads Gear and Talents; the player's verdicts read it.
+		"Progress.lua", "Hands.lua",
+		-- The raid jobs (guild assignments): read Codec, Theme and the inbox.
 		"RaidAssign.lua",
 		-- Comms reads Progress, Score, Gear and Theme, so it loads after Score.
 		"Score.lua",
 		-- Guild support's inbox messages: the thank-you line and the tooltip's Supporter (reads Codec).
 		"Support.lua",
-		-- The newest last_raid message read for the window (the Rotation tab, Me's weakest boss).
-		"LastRaid.lua",
 		"Comms.lua", "Inspect.lua", "EnchantPlan.lua",
 		-- The loot council helper (L5.3): reads Comms, Gear, Progress and the inbox; the group panel shows it.
 		"LootCouncil.lua", "surfaces/ItemTooltip.lua",
 		-- The player tooltip and the chat badges (L4.4): read Score and Comms.seen.
 		"surfaces/PlayerTooltip.lua", "surfaces/ChatBadges.lua",
-		"TalentGlow.lua", "Minimap.lua",
-		-- The surfaces (spec section 7): the chip replaces the tracker and the toast;
-		-- the talent marks draw TalentGlow's ring and read the chip's level.
-		"surfaces/Chip.lua", "surfaces/TalentMarks.lua",
+		"Minimap.lua",
+		-- The surfaces (spec section 7): the chip replaces the tracker and the toast.
+		"surfaces/Chip.lua",
 		-- The paper-doll and bag marks (L4.1): read the chip's list and the tooltip's Next line;
 		-- the bag addons' own hooks (BagAddons) take the arrow from them.
 		"surfaces/BagAddons.lua", "surfaces/SlotMarks.lua",
 		-- The quest reward, roll and dungeon marks (L4.2): read the tooltip's own verdict.
 		"surfaces/RewardMarks.lua",
-		-- The build dialog (L3.4): built on its first open; Options opens it.
 		-- The window's plates (brand spec 2.5): before the sections that mark them.
 		"surfaces/HubPlates.lua",
-		"surfaces/BuildsPane.lua", "surfaces/BuildsWindow.lua", "surfaces/HubFrame.lua", "surfaces/Hub.lua",
-		"surfaces/HubDraw.lua",
+		"surfaces/HubFrame.lua", "surfaces/Hub.lua", "surfaces/HubDraw.lua",
 		-- The copy box's rules and the one way to open it (/fs copy, /fs link, the Me tab's links).
 		"surfaces/CopyBox.lua",
-		"surfaces/BuildDialog.lua",
+		-- The copy box itself, drawn on the Me tab while CopyBox.open has it open.
+		"surfaces/CopyBoxFrame.lua",
 		-- The window's Me tab (hub spec 4.1): the model, then its frame, which registers the tab.
 		"surfaces/MeTab.lua", "surfaces/MeFrame.lua",
-		-- The Stat weights block the Gear and Rotation tabs share: reads Gear.currentWeights' answer.
+		-- The Stat weights block on the Gear tab: reads Gear.currentWeights' answer.
 		"surfaces/StatWeights.lua",
 		-- The Gear tab (hub spec 4.3): its model reads the tooltip's targets, the slot marks' list and the
 		-- source filter; its frames register the tab with the hub.
 		"surfaces/GearTab.lua", "surfaces/GearEnchants.lua", "surfaces/GearTabView.lua",
-		-- The site-status lines (X.3): /fs diag, the login line and the chip read the inbox and the clock.
+		-- The site-status lines (X.3): /fs diag reads the inbox and the clock.
 		"surfaces/SiteStatus.lua",
 		-- The Settings page (L3.5): registered at login; Options opens it.
 		"surfaces/Settings.lua",
-		-- The window's Rotation tab (hub spec 4.4): registers with the hub.
-		"surfaces/RotationTab.lua",
-		-- The character-panel tab (L4.3): reads the tooltip's Next lines, the rotation, the
-		-- build dialog's split and opens it; Options refreshes it.
+		-- The character-panel tab (L4.3): reads the tooltip's Next lines; Options refreshes it.
 		"surfaces/PanelTab.lua",
 		-- The first open (hub spec 4.1): Me's Set up, drawn into MeFrame; its picture reads Gear's upgrades
 		-- and shows the worn item through the item tooltip's own lines. Options opens it on /fs tour.

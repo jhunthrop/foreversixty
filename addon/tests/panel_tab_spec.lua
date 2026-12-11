@@ -1,15 +1,11 @@
 -- addon/tests/panel_tab_spec.lua
 -- The character pane's "Forever Sixty" button (design/specs/2026-11-08-addon-ux.md 4.6): an
 -- addon-owned button right of the client's last tab that opens the addon panel docked to the pane,
--- and the readers the panel shares (the next targets, the tooltip's own Next lines and the
--- off-plan talents). The taint rule: nothing is written into a client frame, the recorder stays empty.
+-- and the readers the panel shares (the next targets and the tooltip's own Next lines). The taint rule:
+-- nothing is written into a client frame, the recorder stays empty.
 local helper = require("spec_helper")
 local mock = require("wow_mock")
 local L = require("Locale")
-
-local function line(spellId, name, condition)
-	return { spellId = spellId, name = name, condition = condition }
-end
 
 local DATA = {
 	build = "1.60.1.69893",
@@ -21,28 +17,14 @@ local DATA = {
 		{ name = "Protection", talents = {} },
 	} } },
 	weights = { ["warrior-arms"] = { strength = 2, attack_power = 1 } },
-	dpsPerPoint = { ["warrior-arms"] = { reference = "attack_power", dps = 0.1, healing = false, weaponDps = 0.5,
-		[20] = { reference = "attack_power", dps = 0.1, weaponDps = 0.5 },
-		[60] = { reference = "attack_power", dps = 0.1, weaponDps = 0.5 } } },
+	dpsPerPoint = { ["warrior-arms"] = { reference = "attack_power", dps = 0.1, healing = false, weaponDps = 0.5 } },
 	bis = { ["warrior-arms"] = {
-		[20] = { alliance = {
-			chest = "300|D|Wailing Caverns: Mutanus the Devourer|0.33",
-			legs = "400|V|Bernard Brubaker",
-		} },
 		[60] = { alliance = {
 			chest = "300|D|Wailing Caverns: Mutanus the Devourer|0.33",
 			legs = "400|V|Bernard Brubaker",
 		} },
 	} },
 	bisNames = { [300] = "Mutant Scale Breastplate", [400] = "Chausses of Westfall" },
-	rotations = { ["warrior-arms"] = {
-		{ level = 20, lines = {
-			line(772, "Rend", "Rend kept up (on targets that live long enough). Then the rest."),
-			line(5308, "Execute", "Execute below 20% health. It ends the fight."),
-			line(1464, "Slam", "Slam inside the swing window."),
-		} },
-	} },
-	abilityLevels = { [772] = 4, [5308] = 24, [1464] = 30 },
 }
 
 local function link(id, name)
@@ -83,15 +65,8 @@ local HIDDEN = {}
 
 local SLOT_IDS = { chest = 5, legs = 7 }
 
---- The plan: Arms A three times and Fury C once; the character has A 2, B 1 and C 1:
---- 3 of 4 points on plan, B off plan.
-local BUILD = { classSlug = "warrior", gear = {}, order = {
-	{ tab = 1, tier = 1, column = 1 }, { tab = 1, tier = 1, column = 1 }, { tab = 2, tier = 1, column = 1 },
-	{ tab = 1, tier = 1, column = 1 },
-} }
-
 describe("PanelTab", function()
-	local PanelTab, ItemTooltip, Follow, Theme
+	local PanelTab, ItemTooltip, Theme
 	local state
 
 	--- A client frame given a rect: GetLeft answers a number, as the client's does for a frame
@@ -131,7 +106,7 @@ describe("PanelTab", function()
 			realm = "Ashbringer",
 			region = 1,
 			playerName = "Bob",
-			level = options.level or 21,
+			level = options.level or 60,
 			equipped = equipped,
 			itemStats = itemStats,
 			talents = {
@@ -180,15 +155,11 @@ describe("PanelTab", function()
 		helper.load("Gear")
 		helper.load("Talents")
 		helper.load("Prefs")
-		Follow = helper.load("Follow")
 		helper.load("Progress")
-		helper.load("Rotation")
 		helper.load("Widgets")
 		ItemTooltip = helper.load("ItemTooltip")
 		helper.load("Chip")
-		helper.load("BuildDialog")
 		PanelTab = helper.load("PanelTab")
-		Follow.build = BUILD
 		ItemTooltip.data = DATA
 		PanelTab.data = DATA
 		local pane
@@ -252,7 +223,7 @@ describe("PanelTab", function()
 			assert.are.equal("legs", rows[1].slot)
 			assert.are.equal(3.2, rows[1].gain)
 			assert.are.equal("chest", rows[2].slot)
-			assert.are.equal(ItemTooltip.sourceLine(require("Gear").pick("warrior-arms", 20, "alliance", "chest", DATA)),
+			assert.are.equal(ItemTooltip.sourceLine(require("Gear").pick("warrior-arms", 60, "alliance", "chest", DATA)),
 				rows[2].source)
 		end)
 
@@ -324,8 +295,6 @@ describe("PanelTab", function()
 			assert.are.equal(2.0, rows[1].gain)
 		end)
 	end)
-
-	-- Ruling 4: the split in the dialog's words, progress and the off-plan count.
 
 	describe("the button", function()
 		it("is made on the first refresh that finds the pane, right of the client's last tab", function()

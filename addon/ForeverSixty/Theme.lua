@@ -194,12 +194,6 @@ Theme.SIZES = {
 	padding = 16,
 	gap = 4,
 	rowHeight = 20,
-	--- Rows per list, chosen so each page fits the window under the tab
-	--- strip: the Follow list sits between the paste field and its buttons,
-	--- and the Gear page stacks two lists. The lists scroll with the wheel.
-	followRows = 11,
-	gearSlotRows = 9,
-	gearUpgradeRows = 5,
 	equipButtonWidth = 72,
 	buttonHeight = 22,
 	buttonWidth = 150,
@@ -227,32 +221,8 @@ Theme.SIZES = {
 	minimapIcon = 20,
 	minimapRadius = 80,
 	glowThickness = 3,
-	--- How far outside a talent button its glow ring sits, clear of the
-	--- game's own rank border.
+	--- How far outside a button its glow ring sits, clear of the button's own border.
 	glowInset = 3,
-	--- The talent ring's 1 px dark edge just outside its gold, so it reads
-	--- on the bright talent art (L3.2 fix round 2).
-	glowEdge = 1,
-	--- The talent marks (spec section 4.2): the order number on a planned
-	--- node, a plate 16 px high with 12 px digits, at least as wide as it is
-	--- high and `orderBadgePad` wider than its digits, its top-right corner
-	--- `orderBadgeOffset` up and right of the node's own; the strip, a pill
-	--- in the talent window's bottom-left corner `talentStripInset` inside
-	--- the window's border art (`talentWindowBorder` thick, seen in game:
-	--- an 8 px offset sat on the border), its text `talentStripText` px and
-	--- `talentStripPadding` in from each side, its right edge at least
-	--- `talentStripGap` short of the window's Apply Changes button.
-	orderBadge = 16,
-	orderBadgeText = 12,
-	orderBadgeOffset = 4,
-	orderBadgePad = 6,
-	talentStrip = 26,
-	-- A.2: one size up from 12, so the strip reads at the window's distance.
-	talentStripText = 13,
-	talentWindowBorder = 8,
-	talentStripInset = 8,
-	talentStripPadding = 12,
-	talentStripGap = 8,
 	--- How long "Selected -- press Ctrl+C" stays.
 	copiedSeconds = 2,
 	--- The rotation card's own row height: an icon-height line for the
@@ -296,11 +266,8 @@ Theme.SIZES = {
 	minimapGround = 24,
 	minimapEdge = 10,
 	--- The Forever Sixty window (design/specs/2026-11-13-addon-builds-window.md section 3): at least
-	--- 300 tall; the Builds tab's left column (the build list, a preview), the gutter with the rule at
-	--- its middle, the right column; the title's size in the title face. Every line that says
-	--- something at `dialogText` px; the close button's hit area (boxes are sized in measured whole
-	--- lines, BuildDialog.boxLines); the preview's class icon; the most "from the site" rows it lists;
-	--- the gear rows' height.
+	--- 300 tall; a tab's left column, the gutter with the rule at its middle, the right column; the
+	--- title's size in the title face. Every line that says something at `dialogText` px.
 	dialogHeight = 300,
 	windowLeft = 388,
 	windowGutter = 32,
@@ -323,14 +290,7 @@ Theme.SIZES = {
 	windowTitle = 18,
 	windowSection = 14,
 	dialogText = 12,
-	dialogClose = 20,
 	dialogLine = 24,
-	dialogClassIcon = 32,
-	dialogInboxRows = 2,
-	--- The gear heading's line (the rows themselves are BuildDialog.GEAR_PITCH, rowHeight).
-	dialogGearRow = 14,
-	--- The gear rows' fixed slot column, before the icon and the name.
-	dialogSlotColumn = 72,
 	--- The Settings page (spec section 4.11, L3.5): a 44 px row per switch so the whole row
 	--- is a target, the least a row is; each hint wrapped to the canvas width minus its 40 px
 	--- indent (and the right padding); a muted line's pitch; the title's line; the width a

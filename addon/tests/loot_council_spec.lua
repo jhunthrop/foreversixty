@@ -19,9 +19,7 @@ local function lootData()
 			mage = { tabs = { { name = "Arcane", talents = {} } } },
 		},
 		weights = { ["hunter-marksmanship"] = { agility = 1 } },
-		dpsPerPoint = { ["hunter-marksmanship"] = { reference = "agility", dps = 0.5, weaponDps = 0, healing = false,
-			[20] = { reference = "agility", dps = 0.5, weaponDps = 0 },
-			[60] = { reference = "agility", dps = 0.5, weaponDps = 0 } } },
+		dpsPerPoint = { ["hunter-marksmanship"] = { reference = "agility", dps = 0.5, weaponDps = 0, healing = false } },
 		bis = { ["hunter-marksmanship"] = { [60] = { alliance = { chest = "100|D|Lucifron" } } } },
 		bisNames = { [100] = "Robes of Might" },
 		encounterNeeds = {},
@@ -188,7 +186,6 @@ describe("LootCouncil", function()
 		helper.load("Compat")
 		helper.load("Export")
 		helper.load("Score")
-		helper.load("Follow")
 		helper.load("Gear")
 		helper.load("Progress")
 		Comms = helper.load("Comms")
@@ -312,6 +309,15 @@ describe("LootCouncil", function()
 			assert.are.equal("noweights", why(100, { spec = "hunter-marksmanship", equipped = {}, level = 60 }))
 			assert.are.equal("nospec", why(100, { equipped = {}, level = 60 }))
 			assert.are.equal("nodata", why(nil))
+		end)
+
+		-- Raid first, ruling 1: the player's own talents name the spec, over an old saved pick.
+		it("scores against own talents' spec at 60", function()
+			start()
+			require("Prefs").chipCharacter(require("Export").characterKey(), nil, true).pathChosen = "hunter-survival"
+			local who = LootCouncil.ownWho(LootCouncil.data)
+			assert.are.same({ "hunter-marksmanship", 60 }, { who.spec, who.level })
+			assert.are.equal(12, LootCouncil.valueFor(LootCouncil.data, 100, who).value)
 		end)
 
 		it("tells a planned piece from an unplanned one by the band's pick for the slot", function()
@@ -606,7 +612,7 @@ describe("LootCouncil", function()
 			assert.are.same({ L.lootNoAddonHint }, entries[3].hint)
 			assert.are.equal("No Forever Sixty addon seen on this member.", L.lootNoAddonHint)
 			-- A hello from Elwen: the addon is there and answered nothing.
-			fromMember("1|hello|60|mage-arcane|14|Arcane leveling|2026-11-04", "Elwen")
+			fromMember("1|hello|60|mage-arcane|14|2026-11-04", "Elwen")
 			entries = OfficerLoot.lootNow()
 			assert.are.equal("can't score", entries[3].value)
 			assert.are.same({ L.lootCantScoreHint }, entries[3].hint)
@@ -810,7 +816,8 @@ describe("LootCouncil", function()
 		it("names the slot, and says what level an item needs when the character cannot use it yet", function()
 			start({ solo = true, level = 30 })
 			local lines = LootCouncil.command("106")
-			assert.is_truthy(lines[1]:find("Ranger Mail|r (Chest): needs level 40, +8.0 DPS over Worn Robe, not on your list",
+			-- Below 60 there is no DPS figure (L3.7 item 8): the value counts in score.
+			assert.is_truthy(lines[1]:find("Ranger Mail|r (Chest): needs level 40, +16 score over Worn Robe, not on your list",
 				1, true))
 			-- Beyond reach for good: the existing can't-score form.
 			assert.is_truthy(LootCouncil.command("102")[1]:find("can't score: " .. L.lootWhy.cantuse, 1, true))

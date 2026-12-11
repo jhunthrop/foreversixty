@@ -3,7 +3,7 @@
 -- names a character's tree on its own only when the points leave no doubt. One function owns the
 -- rule, Talents.decideTree: sure when every spent point sits in one tree, or when the leading tree
 -- holds more than half of all spent points and leads every other tree by at least SURE_LEAD;
--- everything else, zero points included, is undecided. Gear.specOf, Follow.ensureDefault,
+-- everything else, zero points included, is undecided. Gear.specOf, Context.currentSpec,
 -- Comms.ownSpec and Inspect all read it, so a 2/2 paladin is asked instead of being locked into
 -- Holy by a tie to the first tree.
 local helper = require("spec_helper")
@@ -17,10 +17,6 @@ local DATA = {
 		{ name = "Retribution", talents = { { name = "Benediction", tier = 1, column = 2, maxRank = 5 } } },
 	} } },
 	weights = { ["paladin-holy"] = { intellect = 1 }, ["paladin-retribution"] = { strength = 2 } },
-	defaultBuilds = {
-		["paladin-holy"] = { leveling = { name = "Holy leveling", order = { { 1, 1, 1 } } } },
-		["paladin-retribution"] = { leveling = { name = "Retribution leveling", order = { { 3, 1, 2 } } } },
-	},
 }
 
 describe("Talents.decideTree, the one rule", function()
@@ -87,62 +83,47 @@ describe("Gear.specOf under the rule", function()
 	end)
 end)
 
-describe("Follow.ensureDefault under the rule", function()
-	local Follow, L
+describe("Context under the rule", function()
+	local Context
 
 	before_each(function()
 		_G.ForeverSixtyDB = {}
-		helper.load("Codec")
-		Follow = helper.load("Follow")
-		L = require("Locale")
+		helper.load("Export")
+		helper.load("Talents")
+		Context = helper.load("Context")
+		helper.load("Gear")
 	end)
 
 	after_each(function()
 		_G.ForeverSixtyDB = nil
+		package.loaded.Chip = nil
 	end)
 
-	it("loads no default for an undecided character and says why", function()
-		assert.is_nil(Follow.ensureDefault(DATA, { classSlug = "paladin", ranks = {}, level = 10 }))
-		assert.are.equal(string.format(L.diagBuildUndecided, "Are you Holy, Protection or Retribution?"),
-			Follow.noBuildReason)
+	it("names no spec for an undecided character, then the chip's answer, and a decisive spend first", function()
 		local split = { [1] = { ["1:1"] = 2 }, [3] = { ["1:2"] = 2 } }
-		assert.is_nil(Follow.ensureDefault(DATA, { classSlug = "paladin", ranks = split, level = 13 }))
-		assert.is_nil(Follow.build)
-	end)
-
-	it("still follows the answer the player gave, and a decisive spend", function()
-		local chosen = Follow.ensureDefault(DATA, { spec = "paladin-retribution", classSlug = "paladin", ranks = {},
-			level = 10 })
-		assert.are.equal("Retribution leveling", chosen.name)
-		Follow.build = nil
-		local sure = Follow.ensureDefault(DATA, { classSlug = "paladin", ranks = { [1] = { ["1:1"] = 5 } }, level = 14 })
-		assert.are.equal("Holy leveling", sure.name)
+		assert.is_nil(Context.currentSpec(DATA, "paladin", {}))
+		assert.is_nil(Context.currentSpec(DATA, "paladin", split))
+		package.loaded.Chip = { chosenPath = function() return { spec = "paladin-retribution" } end }
+		assert.are.equal("paladin-retribution", Context.currentSpec(DATA, "paladin", split))
+		assert.are.equal("paladin-holy", Context.currentSpec(DATA, "paladin", { [1] = { ["1:1"] = 5 } }))
 	end)
 
 	it("shows the points split beside the question, in tab order, and nothing with no points", function()
-		assert.are.equal("2 Holy · 2 Retribution", require("Context").specSplit(DATA, "paladin",
+		assert.are.equal("2 Holy · 2 Retribution", Context.specSplit(DATA, "paladin",
 			{ [3] = { ["1:2"] = 2 }, [1] = { ["1:1"] = 2 } }))
-		assert.is_nil(require("Context").specSplit(DATA, "paladin", {}))
-	end)
-
-	it("names the talent the character would take next on a spec's default", function()
-		assert.are.equal("Divine Strength", Follow.defaultNext(DATA, "paladin-holy", {}, 10))
-		assert.are.equal("Benediction", Follow.defaultNext(DATA, "paladin-retribution", {}, 10))
-		-- Every point of the one-point default taken: nothing next.
-		assert.is_nil(Follow.defaultNext(DATA, "paladin-holy", { [1] = { ["1:1"] = 1 } }, 10))
-		assert.is_nil(Follow.defaultNext(DATA, "paladin-protection", {}, 10))
+		assert.is_nil(Context.specSplit(DATA, "paladin", {}))
 	end)
 
 	it("words the question from the trees that hold points, else every tree", function()
-		assert.are.equal("Are you Holy or Retribution?", require("Context").specQuestion(DATA, "paladin",
+		assert.are.equal("Are you Holy or Retribution?", Context.specQuestion(DATA, "paladin",
 			{ [1] = { ["1:1"] = 2 }, [3] = { ["1:2"] = 2 } }))
 		assert.are.equal("Are you Holy, Protection or Retribution?",
-			require("Context").specQuestion(DATA, "paladin", {}))
+			Context.specQuestion(DATA, "paladin", {}))
 		-- One point names nothing yet; two in one tree do.
-		assert.are.equal("Are you Holy, Protection or Retribution?", require("Context").specQuestion(DATA, "paladin",
+		assert.are.equal("Are you Holy, Protection or Retribution?", Context.specQuestion(DATA, "paladin",
 			{ [2] = { ["1:1"] = 1 } }))
-		assert.is_nil(require("Context").specQuestion(DATA, "paladin", { [2] = { ["1:1"] = 2 } }))
-		assert.is_nil(require("Context").specQuestion(DATA, "paladin", { [2] = { ["1:1"] = 5 } }))
+		assert.is_nil(Context.specQuestion(DATA, "paladin", { [2] = { ["1:1"] = 2 } }))
+		assert.is_nil(Context.specQuestion(DATA, "paladin", { [2] = { ["1:1"] = 5 } }))
 	end)
 end)
 
@@ -161,7 +142,6 @@ describe("Comms.ownSpec and Inspect under the rule", function()
 		helper.load("Export")
 		helper.load("Talents")
 		helper.load("Gear")
-		helper.load("Follow")
 	end)
 
 	after_each(function()
@@ -170,8 +150,8 @@ describe("Comms.ownSpec and Inspect under the rule", function()
 
 	it("names no spec in the hello for an undecided character", function()
 		local Comms = helper.load("Comms")
-		assert.is_nil(Comms.ownSpec(DATA, nil, "paladin", { [1] = { ["1:1"] = 2 }, [3] = { ["1:2"] = 2 } }))
-		assert.are.equal("paladin-retribution", Comms.ownSpec(DATA, nil, "paladin", { [3] = { ["1:2"] = 2 } }))
+		assert.is_nil(Comms.ownSpec(DATA, "paladin", { [1] = { ["1:1"] = 2 }, [3] = { ["1:2"] = 2 } }))
+		assert.are.equal("paladin-retribution", Comms.ownSpec(DATA, "paladin", { [3] = { ["1:2"] = 2 } }))
 	end)
 
 	it("records no spec for an inspected player whose points split, and the tree when they do not", function()

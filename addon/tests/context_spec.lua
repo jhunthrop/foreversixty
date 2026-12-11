@@ -45,16 +45,11 @@ describe("Context", function()
 	after_each(function()
 		mock.uninstall()
 		package.loaded.Chip = nil
-		local Follow = package.loaded.Follow
-		if type(Follow) == "table" then
-			Follow.build = nil
-		end
 	end)
 
-	it("currentSpec reads own talents, not a followed build", function()
+	it("currentSpec reads own talents before the chip's saved answer", function()
 		local Context = paladin(20, 5)
-		local Follow = helper.load("Follow")
-		Follow.build = { classSlug = "paladin", spec = "paladin-holy", order = {}, default = true }
+		package.loaded.Chip = { chosenPath = function() return { spec = "paladin-holy" } end }
 		assert.are.equal("paladin-retribution", Context.currentSpec(DATA))
 		assert.are.equal("paladin-protection", Context.currentSpec(DATA, "paladin", { [2] = { ["1:1"] = 3 } }))
 	end)

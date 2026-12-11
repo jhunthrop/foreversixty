@@ -46,7 +46,6 @@ SettingsPage.SWITCHES = {
 	{ key = "tooltipsOnly", section = "world", label = L.settingsTooltipsOnly, hint = L.settingsTooltipsOnlyHint },
 	{ key = "tooltip", section = "world", label = L.settingsTooltip, hint = L.settingsTooltipHint },
 	{ key = "slotMarks", section = "world", label = L.settingsSlotMarks, hint = L.settingsSlotMarksHint },
-	{ key = "talentMarks", section = "world", label = L.settingsTalentMarks, hint = L.settingsTalentMarksHint },
 	{ key = "badges", section = "world", label = L.settingsBadges, hint = L.settingsBadgesHint },
 	{ key = "chip.shown", section = "line", label = L.settingsChipShown, hint = L.settingsChipShownHint },
 	{ key = "chip.combatHide", section = "line", label = L.settingsCombatHide, hint = L.settingsCombatHideHint },
@@ -136,7 +135,7 @@ function SettingsPage.apply(key, value)
 		Prefs.setFlag(key, value)
 	end
 	if key == "tooltipsOnly" and value then
-		-- One step to quiet: the chip, the talent marks and the slot marks off; their own switches show
+		-- One step to quiet: the chip and the slot marks off; their own switches show
 		-- it and can be turned back on one by one (spec 3.3). Turning it off changes nothing else.
 		for _, quiet in ipairs(SettingsPage.TOOLTIPS_ONLY_OFF) do
 			SettingsPage.apply(quiet, false)
@@ -146,7 +145,7 @@ function SettingsPage.apply(key, value)
 end
 
 --- The switches "Tooltips only" turns off.
-SettingsPage.TOOLTIPS_ONLY_OFF = { "chip.shown", "talentMarks", "slotMarks" }
+SettingsPage.TOOLTIPS_ONLY_OFF = { "chip.shown", "slotMarks" }
 
 --- A toggle's click: write it, then let Options redraw.
 function SettingsPage.onToggle(key, value)

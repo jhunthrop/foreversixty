@@ -41,8 +41,8 @@ function HubFrame.rule(parent)
 	return texture
 end
 
---- An invisible frame over `region`: `lines()` on the tooltip under the cursor while there are any (the
---- Builds tab's figures: the off-plan talents by name, as the panel's).
+--- An invisible frame over `region`: `lines()` on the tooltip under the cursor while there are any (a
+--- tab's figures).
 local function hoverLines(parent, region, lines)
 	local over = Theme.createFrame("Frame", nil, parent)
 	over:EnableMouse(true)
@@ -185,11 +185,9 @@ function HubFrame.footer(frame, Hub)
 	return footer
 end
 
---- The site glyph on each tab (spec section 3): Me the character, Builds the planner, Gear best in slot,
---- Rotation the sim, Guild the guild door, Officer the two figures.
-HubFrame.TAB_GLYPHS = {
-	me = "character", builds = "planner", gear = "bis", rotation = "sim", guild = "guild", officer = "manage",
-}
+--- The site glyph on each tab (spec section 3): Me the character, Gear best in slot, Guild the guild
+--- door, Officer the two figures.
+HubFrame.TAB_GLYPHS = { me = "character", gear = "bis", guild = "guild", officer = "manage" }
 
 --- A tab's button on the strip (Widgets.tab: the site glyph and label, the gilt underline and the glow on
 --- the active one), one fixed width from its glyph, its label and the slot of the dot Hub shows while the

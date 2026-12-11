@@ -159,8 +159,8 @@ function Style.save(db, data, spec, id)
 	return true
 end
 
---- The style the addon shows: `{ style, source }`, source "followed" (the followed build's
---- style), "saved", "inferred" or "default". `opts` = { followed, saved, ranks, level }. A
+--- The style the addon shows: `{ style, source }`, source "saved", "inferred" or "default".
+--- `opts` = { saved, ranks, level }. A
 --- spec without styles answers { style = nil, source = nil }.
 function Style.resolve(data, spec, opts)
 	local fallback = Style.default(data, spec)
@@ -168,11 +168,9 @@ function Style.resolve(data, spec, opts)
 		return { style = nil, source = nil }
 	end
 	local level = opts.level
-	for _, pick in ipairs({ { opts.followed, "followed" }, { opts.saved, "saved" } }) do
-		local style = pick[1] and find(data, spec, pick[1]) or nil
-		if style ~= nil and available(style, level) then
-			return { style = style.id, source = pick[2] }
-		end
+	local saved = opts.saved and find(data, spec, opts.saved) or nil
+	if saved ~= nil and available(saved, level) then
+		return { style = saved.id, source = "saved" }
 	end
 	local inferred = opts.ranks and Style.detect(data, spec, opts.ranks, level) or nil
 	if inferred ~= nil then

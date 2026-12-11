@@ -54,7 +54,7 @@ describe("the Forever Sixty window (Hub)", function()
 			ids[#ids + 1] = entry.id
 			assert.is_false(Hub.isAvailable(entry), entry.id)
 		end
-		assert.are.same({ "me", "gear", "rotation", "guild", "officer" }, ids)
+		assert.are.same({ "me", "gear", "guild", "officer" }, ids)
 		assert.are.same({}, Hub.visibleTabs())
 		assert.is_nil(Hub.open())
 	end)
@@ -214,8 +214,8 @@ describe("the Forever Sixty window (Hub)", function()
 	it("sets the hints for the active tab, and grows to the content keeping its top", function()
 		tab("builds", 1)
 		Hub.open()
-		Hub.setHints(L.windowEscBack, L.dialogEnterHint)
-		assert.are.equal(L.windowEscBack, Hub.footer.escape:GetText())
+		Hub.setHints(L.meCopyEscBack, L.gearShiftLink)
+		assert.are.equal(L.meCopyEscBack, Hub.footer.escape:GetText())
 		assert.is_true(Hub.footer.enter:IsShown())
 		Hub.setHints(nil, nil)
 		assert.are.equal(L.windowEscClose, Hub.footer.escape:GetText())
@@ -305,34 +305,37 @@ describe("the hub's shared rules (spec 2026-11-13-addon-hub 3)", function()
 		mock.uninstall()
 	end)
 
-	it("orders the tabs Me, Builds, Gear, Rotation, Guild, Officer whatever order they register in", function()
+	-- Settings is not a hub tab: it lives in the client's own settings panel (/fs opens it), so the hub
+	-- carries the other four.
+	it("tabs are exactly Gear, Me, Guild, Officer, Settings (as present today minus Builds and Rotation)", function()
 		start({ officer = true })
-		Hub.data = { rotations = { ["warrior-arms"] = {} } }
-		for _, id in ipairs({ "officer", "rotation", "builds", "guild", "gear", "me" }) do
+		local keys = {}
+		for id in pairs(Hub.ORDER) do
+			keys[#keys + 1] = id
+		end
+		table.sort(keys)
+		assert.are.same({ "gear", "guild", "me", "officer" }, keys)
+		assert.are.same({ me = 1, gear = 2, guild = 3, officer = 4 }, Hub.ORDER)
+		for _, id in ipairs({ "officer", "guild", "gear", "me" }) do
 			register(id)
 		end
-		assert.are.same({ "me", "builds", "gear", "rotation", "guild", "officer" }, ids(Hub.visibleTabs()))
-		assert.are.same({ me = 1, builds = 2, gear = 3, rotation = 4, guild = 5, officer = 6 }, Hub.ORDER)
+		assert.are.same({ "me", "gear", "guild", "officer" }, ids(Hub.visibleTabs()))
 	end)
 
-	it("shows Gear from level 10, Rotation with the class's rotation, Guild in a guild", function()
+	it("shows Gear from level 10, Guild in a guild", function()
 		start({ level = 9, guild = false })
-		for _, id in ipairs({ "me", "builds", "gear", "rotation", "guild", "officer" }) do
+		for _, id in ipairs({ "me", "gear", "guild", "officer" }) do
 			register(id)
 		end
-		assert.are.same({ "me", "builds" }, ids(Hub.visibleTabs()))
+		assert.are.same({ "me" }, ids(Hub.visibleTabs()))
 		assert.are.equal(string.format(L.hubGearLevel, 10), Hub.reason("gear"))
-		assert.are.equal(L.hubNoRotation, Hub.reason("rotation"))
 		assert.are.equal(L.hubNotInGuild, Hub.reason("guild"))
 		assert.is_nil(Hub.reason("me"))
 		start({ level = 10 })
-		Hub.data = { rotations = { ["mage-fire"] = {} } }
-		for _, id in ipairs({ "gear", "rotation", "guild" }) do
+		for _, id in ipairs({ "gear", "guild" }) do
 			register(id)
 		end
 		assert.are.same({ "gear", "guild" }, ids(Hub.visibleTabs()))
-		Hub.data = { rotations = { ["warrior-fury"] = {} } }
-		assert.are.same({ "gear", "rotation", "guild" }, ids(Hub.visibleTabs()))
 	end)
 
 	it("keeps a placeholder off the strip and says the tab is not in this version", function()
@@ -391,15 +394,15 @@ describe("the hub's shared rules (spec 2026-11-13-addon-hub 3)", function()
 
 	it("titles every tab with the character's name over Level N Class, at most two figures on the strip", function()
 		start({ officer = true })
-		register("builds", { figures = function()
-			return { "27 on plan", "1 to spend", "never shown" }, { "Hawk Eye 3/3" }
+		register("gear", { figures = function()
+			return { "3 upgrades", "+11.2 DPS", "never shown" }, { "Gloves of Holy Might +11.2" }
 		end })
 		register("me")
-		Hub.open("builds")
+		Hub.open("gear")
 		assert.are.equal("Bob", Hub.header.title:GetText())
 		assert.are.equal("Level 60 Warrior · Thornwake Company", Hub.header.identity:GetText())
-		assert.are.equal("27 on plan · 1 to spend", Hub.strip.figures:GetText())
-		assert.are.same({ "Hawk Eye 3/3" }, Hub.strip.figureLines)
+		assert.are.equal("3 upgrades · +11.2 DPS", Hub.strip.figures:GetText())
+		assert.are.same({ "Gloves of Holy Might +11.2" }, Hub.strip.figureLines)
 		assert.is_true(Hub.header.crest:IsShown())
 		Hub.select("me")
 		assert.are.equal("Bob", Hub.header.title:GetText())
@@ -416,34 +419,30 @@ describe("the hub's shared rules (spec 2026-11-13-addon-hub 3)", function()
 			start({ officer = true })
 			waits = {
 				me = { { key = "raid", line = "Tuesday: median 74" } },
-				builds = { { key = "spend", line = "Spend 1 point: Intimidation", fact = "42:1" },
-					{ key = "site", line = "2 builds from the site" } },
-				gear = { { key = "bags", line = "Equip Gloves of Holy Might +11.2" } },
+				gear = { { key = "bags", line = "Equip Gloves of Holy Might +11.2", fact = "gloves:11.2" },
+					{ key = "bank", line = "Equip Band of Accuria from the bank" } },
 				guild = { { key = "signup", line = "Onyxia's Lair 20:00 · Sign up" } },
 				officer = { { key = "loot", line = "Striker's Mark · 2 of 2 answered" } },
-				rotation = {},
 			}
-			for _, id in ipairs({ "me", "builds", "gear", "rotation", "guild", "officer" }) do
+			for _, id in ipairs({ "me", "gear", "guild", "officer" }) do
 				register(id, { waiting = function()
 					return waits[id]
 				end })
 			end
-			Hub.data = { rotations = { ["warrior-arms"] = {} } }
 		end)
 
-		it("puts Guild, then Officer, Builds, Gear and Me first, and counts the rest", function()
+		it("puts Guild, then Officer, Gear and Me first, and counts the rest", function()
 			local urgent = Hub.urgent()
 			assert.are.equal("guild", urgent.tab)
 			assert.are.equal("Onyxia's Lair 20:00 · Sign up", urgent.line)
-			assert.are.equal(5, urgent.more)
+			assert.are.equal(4, urgent.more)
 			local order = {}
 			for _, item in ipairs(urgent.items) do
 				order[#order + 1] = item.tab .. ":" .. item.key
 			end
-			assert.are.same({ "guild:signup", "officer:loot", "builds:spend", "builds:site", "gear:bags", "me:raid" },
-				order)
+			assert.are.same({ "guild:signup", "officer:loot", "gear:bags", "gear:bank", "me:raid" }, order)
 			waits.guild, waits.officer = {}, {}
-			assert.are.equal("builds", Hub.urgent().tab)
+			assert.are.equal("gear", Hub.urgent().tab)
 			for id in pairs(waits) do
 				waits[id] = {}
 			end
@@ -455,7 +454,7 @@ describe("the hub's shared rules (spec 2026-11-13-addon-hub 3)", function()
 			globals.C_GuildInfo.CanEditOfficerNote = function()
 				return false
 			end
-			assert.are.equal("builds", Hub.urgent().tab)
+			assert.are.equal("gear", Hub.urgent().tab)
 		end)
 
 		it("lands each open on the next unseen item's tab, then on the tab last had", function()
@@ -463,20 +462,18 @@ describe("the hub's shared rules (spec 2026-11-13-addon-hub 3)", function()
 			Hub.close()
 			assert.are.equal("officer", Hub.open())
 			Hub.close()
-			assert.are.equal("builds", Hub.open())
-			Hub.close()
 			assert.are.equal("gear", Hub.open())
 			Hub.close()
 			assert.are.equal("me", Hub.open())
 			Hub.close()
-			Hub.open("rotation")
+			Hub.open("officer")
 			Hub.close()
-			assert.are.equal("rotation", Hub.open())
+			assert.are.equal("officer", Hub.open())
 			Hub.close()
-			-- A point spent and another earned: the item's fact changed, so it lands there again. The chip's
+			-- A bigger upgrade in the bags: the item's fact changed, so it lands there again. The chip's
 			-- line stays the first item whether seen or not.
-			waits.builds[1].fact = "43:1"
-			assert.are.equal("builds", Hub.open())
+			waits.gear[1].fact = "gloves:12.4"
+			assert.are.equal("gear", Hub.open())
 			assert.are.equal("guild", Hub.urgent().tab)
 		end)
 
@@ -494,7 +491,6 @@ describe("the hub's shared rules (spec 2026-11-13-addon-hub 3)", function()
 			local buttons = Hub.strip.buttons
 			assert.is_true(buttons.guild.foreverSixtyDot:IsShown())
 			assert.is_true(buttons.me.foreverSixtyDot:IsShown())
-			assert.is_false(buttons.rotation.foreverSixtyDot:IsShown())
 			waits.guild = {}
 			Hub.refresh()
 			assert.is_false(buttons.guild.foreverSixtyDot:IsShown())

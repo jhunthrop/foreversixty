@@ -4,7 +4,9 @@
 -- site line, 2026-11-14-me-empty.md), right 288 (Right now, the sim; or Gear at the band), and registers
 -- the tab. Every region is built once on the first open and reused on every draw; sections are a heading
 -- and rows, no boxes. Items show their icon in the quality edge with the client's tooltip and shift-click
--- links them; every Right now line and every gold link goes somewhere.
+-- links them; every Right now line and every gold link goes somewhere. While the copy box is open
+-- (CopyBox.open: /fs copy, /fs link, the tab's own links) it takes the right column (CopyBoxFrame), and
+-- Escape gives the column back.
 local _, ns = ...
 ns = type(ns) == "table" and ns or {}
 local L = ns.L or require("Locale")
@@ -13,13 +15,14 @@ local Tokens = ns.Tokens or require("Tokens")
 local Widgets = ns.Widgets or require("Widgets")
 local Compat = ns.Compat or require("Compat")
 local Export = ns.Export or require("Export")
-local Follow = ns.Follow or require("Follow")
+local Context = ns.Context or require("Context")
 local HubFrame = ns.HubFrame or require("HubFrame")
 local Hub = ns.Hub or require("Hub")
 local HubPlates = ns.HubPlates or require("HubPlates")
 local MeTab = ns.MeTab or require("MeTab")
 local HubDraw = ns.HubDraw or require("HubDraw")
 local CopyBox = ns.CopyBox or require("CopyBox")
+local CopyBoxFrame = ns.CopyBoxFrame or require("CopyBoxFrame")
 
 local MeFrame = {}
 
@@ -297,12 +300,17 @@ function MeFrame.build(content)
 	}
 	-- Right now is the tab's lead plate (spec 2.5).
 	MeFrame.parts.now.plateLook = HubPlates.LEAD
+	MeFrame.parts.copy = CopyBoxFrame.build(right, S.windowRight, { text = text, fit = fit, textHeight = textHeight })
+	-- A real Ctrl+C in the box redraws the tab, so the claim and the site's line follow it.
+	CopyBoxFrame.redraw = function()
+		MeFrame.refresh()
+	end
 	return content
 end
 
 -- Drawing ------------------------------------------------------------------------------------------------
 
---- A section's heading (the Builds tab's, HubDraw.drawSection) and its note at `y`; the y under it.
+--- A section's heading (HubDraw.drawSection) and its note at `y`; the y under it.
 local function heading(section, parent, width, y, note)
 	return HubDraw.drawSection(section, parent, width, y, note, fit, textHeight) + MeFrame.LAYOUT.underHead
 end
@@ -713,8 +721,24 @@ local function drawSite(site, parent, model, y)
 	return y + 4 + MeFrame.LAYOUT.line + MeFrame.LAYOUT.sectionGap
 end
 
+--- The right column while the copy box is open: Me's own sections off it, the box drawn from the top
+--- (`select` true selects its code with the keyboard). The y under it.
+local function drawCopying(parts, model, select)
+	drawNow(parts.now, parts.right, {}, 0)
+	if MeFrame.setup ~= nil then
+		MeFrame.setup.hide()
+	end
+	drawLocalGear(parts.gear, parts.right, nil, 0, Theme.SIZES.windowRight)
+	drawSim(parts.sim, parts.right, nil, 0)
+	CopyBoxFrame.data = MeFrame.data
+	local right = CopyBoxFrame.draw(select, 0) + MeFrame.LAYOUT.sectionGap
+	Hub.setHints(L.meCopyEscBack, model.footer)
+	return right
+end
+
 --- Draw `model` (MeTab.model): the columns, the footer's line, the window's height. The body's height.
-function MeFrame.draw(model)
+--- `select` true selects the copy box's code while it is open (CopyBox.open).
+function MeFrame.draw(model, select)
 	local parts = MeFrame.parts
 	if parts == nil then
 		return 0
@@ -723,6 +747,14 @@ function MeFrame.draw(model)
 	local left = drawScore(parts.score, parts.left, model.score, 0)
 	left = drawRaid(parts.raid, parts.left, model.lastRaid, left)
 	left = drawStanding(parts.standing, parts.left, model.standing, left)
+	if MeFrame.copying then
+		local right = drawCopying(parts, model, select)
+		left = drawSite(parts.site, parts.left, model.site, left)
+		local body = math.max(0, math.max(left, right) - G.sectionGap)
+		Hub.fitHeight(body)
+		return body
+	end
+	CopyBoxFrame.hide()
 	local right = drawNow(parts.now, parts.right, model.rightNow, 0)
 	if model.setup ~= nil and MeFrame.setup ~= nil then
 		right = MeFrame.setup.draw(parts.right, Theme.SIZES.windowRight, model.setup, right)
@@ -763,16 +795,50 @@ MeFrame.setup = nil
 
 --- The live inputs.
 function MeFrame.inputs()
-	return MeTab.inputs({ Hub = Hub, Export = Export, Follow = Follow, CopyBox = CopyBox,
+	return MeTab.inputs({ Hub = Hub, Export = Export, Context = Context, CopyBox = CopyBox,
 		data = MeFrame.data or ns.Data })
 end
 
-function MeFrame.show()
+--- The tab coming on screen (Hub.select gives `options`; a redraw gives none and keeps the copy box as it
+--- is): `options.focus` "copy" or a `link` opens the copy box with its code selected, and one frame later the
+--- box takes the keyboard again (the chat box that ran /fs lets go of it after the command).
+function MeFrame.show(options)
+	local opening = options ~= nil and (options.focus == "copy" or options.link ~= nil)
+	if options ~= nil then
+		MeFrame.copying = opening or nil
+		CopyBoxFrame.link, CopyBoxFrame.copiedAt = opening and options.link or nil, nil
+	end
 	local input = MeFrame.inputs()
 	local setup = MeFrame.setup
 	input.setup = setup ~= nil and setup.model(MeFrame.data or ns.Data) or nil
 	MeFrame.model = MeTab.model(input)
-	return MeFrame.draw(MeFrame.model)
+	local body = MeFrame.draw(MeFrame.model, opening)
+	if opening then
+		Theme.after(0, function()
+			if MeFrame.copying and Hub.isShown() and Hub.active == "me" then
+				CopyBoxFrame.copy()
+			end
+		end)
+	end
+	return body
+end
+
+--- Escape on the tab: the copy box closes and the column comes back (true: handled); else the hub's.
+function MeFrame.escape()
+	if not MeFrame.copying then
+		return false
+	end
+	MeFrame.copying = nil
+	CopyBoxFrame.release()
+	MeFrame.show()
+	return true
+end
+
+--- The tab leaving the screen: the pulse stopped, the copy box closed with its claim and link.
+function MeFrame.hide()
+	MeFrame.stopPulse()
+	MeFrame.copying = nil
+	CopyBoxFrame.release()
 end
 
 --- Draw again while the tab shows (a sim queued, the inbox read).
@@ -783,7 +849,7 @@ function MeFrame.refresh()
 	end
 end
 
---- Full log: the report's address in the Builds tab's copy box (as /fs link does).
+--- Full log: the report's address in the copy box (as /fs link does).
 function MeFrame.openLog()
 	if MeFrame.logUrl == nil then
 		return false
@@ -799,11 +865,11 @@ function MeFrame.openApp()
 end
 
 --- Sim again (contract 4): the sim request set as Export.outbox's `simRequest` part and written into the
---- outbox at once, for the spec the followed build is for. False when one already waits this session, or
+--- outbox at once, for the spec the player's talents read. False when one already waits this session, or
 --- there is no export or spec to send.
 function MeFrame.simAgain()
 	local data = MeFrame.data or ns.Data
-	local spec = Follow.buildSpec(data, Follow.build)
+	local spec = Context.currentSpec(data)
 	if Export.simRequest ~= nil or spec == nil then
 		return false
 	end
@@ -824,7 +890,8 @@ end
 
 function MeFrame.figures()
 	local guild = Theme.playerGuild()
-	return MeTab.figures({ guild = guild, buildName = type(Follow.build) == "table" and Follow.build.name or nil })
+	local spec = Context.currentSpec(MeFrame.data or ns.Data)
+	return MeTab.figures({ guild = guild, specName = spec ~= nil and Context.specName(spec) or nil })
 end
 
 function MeFrame.waiting()
@@ -838,7 +905,8 @@ Hub.register({
 	label = L.hubTabMe,
 	build = MeFrame.build,
 	show = MeFrame.show,
-	hide = MeFrame.stopPulse,
+	hide = MeFrame.hide,
+	escape = MeFrame.escape,
 	figures = MeFrame.figures,
 	waiting = MeFrame.waiting,
 })

@@ -22,7 +22,7 @@ describe("Options", function()
 			realm = "Ashbringer",
 			region = 1,
 			-- Matches the "US/Ashbringer/Bob" the inbox examples below address
-			-- a build to, so readInbox's character filter is exercised against
+			-- a message to, so readInbox's character filter is exercised against
 			-- a real, matching key rather than trivially against the default.
 			playerName = "Bob",
 			talents = {
@@ -40,13 +40,9 @@ describe("Options", function()
 		helper.load("Export")
 		helper.load("Gear")
 		helper.load("ItemTooltip")
-		helper.load("Follow")
-		helper.load("TalentGlow")
 		helper.load("Chip")
-		helper.load("TalentMarks")
 		helper.load("Minimap")
 		helper.load("Comms")
-		helper.load("BuildDialog")
 		helper.load("Settings")
 		helper.load("RewardMarks")
 		helper.load("PanelTab")
@@ -62,14 +58,10 @@ describe("Options", function()
 		mock.uninstall()
 	end)
 
-	-- Spec 2026-11-13-addon-hub 10: a bare /fs toggles the window (it lands on the urgent tab), /fs builds
-	-- opens the Builds tab and /fs copy the copy box (CopyBox.open), printing nothing.
-	it("toggles the window on a bare /fs, and opens the Builds tab on /fs builds and the copy box on /fs copy",
-		function()
+	-- Spec 2026-11-13-addon-hub 10: a bare /fs toggles the window (it lands on the urgent tab) and /fs copy
+	-- opens the copy box (CopyBox.open), printing nothing.
+	it("toggles the window on a bare /fs, and opens the copy box on /fs copy", function()
 		local opened = {}
-		require("BuildDialog").open = function(focus)
-			opened[#opened + 1] = focus
-		end
 		require("CopyBox").open = function()
 			opened[#opened + 1] = "copy"
 		end
@@ -77,9 +69,8 @@ describe("Options", function()
 			opened[#opened + 1] = "toggle " .. tostring(id)
 		end
 		assert.are.same({}, Options.handle(""))
-		assert.are.same({}, Options.handle("builds"))
 		assert.are.same({}, Options.handle("copy"))
-		assert.are.same({ "toggle nil", "paste", "copy" }, opened)
+		assert.are.same({ "toggle nil", "copy" }, opened)
 	end)
 
 	it("opens a tab by its name, or says in one line why it cannot open now", function()
@@ -95,8 +86,10 @@ describe("Options", function()
 		assert.are.same({ "gear" }, opened)
 		-- The mock's player is in no guild and the officer gate answers nothing: both say why.
 		assert.are.same({ Locale.offOnly }, Options.handle("officer"))
-		-- A tab its lane has not built yet.
-		assert.are.same({ Locale.hubTabSoon }, Options.handle("rotation"))
+		-- A tab its lane has not built yet (Hub's own placeholder).
+		assert.are.same({ Locale.hubTabSoon }, Options.handle("guild"))
+		-- No such tab: the player's commands.
+		assert.are.same(Options.helpLines(), Options.handle("rotation"))
 		assert.are.same({ "gear" }, opened)
 		_G.UnitLevel = function()
 			return 5
@@ -193,118 +186,6 @@ describe("Options", function()
 		end)
 	end)
 
-	-- L3.7 item 44 [verify]: the officer confirm copy promises the guild gets a pushed build "they can
-	-- choose to use". The receiver existed only as a verification (Comms.mayPush) with no listener:
-	-- a push heard now queues the build, which the dialog lists, and a chat line says so once.
-	describe("a build pushed by an officer", function()
-		local CODE = "FSB1:1.60.1.69893:paladin:111:"
-		local Comms, BuildDialog
-
-		before_each(function()
-			Comms = require("Comms")
-			BuildDialog = require("BuildDialog")
-			Options.register()
-			Comms.mayPush = function()
-				return true
-			end
-		end)
-
-		local function hear(code, name, sender)
-			return Comms.onEvent("FS1", Comms.encode("push", { code, name }), "GUILD", sender or "Boss-Ashbringer")
-		end
-
-		it("appears in the paste dialog's rows once heard, and changes nothing else", function()
-			assert.is_true(hear(CODE, "BM raid"))
-			assert.is_nil(require("Follow").build)
-			BuildDialog.data = DATA
-			BuildDialog.open("paste")
-			local rows = BuildDialog.rows
-			assert.are.equal(1, #rows)
-			assert.are.equal("BM raid", rows[1].name)
-			assert.is_truthy(rows[1].stamp:find("pushed by Boss", 1, true))
-			assert.is_truthy(state.printed[#state.printed]:find("Boss", 1, true))
-		end)
-
-		it("refreshes an open dialog, and ignores a code this character cannot load", function()
-			BuildDialog.data = DATA
-			BuildDialog.open("paste")
-			assert.are.equal(0, #BuildDialog.rows)
-			hear("FSB1:1.60.1.69893:warrior:111:", "Wrong class")
-			hear("garbage", "Bad")
-			assert.are.equal(0, #BuildDialog.rows)
-			hear(CODE, "BM raid")
-			assert.are.equal(1, #BuildDialog.rows)
-		end)
-
-		-- Polish round B fix 1, item 7: one chat line per sender per code within the push limit.
-		it("says so once per sender and code, and hears the same code again after the limit", function()
-			local Theme = require("Theme")
-			local realNow = Theme.now
-			local clock = 1000
-			Theme.now = function()
-				return clock
-			end
-			assert.is_true(hear(CODE, "BM raid"))
-			local lines = #state.printed
-			assert.is_false(hear(CODE, "BM raid"))
-			assert.are.equal(lines, #state.printed)
-			-- Another sender, or another code from the same sender, is its own message.
-			assert.is_true(hear(CODE, "BM raid", "Other-Ashbringer"))
-			assert.is_true(hear("FSB1:1.60.1.69893:paladin:112:", "BM leveling"))
-			clock = clock + Comms.LIMITS.push
-			assert.is_true(hear(CODE, "BM raid"))
-			Theme.now = realNow
-		end)
-
-		it("is not heard from someone who may not push", function()
-			Comms.mayPush = function()
-				return false
-			end
-			hear(CODE, "BM raid")
-			assert.are.equal(0, #require("Follow").pushedBuilds(require("Export").characterKey()))
-		end)
-	end)
-
-	-- L3.7 item 32: /fs build <slot> switches between the saved builds.
-	describe("/fs build", function()
-		local Follow, CODE
-		before_each(function()
-			Follow = require("Follow")
-			CODE = "FSB1:1.60.1.69893:paladin:111:"
-			Follow.load(CODE, DATA, "Raid build", "raid")
-			Follow.load(CODE, DATA, "Pasted", "leveling")
-		end)
-
-		it("switches back to the raid slot's build and says so", function()
-			local lines = Options.handle("build raid")
-			assert.are.same({ string.format(require("Locale").buildSwitched, "Raid build", "Raid") }, lines)
-			assert.are.equal("Raid build", Follow.build.name)
-			assert.is_true(Follow.slotsFor()[1].active)
-		end)
-
-		it("keeps the build in force and says so for an empty slot, and gives the usage for no slot", function()
-			local L = require("Locale")
-			assert.are.same({ string.format(L.buildSlotEmpty, "PvP") }, Options.handle("build pvp"))
-			assert.are.equal("Pasted", Follow.build.name)
-			assert.are.same({ L.buildUsage }, Options.handle("build"))
-			assert.are.same({ L.buildUsage }, Options.handle("build nonsense"))
-		end)
-	end)
-
-	-- Polish round B fix 1, item 3: a slot whose saved code no longer decodes is not switched to.
-	describe("/fs build with a stale code", function()
-		it("says the slot is empty rather than 'Now following', and keeps the build in force", function()
-			local Follow = require("Follow")
-			local L = require("Locale")
-			Follow.load("FSB1:1.60.1.69893:paladin:111:", DATA, "Pasted", "leveling")
-			ForeverSixtyDB.follows[require("Export").characterKey()].slots.raid =
-				{ code = "FSB1:not-a-build", name = "Old raid" }
-			assert.are.same({ string.format(L.buildSlotEmpty, "Raid") }, Options.handle("build raid"))
-			assert.are.equal("Pasted", Follow.build.name)
-			assert.is_true(Follow.slotsFor()[2].active)
-		end)
-	end)
-
 	it("opens Me's Set up again on /fs tour, and never on /fs help", function()
 		local Onboarding = require("Onboarding")
 		local opened = 0
@@ -320,13 +201,13 @@ describe("Options", function()
 	end)
 
 	-- Spec 2026-11-13-addon-hub 10: /fs welcome, /fs panel, /fs job, /fs jobs, /fs group and /fs floor are
-	-- gone; like the old window's tab subcommands they print the command list.
+	-- gone; like the old window's tab subcommands they print the command list. Raid first: so are
+	-- /fs build, /fs builds and /fs inbox.
 	it("has dropped the old routes and the window's tab subcommands", function()
-		for _, command in ipairs({ "export", "follow FSB1:1.60.1.69893:paladin:111:", "settings", "welcome", "panel",
-			"job", "jobs", "group", "floor 1200" }) do
+		for _, command in ipairs({ "export", "follow", "settings", "welcome", "panel",
+			"job", "jobs", "group", "floor 1200", "build raid", "build", "builds", "inbox" }) do
 			assert.are.same(Options.helpLines(), Options.handle(command), command)
 		end
-		assert.is_nil(require("Follow").build)
 	end)
 
 	it("lists the player's commands, a few words each, on /fs help: the Settings page's list", function()
@@ -386,13 +267,19 @@ describe("Options", function()
 			Export.characterKey = real
 		end)
 
+		--- The saved pick for `key`, written the way an old choice left it.
+		local function chose(key, slug)
+			Prefs.chipCharacter(key, nil, true).pathChosen = slug
+		end
+
 		it("keeps one character's chosen path away from another's", function()
+			chose("us/Ashbringer/Main", "paladin-holy")
 			becomes("us/Ashbringer/Main")
-			Chip.choosePath("paladin-holy")
 			assert.are.same({ spec = "paladin-holy" }, Chip.chosenPath())
 			becomes("us/Ashbringer/Alt")
 			assert.is_nil(Chip.chosenPath())
-			Chip.choosePath("paladin-retribution")
+			chose("us/Ashbringer/Alt", "paladin-retribution")
+			assert.are.same({ spec = "paladin-retribution" }, Chip.chosenPath())
 			becomes("us/Ashbringer/Main")
 			assert.are.same({ spec = "paladin-holy" }, Chip.chosenPath())
 		end)
@@ -423,88 +310,17 @@ describe("Options", function()
 		assert.are.equal(#require("Locale").settingsCommands + 2, #state.printed)
 	end)
 
-	it("counts the builds the companion left in the inbox", function()
+	-- `companion/internal/addon/addon.go` owns the inbox; the addon only reads it.
+	it("reads the inbox at login and never writes it", function()
 		_G.ForeverSixtyInbox = {
 			generated_at = "2026-09-20T00:00:00Z",
-			builds = {
-				{ id = "a", name = "Deep Holy", character = "US/Ashbringer/Bob", code = "FSB1:1.60.1.69893:paladin:111:" },
-			},
-		}
-		assert.are.same({ string.format(require("Locale").inboxCount, 1) }, Options.handle("inbox"))
-	end)
-
-	it("passes this character's key to Follow.inbox, so a build addressed to another character is dropped", function()
-		_G.ForeverSixtyInbox = {
-			generated_at = "2026-09-20T00:00:00Z",
-			builds = {
-				{ id = "a", name = "Not Mine", character = "US/Ashbringer/Alice", code = "FSB1:1.60.1.69893:paladin:111:" },
-			},
-		}
-		assert.are.same({ require("Locale").inboxEmpty }, Options.handle("inbox"))
-	end)
-
-	it("says the inbox is empty rather than nothing at all", function()
-		_G.ForeverSixtyInbox = nil
-		assert.are.same({ require("Locale").inboxEmpty }, Options.handle("inbox"))
-	end)
-
-	it("skips an inbox build with no code rather than counting it", function()
-		_G.ForeverSixtyInbox = {
-			generated_at = "2026-09-20T00:00:00Z",
-			builds = {
-				{ id = "a", name = "Deep Holy", character = "US/Ashbringer/Bob", code = "FSB1:1.60.1.69893:paladin:111:" },
-				{ id = "b", name = "No Code Yet" },
-			},
-		}
-		assert.are.same({ string.format(require("Locale").inboxCount, 1) }, Options.handle("inbox"))
-	end)
-
-	it("surfaces a decode refusal from the inbox rather than a false count", function()
-		-- A code that is present but will not decode: the count must not
-		-- claim a build is waiting when nothing actually loaded.
-		_G.ForeverSixtyInbox = {
-			generated_at = "2026-09-20T00:00:00Z",
-			builds = { { id = "a", name = "Bad Code", code = "FS9:nope" } },
-		}
-		local lines = Options.handle("inbox")
-		assert.are.equal(require("Locale").codecWrongPrefix, lines[1])
-	end)
-
-	it("never loads an inbox build at login: the dialog lists them, and the inbox is never written", function()
-		-- Nothing loaded yet: the before_each above reloads Follow fresh for
-		-- every example, so this proves the assertion below is not merely
-		-- true because an earlier example left a build behind.
-		assert.is_nil(require("Follow").build)
-
-		_G.ForeverSixtyInbox = {
-			generated_at = "2026-09-20T00:00:00Z",
-			builds = { { id = "a", name = "Deep Holy", code = "FSB1:1.60.1.69893:paladin:111:" } },
+			messages = { { type = "weights", spec = "paladin-holy", weights = { { stat = "spell_power", weight = 1 } } } },
 		}
 		local before = _G.ForeverSixtyInbox
 		Options.readInbox()
 		assert.are.equal(before, _G.ForeverSixtyInbox)
-
-		-- L3.4 ruling 4: the build waits in the dialog's "from the site" rows; the
-		-- chip and the talent marks keep following what the player chose.
-		assert.is_nil(require("Follow").build)
-	end)
-
-	it("stops counting an inbox build once it has been used or dismissed", function()
-		_G.ForeverSixtyInbox = {
-			generated_at = "2026-09-20T00:00:00Z",
-			builds = { { id = "a", name = "Deep Holy", code = "FSB1:1.60.1.69893:paladin:111:" } },
-			messages = { { type = "build", name = "Deep Holy", code = "FSB1:1.60.1.69893:paladin:111:" } },
-		}
-		assert.are.same({ string.format(require("Locale").inboxCount, 1) }, Options.handle("inbox"))
-		require("Follow").dismissInbox("a")
-		assert.are.same({ require("Locale").inboxEmpty }, Options.handle("inbox"))
-	end)
-
-	it("stops counting a used build by its code once the older builds list is gone (L3.4 fix 17)", function()
-		local code = "FSB1:1.60.1.69893:paladin:111:"
-		_G.ForeverSixtyInbox = { messages = { { type = "build", name = "Deep Holy", code = code } } }
-		require("Follow").dismissInbox(code)
-		assert.are.same({ require("Locale").inboxEmpty }, Options.handle("inbox"))
+		assert.are.equal(1, #_G.ForeverSixtyInbox.messages)
+		assert.are.equal("sim", require("ItemTooltip").current.tag)
 	end)
 
 	-- L3.3: Options stores Gear.currentWeights' answer on ItemTooltip.current; a
@@ -515,7 +331,6 @@ describe("Options", function()
 	it("hands the newest weights message for the character's own spec to the tooltip at login", function()
 		_G.ForeverSixtyInbox = {
 			generated_at = "2026-09-20T00:00:00Z",
-			builds = {},
 			messages = {
 				-- DATA's own fixture (5/5 in Holy) resolves to "paladin-holy" --
 				-- Gear.specOf's slug, the same one a real weights message's
@@ -540,7 +355,6 @@ describe("Options", function()
 	it("ignores a weights message queued for a spec the character is not playing", function()
 		_G.ForeverSixtyInbox = {
 			generated_at = "2026-09-20T00:00:00Z",
-			builds = {},
 			messages = {
 				-- Written after the Holy one below, so "newest" alone would
 				-- have picked this one under the old, spec-blind rule.
@@ -556,7 +370,6 @@ describe("Options", function()
 	it("picks the Holy message over a newer Protection one queued for the same character", function()
 		_G.ForeverSixtyInbox = {
 			generated_at = "2026-09-20T00:00:00Z",
-			builds = {},
 			messages = {
 				{ type = "weights", spec = "paladin-holy", weights = SIM, caps = { "hit" } },
 				{ type = "weights", spec = "paladin-protection", weights = SIM, caps = { "expertise" } },
@@ -570,7 +383,6 @@ describe("Options", function()
 	it("re-reads the weights message for the new spec once talents change mid-session", function()
 		_G.ForeverSixtyInbox = {
 			generated_at = "2026-09-20T00:00:00Z",
-			builds = {},
 			messages = {
 				{ type = "weights", spec = "paladin-holy", weights = SIM, caps = { "hit" } },
 				{ type = "weights", spec = "paladin-protection", weights = SIM, caps = { "expertise" } },
@@ -590,33 +402,29 @@ describe("Options", function()
 	end)
 
 	it("uses the shipped weights rather than erroring with no weights message queued", function()
-		_G.ForeverSixtyInbox = { generated_at = "2026-09-20T00:00:00Z", builds = {} }
+		_G.ForeverSixtyInbox = { generated_at = "2026-09-20T00:00:00Z" }
 		Options.readInbox()
 		assert.are.equal("default", require("ItemTooltip").current.tag)
 	end)
 
-	-- L3.6 ruling 1: the tooltip's figure is the band's at the character's level,
-	-- and a level-up into the next band reads that band's (the event's own level:
-	-- the client may not have caught up yet).
-	it("reads the band's DPS per point at the character's level, and the new band on a level-up", function()
+	-- L3.7 item 8: the tooltip's figure is the spec's level 60 one, none below 60 (counts in score),
+	-- and the level-up to 60 turns it on (the event's own level: the client may not have caught up yet).
+	it("reads no DPS per point below 60, and the spec's figure on the level-up to 60", function()
 		Options.data = { build = DATA.build, classes = DATA.classes, weights = DATA.weights,
-			dpsPerPoint = { ["paladin-holy"] = { reference = "healing_power", dps = 0.3, healing = true, weaponDps = 0,
-				[20] = { reference = "healing_power", dps = 0.1, weaponDps = 0 },
-				[30] = { reference = "healing_power", dps = 0.2, weaponDps = 0 } } } }
-		state.level = 29
-		_G.ForeverSixtyInbox = { generated_at = "2026-09-20T00:00:00Z", builds = {} }
+			dpsPerPoint = { ["paladin-holy"] = { reference = "healing_power", dps = 0.3, healing = true, weaponDps = 0 } } }
+		state.level = 59
+		_G.ForeverSixtyInbox = { generated_at = "2026-09-20T00:00:00Z" }
 		Options.readInbox()
-		assert.are.equal(0.1, require("ItemTooltip").current.dpsPerPoint)
-		assert.is_true(require("ItemTooltip").current.healing)
+		assert.is_nil(require("ItemTooltip").current.dpsPerPoint)
 		require("Chip").refresh = function() end
-		Options.onEvent(Options.frame, "PLAYER_LEVEL_UP", 30)
-		assert.are.equal(0.2, require("ItemTooltip").current.dpsPerPoint)
+		Options.onEvent(Options.frame, "PLAYER_LEVEL_UP", 60)
+		assert.are.equal(0.3, require("ItemTooltip").current.dpsPerPoint)
+		assert.is_true(require("ItemTooltip").current.healing)
 	end)
 
 	it("drops a weights message addressed to another character", function()
 		_G.ForeverSixtyInbox = {
 			generated_at = "2026-09-20T00:00:00Z",
-			builds = {},
 			messages = { { type = "weights", character = "US/Ashbringer/Alice", spec = "paladin-holy", weights = SIM,
 				caps = { "hit" } } },
 		}
@@ -714,25 +522,20 @@ describe("Options", function()
 		assert.are.equal(3, redraws)
 	end)
 
-	it("refreshes the chip and the talent marks through refreshSurfaces", function()
+	it("refreshes the chip through refreshSurfaces", function()
 		local calls = {}
 		require("Chip").refresh = function(data)
 			calls[#calls + 1] = { "chip", data }
 		end
-		require("TalentMarks").refresh = function(data)
-			calls[#calls + 1] = { "marks", data }
-		end
 		Options.refreshSurfaces(DATA)
-		assert.are.same({ { "chip", DATA }, { "marks", DATA } }, calls)
+		assert.are.same({ { "chip", DATA } }, calls)
 	end)
 
 	-- Fix round 2 (the coordinator's N-keybind question): the binding opens the window through
 	-- the client's own code (TogglePlayerSpellsFrame, then the frame's Show), never through the
-	-- chip. The only signal the addon gets is the window's OnShow, which TalentGlow.watch hooks
-	-- when the window's load-on-demand addon arrives (ADDON_LOADED); the hook runs TalentMarks.onShow.
+	-- chip.
 	describe("the talent window opened by the client itself (the N keybind)", function()
 		local window
-
 
 		--- What the binding does: the window shows (its talents tab with it), and the client
 		--- runs the window's OnShow scripts, ours among them. No addon code is called first.
@@ -758,13 +561,6 @@ describe("Options", function()
 			Options.onEvent(Options.frame, "ADDON_LOADED", "Blizzard_PlayerSpells")
 		end)
 
-		it("watches the window with an addon sentinel (no hook on the client's frame) when its addon loads", function()
-			local sentinel = require("TalentGlow").sentinels.PlayerSpellsFrame
-			assert.is_function(sentinel:GetScript("OnShow"))
-			assert.is_function(sentinel:GetScript("OnHide"))
-			assert.is_nil(window.scripts)
-		end)
-
 		-- Spec 2026-11-13-addon-hub 6: the chip is the launcher; it stays up beside the open window.
 		it("keeps the chip up with the talent window open", function()
 			local Chip = require("Chip")
@@ -774,13 +570,6 @@ describe("Options", function()
 			closeWindow()
 			assert.is_true(Chip.frame:IsShown())
 		end)
-	end)
-
-	it("hands the talent window's show and hide to the talent marks", function()
-		local TalentGlow, TalentMarks = require("TalentGlow"), require("TalentMarks")
-		Options.register()
-		assert.are.equal(TalentMarks.onShow, TalentGlow.onShow)
-		assert.are.equal(TalentMarks.clear, TalentGlow.onHide)
 	end)
 
 	it("redraws the chip on every event the plan names, and tells it about combat", function()
@@ -820,7 +609,7 @@ describe("Options", function()
 
 	it("answers a command in chat", function()
 		Options.register()
-		SlashCmdList["FOREVERSIXTY"]("inbox")
+		SlashCmdList["FOREVERSIXTY"]("hello")
 		assert.are.equal(1, #state.printed)
 	end)
 

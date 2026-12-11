@@ -52,7 +52,7 @@ local function build(ns, sheet)
 		for column, look in ipairs(LOOKS) do
 			try(style .. " " .. look, function()
 				local x, y = 20 + (column - 1) * COLUMN, -30 - (row - 1) * ROW
-				local button = Widgets.button(sheet, row == 1 and "Send to guild" or "Follow", function() end, style)
+				local button = Widgets.button(sheet, row == 1 and "Send to guild" or "Remind", function() end, style)
 				button:SetWidth(130)
 				button:SetPoint("TOPLEFT", sheet, "TOPLEFT", x, y)
 				caption(sheet, style .. ", " .. look, x, y)
@@ -72,7 +72,7 @@ local function build(ns, sheet)
 	end)
 	try("tabs", function()
 		local x = 240
-		for index, name in ipairs({ "Me", "Builds", "Rotation", "Gear" }) do
+		for index, name in ipairs({ "Me", "Gear", "Guild", "Officer" }) do
 			local tab = Widgets.tab(sheet, name, function() end)
 			tab:SetPoint("TOPLEFT", sheet, "TOPLEFT", x, y)
 			Widgets.setTabActive(tab, index == 1)

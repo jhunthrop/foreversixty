@@ -1,5 +1,5 @@
 -- addon/ForeverSixty/Gear.lua
--- Scoring what the player is carrying against the build they loaded.
+-- Scoring what the player is carrying against their spec's weights and its level 60 raid BiS.
 --
 -- The addon never needs the site's item database: the addon code carries the
 -- planned items' stats, and everything in the bags is read from the client
@@ -276,35 +276,30 @@ function Gear.score(stats, weights)
 	return total
 end
 
---- Whether the data names `slug` as a spec: it has a default build or weights for it.
+--- Whether the data names `slug` as a spec: it has a raid build or weights for it.
 local function namedSpec(data, slug)
-	return (type(data.defaultBuilds) == "table" and data.defaultBuilds[slug] ~= nil)
+	return (type(data.raidBuilds) == "table" and data.raidBuilds[slug] ~= nil)
 		or (type(data.weights) == "table" and data.weights[slug] ~= nil)
 end
 
---- How many of a default build's planned ranks the character already has: per cell, the lesser
---- of the ranks taken and the ranks the build's order plans (the leveling and the raid order
---- both), summed. `ranks` is { [tab] = { ["tier:column"] = rank } }.
-local function overlap(builds, ranks)
+--- How far the character's points per tree (`points`, Talents.tabPoints) sit from a raid build's
+--- (`build.points`, one total per tree): the summed difference, tree by tree. math.huge for a spec
+--- with no raid build, so a spec the data only weighs never beats one it builds.
+local function distance(build, points)
+	if type(build) ~= "table" or type(build.points) ~= "table" then
+		return math.huge
+	end
 	local total = 0
-	for _, kind in ipairs({ "leveling", "raid" }) do
-		local planned = {}
-		for _, cell in ipairs(type(builds[kind]) == "table" and builds[kind].order or {}) do
-			local key = tostring(cell[1]) .. ":" .. tostring(cell[2]) .. ":" .. tostring(cell[3])
-			planned[key] = (planned[key] or 0) + 1
-			local taken = type((ranks or {})[cell[1]]) == "table" and ranks[cell[1]][cell[2] .. ":" .. cell[3]] or 0
-			if type(taken) == "number" and taken >= planned[key] then
-				total = total + 1
-			end
-		end
+	for tab = 1, math.max(#build.points, Talents.TAB_COUNT) do
+		total = total + math.abs((tonumber(build.points[tab]) or 0) - (points[tab] or 0))
 	end
 	return total
 end
 
 --- A tree the data splits into several specs ("druid-feral" and "druid-feral-bear" both live in
---- the Feral Combat tree, whose own slug "druid-feral-combat" names neither): the one of those
---- whose default builds the character's ranks fit best, the shortest name on a tie (the cat).
---- `slug` itself when the data names it, or names nothing in that tree.
+--- the Feral Combat tree, whose own slug "druid-feral-combat" names neither): the one whose raid
+--- build's points per tree (data.raidBuilds, contract 1) sit nearest the character's, the shortest
+--- name on a tie (the cat). `slug` itself when the data names it, or names nothing in that tree.
 local function treeSpec(data, classSlug, slug, ranks)
 	if namedSpec(data, slug) then
 		return slug
@@ -312,18 +307,18 @@ local function treeSpec(data, classSlug, slug, ranks)
 	local word = slug:sub(#classSlug + 2):match("^[^-]+")
 	local family = classSlug .. "-" .. (word or "")
 	local candidates = {}
-	for _, source in ipairs({ data.defaultBuilds, data.weights }) do
+	for _, source in ipairs({ data.raidBuilds, data.weights }) do
 		for name in pairs(type(source) == "table" and source or {}) do
 			if name == family or name:sub(1, #family + 1) == family .. "-" then
 				candidates[name] = true
 			end
 		end
 	end
+	local points = Talents.tabPoints(ranks)
 	local best, bestScore
 	for name in pairs(candidates) do
-		local builds = type(data.defaultBuilds) == "table" and data.defaultBuilds[name] or {}
-		local score = overlap(builds, ranks)
-		local better = best == nil or score > bestScore
+		local score = distance(type(data.raidBuilds) == "table" and data.raidBuilds[name] or nil, points)
+		local better = best == nil or score < bestScore
 		if not better and score == bestScore then
 			better = #name < #best or (#name == #best and name < best)
 		end
@@ -501,7 +496,7 @@ function Gear.publishedPick(spec, band, faction, slot, data)
 end
 
 --- The BiS pick for one spec, band, faction and slot under the source filter (Sources.resolve):
---- `sources` is a Sources state, this character's for the band by default (Sources.ALL for another
+--- `sources` is a Sources state, this character's by default (Sources.ALL for another
 --- player's gear). A pair's second slot resolves its first slot's pick first. nil when the data names
 --- none; nil and true when it names one but the sources on leave the slot without an option. A
 --- Data.lua generated before the filter (no `bisSources`) has nothing to filter on: its picks stand.
@@ -511,7 +506,7 @@ function Gear.pick(spec, band, faction, slot, data, sources)
 	if published == nil then
 		return nil
 	end
-	sources = sources or Sources.state(band)
+	sources = sources or Sources.state()
 	if sources.all or type(data.bisSources) ~= "table" then
 		return published
 	end
@@ -521,76 +516,45 @@ function Gear.pick(spec, band, faction, slot, data, sources)
 	return pick, pick == nil
 end
 
---- Below this level a character has no BiS band yet (design: "below 20
---- shows nothing" -- pipeline.addonbis.BIS_LEVEL_BANDS' own floor).
-Gear.BIS_MIN_LEVEL = 20
+--- The one BiS band (raid first: pipeline.addonbis.BIS_LEVEL_BANDS is { 60 }): the level its picks,
+--- figures and verdicts are for. Below it a character is shown what waits there, never an upgrade.
+Gear.BIS_LEVEL = 60
 
---- pipeline.addonbis.BIS_LEVEL_BANDS' own spacing: one BiS band every ten levels.
-local BIS_BAND_STEP = 10
-
---- The highest band key at or below `level` in a band-keyed table (bands run
---- 20..60 step 10, and a spec in progress may skip one, since the nightly
---- bis run may not have finished every band yet), and that band's entry.
---- The one rule the item tooltip (picks and band weights) and the chip's
---- "here for you" line both read, so they always round down to the same
---- rung. nil below BIS_MIN_LEVEL, or with no table or level to look in.
+--- The band `level` reads in a band-keyed table, and that band's entry: BIS_LEVEL from that level
+--- up. The one rule the item tooltip, the slot marks, the loot council and the hands read. nil below
+--- BIS_LEVEL, with no entry there, or with no table or level to look in.
 function Gear.bandFor(specBis, level)
-	if type(specBis) ~= "table" or type(level) ~= "number" or level < Gear.BIS_MIN_LEVEL then
+	if type(specBis) ~= "table" or type(level) ~= "number" or level < Gear.BIS_LEVEL then
 		return nil
 	end
-	local rounded = math.min(60, math.floor(level / BIS_BAND_STEP) * BIS_BAND_STEP)
-	for candidate = rounded, Gear.BIS_MIN_LEVEL, -BIS_BAND_STEP do
-		if specBis[candidate] ~= nil then
-			return candidate, specBis[candidate]
-		end
+	local entry = specBis[Gear.BIS_LEVEL]
+	if entry == nil then
+		return nil
 	end
-	return nil
+	return Gear.BIS_LEVEL, entry
 end
 
---- Hotfix 2.0.2: the lowest band `specBis` has, for any character below it (the shipped bands
---- start at 20, so a level 1-19 character): the rung the gear surfaces point at as upcoming
---- ("Picks start at level 20"), never as a "Next upgrade". nil from that band up (Gear.bandFor
---- serves it), or with no table, level or band.
-Gear.UPCOMING_MIN_LEVEL = 1
+--- The band a character below it looks ahead to ("Picks start at level 60"), never as a "Next
+--- upgrade": BIS_LEVEL when `specBis` has it and `level` is under it. nil from that level up
+--- (Gear.bandFor serves it), or with no table, level or band.
 function Gear.firstBand(specBis, level)
-	if type(specBis) ~= "table" or type(level) ~= "number" or level < Gear.UPCOMING_MIN_LEVEL then
+	if type(specBis) ~= "table" or type(level) ~= "number" or level < 1 or level >= Gear.BIS_LEVEL then
 		return nil
 	end
-	local lowest
-	for band in pairs(specBis) do
-		if type(band) == "number" and (lowest == nil or band < lowest) then
-			lowest = band
-		end
-	end
-	if lowest == nil or level >= lowest then
-		return nil
-	end
-	return lowest
+	return specBis[Gear.BIS_LEVEL] ~= nil and Gear.BIS_LEVEL or nil
 end
 
---- The sim's figures for `spec` at `level` (contract 1's dpsPerPoint): the band's
---- own { reference, dps, weaponDps }, read with the chip's band rule
---- (Gear.bandFor over the spec's measured bands, so 20 serves 20-29), band 20 below
---- level 20 (and with no level); the spec-level figure (the level-60 raid
---- character's) only at the cap or with no level, when no band entry is there: a leveler
---- (below 60) with no band to read gets nothing, never the level-60 figure (L3.7 item 8).
---- Second return: the band read, nil for the spec-level figure. nil for a spec with no
---- entry (tanks).
+--- The sim's figures for `spec` (contract 1's dpsPerPoint, one entry per spec, measured on the
+--- level-60 raid character): { reference, dps, weaponDps, healing, hands }. Never below level 60: a
+--- figure measured at 60 says nothing about a leveler (L3.7 item 8), so a leveler counts in score. No
+--- level reads as 60. nil for a spec with no entry (tanks).
 function Gear.dpsFigure(data, spec, level)
 	local perSpec = spec ~= nil and type(data) == "table" and type(data.dpsPerPoint) == "table"
 		and data.dpsPerPoint[spec] or nil
-	if type(perSpec) ~= "table" then
+	if type(perSpec) ~= "table" or (type(level) == "number" and level < Gear.BIS_LEVEL) then
 		return nil
 	end
-	local floor = math.max(type(level) == "number" and level or Gear.BIS_MIN_LEVEL, Gear.BIS_MIN_LEVEL)
-	local band, entry = Gear.bandFor(perSpec, floor)
-	if type(entry) == "table" then
-		return entry, band
-	end
-	if type(level) == "number" and level < 60 then
-		return nil
-	end
-	return perSpec, nil
+	return perSpec
 end
 
 --- The weapon term a figure (Gear.dpsFigure) measures, as { slot, weight }: the
@@ -602,7 +566,7 @@ end
 --- (a gain in score) the figure's own. nil when the figure's weaponDps is 0 or
 --- missing (casters, healers) or there is no DPS per point to divide by.
 ---
---- A band whose figure carries `hands` (a melee spec whose class picks both hand types) adds
+--- A figure that carries `hands` (a melee spec whose class picks both hand types) adds
 --- `byHand`: the two-hander's, the pair's main hand's and its off hand's own terms, and the gap
 --- (the two-hand character's DPS minus the pair's), all in the same reference-stat points, with
 --- the reference weapons the gap was measured with (Progress.handsGap).
@@ -682,8 +646,8 @@ end
 --- { weights, dpsPerPoint, weaponDps, weapon, tag, caps, healing, spec, reference }.
 --- With a "weights" inbox message for `characterKey` and `spec` (the companion's
 --- sim), its weights, its own DPS per point (none: the unit is score) and its
---- caps, tag "sim"; otherwise the shipped data.weights[spec] and the band's DPS
---- per point at `level` (Gear.dpsFigure: the spec-level figure only when no band
+--- caps, tag "sim"; otherwise the shipped data.weights[spec] and the level-60 DPS
+--- per point (Gear.dpsFigure: none below level 60, the spec-level figure when no [60]
 --- entry is there), tag "default", no caps. `weaponDps` is the band's measured
 --- DPS per +1 weapon DPS and `weapon` its term for Progress (Gear.weaponTerm), in
 --- the unit the gain counts in, so a sim's own DPS per point wins over the band
@@ -691,11 +655,7 @@ end
 --- message with no usable weights falls back to the shipped ones but keeps its
 --- caps. nil for a spec with no weights at all. `healing` is the shipped spec's
 --- own flag (HPS, not DPS). DPS per point only ever multiplies the static weights
---- or the message's own weights, never a band's measured bis_weights. `measuredBand` is the band
---- the DPS per point was measured at (nil: the spec-level figure, the level-60 raid character's, or
---- none): with `tag`, what the weights' source says. Pure.
---- ("build" is the tag a build carrying its own weights will take; none
---- does yet.)
+--- or the message's own weights, never a band's measured bis_weights. Pure.
 function Gear.currentWeights(data, spec, inbox, characterKey, level)
 	if data == nil or spec == nil then
 		return nil
@@ -703,7 +663,7 @@ function Gear.currentWeights(data, spec, inbox, characterKey, level)
 	local shipped = type(data.weights) == "table" and data.weights[spec] or nil
 	local perSpec = type(data.dpsPerPoint) == "table" and data.dpsPerPoint[spec] or nil
 	local healing = type(perSpec) == "table" and perSpec.healing == true
-	local perPoint, band = Gear.dpsFigure(data, spec, level)
+	local perPoint = Gear.dpsFigure(data, spec, level)
 	local weaponDps = perPoint ~= nil and tonumber(perPoint.weaponDps) or nil
 	local message
 	for _, candidate in ipairs(Context.messages(inbox, characterKey, "weights")) do
@@ -721,8 +681,8 @@ function Gear.currentWeights(data, spec, inbox, characterKey, level)
 			-- (L1.3 carry-over): a sim that names none counts in score.
 			dpsPerPoint = message.dps_per_point,
 			weaponDps = weaponDps, weapon = Gear.weaponTerm(perPoint, message.dps_per_point),
-			tag = "sim", caps = caps, healing = healing, spec = spec, measuredBand = band,
-			-- When the sim ran (contract 3, once the API sends it): the build dialog names its copy.
+			tag = "sim", caps = caps, healing = healing, spec = spec,
+			-- When the sim ran (contract 3, once the API sends it).
 			generatedAt = message.generated_at,
 			reference = perPoint ~= nil and perPoint.reference or Gear.referenceStat(simWeights),
 		}
@@ -734,7 +694,7 @@ function Gear.currentWeights(data, spec, inbox, characterKey, level)
 		weights = shipped,
 		dpsPerPoint = perPoint ~= nil and perPoint.dps or nil,
 		weaponDps = weaponDps, weapon = Gear.weaponTerm(perPoint),
-		tag = "default", caps = caps, healing = healing, spec = spec, measuredBand = band,
+		tag = "default", caps = caps, healing = healing, spec = spec,
 		reference = perPoint ~= nil and perPoint.reference or Gear.referenceStat(shipped),
 	}
 end

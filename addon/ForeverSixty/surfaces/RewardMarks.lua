@@ -71,8 +71,8 @@ local function scorable(base)
 end
 
 --- The tooltip's own gold line when `ctx`'s item is the band's pick at the character's level
---- (ItemTooltip.plannedBand at the current band): "Best for 20 to 29", "Best at level 60"
---- (ItemTooltip.bestText, up to the band whose pick changes); nil for any other item.
+--- (ItemTooltip.plannedBand at the current band): "Best at level 60" (ItemTooltip.bestText);
+--- nil for any other item, and below 60.
 local function bandPickWords(ctx)
 	local data = ctx.data or {}
 	local specBis = ctx.spec ~= nil and type(data.bis) == "table" and data.bis[ctx.spec] or nil

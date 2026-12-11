@@ -25,21 +25,16 @@ How to read a line:
 | Produces | Driven by | Week 1 |
 |---|---|---|
 | chip-l1-pick-a-path.jpg | 4.1, level-1 alt | captured: chip2-alt-screen-pick-a-path.jpg, chip2-alt-path-chip.jpg |
-| chip-l1-click-opens-builds.jpg | hub spec 6, a click opens the window on Builds (the path card is gone) | owed: new in 2.0.48 |
+| chip-l1-click-opens-window.jpg | hub spec 6, a click opens the window on the tab that matters now | owed: new in 2.1.0 |
 | chip-l1-path-tooltip.jpg | 4.1 hover | captured: chip2-alt-path-tooltip.jpg |
-| chip-l1-next-talent-line.jpg | 4.1 state 7, below level 10 the muted next-talent line | captured: chip3-alt-next-line.jpg, chip3-alt-tooltip.jpg |
-| chip-l20-point-to-spend.jpg | 4.1 state 1, ring and "+N" | captured: chip5-point-state.jpg, chip6-point-rank.jpg, chip-point.jpg (level 21 warrior) |
-| chip-l20-point-tooltip.jpg | 4.1 hover, every waiting state | captured: chip5-point-tooltip.jpg, chip-tooltip.jpg (level 21 warrior) |
-| chip-l20-point-ring-pulse.jpg | 4.1 pulse 0.4 to 1.0 over 1.2 s, static after 10 s | owed: stills cannot show the pulse (chip5-point-after-6s.jpg looked the same); needs a burst of timed shots or a short clip |
 | chip-l20-upgrade-in-bags.jpg | 4.1 state 2; README rows 37, 39 | captured: hunter-16-gloves-in-bag-chip-equip-line.jpg, hunter-18-blizzard-bag-screen.jpg (level 24 hunter, a worn piece bagged) |
 | chip-l20-loot-here-for-you.jpg | 4.1 state 3; row 44 | owed: needs a run into The Deadmines (or another dungeon) at 20 to 29 |
 | chip-l20-raid-check.jpg | 4.1 state 4; rows 66, 35 | captured: hunter-37-3-chip-ready-check.jpg, hunter-39-2-chip-clean-tick.jpg (`/fs ready` dry run, solo; the real leader's ready check is chip-l60-raid-check-missing) |
 | chip-l20-last-night.jpg | 4.1 state 5; row 73 `[inbox]` | captured: hunter-40-last-raid-chip-tooltip.jpg, hunter-43-loot-lines-and-chip-short-form.jpg, hunter-44-last-raid-hover-with-spec.jpg |
-| chip-l20-build-complete.jpg | 4.1 state 6, check icon for 5 s | owed: needs the last point of a build spent; no week 1 file names it |
 | chip-l20-idle.jpg | 4.1 state 7, class icon at 40 % | captured: chip4-main-idle.jpg, chip3-main-idle.jpg (level 21 warrior) |
-| chip-l20-idle-tooltip.jpg | 4.1 hover, headed by the build in force | captured: chip4-main-tooltip.jpg (level 21 warrior); hunter-11-chip-tooltip-build.jpg (level 24 hunter, build named) |
+| chip-l20-idle-tooltip.jpg | 4.1 hover, headed by the spec the talents lead | captured: chip4-main-tooltip.jpg (level 21 warrior); hunter-11-chip-tooltip-build.jpg (level 24 hunter, build named) |
 | chip-l20-legend-tooltip.jpg | 4.4 marks' legend, two lines | captured: hunter-19-chip-legend.jpg, hunter-20-chip-legend.jpg, hunter-22-chip-legend-colours.jpg; off: hunter-21-chip-legend-off.jpg |
-| chip-l20-plus-n-badge-two-states.jpg | 4.1 "+N" badge when more than one state waits | captured: chip-point.jpg (level 21 warrior, "+1" with a bag upgrade also waiting) |
+| chip-l20-plus-n-badge-two-states.jpg | 4.1 "+N" badge when more than one state waits | owed: the 2.0 capture counted a talent point, gone in 2.1.0 |
 | chip-l20-right-click-settings.jpg | hub spec 6, right-click opens Settings (hiding moved to the Settings switch) | owed: new in 2.0.48 |
 | chip-l20-shift-drag-move.jpg | 4.1 shift-drag | owed: the capture tool could not shift-drag (settings round 2 note); needs a real shift-drag |
 | chip-l20-stands-aside-talent-window.jpg | 4.1 / 4.2 chip stands aside while the window is open | captured: marks4-screen.jpg, marks4-chip-after-close.jpg, settings3-6-chip-hidden-under-talents.jpg, settings3-6-chip-back-after-close.jpg |
@@ -52,22 +47,6 @@ How to read a line:
 | chip-combat-switch-off.jpg | 4.11 "Hide the chip in combat" off, so only faded | owed: needs a hostile mob |
 | chip-combat-equip-disabled.jpg | 4.1 state 2 disabled with "In combat" under lockdown | owed: needs a hostile mob and a bagged upgrade |
 
-## Talent marks (4.2)
-
-| Produces | Driven by | Week 1 |
-|---|---|---|
-| marks-l1-window-no-points.jpg | 4.2 at level 1, nothing to spend | owed: not shot; the level-1 alt (Shorty Small) exists and needs a session |
-| marks-l20-ring-badges-strip.jpg | 4.2 ring, order numbers, strip; rows 22, 37 | captured: marks5-screen.jpg, marks5-trees.jpg, marks5-strip.jpg (level 21 warrior, 12 unspent) |
-| marks-l20-range-badges.jpg | 4.2 point range "7 to 11" | captured: marks5-arms-badges.jpg, marks5-fury-badge.jpg |
-| marks-l20-run-badges.jpg | 4.2 non-consecutive runs, "8 to 11" then "36" | captured: hunter-15-lethal-attacks-badge-8-11.jpg, hunter-15-lethal-attacks-tooltip-runs.jpg (level 24 hunter) |
-| marks-l20-node-tooltip.jpg | 4.2 node tooltip lists the runs | captured: marks4-node-tooltip.jpg, hunter-15-lethal-attacks-tooltip-runs.jpg |
-| marks-l20-off-plan.jpg | 4.2 point off plan, count warning-coloured | captured: marks4-offplan-strip.jpg, marks4-offplan-node-tooltip.jpg, marks3-staged-off-build-strip.jpg |
-| marks-l20-zero-unspent-next.jpg | 4.2 strip with 0 unspent | captured: hunter-11-talents-saved-build.jpg (level 24 hunter, "Lethal Attacks") |
-| marks-l20-no-build.jpg | 4.2 with no build followed | captured: hunter-4-talents-no-build.jpg |
-| marks-l20-switch-off.jpg | 4.11 "Marks on the talent window" off | captured: settings2-6-talents-no-marks.jpg, settings2-6-talents-marks-back.jpg |
-| marks-l20-first-open-after-reload.jpg | 4.2 first open finds the buttons; row 22 | captured: marks2-screen.jpg (fixed in round 2), marks1-second-open-trees.jpg (the pre-fix miss) |
-| marks-l60-window-complete.jpg | 4.2 at 51 of 51 points, "0 off plan" | owed: needs a level-60 character with a spent build |
-| marks-combat-window.jpg | 4.2 talent window opened in combat | owed: needs a hostile mob; spec silent, record what the client allows |
 
 ## Item tooltip (4.3)
 
@@ -159,11 +138,9 @@ the first-run tour. Every line is new in 2.0.48 and owed until a week captures i
 | hub-l20-fs-tour.jpg | 10 `/fs tour` brings Set up back; a done step ticked and muted | owed: new in 2.0.48 |
 | hub-l20-setup-tooltip.jpg | 4.1 step 2's worn item in the client's own tooltip with our line under it | owed: new in 2.0.48 |
 | hub-l20-me.jpg | 4.1 Me: score, last raid `[inbox]`, Right now, Your sim | owed: new in 2.0.48 |
-| hub-l20-builds.jpg | 4.2 Builds tab: own builds, next points, paste and copy | owed: new in 2.0.48 |
 | hub-l20-gear.jpg | 4.3 Gear: the doll, upgrades, stat weights, sources | owed: new in 2.0.48 |
-| hub-l20-rotation.jpg | 4.4 Rotation: the priority and the level stepper | owed: new in 2.0.48 |
 | hub-l20-guild.jpg | 4.5 Guild: tonight, sign-up answers, next raids `[inbox]` | owed: new in 2.0.48 |
-| hub-l60-officer.jpg | 4.6 Officer: roster, readiness, push a build (an officer rank) | owed: needs a level-60 character with officer-note rights |
+| hub-l60-officer.jpg | 4.6 Officer: roster and readiness (an officer rank) | owed: needs a level-60 character with officer-note rights |
 | hub-l60-officer-loot.jpg | 4.6 master loot session, two-click Give | owed: needs the user's test group |
 | hub-l20-strip-dots.jpg | 3.3 the tab dots and the window landing on the first unseen item | owed: new in 2.0.48 |
 | hub-l20-pane-door.jpg | 7 the character pane's button opens Gear | owed: new in 2.0.48 |

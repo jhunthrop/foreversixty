@@ -1,125 +1,8 @@
 -- addon/tests/progress_spec.lua
 -- Progress: every count, delta, verdict and gap the addon shows, computed
--- once (spec section 2.1). Pure: builds, ranks, equipped items and bag
+-- once (spec section 2.1). Pure: ranks, equipped items and bag
 -- items are plain tables here, and this spec never touches the client mock.
 local Progress = require("Progress")
-local L = require("Locale")
-
-local function cell(tab, tier, column)
-	return { tab = tab, tier = tier, column = column }
-end
-
--- Forever's warrior cells (Data.lua): Arms tab 1, Fury tab 2.
-local IHS, DEFLECTION, REND, OVERPOWER = cell(1, 1, 1), cell(1, 1, 2), cell(1, 1, 3), cell(1, 2, 4)
-local CRUELTY = cell(2, 1, 3)
-
---- A 51-point warrior order: Improved Heroic Strike twice, then Deflection,
---- Rend, Overpower and Cruelty, then the rest of the build.
-local function warriorBuild()
-	local order = {}
-	local function take(point, times)
-		for _ = 1, times do
-			order[#order + 1] = point
-		end
-	end
-	take(IHS, 2)
-	take(DEFLECTION, 5)
-	take(REND, 3)
-	take(OVERPOWER, 2)
-	take(CRUELTY, 5)
-	take(cell(1, 3, 2), 1)
-	take(cell(1, 3, 3), 3)
-	take(cell(1, 4, 2), 2)
-	take(cell(1, 4, 3), 5)
-	take(cell(2, 2, 2), 5)
-	take(cell(2, 2, 3), 5)
-	take(cell(2, 3, 1), 5)
-	take(cell(2, 3, 2), 5)
-	take(cell(2, 4, 1), 3)
-	return { classSlug = "warrior", order = order }
-end
-
--- IHS 2, Rend 3, Overpower 2, Cruelty 4.
-local RANKS = {
-	[1] = { ["1:1"] = 2, ["1:3"] = 3, ["2:4"] = 2 },
-	[2] = { ["1:3"] = 4 },
-}
-
-describe("Progress.build", function()
-	it("counts the 51-point warrior fixture: 11 matched, none off plan, Deflection next at 12", function()
-		local build = warriorBuild()
-		assert.are.equal(51, #build.order)
-		local progress = Progress.build(build, RANKS)
-		assert.are.equal(11, progress.matched)
-		assert.are.equal(51, progress.total)
-		assert.are.equal(0, progress.offPlan)
-		assert.are.equal(3, progress.point.index)
-		assert.are.same({ tab = 1, tier = 1, column = 2, index = 3 }, progress.point)
-		assert.are.equal(12, progress.nextLevel)
-		assert.is_false(progress.done)
-	end)
-
-	it("counts a rank over the plan as off plan, not as matched", function()
-		local ranks = { [1] = { ["1:1"] = 3, ["1:3"] = 3, ["2:4"] = 2 }, [2] = { ["1:3"] = 4 } }
-		local progress = Progress.build(warriorBuild(), ranks)
-		assert.are.equal(11, progress.matched)
-		assert.are.equal(1, progress.offPlan)
-	end)
-
-	it("is done, with no next point or level, once every point is taken", function()
-		local progress = Progress.build({ order = { IHS } }, { [1] = { ["1:1"] = 1 } })
-		assert.is_true(progress.done)
-		assert.is_nil(progress.point)
-		assert.is_nil(progress.nextLevel)
-	end)
-
-	it("says nothing is matched or done without a build", function()
-		local progress = Progress.build(nil, RANKS)
-		assert.are.equal(0, progress.matched)
-		assert.are.equal(0, progress.total)
-		assert.is_nil(progress.point)
-		assert.is_false(progress.done)
-	end)
-end)
-
--- Fix round 2 (seen in game): a level-21 warrior with 12 spent read "Next at 16",
--- the plan's order index of the first unmet cell (#7) and not the level the
--- character's next point arrives at.
-describe("Progress.nextPointLevel", function()
-	-- IHS 2, Deflection 4 of 5, Rend 3, Overpower 2, Cruelty 1: twelve spent,
-	-- and the first unmet cell in the plan's order is #7 (the fifth Deflection).
-	local OUT_OF_ORDER = { [1] = { ["1:1"] = 2, ["1:2"] = 4, ["1:3"] = 3, ["2:4"] = 2 }, [2] = { ["1:3"] = 1 } }
-
-	it("is the next level when no point is unspent, counted from the points spent", function()
-		assert.are.equal(22, Progress.nextPointLevel(21, OUT_OF_ORDER))
-		assert.are.equal(10, Progress.nextPointLevel(9, {}))
-		assert.are.equal(10, Progress.nextPointLevel(4, {}))
-	end)
-
-	-- Fix round 3 (re-review): no "Next at 61".
-	it("has no next level at the level cap", function()
-		assert.is_nil(Progress.nextPointLevel(60, OUT_OF_ORDER))
-		assert.is_nil(Progress.build(warriorBuild(), OUT_OF_ORDER, 60).nextLevel)
-	end)
-
-	it("is the level now when a point is unspent", function()
-		assert.are.equal(22, Progress.nextPointLevel(22, OUT_OF_ORDER))
-	end)
-
-	it("sets Progress.build's nextLevel when the level is given, not the plan's order index", function()
-		local progress = Progress.build(warriorBuild(), OUT_OF_ORDER, 21)
-		assert.are.equal(7, progress.point.index)
-		assert.are.equal(22, progress.nextLevel)
-		assert.are.equal(16, Progress.levelForPoint(progress.point.index).level)
-	end)
-end)
-
-describe("Progress.levelForPoint", function()
-	it("takes point N at level 9 + N", function()
-		assert.are.same({ level = 12, text = "Take at level 12" }, Progress.levelForPoint(3))
-		assert.are.equal("Take at level %d", L.progressTakeAt)
-	end)
-end)
 
 -- strength 2, attack power 1: a plan of 10 strength scores 20.
 local WEIGHTS = { strength = 2, attack_power = 1 }
@@ -195,12 +78,12 @@ end
 
 -- L3.7 item 43: Progress.slots and Progress.biggestGap were read by nothing but this spec; the
 -- reference versions live here now, over Progress.slotOrder and Progress.slotVerdict.
-local function slotRows(data, build, ranks, equipped, dpsPerPoint)
+local function slotRows(data, plan, ranks, equipped, dpsPerPoint)
 	local Gear = require("Gear")
-	local spec = build ~= nil and Gear.specOf(data, build.classSlug, ranks) or nil
+	local spec = plan ~= nil and Gear.specOf(data, plan.classSlug, ranks) or nil
 	local weights = spec ~= nil and data.weights ~= nil and data.weights[spec] or nil
 	local planned = {}
-	for _, entry in ipairs(build ~= nil and build.gear or {}) do
+	for _, entry in ipairs(plan ~= nil and plan.gear or {}) do
 		planned[entry.slot] = entry
 	end
 	local rows = {}
@@ -261,7 +144,7 @@ describe("Progress.slotVerdict over the slot order (the reference rows)", functi
 		assert.are.equal(-20, rows[1].delta)
 	end)
 
-	it("lists what is worn as noplan without a build", function()
+	it("lists what is worn as noplan without a plan", function()
 		local rows = slotRows(DATA, nil, ARMS_RANKS, equipped)
 		assert.are.same({ "head", "chest", "main_hand" }, slotsOf(rows))
 		assert.are.equal("noplan", rows[1].state)
@@ -294,8 +177,17 @@ describe("the biggest gap over the slot rows", function()
 	end)
 end)
 
+describe("Progress.weightsFor", function()
+	it("weightsFor takes a spec", function()
+		local data = { weights = { ["warrior-arms"] = { strength = 1 } } }
+		assert.are.same({ strength = 1 }, Progress.weightsFor(data, "warrior-arms"))
+		assert.is_nil(Progress.weightsFor(data, "warrior-fury"))
+		assert.is_nil(Progress.weightsFor(data, nil))
+		assert.is_nil(Progress.weightsFor(nil, "warrior-arms"))
+	end)
+end)
+
 describe("Progress.bagUpgrades", function()
-	local build = { classSlug = "warrior", gear = {} }
 	local equipped = {
 		head = { itemId = 10, link = "|Hitem:10|h[Worn Helm]|h", stats = { strength = 5 } },
 		finger1 = { itemId = 20, link = "|Hitem:20|h[Worn Ring]|h", stats = { strength = 1 } },
@@ -317,30 +209,36 @@ describe("Progress.bagUpgrades", function()
 		assert.are.same({
 			{ link = "|Hitem:22|h[Big Ring]|h", itemId = 22, slot = "finger1", delta = 6, unit = "score" },
 			{ link = "|Hitem:11|h[Better Helm]|h", itemId = 11, slot = "head", delta = 2, unit = "score" },
-		}, Progress.bagUpgrades(DATA, build, ARMS_RANKS, bag, equipped))
+		}, Progress.bagUpgrades(DATA, "warrior-arms", bag, equipped))
 	end)
 
-	-- Contract 10's rules engine: a warrior wears plate from 40 and never a libram.
-	it("never offers an item the character cannot wear yet, or ever", function()
+	it("bag arrows stay off below 60", function()
+		local bag = { bagItem(11, "Better Helm", "INVTYPE_HEAD", 6) }
+		assert.are.equal(1, #Progress.bagUpgrades(DATA, "warrior-arms", bag, equipped, nil, 60))
+		assert.are.same({}, Progress.bagUpgrades(DATA, "warrior-arms", bag, equipped, nil, 59))
+		assert.are.same({}, Progress.bagUpgrades(DATA, "warrior-arms", bag, equipped, nil, 20))
+	end)
+
+	-- Contract 10's rules engine: a warrior wears plate at 60 and never a libram.
+	it("never offers an item the character cannot wear", function()
 		local plate = bagItem(30, "Plate Chest", "INVTYPE_CHEST", 40)
 		plate.itemClass, plate.itemSubClass = 4, 4
 		local libram = bagItem(31, "Libram", "INVTYPE_RELIC", 40)
 		libram.itemClass, libram.itemSubClass = 4, 7
 		local mail = bagItem(32, "Mail Chest", "INVTYPE_CHEST", 3)
 		mail.itemClass, mail.itemSubClass = 4, 3
-		local found = Progress.bagUpgrades(DATA, build, ARMS_RANKS, { plate, libram, mail }, equipped, nil, 20)
-		assert.are.equal(1, #found)
-		assert.are.equal(32, found[1].itemId)
-		local at40 = Progress.bagUpgrades(DATA, build, ARMS_RANKS, { plate }, equipped, nil, 40)
-		assert.are.equal(30, at40[1].itemId)
+		local found = Progress.bagUpgrades(DATA, "warrior-arms", { plate, libram, mail }, equipped, nil, 60)
+		assert.are.equal(2, #found)
+		assert.are.equal(30, found[1].itemId)
+		assert.are.equal(32, found[2].itemId)
 	end)
 
 	it("scores by the weights it is handed, the sim's when a weights message is in use (L3.4 fix 6, 11)", function()
 		local bag = { bagItem(11, "Better Helm", "INVTYPE_HEAD", 6) }
-		assert.are.equal(1, #Progress.bagUpgrades(DATA, build, ARMS_RANKS, bag, equipped))
+		assert.are.equal(1, #Progress.bagUpgrades(DATA, "warrior-arms", bag, equipped))
 		-- A sim that weighs only stamina: strength gains nothing, so nothing upgrades.
 		local current = { weights = { stamina = 1 }, tag = "sim" }
-		assert.are.same({}, Progress.bagUpgrades(DATA, build, ARMS_RANKS, bag, equipped, nil, nil, current))
+		assert.are.same({}, Progress.bagUpgrades(DATA, "warrior-arms", bag, equipped, nil, nil, current))
 	end)
 
 	-- L3.4 fix 7, 2: the chip's own wiring (Chip.scoredUpgrades): Gear.currentWeights, the sim's
@@ -353,56 +251,53 @@ describe("Progress.bagUpgrades", function()
 		end
 
 		it("scores by the sim's weights while a weights message is in use", function()
-			local shipped = Chip.scoredUpgrades(DATA, "warrior-arms", nil, nil, KEY, build, ARMS_RANKS, helm(), equipped, 20)
+			local shipped = Chip.scoredUpgrades(DATA, "warrior-arms", nil, nil, KEY, helm(), equipped, 60)
 			assert.are.equal(1, #shipped)
 			local inbox = { messages = { { type = "weights", spec = "warrior-arms",
 				weights = { { stat = "stamina", weight = 1 } } } } }
-			assert.are.same({}, Chip.scoredUpgrades(DATA, "warrior-arms", nil, inbox, KEY, build, ARMS_RANKS, helm(),
-				equipped, 20))
+			assert.are.same({}, Chip.scoredUpgrades(DATA, "warrior-arms", nil, inbox, KEY, helm(),
+				equipped, 60))
 		end)
 
 		it("counts in the sim's DPS per point, not the shipped one", function()
 			local inbox = { messages = { { type = "weights", spec = "warrior-arms", dps_per_point = 0.5,
 				weights = { { stat = "strength", weight = 1 } } } } }
-			local found = Chip.scoredUpgrades(DATA, "warrior-arms", { dps = 3 }, inbox, KEY, build, ARMS_RANKS, helm(),
-				equipped, 20)
+			local found = Chip.scoredUpgrades(DATA, "warrior-arms", { dps = 3 }, inbox, KEY, helm(),
+				equipped, 60)
 			assert.are.equal(1, #found)
 			assert.are.equal("dps", found[1].unit)
 			assert.are.equal(5, found[1].delta)
-			local plain = Chip.scoredUpgrades(DATA, "warrior-arms", { dps = 3 }, nil, KEY, build, ARMS_RANKS, helm(),
-				equipped, 20)
+			local plain = Chip.scoredUpgrades(DATA, "warrior-arms", { dps = 3 }, nil, KEY, helm(),
+				equipped, 60)
 			assert.are.equal(60, plain[1].delta)
 		end)
 
-		-- L3.6 ruling 1: the band's DPS per point and its measured weapon term, on
-		-- the main hand only; the chip and the tooltip read the same figures.
-		it("prices a bag weapon at the band's figures, the weapon term on the main hand", function()
+		-- L3.6 ruling 1: the spec's DPS per point and its measured weapon term, on the main hand
+		-- only; the chip and the tooltip read the same figures. Level 60 only: no figure below it.
+		it("prices a bag weapon at the spec's figures, the weapon term on the main hand", function()
 			local Gear = require("Gear")
-			local banded = { classes = DATA.classes, weights = DATA.weights, dpsPerPoint = { ["warrior-arms"] = {
-				reference = "attack_power", dps = 0.2, healing = false, weaponDps = 3,
-				[20] = { reference = "attack_power", dps = 0.05, weaponDps = 0.5 },
-				[30] = { reference = "attack_power", dps = 0.1, weaponDps = 1 } } } }
+			local priced = { classes = DATA.classes, weights = DATA.weights, dpsPerPoint = { ["warrior-arms"] = {
+				reference = "attack_power", dps = 0.1, healing = false, weaponDps = 1 } } }
 			local worn = { main_hand = { itemId = 60, link = "item:60", equipLoc = "INVTYPE_WEAPON",
 				stats = { weapon_dps = 10 } } }
 			local sword = { link = "|Hitem:63|h[Sword]|h", itemId = 63, equipLocation = "INVTYPE_WEAPON", itemClass = 2,
 				itemSubClass = 7, stats = { strength = 5, weapon_dps = 20 } }
 			local function at(level)
-				return Chip.scoredUpgrades(banded, "warrior-arms", Gear.dpsFigure(banded, "warrior-arms", level), nil, KEY,
-					build, ARMS_RANKS, { sword }, worn, level)[1]
+				return Chip.scoredUpgrades(priced, "warrior-arms", Gear.dpsFigure(priced, "warrior-arms", level), nil, KEY,
+					{ sword }, worn, level)[1]
 			end
-			-- Band 20: 5 Str x 2 = 10 AP x 0.05 = 0.5 DPS, + 10 weapon DPS x 0.5 = 5.0: 5.5 DPS.
-			assert.are.equal("main_hand", at(25).slot)
-			assert.is_true(math.abs(at(25).delta - 5.5) < 1e-9)
-			-- Band 30: 10 x 0.1 + 10 x 1 = 11 DPS.
-			assert.is_true(math.abs(at(35).delta - 11) < 1e-9)
-			-- Below level 20, band 20; never the spec-level 0.2 / 3.
-			assert.is_true(math.abs(at(15).delta - 5.5) < 1e-9)
+			-- 5 Str x 2 = 10 AP x 0.1 = 1 DPS, + 10 weapon DPS x 1 = 10: 11 DPS.
+			assert.are.equal("main_hand", at(60).slot)
+			assert.are.equal("dps", at(60).unit)
+			assert.is_true(math.abs(at(60).delta - 11) < 1e-9)
+			-- Below 60 the bag arrows stay off.
+			assert.is_nil(at(59))
 		end)
 	end)
 
 	it("never lists an item that is already worn", function()
 		local bag = { bagItem(10, "Worn Helm", "INVTYPE_HEAD", 50) }
-		local found = Progress.bagUpgrades(DATA, build, ARMS_RANKS, bag, equipped)
+		local found = Progress.bagUpgrades(DATA, "warrior-arms", bag, equipped)
 		for _, upgrade in ipairs(found) do
 			for _, worn in pairs(equipped) do
 				assert.are_not.equal(worn.link, upgrade.link)
@@ -418,7 +313,7 @@ describe("Progress.bagUpgrades", function()
 		shield.itemClass, shield.itemSubClass = 4, 6
 		local dagger = bagItem(52, "Dagger", "INVTYPE_WEAPON", 30)
 		dagger.itemClass, dagger.itemSubClass = 2, 15
-		local found = Progress.bagUpgrades(DATA, build, ARMS_RANKS, { shield, dagger }, twoHanded, nil, 20)
+		local found = Progress.bagUpgrades(DATA, "warrior-arms", { shield, dagger }, twoHanded, nil, 60)
 		assert.are.equal(1, #found)
 		assert.are.equal("main_hand", found[1].slot)
 		assert.are.equal(40, found[1].delta)
@@ -431,14 +326,14 @@ describe("Progress.bagUpgrades", function()
 		}
 		local axe = bagItem(62, "Great Axe", "INVTYPE_2HWEAPON", 12)
 		axe.itemClass, axe.itemSubClass = 2, 1
-		local found = Progress.bagUpgrades(DATA, build, ARMS_RANKS, { axe }, pair, nil, 20)
+		local found = Progress.bagUpgrades(DATA, "warrior-arms", { axe }, pair, nil, 60)
 		assert.are.equal(1, #found)
 		assert.are.equal(24 - 10 - 6, found[1].delta)
 	end)
 
 	it("does not call a gain under 1 in its unit an upgrade", function()
 		local bag = { bagItem(11, "Better Helm", "INVTYPE_HEAD", 6) }
-		assert.are.same({}, Progress.bagUpgrades(DATA, build, ARMS_RANKS, bag, equipped, 0.2))
+		assert.are.same({}, Progress.bagUpgrades(DATA, "warrior-arms", bag, equipped, 0.2))
 	end)
 
 	-- L4.1 fix round 3, 2 (hunter-10): an item that fills an EMPTY slot is always an
@@ -446,23 +341,23 @@ describe("Progress.bagUpgrades", function()
 	it("calls an item that fills an empty slot an upgrade below the floor", function()
 		-- 2 Str x 2 = 4 points x 0.2 = 0.8 DPS into the empty legs slot.
 		local legs = bagItem(13, "Thin Leggings", "INVTYPE_LEGS", 2)
-		local found = Progress.bagUpgrades(DATA, build, ARMS_RANKS, { legs }, equipped, 0.2)
+		local found = Progress.bagUpgrades(DATA, "warrior-arms", { legs }, equipped, 0.2)
 		assert.are.equal(1, #found)
 		assert.are.equal("legs", found[1].slot)
 		assert.is_true(math.abs(found[1].delta - 0.8) < 1e-9)
 		-- The same gain over a worn helm is still no upgrade.
 		local helm = bagItem(11, "Slightly Better Helm", "INVTYPE_HEAD", 7)
-		assert.are.same({}, Progress.bagUpgrades(DATA, build, ARMS_RANKS, { helm }, equipped, 0.2))
+		assert.are.same({}, Progress.bagUpgrades(DATA, "warrior-arms", { helm }, equipped, 0.2))
 	end)
 
 	it("never calls an item that adds nothing to an empty slot an upgrade", function()
 		local legs = bagItem(14, "Plain Leggings", "INVTYPE_LEGS", 0)
-		assert.are.same({}, Progress.bagUpgrades(DATA, build, ARMS_RANKS, { legs }, equipped, 0.2))
+		assert.are.same({}, Progress.bagUpgrades(DATA, "warrior-arms", { legs }, equipped, 0.2))
 	end)
 
 	it("converts each delta to DPS when a DPS per point is given", function()
 		local bag = { bagItem(11, "Better Helm", "INVTYPE_HEAD", 6) }
-		local found = Progress.bagUpgrades(DATA, build, ARMS_RANKS, bag, equipped, 0.5)
+		local found = Progress.bagUpgrades(DATA, "warrior-arms", bag, equipped, 0.5)
 		assert.are.equal(1, found[1].delta)
 		assert.are.equal("dps", found[1].unit)
 	end)
@@ -470,11 +365,11 @@ end)
 
 describe("Progress.slotPicks", function()
 	-- Packed picks as Data.lua stores them (contract 1), under the real data's
-	-- numeric band key.
+	-- numeric band key (60).
 	local HERE_DATA = {
 		bis = {
 			["warrior-arms"] = {
-				[20] = {
+				[60] = {
 					alliance = {
 						head = "10399|D|The Deadmines: Edwin VanCleef",
 						chest = "2317|C|Leatherworking",
@@ -492,20 +387,20 @@ describe("Progress.slotPicks", function()
 	-- L4.1 ruling 5: an empty paper-doll slot's pick follows the pair rule.
 	describe("the pair rule", function()
 		it("gives each slot the band's pick, wherever it drops", function()
-			local picks = Progress.slotPicks(HERE_DATA, "warrior-arms", 20, "alliance", {})
+			local picks = Progress.slotPicks(HERE_DATA, "warrior-arms", 60, "alliance", {})
 			assert.are.equal(2317, picks.chest.item_id)
 			assert.are.equal(6089, picks.feet.item_id)
 			assert.are.equal(5187, picks.main_hand.item_id)
 		end)
 
 		it("offers a pick two slots share once, on the first in order", function()
-			local picks = Progress.slotPicks(HERE_DATA, "warrior-arms", 20, "alliance", {})
+			local picks = Progress.slotPicks(HERE_DATA, "warrior-arms", 60, "alliance", {})
 			assert.are.equal(1156, picks.finger1.item_id)
 			assert.is_nil(picks.finger2)
 		end)
 
 		it("leaves out a pick worn in any slot, the other of a pair included", function()
-			local picks = Progress.slotPicks(HERE_DATA, "warrior-arms", 20, "alliance",
+			local picks = Progress.slotPicks(HERE_DATA, "warrior-arms", 60, "alliance",
 				{ finger2 = { itemId = 1156 }, head = { itemId = 10399 } })
 			assert.is_nil(picks.finger1)
 			assert.is_nil(picks.finger2)
@@ -515,172 +410,9 @@ describe("Progress.slotPicks", function()
 
 		it("gives nothing with no band, faction or spec", function()
 			assert.are.same({}, (Progress.slotPicks(HERE_DATA, "warrior-arms", nil, "alliance", {})))
-			assert.are.same({}, (Progress.slotPicks(HERE_DATA, "warrior-arms", 20, nil, {})))
-			assert.are.same({}, (Progress.slotPicks(HERE_DATA, nil, 20, "alliance", {})))
+			assert.are.same({}, (Progress.slotPicks(HERE_DATA, "warrior-arms", 60, nil, {})))
+			assert.are.same({}, (Progress.slotPicks(HERE_DATA, nil, 60, "alliance", {})))
 		end)
-	end)
-end)
-
-describe("Progress.unspentPoints", function()
-	-- Classic grants one point a level from 10 (fix round 1: the client's trait
-	-- reader answered a positive count with "Unspent Talents 0" on screen).
-	local TWELVE_SPENT = { [1] = { ["1:1"] = 3, ["1:3"] = 3, ["2:4"] = 2 }, [2] = { ["1:3"] = 4 } }
-
-	it("has none to spend at 21 with twelve spent, and one at 22", function()
-		assert.are.equal(0, Progress.unspentPoints(21, TWELVE_SPENT))
-		assert.are.equal(1, Progress.unspentPoints(22, TWELVE_SPENT))
-	end)
-
-	it("has none below 10, one at 10, and never fewer than none", function()
-		assert.are.equal(0, Progress.unspentPoints(9, {}))
-		assert.are.equal(1, Progress.unspentPoints(10, {}))
-		assert.are.equal(0, Progress.unspentPoints(10, TWELVE_SPENT))
-		assert.are.equal(0, Progress.unspentPoints(nil, {}))
-	end)
-end)
-
--- Task L3.2 ruling 1: the talent marks draw from this list only.
-describe("Progress.cells", function()
-	-- Arms 1:1 carries a trait node; Fury 1:3 is a data gap (no talent there).
-	local TALENTS = { classes = { warrior = { tabs = {
-		{ name = "Arms", talents = { { name = "Improved Heroic Strike", tier = 1, column = 1, maxRank = 3, node = 101 } } },
-		{ name = "Fury", talents = {} },
-	} } } }
-	-- Improved Heroic Strike, Cruelty, Improved Heroic Strike again.
-	local BUILD = { classSlug = "warrior", order = { IHS, CRUELTY, IHS } }
-
-	it("lists each cell once, in plan order, with its last point's index, rank and node", function()
-		local cells = Progress.cells(BUILD, { [1] = { ["1:1"] = 1 } }, TALENTS)
-		assert.are.same({
-			{ tab = 1, tier = 1, column = 1, want = 2, have = 1, firstIndex = 1, lastIndex = 3, node = 101, next = false,
-				runs = { { 1, 1 }, { 3, 3 } } },
-			{ tab = 2, tier = 1, column = 3, want = 1, have = 0, firstIndex = 2, lastIndex = 2, node = nil, next = true,
-				runs = { { 2, 2 } } },
-		}, cells)
-	end)
-
-	it("marks no cell next once the build is done, and reads a missing tab as no rank", function()
-		local cells = Progress.cells(BUILD, { [1] = { ["1:1"] = 2 }, [2] = { ["1:3"] = 1 } }, TALENTS)
-		assert.is_false(cells[1].next)
-		assert.is_false(cells[2].next)
-		assert.are.equal(1, cells[2].have)
-		assert.are.equal(0, Progress.cells(BUILD, {}, TALENTS)[1].have)
-	end)
-
-	it("is empty without a build, and has no nodes without data", function()
-		assert.are.same({}, Progress.cells(nil, {}, TALENTS))
-		assert.is_nil(Progress.cells(BUILD, {}, nil)[1].node)
-	end)
-end)
-
--- Task L3.2 fix (runs), user-reported on the hunter (hunter-13-*): the saved
--- 31/20 build takes Lethal Attacks (Marksmanship 1/3) at points 8-11 and 36.
--- The 51 points as tab, tier, column triples, decoded from the SavedVariables code.
-local HUNTER_ORDER = "112x5 121x2 213x4 113x3 132 133x5 143x5 144 152 154x2 163x5 172 213 221x3 222x5 231x2 242 232x4"
-
---- The hunter's saved build, its order expanded from HUNTER_ORDER.
-local function hunterBuild()
-	local order = {}
-	for triple in HUNTER_ORDER:gmatch("%S+") do
-		local tab, tier, column, times = triple:match("^(%d)(%d)(%d)x?(%d*)$")
-		for _ = 1, tonumber(times) or 1 do
-			order[#order + 1] = cell(tonumber(tab), tonumber(tier), tonumber(column))
-		end
-	end
-	return { classSlug = "hunter", order = order }
-end
-
-describe("Progress.runsFor", function()
-	it("pins the hunter's order: 51 points, Lethal Attacks in runs 8-11 and 36", function()
-		local build = hunterBuild()
-		assert.are.equal(51, #build.order)
-		assert.are.same({ { 8, 11 }, { 36, 36 } }, Progress.runsFor(build, 2, 1, 3))
-	end)
-
-	it("keeps a consecutive talent one run", function()
-		local build = hunterBuild()
-		assert.are.same({ { 1, 5 } }, Progress.runsFor(build, 1, 1, 2))
-		assert.are.same({ { 37, 39 } }, Progress.runsFor(build, 2, 2, 1))
-		assert.are.same({ { 47, 47 } }, Progress.runsFor(build, 2, 4, 2))
-	end)
-
-	it("splits three runs in plan order", function()
-		local build = { classSlug = "warrior", order = { IHS, IHS, DEFLECTION, IHS, REND, REND, IHS, IHS } }
-		assert.are.same({ { 1, 2 }, { 4, 4 }, { 7, 8 } }, Progress.runsFor(build, 1, 1, 1))
-	end)
-
-	it("is empty for a cell the plan never touches, and without a build", function()
-		assert.are.same({}, Progress.runsFor(hunterBuild(), 3, 1, 1))
-		assert.are.same({}, Progress.runsFor(nil, 2, 1, 3))
-	end)
-end)
-
-describe("Progress.nextRun", function()
-	local RUNS = { { 8, 11 }, { 36, 36 } }
-
-	it("is the first run while any of its ranks is missing", function()
-		assert.are.same({ 8, 11 }, Progress.nextRun(RUNS, 0))
-		assert.are.same({ 8, 11 }, Progress.nextRun(RUNS, 3))
-		assert.are.same({ 8, 11 }, Progress.nextRun(RUNS, nil))
-	end)
-
-	it("moves to the next run once a run's ranks are all taken", function()
-		assert.are.same({ 36, 36 }, Progress.nextRun(RUNS, 4))
-	end)
-
-	it("is nil once every rank is taken, or overspent, and for no runs", function()
-		assert.is_nil(Progress.nextRun(RUNS, 5))
-		assert.is_nil(Progress.nextRun(RUNS, 6))
-		assert.is_nil(Progress.nextRun({}, 0))
-		assert.is_nil(Progress.nextRun(nil, 0))
-	end)
-
-	it("reads the hunter's Lethal Attacks cell from Progress.cells", function()
-		local ranks = { [1] = { ["1:2"] = 5, ["2:1"] = 2 }, [2] = { ["1:3"] = 4 } }
-		local lethal
-		for _, entry in ipairs(Progress.cells(hunterBuild(), ranks, nil)) do
-			if entry.tab == 2 and entry.tier == 1 and entry.column == 3 then
-				lethal = entry
-			end
-		end
-		assert.are.same({ { 8, 11 }, { 36, 36 } }, lethal.runs)
-		assert.are.same({ 36, 36 }, Progress.nextRun(lethal.runs, lethal.have))
-	end)
-end)
-
--- Fix round 2: the plan's points the character can reach now, spent or spendable.
-describe("Progress.reachablePoints", function()
-	it("is the points spent plus the points waiting", function()
-		assert.are.equal(12, Progress.reachablePoints(21, {}))
-		assert.are.equal(12, Progress.reachablePoints(21, { [1] = { ["1:1"] = 12 } }))
-		assert.are.equal(13, Progress.reachablePoints(22, { [1] = { ["1:1"] = 12 } }))
-		assert.are.equal(0, Progress.reachablePoints(5, {}))
-	end)
-end)
-
--- L3.2 fix round 3: the nodes holding a point the plan never wanted there.
-describe("Progress.offPlanCells", function()
-	local TREES = { classes = { warrior = { tabs = {
-		{ name = "Arms", talents = {
-			{ name = "Improved Heroic Strike", tier = 1, column = 1, maxRank = 3, node = 101 },
-			{ name = "Deflection", tier = 1, column = 2, maxRank = 5, node = 102 },
-		} },
-		{ name = "Fury", talents = { { name = "Cruelty", tier = 1, column = 3, maxRank = 5, node = 201 } } },
-	} } } }
-	local BUILD = { classSlug = "warrior", order = { IHS, IHS } }
-
-	it("lists every ranked node the plan does not touch, with its node id", function()
-		local ranks = { [1] = { ["1:1"] = 3, ["1:2"] = 1 }, [2] = { ["1:3"] = 2 } }
-		assert.are.same({
-			{ tab = 1, tier = 1, column = 2, have = 1, node = 102 },
-			{ tab = 2, tier = 1, column = 3, have = 2, node = 201 },
-		}, Progress.offPlanCells(BUILD, ranks, TREES))
-	end)
-
-	it("is empty with nothing off plan, no build or no data", function()
-		assert.are.same({}, Progress.offPlanCells(BUILD, { [1] = { ["1:1"] = 2, ["1:2"] = 0 } }, TREES))
-		assert.are.same({}, Progress.offPlanCells(nil, {}, TREES))
-		assert.are.same({}, Progress.offPlanCells(BUILD, { [1] = { ["1:2"] = 1 } }, nil))
 	end)
 end)
 
@@ -735,7 +467,7 @@ end)
 -- a snapshot of equipment, never a target, so the helpers take no build.
 describe("Progress.slotTargets", function()
 	local TARGET_DATA = {
-		bis = { ["warrior-arms"] = { [20] = { alliance = {
+		bis = { ["warrior-arms"] = { [60] = { alliance = {
 			chest = "100|D|The Deadmines: Defias Overseer",
 			finger1 = "200|Q|A ring quest",
 			finger2 = "201|Q|Another ring quest",
@@ -754,7 +486,7 @@ describe("Progress.slotTargets", function()
 		return false
 	end
 	local function targets(equipped, current, isMissing, stats)
-		local rows = Progress.slotTargets(TARGET_DATA, "warrior-arms", 20, "alliance", equipped,
+		local rows = Progress.slotTargets(TARGET_DATA, "warrior-arms", 60, "alliance", equipped,
 			current == nil and CURRENT or current, stats or statsOf, isMissing or never)
 		local bySlot = {}
 		for _, row in ipairs(rows) do
@@ -780,17 +512,17 @@ describe("Progress.slotTargets", function()
 			local bySlot = targets({ chest = CHEST })
 			assert.are.same({ 100, 6 }, { bySlot.chest.itemId, bySlot.chest.gain })
 			assert.is_nil(bySlot.wrist)
-			local chest = Progress.slotTarget(TARGET_DATA, "warrior-arms", 20, "alliance", "chest")
+			local chest = Progress.slotTarget(TARGET_DATA, "warrior-arms", 60, "alliance", "chest")
 			assert.are.same({ 100, "D", "The Deadmines: Defias Overseer" }, { chest.item_id, chest.kind, chest.source })
 			assert.is_nil(chest.planned)
-			local legs = Progress.slotTarget(TARGET_DATA, "warrior-arms", 20, "alliance", "legs")
+			local legs = Progress.slotTarget(TARGET_DATA, "warrior-arms", 60, "alliance", "legs")
 			assert.are.same({ 400, "Gone", 401, "A trouser vendor" }, { legs.item_id, legs.source,
 				legs.alternatives[1].item_id, legs.alternatives[1].source })
 			assert.is_nil(Progress.slotTarget(TARGET_DATA, "warrior-arms", nil, "alliance", "legs"))
-			assert.is_nil(Progress.slotTarget(TARGET_DATA, "warrior-arms", 20, nil, "legs"))
-			assert.is_nil(Progress.slotTarget(TARGET_DATA, nil, 20, "alliance", "legs"))
+			assert.is_nil(Progress.slotTarget(TARGET_DATA, "warrior-arms", 60, nil, "legs"))
+			assert.is_nil(Progress.slotTarget(TARGET_DATA, nil, 60, "alliance", "legs"))
 			-- The worn item's own hover reads the same target (Progress.targetFor).
-			local target = Progress.targetFor(TARGET_DATA, "warrior-arms", 20, "alliance", { "chest" }, "chest", 50,
+			local target = Progress.targetFor(TARGET_DATA, "warrior-arms", 60, "alliance", { "chest" }, "chest", 50,
 				{ chest = CHEST }, never)
 			assert.are.equal(100, target.pick.item_id)
 			assert.is_nil(target.isPick)
@@ -895,7 +627,7 @@ end)
 -- Data.bisDps (the client's stats not here yet) is a lower bound, and says so (plan.cold).
 describe("Progress.gearPlan, a cold weapon", function()
 	local DATA_COLD = {
-		bis = { ["warrior-arms"] = { [20] = { alliance = {
+		bis = { ["warrior-arms"] = { [60] = { alliance = {
 			main_hand = "500|V|A weapon vendor",
 			chest = "100|D|The Deadmines: Defias Overseer",
 		} } } },
@@ -911,11 +643,11 @@ describe("Progress.gearPlan, a cold weapon", function()
 			chest = { itemId = 50, link = "item:50", equipLoc = "INVTYPE_CHEST", stats = { strength = 4 } },
 		}
 		local stats = { [100] = chestStats, [500] = weaponStats }
-		local rows = Progress.slotTargets(DATA_COLD, "warrior-arms", 20, "alliance", equipped, CURRENT,
+		local rows = Progress.slotTargets(DATA_COLD, "warrior-arms", 60, "alliance", equipped, CURRENT,
 			function(itemId)
 				return stats[itemId]
 			end, never)
-		return Progress.gearPlan(DATA_COLD, "warrior-arms", 20, "alliance", equipped, CURRENT, never), rows
+		return Progress.gearPlan(DATA_COLD, "warrior-arms", 60, "alliance", equipped, CURRENT, never), rows
 	end
 
 	it("marks the row priced from bisDps as cold, and a plan whose biggest gain is that row", function()
@@ -930,22 +662,22 @@ describe("Progress.gearPlan, a cold weapon", function()
 	end)
 end)
 
--- Hotfix 2.0.2: below the first band the gear plan stays nil -- the guild gap cell blank, the hello 0.
-describe("Progress.gearPlan below the first band", function()
-	local DATA_20 = { bis = { ["warrior-arms"] = { [20] = { alliance = {
+-- Below level 60 the gear plan stays nil: the guild gap cell blank, the hello 0.
+describe("Progress.gearPlan below level 60", function()
+	local DATA_60 = { bis = { ["warrior-arms"] = { [60] = { alliance = {
 		chest = "100|D|The Deadmines: Defias Overseer" } } } } }
 	local CURRENT = { weights = { strength = 1 }, spec = "warrior-arms" }
 	local equipped = { chest = { itemId = 50, link = "item:50", equipLoc = "INVTYPE_CHEST", stats = { strength = 4 } } }
 
-	it("answers nothing at 10 to 19, and a plan from 20", function()
-		for _, level in ipairs({ 10, 15, 19 }) do
-			assert.is_nil(Progress.gearPlan(DATA_20, "warrior-arms", level, "alliance", equipped, CURRENT,
+	it("answers nothing at 10 to 59, and a plan at 60", function()
+		for _, level in ipairs({ 10, 19, 20, 45, 59 }) do
+			assert.is_nil(Progress.gearPlan(DATA_60, "warrior-arms", level, "alliance", equipped, CURRENT,
 				function() return false end), "level " .. level)
 		end
 		local Gear = require("Gear")
 		local real = Gear.itemStatsOf
 		Gear.itemStatsOf = function() return { strength = 9 } end
-		local plan = Progress.gearPlan(DATA_20, "warrior-arms", 20, "alliance", equipped, CURRENT,
+		local plan = Progress.gearPlan(DATA_60, "warrior-arms", 60, "alliance", equipped, CURRENT,
 			function() return false end)
 		Gear.itemStatsOf = real
 		assert.is_not_nil(plan)

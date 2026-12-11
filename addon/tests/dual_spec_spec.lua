@@ -3,7 +3,7 @@
 -- groups (Blizzard_PlayerSpells/Camelot/ClassTalents: C_SpecializationInfo.GetActiveSpecGroup,
 -- GetCombatConfigIDForSpecGroup(group) for each group's own trait config, GetNumSpecGroups() > 1
 -- once the trainer unlocks the second, SetActiveSpecGroup to switch, ACTIVE_TALENT_GROUP_CHANGED
--- when it lands). The addon reads both groups, follows the active one's build, BiS and weights,
+-- when it lands). The addon reads both groups, follows the active one's spec, BiS and weights,
 -- re-reads on the switch, and the export's head carries the active group while loadouts= carries
 -- both (FS1 v2's named loadouts, which the site already decodes).
 local helper = require("spec_helper")
@@ -38,7 +38,7 @@ local function groups(active)
 end
 
 --- Log a level 60 warrior in through Options' own PLAYER_LOGIN with the trait mock `traits`.
-local function login(traits, follows)
+local function login(traits)
 	state = mock.install({
 		class = { name = "Warrior", token = "WARRIOR" },
 		race = { name = "Orc", token = "Orc" },
@@ -52,12 +52,9 @@ local function login(traits, follows)
 	require("Theme").reset()
 	helper.load("Prefs")
 	helper.load("Widgets")
-	local Export = helper.load("Export")
-	if follows ~= nil then
-		_G.ForeverSixtyDB.follows = { [Export.characterKey()] = follows }
-	end
-	for _, name in ipairs({ "Talents", "Style", "Gear", "ItemTooltip", "Follow", "TalentGlow", "Chip",
-		"TalentMarks", "Minimap", "Comms", "BuildDialog", "Settings" }) do
+	helper.load("Export")
+	for _, name in ipairs({ "Talents", "Style", "Gear", "Context", "ItemTooltip", "Chip", "Minimap", "Comms",
+		"Settings" }) do
 		helper.load(name)
 	end
 	local Options = helper.load("Options")
@@ -181,47 +178,23 @@ describe("Switching spec", function()
 		mock.uninstall()
 	end)
 
-	it("follows the new spec's build, weights and BiS, and the old one's again on the way back", function()
-		local Options = login(groups(1))
-		local Follow = require("Follow")
-		assert.are.equal("warrior-fury", Follow.build.spec)
-		switchTo(Options, 2)
-		assert.are.equal("warrior-protection", Follow.build.spec)
-		assert.are.equal("warrior-protection", require("Context").currentSpec(Data))
-		assert.are.equal("warrior-protection", require("Context").bisSpec(Data, require("Context").currentSpec(Data)))
-		switchTo(Options, 1)
-		assert.are.equal("warrior-fury", Follow.build.spec)
-	end)
-
-	it("keeps a saved build with its own spec group", function()
-		local Codec = require("Codec")
-		local fury = Data.defaultBuilds["warrior-fury"].raid
-		local points = {}
-		for index, triple in ipairs(fury.order) do
-			points[index] = { tab = triple[1], tier = triple[2], column = triple[3] }
-		end
-		local code = Codec.encodeFSB1({ dataBuild = Data.build, classSlug = "warrior", order = points })
-		local Options = login(groups(1), { active = "raid", slots = { raid = { code = code, name = "My fury" } } })
-		local Follow = require("Follow")
-		assert.are.equal("My fury", Follow.build.name)
-		switchTo(Options, 2)
-		assert.are.equal("warrior-protection", Follow.build.spec)
-		assert.is_true(Follow.build.default)
-		switchTo(Options, 1)
-		assert.are.equal("My fury", Follow.build.name)
-	end)
-
-	it("remembers a spec the player picked for the group it was picked in", function()
-		local Options = login(groups(1))
-		local Chip, Follow = require("Chip"), require("Follow")
-		switchTo(Options, 2)
-		Chip.choosePath("warrior-arms")
-		assert.are.equal("warrior-arms", Follow.build.spec)
-		switchTo(Options, 1)
-		assert.are.equal("warrior-fury", Follow.build.spec)
-		switchTo(Options, 2)
-		assert.are.equal("warrior-arms", Follow.build.spec)
-	end)
+	it("follows the new spec's own talents for the spec, weights and BiS, and the old one's on the way back",
+		function()
+			local Options = login(groups(1))
+			local Context, ItemTooltip = require("Context"), require("ItemTooltip")
+			assert.are.equal("warrior-fury", Context.currentSpec(Data))
+			assert.are.equal("warrior-fury", ItemTooltip.baseContext(Data).spec)
+			assert.are.equal(Data.weights["warrior-fury"], ItemTooltip.current.weights)
+			switchTo(Options, 2)
+			assert.are.equal("warrior-protection", Context.currentSpec(Data))
+			assert.are.equal("warrior-protection", Context.bisSpec(Data, Context.currentSpec(Data)))
+			assert.are.equal("warrior-protection", ItemTooltip.current.spec)
+			assert.are.equal(Data.weights["warrior-protection"], ItemTooltip.current.weights)
+			assert.are.equal("warrior-protection", ItemTooltip.baseContext(Data).bisSpec)
+			switchTo(Options, 1)
+			assert.are.equal("warrior-fury", Context.currentSpec(Data))
+			assert.are.equal("warrior-fury", ItemTooltip.current.spec)
+		end)
 
 	it("writes the export for the new spec", function()
 		local Options = login(groups(1))

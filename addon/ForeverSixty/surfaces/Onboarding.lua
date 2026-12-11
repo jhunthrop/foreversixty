@@ -1,11 +1,11 @@
 -- addon/ForeverSixty/surfaces/Onboarding.lua
 -- The first open (design/specs/2026-11-13-addon-hub.md 4.1, board hub-me-setup.png): the first login of a
 -- new tour version opens the Forever Sixty window on Me with Set up in place of Right now. Three numbered
--- steps, each an icon, the step and its object, and a link to the tab that owns it: Pick your spec (the
--- specs, Builds), Hover an item you wear (the item, Gear, with the client's own tooltip of it drawn under
--- the steps, TourExample), Get the companion app (the gold foreversixty.gg/app). A step done is ticked and
--- muted. Never in combat or inside an instance: then it waits for combat to end or for the zone to change.
--- /fs tour brings it back. It replaces the 640 tour window and its explanatory pages.
+-- steps, each an icon, the step and its object, and a link to the tab that owns it: Spend your talent points
+-- (the specs; the talents decide the spec), Hover an item you wear (the item, Gear, with the client's own
+-- tooltip of it drawn under the steps, TourExample), Get the companion app (the gold foreversixty.gg/app). A
+-- step done is ticked and muted. Never in combat or inside an instance: then it waits for combat to end or
+-- for the zone to change. /fs tour brings it back. It replaces the 640 tour window and its explanatory pages.
 --
 -- When it is due: this tour version not seen on the account (ForeverSixtyDB.tourSeen), so a first install,
 -- a reinstall that wiped SavedVariables, and one that kept an older version's stamp all see it (owner,
@@ -19,7 +19,7 @@ ns = type(ns) == "table" and ns or {}
 local L = ns.L or require("Locale")
 local Theme = ns.Theme or require("Theme")
 local Prefs = ns.Prefs or require("Prefs")
-local Follow = ns.Follow or require("Follow")
+local Context = ns.Context or require("Context")
 local Talents = ns.Talents or require("Talents")
 local Chip = ns.Chip or require("Chip")
 local Hub = ns.Hub or require("Hub")
@@ -129,14 +129,14 @@ end
 
 --- Set up (spec 4.1): { note, rows, example }. Each row { number, done, line, sub, link, icon, itemId,
 --- crest, tab }: `crest` the class token whose ringed crest stands for the step (the spec not picked yet),
---- `tab` the tab its gold link opens, `link` a gold address under the line. `input`: { build, buildName,
+--- `tab` the tab its gold link opens, `link` a gold address under the line. `input`: { spec, specName,
 --- specIcon, classToken, specs, example ({ itemId, name, slotId }), gearOpen, companion, hovered }. Pure.
 function Onboarding.steps(input)
-	local picked = type(input.build) == "table"
+	local picked = type(input.spec) == "string"
 	local example = input.example
 	local rows = {
-		{ done = picked, line = L.hubPickSpec, tab = "builds",
-			sub = picked and input.buildName or specNames(input.specs),
+		{ done = picked, line = L.hubPickSpec,
+			sub = picked and input.specName or specNames(input.specs),
 			icon = picked and input.specIcon or nil, crest = not picked and input.classToken or nil },
 		{ done = input.hovered == true, line = L.meStepHover, tab = input.gearOpen and "gear" or nil,
 			sub = example ~= nil and example.name ~= nil and string.format(L.meStepBelow, example.name) or nil,
@@ -159,14 +159,14 @@ end
 --- Set up's inputs from the live modules and the client.
 function Onboarding.inputs(data)
 	data = data or MeFrame.data or ns.Data
-	local build = Follow.build
 	local classSlug = Talents.playerClassSlug()
+	local spec = Context.currentSpec(data, classSlug)
 	return {
-		build = build,
-		buildName = type(build) == "table" and build.name or nil,
-		specIcon = build ~= nil and Theme.specIcon(data, Follow.buildSpec(data, build)) or nil,
+		spec = spec,
+		specName = spec ~= nil and Context.specName(spec) or nil,
+		specIcon = spec ~= nil and Theme.specIcon(data, spec) or nil,
 		classToken = Chip.classToken(),
-		specs = Chip.pathSpecs(data, classSlug, nil, Chip.level()),
+		specs = Chip.pathSpecs(data, classSlug),
 		example = TourExample.read(data),
 		gearOpen = Hub.reason("gear") == nil,
 		companion = MeTab.hasCompanion(),

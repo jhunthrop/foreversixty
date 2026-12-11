@@ -23,12 +23,12 @@ ForeverSixtyInbox = {
 		{ type = "last_raid", character = "/Classic Beta PvP/Bow Jackzon", report_id = "r_l53", date = "2026-10-12",
 			bosses = {
 				{ name = "Lucifron", percentile = 71, biggest_loss = "downtime", loss_seconds = 18, deaths = 0,
-					consumables_missed = {}, adherence = 0.82 },
+					consumables_missed = {} },
 				{ name = "Magmadar", percentile = 38, biggest_loss = "standing in fire", loss_seconds = 12, deaths = 1,
-					consumables_missed = { "flask" }, adherence = 0.74 },
-				{ name = "Gehennas", percentile = 92, deaths = 0, consumables_missed = {}, adherence = 0.9 },
+					consumables_missed = { "flask" } },
+				{ name = "Gehennas", percentile = 92, deaths = 0, consumables_missed = {} },
 				{ name = "Garr", percentile = 55, biggest_loss = "dead early", loss_seconds = 30, deaths = 1,
-					consumables_missed = {}, adherence = 0.68 },
+					consumables_missed = {} },
 			} },
 		{ type = "loot_values", character = "/Classic Beta PvP/Bow Jackzon", raid = "Molten Core",
 			items = {
