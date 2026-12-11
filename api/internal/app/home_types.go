@@ -6,25 +6,16 @@ import "time"
 const (
 	StateOK      = "ok"
 	StateNoGear  = "no_gear"
-	StateUnder20 = "under_20"
+	StateBelow60 = "below_60"
 	StateNoSpec  = "no_spec"
 	StateNoList  = "no_list"
-)
-
-// The talents status (web/src/lib/home/talent-delta.ts's band compare).
-const (
-	TalentsOptimized = "optimized"
-	TalentsDiffer    = "differs"
-	TalentsNoExport  = "no_export"
-	TalentsNoBuild   = "no_build"
 )
 
 // WornNotInData is a worn item's label when the build's item data lacks it.
 const WornNotInData = "Not in our item data yet"
 
-// Home is GET /v1/characters/{region}/{ruleset}/{name}/home: the character's upgrades for its
-// level range, what is already best in slot, its talents against the band's build and when
-// it last synced. Every array is present, never null.
+// Home is GET /v1/characters/{region}/{ruleset}/{name}/home: the character's raid upgrades at
+// level 60, what is already best in slot and when it last synced. Every array is present, never null.
 type Home struct {
 	// Character is the character key.
 	Character string `json:"character"`
@@ -32,8 +23,8 @@ type Home struct {
 	// Spec is the spec the band is for (the site's key, "hunter-beast-mastery"); null when
 	// the character has no spec the data knows.
 	Spec *string `json:"spec"`
-	// Band is the level band, BandLabel its words ("20 to 29", "60") and Preset what it was
-	// ranked under ("raid", "bare"); all null when no band applies.
+	// Band is the level band, BandLabel its words ("60") and Preset what it was ranked under
+	// ("raid"); all null below level 60 or when no band applies.
 	Band      *int    `json:"band"`
 	BandLabel *string `json:"band_label"`
 	Preset    *string `json:"preset"`
@@ -57,7 +48,6 @@ type Home struct {
 	SyncedFrom  *string    `json:"synced_from"`
 	Upgrades    []Upgrade  `json:"upgrades"`
 	AlreadyBest []Best     `json:"already_best"`
-	Talents     Talents    `json:"talents"`
 }
 
 // Item is an item as the build's table knows it; Name, Quality, Icon and ItemLevel are null
@@ -107,13 +97,4 @@ type Best struct {
 	Slot      string `json:"slot"`
 	SlotLabel string `json:"slot_label"`
 	Item      Item   `json:"item"`
-}
-
-// Talents is the worn talents against the band's build: PointsDiffer of the band's
-// BandPoints points are unmatched (Σ max(band − worn, 0)). Both null unless State is
-// optimized or differs.
-type Talents struct {
-	State        string `json:"state"`
-	PointsDiffer *int   `json:"points_differ"`
-	BandPoints   *int   `json:"band_points"`
 }

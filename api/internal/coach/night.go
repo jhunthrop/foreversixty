@@ -123,7 +123,6 @@ var stemRules = []stemRule{
 	{CodePreparation, TitleRaidBuffs, StemRaidBuffs},
 	{CodePreparation, TitleRaidBuff, StemRaidBuffs},
 	{CodeDeath, "", StemDeath},
-	{CodeAdherence, "", StemAdherence},
 }
 
 // titleField is one {Field} of a title template.

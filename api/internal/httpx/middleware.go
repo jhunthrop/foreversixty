@@ -288,8 +288,8 @@ func RateLimitByCredential(ipPerMinute, devicePerMinute, deadPerMinute, trustedH
 
 // RateLimitPer rate-limits each client IP to n requests per window, with a
 // burst of n: a fresh IP may spend the whole allowance at once, and the
-// bucket then refills at n per window. Used with an hour-long window for
-// POST /v1/builds, which the contract caps at 20 saves per IP per hour.
+// bucket then refills at n per window, e.g. an hour-long window for
+// POST /v1/me/exports.
 // Now is the limiter's clock. Tests replace it with a frozen time so a bucket
 // spent in one loop cannot refill between the last allowed request and the
 // first refused one on a slow runner.

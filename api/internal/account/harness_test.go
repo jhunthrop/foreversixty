@@ -31,7 +31,7 @@ func testPool(t *testing.T) *pgxpool.Pool {
 	t.Cleanup(pool.Close)
 	if _, err := pool.Exec(context.Background(),
 		`truncate users, guilds, reports, fight_metrics, rating_scores, characters, sims, activity_events,
-		 builds, login_tokens, uploads cascade`); err != nil {
+		 login_tokens, uploads cascade`); err != nil {
 		t.Fatal(err)
 	}
 	if err := db.EnsureMetricsPartition(context.Background(), pool, foughtAt); err != nil {

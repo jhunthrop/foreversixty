@@ -2,8 +2,7 @@
 //
 // GET /v1/guilds/{id}/items/{item}/needs: who in the guild needs an item and who has it, for
 // the apps' item sheet (spec 2026-11-08-app-flows F5). A verified character needs it when the
-// BiS band of its spec at its own level band (upgrades.LevelBand, the raid preset at 60, as the
-// site's BiS page reads) names the item as a slot's pick or a listed alternative and it does
+// level 60 raid BiS of its spec (upgrades.RaidBand; a member below 60 needs nothing) names the item as a slot's pick or a listed alternative and it does
 // not wear it; it has it when it wears it. Gear is known only at gear consent (the roster's
 // rule): a character with no gear on file is neither, only counted in unknown_gear.
 package guilds
@@ -122,17 +121,17 @@ func wears(row RosterRow, itemID int) bool {
 	return false
 }
 
-// needOf is row's need for itemID: its band at its level names the item in some slot.
+// needOf is row's need for itemID: at level 60, its raid band names the item in some slot.
 func (s *Store) needOf(row RosterRow, itemID int) (ItemNeed, bool) {
 	level, ok := rosterLevel(row)
 	if !ok {
 		return ItemNeed{}, false
 	}
-	band, ok := upgrades.LevelBand(&level)
+	band, ok := upgrades.RaidBand(&level)
 	if !ok {
 		return ItemNeed{}, false
 	}
-	b, ok := s.loadBandAt(row.className, row.specStr, row.faction, band)
+	b, ok := s.loadBandFor(row.className, row.specStr, row.faction)
 	if !ok {
 		return ItemNeed{}, false
 	}

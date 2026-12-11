@@ -58,9 +58,6 @@ func TestTheHomeAnswer(t *testing.T) {
 	if h.SyncedAt == nil || !h.SyncedAt.Equal(homeSynced) || deref(h.SyncedFrom) != "addon" {
 		t.Fatalf("synced %v from %v", h.SyncedAt, h.SyncedFrom)
 	}
-	if h.Talents.State != TalentsDiffer || *h.Talents.PointsDiffer != 1 || *h.Talents.BandPoints != 51 {
-		t.Fatalf("talents = %+v", h.Talents)
-	}
 	var best []string
 	for _, b := range h.AlreadyBest {
 		best = append(best, b.Slot)
@@ -99,22 +96,47 @@ func TestTheRowsCarryTheItemFacts(t *testing.T) {
 	}
 }
 
+// Raid first (ruling 6): below level 60 the home has no upgrades, no band and no talents block.
+func TestHomeBelow60HasNoUpgradesOrTalents(t *testing.T) {
+	w := newHomeWorld(t)
+	card := w.chars.cards["velaren"]
+	card.Character.Level = ptr(45)
+	w.chars.cards["velaren"] = card
+	h := w.home(t, "velaren")
+	if h.State != StateBelow60 || len(h.Upgrades) != 0 || len(h.AlreadyBest) != 0 || h.TotalGain != nil || h.Band != nil {
+		t.Fatalf("level 45 home = %+v", h)
+	}
+	body, err := json.Marshal(h)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var wire map[string]json.RawMessage
+	if err := json.Unmarshal(body, &wire); err != nil {
+		t.Fatal(err)
+	}
+	if _, ok := wire["talents"]; ok {
+		t.Fatalf("the home still carries a talents block: %s", wire["talents"])
+	}
+	if string(wire["state"]) != `"below_60"` {
+		t.Fatalf("state = %s, want below_60", wire["state"])
+	}
+}
+
 func TestTheHomeStates(t *testing.T) {
 	for name, tc := range map[string]struct {
-		edit    func(*homeWorld, *rankings.Character)
-		state   string
-		talents string
+		edit  func(*homeWorld, *rankings.Character)
+		state string
 	}{
-		"no gear":   {func(_ *homeWorld, c *rankings.Character) { c.Gear = []rankings.GearSlot{} }, StateNoGear, TalentsDiffer},
-		"under 20":  {func(_ *homeWorld, c *rankings.Character) { c.Character.Level = ptr(19) }, StateUnder20, TalentsNoBuild},
-		"no spec":   {func(_ *homeWorld, c *rankings.Character) { c.GearSpec = nil }, StateNoSpec, TalentsNoBuild},
-		"no list":   {func(_ *homeWorld, c *rankings.Character) { c.GearSpec = ptr("warrior-fury") }, StateNoList, TalentsNoBuild},
-		"no export": {func(w *homeWorld, _ *rankings.Character) { delete(w.exports.rows, homeKey) }, StateOK, TalentsNoExport},
+		"no gear":   {func(_ *homeWorld, c *rankings.Character) { c.Gear = []rankings.GearSlot{} }, StateNoGear},
+		"below 60":  {func(_ *homeWorld, c *rankings.Character) { c.Character.Level = ptr(59) }, StateBelow60},
+		"no spec":   {func(_ *homeWorld, c *rankings.Character) { c.GearSpec = nil }, StateNoSpec},
+		"no list":   {func(_ *homeWorld, c *rankings.Character) { c.GearSpec = ptr("warrior-fury") }, StateNoList},
+		"no export": {func(w *homeWorld, _ *rankings.Character) { delete(w.exports.rows, homeKey) }, StateOK},
 		"every slot matches": {func(w *homeWorld, c *rankings.Character) {
 			*c = velaren(map[string]int{"head": 226887, "neck": 19491, "shoulder": 272105, "back": 13340, "chest": 252483,
 				"wrist": 226885, "hands": 272099, "waist": 20216, "legs": 237819, "feet": 226881, "finger1": 234202,
 				"finger2": 272408, "trinket1": 249469, "trinket2": 249470, "main_hand": 250619, "ranged": 279273})
-		}, StateOK, TalentsDiffer},
+		}, StateOK},
 	} {
 		t.Run(name, func(t *testing.T) {
 			w := newHomeWorld(t)
@@ -122,8 +144,8 @@ func TestTheHomeStates(t *testing.T) {
 			tc.edit(w, &card)
 			w.chars.cards["velaren"] = card
 			h := w.home(t, "velaren")
-			if h.State != tc.state || h.Talents.State != tc.talents {
-				t.Fatalf("state %q talents %q", h.State, h.Talents.State)
+			if h.State != tc.state {
+				t.Fatalf("state %q, want %q", h.State, tc.state)
 			}
 			if h.State != StateOK && (len(h.Upgrades) != 0 || len(h.AlreadyBest) != 0 || h.TotalGain != nil) {
 				t.Fatalf("a state with no answer listed rows: %+v", h)

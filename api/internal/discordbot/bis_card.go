@@ -6,7 +6,6 @@ import (
 	"strings"
 
 	"github.com/jhunthrop/foreversixty/api/internal/notify"
-	"github.com/jhunthrop/foreversixty/api/internal/upgrades"
 	"github.com/jhunthrop/foreversixty/sim/specs"
 )
 
@@ -79,11 +78,7 @@ func (s *Service) mainPicks(ctx context.Context, guildID int64, viewer *int64) (
 	if err != nil || !ok {
 		return nil, err
 	}
-	rng := phaseRaid
-	if band, known := upgrades.LevelBand(main.level); known {
-		rng = phaseOfBand(band)
-	}
-	return &bisMain{Name: main.name, Picks: bisPicks{Class: main.spec.ClassSlug, Spec: main.spec.SpecSlug, Range: rng}}, nil
+	return &bisMain{Name: main.name, Picks: bisPicks{Class: main.spec.ClassSlug, Spec: main.spec.SpecSlug, Range: phaseRaid}}, nil
 }
 
 // bisCard is everything the /bis card draws.

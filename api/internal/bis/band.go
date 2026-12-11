@@ -67,10 +67,6 @@ type Band struct {
 	Preset string
 	// Role is the band's role ("tank", "healer"; "" for a damage band).
 	Role string
-	// Talents is the band's talent build, the three trees' per-talent rank digits joined
-	// with "-", and TalentPoints its point total.
-	Talents      string
-	TalentPoints int
 	// Weights is the band's stat-weight list, the weights its Score is summed under.
 	Weights []Weight
 	Slots   []Slot
@@ -114,8 +110,6 @@ type bisBand struct {
 	Faction              string   `json:"faction"`
 	Preset               string   `json:"preset"`
 	Role                 string   `json:"role"`
-	Talents              string   `json:"talents"`
-	TalentPoints         int      `json:"talent_points"`
 	Weights              []Weight `json:"weights"`
 	Slots                []Slot   `json:"slots"`
 	ScoreUnit            string   `json:"score_unit"`
@@ -130,7 +124,7 @@ func (f bisFile) stamped(b Band) Band {
 
 // band is the entry as the loaders return it.
 func (b bisBand) band() Band {
-	return Band{Band: b.Band, Preset: b.preset(), Role: b.Role, Talents: b.Talents, TalentPoints: b.TalentPoints,
+	return Band{Band: b.Band, Preset: b.preset(), Role: b.Role,
 		Weights: b.Weights, Slots: b.Slots, ScoreUnit: b.ScoreUnit, ReferenceDpsPerPoint: b.ReferenceDpsPerPoint}
 }
 

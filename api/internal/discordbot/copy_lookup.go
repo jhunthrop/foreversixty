@@ -58,11 +58,12 @@ var panelCopy = struct {
 	UpgradesByLevel, LevelGain, LevelGainOne, LevelEmpty, LevelOnList string
 	// AllUpgrades labels the character page link when the panel shows only some of them.
 	AllUpgrades, UpgradesNone           string
+	UpgradesBelow60                     string
 	TileAlt, TileAltNoQuality, CrestAlt string
 	// SheetRange is the /bis sheet's range under its level: the Phase 1 raid, level 60 bare,
 	// and the levels of a lower band.
-	SheetRangeRaid, SheetRangeBare, SheetRangeLevels string
-	SheetUpdated, SheetCharFooter                    string
+	SheetRangeRaid, SheetRangePreRaid string
+	SheetUpdated, SheetCharFooter     string
 }{
 	BisHeadTitle:      copygen.DiscordPanelBisHeadTitle,
 	BisHeadLine:       copygen.DiscordPanelBisHeadLine,
@@ -88,21 +89,18 @@ var panelCopy = struct {
 	LevelOnList:       copygen.DiscordPanelLevelOnList,
 	AllUpgrades:       copygen.DiscordPanelAllUpgrades,
 	UpgradesNone:      copygen.DiscordPanelUpgradesNone,
+	UpgradesBelow60:   copygen.DiscordPanelUpgradesBelow60,
 	TileAlt:           copygen.DiscordPanelTileAlt,
 	TileAltNoQuality:  copygen.DiscordPanelTileAltNoQuality,
 	CrestAlt:          copygen.DiscordPanelCrestAlt,
 	SheetRangeRaid:    copygen.ItemPagePresetRaid,
-	SheetRangeBare:    copygen.DiscordPanelSheetRangeBare,
-	SheetRangeLevels:  copygen.DiscordPanelSheetRangeLevels,
+	SheetRangePreRaid: copygen.DiscordPanelSheetRangePreRaid,
 	SheetUpdated:      copygen.DiscordPanelSheetUpdated,
 	SheetCharFooter:   copygen.DiscordPanelSheetCharFooter,
 }
 
 // bandLabels are /bis's band labels by phase choice value (spec §6.2).
-var bandLabels = map[string]string{
-	"20": copygen.DiscordBandLabelsK20, "30": copygen.DiscordBandLabelsK30, "40": copygen.DiscordBandLabelsK40, "50": copygen.DiscordBandLabelsK50,
-	"60": copygen.DiscordBandLabelsK60, "p1": copygen.DiscordBandLabelsP1,
-}
+var bandLabels = map[string]string{phaseRaid: copygen.DiscordBandLabelsP1, phasePreRaid: copygen.DiscordBandLabelsPreRaid}
 
 // pointsWord is a gain in Forever Score points, the character page's own "+18.4 points".
 const pointsWord = copygen.DiscordLookupPointsWord

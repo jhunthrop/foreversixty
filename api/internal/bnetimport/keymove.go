@@ -14,7 +14,6 @@ import (
 var characterKeyColumns = []struct{ table, column string }{
 	{"activity_events", "character_key"},
 	{"addon_exports", "character_key"},
-	{"addon_inbox", "character_key"},
 	{"character_sims", "character_key"},
 	{"coach_packs", "player_key"},
 	{"coach_profiles", "player_key"},

@@ -37,7 +37,6 @@ import (
 const InboxFormat = 2
 
 const (
-	messageBuild      = "build"
 	messageUpgrade    = "upgrade"
 	messageWeights    = "weights"
 	messageSimResult  = "sim_result"
@@ -49,12 +48,10 @@ const (
 
 // InboxResponse is the body GET /v1/addon/inbox answers with (contract 3; the
 // fixture docs/contracts/fixtures/inbox-v2.json): the format, when the API
-// built it, the queued builds as they have always been listed (kept for one
-// release beside the build messages that repeat them), and every message.
+// built it, and every message.
 type InboxResponse struct {
 	Format      int            `json:"format"`
 	GeneratedAt string         `json:"generated_at"`
-	Builds      []InboxEntry   `json:"builds"`
 	Messages    []MessageEntry `json:"messages"`
 }
 
@@ -77,10 +74,6 @@ type WeightEntry struct {
 type MessageEntry struct {
 	Type      string `json:"type"`
 	Character string `json:"character,omitempty"`
-
-	// messageBuild
-	Name string `json:"name,omitempty"`
-	Code string `json:"code,omitempty"`
 
 	// messageUpgrade
 	Slot     string  `json:"slot,omitempty"`
@@ -205,9 +198,7 @@ type SimSlot struct {
 
 // LastRaidBoss is one rated boss fight inside a last_raid message: the card's
 // overall as the percentile, and the facts the rater stored with it
-// (api/internal/rating/last_raid.go). Adherence is the rotation adherence the rater
-// stored (api/internal/rating/adherence.go), absent when it could not be worked out and
-// for a fight rated before migration 0037.
+// (api/internal/rating/last_raid.go).
 type LastRaidBoss struct {
 	Name              string   `json:"name"`
 	Percentile        int      `json:"percentile"`
@@ -215,7 +206,6 @@ type LastRaidBoss struct {
 	LossSeconds       int      `json:"loss_seconds"`
 	Deaths            int      `json:"deaths"`
 	ConsumablesMissed []string `json:"consumables_missed"`
-	Adherence         *float64 `json:"adherence,omitempty"`
 }
 
 // LootItemValue is one item's worth inside a loot_values message.
@@ -464,8 +454,7 @@ func (s *Service) guildMessages(ctx context.Context, byNameSlug map[string]strin
 }
 
 // messages builds every typed inbox message this user's account is
-// entitled to beyond the build messages the inbox makes from its queued
-// builds (buildMessages): guild state per character; one upgrade message from the
+// entitled to: guild state per character; one upgrade message from the
 // account's saved sims; one weights message per character (its newest finished in-game
 // run, else the account's website run when that names it); and per character its
 // newest finished in-game sim, its last raid, that raid's loot priced for
@@ -535,19 +524,6 @@ func sortedExportKeys(exports map[string]Export) []string {
 }
 
 // ---------------------------------------------------------------- inbox v2 builders --
-
-// buildMessages is one "build" message per queued build the companion can write: the same
-// character, name and code as its builds entry (contract 3 keeps both for one release).
-func buildMessages(entries []InboxEntry) []MessageEntry {
-	var out []MessageEntry
-	for _, e := range entries {
-		if e.Code == "" {
-			continue
-		}
-		out = append(out, MessageEntry{Type: messageBuild, Character: e.Character, Name: e.Name, Code: e.Code})
-	}
-	return out
-}
 
 // simResultMessages is one "sim_result" per character with a finished in-game sim
 // request: the newest one's spec, DPS, error and time.
@@ -649,7 +625,7 @@ func (s *Service) lastRaidMessages(ctx context.Context, keys []string, now time.
 		}
 		m.Bosses = append(m.Bosses, LastRaidBoss{
 			Name: f.Boss, Percentile: int(math.Round(f.Overall)), BiggestLoss: f.BiggestLoss,
-			LossSeconds: f.LossSeconds, Deaths: f.Deaths, ConsumablesMissed: missed, Adherence: f.Adherence,
+			LossSeconds: f.LossSeconds, Deaths: f.Deaths, ConsumablesMissed: missed,
 		})
 	}
 	// A raid whose fights no log or fight row ever named has no boss to show.

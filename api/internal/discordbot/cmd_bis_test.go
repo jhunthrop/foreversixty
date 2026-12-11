@@ -8,6 +8,7 @@ import (
 	"github.com/jhunthrop/foreversixty/api/internal/guilds"
 	"github.com/jhunthrop/foreversixty/api/internal/notify"
 	"github.com/jhunthrop/foreversixty/api/internal/rankings"
+	"github.com/jhunthrop/foreversixty/sim/specs"
 )
 
 // furyBands is a Fury Warrior file: a bare and a raid band at 60 for the Alliance, the raid
@@ -40,7 +41,7 @@ func newBisWorld(t *testing.T) *lookupWorld {
 }
 
 func TestBisWithAndWithoutSlot(t *testing.T) {
-	page := pressPublic + "/bis/warrior/fury?faction=alliance&preset=raid#band-alliance-60"
+	page := pressPublic + "/bis/warrior/fury"
 	t.Run("one slot", func(t *testing.T) {
 		w := newBisWorld(t)
 		m := w.command(t, pressDiscord, "bis", map[string]string{"class": "warrior", "spec": "fury", "slot": "head", "phase": "p1"}).Message
@@ -122,11 +123,11 @@ func TestBisWithAndWithoutSlot(t *testing.T) {
 		if got := textsOf(m)[0]; got != "### Head · Fury Warrior\nBest in slot · level 60 Phase 1 raid · Alliance" {
 			t.Fatalf("head = %q", got)
 		}
-		bare := w.command(t, pressDiscord, "bis", map[string]string{"spec": "fury", "slot": "head", "phase": "60"}).Message
-		texts := textsOf(bare)
-		if texts[0] != "### Head · Fury Warrior\nBest in slot · level 60 · Alliance" || !strings.HasPrefix(texts[1], "**Pick head**") ||
-			!strings.Contains(bare.Components[0][len(bare.Components[0])-1].URL, "preset=bare") {
-			t.Fatalf("bare = %q", texts)
+		pre := w.command(t, pressDiscord, "bis", map[string]string{"spec": "fury", "slot": "head", "phase": phasePreRaid}).Message
+		texts := textsOf(pre)
+		if texts[0] != "### Head · Fury Warrior\nBest in slot · level 60 pre-raid · Alliance" || !strings.HasPrefix(texts[1], "**Pick head**") ||
+			!strings.HasSuffix(pre.Components[0][len(pre.Components[0])-1].URL, "/bis/warrior/fury/pre-raid") {
+			t.Fatalf("pre-raid = %q", texts)
 		}
 	})
 }
@@ -163,5 +164,32 @@ func assertDistinctEmbedURLs(t *testing.T, embeds []notify.Embed) {
 			t.Fatalf("embed URL %q is empty or repeated among %d embeds", e.URL, len(embeds))
 		}
 		seen[e.URL] = true
+	}
+}
+
+// The /bis link is the spec's canonical page, with no faction, preset or band in it; the
+// pre-raid phase links its /pre-raid page.
+func TestBisPageURLIsCanonical(t *testing.T) {
+	s := &Service{d: Deps{PublicBaseURL: "https://example.test"}}
+	sp := specs.Spec{ClassSlug: "warrior", SpecSlug: "fury"}
+	if got := s.bisPageURL(sp, phaseRaid); got != "https://example.test/bis/warrior/fury" {
+		t.Errorf("raid = %q", got)
+	}
+	if got := s.bisPageURL(sp, phasePreRaid); got != "https://example.test/bis/warrior/fury/pre-raid" {
+		t.Errorf("pre-raid = %q", got)
+	}
+}
+
+// The phase choices are the raid and pre-raid lists only: no level band is offered.
+func TestPhaseChoicesHaveNoLevels(t *testing.T) {
+	var got []string
+	for _, c := range phaseChoices {
+		got = append(got, c.Value)
+		if strings.Contains(strings.ToLower(c.Name), "level") {
+			t.Errorf("choice %q names a level", c.Name)
+		}
+	}
+	if strings.Join(got, ",") != phaseRaid+","+phasePreRaid {
+		t.Errorf("phase choices = %v", got)
 	}
 }

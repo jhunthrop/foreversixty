@@ -105,7 +105,7 @@ func TestStoreRecordsAnArrivalOnceForANewAccountOnly(t *testing.T) {
 func TestStoreCreatesALinkOnce(t *testing.T) {
 	s := testStore(t)
 	ctx := context.Background()
-	link, err := s.Create(ctx, Link{Slug: "test-new", Target: "/guides", Label: "New"})
+	link, err := s.Create(ctx, Link{Slug: "test-new", Target: "/bis", Label: "New"})
 	if err != nil || link.Slug != "test-new" || link.CreatedAt.IsZero() {
 		t.Fatalf("Create = %+v, %v", link, err)
 	}

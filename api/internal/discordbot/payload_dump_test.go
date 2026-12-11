@@ -125,7 +125,7 @@ func dumpBisFrames(d frameDumper) {
 	// The board's changed card is the main's Beast Mastery card with Marksmanship at level 50.
 	press(pressDiscord, "gbis:1:s:hunter:beast-mastery:p1:", "marksmanship")
 	d.message("bis-card-main-changed", "linked, a pick changed",
-		press(pressDiscord, "gbis:1:r:hunter:marksmanship:p1:", "50"))
+		press(pressDiscord, "gbis:1:r:hunter:marksmanship:p1:", "pre"))
 	d.reply("bis-card-stale", "a press on a card of an older shape", w.card(t, stranger, "gbis:2:c:::p1:", "hunter"))
 	d.message("bis-result", "Show BiS: the card becomes the typed answer",
 		press(pressDiscord, "gbis:1:go:hunter:beast-mastery:p1:"))

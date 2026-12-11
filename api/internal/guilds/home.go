@@ -223,16 +223,15 @@ type RosterRow struct {
 // AddonMemberView is one roster row's member line from the guild's newest roster
 // snapshot (guild_roster_snapshots, written by POST /v1/addon/exports' outbox, contract 4 of
 // docs/contracts/addon-v2.md): what a guildmate's addon saw of this character on its guild
-// tab. Level, Spec (a slug), GearGap and Build are as the member's addon announced them, and
-// all four are null unless the row's member gave gear consent (the home withholds spec and
-// gear for a roster-consent member, and the addon's copy follows);
-// Build is null when it announced none. SeenAt is the sender's local "YYYY-MM-DD HH:MM" as
-// stored; SnapshotAt is when the site received the snapshot, RFC 3339 UTC.
+// tab. Level, Spec (a slug) and GearGap are as the member's addon announced them, and all
+// three are null unless the row's member gave gear consent (the home withholds spec and gear
+// for a roster-consent member, and the addon's copy follows). SeenAt is the sender's local
+// "YYYY-MM-DD HH:MM" as stored; SnapshotAt is when the site received the snapshot, RFC 3339
+// UTC.
 type AddonMemberView struct {
 	Level      *int      `json:"level"`
 	Spec       *string   `json:"spec"`
 	GearGap    *int      `json:"gear_gap"`
-	Build      *string   `json:"build"`
 	SeenAt     string    `json:"seen_at"`
 	SnapshotAt time.Time `json:"snapshot_at"`
 }
@@ -614,7 +613,6 @@ type snapshotMember struct {
 	Level   int    `json:"level"`
 	Spec    string `json:"spec"`
 	GearGap int    `json:"gear_gap"`
-	Build   string `json:"build"`
 	SeenAt  string `json:"seen_at"`
 	Class   string `json:"class"`
 }
@@ -663,10 +661,6 @@ func (s *Store) homeAddonSnapshot(ctx context.Context, guildID int64, roster []R
 				roster[i].Level = &level
 			}
 			line.GearGap = s.rosterGearGap(roster[i])
-			if m.Build != "" {
-				build := m.Build
-				line.Build = &build
-			}
 		}
 		roster[i].Addon = line
 	}

@@ -52,13 +52,13 @@ type scoredBand struct {
 	metric float64
 }
 
-// tierBandFor is the entry a band's grade reads: the bare list below 60, the raid list at
-// 60 (the tier list's own), else the bare one.
-func tierBandFor(f bisFile, band int, faction string) (bisBand, bool) {
+// tierBandFor is the level 60 entry a grade reads for the faction: the raid list (the tier
+// list's own), else the bare one.
+func tierBandFor(f bisFile, faction string) (bisBand, bool) {
 	var bare, raid *bisBand
 	for i := range f.Bands {
 		b := &f.Bands[i]
-		if b.Band != band || b.Faction != faction {
+		if b.Band != topBand || b.Faction != faction {
 			continue
 		}
 		if b.preset() == barePreset {
@@ -67,7 +67,7 @@ func tierBandFor(f bisFile, band int, faction string) (bisBand, bool) {
 			raid = b
 		}
 	}
-	if band >= topBand && raid != nil {
+	if raid != nil {
 		return *raid, true
 	}
 	if bare != nil {
@@ -88,24 +88,23 @@ func metricOf(b bisBand) (float64, bool) {
 	return b.SetDPS, b.SetDPS > 0
 }
 
-// gradeRows ranks every spec within each band, faction and role.
+// gradeRows ranks every spec within each faction and role at level 60, the only band graded
+// (raid first).
 func gradeRows(files []bisFile) []gradeRow {
 	groups := map[groupKey][]scoredBand{}
 	var keys []groupKey
 	for _, f := range files {
-		for band := firstBand; band <= topBand; band += bandWidth {
-			for _, faction := range []string{"alliance", "horde"} {
-				b, ok := tierBandFor(f, band, faction)
-				m, measured := metricOf(b)
-				if !ok || !measured {
-					continue
-				}
-				k := groupKey{band, faction, b.role()}
-				if _, seen := groups[k]; !seen {
-					keys = append(keys, k)
-				}
-				groups[k] = append(groups[k], scoredBand{spec: f.Spec, metric: m})
+		for _, faction := range []string{"alliance", "horde"} {
+			b, ok := tierBandFor(f, faction)
+			m, measured := metricOf(b)
+			if !ok || !measured {
+				continue
 			}
+			k := groupKey{topBand, faction, b.role()}
+			if _, seen := groups[k]; !seen {
+				keys = append(keys, k)
+			}
+			groups[k] = append(groups[k], scoredBand{spec: f.Spec, metric: m})
 		}
 	}
 	var out []gradeRow

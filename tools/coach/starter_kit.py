@@ -70,7 +70,7 @@ DRILL_LINES: dict[str, dict[str, str]] = {
 
 ROLE_LABEL = {"dps": "damage dealer", "healer": "healer", "tank": "tank"}
 HEALER_CODES = ("core_casts", "uptime", "resource", "ranks", "preparation", "death")
-ALL_CODES = ("core_casts", "uptime", "idle", "resource", "ranks", "preparation", "death", "adherence")
+ALL_CODES = ("core_casts", "uptime", "idle", "resource", "ranks", "preparation", "death")
 ROLE_CODES = {"dps": ALL_CODES, "tank": ALL_CODES, "healer": HEALER_CODES}
 
 # Each spec's main resource; the resource drill names its bar.
@@ -128,7 +128,6 @@ FINDING_TITLES = {
     "ranks": "Ranks",
     "preparation": "Pull preparation",
     "death": "Death review",
-    "adherence": "Rotation adherence",
 }
 HEALER_FINDING_TITLES = {"resource": "Mana"}
 
@@ -139,7 +138,6 @@ MISTAKES = {
     "resource": "the main resource bar left to cap or to run dry.",
     "ranks": "a spell at an older rank than your level calls for, because the trainer visit was skipped.",
     "death": "dying, which ends your contribution for the rest of the pull.",
-    "adherence": "buttons outside the priority list taking globals the list would have used.",
 }
 HEALER_MISTAKES = {
     "core_casts": "a mana or efficiency cooldown left unused through a long fight when its line says to press it.",
@@ -177,14 +175,12 @@ DRILLS = {
         "uptime": "Put the timers of your buffs and debuffs where you can see them. Recast each when its line says, never earlier, and again the moment you are back up after a death or a phase change.",
         "idle": "On every move, keep the boss in range and press a button the moment you arrive. Practise on trash: the first press after a reposition comes before any walk to the side.",
         "death": "Before the pull, find the spot where the boss does not cleave or breathe. Keep a healing potion on a key you can reach without looking.",
-        "adherence": "On trash pulls, play only the buttons on the priority list for three minutes. Anything else on your bars waits.",
     },
     "tank": {
         "core_casts": "On trash pulls, press the first button of the priority list the moment it is ready. Fillers wait their turn.",
         "uptime": "Watch the debuffs on the boss and the buff on you. Refresh each where its line says, before it drops: a stacking debuff that falls off takes its stacks with it.",
         "idle": "When you move the boss, keep it in front of you and keep pressing buttons. Your first press after the move is a priority button, not a walk to the next spot.",
         "death": "Put your emergency cooldown on a key you can hit without looking, and press it on trash pulls the moment your health falls past half.",
-        "adherence": "On trash pulls, play only the buttons on the priority list for three minutes. Anything else on your bars waits.",
     },
     "healer": {
         "uptime": "Recast your self buff as part of the ready check, and again the moment you are back up after a death.",

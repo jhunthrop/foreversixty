@@ -208,60 +208,33 @@ func TestAReportStoredUnderTheOldTwoWordNameShowsTheSpacedName(t *testing.T) {
 	}
 }
 
-// The Check for builds now button: one inbox fetch, and the Addon row's second line has what it found.
-func TestCheckForBuildsNowFetchesOnceAndSaysWhatItFound(t *testing.T) {
+// The Check now button: one inbox fetch, and the snapshot says when it ran.
+func TestCheckNowPullsMessages(t *testing.T) {
 	h := newHarness(t)
-	if code, body := h.call(http.MethodPost, h.url("/api/builds/check"), nil); code != http.StatusBadRequest ||
+	if code, body := h.call(http.MethodPost, h.url("/api/check"), nil); code != http.StatusBadRequest ||
 		errorCode(body) != "not_paired" {
 		t.Fatalf("before pairing = %d %v", code, body)
 	}
 	h.pairAndPrime()
 	before := h.srv.InboxFetches()
-	if s := h.app.Snapshot(); s.BuildsChecked != nil {
-		t.Fatalf("checked before anyone pressed the button: %+v", s.BuildsChecked)
+	if s := h.app.Snapshot(); s.Checked != nil {
+		t.Fatalf("checked before anyone pressed the button: %+v", s.Checked)
 	}
 
-	h.srv.SetInbox(`{"format":2,"generated_at":"2026-12-09T20:00:00Z","builds":[` +
-		`{"id":"b1","name":"Beast Mastery build","character":"us/pvp/bow-jackzon","code":"FSB1:x"}],"messages":[]}`)
-	code, body := h.call(http.MethodPost, h.url("/api/builds/check"), nil)
+	h.srv.SetInbox(`{"format":2,"generated_at":"2026-12-09T20:00:00Z","messages":[` +
+		`{"type":"guild","character":"us/pvp/bow-jackzon","guild_name":"OLYMPUS XXVII"}]}`)
+	code, body := h.call(http.MethodPost, h.url("/api/check"), nil)
 	if code != http.StatusOK {
 		t.Fatalf("check = %d %v", code, body)
 	}
 	if n := h.srv.InboxFetches() - before; n != 1 {
 		t.Errorf("the button fetched %d times, want 1", n)
 	}
-	got := body["data"].(map[string]any)["builds_checked"].(map[string]any)
-	if got["new_builds"] != float64(1) || got["for"].([]any)[0] != "Bow Jackzon" {
-		t.Errorf("builds_checked = %v", got)
+	got, ok := body["data"].(map[string]any)["checked"].(map[string]any)
+	if !ok || got["at"] == nil {
+		t.Fatalf("checked = %v", body["data"].(map[string]any)["checked"])
 	}
-
-	// A second press with the same inbox finds nothing new.
-	_, body = h.call(http.MethodPost, h.url("/api/builds/check"), nil)
-	got = body["data"].(map[string]any)["builds_checked"].(map[string]any)
-	if got["new_builds"] != float64(0) {
-		t.Errorf("an unchanged inbox reported %v new", got["new_builds"])
-	}
-}
-
-// A build sent while the player is in game is named on the Addon row from the fetch that finds
-// it, in words that say to log out to the character screen and back in (a reload shows nothing).
-func TestTheAddonRowSaysABuildIsWaiting(t *testing.T) {
-	h := newHarness(t)
-	h.pairAndPrime()
-	if s := h.app.Snapshot(); s.BuildsWaiting != "" {
-		t.Fatalf("a build is waiting before one was sent: %q", s.BuildsWaiting)
-	}
-	h.srv.SetInbox(`{"format":2,"generated_at":"2026-12-09T20:00:00Z","builds":[` +
-		`{"id":"b1","name":"Beast Mastery build","character":"us/pvp/bow-jackzon","code":"FSB1:x"}],"messages":[]}`)
-	if code, body := h.call(http.MethodPost, h.url("/api/builds/check"), nil); code != http.StatusOK {
-		t.Fatalf("check = %d %v", code, body)
-	}
-	want := "A build is waiting for Bow Jackzon. Log out to the character screen and back in."
-	if got := h.app.Snapshot().BuildsWaiting; got != want {
-		t.Errorf("BuildsWaiting = %q, want %q", got, want)
-	}
-	if got := app.CopyBuildsWaiting(2, []string{"Bow Jackzon", "Booty"}); got !=
-		"2 builds are waiting for Bow Jackzon, Booty. Log out to the character screen and back in." {
-		t.Errorf("plural = %q", got)
+	if _, ok := got["new_builds"]; ok {
+		t.Errorf("checked still counts builds: %v", got)
 	}
 }

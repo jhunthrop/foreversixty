@@ -254,7 +254,7 @@ func TestCharacterPageCarriesWhoTheCharacterIs(t *testing.T) {
 			t.Fatalf("%s: status %d: %s", tc.describeLine, status, body)
 		}
 		got := c.Character
-		// The rater's adherence band reads the level through the same rule (CharacterLevels).
+		// CharacterLevels reads the level through the same rule.
 		key := "us/normal/" + tc.slug
 		if levels, err := CharacterLevels(context.Background(), x.pool, []string{key, "us/normal/cx66-nobody"}); err != nil {
 			t.Fatal(err)

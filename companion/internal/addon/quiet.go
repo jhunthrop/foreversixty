@@ -14,7 +14,7 @@ const (
 	// reload and reads nothing again until Enter World, so a few seconds
 	// of stillness mean the burst is over. The window is the logout, not
 	// a minute: the walk of 22 Oct pressed Enter World 25 s after /logout
-	// and must find the build.
+	// and must find the new inbox.
 	QuietFolder = 3 * time.Second
 	// QuietSaved is the same stillness asked of ForeverSixty.lua, the
 	// file the game writes at a reload or logout.
@@ -95,10 +95,9 @@ func (s *Sync) flush(now time.Time, paths []string) error {
 		}
 		deferred := now.Sub(w.since)
 		delete(s.pending, p)
-		s.lastBody[p] = s.body
 		if wrote {
 			args := []any{"component", "addon", "path", ip,
-				"builds", s.counts[0], "messages", s.counts[1]}
+				"messages", s.messageCount}
 			if deferred > 0 {
 				args = append(args, "deferred_ms", deferred.Milliseconds())
 			}

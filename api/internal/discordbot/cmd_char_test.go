@@ -198,7 +198,7 @@ func TestLookupCopyMatchesTheSpec(t *testing.T) {
 	}{
 		{"char", cell("`/char`"), []string{lookupCopy.CharLine, lookupCopy.NoGear, lookupCopy.CharacterPage}},
 		{"bis", cell("`/bis`"), []string{lookupCopy.BisOpen, lookupCopy.BisAllSlots,
-			bandLabels["20"], bandLabels["30"], bandLabels["40"], bandLabels["50"], bandLabels["60"], bandLabels["p1"]}},
+			bandLabels[phaseRaid], bandLabels[phasePreRaid]}},
 		{"item", cell("Item embed"), append([]string{lookupCopy.ItemLineOne, lookupCopy.ItemLineTwo}, qualityNames()...)},
 		{"share", cell("Share"), []string{lookupCopy.Share, lookupCopy.Shared, lookupCopy.NoLongerPublic}},
 	} {
@@ -283,7 +283,7 @@ func TestCharCard(t *testing.T) {
 			t.Fatalf("header = %+v", head)
 		}
 		texts := textsOf(m)
-		if texts[1] != "**Top upgrades** · level 60\n"+panelCopy.UpgradesByScore {
+		if texts[1] != "**Top upgrades**\n"+panelCopy.UpgradesByScore {
 			t.Fatalf("lead = %q", texts[1])
 		}
 		// Nothing measured, so the list reads in points, largest gap first: the top 3 of head, hands,

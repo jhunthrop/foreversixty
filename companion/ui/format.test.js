@@ -206,7 +206,7 @@ test('only the watched install shouts that advanced logging is off', () => {
   assert.ok(!('advanced_logging_help' in other));
 });
 
-test('Check for builds now asks once at a time and once every half minute', async () => {
+test('Check now asks once at a time and once every half minute', async () => {
   let now = 1000000;
   let calls = 0;
   let release;
@@ -237,17 +237,15 @@ test('Check for builds now asks once at a time and once every half minute', asyn
   assert.strictEqual(bad.canPress(), false);
 });
 
-test('the Addon row says when it checked and what it found', () => {
+test('the Addon row says when it checked', () => {
   const now = new Date('2026-10-20T17:45:00Z');
   const at = (secs) => new Date(now.getTime() - secs * 1000).toISOString();
   const line = (checked) => FORMAT.checkedLine(checked, now, COPY.status);
-  assert.strictEqual(line({ at: at(5), new_builds: 1, for: ['Bow Jackzon'] }), 'Checked just now · 1 build for Bow Jackzon');
-  assert.strictEqual(line({ at: at(5), new_builds: 0 }), 'Checked just now · nothing new');
-  assert.strictEqual(line({ at: at(5), new_builds: 2, for: ['Bow Jackzon', 'Booty'] }), 'Checked just now · 2 builds for Bow Jackzon, Booty');
-  assert.strictEqual(line({ at: at(5), new_builds: 3 }), 'Checked just now · 3 builds');
-  assert.strictEqual(line({ at: at(125), new_builds: 0 }), 'Checked 2 min ago · nothing new');
-  assert.strictEqual(COPY.status.checkBuilds, 'Fetch my builds from the site');
-  assert.strictEqual(COPY.status.checking, 'Fetching…');
+  assert.strictEqual(line({ at: at(5) }), 'Checked just now');
+  assert.strictEqual(line({ at: at(125) }), 'Checked 2 min ago');
+  assert.strictEqual(COPY.status.checkNow, 'Check now');
+  assert.strictEqual(COPY.status.checking, 'Checking…');
+  assert.doesNotMatch(COPY.status.checkNow, /build/i);
 });
 
 test('the stopped-responding note says uploads have stopped and how to start it again', () => {
@@ -390,7 +388,7 @@ test('/combatlog is a toggle: the words say turn it on, never type it blind', ()
   assert.strictEqual(COPY.status.rows.lastSync, 'Characters sent');
 });
 
-test('every count is in the body face, the poll failure disables Check for builds, bars start with the text', () => {
+test('every count is in the body face, the poll failure disables Check now, bars start with the text', () => {
   const js = read('app.js');
   assert.ok(!/class: 'v mono', text: String\(p\./.test(js), 'no mono count');
   assert.ok(js.includes('rows.checking || !rows.canCheck || rows.failed'));
@@ -507,13 +505,6 @@ test('the Settings switch says what the ruling says, and the page carries it und
   const at = (id) => html.indexOf('id="' + id + '"');
   assert.ok(at('visibility') > 0 && at('visibility') < at('keep-addon') && at('keep-addon') < at('logging-character'));
   assert.match(html, /<input class="switch" type="checkbox" role="switch" id="keep-addon" checked>/);
-});
-
-test('a build waiting for the game is one line on the Addon row, and it never offers a reload', () => {
-  const line = fixture('status-addon-build-waiting.json').builds_waiting;
-  assert.strictEqual(line, 'A build is waiting for Bow Jackzon. Log out to the character screen and back in.');
-  assert.doesNotMatch(line, /reload/i);
-  assert.strictEqual(fixture('status-addon-current.json').builds_waiting, undefined);
 });
 
 // "Install ForeverSixty" is for a machine with no addon. With the addon installed and no export yet,

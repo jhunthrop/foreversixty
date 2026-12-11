@@ -10,7 +10,7 @@ import (
 // furyHeadPick is the Fury band's head pick at band, read from the real data.
 func furyHeadPick(t *testing.T, s *Store, band int) int {
 	t.Helper()
-	b, ok := s.loadBandAt("warrior", "Fury", "alliance", band)
+	b, ok := s.loadBandFor("warrior", "Fury", "alliance")
 	if !ok {
 		t.Fatalf("no Fury band %d in the data", band)
 	}
@@ -50,19 +50,17 @@ func TestGuildItemNeeds(t *testing.T) {
 	}
 }
 
-// The band follows the member's level: a leveler's list is their band's, not the raid's.
-func TestGuildItemNeedsReadsEachMembersBand(t *testing.T) {
+// Raid first: a member below 60 needs nothing, even an item the raid list names for their spec.
+func TestNoNeedsBelow60(t *testing.T) {
 	s := realTreesStore(t)
-	low := furyHeadPick(t, s, 40)
-	if low == furyHeadPick(t, s, 60) {
-		t.Skip("the data's band 40 and 60 head picks are the same item")
-	}
+	helm := furyHeadPick(t, s, 60)
 	got := s.guildItemNeeds([]RosterRow{
 		furyRow("us/pvp/forty", "Forty", 44, shirtOnly()),
+		furyRow("us/pvp/fiftynine", "Fiftynine", 59, shirtOnly()),
 		furyRow("us/pvp/sixty", "Sixty", 60, shirtOnly()),
-	}, low)
-	if len(got.Needs) != 1 || got.Needs[0].Name != "Forty" || got.Needs[0].Band != 40 {
-		t.Fatalf("needs = %+v", got.Needs)
+	}, helm)
+	if len(got.Needs) != 1 || got.Needs[0].Name != "Sixty" || got.Needs[0].Band != 60 {
+		t.Fatalf("needs = %+v, want only the level 60 member", got.Needs)
 	}
 }
 

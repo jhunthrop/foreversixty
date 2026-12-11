@@ -115,7 +115,7 @@ func lookupFrames(t *testing.T) []Message {
 	lookup := newLookupWorld(t)
 	linkTwoChars(lookup)
 	charName := lookup.modal(t, pressDiscord, charNameID, "Zulmara").Message
-	bisRange := newBisWorld(t).pressBis(t, pressDiscord, "gbis:1:r:warrior:fury:p1:", "50").Message
+	bisRange := newBisWorld(t).pressBis(t, pressDiscord, "gbis:1:r:warrior:fury:p1:", "pre").Message
 	return []Message{charName, bisRange}
 }
 

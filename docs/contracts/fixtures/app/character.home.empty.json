@@ -193,12 +193,7 @@
           "item_level": 65
         }
       }
-    ],
-    "talents": {
-      "state": "differs",
-      "points_differ": 1,
-      "band_points": 51
-    }
+    ]
   },
   "error": null,
   "ok": true,

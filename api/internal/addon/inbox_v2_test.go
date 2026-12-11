@@ -80,9 +80,6 @@ type ratedFight struct {
 	biggestLoss         string
 	lossSeconds, deaths int
 	missed              []string
-	// adherence is the stored rotation adherence; nil seeds a row rated before migration
-	// 0037, which has none.
-	adherence *float64
 	// legacy seeds a row rated before migration 0036: its facts are NULL.
 	legacy bool
 }
@@ -106,11 +103,11 @@ func (h *harness) seedRatedFight(f ratedFight) {
 	}
 	exec(`insert into rating_scores (report_id, fight_index, player_key, player_name, class, spec, role,
 		   encounter_id, difficulty, kill, overall, overall_uncapped, components, model_version, fought_at,
-		   insufficient, deaths, biggest_loss, loss_seconds, consumables_missed, adherence)
+		   insufficient, deaths, biggest_loss, loss_seconds, consumables_missed)
 		values ($1, $2, $3, $4, 'Warrior', 'Arms', 'dps', $5, 3, $6, $7, $7, '[]', 'test', $8, $9, $10,
-		   nullif($11, ''), $12, $13, $14)`,
+		   nullif($11, ''), $12, $13)`,
 		f.report, f.index, l63Key, l63Name, f.encounter, f.kill, f.overall, f.foughtAt, f.insufficient,
-		f.deaths, f.biggestLoss, f.lossSeconds, f.missed, f.adherence)
+		f.deaths, f.biggestLoss, f.lossSeconds, f.missed)
 	if f.legacy {
 		exec(`update rating_scores set deaths = null, biggest_loss = null, loss_seconds = null,
 			  consumables_missed = null where report_id = $1 and fight_index = $2`, f.report, f.index)
@@ -134,12 +131,10 @@ func TestLastRaidMessageNamesEveryBossOfTheNewestRankedRaid(t *testing.T) {
 	h.exportL63(l63Export)
 	now := time.Now().UTC()
 	raid := now.Add(-26 * time.Hour)
-	// The raid: a Lucifron kill and a Magmadar wipe, in fight order. Lucifron was rated with
-	// its rotation adherence; Magmadar was rated before migration 0037 and has none.
-	adherence := 0.82
+	// The raid: a Lucifron kill and a Magmadar wipe, in fight order.
 	h.seedRatedFight(ratedFight{report: "l63-raid", visibility: "public", zone: "Molten Core", boss: "Lucifron",
 		index: 1, encounter: 663, foughtAt: raid, overall: 71.4, kill: true, biggestLoss: "downtime",
-		lossSeconds: 18, missed: []string{"flask"}, adherence: &adherence})
+		lossSeconds: 18, missed: []string{"flask"}})
 	h.seedRatedFight(ratedFight{report: "l63-raid", visibility: "public", zone: "Molten Core", boss: "Magmadar",
 		index: 2, encounter: 664, foughtAt: raid.Add(20 * time.Minute), overall: 48.6, biggestLoss: "dead early",
 		lossSeconds: 95, deaths: 1, missed: []string{}})
@@ -163,15 +158,14 @@ func TestLastRaidMessageNamesEveryBossOfTheNewestRankedRaid(t *testing.T) {
 	}
 	want := []LastRaidBoss{
 		{Name: "Lucifron", Percentile: 71, BiggestLoss: "downtime", LossSeconds: 18, Deaths: 0,
-			ConsumablesMissed: []string{"flask"}, Adherence: &adherence},
+			ConsumablesMissed: []string{"flask"}},
 		{Name: "Magmadar", Percentile: 49, BiggestLoss: "dead early", LossSeconds: 95, Deaths: 1,
 			ConsumablesMissed: []string{}},
 	}
 	if !reflect.DeepEqual(m.Bosses, want) {
 		t.Fatalf("bosses = %+v\nwant %+v", m.Bosses, want)
 	}
-	// adherence travels when stored and is absent for a fight rated before 0037;
-	// consumables_missed is a list even empty.
+	// No adherence travels (raid first); consumables_missed is a list even empty.
 	b, err := json.Marshal(m)
 	if err != nil {
 		t.Fatal(err)
@@ -182,11 +176,10 @@ func TestLastRaidMessageNamesEveryBossOfTheNewestRankedRaid(t *testing.T) {
 	if err := json.Unmarshal(b, &wire); err != nil {
 		t.Fatal(err)
 	}
-	if got := string(wire.Bosses[0]["adherence"]); got != "0.82" {
-		t.Errorf("Lucifron's adherence on the wire = %q, want 0.82: %s", got, b)
-	}
-	if _, ok := wire.Bosses[1]["adherence"]; ok {
-		t.Errorf("adherence is on the wire for a fight rated before 0037: %s", b)
+	for i, boss := range wire.Bosses {
+		if _, ok := boss["adherence"]; ok {
+			t.Errorf("boss %d carries adherence on the wire: %s", i, b)
+		}
 	}
 	if string(wire.Bosses[1]["consumables_missed"]) != "[]" {
 		t.Errorf("consumables_missed = %s, want []", wire.Bosses[1]["consumables_missed"])
@@ -542,8 +535,8 @@ func TestTheInboxAnswersFormatTwo(t *testing.T) {
 	if err != nil || at.Location() != time.UTC || time.Since(at) > time.Minute {
 		t.Fatalf("generated_at = %q, want an RFC 3339 UTC time of now", generated)
 	}
-	if string(body["builds"]) != "[]" || string(body["messages"]) != "[]" {
-		t.Fatalf("builds = %s, messages = %s, want two empty lists", body["builds"], body["messages"])
+	if _, ok := body["builds"]; ok || string(body["messages"]) != "[]" {
+		t.Fatalf("builds = %s, messages = %s, want no builds key and an empty message list", body["builds"], body["messages"])
 	}
 }
 
@@ -609,31 +602,6 @@ func TestAckSaysInvalidForARequestThatCannotBeSimmed(t *testing.T) {
 	got := messagesOf(s.messages(context.Background(), h.owner, time.Now()), messageAck)
 	if len(got) != 1 || got[0].SimRequestState != "invalid" {
 		t.Fatalf("ack = %+v, want invalid", got)
-	}
-}
-
-// An adherence of 0 (ten or more ability casts, none in the rotation) is a fact and travels
-// as "adherence":0, not as an absent field.
-func TestLastRaidSendsAZeroAdherence(t *testing.T) {
-	h := newHarness(t)
-	cleanL63(t, h)
-	h.exportL63(l63Export)
-	now := time.Now().UTC()
-	zero := 0.0
-	h.seedRatedFight(ratedFight{report: "l63-zero", visibility: "public", zone: "Molten Core", boss: "Lucifron",
-		index: 1, encounter: 663, foughtAt: now.Add(-2 * time.Hour), overall: 40, kill: true,
-		missed: []string{}, adherence: &zero})
-	s := &Service{Store: h.store, Log: quietLog()}
-	got := messagesOf(s.messages(context.Background(), h.owner, now), messageLastRaid)
-	if len(got) != 1 || len(got[0].Bosses) != 1 {
-		t.Fatalf("last_raid = %+v, want Lucifron", got)
-	}
-	b, err := json.Marshal(got[0].Bosses[0])
-	if err != nil {
-		t.Fatal(err)
-	}
-	if !strings.Contains(string(b), `"adherence":0`) {
-		t.Fatalf("boss = %s, want \"adherence\":0", b)
 	}
 }
 

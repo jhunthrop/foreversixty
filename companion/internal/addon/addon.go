@@ -1,7 +1,7 @@
 // companion/internal/addon/addon.go
 // Package addon carries strings between the game and the site: the
 // addon's character exports and its outbox out of SavedVariables and
-// up to the API, and the builds and messages the site sends down into
+// up to the API, and the messages the site sends down into
 // an inbox file the addon reads at load.
 //
 // The export strings are opaque here. FS1 is the addon's format and
@@ -42,14 +42,6 @@ type Export struct {
 	Export  string `json:"export"`
 }
 
-// Build is one build the site sent down for the addon to load.
-type Build struct {
-	ID        string `json:"id"`
-	Name      string `json:"name"`
-	Character string `json:"character,omitempty"`
-	Code      string `json:"code"`
-}
-
 // InboxFormat is the inbox format this RenderInbox writes into every
 // file as its top-level "format" field: contract 3 of
 // docs/contracts/addon-v2.md (ForeverSixtyInbox format 2). The addon
@@ -63,7 +55,6 @@ const InboxFormat = 2
 // The inbox message types contract 3 names. An addon build that
 // predates a type skips any message carrying it.
 const (
-	MessageBuild      = "build"
 	MessageUpgrade    = "upgrade"
 	MessageWeights    = "weights"
 	MessageSimResult  = "sim_result"
@@ -77,9 +68,8 @@ const (
 // knownMessage is the set of types decoded field by field. Any other
 // type is carried through as-is only when it is flat (decodeMessage).
 var knownMessage = map[string]bool{
-	MessageBuild: true, MessageUpgrade: true, MessageWeights: true, MessageSimResult: true,
-	MessageLastRaid: true, MessageLootValues: true, MessageGuild: true, MessageAck: true,
-	MessageRaidRoster: true,
+	MessageUpgrade: true, MessageWeights: true, MessageSimResult: true, MessageLastRaid: true,
+	MessageLootValues: true, MessageGuild: true, MessageAck: true, MessageRaidRoster: true,
 }
 
 // WeightEntry is one stat's weight inside a "weights" message.
@@ -96,8 +86,8 @@ type SimSlot struct {
 }
 
 // LastRaidBoss is one rated boss fight inside a "last_raid" message.
-// BiggestLoss is absent on a perfect card and Adherence until the
-// rotation task lands; ConsumablesMissed is a list even when empty.
+// BiggestLoss is absent on a perfect card; ConsumablesMissed is a list
+// even when empty.
 type LastRaidBoss struct {
 	Name              string   `json:"name"`
 	Percentile        int      `json:"percentile"`
@@ -105,7 +95,6 @@ type LastRaidBoss struct {
 	LossSeconds       int      `json:"loss_seconds"`
 	Deaths            int      `json:"deaths"`
 	ConsumablesMissed []string `json:"consumables_missed"`
-	Adherence         *float64 `json:"adherence,omitempty"`
 }
 
 // LootItemValue is one item's worth inside a "loot_values" message.
@@ -165,17 +154,11 @@ type RosterAssignment struct {
 //
 // Type selects which of the fields below the addon should read; the
 // rest are the zero value and simply not rendered (renderMessage).
-// Character is optional exactly like Build.Character: empty reaches
-// every character, addressed reaches one — the addon's
-// Follow.sameCharacter matching rule, shared with builds.
+// Character is optional: empty reaches every character, addressed
+// reaches one (the addon's character matching rule).
 type Message struct {
 	Type      string `json:"type"`
 	Character string `json:"character,omitempty"`
-
-	// MessageBuild: one queued build, the same name and code as its
-	// entry in Inbox.Builds.
-	Name string `json:"name,omitempty"`
-	Code string `json:"code,omitempty"`
 
 	// MessageUpgrade: the best upgrade Top Gear found for one slot,
 	// Delta in Unit ("dps" or "score"; absent means "dps").
@@ -256,7 +239,6 @@ type Message struct {
 type Inbox struct {
 	Format      int       `json:"format"`
 	GeneratedAt string    `json:"generated_at"`
-	Builds      []Build   `json:"builds"`
 	Messages    []Message `json:"messages,omitempty"`
 	// Skipped lists the messages that could not be carried to the
 	// addon, and why. The sync logs each once per process.
@@ -282,13 +264,12 @@ func (in *Inbox) UnmarshalJSON(b []byte) error {
 	var wire struct {
 		Format      int               `json:"format"`
 		GeneratedAt string            `json:"generated_at"`
-		Builds      []Build           `json:"builds"`
 		Messages    []json.RawMessage `json:"messages"`
 	}
 	if err := json.Unmarshal(b, &wire); err != nil {
 		return err
 	}
-	out := Inbox{Format: wire.Format, GeneratedAt: wire.GeneratedAt, Builds: wire.Builds}
+	out := Inbox{Format: wire.Format, GeneratedAt: wire.GeneratedAt}
 	for i, raw := range wire.Messages {
 		m, why := decodeMessage(raw)
 		if why != "" {
@@ -432,14 +413,13 @@ func collect(v any, out *[]Export) {
 // RenderInbox writes the Lua the addon loads. It is deterministic:
 // the same inbox at the same time renders byte for byte the same. at
 // is when the content was generated, not when the file is written —
-// the sync re-renders only when the builds or messages change — which
+// the sync re-renders only when the messages change — which
 // is what lets WriteInbox skip a pass that would change nothing. The
 // API's own generated_at is not written for the same reason: it moves
 // on every fetch.
 //
-// Builds are rendered exactly as the API sent them, and so are the
-// messages: the API sends a "build" message beside each builds entry,
-// and the companion adds none of its own.
+// The messages are rendered exactly as the API sent them; the companion
+// adds none of its own.
 func RenderInbox(in Inbox, at time.Time) []byte {
 	var b strings.Builder
 	b.WriteString("-- Written by the Forever Sixty companion. Do not edit:\n")
@@ -448,16 +428,6 @@ func RenderInbox(in Inbox, at time.Time) []byte {
 	fmt.Fprintf(&b, "\t[\"format\"] = %d,\n", InboxFormat)
 	fmt.Fprintf(&b, "\t[\"generated_at\"] = %s,\n", quote(at.UTC().Format(time.RFC3339)))
 	b.WriteString(acceptsLine)
-	b.WriteString("\t[\"builds\"] = {\n")
-	for _, bd := range in.Builds {
-		b.WriteString("\t\t{\n")
-		fmt.Fprintf(&b, "\t\t\t[\"id\"] = %s,\n", quote(bd.ID))
-		fmt.Fprintf(&b, "\t\t\t[\"name\"] = %s,\n", quote(bd.Name))
-		fmt.Fprintf(&b, "\t\t\t[\"character\"] = %s,\n", quote(bd.Character))
-		fmt.Fprintf(&b, "\t\t\t[\"code\"] = %s,\n", quote(bd.Code))
-		b.WriteString("\t\t},\n")
-	}
-	b.WriteString("\t},\n")
 	b.WriteString("\t[\"messages\"] = {\n")
 	for _, m := range in.Messages {
 		renderMessage(&b, m)
@@ -501,9 +471,6 @@ func renderMessage(b *strings.Builder, m Message) {
 		field(b, in, "character", quote(m.Character))
 	}
 	switch m.Type {
-	case MessageBuild:
-		field(b, in, "name", quote(m.Name))
-		field(b, in, "code", quote(m.Code))
 	case MessageUpgrade:
 		field(b, in, "slot", quote(m.Slot))
 		field(b, in, "item_id", strconv.Itoa(m.ItemID))
@@ -675,9 +642,6 @@ func renderBoss(b *strings.Builder, indent string, boss LastRaidBoss) {
 		field(b, in, "consumables_missed", "{}")
 	} else {
 		field(b, in, "consumables_missed", "{ "+strings.Join(missed, ", ")+" }")
-	}
-	if boss.Adherence != nil {
-		field(b, in, "adherence", formatFloat(*boss.Adherence))
 	}
 	b.WriteString(indent + "},\n")
 }

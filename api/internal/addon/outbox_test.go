@@ -67,7 +67,7 @@ func newOutboxHarnessOn(t *testing.T, allowed bool, engineVersion string) *outbo
 		EngineVersion: engineVersion,
 	}
 	mux := http.NewServeMux()
-	Mount(mux, &Service{Store: h.store, Builds: h.builds, Data: h.trees, Accounts: &auth.Store{Pool: h.pool},
+	Mount(mux, &Service{Store: h.store, Accounts: &auth.Store{Pool: h.pool},
 		SimRequests: simSvc, Log: slog.New(slog.NewTextHandler(io.Discard, nil))}, 0)
 	h.server = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		mux.ServeHTTP(w, r.WithContext(auth.WithActor(r.Context(), h.actor)))
@@ -296,8 +296,8 @@ func (h *outboxHarness) refusedRequests() [][2]string {
 const rosterOutbox = `{"format":1,
  "export":{"character":"Obnoxious-Yell","code":"FS1:1.60.1.70790:warrior:human:0/0/0:|guild=OLYMPUS%20XXVII:3","saved_at":"2026-11-04 14:02"},
  "roster_snapshot":{"guild":"%s","members":[
-   {"name":"Obnoxious-Yell","level":20,"spec":"warrior-arms","gear_gap":14,"build":"Arms leveling","seen_at":"2026-11-04 14:01"},
-   {"name":"Healbot-Yell","level":18,"spec":"priest-holy","gear_gap":3,"build":"Holy leveling","seen_at":"2026-11-04 13:55"}]}}`
+   {"name":"Obnoxious-Yell","level":20,"spec":"warrior-arms","gear_gap":14,"seen_at":"2026-11-04 14:01"},
+   {"name":"Healbot-Yell","level":18,"spec":"priest-holy","gear_gap":3,"seen_at":"2026-11-04 13:55"}]}}`
 
 func TestTheRosterSnapshotIsStoredForTheCharactersOwnGuild(t *testing.T) {
 	h := newOutboxHarness(t, true)
@@ -399,10 +399,10 @@ const altbert = `{"name":"Altbert","ruleset":"normal","region":"us","export":"FS
 func TestABadRosterMemberIsDroppedAndTheRestOfTheSyncStored(t *testing.T) {
 	h := newOutboxHarness(t, true)
 	members := `[
-	  {"name":"Obnoxious-Yell","level":20,"spec":"warrior-arms","gear_gap":14,"build":"Arms leveling","seen_at":"2026-11-04 14:01"},
-	  {"name":"Overlevel-Yell","level":99,"spec":"mage-fire","gear_gap":1,"build":"Fire","seen_at":"2026-11-04 14:01"},
-	  {"name":"Wrongtype-Yell","level":"twenty","spec":"rogue-combat","gear_gap":1,"build":"Combat","seen_at":"2026-11-04 14:01"},
-	  {"name":"Ahead-Yell","level":30,"spec":"priest-holy","gear_gap":-2,"build":"Holy","seen_at":"2026-11-04 13:50"}]`
+	  {"name":"Obnoxious-Yell","level":20,"spec":"warrior-arms","gear_gap":14,"seen_at":"2026-11-04 14:01"},
+	  {"name":"Overlevel-Yell","level":99,"spec":"mage-fire","gear_gap":1,"seen_at":"2026-11-04 14:01"},
+	  {"name":"Wrongtype-Yell","level":"twenty","spec":"rogue-combat","gear_gap":1,"seen_at":"2026-11-04 14:01"},
+	  {"name":"Ahead-Yell","level":30,"spec":"priest-holy","gear_gap":-2,"seen_at":"2026-11-04 13:50"}]`
 	outbox := `{"format":1,
 	 "export":{"character":"Obnoxious-Yell","code":"FS1:1.60.1.70790:warrior:human:0/0/0:chest=6627|guild=OLYMPUS%20XXVII:3","saved_at":"2026-11-04 14:02"},
 	 "roster_snapshot":{"guild":"OLYMPUS XXVII","members":` + members + `}}`

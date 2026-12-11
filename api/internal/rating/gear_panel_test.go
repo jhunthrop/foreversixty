@@ -487,7 +487,7 @@ func (fx *gearPanelFixture) seedExportOnly(t *testing.T, name, talents string) {
 	}
 	mustExec(t, fx.pool, `insert into characters (key, region, ruleset, name, class, user_id)
 		values ($1, 'us', 'normal', $2, 'Warrior', $3)`, key, name, userID)
-	export := "FS1:" + gp67Build + ":warrior:human:" + talents + ":head=12640|level=21"
+	export := "FS1:" + gp67Build + ":warrior:human:" + talents + ":head=12640|level=60"
 	mustExec(t, fx.pool, `insert into addon_exports (character_key, user_id, region, ruleset, name, export, captured_at)
 		values ($1, $2, 'us', 'normal', $3, $4, now())`, key, userID, name, export)
 }
@@ -512,7 +512,7 @@ func TestTheGearPanelReadsTheSpecFromTheExportsTalentsWhenNoFightNamedOne(t *tes
 		}
 	}
 	if picks == 0 {
-		t.Errorf("no slot has a pick for a level-21 Fury warrior: %+v", body.Gear)
+		t.Errorf("no slot has a pick for a level-60 Fury warrior: %+v", body.Gear)
 	}
 }
 

@@ -20,7 +20,6 @@ func MedianProfile(ps []Profile) Profile {
 		ManaLowFirstMS:  medianOfPresent(ps, func(p Profile) *int64 { return p.ManaLowFirstMS }),
 		OverhealByRank:  medianMaps(ps, func(p Profile) map[string]float64 { return p.OverhealByRank }),
 		DefensiveUptime: medianMaps(ps, func(p Profile) map[string]float64 { return p.DefensiveUptime }),
-		Adherence:       medianOfPresent(ps, func(p Profile) *float64 { return p.Adherence }),
 		Consumables:     majorityFlags(ps),
 	}
 }

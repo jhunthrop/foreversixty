@@ -34,7 +34,7 @@ func TestEveryRouteNeedsTheDeviceTokenExceptTheClaim(t *testing.T) {
 		t.Errorf("inbox without a token = %d", code)
 	}
 	if code, body := get(t, s.URL+"/v1/addon/inbox", Token); code != http.StatusOK ||
-		!strings.Contains(body, `"builds"`) {
+		!strings.Contains(body, `"messages"`) || strings.Contains(body, `"builds"`) {
 		t.Errorf("inbox = %d %s", code, body)
 	}
 }
@@ -67,9 +67,9 @@ func TestFailNextIsConsumedOnce(t *testing.T) {
 func TestSetInboxReplacesTheBody(t *testing.T) {
 	s := New()
 	defer s.Close()
-	s.SetInbox(`{"builds":[{"id":"b1","name":"Holy","code":"FSB1:x"}]}`)
+	s.SetInbox(`{"format":2,"messages":[{"type":"guild","character":"us/normal/x","guild_name":"Sanguine"}]}`)
 	_, body := get(t, s.URL+"/v1/addon/inbox", Token)
-	if !strings.Contains(body, "FSB1:x") {
+	if !strings.Contains(body, "Sanguine") {
 		t.Fatalf("inbox = %s", body)
 	}
 	if len(s.Order()) != 0 || len(s.Reports()) != 0 || len(s.Exports()) != 0 {

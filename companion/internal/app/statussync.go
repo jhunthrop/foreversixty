@@ -119,21 +119,19 @@ func (a *App) lastSyncView(st addon.Status, now time.Time) LastSyncView {
 	return LastSyncView{State: SyncNone, Line: CopyNoCharactersSent}
 }
 
-// BuildsChecked is the Addon row's second line after the Check for builds
-// now button: when it ran, how many builds it found that the inbox did
-// not hold before, and for whom. The window words it, so the time keeps
-// moving between snapshots.
-type BuildsChecked struct {
-	At  time.Time `json:"at"`
-	New int       `json:"new_builds"`
-	For []string  `json:"for,omitempty"`
+// Checked is the Addon row's second line after the Check now button: when
+// it ran. The window words it, so the time keeps moving between snapshots.
+type Checked struct {
+	At time.Time `json:"at"`
 }
 
-// CheckBuilds fetches the inbox once, at the player's asking, and writes
-// it as soon as the game folder is quiet. It is the Check for builds now
-// button. A failure is a Fault the window words (offline, or the site's
-// problem); an unpaired device has nothing to ask.
-func (a *App) CheckBuilds(ctx context.Context) error {
+// CheckNow fetches the inbox once, at the player's asking, and writes it
+// as soon as the game folder is quiet: the site's messages (sim results,
+// raid rosters, upgrades) reach the addon at the next login without
+// waiting for the ten-minute pull. It is the Check now button. A failure is
+// a Fault the window words (offline, or the site's problem); an unpaired
+// device has nothing to ask.
+func (a *App) CheckNow(ctx context.Context) error {
 	a.mu.Lock()
 	signedOut := a.signedOut != nil
 	a.mu.Unlock()
@@ -141,14 +139,14 @@ func (a *App) CheckBuilds(ctx context.Context) error {
 		return fault(CodeNotPaired, nil)
 	}
 	tok := a.deviceToken()
-	found, err := a.sync.CheckNow(ctx, a.now())
+	_, err := a.sync.CheckNow(ctx, a.now())
 	if err != nil {
 		if a.signOutIfRefused(err, tok) {
 			return fault(CodeNotPaired, err)
 		}
-		a.log.Warn("checking for builds failed", "component", "app", "err", err.Error())
+		a.log.Warn("checking the inbox failed", "component", "app", "err", err.Error())
 		return fault(netCode(err, CodeServer), err)
 	}
-	a.log.Info("checked for builds", "component", "app", "new", found.New)
+	a.log.Info("checked the inbox", "component", "app")
 	return nil
 }

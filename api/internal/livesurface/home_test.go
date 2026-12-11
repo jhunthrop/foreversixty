@@ -42,7 +42,7 @@ func TestHomeUpgradesKeepTheHomeAnswersRowsAndTotals(t *testing.T) {
 
 func TestHomeUpgradesWordEveryEmptyState(t *testing.T) {
 	cases := map[string]string{
-		app.StateNoGear: sentenceNoGear, app.StateUnder20: sentenceUnder20, app.StateNoSpec: sentenceNoSpec,
+		app.StateNoGear: sentenceNoGear, app.StateBelow60: sentenceBelow60, app.StateNoSpec: sentenceNoSpec,
 		app.StateNoList: sentenceNoList, app.StateOK: sentenceAllBest,
 	}
 	for state, want := range cases {

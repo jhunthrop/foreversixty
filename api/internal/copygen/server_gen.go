@@ -167,23 +167,11 @@ const DiscordGuideBisPlaceholderSpecLocked = "Choose a class first"
 // DiscordGuideBisPlaceholderRange is discord.guide.bisPlaceholderRange: Choose a range
 const DiscordGuideBisPlaceholderRange = "Choose a range"
 
-// DiscordGuideBisRangeDesc1 is discord.guide.bisRangeDesc1: Levels 20 to 29
-const DiscordGuideBisRangeDesc1 = "Levels 20 to 29"
+// DiscordGuideBisRangeDescRaid is discord.guide.bisRangeDescRaid: Level 60, raid buffs and consumables
+const DiscordGuideBisRangeDescRaid = "Level 60, raid buffs and consumables"
 
-// DiscordGuideBisRangeDesc2 is discord.guide.bisRangeDesc2: Levels 30 to 39
-const DiscordGuideBisRangeDesc2 = "Levels 30 to 39"
-
-// DiscordGuideBisRangeDesc3 is discord.guide.bisRangeDesc3: Levels 40 to 49
-const DiscordGuideBisRangeDesc3 = "Levels 40 to 49"
-
-// DiscordGuideBisRangeDesc4 is discord.guide.bisRangeDesc4: Levels 50 to 59
-const DiscordGuideBisRangeDesc4 = "Levels 50 to 59"
-
-// DiscordGuideBisRangeDesc5 is discord.guide.bisRangeDesc5: Level 60, no buffs or consumables
-const DiscordGuideBisRangeDesc5 = "Level 60, no buffs or consumables"
-
-// DiscordGuideBisRangeDesc6 is discord.guide.bisRangeDesc6: Level 60, raid buffs and consumables
-const DiscordGuideBisRangeDesc6 = "Level 60, raid buffs and consumables"
+// DiscordGuideBisRangeDescPreRaid is discord.guide.bisRangeDescPreRaid: Level 60, gear from outside raids
+const DiscordGuideBisRangeDescPreRaid = "Level 60, gear from outside raids"
 
 // DiscordGuideBisShow is discord.guide.bisShow: Show BiS
 const DiscordGuideBisShow = "Show BiS"
@@ -374,6 +362,9 @@ const DiscordPanelAllUpgrades = "All {n} upgrades"
 // DiscordPanelUpgradesNone is discord.panel.upgradesNone: Every slot already wears the guide's pick for {band label}.
 const DiscordPanelUpgradesNone = "Every slot already wears the guide's pick for {band label}."
 
+// DiscordPanelUpgradesBelow60 is discord.panel.upgradesBelow60: Upgrades start at level 60.
+const DiscordPanelUpgradesBelow60 = "Upgrades start at level 60."
+
 // DiscordPanelTileAlt is discord.panel.tileAlt: {Item name}, {Quality} {slot} item
 const DiscordPanelTileAlt = "{Item name}, {Quality} {slot} item"
 
@@ -383,11 +374,8 @@ const DiscordPanelTileAltNoQuality = "{Item name}, {slot} item"
 // DiscordPanelCrestAlt is discord.panel.crestAlt: {Class} crest
 const DiscordPanelCrestAlt = "{Class} crest"
 
-// DiscordPanelSheetRangeBare is discord.panel.sheetRangeBare: No buffs or consumables
-const DiscordPanelSheetRangeBare = "No buffs or consumables"
-
-// DiscordPanelSheetRangeLevels is discord.panel.sheetRangeLevels: Levels {n} to {n+9}
-const DiscordPanelSheetRangeLevels = "Levels {n} to {n+9}"
+// DiscordPanelSheetRangePreRaid is discord.panel.sheetRangePreRaid: Gear from outside raids
+const DiscordPanelSheetRangePreRaid = "Gear from outside raids"
 
 // DiscordPanelSheetUpdated is discord.panel.sheetUpdated: Updated {d Mon yyyy}
 const DiscordPanelSheetUpdated = "Updated {d Mon yyyy}"
@@ -395,23 +383,11 @@ const DiscordPanelSheetUpdated = "Updated {d Mon yyyy}"
 // DiscordPanelSheetCharFooter is discord.panel.sheetCharFooter: Upgrades for {band label}
 const DiscordPanelSheetCharFooter = "Upgrades for {band label}"
 
-// DiscordBandLabelsK20 is discord.bandLabels.k20: level 20
-const DiscordBandLabelsK20 = "level 20"
-
-// DiscordBandLabelsK30 is discord.bandLabels.k30: level 30
-const DiscordBandLabelsK30 = "level 30"
-
-// DiscordBandLabelsK40 is discord.bandLabels.k40: level 40
-const DiscordBandLabelsK40 = "level 40"
-
-// DiscordBandLabelsK50 is discord.bandLabels.k50: level 50
-const DiscordBandLabelsK50 = "level 50"
-
-// DiscordBandLabelsK60 is discord.bandLabels.k60: level 60
-const DiscordBandLabelsK60 = "level 60"
-
 // DiscordBandLabelsP1 is discord.bandLabels.p1: level 60 Phase 1 raid
 const DiscordBandLabelsP1 = "level 60 Phase 1 raid"
+
+// DiscordBandLabelsPreRaid is discord.bandLabels.preRaid: level 60 pre-raid
+const DiscordBandLabelsPreRaid = "level 60 pre-raid"
 
 // DiscordLookupPointsWord is discord.lookup.pointsWord: points
 const DiscordLookupPointsWord = "points"
@@ -740,8 +716,8 @@ const DiscordCommandsBisSpec = "The spec. Leave out to pick it."
 // DiscordCommandsBisSlot is discord.commands.bisSlot: One slot. The top five if left out.
 const DiscordCommandsBisSlot = "One slot. The top five if left out."
 
-// DiscordCommandsBisPhase is discord.commands.bisPhase: Level band or Phase 1 raid.
-const DiscordCommandsBisPhase = "Level band or Phase 1 raid."
+// DiscordCommandsBisPhase is discord.commands.bisPhase: Phase 1 raid or pre-raid.
+const DiscordCommandsBisPhase = "Phase 1 raid or pre-raid."
 
 // DiscordCommandsReport is discord.commands.report: Kills and loot from the last logged raid.
 const DiscordCommandsReport = "Kills and loot from the last logged raid."
@@ -761,23 +737,11 @@ const DiscordCommandsLink = "Link this Discord account to Forever Sixty."
 // DiscordCommandsHelp is discord.commands.help: This list.
 const DiscordCommandsHelp = "This list."
 
-// DiscordCommandsPhaseLevel20 is discord.commands.phaseLevel20: Level 20
-const DiscordCommandsPhaseLevel20 = "Level 20"
-
-// DiscordCommandsPhaseLevel30 is discord.commands.phaseLevel30: Level 30
-const DiscordCommandsPhaseLevel30 = "Level 30"
-
-// DiscordCommandsPhaseLevel40 is discord.commands.phaseLevel40: Level 40
-const DiscordCommandsPhaseLevel40 = "Level 40"
-
-// DiscordCommandsPhaseLevel50 is discord.commands.phaseLevel50: Level 50
-const DiscordCommandsPhaseLevel50 = "Level 50"
-
-// DiscordCommandsPhaseLevel60 is discord.commands.phaseLevel60: Level 60
-const DiscordCommandsPhaseLevel60 = "Level 60"
-
 // DiscordCommandsPhaseRaid is discord.commands.phaseRaid: Phase 1 raid
 const DiscordCommandsPhaseRaid = "Phase 1 raid"
+
+// DiscordCommandsPhasePreRaid is discord.commands.phasePreRaid: Pre-raid
+const DiscordCommandsPhasePreRaid = "Pre-raid"
 
 // DiscordRefusalViewChannel is discord.refusal.viewChannel: View Channel
 const DiscordRefusalViewChannel = "View Channel"

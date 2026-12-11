@@ -68,7 +68,7 @@ the home, only a verified member reads it.
   "last_report_at": "...",            // newest report this character's account uploaded, null if none
   "may_remove": false, "may_approve": false,
   "addon": {                           // this character's line in addon_snapshot; null when not in it
-    "level": 58, "spec": "hunter-marksmanship", "gear_gap": 6, "build": "MM raid",   // all four null without gear consent; build also null when none announced
+    "level": 58, "spec": "hunter-marksmanship", "gear_gap": 6,   // all three null without gear consent
     "seen_at": "2026-11-04 14:01",     // the sender's local YYYY-MM-DD HH:MM, as stored
     "snapshot_at": "2026-11-04T20:58:00Z"   // addon_snapshot.received_at
   }
@@ -79,14 +79,14 @@ the home, only a verified member reads it.
 snapshot or the newest one does not carry this character. A snapshot line is matched to a row
 by character name, any case: the snapshot's names carry no realm (a `Name-Realm` line drops
 its realm half), so the guild's realm is the row's. The first line of a name wins. A line that
-matches no row is never added as one; it counts only in `addon_snapshot.members`. `level`,
-`spec` (a spec slug) and `build` are as that member's addon announced them (contract 2's
+matches no row is never added as one; it counts only in `addon_snapshot.members`. `level`
+and `spec` (a spec slug) are as that member's addon announced them (contract 2's
 `hello`); `gear_gap` is the
 site's own (amended 2026-11-05, guild round 3): the readiness board's `gear_gap.gain_dps` for the row,
 rounded to whole DPS, measured against the same band (the raid preset at 60) /char lists; `null`
-for a healer or tank band, a leveling character, or a row with no export gear. The addon's own
+for a healer or tank band, a character below 60, or a row with no export gear. The addon's own
 announced figure is never shown (it read 38 DPS where the board read no upgrades). The snapshot carries only the members its sender's guild tab had live
-data for, so a member that addon had no data for reads `null`. Those four fields are also `null`
+data for, so a member that addon had no data for reads `null`. Those three fields are also `null`
 when the row's member did not give `gear` (or `gear_bags`) consent, the same rule that withholds
 the row's class, spec and item level; `seen_at` and `snapshot_at` stay and `addon` stays non-null.
 
@@ -181,9 +181,9 @@ reads `presence.EvidenceReport` for every viewer.
     "nudge_text": "Thornhide: 5 upgrades (+48 DPS), chest enchant missing, 1 talent point unspent"  // officer
   } ] }
 ```
-Gear gap uses the planner's rule (`web/src/lib/home/upgrades.ts`, ported to Go in the api lane):
+Gear gap uses the upgrades rule (`api/internal/upgrades`):
 pick == worn → none; worn in the band's alternatives → gain = −dps_delta; otherwise not sim-checked.
-Band = the character's level band and faction from the spec's BiS file in `data/builds/<build>/bis/`.
+Band = level 60 (raid first, 2026-12-10; no band below 60) and the character's faction from the spec's BiS file in `data/builds/<build>/bis/`.
 Enchant "missing" = the slot carries no enchant in the export while the band's BiS lists an enchant
 for it; when the BiS file carries no enchant data for the slot, the slot is not checked.
 

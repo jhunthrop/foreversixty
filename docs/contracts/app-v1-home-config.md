@@ -15,14 +15,14 @@ The home answer (app spec §5.2 F2, §14 C1). It is computed in Go by `api/inter
   - A listed alternative gains `−dps_delta`.
   - A weapon with no listed alternative has no figure (`not sim-checked`).
   - Otherwise the gain is `(pick.score − stat-weight score of the worn item) × reference_dps_per_point`. An empty slot scores 0. A worn item the item data lacks has no figure.
-- **The band.** The character's level band. At 60 it is the Phase 1 raid preset (`raid`), and below 60 it is `bare`, the `/char` panel's choice. The faction is the race's, else the export's race's.
+- **The band.** Level 60 under the Phase 1 raid preset (`raid`); raid first (2026-12-10), there is no band below 60. The faction is the race's, else the export's race's.
 
 | Field | Type | Meaning |
 |---|---|---|
 | `character` | string | The character key. |
-| `state` | `ok`, `no_gear`, `under_20`, `no_spec`, `no_list` | Checked in that order of precedence: `under_20` (the level is known and under 20), then `no_gear` (no gear shared), then `no_spec`, then `no_list` (no list published for the spec, band and faction). Any state but `ok` has `upgrades` and `already_best` empty and `total_gain` null. "Every slot matches" is `ok` with `upgrades: []`. |
+| `state` | `ok`, `no_gear`, `below_60`, `no_spec`, `no_list` | Checked in that order of precedence: `below_60` (the level is known and under 60), then `no_gear` (no gear shared), then `no_spec`, then `no_list` (no list published for the spec, band and faction). Any state but `ok` has `upgrades` and `already_best` empty and `total_gain` null. "Every slot matches" is `ok` with `upgrades: []`. |
 | `spec` | string or null | The spec key (`hunter-beast-mastery`). Null when the data knows no spec. |
-| `band`, `band_label`, `preset` | int, string, string, or null | `60`, `"60"` (or `"20 to 29"`), `"raid"` or `"bare"`. Null when no band applies. |
+| `band`, `band_label`, `preset` | int, string, string, or null | `60`, `"60"`, `"raid"`. Null below 60 or when the level is unknown. |
 | `unit`, `unit_word` | string or null | `dps`, `hps` or `tank_score`, and how a figure reads it: `DPS`, `HPS` or `score`. |
 | `data_build` | string | The build the item and icon ids belong to. |
 | `upgrade_count` | int | `len(upgrades)`. |
@@ -32,7 +32,6 @@ The home answer (app spec §5.2 F2, §14 C1). It is computed in Go by `api/inter
 | `synced_at`, `synced_from` | RFC 3339 and `addon` or `blizzard`, or null | When the stored export was true in the game, and its source. Null with no export. |
 | `upgrades[]` | array | Ordered: empty slots in frame order, then measured gains largest first, then the rest in frame order. |
 | `already_best[]` | `{ slot, slot_label, item }` | The slots already wearing the pick, in frame order. |
-| `talents` | `{ state, points_differ, band_points }` | `state` is `optimized`, `differs`, `no_export` or `no_build`. `points_differ` is Σ max(band − worn, 0) over every talent cell, against the band's `band_points`. Both are null unless the state is `optimized` or `differs`. |
 
 An **item** is `{ id, name, quality, icon, item_level }`, read from the build's table. Every field but `id` is null when the table lacks the item. `icon` is the icon id: draw `/data/{data_build}/icons/{icon}.webp` on the site. `quality` is the game's number, where 4 is Epic.
 
@@ -63,6 +62,6 @@ Public, with no credential. Cached `private, max-age=300` with `Vary: X-App` (th
 | `features` | `{ key: bool }` | `APP_FEATURES`, a comma list of `apps/shared/features.json` keys, each sent as `true`. Unset gives `{}`, and each app keeps its bundled defaults. |
 | `home_sections_out` | `HomeSection[]` | The signed-out home's blocks in order: `apps/shared/home-sections.json` (the apps bundle the same file; the API's copy in `api/internal/homesections` is held equal by a test), or the `signed_out` list of `HOME_SECTIONS`. |
 
-`HOME_SECTIONS` (a JSON object, unset is none) is the owner's switch over the apps' home without a release (design/specs/2026-11-07-mobile-redesign.md section 2.3). It is read at start-up and refused there when malformed. Keys: `rules` (`raid_moments`, `leveling`, `find_a_guild`; `false` switches a rule off; the orders are design/specs/2026-11-08-app-flows.md section 4), `off` (block types removed), `order` (types put first, in this order), `notice` (`{ text, href }`, a standing message under the head; `href` a site path) and `signed_out` (replaces `home_sections_out`). The signed-in list is `GET /v1/home`'s `sections`. Example: `{"off":["movers"],"notice":{"text":"Servers restart at 10:00.","href":"/changelog"}}`.
+`HOME_SECTIONS` (a JSON object, unset is none) is the owner's switch over the apps' home without a release (design/specs/2026-11-07-mobile-redesign.md section 2.3). It is read at start-up and refused there when malformed. Keys: `rules` (`raid_moments`, `find_a_guild`; the `leveling` rule is gone, raid first 2026-12-10, and a value that names it is refused; `false` switches a rule off; the orders are design/specs/2026-11-08-app-flows.md section 4), `off` (block types removed), `order` (types put first, in this order), `notice` (`{ text, href }`, a standing message under the head; `href` a site path) and `signed_out` (replaces `home_sections_out`). The signed-in list is `GET /v1/home`'s `sections`. Example: `{"off":["movers"],"notice":{"text":"Servers restart at 10:00.","href":"/changelog"}}`.
 
 Fixture: `app.config.json`.

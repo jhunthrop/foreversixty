@@ -91,9 +91,6 @@ func TestFixtureInputs(t *testing.T) {
 			t.Errorf("%s: %d combatant rows for %d players", c.name, len(in.Fight.Combatants), len(in.Fight.Roster))
 		}
 	}
-	if fury := furyInput(t); !fury.Tables.RotationOK || !fury.Tables.Rotation.Lists(23894) {
-		t.Error("the fury fixture carries the shipped rotation, which lists Bloodthirst")
-	}
 }
 
 // The mutators return a new summary and never change their argument.

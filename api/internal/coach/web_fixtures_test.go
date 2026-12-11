@@ -54,7 +54,6 @@ var (
 // build's spell data and trainables, the consumables catalogue and Onyxia's mechanics.
 func webTables(t *testing.T, in Input) Input {
 	t.Helper()
-	fixtureRotation(t, "warrior-fury") // loads the gear data RotationFor reads
 	ft := &FileTables{BuildsDir: repoBuilds, CoachDir: ruleFilesDir}
 	tables, err := ft.TablesFor(context.Background(), in.Row, onyxiaEncounterID, webFoughtAt)
 	if err != nil {
@@ -98,9 +97,8 @@ func furyNight(t *testing.T, ss seeds, bloodthirst []int64, capped ...summary.Se
 	in.Fight = withCasts(in.Fight, furyGUID, 2687, "Bloodrage", 0, 60_000, 120_000, 180_000)
 	in.Fight = withCasts(in.Fight, furyGUID, 25286, "Heroic Strike", seqEvery(8_000, 12_000, 18)...)
 	in.Fight = withCasts(in.Fight, furyGUID, 7373, "Hamstring", 95_000, 140_000, 186_000)
-	adherence := 0.93
 	in.Refs = poolOf(25, Profile{CastsPerMin: map[string]float64{"Bloodthirst": 9.1, "Whirlwind": 5.6, "Bloodrage": 1},
-		Uptime: map[string]float64{SpellKey(25289): 97}, CappedPct: 1.3, Adherence: &adherence})
+		Uptime: map[string]float64{SpellKey(25289): 97}, CappedPct: 1.3})
 	return in
 }
 

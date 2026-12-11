@@ -6,13 +6,11 @@ import (
 )
 
 func TestProfileAccessors(t *testing.T) {
-	adh := 0.9
 	p := Profile{
 		CastsPerMin:     map[string]float64{"Bloodthirst": 9.1},
 		Uptime:          map[string]float64{"6673": 97},
 		OverhealByRank:  map[string]float64{"10965": 22},
 		DefensiveUptime: map[string]float64{"2565": 34},
-		Adherence:       &adh,
 	}
 	present := []struct {
 		name string
@@ -24,7 +22,6 @@ func TestProfileAccessors(t *testing.T) {
 		{"UptimeOf", first(p.UptimeOf(6673)), second(p.UptimeOf(6673)), 97},
 		{"OverhealOf", first(p.OverhealOf(10965)), second(p.OverhealOf(10965)), 22},
 		{"DefensiveOf", first(p.DefensiveOf(2565)), second(p.DefensiveOf(2565)), 34},
-		{"AdherenceOf", first(p.AdherenceOf()), second(p.AdherenceOf()), 0.9},
 	}
 	for _, c := range present {
 		if !c.ok || c.v != c.want {
@@ -35,7 +32,6 @@ func TestProfileAccessors(t *testing.T) {
 	absent := map[string]bool{
 		"CastsPerMinOf": second(p.CastsPerMinOf("Whirlwind")), "UptimeOf": second(p.UptimeOf(1)),
 		"OverhealOf": second(p.OverhealOf(1)), "DefensiveOf": second(empty.DefensiveOf(2565)),
-		"AdherenceOf": second(empty.AdherenceOf()),
 	}
 	for name, ok := range absent {
 		if ok {

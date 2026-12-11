@@ -5,16 +5,13 @@
 package addon
 
 import (
-	"bytes"
 	"context"
 	"errors"
 	"fmt"
 	"io/fs"
 	"log/slog"
-	"os"
 	"reflect"
 	"slices"
-	"strings"
 	"sync"
 	"time"
 
@@ -106,23 +103,13 @@ type Status struct {
 	Refusal   string
 	RefusedAt time.Time
 	// Checked is the newest inbox fetch the player asked for with the
-	// Check for builds now button; zero until one has run.
+	// Check now button; zero until one has run.
 	Checked Checked
-	// Waiting is how many builds the site holds for the player that the
-	// addon has not yet shown to be loaded, and WaitingFor the characters
-	// they are for (display names). A build is waiting from the fetch that
-	// found it until a logout rewrites the inbox file with it still in it.
-	Waiting    int
-	WaitingFor []string
 }
 
-// Checked is what one asked-for inbox fetch found: when it ran, how many
-// builds were new since the inbox the sync last rendered, and for which
-// characters (display names, in the order the inbox lists them).
+// Checked is one asked-for inbox fetch: when it ran.
 type Checked struct {
-	At  time.Time
-	New int
-	For []string
+	At time.Time
 }
 
 // Sync moves strings between the addon and the API.
@@ -163,11 +150,10 @@ type Sync struct {
 	// format this build does not render.
 	skipLogged   map[string]bool
 	formatLogged map[int]bool
-	// builds, messages and body are the inbox as it was last rendered.
+	// messages and body are the inbox as it was last rendered.
 	// The render is stamped with the time the content changed, not the
 	// time the file is written, so an unchanged inbox is the same
 	// bytes pass after pass and WriteInbox's identity check fires.
-	builds   []Build
 	messages []Message
 	body     []byte
 	rendered bool
@@ -176,18 +162,8 @@ type Sync struct {
 	// replaces the body, not the entry, so deferred_ms counts from the
 	// first time a write was due.
 	pending map[string]*pendingWrite
-	counts  [2]int // builds, messages of the body pending
-	// lastBody is, per SavedVariables file, the inbox body the companion
-	// last left in the folder; a different file there is the client's
-	// own rewrite at a logout or reload, which holds what the addon had in
-	// memory.
-	lastBody map[string][]byte
-	// seen are the build ids that are not waiting: the ones in the first
-	// inbox this process fetched, and the ones a logout showed the addon
-	// held.
-	seen      map[string]bool
-	baselined bool
-
+	// messageCount is how many messages the pending body holds.
+	messageCount int
 	// mu guards status, which the status page reads from the loopback
 	// server's goroutine while Poll runs on the ticker's.
 	mu     sync.Mutex
@@ -210,7 +186,7 @@ func New(o Options) *Sync {
 	}
 	s := &Sync{o: o, uploaded: map[string]Stamp{}, clears: map[string][]RaidAnswerKey{}, sent: map[string]string{}, fresh: map[string]bool{},
 		skipLogged: map[string]bool{}, formatLogged: map[int]bool{},
-		pending: map[string]*pendingWrite{}, lastBody: map[string][]byte{}, seen: map[string]bool{}}
+		pending: map[string]*pendingWrite{}}
 	if o.StateDir != "" {
 		sent, err := state.LoadOutboxSent(o.StateDir)
 		if err != nil {
@@ -295,9 +271,6 @@ func (s *Sync) pass(ctx context.Context, now time.Time, paths []string) error {
 			settled = append(settled, p)
 		}
 	}
-	for _, p := range settled {
-		s.arrivals(p)
-	}
 	if !outboxUp && len(settled) == 0 && !s.lastInbox.IsZero() && now.Sub(s.lastInbox) < s.o.Every {
 		return errors.Join(errs...)
 	}
@@ -330,7 +303,7 @@ func (s *Sync) CheckNow(ctx context.Context, now time.Time) (Checked, error) {
 
 // fetchInbox fetches the inbox and renders it, marking every folder for
 // a write; flush decides when the write happens. It reports what the
-// fetch found, for the Check for builds now button.
+// fetch ran, for the Check now button.
 func (s *Sync) fetchInbox(ctx context.Context, now time.Time, paths []string) (Checked, error) {
 	inbox, err := s.o.API.AddonInbox(ctx)
 	if err != nil {
@@ -359,27 +332,11 @@ func (s *Sync) fetchInbox(ctx context.Context, now time.Time, paths []string) (C
 			"type", sk.Type, "position", sk.Position, "why", sk.Why)
 	}
 	s.acked(inbox.Messages)
-	found := Checked{At: now}
-	known := map[string]bool{}
-	for _, b := range s.builds {
-		known[b.ID] = true
-	}
-	for _, b := range inbox.Builds {
-		if known[b.ID] {
-			continue
-		}
-		found.New++
-		if name := characterName(b.Character); name != "" && !slices.Contains(found.For, name) {
-			found.For = append(found.For, name)
-		}
-	}
 	// Message carries slices and maps of its own, which are not
-	// comparable with slices.Equal's default ==, so the messages half
-	// of this check is a deep-equal rather than the builds half's
-	// cheap one; the inbox is small (InboxLimit builds plus a handful
-	// of messages) and this runs once every ten minutes, not per poll.
-	if !s.rendered || !slices.Equal(s.builds, inbox.Builds) || !reflect.DeepEqual(s.messages, inbox.Messages) {
-		s.builds = slices.Clone(inbox.Builds)
+	// comparable with ==, so the check is a deep-equal; the inbox is a
+	// handful of messages and this runs once every ten minutes, not per
+	// poll.
+	if !s.rendered || !reflect.DeepEqual(s.messages, inbox.Messages) {
 		s.messages = slices.Clone(inbox.Messages)
 		s.body, s.rendered = RenderInbox(inbox, now), true
 	}
@@ -388,29 +345,8 @@ func (s *Sync) fetchInbox(ctx context.Context, now time.Time, paths []string) (C
 			s.pending[p] = &pendingWrite{since: now}
 		}
 	}
-	s.counts = [2]int{len(inbox.Builds), len(inbox.Messages)}
-	if !s.baselined {
-		// What the inbox held when this process first looked was there
-		// before the companion could have sent anything.
-		s.baselined = true
-		for _, b := range inbox.Builds {
-			s.seen[b.ID] = true
-		}
-	}
-	s.setWaiting(inbox.Builds)
-	return found, nil
-}
-
-// characterName is the player's words for an inbox character key such
-// as "us/pvp/bow-jackzon": the last segment with each word capitalised,
-// "Bow Jackzon". A key without a name gives none.
-func characterName(key string) string {
-	name := key[strings.LastIndex(key, "/")+1:]
-	words := strings.FieldsFunc(name, func(r rune) bool { return r == '-' || r == ' ' })
-	for i, w := range words {
-		words[i] = strings.ToUpper(w[:1]) + w[1:]
-	}
-	return strings.Join(words, " ")
+	s.messageCount = len(inbox.Messages)
+	return Checked{At: now}, nil
 }
 
 // upload sends one SavedVariables file's exports, with its outbox when
@@ -660,44 +596,4 @@ func (s *Sync) postBatches(ctx context.Context, batches [][]Export) error {
 		}
 	}
 	return nil
-}
-
-// setWaiting records which of the builds in the inbox the addon has not
-// yet shown to be loaded, for the Status card.
-func (s *Sync) setWaiting(builds []Build) {
-	var n int
-	var who []string
-	for _, b := range builds {
-		if s.seen[b.ID] {
-			continue
-		}
-		n++
-		if name := characterName(b.Character); name != "" && !slices.Contains(who, name) {
-			who = append(who, name)
-		}
-	}
-	s.mu.Lock()
-	s.status.Waiting, s.status.WaitingFor = n, who
-	s.mu.Unlock()
-}
-
-// arrivals runs when the folder has gone quiet after an export. The
-// client has just written the inbox file from memory, so a waiting
-// build whose id is in a file the companion did not write is a build
-// the addon loaded at its login: it has arrived. A file that is still
-// the companion's own says nothing.
-func (s *Sync) arrivals(p string) {
-	if len(s.builds) == 0 {
-		return
-	}
-	old, err := os.ReadFile(InboxPath(p))
-	if err != nil || bytes.Equal(old, s.lastBody[p]) {
-		return
-	}
-	for _, b := range s.builds {
-		if !s.seen[b.ID] && bytes.Contains(old, []byte(quote(b.ID))) {
-			s.seen[b.ID] = true
-		}
-	}
-	s.setWaiting(s.builds)
 }

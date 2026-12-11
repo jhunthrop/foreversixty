@@ -26,7 +26,6 @@ This is the best Arms Warrior on Forever. Arms is the two-handed warrior: Rend, 
 - Ranks: a spell at an older rank than your level calls for, because the trainer visit was skipped.
 - Pull preparation: a missing flask, food, weapon enchant and combat potion.
 - Death review: dying, which ends your contribution for the rest of the pull.
-- Rotation adherence: buttons outside the priority list taking globals the list would have used.
 
 **Consumables and world buffs.** Before a boss you want a flask (Flask of Natural Aggression) from fifty-five; food (Smoked Desert Dumplings) from forty-five; a weapon enchant (Elemental Sharpening Stone) from fifty; a combat potion (Mighty Rage Potion) from forty-six, and the potion as often as its timer allows. World buffs are never expected: Forever raids have none, so a missing one is never held against anyone.
 
@@ -39,7 +38,6 @@ This is the best Arms Warrior on Forever. Arms is the two-handed warrior: Rend, 
 - drill.ranks: Visit your trainer every time you level, then check each button on the priority list against the rank your level calls for.
 - drill.preparation: Before every boss, check a flask from fifty-five, food from thirty-five, a weapon enchant from fifty and a combat potion from forty-six on your bars and in your buffs. Do it on the walk to the pull, not after it.
 - drill.death: Before the pull, find the spot where the boss does not cleave or breathe. Keep a healing potion on a key you can reach without looking.
-- drill.adherence: On trash pulls, play only the buttons on the priority list for three minutes. Anything else on your bars waits.
 
 ## Voice
 

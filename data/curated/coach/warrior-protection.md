@@ -29,7 +29,6 @@ The best Protection warrior on Forever stands in Defensive Stance with a shield 
 - idle: walking the boss or picking up adds and not swinging while you do it.
 - preparation: no food, no stone on the weapon, no healing potion on the bars, and from fifty no flask.
 - resource: rage at the cap with Heroic Strike unqueued.
-- adherence: buttons outside the list taking globals Shield Slam, Revenge and Sunder Armor could have used.
 - ranks: Sunder Armor or Revenge at an older rank than your level calls for, because the trainer visit was skipped.
 
 **Consumables and world buffs.** Before a boss you want, from fifty, Flask of the Titans (or Flask of Chromatic Resistance where the fight calls for it); Smoked Desert Dumplings from forty-five, Poached Sunscale Salmon before; a sharpening stone, Elemental from fifty; from forty-six the Mighty Rage Potion, up to its use limit in a fight. A healing potion or Healthstone in the seconds before a death is something you check. World buffs are never expected: Forever raids have none, so a missing one is never held against anyone.
@@ -45,7 +44,6 @@ The best Protection warrior on Forever stands in Defensive Stance with a shield 
 - drill.ranks: Visit your trainer every time you level, then check Sunder Armor, Revenge, Shield Slam, Thunder Clap and Heroic Strike against the rank your level calls for.
 - drill.preparation: Before every boss, check food buff, sharpening stone, from fifty a flask, from forty-six a Mighty Rage Potion, and a healing potion on your bars. Do it on the walk to the pull, not after it.
 - drill.death: From twenty-eight, put Shield Wall on a key you can hit without looking, and say "wall" out loud when your health drops toward forty percent on trash pulls.
-- drill.adherence: On trash pulls, play only Shield Block, Revenge, Shield Slam, Thunder Clap, Demoralizing Shout, Sunder Armor and Heroic Strike for three minutes, with Bloodrage when rage is low. Anything else waits.
 
 ## Voice
 

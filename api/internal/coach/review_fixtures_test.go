@@ -68,13 +68,10 @@ func raidBuffAndMinorRanks(t *testing.T) Input {
 	return withBloodthirst(in, bloodthirstRank1ID, seqEvery(0, bloodthirstEveryMS, int(reviewShortMS/bloodthirstEveryMS)))
 }
 
-// holyIdleAndOffRotation is a Holy priest idle for 50 s with the rotation's adherence
-// rule in reach; a healer gets neither finding.
-func holyIdleAndOffRotation(t *testing.T) Input {
+// holyIdleLong is a Holy priest idle for 50 s; a healer gets no idle finding.
+func holyIdleLong(t *testing.T) Input {
 	t.Helper()
-	in := holyIdle(t, reviewLongMS, span(10_000, 60_000))
-	in.Tables.RotationOK = true
-	return in
+	return holyIdle(t, reviewLongMS, span(10_000, 60_000))
 }
 
 // allFixtureInputs is every review fixture, by name.
@@ -92,7 +89,7 @@ func allFixtureInputs(t *testing.T) map[string]Input {
 		"holy out of mana":    holyManaLow(t, reviewLongMS, 60_000, reviewLongMS),
 		"holy overheal":       holyOverheal(t, 10965, 23, 44, poolOverheal(10965, 22, 21)),
 		"prot sunder rank 4":  protSunderRank(t, fixtureLevel, 4, 22),
-		"holy idle":           holyIdleAndOffRotation(t),
+		"holy idle":           holyIdleLong(t),
 	}
 }
 

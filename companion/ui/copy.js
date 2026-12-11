@@ -87,15 +87,10 @@ const COPY = (() => {
         notYetHelp: T.statusCreditNotYetHelp,
         separator: T.joint,
       },
-      // The Addon row's Check for builds now button and the line it leaves.
-      checkBuilds: T.statusCheckBuilds,
+      // The Addon row's Check now button and the line it leaves.
+      checkNow: T.statusCheckNow,
       checking: T.statusChecking,
-      checked: (when, found) => fill(T.statusChecked, { when, found }),
-      checkedBuilds: (n, who) => {
-        const builds = count(T.countBuilds, n);
-        return who.length ? fill(T.statusCheckedBuildsFor, { builds, who: who.join(', ') }) : builds;
-      },
-      checkedNothing: T.statusCheckedNothing,
+      checked: (when) => fill(T.statusChecked, { when }),
       // The Install the addon into <folder> button while it works. The button's label and the
       // version lines come from the snapshot (copy.go).
       installingAddon: T.statusInstallingAddon,

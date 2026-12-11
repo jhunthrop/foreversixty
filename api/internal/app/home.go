@@ -59,11 +59,9 @@ func (s *Service) inputOf(ctx context.Context, card rankings.Character) (homeInp
 	var decoded fs1.Decoded
 	if has {
 		in.synced, in.source = &exp.CapturedAt, exp.Source
-		if decoded, in.hasExport = fs1.Decode(exp.Code); in.hasExport {
-			in.talents = decoded.Talents.Trees
-			if in.level == nil && decoded.HasLevel {
-				in.level = &decoded.Level
-			}
+		var ok bool
+		if decoded, ok = fs1.Decode(exp.Code); ok && in.level == nil && decoded.HasLevel {
+			in.level = &decoded.Level
 		}
 	}
 	in.band, in.found = s.bandOf(in.spec, in.level, s.factionOf(card, decoded))
@@ -78,15 +76,14 @@ func (s *Service) factionOf(card rankings.Character, decoded fs1.Decoded) string
 	return sims.RaceFaction(decoded.DataBuild, decoded.RaceSlug)
 }
 
-// bandOf is the spec's band for the level and faction under the preset the band reads at
-// (upgrades.PresetFor, the /char panel's choice); found is false when any part is unknown or
-// nothing is published. A file that cannot be read is logged and reads as not published.
+// bandOf is the spec's raid band at level 60 for the faction; found is false below 60, when
+// any part is unknown or when nothing is published. A file that cannot be read is logged and reads as not published.
 func (s *Service) bandOf(spec string, level *int, faction string) (bis.Band, bool) {
-	band, ok := upgrades.LevelBand(level)
+	band, ok := upgrades.RaidBand(level)
 	if !ok || spec == "" || faction == "" {
 		return bis.Band{}, false
 	}
-	b, found, err := bis.LoadPresetBand(s.Data.BisDataDir(), s.Data.BisBuild(), spec, band, faction, upgrades.PresetFor(band))
+	b, found, err := bis.LoadPresetBand(s.Data.BisDataDir(), s.Data.BisBuild(), spec, band, faction, bis.RaidPreset)
 	if err != nil {
 		s.logger().Warn("app", "op", "home_band", "spec", spec, "err", err)
 	}

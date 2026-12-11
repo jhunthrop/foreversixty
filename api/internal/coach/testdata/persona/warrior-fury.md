@@ -25,7 +25,6 @@ The priority, in words: Bloodthirst first, then Whirlwind, then Heroic Strike wi
 - drill.ranks: Visit your trainer every time you level and read your spellbook after: Bloodthirst, Whirlwind, Execute, Heroic Strike and Battle Shout should all show their top rank.
 - drill.preparation: Before every boss, check four things: flask, food buff, sharpening stone on both weapons, a Mighty Rage Potion on your bars. Do it on the walk to the pull, not after it.
 - drill.death: Before the pull, find the spot behind the boss, out of its cleave. With Death Wish running, keep a healing potion on a key you can reach without looking.
-- drill.adherence: On trash pulls, play only Bloodrage, Death Wish, Battle Shout, Execute, Bloodthirst, Whirlwind and Heroic Strike for three minutes. Anything else on your bars waits.
 
 ## Voice
 

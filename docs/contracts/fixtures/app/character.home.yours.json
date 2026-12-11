@@ -290,12 +290,7 @@
           "item_level": 65
         }
       }
-    ],
-    "talents": {
-      "state": "optimized",
-      "points_differ": 0,
-      "band_points": 51
-    }
+    ]
   },
   "error": null,
   "request_id": "9f2c41d07ab3e655"

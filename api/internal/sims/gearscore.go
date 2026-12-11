@@ -55,9 +55,6 @@ type gearData struct {
 	bis               map[string]map[string]map[int][][]int // build -> spec -> band -> sets (bestInSlot)
 	bisRows           map[string]map[string][]bisEntry      // build -> spec -> entries (bandpicks.go)
 	chances           map[string]map[lootKey]float64        // build -> drop chances (bandpicks.go)
-	// rotations is rotation.go's per-build read of addon-data.json and spellranks.json.
-	rotations       map[string]*buildRotations // build -> the shipped rotations
-	rotationsLogged map[string]bool            // builds whose files failed to read, logged once
 }
 
 var (
@@ -85,8 +82,6 @@ func SetGearData(t *trees.Data, dir string) {
 		bis:               map[string]map[string]map[int][][]int{},
 		bisRows:           map[string]map[string][]bisEntry{},
 		chances:           map[string]map[lootKey]float64{},
-		rotations:         map[string]*buildRotations{},
-		rotationsLogged:   map[string]bool{},
 	}
 }
 
@@ -144,15 +139,9 @@ func GearScore(ctx context.Context, gearCode string, spec string) (float64, erro
 // that band in it).
 var ErrNoBestInSlot = errors.New("sims: no best-in-slot set")
 
-// The best-in-slot bands: pipeline.addonbis.BIS_LEVEL_BANDS, one every ten
-// levels from 20 to 60, the same rungs the addon's Gear.bandFor climbs.
-const (
-	// FirstGearBand is the lowest band: below it no best-in-slot set exists.
-	FirstGearBand = 20
-	// FullGearBand is the level-60 band, whose set is "full gear".
-	FullGearBand = 60
-	gearBandStep = 10
-)
+// FullGearBand is the level-60 band, whose set is "full gear": raid first, the only band
+// gear is measured in.
+const FullGearBand = 60
 
 // bandKey is one FullGearScore cache entry: a spec in one band.
 type bandKey struct {
@@ -160,18 +149,15 @@ type bandKey struct {
 	band int
 }
 
-// GearBand is the band a character of level is measured in, by the addon's
-// own rule (Gear.bandFor, addon/ForeverSixty/Gear.lua): the highest band at or
-// below the level, rounded down to the band step and capped at 60, that
-// spec's bis/<spec>.json in build has a set for (a spec in progress may skip
-// a band, so the rule steps down to the next one). ok is false below
-// FirstGearBand, and when no band at or below the level has a set: there is
-// nothing to measure against.
+// GearBand is the band a character of level is measured in: FullGearBand at level 60, when
+// spec's bis/<spec>.json in build has a level 60 set. ok is false below 60 (raid first: gear
+// is measured at 60 only) and when there is no level 60 set: there is nothing to measure
+// against.
 func GearBand(ctx context.Context, build, spec string, level int) (band int, ok bool, err error) {
 	if err := ctx.Err(); err != nil {
 		return 0, false, err
 	}
-	if level < FirstGearBand {
+	if level < FullGearBand {
 		return 0, false, nil
 	}
 	gearMu.RLock()
@@ -184,12 +170,10 @@ func GearBand(ctx context.Context, build, spec string, level int) (band int, ok 
 	if err != nil {
 		return 0, false, err
 	}
-	for candidate := min(FullGearBand, level/gearBandStep*gearBandStep); candidate >= FirstGearBand; candidate -= gearBandStep {
-		if len(sets[candidate]) > 0 {
-			return candidate, true, nil
-		}
+	if len(sets[FullGearBand]) == 0 {
+		return 0, false, nil
 	}
-	return 0, false, nil
+	return FullGearBand, true, nil
 }
 
 // FullGearScore is the mark a gear score is measured against: GearScore of
@@ -198,8 +182,7 @@ func GearBand(ctx context.Context, build, spec string, level int) (band int, ok 
 // faction), under the same build's weights GearScore uses - so a score and its
 // mark always come from one build. A spec's weights are in its own units (a
 // healer's full set scores about 400, a rogue's about 5,700), which is why
-// the mark is per spec; band is the character's own (GearBand), so a
-// character below 60 is measured against the best set for its level.
+// the mark is per spec; band is the character's own (GearBand, always 60).
 // Computed once per (build, spec, band) and cached.
 func FullGearScore(ctx context.Context, build, spec string, band int) (float64, error) {
 	if err := ctx.Err(); err != nil {

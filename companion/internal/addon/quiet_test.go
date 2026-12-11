@@ -29,7 +29,9 @@ func newQuietRig(t *testing.T, savedAt time.Time) *quietRig {
 	}
 	r := &quietRig{t: t, dir: dir, path: filepath.Join(dir, SavedVariablesName+".lua"), logs: &bytes.Buffer{}}
 	r.touch(SavedVariablesName+".lua", savedAt)
-	api := &countingAPI{fakeAPI: fakeAPI{inbox: Inbox{Builds: []Build{{ID: "b1", Name: "Holy", Code: "FSB1:x"}}}}}
+	api := &countingAPI{fakeAPI: fakeAPI{inbox: Inbox{Messages: []Message{
+		{Type: MessageGuild, Character: "us/normal/obnoxious", GuildName: "OLYMPUS XXVII"},
+	}}}}
 	r.s = New(Options{Paths: func() []string { return []string{r.path} }, API: api,
 		Log: slog.New(slog.NewTextHandler(r.logs, nil))})
 	return r
@@ -172,39 +174,21 @@ func TestALogoutExportIsFollowedByOneInboxFetchWhenTheFolderGoesQuiet(t *testing
 	}
 }
 
-// Check for builds now fetches at once, whatever the timer says, and reports what was new.
-func TestCheckNowFetchesAtOnceAndReportsWhatIsNew(t *testing.T) {
+// Check now fetches at once, whatever the timer says, and stamps when it looked.
+func TestCheckNowFetchesAtOnce(t *testing.T) {
 	r := newQuietRig(t, t0.Add(-time.Hour))
 	api := r.s.o.API.(*countingAPI)
 	r.poll(t0)
-	got, err := r.s.CheckNow(t.Context(), t0.Add(time.Second))
+	at := t0.Add(time.Second)
+	got, err := r.s.CheckNow(t.Context(), at)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if api.fetches != 2 || got.New != 0 {
-		t.Fatalf("fetches = %d, found %+v: the build was already rendered", api.fetches, got)
+	if api.fetches != 2 || !got.At.Equal(at) {
+		t.Fatalf("fetches = %d, checked %+v", api.fetches, got)
 	}
-	api.inbox.Builds = append(api.inbox.Builds, Build{ID: "b2", Name: "Beast Mastery build",
-		Character: "us/pvp/bow-jackzon", Code: "FSB1:y"})
-	got, err = r.s.CheckNow(t.Context(), t0.Add(2*time.Second))
-	if err != nil {
-		t.Fatal(err)
-	}
-	if got.New != 1 || len(got.For) != 1 || got.For[0] != "Bow Jackzon" {
-		t.Errorf("found %+v", got)
-	}
-	if r.s.Status().Checked.New != 1 {
+	if !r.s.Status().Checked.At.Equal(at) {
 		t.Errorf("status = %+v", r.s.Status().Checked)
-	}
-}
-
-func TestACharacterKeyReadsAsTheNameThePlayerKnows(t *testing.T) {
-	for key, want := range map[string]string{
-		"us/pvp/bow-jackzon": "Bow Jackzon", "us/normal/obnoxious": "Obnoxious", "": "", "us/pvp/": "",
-	} {
-		if got := characterName(key); got != want {
-			t.Errorf("characterName(%q) = %q, want %q", key, got, want)
-		}
 	}
 }
 
@@ -219,18 +203,18 @@ func (c *countingAPI) AddonInbox(ctx context.Context) (Inbox, error) {
 	return c.fakeAPI.AddonInbox(ctx)
 }
 
-// The walk of 22 Oct: a build sent in game is in the file the client rewrote at the logout
-// within ten seconds of the burst, so a player who logs out and straight back in finds it.
-func TestABuildSentInGameIsInTheInboxSecondsAfterTheLogoutBurst(t *testing.T) {
+// The walk of 22 Oct: a message that arrives in game is in the file the client rewrote at the
+// logout within ten seconds of the burst, so a player who logs out and straight back in finds it.
+func TestAMessageIsInTheInboxSecondsAfterTheLogoutBurst(t *testing.T) {
 	r := newQuietRig(t, t0.Add(-time.Hour))
 	api := r.s.o.API.(*countingAPI)
-	r.poll(t0) // in game: the build is written
+	r.poll(t0) // in game: the message is written
 	if !r.written() {
-		t.Fatal("the build was not written while the player was in game")
+		t.Fatal("the message was not written while the player was in game")
 	}
-	// The client rewrites every SavedVariables file and the inbox from memory (no builds).
+	// The client rewrites every SavedVariables file and the inbox from memory (no messages).
 	logout := t0.Add(time.Minute)
-	if err := os.WriteFile(InboxPath(r.path), []byte("ForeverSixtyInbox = {builds = {}}\n"), 0o644); err != nil {
+	if err := os.WriteFile(InboxPath(r.path), []byte("ForeverSixtyInbox = {messages = {}}\n"), 0o644); err != nil {
 		t.Fatal(err)
 	}
 	r.touch("Other.lua", logout)
@@ -240,7 +224,7 @@ func TestABuildSentInGameIsInTheInboxSecondsAfterTheLogoutBurst(t *testing.T) {
 	for sec := 1; sec <= 12; sec++ {
 		at := end.Add(time.Duration(sec) * time.Second)
 		r.poll(at)
-		if b, _ := os.ReadFile(InboxPath(r.path)); strings.Contains(string(b), `"b1"`) {
+		if b, _ := os.ReadFile(InboxPath(r.path)); strings.Contains(string(b), `"OLYMPUS XXVII"`) {
 			landed = at
 			break
 		}
@@ -249,7 +233,7 @@ func TestABuildSentInGameIsInTheInboxSecondsAfterTheLogoutBurst(t *testing.T) {
 		t.Fatal("the inbox never came back after the logout")
 	}
 	if d := landed.Sub(end); d > 10*time.Second {
-		t.Errorf("the build was back %v after the burst, want within 10 s", d)
+		t.Errorf("the message was back %v after the burst, want within 10 s", d)
 	}
 	if api.fetches != 2 {
 		t.Errorf("fetches = %d, want the first pass and the one logout fetch", api.fetches)
@@ -288,46 +272,5 @@ func TestTheHeldFileSafetyIsUnchanged(t *testing.T) {
 	}
 	if QuietSaved > 5*time.Second || QuietFolder > 5*time.Second {
 		t.Errorf("the quiet windows are %v and %v: the write is meant to follow the logout by seconds", QuietSaved, QuietFolder)
-	}
-}
-
-// The Status card's waiting line: a build the companion found after its first look is waiting
-// until a logout leaves the client's own copy of the inbox with the build in it.
-func TestABuildIsWaitingUntilALogoutShowsTheAddonHeldIt(t *testing.T) {
-	r := newQuietRig(t, t0.Add(-time.Hour))
-	api := r.s.o.API.(*countingAPI)
-	api.inbox = Inbox{}
-	r.poll(t0) // the first look: an empty inbox, nothing waiting
-	if st := r.s.Status(); st.Waiting != 0 {
-		t.Fatalf("waiting = %d before any build was sent", st.Waiting)
-	}
-	api.inbox = Inbox{Builds: []Build{{ID: "b1", Name: "Holy", Character: "us/pvp/bow-jackzon", Code: "FSB1:x"}}}
-	if _, err := r.s.CheckNow(t.Context(), t0.Add(time.Second)); err != nil {
-		t.Fatal(err)
-	}
-	if st := r.s.Status(); st.Waiting != 1 || len(st.WaitingFor) != 1 || st.WaitingFor[0] != "Bow Jackzon" {
-		t.Fatalf("status = %+v, want one build waiting for Bow Jackzon", st)
-	}
-	// A logout in which the addon never loaded it: the client writes the inbox without it.
-	logout := t0.Add(time.Minute)
-	if err := os.WriteFile(InboxPath(r.path), []byte("ForeverSixtyInbox = {builds = {}}\n"), 0o644); err != nil {
-		t.Fatal(err)
-	}
-	r.touch(SavedVariablesName+".lua", logout)
-	r.s.fresh[r.path] = true
-	r.poll(logout.Add(5 * time.Second))
-	if st := r.s.Status(); st.Waiting != 1 {
-		t.Fatalf("waiting = %d after a logout that did not hold the build", st.Waiting)
-	}
-	// The next logout, after the addon loaded the file with the build: its dump has the id.
-	logout2 := t0.Add(10 * time.Minute)
-	if err := os.WriteFile(InboxPath(r.path), []byte("ForeverSixtyInbox = {\n[\"builds\"] = {{[\"id\"] = \"b1\"}},\n}\n"), 0o644); err != nil {
-		t.Fatal(err)
-	}
-	r.touch(SavedVariablesName+".lua", logout2)
-	r.s.fresh[r.path] = true
-	r.poll(logout2.Add(5 * time.Second))
-	if st := r.s.Status(); st.Waiting != 0 {
-		t.Errorf("waiting = %d after a logout that held the build", st.Waiting)
 	}
 }

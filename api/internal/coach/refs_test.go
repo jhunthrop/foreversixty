@@ -126,8 +126,21 @@ func TestResolveRefs_TheBuildIsTheOneInForceAtTheFight(t *testing.T) {
 	}
 }
 
-func TestLevelBand(t *testing.T) {
-	for level, want := range map[int]int{0: 0, 19: 0, 20: 20, 39: 30, 60: 60, 63: 60} {
+// Under 60 a validated DPS spec has no sim reference and nothing to prepare: the pool answers,
+// and the level was known, so it is not the no-level case either.
+func TestResolveRefs_Below60NoSim(t *testing.T) {
+	r, fake := resolverFor(t, fakeValidated{"warrior-fury": true})
+	refs, err := r.Refs(context.Background(), onyxia40Fury, "us/normal/x", RoleDPS, 45, 232_000, fightAt)
+	if err != nil || refs.Sim != nil || refs.SimPreparing || refs.SimNoLevel || len(fake.Ran()) != 0 {
+		t.Fatalf("%+v %v ran %v", refs, err, fake.Ran())
+	}
+}
+
+func TestSimBandsAre60Only(t *testing.T) {
+	if len(simBands) != 1 || simBands[0] != 60 {
+		t.Fatalf("simBands = %v, want [60]", simBands)
+	}
+	for level, want := range map[int]int{0: 0, 19: 0, 20: 0, 39: 0, 59: 0, 60: 60, 63: 60} {
 		if got := LevelBand(level); got != want {
 			t.Errorf("LevelBand(%d) = %d, want %d", level, got, want)
 		}

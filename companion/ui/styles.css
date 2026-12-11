@@ -431,8 +431,8 @@ section.enter { animation: page-in var(--dur-med) var(--ease); }
 .row .v.muted, .row .v .muted-word { color: var(--color-muted); }
 .row .v .sub { display: block; margin-top: 2px; font-size: var(--text-small); line-height: 1.45; color: var(--color-muted); font-weight: 400; }
 .row .v .sub.warn { color: var(--tone-warn); }
-.row .v .check-builds { margin-top: 6px; }
-.row .k .check-builds { display: block; margin-top: 4px; white-space: normal; text-align: left; }
+.row .v .check-now { margin-top: 6px; }
+.row .k .check-now { display: block; margin-top: 4px; white-space: normal; text-align: left; }
 .stale-cap { padding: 10px 16px 0; color: var(--color-muted); font: 600 var(--text-small)/1.4 var(--font-body); }
 
 /* The game folders under Status. */

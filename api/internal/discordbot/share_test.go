@@ -94,7 +94,7 @@ func TestShareRecomputesAsAVisitorOnce(t *testing.T) {
 
 func TestShareRefusesAnotherGuildsOrAnExpiredToken(t *testing.T) {
 	w := newLookupWorld(t)
-	answer := w.command(t, pressDiscord, "bis", map[string]string{"spec": "hunter-marksmanship", "phase": "60"}).Message
+	answer := w.command(t, pressDiscord, "bis", map[string]string{"spec": "hunter-marksmanship", "phase": phasePreRaid}).Message
 	id := answer.Components[0][0].CustomID
 	w.exec(t, `update discord_shares set expires_at = now() - interval '1 minute'`)
 	if rep := w.pressShare(t, id); rep.Message.Content != commonCopy.Failure {

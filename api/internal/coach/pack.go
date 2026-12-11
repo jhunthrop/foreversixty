@@ -2,7 +2,7 @@ package coach
 
 import ratingengine "github.com/jhunthrop/foreversixty/logs/engine/rating"
 
-// Code names one of the eight findings (§6.2). The JSON names are the spec's.
+// Code names one of the seven findings (§6.2). The JSON names are the spec's.
 type Code string
 
 const (
@@ -13,7 +13,6 @@ const (
 	CodeRanks       Code = "ranks"
 	CodePreparation Code = "preparation"
 	CodeDeath       Code = "death"
-	CodeAdherence   Code = "adherence"
 )
 
 // Severity is a finding's tier: major ranks before minor (§6.1).
@@ -211,5 +210,5 @@ type resourceWaste struct {
 	Name string
 }
 
-// check is one finding's rule (F1–F8), one function per file.
+// check is one finding's rule (F1–F7), one function per file.
 type check func(in Input, c Counted) outcome

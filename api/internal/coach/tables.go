@@ -186,7 +186,6 @@ func (f *FileTables) TablesFor(ctx context.Context, row summary.RosterRow, encou
 	// A spec with no embedded rotation has no cast spells, and F5 reads no low ranks for it,
 	// as it read none when the addon shipped no rotation for the spec.
 	t.CastSpells, _ = CastSpellsFor(slug, class.families)
-	t.Rotation, t.RotationOK = sims.RotationFor(build, slug, int(row.Level))
 	cat := consumables.Load()
 	t.Consumables, _ = cat.ForPlayer(row.Role, slug, row.Level)
 	t.RaidBuffs = cat.RaidBuffs

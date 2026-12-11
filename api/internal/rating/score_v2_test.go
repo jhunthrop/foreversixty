@@ -412,54 +412,50 @@ func TestScoreV2ScoresALoggedRaidersFiveComponents(t *testing.T) {
 	}
 }
 
-// Below 60 the gear component measures against the character's own level band's best set
-// (the addon's Gear.bandFor rule): a level-30 export is a share of the band-30 set, a
-// level-15 one has no band and no gear component, and an export with no level= section is
-// measured against the level-60 set as before.
-func TestScoreV2MeasuresGearBelow60AgainstTheLevelsOwnBand(t *testing.T) {
+// Raid first (ruling 6): the Forever Score is for level 60 only. A level 45 export, or a
+// stored level of 45 with no level= section, has no score at all.
+func TestScoreAbsentBelow60(t *testing.T) {
 	fx := seedLoggedRaider(t)
 	ctx := context.Background()
 	code, _ := fixtureGear(t)
-	gearAt := func(export string) ScoreV2 {
-		t.Helper()
+	mustExec(t, fx.pool, `update addon_exports set export = $2 where character_key = $1`, fx.main, code+"|level=45")
+	if got, err := fx.store.ScoreV2(ctx, fx.main); !errors.Is(err, ErrBelow60) || !errors.Is(err, ErrNoLogs) {
+		t.Fatalf("level 45 export: score %+v, err %v; want ErrBelow60 (an ErrNoLogs)", got, err)
+	}
+	mustExec(t, fx.pool, `update addon_exports set export = $2 where character_key = $1`, fx.main, code)
+	mustExec(t, fx.pool, `update characters set level = 45 where key = $1`, fx.main)
+	if _, err := fx.store.ScoreV2(ctx, fx.main); !errors.Is(err, ErrBelow60) {
+		t.Fatalf("stored level 45: err %v, want ErrBelow60", err)
+	}
+}
+
+// At 60 the score is what it always was: a level=60 export, an export with no level= section
+// and a stored level of 60 all score the same gear share of the level 60 set.
+func TestScoreUnchangedAt60(t *testing.T) {
+	fx := seedLoggedRaider(t)
+	ctx := context.Background()
+	code, _ := fixtureGear(t)
+	full, err := sims.FullGearScore(ctx, "1.60.1.70291", "warrior-arms", sims.FullGearBand)
+	if err != nil {
+		t.Fatal(err)
+	}
+	wantGear := int(math.Round(GearMax * fx.gearScore / full))
+	var first ScoreV2
+	for i, export := range []string{code + "|level=60", code} {
 		mustExec(t, fx.pool, `update addon_exports set export = $2 where character_key = $1`, fx.main, export)
+		mustExec(t, fx.pool, `update characters set level = 60 where key = $1`, fx.main)
 		got, err := fx.store.ScoreV2(ctx, fx.main)
 		if err != nil {
 			t.Fatal(err)
 		}
-		return got
-	}
-
-	band30, err := sims.FullGearScore(ctx, "1.60.1.70291", "warrior-arms", 30)
-	if err != nil {
-		t.Fatal(err)
-	}
-	band60, err := sims.FullGearScore(ctx, "1.60.1.70291", "warrior-arms", sims.FullGearBand)
-	if err != nil {
-		t.Fatal(err)
-	}
-	level30 := gearAt(code + "|level=30")
-	if want := int(math.Round(GearMax * fx.gearScore / band30)); level30.Components.Gear != want {
-		t.Errorf("level 30: gear %d, want %d (%.1f of the band-30 set's %.1f)",
-			level30.Components.Gear, want, fx.gearScore, band30)
-	}
-	if level30.GearScore != level30.Components.Gear || level30.Score != level30.Components.Gear+
-		level30.Components.Experience+level30.Components.Parses+level30.Components.Attendance+
-		level30.Components.Discipline {
-		t.Errorf("level 30: gear_score %d and score %d do not follow the components %+v",
-			level30.GearScore, level30.Score, level30.Components)
-	}
-	noLevel := gearAt(code)
-	if want := int(math.Round(GearMax * fx.gearScore / band60)); noLevel.Components.Gear != want {
-		t.Errorf("no level: gear %d, want %d against the level-60 set", noLevel.Components.Gear, want)
-	}
-	if level30.Components.Gear <= noLevel.Components.Gear {
-		t.Errorf("the same gear at level 30 (%d) should score above its share of the level-60 set (%d)",
-			level30.Components.Gear, noLevel.Components.Gear)
-	}
-	if level15 := gearAt(code + "|level=15"); level15.Components.Gear != 0 || level15.GearScore != 0 {
-		t.Errorf("level 15, below the first band: gear %d (gear_score %d), want 0",
-			level15.Components.Gear, level15.GearScore)
+		if got.Components.Gear != wantGear {
+			t.Errorf("%q: gear %d, want %d", export, got.Components.Gear, wantGear)
+		}
+		if i == 0 {
+			first = got
+		} else if got.Score != first.Score || got.Components != first.Components {
+			t.Errorf("no level= section scores %+v, level=60 %+v", got, first)
+		}
 	}
 }
 

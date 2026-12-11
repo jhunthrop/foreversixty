@@ -20,8 +20,8 @@ type HomeUpgrades struct{ Homes HomeAnswers }
 // no-gear line is widget.noGear, the others are the Home answer's own words).
 const (
 	sentenceNoGear  = "Add the addon to see your upgrades."
-	sentenceUnder20 = "Best in slot starts at 20."
-	sentenceNoSpec  = "Set a spec in the planner to see this."
+	sentenceBelow60 = "Reach level 60 to see your raid upgrades."
+	sentenceNoSpec  = "Set a spec to see this."
 	sentenceNoList  = "No best in slot list published yet for this spec and level range."
 	sentenceAllBest = "Every slot matches the list."
 )
@@ -57,7 +57,7 @@ func upgradesOf(h app.Home) *WidgetUpgrades {
 
 func sentenceFor(state string) *string {
 	words := map[string]string{
-		app.StateNoGear: sentenceNoGear, app.StateUnder20: sentenceUnder20, app.StateNoSpec: sentenceNoSpec,
+		app.StateNoGear: sentenceNoGear, app.StateBelow60: sentenceBelow60, app.StateNoSpec: sentenceNoSpec,
 		app.StateNoList: sentenceNoList, app.StateOK: sentenceAllBest,
 	}[state]
 	if words == "" {

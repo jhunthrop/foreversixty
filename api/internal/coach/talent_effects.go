@@ -61,8 +61,8 @@ type shardGate struct {
 }
 
 // shardGates: Shadowburn costs a Soul Shard; Shadow and Flame refunds it on 20% of casts a
-// rank (426316, 100% at 5/5), which both Destruction orders fill by 44 (raid 42, leveling
-// 44; TestShardGateLevelIsWhereTheShippedOrdersFillTheTalent).
+// rank (426316, 100% at 5/5), which both shipped Destruction orders filled by 44 (raid 42,
+// leveling 44) when the talent orders still shipped (addon-builds.json, gone with raid first).
 var shardGates = map[string]shardGate{
 	"Shadowburn": {Talent: "Shadow and Flame", Rank: 5, Level: 44},
 }

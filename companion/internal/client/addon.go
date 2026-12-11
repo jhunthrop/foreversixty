@@ -33,9 +33,8 @@ func (c *Client) PostAddonExports(ctx context.Context, chars []addon.Export, out
 	return out, nil
 }
 
-// AddonInbox fetches the inbox v2 body: the builds the player chose on
-// the site and every typed message (addon.Inbox decodes it message by
-// message).
+// AddonInbox fetches the inbox v2 body: every typed message (addon.Inbox
+// decodes it message by message).
 func (c *Client) AddonInbox(ctx context.Context) (addon.Inbox, error) {
 	var out addon.Inbox
 	if _, err := c.do(ctx, request{

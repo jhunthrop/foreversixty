@@ -32,7 +32,6 @@ var kindGroups = map[Kind]Group{
 	RaidStarting:              GroupRaids,
 	LootAwarded:               GroupGear,
 	BisChanged:                GroupGear,
-	BandEntered:               GroupGear,
 	GameMilestone:             GroupGear,
 	SimFinished:               GroupGear,
 	ReportReady:               GroupLogs,

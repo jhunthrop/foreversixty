@@ -32,41 +32,21 @@ components:
       description: >-
         GET /v1/addon/inbox's data: contract 3 of docs/contracts/addon-v2.md, the body
         docs/contracts/fixtures/inbox-v2.json pins. `format` is the version the companion writes
-        into ForeverSixtyInbox.lua; `builds` is the pre-v2 list, kept for one release beside the
-        `build` messages that repeat it.
-      required: [format, generated_at, builds, messages]
+        into ForeverSixtyInbox.lua.
+      required: [format, generated_at, messages]
       properties:
         format: { type: integer, enum: [2] }
         generated_at: { type: string, format: date-time, description: "RFC 3339, UTC" }
-        builds:
-          type: array
-          items:
-            type: object
-            required: [id, name, code]
-            properties:
-              id: { type: string }
-              name: { type: string }
-              character: { type: string, description: "character key region/ruleset/name-slug; absent reaches every character" }
-              code: { type: string, description: "the build's FSB1 addon code" }
         messages:
           type: array
           items: { $ref: '#/components/schemas/AddonInboxMessage' }
     AddonInboxMessage:
       description: >-
         One typed message, selected by `type`; a reader skips a type it does not know.
-        `character` is the character key region/ruleset/name-slug (the form builds have always
-        carried), absent on an upgrade or weights message whose run names none of the account's
-        characters. Player-visible strings (name, item_name, source, biggest_loss,
+        `character` is the character key region/ruleset/name-slug, absent on an upgrade or weights message whose run names none of the account's
+        characters. Player-visible strings (item_name, source, biggest_loss,
         consumables_missed, raid, guild_name) are plain words; ids are lookup keys only.
       oneOf:
-        - type: object
-          title: build
-          required: [type, name, code]
-          properties:
-            type: { type: string, enum: [build] }
-            character: { type: string }
-            name: { type: string }
-            code: { type: string }
         - type: object
           title: upgrade
           required: [type, slot, item_id, delta, unit]
@@ -161,7 +141,6 @@ components:
                   loss_seconds: { type: integer }
                   deaths: { type: integer }
                   consumables_missed: { type: array, items: { type: string, enum: [flask, food] } }
-                  adherence: { type: number, minimum: 0, maximum: 1, description: "share of the player's ability casts that the spec's shipped rotation lists for the character's level band, to two decimals; absent without a shipped rotation, under 10 ability casts, when the level could not be read, or for a fight rated before migration 0037" }
         - type: object
           title: loot_values
           required: [type, character, raid, items]
@@ -218,36 +197,6 @@ components:
               description: >-
                 When the site received the character's newest in-game sim request (UTC), not the
                 player's own wall time; absent when it never asked
-    BuildInput:
-      type: object
-      required: [class_id, race_id, tree_version, point_order]
-      properties:
-        class_id: { type: integer, description: "Class id present in classes.json for tree_version" }
-        race_id: { type: integer, description: "Race id present in races.json for tree_version" }
-        tree_version: { type: string, example: "1.15.9.69722", description: "Client build id the API has data for" }
-        point_order:
-          type: array
-          maxItems: 51
-          items: { type: integer }
-          description: "Talent id per point spent, in the order the points were spent"
-        gear:
-          type: object
-          additionalProperties: { type: integer }
-          description: "Item id per planner slot: head neck shoulder back chest wrist hands waist legs feet finger1 finger2 trinket1 trinket2 main_hand off_hand ranged"
-        title: { type: string, maxLength: 60 }
-    Build:
-      type: object
-      required: [id, class_id, race_id, tree_version, point_order, gear, created_at, views]
-      properties:
-        id: { type: string, minLength: 8, maxLength: 8, example: "k7x2qm4a" }
-        class_id: { type: integer }
-        race_id: { type: integer }
-        tree_version: { type: string }
-        point_order: { type: array, items: { type: integer } }
-        gear: { type: object, additionalProperties: { type: integer } }
-        title: { type: string }
-        created_at: { type: string, format: date-time }
-        views: { type: integer, format: int64 }
     MetricsRow:
       type: object
       description: "One player's numbers for one boss fight; the companion posts these and the API recomputes them from the events"
@@ -1323,15 +1272,14 @@ components:
         Always present, null when the guild has no snapshot or the newest one does not carry
         the character. A snapshot line is matched to a row by character name, any case: the
         snapshot's names carry no realm (a Name-Realm line drops its realm half), so the
-        guild's realm is the row's; the first line of a name wins. level, spec, gear_gap and build
+        guild's realm is the row's; the first line of a name wins. level, spec and gear_gap
         are null unless the row's member gave gear consent (the home withholds spec and gear for
         a roster-consent member); seen_at and snapshot_at stay.
-      required: [level, spec, gear_gap, build, seen_at, snapshot_at]
+      required: [level, spec, gear_gap, seen_at, snapshot_at]
       properties:
         level: { type: [integer, "null"], description: "The level the member's addon announced; null without gear consent" }
         spec: { type: [string, "null"], description: "A spec slug, e.g. warrior-arms; null without gear consent" }
         gear_gap: { type: [integer, "null"], description: "The gear gap the member's addon announced (contract 2's hello); may be negative; null without gear consent" }
-        build: { type: [string, "null"], description: "The build name the member's addon announced; null when it announced none or without gear consent" }
         seen_at: { type: string, description: "The sender's local time, YYYY-MM-DD HH:MM, as stored" }
         snapshot_at: { type: string, format: date-time, description: "When the site received the snapshot (addon_snapshot.received_at), RFC 3339 UTC" }
     GuildAddonSnapshot:
@@ -2154,15 +2102,16 @@ components:
       description: >-
         GET /v1/characters/{region}/{ruleset}/{name}/home (lane A3): the home answer, computed in
         Go by api/internal/upgrades. Show the rows in the server's order; never re-rank them.
-        Any state but ok has upgrades and already_best empty and total_gain null.
-      required: [character, state, spec, band, band_label, preset, unit, unit_word, data_build, upgrade_count, total_gain, not_sim_checked_count, not_modelled_count, synced_at, synced_from, upgrades, already_best, talents]
+        Any state but ok has upgrades and already_best empty and total_gain null. Upgrades are
+        for level 60 only: below it the state is below_60 and band, band_label and preset are null.
+      required: [character, state, spec, band, band_label, preset, unit, unit_word, data_build, upgrade_count, total_gain, not_sim_checked_count, not_modelled_count, synced_at, synced_from, upgrades, already_best]
       properties:
         character: { type: string, description: The character key. }
-        state: { type: string, enum: [ok, no_gear, under_20, no_spec, no_list] }
+        state: { type: string, enum: [ok, no_gear, below_60, no_spec, no_list] }
         spec: { type: [string, "null"] }
         band: { type: [integer, "null"] }
         band_label: { type: [string, "null"] }
-        preset: { type: [string, "null"], enum: [raid, bare, null] }
+        preset: { type: [string, "null"], enum: [raid, null] }
         unit: { type: [string, "null"], enum: [dps, hps, tank_score, null] }
         unit_word: { type: [string, "null"] }
         data_build: { type: string }
@@ -2225,14 +2174,6 @@ components:
               slot: { type: string }
               slot_label: { type: string }
               item: { $ref: '#/components/schemas/HomeItem' }
-        talents:
-          type: object
-          title: HomeTalents
-          required: [state, points_differ, band_points]
-          properties:
-            state: { type: string, enum: [optimized, differs, no_export, no_build] }
-            points_differ: { type: [integer, "null"] }
-            band_points: { type: [integer, "null"] }
     HomeItem:
       type: object
       description: An item read from the build's table; every field but id is null when the table lacks it.
@@ -4264,20 +4205,6 @@ components:
       properties:
         key: { type: string }
         name: { type: string }
-    BuildList:
-      type: object
-      required: [rows, total, page, per_page]
-      properties:
-        rows: { type: array, items: { $ref: '#/components/schemas/Build' } }
-        total: { type: integer }
-        page: { type: integer }
-        per_page: { type: integer }
-    BuildSaved:
-      type: object
-      required: [id, url]
-      properties:
-        id: { type: string }
-        url: { type: string, format: uri }
 
     # Home B: the site feed and the home blocks (design/specs/2026-11-07-home-b.md) ----------
     FeedSegment:
@@ -4388,8 +4315,8 @@ components:
         ago) head, raid_live, activity (the raids group); raid day (a guild raid later today in the
         guild's raid time zone) head, next_raid card, upgrades, activity; the day after a raid head,
         raid_summary, upgrades, activity; any other day in a guild head, upgrades, next_raid line,
-        activity; under 60 head, upgrades, activity; no guild at 60 head, upgrades, activity,
-        guild_cta. HOME_SECTIONS switches the rules (raid_moments, leveling, find_a_guild), turns
+        activity; no guild head, upgrades, activity, guild_cta. Every level reads the same
+        moments. HOME_SECTIONS switches the rules (raid_moments, find_a_guild), turns
         blocks off, reorders them and adds a notice. The web keeps its own composition.
       required: [sections, import_sim, spec_week, movers, guild_sims]
       properties:
@@ -4797,153 +4724,7 @@ components:
         running: { type: string, description: The sentence while the date is in progress. }
         role: { type: string }
         highlight: { type: boolean }
-    # W3-C1 (lane F9): guides, tier lists and the changelog, written by web/src/lib/app-data.
-    GuideIndex:
-      type: object
-      description: /data/{build}/guides/index.json. Classes in classes.json order, specs in tree order.
-      required: [build, classes]
-      properties:
-        build: { type: string }
-        classes: { type: array, items: { $ref: '#/components/schemas/GuideIndexClass' } }
-    GuideIndexClass:
-      type: object
-      required: [class, class_name, specs]
-      properties:
-        class: { type: string, x-name: classSlug, description: "Class slug, shaman." }
-        class_name: { type: string }
-        specs: { type: array, items: { $ref: '#/components/schemas/GuideIndexSpec' } }
-    GuideIndexSpec:
-      type: object
-      required: [spec, spec_slug, spec_name, role, icon, updated, path]
-      properties:
-        spec: { type: string, description: "shaman-elemental, the BiS file's spec id." }
-        spec_slug: { type: string }
-        spec_name: { type: string }
-        role: { type: string, enum: [dps, healer, tank] }
-        icon: { type: [string, "null"], description: "The spec's icon stem, /data/{build}/icons/{stem}.webp." }
-        updated: { type: string, format: date }
-        path: { type: string, description: "The guide's file, relative to /data/{build}/: guides/shaman-elemental.json." }
-    GuideFile:
-      type: object
-      description: /data/{build}/guides/{spec}.json. One spec guide, composed by the web guide page's own functions.
-      required: [build, spec, class, spec_slug, class_name, spec_name, role, icon, title, updated, summary, role_line, recommended_races, stat_priority, hit_cap, overview, talents, rotation, races, gear, sources, sections]
-      properties:
-        build: { type: string }
-        spec: { type: string }
-        class: { type: string, x-name: classSlug }
-        spec_slug: { type: string }
-        class_name: { type: string }
-        spec_name: { type: string }
-        role: { type: string, enum: [dps, healer, tank] }
-        icon: { type: [string, "null"] }
-        title: { type: string }
-        updated: { type: string, format: date, description: "The later of the guide's date and its BiS file's." }
-        summary: { type: string }
-        role_line: { type: [string, "null"], description: "The In a raid block's Role line." }
-        recommended_races: { type: array, items: { $ref: '#/components/schemas/GuideRace' } }
-        stat_priority: { type: array, items: { type: string }, description: "The web's pill order: the sim's per-point order, else the guide's list." }
-        hit_cap: { type: [string, "null"], description: "Hit cap: 10%." }
-        overview: { $ref: '#/components/schemas/GuideOverview' }
-        talents: { $ref: '#/components/schemas/GuideTalents' }
-        rotation:
-          oneOf:
-            - { $ref: '#/components/schemas/GuideRotation' }
-            - { type: "null" }
-        races: { type: array, items: { $ref: '#/components/schemas/GuideRaceRow' } }
-        gear:
-          oneOf:
-            - { $ref: '#/components/schemas/GuideGear' }
-            - { type: "null" }
-        sources: { type: array, items: { $ref: '#/components/schemas/GuideSourceLink' } }
-        sections:
-          type: array
-          description: The sections the guide has, in reading order; the strip draws exactly these.
-          items: { type: string, enum: [overview, talents, rotation, stats, gear, races] }
-    GuideRace:
-      type: object
-      required: [slug, name, faction]
-      properties:
-        slug: { type: string }
-        name: { type: string }
-        faction: { type: string }
-    GuideOverview:
-      type: object
-      required: [strengths, weaknesses, raid]
-      properties:
-        strengths: { type: array, items: { type: string } }
-        weaknesses: { type: array, items: { type: string } }
-        raid: { type: array, items: { type: string }, description: "The In a raid lines other than Role." }
-    GuideTalents:
-      type: object
-      required: [key, leveling_build, raid_build]
-      properties:
-        key: { type: array, items: { $ref: '#/components/schemas/GuideKeyTalent' } }
-        leveling_build:
-          oneOf:
-            - { $ref: '#/components/schemas/GuideBuild' }
-            - { type: "null" }
-        raid_build:
-          description: Null when the raid build is the leveling build.
-          oneOf:
-            - { $ref: '#/components/schemas/GuideBuild' }
-            - { type: "null" }
-    GuideKeyTalent:
-      type: object
-      required: [name, icon, rank, max_rank, text, why]
-      properties:
-        name: { type: string }
-        icon: { type: [string, "null"] }
-        rank: { type: [integer, "null"], description: "Points the guide's build spends in it." }
-        max_rank: { type: [integer, "null"] }
-        text: { type: [string, "null"], description: "The game's own text for the top rank." }
-        why: { type: [string, "null"], description: "The guide's line on why; null when it would repeat text." }
-    GuideBuild:
-      type: object
-      required: [code, totals, tree_names]
-      properties:
-        code: { type: string, description: The FS1 code the planner loads. }
-        totals: { type: array, items: { type: integer }, description: Points per tree, left to right. }
-        tree_names: { type: array, items: { type: string } }
-    GuideRotation:
-      type: object
-      required: [opener, priority, cooldowns]
-      properties:
-        opener: { type: array, items: { $ref: '#/components/schemas/GuideSpell' } }
-        priority: { type: array, items: { $ref: '#/components/schemas/GuideSpell' } }
-        cooldowns: { type: array, items: { $ref: '#/components/schemas/GuideSpell' } }
-    GuideSpell:
-      type: object
-      required: [spell_id, name, rank, icon, clause]
-      properties:
-        spell_id: { type: [integer, "null"] }
-        name: { type: string }
-        rank: { type: [integer, "null"], description: "The top rank learned by level 60." }
-        icon: { type: [string, "null"] }
-        clause: { type: string, description: "One clause, sentence case, no final stop." }
-    GuideRaceRow:
-      type: object
-      required: [slug, name, faction, recommended, racials]
-      properties:
-        slug: { type: string }
-        name: { type: string }
-        faction: { type: string }
-        recommended: { type: boolean }
-        racials:
-          type: array
-          items:
-            type: object
-            title: GuideRacial
-            required: [name, effect]
-            properties:
-              name: { type: string }
-              effect: { type: string }
-    GuideGear:
-      type: object
-      required: [spec, band, preset_label]
-      properties:
-        spec: { type: string }
-        band: { type: integer }
-        preset_label: { type: string, description: "Raid-ready, Phase 1." }
+    # W3-C1 (lane F9): tier lists and the changelog, written by web/src/lib/app-data.
     GuideSourceLink:
       type: object
       required: [label, url, kind]
@@ -5353,7 +5134,7 @@ components:
     SearchIndex:
       type: object
       description: /data/{build}/search.json (W3-C8), the apps' offline search.
-      required: [build, item_uses_shards, items, talents, guides]
+      required: [build, item_uses_shards, items]
       properties:
         build: { type: string }
         item_uses_shards: { type: integer, description: "How many item-uses files; an item's shard is id % this." }
@@ -5372,32 +5153,6 @@ components:
               item_level: { type: integer }
               required_level: { type: integer }
               classes: { type: array, items: { type: string }, description: "Class slugs whose items file carries it." }
-        talents:
-          type: array
-          items:
-            type: object
-            title: SearchTalent
-            required: [id, name, icon, class, tree, spec_name, max_rank]
-            properties:
-              id: { type: integer }
-              name: { type: string }
-              icon: { type: string }
-              class: { type: string, x-name: className }
-              tree: { type: string, description: "The talent tree's own name." }
-              spec_name: { type: string, description: "The spec the tree is played as; the tree's name when none is written." }
-              max_rank: { type: integer }
-        guides:
-          type: array
-          items:
-            type: object
-            title: SearchGuide
-            required: [class, spec, spec_name, role, icon]
-            properties:
-              class: { type: string, x-name: className }
-              spec: { type: string, description: "The spec's slug inside its class, the guide's path segment." }
-              spec_name: { type: string }
-              role: { type: string }
-              icon: { type: string }
     ItemUsesShard:
       type: object
       description: /data/{build}/item-uses/{shard}.json (W3-C8).
@@ -5673,7 +5428,7 @@ components:
         Any state but ok has no rows and a sentence the widget shows as is.
       required: [state, sentence, count, total_gain, unit, rows]
       properties:
-        state: { type: string, enum: [ok, no_gear, under_20, no_spec, no_list] }
+        state: { type: string, enum: [ok, no_gear, below_60, no_spec, no_list] }
         sentence: { type: [string, "null"] }
         count: { type: integer }
         total_gain: { type: [number, "null"] }
@@ -6770,189 +6525,6 @@ paths:
         '404':
           description: "No such character on the caller's account"
           content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
-  /v1/builds:
-    post:
-      operationId: saveBuild
-      tags: [app]
-      summary: Save a build
-      description: >-
-        The id is the first eight characters of the lowercase base32 SHA-256 of the canonical JSON of
-        class_id, gear, point_order, race_id, and tree_version, so saving the same build twice returns
-        the same id and the first title wins.
-      requestBody:
-        required: true
-        content: { application/json: { schema: { $ref: '#/components/schemas/BuildInput' } } }
-      parameters:
-        - $ref: '#/components/parameters/XApp'
-        - $ref: '#/components/parameters/XAppInstall'
-      responses:
-        '426': { $ref: '#/components/responses/UpdateRequired' }
-        '201':
-          description: "Saved; url is PUBLIC_BASE_URL + /b/ + id"
-          x-fixtures: [builds.save]
-          content:
-            application/json:
-              schema:
-                allOf:
-                  - $ref: '#/components/schemas/Envelope'
-                  - { type: object, properties: { data: { $ref: '#/components/schemas/BuildSaved' } } }
-        '200':
-          description: "That build was already saved; the same { id, url }"
-          content:
-            application/json:
-              schema:
-                allOf:
-                  - $ref: '#/components/schemas/Envelope'
-                  - { type: object, properties: { data: { $ref: '#/components/schemas/BuildSaved' } } }
-        '400':
-          description: "Body was not JSON or over 8 KB, or the build breaks a talent rule; fields is keyed class_id, race_id, tree_version, title, point_order, point_order[i] or gear.<slot>"
-          x-fixtures: [builds.save.error-invalid]
-          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
-        '429':
-          description: "Rate limited: 20 saves per IP per hour"
-          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
-        '500':
-          description: "Unexpected store error"
-          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
-    get:
-      operationId: listMyBuilds
-      tags: [app]
-      summary: The caller's own saved builds
-      parameters:
-        - $ref: '#/components/parameters/XApp'
-        - $ref: '#/components/parameters/XAppInstall'
-        - { name: mine, in: query, required: true, schema: { type: string, enum: ['1'] } }
-        - { name: page, in: query, schema: { type: integer, minimum: 1 } }
-      responses:
-        '426': { $ref: '#/components/responses/UpdateRequired' }
-        '200':
-          description: "One page of the caller's builds, newest first"
-          x-fixtures: [builds.list, builds.list.empty]
-          content:
-            application/json:
-              schema:
-                allOf:
-                  - $ref: '#/components/schemas/Envelope'
-                  - { type: object, properties: { data: { $ref: '#/components/schemas/BuildList' } } }
-        '400':
-          description: "This list is mine=1 only"
-          x-fixtures: [builds.list.error-invalid]
-          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
-        '401':
-          description: "No session or device token, or a dead one"
-          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
-  /v1/builds/{id}:
-    get:
-      operationId: getBuild
-      tags: [app]
-      summary: Fetch a build record
-      parameters:
-        - $ref: '#/components/parameters/XApp'
-        - $ref: '#/components/parameters/XAppInstall'
-        - name: id
-          in: path
-          required: true
-          schema: { type: string }
-      responses:
-        '426': { $ref: '#/components/responses/UpdateRequired' }
-        '200':
-          description: "The record (Cache-Control: public, max-age=86400)"
-          x-fixtures: [builds.get, builds.get.compare]
-          content:
-            application/json:
-              schema:
-                allOf:
-                  - $ref: '#/components/schemas/Envelope'
-                  - { type: object, properties: { data: { $ref: '#/components/schemas/Build' } } }
-        '404':
-          description: "Unknown id"
-          x-fixtures: [builds.get.error-not-found]
-          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
-        '500':
-          description: "Unexpected store error"
-          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
-    delete:
-      operationId: removeBuild
-      tags: [app]
-      summary: Take a build off the caller's own list (W3-C9)
-      description: >-
-        Removes the build from GET /v1/builds?mine=1 only. The record and its /b/{id} link stay and
-        keep working for anyone who has them; saving the same build again puts it back on the list.
-        Auth session or device token.
-      parameters:
-        - $ref: '#/components/parameters/XApp'
-        - $ref: '#/components/parameters/XAppInstall'
-        - { name: id, in: path, required: true, schema: { type: string } }
-      responses:
-        '426': { $ref: '#/components/responses/UpdateRequired' }
-        '204': { description: "Removed from your list" }
-        '404':
-          description: "Not on your list: another player's build, nobody's, or no such id"
-          x-fixtures: [builds.delete.error-not-found]
-          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
-        '401':
-          description: "No session or device token, or a dead one"
-          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
-        '500':
-          description: "Unexpected store error"
-          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } }
-  /b/{id}:
-    get:
-      summary: The shared build page
-      description: >-
-        Server-rendered HTML carrying the site's header and footer, Open Graph and Twitter card tags,
-        a canonical link to https://foreversixty.gg/b/{id}, and the record inlined on the planner
-        island's mount point. Proxied from foreversixty.gg/b/* by the site's Worker.
-      parameters:
-        - name: id
-          in: path
-          required: true
-          schema: { type: string }
-      responses:
-        '200':
-          description: "The build page"
-          content:
-            text/html:
-              schema: { type: string }
-        '404':
-          description: "A plain page with a link to the planner"
-          content:
-            text/html:
-              schema: { type: string }
-        '500':
-          description: >-
-            The build could not be loaded or the page could not be rendered. A plain page titled
-            "Build unavailable", served with Cache-Control: no-store.
-          content:
-            text/html:
-              schema: { type: string }
-  /b/{id}/card.png:
-    get:
-      summary: The build's preview card
-      parameters:
-        - name: id
-          in: path
-          required: true
-          schema: { type: string }
-      responses:
-        '200':
-          description: >-
-            1200x630 PNG. Cache-Control: public, max-age=604800. A build whose card cannot be drawn
-            gets the static fallback card here too, with a short cache (Cache-Control: public,
-            max-age=300) rather than the week-long one.
-          content:
-            image/png:
-              schema: { type: string, format: binary }
-        '404':
-          description: "Unknown id; the fallback card with a short cache (Cache-Control: public, max-age=300)"
-          content:
-            image/png:
-              schema: { type: string, format: binary }
-        '500':
-          description: "Store failure while loading the build; the fallback card with a short cache (Cache-Control: public, max-age=300)"
-          content:
-            image/png:
-              schema: { type: string, format: binary }
   /v1/auth/battlenet/start:
     get:
       summary: Begin Battle.net sign-in
@@ -9155,24 +8727,18 @@ paths:
         '409': { description: "a character is already synced from a different account", content: { application/json: { schema: { $ref: '#/components/schemas/Envelope' } } } }
   /v1/addon/inbox:
     get:
-      summary: The builds and typed messages waiting to be written into the game (device)
+      summary: The typed messages waiting to be written into the game (device)
       description: >-
-        Wave C (docs/superpowers/specs/2026-09-14-phase-3-interfaces.md's Sept 28 amendment) adds
-        `messages` beside `builds`, both read the same way by character: `character` absent
-        reaches every character on the account, present reaches one. Each message's `type` is
-        `upgrade` ({ slot, item_id, item_name, source, delta }, from the account's last Top Gear
-        run), `weights` ({ spec, weights: [{ stat, weight }], caps: [stat, ...] }, from the
-        account's last saved weights run), or `guild` ({ guild_name, claim_state, pending_approvals,
-        rank }, this character's own private guild state). A companion or addon build from before
-        this date reads `builds` exactly as it always did and never looks at `messages`.
         Inbox v2 (docs/contracts/addon-v2.md contract 3; data is AddonInbox, pinned by
-        docs/contracts/fixtures/inbox-v2.json) adds `format` 2 and `generated_at`, the `build`,
-        `sim_result`, `last_raid`, `loot_values` and `ack` messages, `unit` on upgrade and
-        `dps_per_point` on weights. `character` is the character key region/ruleset/name-slug.
+        docs/contracts/fixtures/inbox-v2.json): `format` 2, `generated_at` and the typed
+        `messages`. `character` is the character key region/ruleset/name-slug; absent reaches
+        every character on the account, present reaches one. Each message's `type` is `upgrade`,
+        `weights`, `guild`, `sim_result`, `last_raid`, `loot_values`, `ack`, or one of the raid
+        and support messages AddonInboxMessage lists; a reader skips a type it does not know.
         `ack` is sent only to an account with a paired, unrevoked device.
       responses:
         '200':
-          description: "data is AddonInbox: { format: 2, generated_at, builds: [ { id, name, character?, code } ], messages: [ AddonInboxMessage ] } where code is the build's FSB1 addon code, so the companion writes the inbox file without a second call"
+          description: "data is AddonInbox: { format: 2, generated_at, messages: [ AddonInboxMessage ] }"
           content:
             application/json:
               schema:
@@ -9181,33 +8747,6 @@ paths:
                   - type: object
                     properties:
                       data: { $ref: '#/components/schemas/AddonInbox' }
-    post:
-      summary: Queue a build for the game (session)
-      description: >-
-        Escaping contract. What this route stores comes straight back out of GET /v1/addon/inbox
-        as `id` and `character`, and the companion writes those into ForeverSixtyInbox.lua, a Lua
-        source file the addon loads. The API's half of the bargain is shape: build_id is exactly
-        eight lowercase RFC 4648 base32 characters ([a-z2-7]), and character_key is either empty
-        or <region>/<ruleset>/<name-slug> whose slug is letters, digits and hyphens only - no
-        quote, backslash, bracket, control character or whitespace can reach the store, and
-        anything else is refused 400. The companion's half is to escape what it writes anyway:
-        the shape check is a floor, not a promise that the value is safe to interpolate.
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              required: [build_id]
-              properties:
-                build_id: { type: string, minLength: 8, maxLength: 8, pattern: '^[a-z2-7]{8}$' }
-                character_key:
-                  type: string
-                  pattern: '^$|^[a-z]{2}/(normal|pvp|rp|hardcore)/[^/]{1,64}$'
-      responses:
-        '201': { description: "queued", content: { application/json: { schema: { $ref: '#/components/schemas/Envelope' } } } }
-        '400': { description: "build_id or character_key is not the right shape", content: { application/json: { schema: { $ref: '#/components/schemas/Envelope' } } } }
-        '422': { description: "that build has no talent points, or its code cannot be rendered", content: { application/json: { schema: { $ref: '#/components/schemas/Envelope' } } } }
   /reports/{id}/card.png:
     get:
       summary: A report's unfurl card
@@ -11027,38 +10566,10 @@ paths:
           description: "The changelog"
           x-fixtures: [cdn.changelog]
           content: { application/json: { schema: { $ref: '#/components/schemas/Changelog' } } }
-  /data/{build}/guides/index.json:
-    servers: [{ url: 'https://foreversixty.gg' }]
-    get:
-      summary: Every spec guide of a build (W3-C1)
-      operationId: getGuideIndex
-      tags: [app-static]
-      parameters:
-        - { name: build, in: path, required: true, schema: { type: string } }
-      responses:
-        '200':
-          description: "The guide list"
-          x-fixtures: [cdn.guides.index]
-          content: { application/json: { schema: { $ref: '#/components/schemas/GuideIndex' } } }
-  /data/{build}/guides/{spec}.json:
-    servers: [{ url: 'https://foreversixty.gg' }]
-    get:
-      summary: One spec guide (W3-C1)
-      operationId: getGuide
-      tags: [app-static]
-      parameters:
-        - { name: build, in: path, required: true, schema: { type: string } }
-        - { name: spec, in: path, required: true, schema: { type: string } }
-      responses:
-        '200':
-          description: "The guide"
-          x-fixture-route: cdn.guides.{spec}
-          x-fixtures: [cdn.guides.shaman-elemental, cdn.guides.mage-fire, cdn.guides.warrior-protection]
-          content: { application/json: { schema: { $ref: '#/components/schemas/GuideFile' } } }
   /data/{build}/tiers.json:
     servers: [{ url: 'https://foreversixty.gg' }]
     get:
-      summary: The ranked tier lists (W3-C1; the apps show them only behind guide_tiers)
+      summary: The ranked tier lists (W3-C1)
       operationId: getTiers
       tags: [app-static]
       parameters:
@@ -11087,8 +10598,7 @@ paths:
       summary: Every race of a build (W3-C10)
       description: >-
         One entry per race. faction is alliance or horde; placeholder marks a race the client
-        names but nobody can play yet (the planner lists none of those). The planner's Race sheet
-        lists the races combos.json pairs with the class.
+        names but nobody can play yet.
       operationId: getRaces
       tags: [app-static]
       parameters:
@@ -11103,8 +10613,7 @@ paths:
     get:
       summary: The legal race and class pairs of a build (W3-C10)
       description: >-
-        One entry per legal pair; a pair that is not listed cannot be made (POST /v1/builds refuses
-        it). new_in_forever marks the pairs Forever added.
+        One entry per legal pair; a pair that is not listed cannot be made. new_in_forever marks the pairs Forever added.
       operationId: getCombos
       tags: [app-static]
       parameters:
@@ -11182,8 +10691,7 @@ paths:
       summary: The apps' offline search index (W3-C8)
       description: >-
         Lane F12. Every item the class files carry (name, icon, quality, slot, item level,
-        required level and the classes that may use it), every talent and every written guide,
-        searched on the phone with no request. Emitted by the site build for the active build;
+        required level and the classes that may use it), searched on the phone with no request. Emitted by the site build for the active build;
         the build fails when it gzips over 300 KB.
       operationId: getSearchIndex
       tags: [app-static]

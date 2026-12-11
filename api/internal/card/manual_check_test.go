@@ -5,7 +5,7 @@ import (
 	"testing"
 )
 
-// TestWriteSampleCard is a look-at-it check, skipped unless CARD_OUT is set:
+// TestWriteSampleCard is a look-at-it check of a report card, skipped unless CARD_OUT is set:
 //
 //	CARD_OUT=/tmp/card.png go test ./internal/card -run TestWriteSampleCard
 func TestWriteSampleCard(t *testing.T) {
@@ -13,7 +13,7 @@ func TestWriteSampleCard(t *testing.T) {
 	if out == "" {
 		t.Skip("set CARD_OUT to write a sample card")
 	}
-	b, err := Render(sample())
+	b, err := RenderReport(reportSample())
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -27,8 +27,6 @@ func TestThresholdsAreTheSpecValues(t *testing.T) {
 		{"HealRankMajorPoints", HealRankMajorPoints, 30},
 		{"DeathFiresBeforePct", DeathFiresBeforePct, 90}, {"DeathMajorBeforePct", DeathMajorBeforePct, 75},
 		{"DeathPotionWindowMS", DeathPotionWindowMS, 10000},
-		{"AdherenceFiresPoints", AdherenceFiresPoints, 10}, {"AdherenceFiresUnderPct", AdherenceFiresUnderPct, 85},
-		{"AdherenceMajorPoints", AdherenceMajorPoints, 25}, {"OffRotationShown", OffRotationShown, 3},
 		{"PoolMinPlayers", PoolMinPlayers, 20}, {"PoolTopN", PoolTopN, 25},
 	}
 	for _, c := range cases {
@@ -38,13 +36,24 @@ func TestThresholdsAreTheSpecValues(t *testing.T) {
 	}
 }
 
-// §6.3: DPS F7, F1, F3, F6, F2, F4, F8, F5. Healer F7, F4, F5, F1, F6, F2. Tank F7, F2,
-// F1, F3, F6, F4, F8, F5.
+// §6.3, with F8 (rotation adherence) retired by the raid-first cut: DPS F7, F1, F3, F6, F2,
+// F4, F5. Healer F7, F4, F5, F1, F6, F2. Tank F7, F2, F1, F3, F6, F4, F5.
+// The raid-first cut retired F8: no role's findings include rotation adherence.
+func TestNoAdherenceFinding(t *testing.T) {
+	for role, codes := range Precedence {
+		for _, c := range codes {
+			if string(c) == "adherence" {
+				t.Errorf("%s still has the adherence finding", role)
+			}
+		}
+	}
+}
+
 func TestPrecedenceIsTheSpecOrder(t *testing.T) {
 	want := map[string][]Code{
-		RoleDPS:    {CodeDeath, CodeCoreCasts, CodeIdle, CodePreparation, CodeUptime, CodeResource, CodeAdherence, CodeRanks},
+		RoleDPS:    {CodeDeath, CodeCoreCasts, CodeIdle, CodePreparation, CodeUptime, CodeResource, CodeRanks},
 		RoleHealer: {CodeDeath, CodeResource, CodeRanks, CodeCoreCasts, CodePreparation, CodeUptime},
-		RoleTank:   {CodeDeath, CodeUptime, CodeCoreCasts, CodeIdle, CodePreparation, CodeResource, CodeAdherence, CodeRanks},
+		RoleTank:   {CodeDeath, CodeUptime, CodeCoreCasts, CodeIdle, CodePreparation, CodeResource, CodeRanks},
 	}
 	if len(Precedence) != len(want) {
 		t.Fatalf("Precedence has roles %v, want dps, healer and tank", Precedence)
@@ -54,7 +63,7 @@ func TestPrecedenceIsTheSpecOrder(t *testing.T) {
 			t.Errorf("%s precedence = %v, want %v", role, Precedence[role], order)
 		}
 	}
-	for _, off := range []Code{CodeIdle, CodeAdherence} {
+	for _, off := range []Code{CodeIdle} {
 		if slices.Contains(Precedence[RoleHealer], off) {
 			t.Errorf("healers have no %s finding (§6.3)", off)
 		}

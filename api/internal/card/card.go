@@ -1,8 +1,8 @@
-// Package card draws the 1200x630 preview images shown when a build or a report link is
+// Package card draws the 1200x630 preview images shown when a report or guild link is
 // unfurled (Discord, Slack, any Open Graph reader). They are the site's link preview in the
 // round-5 look (web/src/lib/og.ts, design/specs/2026-11-09-directions.md): the owner's
 // road-and-glow art under the night veil, the painted seal and "Forever Sixty" in Marcellus at
-// the top, then the build's or the report's own lines over the fan-made line. The faces, colours
+// the top, then the report's or the guild's own lines over the fan-made line. The faces, colours
 // and art are internal/brand's, the site's own.
 //
 // It draws directly onto an RGBA image with golang.org/x/image rather than going through SVG:
@@ -18,12 +18,10 @@ import (
 	"image/draw"
 	"image/png"
 	"math"
-	"strconv"
 	"strings"
 	"sync"
 
 	"github.com/jhunthrop/foreversixty/api/internal/brand"
-	"github.com/jhunthrop/foreversixty/api/internal/sheet"
 	"golang.org/x/image/font"
 	"golang.org/x/image/math/fixed"
 )
@@ -36,7 +34,7 @@ const (
 	marginX = 64 // the site card's padding
 	marginY = 64
 
-	sealPage  = 88  // the seal on a build or report card
+	sealPage  = 88  // the seal on a report card
 	sealBrand = 116 // the seal on the brand card
 	sealGap   = 22
 
@@ -52,7 +50,6 @@ const (
 const (
 	copyBrand   = "Forever Sixty"
 	copyFanLine = "Fan-made player tool for WoW: Forever"
-	copyBuild   = "Talent build"
 	copyReport  = "Raid report"
 	copyGuild   = "Guild"
 	lineJoin    = " · "
@@ -72,34 +69,13 @@ var (
 	inkLedger3 = brand.ColorLedgerInk3
 )
 
-// Input is everything a build card shows. Split is points per tree in client order and Trees
-// their names in the same order; Level is the build's level as builds.Describe computes it;
-// ClassSlug picks the crest ("" draws none); DPS is the simmed DPS line, "" when unsimmed.
-type Input struct {
-	Title      string
-	Race       string
-	Class      string
-	ClassSlug  string
-	ClassColor string
-	Split      []int
-	Trees      []string
-	Level      int
-	DPS        string
-}
-
-// The build card's crest, the site's ringed HD crest, beside the title and the line under it.
-const (
-	crestPx  = 112
-	crestGap = 28
-)
-
 // faces is one render's set. A font.Face may not be shared across goroutines (opentype's
 // carries a rasteriser every draw overwrites), so each render builds its own from the shared
 // parsed fonts; the parse is the costly half and brand does it once.
 type faces struct {
 	brand    font.Face // "Forever Sixty" beside the seal
 	brandBig font.Face // the brand card's name
-	title    font.Face // the build's or report's title
+	title    font.Face // the report's title
 	titleSm  font.Face // a title too long for the large face
 	lead     font.Face // the line under the title
 	body     font.Face // the bosses, the fan-made line
@@ -130,75 +106,6 @@ func newFaces() (*faces, error) {
 	return f, nil
 }
 
-// Render draws the card for one build. It is safe to call concurrently.
-func Render(in Input) ([]byte, error) {
-	f, err := newFaces()
-	if err != nil {
-		return nil, err
-	}
-	img, err := canvas(f)
-	if err != nil {
-		return nil, err
-	}
-	title := strings.TrimSpace(in.Title)
-	if title == "" {
-		title = copyBuild
-	}
-	// The lines from the foot up: the fan-made line, the trees, the race, class and level, the
-	// title; the crest stands beside the title and the line under it.
-	const fanY, treesY, leadY, titleY = Height - marginY - 34, Height - marginY - 92, Height - marginY - 138, Height - marginY - 204
-	drawText(img, f.body, inkText, marginX, fanY, fit(f.body, copyBuild+lineJoin+copyFanLine, Width-2*marginX))
-	x := marginX
-	// The crest is the web's ringed crest (sheet.CrestImage), never the bare art; a slug that is
-	// not a class draws the LX seal in a muted ring.
-	if crest, err := sheet.CrestImage(in.ClassSlug); err == nil {
-		brand.PlaceImage(img, crestOrigin(), crestPx, crestPx, crest, nil)
-		x += crestPx + crestGap
-	}
-	maxW := Width - marginX - x
-	drawText(img, f.body, inkCream2, x, treesY, fit(f.body, treesText(in.Split, in.Trees), maxW))
-	who := strings.TrimSpace(in.Race + " " + in.Class)
-	stats := joinNonEmpty(lineJoin, "Level "+strconv.Itoa(in.Level), in.DPS)
-	lx := x
-	if who != "" {
-		lx = drawText(img, f.lead, parseHexColor(in.ClassColor), lx, leadY, fit(f.lead, who, maxW/2))
-		lx = drawText(img, f.lead, inkCream2, lx, leadY, lineJoin)
-	}
-	drawText(img, f.lead, inkCream2, lx, leadY, fit(f.lead, stats, Width-marginX-lx))
-	drawTitle(img, f, x, titleY, title, maxW)
-	return encode(img)
-}
-
-// crestOrigin is the crest square's top-left: beside the title and the line under it.
-func crestOrigin() image.Point {
-	const leadY, titleY = Height - marginY - 138, Height - marginY - 204
-	return image.Pt(marginX, (titleY-54+leadY-crestPx+8)/2)
-}
-
-// treesText is the talent split as players read it, each tree named: "31 Arms · 0 Fury · 20
-// Protection"; the bare split ("31/0/20") when the trees are not known.
-func treesText(split []int, trees []string) string {
-	if len(trees) != len(split) || len(split) == 0 {
-		return splitText(split)
-	}
-	parts := make([]string, len(split))
-	for i, n := range split {
-		parts[i] = strconv.Itoa(n) + " " + trees[i]
-	}
-	return strings.Join(parts, lineJoin)
-}
-
-// joinNonEmpty joins the parts that are not empty.
-func joinNonEmpty(sep string, parts ...string) string {
-	kept := parts[:0:0]
-	for _, p := range parts {
-		if p != "" {
-			kept = append(kept, p)
-		}
-	}
-	return strings.Join(kept, sep)
-}
-
 // fallback is rendered once and reused: it is the image served when a card cannot be drawn,
 // so it must never itself fail at request time.
 var fallback = sync.OnceValue(func() []byte {
@@ -209,7 +116,7 @@ var fallback = sync.OnceValue(func() []byte {
 	return out
 })
 
-// Fallback is the brand card, served when a build's or report's own card cannot be drawn: the
+// Fallback is the brand card, served when a report's own card cannot be drawn: the
 // seal beside the name, the fan-made line under it, at the foot of the art. It returns nil only
 // when the embedded fonts or art cannot be used at all, which the package's tests rule out.
 func Fallback() []byte { return fallback() }
@@ -313,18 +220,6 @@ func drawText(dst draw.Image, face font.Face, col color.Color, x, baseline int, 
 	return d.Dot.X.Ceil()
 }
 
-// splitText renders the per-tree point counts as players write them: 21/30/0.
-func splitText(split []int) string {
-	if len(split) == 0 {
-		return "0"
-	}
-	parts := make([]string, len(split))
-	for i, n := range split {
-		parts[i] = strconv.Itoa(n)
-	}
-	return strings.Join(parts, "/")
-}
-
 // measure is the drawn width of s in a face, in pixels.
 func measure(face font.Face, s string) int {
 	return font.MeasureString(face, s).Ceil()
@@ -349,14 +244,4 @@ func fit(face font.Face, s string, maxWidth int) string {
 		}
 	}
 	return ""
-}
-
-// parseHexColor reads "#rrggbb" and falls back to the cream.
-func parseHexColor(s string) color.NRGBA {
-	if len(s) == 7 && s[0] == '#' {
-		if v, err := strconv.ParseUint(s[1:], 16, 32); err == nil {
-			return color.NRGBA{R: uint8(v >> 16), G: uint8(v >> 8), B: uint8(v), A: 0xff}
-		}
-	}
-	return inkCream
 }

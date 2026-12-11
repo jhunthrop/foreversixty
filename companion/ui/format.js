@@ -250,7 +250,7 @@ const FORMAT = (() => {
   // The button asks for at most one check a half minute.
   const CHECK_GAP_MS = 30000;
 
-  // checker is the Check for builds now button's brain: one press at a
+  // checker is the Check now button's brain: one press at a
   // time, one every half minute. post is the request; clock is Date.now.
   // press() answers 'ignored' when it did not ask the companion anything.
   function checker(post, clock) {
@@ -273,14 +273,9 @@ const FORMAT = (() => {
     };
   }
 
-  // checkedLine is "Checked just now · 1 build for Bow Jackzon", or
-  // "... · nothing new"; the time is the site's compact age.
+  // checkedLine is "Checked just now"; the time is the site's compact age.
   function checkedLine(checked, now, words) {
-    const when = ago(checked.at, now);
-    const found = checked.new_builds > 0
-      ? words.checkedBuilds(checked.new_builds, (checked.for || []).map(spaced))
-      : words.checkedNothing;
-    return words.checked(when, found);
+    return words.checked(ago(checked.at, now));
   }
 
   // characterLabel is "Thrall · Hardcore · US": the ruleset in words.

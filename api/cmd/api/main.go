@@ -23,7 +23,6 @@ import (
 	"github.com/jhunthrop/foreversixty/api/internal/bnetapi"
 	"github.com/jhunthrop/foreversixty/api/internal/bnetbuild"
 	"github.com/jhunthrop/foreversixty/api/internal/bnetimport"
-	"github.com/jhunthrop/foreversixty/api/internal/builds"
 	"github.com/jhunthrop/foreversixty/api/internal/config"
 	"github.com/jhunthrop/foreversixty/api/internal/dataaddon"
 	"github.com/jhunthrop/foreversixty/api/internal/db"
@@ -40,7 +39,6 @@ import (
 	"github.com/jhunthrop/foreversixty/api/internal/reports"
 	"github.com/jhunthrop/foreversixty/api/internal/server"
 	"github.com/jhunthrop/foreversixty/api/internal/sims"
-	"github.com/jhunthrop/foreversixty/api/internal/site"
 	"github.com/jhunthrop/foreversixty/api/internal/subscribe"
 	"github.com/jhunthrop/foreversixty/api/internal/trees"
 	"github.com/jhunthrop/foreversixty/sim/enginever"
@@ -536,20 +534,7 @@ func serve(log *slog.Logger) error {
 		return fmt.Errorf("guilds membership sweep: %w", err)
 	}
 
-	buildStore := &builds.Store{Pool: pool, Log: log}
-	views := builds.NewViews(buildStore, log)
-	// Built here, ahead of siteDeps, so the shared build page can find
-	// a build's simmed DPS for its card description; simStore is
-	// reused below for the sim service and scorer, which need the
-	// same pool.
 	simStore := &sims.Store{Pool: pool}
-	siteDeps := &site.Deps{
-		Store: buildStore, Data: treeData, PublicBaseURL: cfg.PublicBaseURL, Views: views,
-		Sims: simStore, Log: log,
-	}
-	buildsSvc := &builds.Service{
-		Store: buildStore, Data: treeData, PublicBaseURL: cfg.PublicBaseURL, Log: log,
-	}
 	mailer := mail.NewResend(cfg.ResendAPIKey, cfg.MailSender(), nil)
 	subscribeSvc := &subscribe.Service{
 		Store: &subscribe.Store{Pool: pool}, Mailer: mailer,
@@ -628,13 +613,12 @@ func serve(log *slog.Logger) error {
 		PublicBaseURL: cfg.PublicBaseURL, Log: log,
 	}
 	deps := server.Deps{
-		Version: version, Log: log, AllowedOrigin: cfg.PublicBaseURL,
-		Subscribe: subscribeSvc, Builds: buildsSvc, Site: siteDeps,
+		Version: version, Log: log, AllowedOrigin: cfg.PublicBaseURL, Subscribe: subscribeSvc,
 		Auth: authenticator, Accounts: accounts,
 		Reports:  newReportsService(reportStore, authStore, guildStore, rankStore, guildService, cfg, log),
 		Rankings: &rankings.Service{Store: rankStore, Log: log},
 		Addon: &addon.Service{
-			Store: &addon.Store{Pool: pool, Log: log}, Builds: buildStore, Data: treeData,
+			Store:    &addon.Store{Pool: pool, Log: log},
 			Accounts: authStore, Guilds: guildStore, Sims: simStore, Assignments: guildStore, Log: log,
 		},
 		Guilds: guildService,
@@ -783,7 +767,6 @@ func serve(log *slog.Logger) error {
 	drainCompletions(stopCtx, deps, log)
 	drainDiscordBot(stopCtx, deps, log)
 	subscribeSvc.Wait()
-	views.Close()
 	if sampler != nil {
 		sampler.Close()
 	}

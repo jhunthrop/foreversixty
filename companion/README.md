@@ -149,8 +149,8 @@ out and uploads each character's export string, so your real talents and gear re
 without a copy and paste. With them it sends what the addon left for the site at logout (a "Sim
 me" request, your guild tab's roster), once; `companion.log` says in one line each what the site
 did with it ("Sim request queued"). It writes `ForeverSixtyInbox.lua` beside them
-(`WTF/Account/<account>/SavedVariables/ForeverSixtyInbox.lua`) every ten minutes with the builds
-you chose on the site, your newest sim, your last raid and what the site last saw, which the addon
+(`WTF/Account/<account>/SavedVariables/ForeverSixtyInbox.lua`) every ten minutes with your newest
+sim, your last raid, your guild and what the site last saw, which the addon
 loads the next time the game starts or you `/reload`. The game reads that file only for the small
 `ForeverSixtyInbox` addon that ships in the same download as ForeverSixty (both folders go into
 `Interface/AddOns`); without it the inbox is never seen. The status page's Addon row shows "Last synced 4 minutes ago"

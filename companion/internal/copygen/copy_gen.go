@@ -26,9 +26,6 @@ var CountReports = Plural{Count: "n", One: "1 report", Other: "{n} reports"}
 // CountCharacters is companion.count.characters: {n} characters
 var CountCharacters = Plural{Count: "n", One: "1 character", Other: "{n} characters"}
 
-// CountBuilds is companion.count.builds: {n} builds
-var CountBuilds = Plural{Count: "n", One: "1 build", Other: "{n} builds"}
-
 // ReportsOpen is companion.reports.open: Open your reports
 const ReportsOpen = "Open your reports"
 
@@ -149,14 +146,11 @@ const StatusCreditNoName = "name not read yet"
 // StatusCreditNotYetHelp is companion.status.credit.notYetHelp: It is credited to you once a fight with one of your characters uploads.
 const StatusCreditNotYetHelp = "It is credited to you once a fight with one of your characters uploads."
 
-// StatusCheckBuilds is companion.status.checkBuilds: Fetch my builds from the site
-const StatusCheckBuilds = "Fetch my builds from the site"
+// StatusCheckNow is companion.status.checkNow: Check now
+const StatusCheckNow = "Check now"
 
-// StatusChecking is companion.status.checking: Fetching…
-const StatusChecking = "Fetching…"
-
-// StatusCheckedNothing is companion.status.checkedNothing: nothing new
-const StatusCheckedNothing = "nothing new"
+// StatusChecking is companion.status.checking: Checking…
+const StatusChecking = "Checking…"
 
 // StatusInstallingAddon is companion.status.installingAddon: Installing…
 const StatusInstallingAddon = "Installing…"
@@ -581,11 +575,8 @@ const StatusLastSyncSent = "{characters}, {ago}"
 // StatusCreditCredited is companion.status.credit.credited: credited to {name}
 const StatusCreditCredited = "credited to {name}"
 
-// StatusChecked is companion.status.checked: Checked {when} · {found}
-const StatusChecked = "Checked {when} · {found}"
-
-// StatusCheckedBuildsFor is companion.status.checkedBuildsFor: {builds} for {who}
-const StatusCheckedBuildsFor = "{builds} for {who}"
+// StatusChecked is companion.status.checked: Checked {when}
+const StatusChecked = "Checked {when}"
 
 // DeviceSignedOutBar is companion.device.signedOutBar: Your sign-in is no longer valid. Sign in again to keep uploading.
 const DeviceSignedOutBar = "Your sign-in is no longer valid. Sign in again to keep uploading."
@@ -652,15 +643,6 @@ const AddonNotFound = "Addon not found in {folder}"
 
 // AddonInstall is companion.addon.install: Install the addon into {folder}
 const AddonInstall = "Install the addon into {folder}"
-
-// AddonBuildWaiting is companion.addon.buildWaiting: A build is waiting{forWho}. Log out to the character screen and back in.
-const AddonBuildWaiting = "A build is waiting{forWho}. Log out to the character screen and back in."
-
-// AddonBuildsWaiting is companion.addon.buildsWaiting: {n} builds are waiting{forWho}. Log out to the character screen and back in.
-const AddonBuildsWaiting = "{n} builds are waiting{forWho}. Log out to the character screen and back in."
-
-// AddonBuildsFor is companion.addon.buildsFor: for {who}
-const AddonBuildsFor = " for {who}"
 
 // VersionAddon is companion.version.addon: Addon
 const VersionAddon = "Addon"

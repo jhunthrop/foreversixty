@@ -12,7 +12,6 @@ const raidLiveFor = 4 * time.Hour
 
 // View is what the signed-in composition reads about the viewer's character and its guild.
 type View struct {
-	Level int
 	// InGuild: the character is a verified member of a guild.
 	InGuild bool
 	// Now is the time the home is composed for.
@@ -33,13 +32,12 @@ const (
 	MomentRaidLive Moment = "raid_live"
 	MomentRaidDay  Moment = "raid_day"
 	MomentDayAfter Moment = "day_after"
-	MomentLeveling Moment = "leveling"
 	MomentGuild    Moment = "guild"
 	MomentNoGuild  Moment = "no_guild"
 )
 
 // MomentOf is the viewer's Home state under o: the raid moments first (a guild member only), then
-// leveling under 60, then the guild or no-guild day.
+// the guild or no-guild day. Every level reads the same moments (raid first).
 func MomentOf(v View, o Override) Moment {
 	if v.InGuild && o.ruleOn(RuleRaidMoments) {
 		switch {
@@ -51,14 +49,10 @@ func MomentOf(v View, o Override) Moment {
 			return MomentDayAfter
 		}
 	}
-	switch {
-	case v.Level < maxLevel && o.ruleOn(RuleLeveling):
-		return MomentLeveling
-	case v.InGuild:
+	if v.InGuild {
 		return MomentGuild
-	default:
-		return MomentNoGuild
 	}
+	return MomentNoGuild
 }
 
 func (v View) zone() *time.Location {
@@ -79,7 +73,7 @@ var lastNightKinds = []string{
 }
 
 // SignedIn is the signed-in home for v under o (flows spec section 4): the moment's block, then the
-// next upgrades, then the three newest Activity rows; a player at 60 with no guild also gets Find a
+// next upgrades, then the three newest Activity rows; a player with no guild also gets Find a
 // guild. Everything else lives on its tab.
 func SignedIn(v View, o Override) []Section {
 	head := Section{Type: Head}
@@ -100,8 +94,6 @@ func SignedIn(v View, o Override) []Section {
 		out = []Section{head, {Type: RaidSummary}, upgrades, afterActivity}
 	case MomentGuild:
 		out = []Section{head, upgrades, {Type: NextRaid, Style: StyleLine}, activity}
-	case MomentLeveling:
-		out = []Section{head, upgrades, activity}
 	default:
 		out = []Section{head, upgrades, activity}
 		if o.ruleOn(RuleFindAGuild) {

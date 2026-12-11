@@ -55,11 +55,13 @@ type upgrade struct {
 }
 
 // upgradeList is the character's upgrades in the panel's order, the unit they rank by, and
-// the band they are against.
+// the band they are against. below60 marks a character under level 60, who has no list
+// (raid first, ruling 6).
 type upgradeList struct {
-	items []upgrade
-	rank  upgradeRank
-	band  string
+	items   []upgrade
+	rank    upgradeRank
+	band    string
+	below60 bool
 }
 
 // bySlot is the upgrades by slot key.
@@ -71,13 +73,16 @@ func (l upgradeList) bySlot() map[string]upgrade {
 	return out
 }
 
-// upgrades are the character's upgrades. A damage spec reads in DPS against the band /bis
-// defaults to for this character (phaseOfBand of its level band: the Phase 1 raid at 60),
+// upgrades are the character's upgrades, none below level 60. A damage spec reads in DPS
+// against the band /bis defaults to (the Phase 1 raid at 60),
 // each the band's own measured gain of its pick over the worn item, so an item shows the same
 // gain here as in /bis. A healer or tank is never ranked by DPS: it reads in item levels toward
 // that band's BiS list. A character the band has nothing for reads in Forever Score points from
 // the gear panel's own gaps against its band.
 func (s *Service) upgrades(card rankings.Character, spec specs.Spec, guildFaction string) upgradeList {
+	if lvl := card.Character.Level; lvl != nil && *lvl < upgrades.RaidLevel {
+		return upgradeList{below60: true}
+	}
 	faction := s.characterFaction(card, guildFaction)
 	ranker := s.dpsUpgrades
 	if spec.Role == tankRole || spec.Role == healerRole {
@@ -111,11 +116,11 @@ func (s *Service) loadBand(spec specs.Spec, band int, faction, preset string) (b
 }
 
 func (s *Service) dpsUpgrades(card rankings.Character, spec specs.Spec, faction string) (upgradeList, bool) {
-	level, ok := upgrades.LevelBand(card.Character.Level)
+	level, ok := upgrades.RaidBand(card.Character.Level)
 	if !ok {
 		return upgradeList{}, false
 	}
-	band, found := s.loadBand(spec, level, faction, upgrades.PresetFor(level))
+	band, found := s.loadBand(spec, level, faction, bis.RaidPreset)
 	if !found {
 		return upgradeList{}, false
 	}
@@ -134,7 +139,7 @@ func (s *Service) dpsUpgrades(card rankings.Character, spec specs.Spec, faction 
 	if len(items) == 0 {
 		return upgradeList{}, false
 	}
-	return upgradeList{items: ordered(items), rank: rankDPS, band: bandLabels[phaseOfBand(level)]}, true
+	return upgradeList{items: ordered(items), rank: rankDPS, band: bandLabels[phaseRaid]}, true
 }
 
 // dpsUpgrade is one slot's upgrade over w (nil: the slot is empty); ok is false when the pick
@@ -190,10 +195,10 @@ func ordered(items []upgrade) []upgrade {
 // first in frame order, then the largest gap.
 func (s *Service) scoreUpgrades(card rankings.Character, spec specs.Spec, faction string) upgradeList {
 	list := upgradeList{}
-	level, ok := upgrades.LevelBand(card.Character.Level)
+	level, ok := upgrades.RaidBand(card.Character.Level)
 	kinds := map[int]string{}
 	if ok {
-		list.band = bandLabels[fmt.Sprint(level)]
+		// Every list is level 60 now, so the score list carries no band label.
 		if band, found := s.loadBand(spec, level, faction, bis.BarePreset); found {
 			kinds = sourceKinds(band)
 		}
@@ -258,6 +263,8 @@ func upgradesText(card rankings.Character, list upgradeList) string {
 		title = fill(title, "{band label}", list.band)
 	}
 	switch {
+	case list.below60:
+		return title + "\n" + panelCopy.UpgradesBelow60
 	case len(card.Gear) == 0:
 		return title + "\n" + lookupCopy.NoGear
 	case len(list.items) == 0 && list.band != "":

@@ -8,11 +8,11 @@ import (
 	"github.com/jhunthrop/foreversixty/sim/specs"
 )
 
-// simBands are the level bands the BiS ladder ranks (raid-bis defaultBandsFlag).
-var simBands = []int{20, 30, 40, 50, 60}
+// simBands are the level bands a sim reference is measured at: level 60 only (raid first).
+var simBands = []int{60}
 
-// LevelBand is the highest ladder band at or below level; 0 when none (level unknown or
-// under the lowest band).
+// LevelBand is the highest sim band at or below level; 0 when none (level unknown or
+// under 60).
 func LevelBand(level int) int {
 	band := 0
 	for _, b := range simBands {
@@ -62,8 +62,12 @@ func (r *Resolver) Refs(ctx context.Context, k PoolKey, playerKey, role string, 
 	if !validated {
 		return refs, nil
 	}
-	if LevelBand(level) == 0 {
+	if level <= 0 {
 		refs.SimNoLevel = true
+		return refs, nil
+	}
+	if LevelBand(level) == 0 {
+		// Under 60 there is no sim reference: the pool alone answers.
 		return refs, nil
 	}
 	key := SimRefKey{EngineVersion: r.EngineVersion, Build: r.BuildAt(fought), Spec: slug,

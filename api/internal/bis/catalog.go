@@ -1,6 +1,6 @@
 // api/internal/bis/catalog.go
 //
-// Package bis is the guild control centre's own reader of the leveling-BiS tables
+// Package bis is the guild control centre's own reader of the BiS tables
 // (data/builds/<build>/bis/<spec>.json) and the gear-gap gain rule the contract
 // (docs/contracts/2026-10-04-guild-centre-api.md) ports from web/src/lib/home/upgrades.ts.
 // Used by the readiness, loot and roster-standing endpoints in api/internal/guilds.

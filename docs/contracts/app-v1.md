@@ -205,18 +205,15 @@ apps never re-derive them.
 The home answer (lane A3, dark behind `APP_API`; full rules in lane A3's
 `docs/contracts/app-v1-home-config.md`). The character page's visibility and caching. Computed in
 Go by `api/internal/upgrades`, the package the Discord `/char` panel reads; show the rows in the
-server's order and never re-rank them. `data` is `{ character, state (ok|no_gear|under_20|no_spec|
+server's order and never re-rank them. `data` is `{ character, state (ok|no_gear|below_60|no_spec|
 no_list), spec, band, band_label, preset, unit, unit_word, data_build, upgrade_count, total_gain,
-not_sim_checked_count, not_modelled_count, synced_at, synced_from, upgrades[], already_best[],
-talents { state, points_differ, band_points } }`. Any state but `ok` has `upgrades` and
+not_sim_checked_count, not_modelled_count, synced_at, synced_from, upgrades[], already_best[] }`. Any state but `ok` has `upgrades` and
 `already_best` empty and `total_gain` null. Fixtures `character.home`, `character.home.empty`,
 `character.home.no-gear`. Errors: 404 `not_found`. A pick's `source_line` is the site's formatted line (see the BiS
 file below) and `drop_chance` the percent when known; lane A3 fills both. The apps list
 upgrades measured gains largest first, then gains not modelled yet, then empty slots (coordinator
-ruling, 2026-10-31); A3 should return that order too. The band is the site's `bandForLevel` over the character's level (20 to 60 in steps of 10, rounded
-down; 60 reads the `raid` preset, every other band `bare`): the apps label Home's band by that rule,
-the rule BiS opens the character's list with, so A3's `band` and `preset` must follow it too (a level-58
-character is band 50, `bare`).
+ruling, 2026-10-31); A3 should return that order too. Raid first (2026-12-10): there is one band, 60, under the `raid`
+preset. Below level 60 the state is `below_60`, and `band`, `band_label` and `preset` are null.
 
 ### GET /v1/characters/search
 Typeahead. Auth public. Caching `public, max-age=60, stale-while-revalidate=300`. Query `q` (2 to
@@ -548,45 +545,6 @@ no card), then that line's `fight_index` review. Free accounts never call them (
 would answer 403 `no_plan`, `coach.night.error-premium-required`). The app prints the review text
 as given. Fixtures `coach.night`, `coach.fight`, `coach.recent`.
 
-## Builds
-
-### GET /v1/builds?mine=1
-Your saved planner builds, newest first. Auth session. Caching private. `mine=1` required, optional
-`page`. Answer `{ rows[], total, page, per_page }`; a row is a build (below). Fixtures
-`builds.list`, `builds.list.empty`. Errors: 400 `invalid` (`builds.list.error-invalid`).
-
-### GET /v1/builds/{id}
-One build. Auth public. Caching `public, max-age=86400`. A build is `{ id, class_id, race_id,
-tree_version, point_order[], gear, created_at, views }` plus omitted `title`. `point_order` is the
-talent ids in the order the points were spent; `gear` maps a slot (`head`, `finger1`, `trinket2`,
-`main_hand`, ...) to an item id (an open map); `tree_version` names the client build whose static
-data it was made against (`/data/<tree_version>/talents/<class>.json`): **read the trees from that
-build, not the active one**. Fixtures `builds.get`. Errors: 404 (`builds.get.error-not-found`).
-
-### POST /v1/builds
-Save a build. Auth public (a signed-in caller owns it). Budget 20 saves an hour per IP. Request
-`{ class_id, race_id, tree_version, point_order[], gear, title }` (at most 8 KB; title at most 60
-characters). Answer **201** (new) or **200** (the same build again) `{ id, url }`; the id is a hash of
-the content. Fixtures `builds.save`. Errors: 400 `invalid` with `fields` keyed by `point_order[n]`
-and the like (`builds.save.error-invalid`).
-
-### DELETE /v1/builds/{id} (W3-C9, Wave 3 lane F13)
-Take a build off the caller's own list (Your builds). Auth session or device. Answer **204** with no
-body. The record and its `/b/{id}` link stay and keep working for anyone who has them; nothing is
-deleted (`builds.user_id` is already nullable, migration 0015, so this lane adds no migration).
-Saving the same build again (`POST /v1/builds`, the same content) puts it back on the list, which
-is the apps' Undo. Errors: **404** `not_found` when the build is not on the caller's list (another
-player's, nobody's, or no such id; never 403) (`builds.delete.error-not-found`).
-
-### The planner's rules (Wave 3 lane F13)
-The apps' planner refuses exactly what the site planner and `POST /v1/builds` refuse. The rules
-live in `web/src/lib/planner` (`rules.ts`, `fs1.ts`, `derive.ts`); `web/scripts/gen-planner-rules.mjs`
-replays them over the active build's talent files into `apps/shared/fixtures/planner-rules.json`
-(add, remove, validate, split, points per level, FS1 code to order), and both apps' tests replay
-every vector. The refusal sentences are the planner's own, copied into the app catalog as
-`plan.refuse.*`; the app adds one, the level budget (`level - 9` points, at most 51): `No points
-left. Take one off first.` `src/lib/mobile/planner-rules-codegen.test.ts` fails CI on drift.
-
 ## Static files
 
 Served from `https://foreversixty.gg`. A build directory `/data/<build>/` is immutable per build in
@@ -608,16 +566,16 @@ For the lists and the BiS, read the active build. Build ids look like `1.60.1.70
 `{ "build": "1.60.1.70658" }`. Fixture `cdn.active-build`. Fetch on launch; revalidate (an hour).
 
 ### /data/{build}/bis/{spec}.json
-The BiS lists for a spec (`warrior-fury`; one file per spec). Fixtures `cdn.bis.warrior-fury`, `cdn.bis.hunter-beast-mastery` (its level-60 bands).
+The BiS lists for a spec (`warrior-fury`; one file per spec), level 60 only. Fixtures `cdn.bis.warrior-fury`, `cdn.bis.hunter-beast-mastery`.
 **Pending (lane F2 fix round).** Each slot and alternative gains `source_line`, the site's
 formatted source (`describeSourceCell` in `web/src/lib/bis/source-cell.ts`: `Quest: {name} ·
 requires level {n}`, `{n}% from {boss}`, `Crafted: {profession}`, `{instance} · {boss}`), never
 repeating the item's name, and `drop_chance` (percent, or null). The apps render `source_line`
 and fall back to `source`. The hunter fixture carries both, from the site's formatter over
 `loot.json`.
-`{ spec, build, engine_version, generated_at, bands[], presets }`. A **band** is one level band
-(`20|30|40|50|60`) for one `faction` (`alliance|horde`) under one `preset` (`bare`, and `raid` at
-60): `{ spec, band, preset, faction, race, talents, talent_points, weights[], slots[], set_dps,
+`{ spec, build, engine_version, generated_at, bands[], presets }`. A **band** is the level-60 band
+(`60`; raid first, no lower bands) for one `faction` (`alliance|horde`) under one `preset` (`bare` or
+`raid`): `{ spec, band, preset, faction, race, talents, talent_points, weights[], slots[], set_dps,
 score_unit, reference_dps_per_point, ... }`. Pick a band by (band, faction, preset). Read:
 - `slots[]` (the list): `{ slot, verified }` always; when the slot has a pick: `item_id`,
   `item_name`, `source` (the game's words), `source_kind` (`vendor|rep|quest|crafted|dungeon|raid|...`),
@@ -669,8 +627,7 @@ names its set; the tooltip draws the set's name and bonuses. Fixture `cdn.sets`.
 talents[] }`, a talent `{ id, name, icon, max_rank, tier, column, prereq_talent_id (nullable),
 prereq_rank (nullable), ranks[], spell_id }`, a rank `{ spell_id, description }`. `tier` and
 `column` place the talent on the grid; `background` names `/data/<build>/trees/<background>.webp`.
-`id` is the id a build's `point_order` and `GET /v1/builds` use (the client's trait node id);
-`spell_id` is the spell. Fixture `cdn.talents.warrior`.
+`id` is the client's trait node id; `spell_id` is the spell. Fixture `cdn.talents.warrior`.
 
 ### /data/{build}/classes.json
 `[{ id, name, slug, color, forever_changes[] }]`, one per class, `color` a hex. `forever_changes[]`
@@ -680,8 +637,7 @@ is `{ text, sources[] }`. Use the id to read `class_id` of a build. Fixture `cdn
 `races.json` is `[{ id, name, slug, faction (alliance|horde), placeholder, forever_changes[] }]`;
 `placeholder` marks a race the client names but nobody can play yet. `combos.json` is
 `[{ race_id, class_id, new_in_forever }]`, one per legal pair: a pair it does not list cannot be
-made, and `POST /v1/builds` refuses it. The planner's Race sheet lists the non-placeholder races
-paired with the class. Both are copied by `web/scripts/sync-data.mjs`. Fixtures `cdn.races`,
+made. Both are copied by `web/scripts/sync-data.mjs`. Fixtures `cdn.races`,
 `cdn.combos` (held to the generator's files by `cdn_test.go`).
 
 ### /data/{build}/icons/{icon}.webp
@@ -704,10 +660,9 @@ The item page reads `item-uses` instead; this is for anything that needs the raw
 
 ### /data/{build}/search.json (W3-C8, lane F12)
 
-`{ build, item_uses_shards, items[], talents[], guides[] }`, the apps' offline search. An item is
-`{ id, name, icon, quality, slot, item_level, required_level, classes[] }` (the class slugs whose
-items file carries it); a talent `{ id, name, icon, class, tree, spec_name, max_rank }`; a guide
-`{ class, spec, spec_name, role, icon }` for every spec with a written guide (`/guides/{class}/{spec}`).
+`{ build, item_uses_shards, items[] }`, the apps' offline search (raid first: no talents or guides
+arrays). An item is `{ id, name, icon, quality, slot, item_level, required_level, classes[] }` (the
+class slugs whose items file carries it).
 Emitted by the site build (`web/src/pages/data/[build]/search.json.ts`) for the active build, not
 by the data pipeline, so nothing is committed; the build fails when it gzips over 300 KB (215 KB
 on 70658). Fixture `cdn.search`, held to the generator by `web/src/lib/search/contract-fixtures.test.ts`.
@@ -732,25 +687,12 @@ The key dates (see the open item above). `[{ key, value, ... }]`: `key` (a displ
 while the date is in progress), `role`, `highlight`. Sort and compare by `iso`/`endIso`, never by
 `key`. Fixture `cdn.dates`.
 
-### Guides, tier lists and the changelog (W3-C1, Wave 3 lane F9)
+### Tier lists and the changelog (W3-C1, Wave 3 lane F9)
 Written at site build time by `web/src/lib/app-data` (Astro endpoints under `web/src/pages/data`)
-from the guide Markdown and the BiS files, through the same `lib/guides` and `lib/tiers` functions
-the web's guide and tier pages call. Public, no envelope. The site build fails a file over its
-gzipped budget: a guide 60 KB, `tiers.json` 40 KB, the index 10 KB.
+from the BiS files, through the same `lib/tiers` functions the web's tier page calls. Public, no
+envelope. The site build fails `tiers.json` over its gzipped budget of 40 KB. The guide files
+(`/data/{build}/guides/`) are gone (raid first, 2026-12-10).
 
-- `/data/{build}/guides/index.json`: `{ build, classes: [{ class, class_name, specs: [{ spec,
-  spec_slug, spec_name, role, icon, updated, path }] }] }`. Classes in `classes.json` order, specs in
-  tree order; `path` is the guide's file under `/data/{build}/`. Fixture `cdn.guides.index`.
-- `/data/{build}/guides/{class}-{spec}.json`: one guide. `updated` is the web header's stamp (the
-  later of the guide's date and its BiS file's). `stat_priority` is the web's pill order.
-  `overview { strengths, weaknesses, raid }` are plain-text lines; `role_line` is the raid block's
-  Role line. `talents { key[], leveling_build, raid_build }`: a key talent is `{ name, icon, rank,
-  max_rank, text, why }` (`text` the top rank's game text, `why` null when it would repeat it); a
-  build is `{ code, totals[], tree_names[] }` with `raid_build` null when it is the leveling build.
-  `rotation { opener, priority, cooldowns }` (null with no rotation) lists `{ spell_id, name, rank,
-  icon, clause }`, the rank the top one learned by 60. `gear { spec, band, preset_label }` names the
-  BiS list the Gear row opens. `sections` are the sections the guide has, in reading order. Fixtures
-  `cdn.guides.shaman-elemental`, `cdn.guides.mage-fire`, `cdn.guides.warrior-protection`.
 - `/data/{build}/tiers.json`: `{ build, updated, preset_label, factions: { alliance|horde: { dps|tank|healer:
   { notes[], rows[] } } } }`. A row carries the web's rank, gap, bar fraction, tie, tier letter (null
   on tank and healer lists), `metric_text`, `gap_text` and the callout's `title` and `detail`
@@ -1031,7 +973,7 @@ and `cdn.items.shaman`, the build's items for their gear.
 
 ## Not in v1
 
-No in-app purchase (decision P). Not read: tier lists, guides (static site pages), the
+No in-app purchase (decision P). Not read: tier lists (a static site page), the
 report per-fight files and coach, `POST /v1/sims/run` (the app reruns, it does not compose a sim),
 loot awards, and the roster approve and remove routes (the officer roster actions stay on the web).
 If a later lane needs one, it adds its section here and its fixtures in the same commit.

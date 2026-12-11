@@ -16,7 +16,7 @@ export const T = { ROW: 1, BUTTON: 2, SELECT: 3, SECTION: 9, TEXT: 10, THUMB: 11
 
 const crest = (cls) => SITE + "/icons/hd/crests/" + cls + ".webp";
 export const tileURL = (id) => `${API}/v1/discord/tiles/${BUILD}/${id}.png`;
-const PAGE = SITE + "/bis/hunter/beast-mastery?faction=alliance&preset=raid#band-alliance-60";
+const PAGE = SITE + "/bis/hunter/beast-mastery";
 const CHAR_URL = SITE + "/character/us/normal/zulmara";
 
 const text = (content) => ({ type: T.TEXT, content });

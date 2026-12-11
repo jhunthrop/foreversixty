@@ -21,11 +21,6 @@
       "one": "1 character",
       "other": "{n} characters"
     },
-    "companion.count.builds": {
-      "count": "n",
-      "one": "1 build",
-      "other": "{n} builds"
-    },
     "companion.reports.open": "Open your reports",
     "companion.reports.onSite": "Open on the site",
     "companion.dmg.hint": "Drag Forever Sixty to Applications",
@@ -66,9 +61,8 @@
     "companion.status.credit.notYet": "not credited yet",
     "companion.status.credit.noName": "name not read yet",
     "companion.status.credit.notYetHelp": "It is credited to you once a fight with one of your characters uploads.",
-    "companion.status.checkBuilds": "Fetch my builds from the site",
-    "companion.status.checking": "Fetching…",
-    "companion.status.checkedNothing": "nothing new",
+    "companion.status.checkNow": "Check now",
+    "companion.status.checking": "Checking…",
     "companion.status.installingAddon": "Installing…",
     "companion.status.noReport": "None yet",
     "companion.status.starting": "Starting…",
@@ -214,8 +208,7 @@
     "companion.status.uploadingFights": "Uploading {fights}…",
     "companion.status.lastSyncSent": "{characters}, {ago}",
     "companion.status.credit.credited": "credited to {name}",
-    "companion.status.checked": "Checked {when} · {found}",
-    "companion.status.checkedBuildsFor": "{builds} for {who}",
+    "companion.status.checked": "Checked {when}",
     "companion.device.signedOutBar": "Your sign-in is no longer valid. Sign in again to keep uploading.",
     "companion.device.signedOutBarAs": "Your sign-in as {who} is no longer valid. Sign in again to keep uploading.",
     "companion.device.countdown": "Expires in {m}:{s}",
@@ -238,14 +231,6 @@
     "companion.addon.siteRefused": "The site refused the last character list: {reason}",
     "companion.addon.notFound": "Addon not found in {folder}",
     "companion.addon.install": "Install the addon into {folder}",
-    "companion.addon.buildWaiting": "A build is waiting{forWho}. Log out to the character screen and back in.",
-    "companion.addon.buildsWaiting": {
-      "text": "{n} builds are waiting{forWho}. Log out to the character screen and back in.",
-      "args": {
-        "n": "int"
-      }
-    },
-    "companion.addon.buildsFor": " for {who}",
     "companion.version.addon": "Addon",
     "companion.version.data": "Data",
     "companion.version.upToDate": "up to date",

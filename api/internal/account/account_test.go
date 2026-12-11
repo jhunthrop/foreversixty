@@ -92,7 +92,6 @@ func TestDeleteRemovesTheAccountsOwnAndKeepsWhatIsShared(t *testing.T) {
 		values ('sim-v', 'us/normal/bnet', $1, 'saved', 'fury', 'dps', 60, 'p')`, victim)
 	exec(t, pool, `insert into activity_events (kind, occurred_at, character_key, segments, dedupe_key)
 		values ('k', now(), 'us/normal/bnet', '[]', 'a-v'), ('k', now(), 'us/normal/theirs', '[]', 'a-o')`)
-	exec(t, pool, `insert into builds (id, class_id, race_id, tree_version, point_order, user_id) values ('b-v', 1, 1, 't', '{}', $1)`, victim)
 
 	// Raids: one the account created, its own sign-up, and one it wrote for the bystander.
 	var raid int64
@@ -201,14 +200,13 @@ func TestDeleteRemovesTheAccountsOwnAndKeepsWhatIsShared(t *testing.T) {
 			t.Error("the bystander's character was touched")
 		}
 	})
-	t.Run("sims, activity and builds", func(t *testing.T) {
+	t.Run("sims and activity", func(t *testing.T) {
 		for q, want := range map[string]int{
-			`select count(*) from sims where id = 'sim-v'`:                     0,
-			`select count(*) from character_sims where sim_id = 'sim-v'`:       0,
-			`select count(*) from activity_events where dedupe_key = 'a-v'`:    0,
-			`select count(*) from sims where id = 'sim-o'`:                     1,
-			`select count(*) from activity_events where dedupe_key = 'a-o'`:    1,
-			`select count(*) from builds where id = 'b-v' and user_id is null`: 1,
+			`select count(*) from sims where id = 'sim-v'`:                  0,
+			`select count(*) from character_sims where sim_id = 'sim-v'`:    0,
+			`select count(*) from activity_events where dedupe_key = 'a-v'`: 0,
+			`select count(*) from sims where id = 'sim-o'`:                  1,
+			`select count(*) from activity_events where dedupe_key = 'a-o'`: 1,
 		} {
 			if n := count(t, pool, q); n != want {
 				t.Errorf("%s = %d, want %d", q, n, want)

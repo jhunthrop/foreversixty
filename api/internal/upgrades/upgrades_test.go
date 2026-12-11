@@ -24,18 +24,16 @@ func TestSlotsAreTheFrameOrder(t *testing.T) {
 	}
 }
 
-func TestLevelBandAndPreset(t *testing.T) {
+// Raid first: BiS and upgrades read the level 60 band only, and nothing below it.
+func TestRaidBand(t *testing.T) {
 	for _, c := range []struct {
 		level *int
 		band  int
 		ok    bool
-	}{{nil, 0, false}, {ptr(19), 0, false}, {ptr(20), 20, true}, {ptr(39), 30, true}, {ptr(60), 60, true}, {ptr(63), 60, true}} {
-		if b, ok := LevelBand(c.level); b != c.band || ok != c.ok {
-			t.Errorf("level %v = %d %v", c.level, b, ok)
+	}{{nil, 0, false}, {ptr(19), 0, false}, {ptr(45), 0, false}, {ptr(59), 0, false}, {ptr(60), 60, true}, {ptr(63), 60, true}} {
+		if b, ok := RaidBand(c.level); b != c.band || ok != c.ok {
+			t.Errorf("level %v = %d %v, want %d %v", c.level, b, ok, c.band, c.ok)
 		}
-	}
-	if PresetFor(60) != bis.RaidPreset || PresetFor(50) != bis.BarePreset {
-		t.Fatal("the Phase 1 raid is the preset at 60 only")
 	}
 }
 
@@ -112,24 +110,6 @@ func TestOrderIsTheBotsOrder(t *testing.T) {
 	}
 	if rows[0].slot != "head" {
 		t.Fatal("Order sorted its input in place")
-	}
-}
-
-func TestUnmatchedPointsIsTheBandCompare(t *testing.T) {
-	for _, c := range []struct {
-		worn []string
-		band string
-		want int
-	}{
-		{[]string{"5", "0", ""}, "5-0-0", 0},
-		{[]string{"53", "", ""}, "35-0-0", 2},
-		{[]string{"", "", "55"}, "55-0-0", 10},
-		{[]string{"5"}, "5-3", 3},
-		{[]string{"5000001"}, "5", 0},
-	} {
-		if got := UnmatchedPoints(c.worn, c.band); got != c.want {
-			t.Errorf("%v vs %q = %d, want %d", c.worn, c.band, got, c.want)
-		}
 	}
 }
 
