@@ -72,13 +72,13 @@ describe('the Fight list (decision R2)', () => {
   });
 
   it('numbers a boss pull and its wipe', () => {
-    expect(fightLabel(BOSS, 2)).toBe('Warden Kelthas #2 · Wipe 34% · 1:12');
+    expect(fightLabel(BOSS, 2)).toBe('Warden Kelthas #2 · Wipe 34.0% · 1:12');
     const options = fightOptions([BOSS], 90, false);
-    expect(options.map((option) => option.label)).toEqual(['All boss pulls', 'Pull 1 · Wipe 34% · 1:12']);
+    expect(options.map((option) => option.label)).toEqual(['All boss pulls', 'Pull 1 · Wipe 34.0% · 1:12']);
     // Grouped under its boss (raid log spec 2026-12-09 section 3); the closed field names the boss.
     expect(options[1]).toMatchObject({
       group: 'Warden Kelthas · 1 pull',
-      faceLabel: 'Warden Kelthas #1 · Wipe 34% · 1:12',
+      faceLabel: 'Warden Kelthas #1 · Wipe 34.0% · 1:12',
     });
   });
 
@@ -87,7 +87,7 @@ describe('the Fight list (decision R2)', () => {
     const again = { ...BOSS, index: 92, kill: true };
     const options = fightOptions([BOSS, other, again], 90, false);
     expect(options.slice(1).map((option) => [option.group, option.label])).toEqual([
-      ['Warden Kelthas · 1 kill, 2 pulls', 'Pull 1 · Wipe 34% · 1:12'],
+      ['Warden Kelthas · 1 kill, 2 pulls', 'Pull 1 · Wipe 34.0% · 1:12'],
       ['Warden Kelthas · 1 kill, 2 pulls', 'Pull 2 · Kill · 1:12'],
       ['Skolex · 1 kill, 1 pull', 'Pull 1 · Kill · 1:12'],
     ]);
@@ -102,11 +102,11 @@ describe('the band’s meta line (directions b1)', () => {
   });
 
   it('reads a boss pull with its attempt, outcome, length and players', () => {
-    expect(reportMeta('', BOSS, 2, 40)).toBe('Pull 90, Warden Kelthas #2 · Wipe 34% · 1:12 · 40 players');
+    expect(reportMeta('', BOSS, 2, 40)).toBe('Pull 90, Warden Kelthas #2 · Wipe 34.0% · 1:12 · 40 players');
   });
 
   it('leaves the players to the band’s desktop tail when it is not given them', () => {
-    expect(reportMeta('', BOSS, 2)).toBe('Pull 90, Warden Kelthas #2 · Wipe 34% · 1:12');
+    expect(reportMeta('', BOSS, 2)).toBe('Pull 90, Warden Kelthas #2 · Wipe 34.0% · 1:12');
     expect(reportMetaTail(BOSS, 40)).toBe(' · 40 players');
     expect(reportMetaTail(PULL_9, 5)).toBe(' · 12 mobs died');
     expect(reportMeta('', PULL_9, undefined)).toBe('Pull 9, Trash · 1:47');

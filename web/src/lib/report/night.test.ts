@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { aggregateNight, nightFacts, nightSummary } from './night';
+import { nightTally } from './pulls';
 import type { FightEntry, RosterRow, Summary } from './types';
 
 function fight(index: number, name: string, kill: boolean, duration_ms: number): FightEntry {
@@ -270,18 +271,17 @@ describe('aggregateNight', () => {
     expect(night.players.find((row) => row.guid === 'A')).toMatchObject({ damage_done: 8000, fights: 3 });
   });
 
-  it('the night card counts wipes as the pull history does, resets apart', () => {
+  it('the night tally counts wipes as the pull history does, resets apart, and the card leaves it to the ribbon', () => {
     // Pull 1 (10 s, nobody died, no boss health) is a reset too; take the boss to 60% to
     // make it the one wipe.
     const pulls = bossPulls.map((entry) => (entry.index === 1 ? { ...entry, boss_health_pct: 60 } : entry));
     const reset = { ...fight(5, 'Kaal', false, 8000), deaths: 0 };
     const night = aggregateNight([...pulls, reset], summaries);
-    const facts = new Map(nightFacts(night, false).map((fact) => [fact.id, fact.value]));
-    expect(facts.get('wipes')).toBe('1');
-    expect(facts.get('resets')).toBe('1');
-    expect(nightFacts(aggregateNight(pulls, summaries), false).some((fact) => fact.id === 'resets')).toBe(
-      false,
-    );
+    expect(nightTally(night.histories)).toMatch(/1 wipe · 1 reset$/);
+    expect(nightTally(aggregateNight(pulls, summaries).histories)).not.toMatch(/reset/);
+    const ids = nightFacts(night, false).map((fact) => fact.id);
+    expect(ids).not.toContain('wipes');
+    expect(ids).not.toContain('pulls');
   });
 
   it('counts pulls, kills, wipes and the quickest kill per boss, including pulls not yet loaded', () => {

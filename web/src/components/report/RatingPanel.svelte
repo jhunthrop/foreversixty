@@ -15,6 +15,8 @@
   import Section from '../ui/Section.svelte';
   import Skeleton from '../ui/Skeleton.svelte';
   import Crest from '../ui/Crest.svelte';
+  import Meter from '../ui/Meter.svelte';
+  import type { SpecSample } from '../../lib/report/percentile';
 
   let {
     reportId,
@@ -22,6 +24,7 @@
     boss,
     roster,
     tabHref,
+    samples = [],
     apiBase = undefined,
   }: {
     reportId: string;
@@ -31,6 +34,9 @@
     roster: { guid: string; name: string; class?: string }[];
     /** The Rating tab's url, kept with the fight. */
     tabHref: string;
+    /** Each spec's logged kills on this boss (lib/report/percentile specSamples): what a fight nobody
+     *  is rated on shows instead of a dead end (info-density r5 MUST 5). */
+    samples?: readonly SpecSample[];
     apiBase?: string;
   } = $props();
 
@@ -40,6 +46,7 @@
   });
 
   const notRated = $derived(fightNotRatedLine(fetcher.data?.players ?? [], boss, fetcher.data?.min_sample));
+  const minSample = $derived(fetcher.data?.min_sample ?? 0);
   const rows = $derived(
     (fetcher.data?.players ?? []).map((player) => ({ player, guid: guidForPlayer(player, roster) })),
   );
@@ -60,7 +67,22 @@
   {:else if fetcher.status === 'failed'}
     <EmptyState inset message={ratingCopy.fetchFailed} role="alert" testid="rating-panel-error" />
   {:else if notRated !== null}
-    <EmptyState inset message={notRated} testid="rating-panel-not-rated" />
+    <p class="text-muted text-[14px]" data-testid="rating-panel-not-rated">{notRated}</p>
+    {#if samples.length > 0 && minSample > 0}
+      <!-- How far each spec on the pull is from a parse: logged kills of the spec on this boss. -->
+      <ul class="mt-3 grid gap-2" aria-label="Logged kills per spec" data-testid="rating-panel-samples">
+        {#each samples as sample (`${sample.class}|${sample.spec}`)}
+          <li class="grid grid-cols-[minmax(0,1fr)_72px_auto] items-center gap-3 text-[14px]">
+            <span class="truncate font-semibold" style:color={classColorVar(sample.class)}>{sample.spec}</span
+            >
+            <Meter value={Math.min(1, sample.ranked / minSample)} tone={sample.parsed ? 'kill' : 'accent'} />
+            <span class="text-muted tabular-nums"
+              >{sample.parsed ? 'parsed' : `${sample.ranked} of ${minSample} kills`}</span
+            >
+          </li>
+        {/each}
+      </ul>
+    {/if}
   {:else if rows.length === 0}
     <EmptyState inset message={ratingCopy.panelEmpty} testid="rating-panel-empty" />
   {:else}

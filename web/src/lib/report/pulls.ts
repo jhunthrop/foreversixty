@@ -124,11 +124,14 @@ export function killerText(death: Pick<FirstDeath, 'spell' | 'source'>): string 
   return death.source === '' ? death.spell : `${death.spell} (${death.source})`;
 }
 
-/** "First death 0:34 Cue Bensis, Spore Explosion (Fungus)". */
+/** What a death with no damage event before it reads: said, never left blank (wow-player r5 MUST 3). */
+export const LAST_HIT_UNLOGGED = 'Last hit not in the log';
+
+/** "First death 0:34 Cue Bensis, Spore Explosion (Fungus)"; "..., last hit not in the log". */
 export function firstDeathLine(death: FirstDeath | null): string {
   if (death === null) return 'No deaths';
   const killer = killerText(death);
-  return `First death ${clockDuration(death.at_ms)} ${death.name}${killer === '' ? '' : `, ${killer}`}`;
+  return `First death ${clockDuration(death.at_ms)} ${death.name}, ${killer === '' ? LAST_HIT_UNLOGGED.toLowerCase() : killer}`;
 }
 
 /** The fastest kill, else the wipe that got the boss lowest, else none. */
@@ -150,11 +153,12 @@ export function bossHistories(
     if (fight.kind !== 'encounter') continue;
     const rows = byBoss.get(fight.name) ?? [];
     const summary = summaries.get(fight.index);
+    const result = pullResult(fight);
     rows.push({
       index: fight.index,
       pull: rows.length + 1,
-      result: pullResult(fight),
-      bossPct: bossPctOf(fight),
+      result,
+      bossPct: result === 'reset' ? undefined : bossPctOf(fight),
       duration_ms: fight.duration_ms,
       deaths: fight.deaths ?? summary?.deaths.length ?? 0,
       firstDeath: summary === undefined ? undefined : firstDeathOf(summary),
@@ -212,15 +216,90 @@ export function pullPhoneLine(row: PullFigures): string {
   return `${boss} · ${clockDuration(row.duration_ms)} · ${counted(row.deaths, 'death')}`;
 }
 
-/** The boss panel's meta: "1 kill · 7 wipes", "8 wipes · 1 reset". */
-export function historyMeta(history: Pick<BossHistory, 'kills' | 'wipes' | 'resets'>): string {
+/** The pulls that were attempts: every pull but the resets. */
+export function attemptsOf(history: Pick<BossHistory, 'pulls'>): PullRow[] {
+  return history.pulls.filter((row) => row.result !== 'reset');
+}
+
+/** The time the raid spent on wipes of this boss. */
+export function wipeTimeMs(history: Pick<BossHistory, 'pulls'>): number {
+  return history.pulls.filter((row) => row.result === 'wipe').reduce((sum, row) => sum + row.duration_ms, 0);
+}
+
+/** The boss % at the end of each attempt with one, in pull order (a kill reads 0): the trend line. */
+export function bossTrend(history: Pick<BossHistory, 'pulls'>): number[] {
+  return attemptsOf(history).flatMap((row) => (row.bossPct === undefined ? [] : [row.bossPct]));
+}
+
+/**
+ * The boss panel's meta: "1 kill · 7 wipes · best wipe 9.6% · 17:02 wiping", "8 wipes · 1 reset".
+ * The best wipe and the time spent wiping only where there were wipes.
+ */
+export function historyMeta(
+  history: Pick<BossHistory, 'kills' | 'wipes' | 'resets' | 'bestWipePct' | 'pulls'>,
+): string {
   return [
     history.kills > 0 ? counted(history.kills, 'kill') : '',
     history.wipes > 0 ? counted(history.wipes, 'wipe') : '',
     history.resets > 0 ? counted(history.resets, 'reset') : '',
+    history.bestWipePct === undefined ? '' : `best wipe ${bossPctText(history.bestWipePct)}`,
+    history.wipes > 0 ? `${clockDuration(wipeTimeMs(history))} wiping` : '',
   ]
     .filter((part) => part !== '')
     .join(' · ');
+}
+
+/** A boss pulled once and never reset: its whole history is one row. */
+export function singlePull(history: Pick<BossHistory, 'pulls'>): boolean {
+  return history.pulls.length === 1;
+}
+
+/** The night's pull panels: a boss pulled more than once gets its own; a run of bosses pulled once
+ *  shares one light panel, in the order they were first pulled (AI-slop r5 items 1 and 2). */
+export type PullPanel =
+  { kind: 'boss'; history: BossHistory } | { kind: 'singles'; histories: BossHistory[] };
+
+export function pullPanels(histories: readonly BossHistory[]): PullPanel[] {
+  const out: PullPanel[] = [];
+  for (const history of histories) {
+    const last = out.at(-1);
+    if (!singlePull(history)) out.push({ kind: 'boss', history });
+    else if (last?.kind === 'singles') last.histories.push(history);
+    else out.push({ kind: 'singles', histories: [history] });
+  }
+  return out;
+}
+
+/** A boss panel's anchor id, for the night ribbon's jump. */
+export function bossAnchor(name: string): string {
+  return `boss-${name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')}`;
+}
+
+/** The night's tally: "37 pulls · 13 kills · 24 wipes", resets apart. */
+export function nightTally(
+  histories: readonly Pick<BossHistory, 'kills' | 'wipes' | 'resets' | 'pulls'>[],
+): string {
+  const sum = (of: (history: Pick<BossHistory, 'kills' | 'wipes' | 'resets' | 'pulls'>) => number): number =>
+    histories.reduce((total, history) => total + of(history), 0);
+  const resets = sum((history) => history.resets);
+  return [
+    counted(
+      sum((history) => history.pulls.length),
+      'pull',
+    ),
+    counted(
+      sum((history) => history.kills),
+      'kill',
+    ),
+    counted(
+      sum((history) => history.wipes),
+      'wipe',
+    ),
+    ...(resets > 0 ? [counted(resets, 'reset')] : []),
+  ].join(' · ');
 }
 
 /** A boss's line in the Discord post. */

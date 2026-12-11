@@ -71,18 +71,50 @@ function tooFewWhy(ranked: number, minSample: number): string {
 }
 
 /**
- * The one visible line for a kill where nobody has a parse because every bracket asked is
- * under the minimum sample (raid leader r4 N1: a column of dashes with the reason only on
- * hover read as broken), or null when any row has a parse or no answer was a thin bracket.
+ * A kill where nobody has a parse because every bracket asked is under the minimum sample: the
+ * page draws no column of dashes, and the rating panel says how far each spec is (raid leader r4
+ * N1; AI-slop r5 item 3: once, in the panel). False when any row has a parse or no answer was thin.
  */
-export function noParsesLine(placements: Iterable<Placement>): string | null {
+export function noParses(placements: Iterable<Placement>): boolean {
   const all = [...placements];
-  if (all.some((placed) => placed.percentile !== null)) return null;
-  const thin = all.filter((placed) => (placed.minSample ?? 0) > 0);
-  if (thin.length === 0) return null;
-  const needed = Math.max(...thin.map((placed) => placed.minSample ?? 0));
-  const most = Math.max(...thin.map((placed) => placed.ranked));
-  return `No parses yet: a parse needs ${needed} logged kills of a spec on this boss, and the most any spec here has is ${most}.`;
+  return (
+    !all.some((placed) => placed.percentile !== null) && all.some((placed) => (placed.minSample ?? 0) > 0)
+  );
+}
+
+/** One spec of the pull and the logged kills its bracket holds: the progress toward a parse. */
+export interface SpecSample {
+  spec: string;
+  class?: string;
+  ranked: number;
+  /** The bracket places a parse. */
+  parsed: boolean;
+}
+
+/**
+ * Each spec on the pull once, with the kills its bracket holds (the most any of its rows was told),
+ * fewest first: the specs furthest from a parse lead. Rows with no bracket answer are left out.
+ */
+export function specSamples(
+  roster: readonly { guid: string; spec?: string; class?: string }[],
+  placements: ReadonlyMap<string, Placement>,
+): SpecSample[] {
+  const bySpec = new Map<string, SpecSample>();
+  for (const row of roster) {
+    const placed = placements.get(row.guid);
+    if (row.spec === undefined || row.spec === '' || placed === undefined) continue;
+    if (placed.percentile === null && placed.minSample === undefined) continue;
+    const key = `${row.class ?? ''}|${row.spec}`;
+    const found = bySpec.get(key);
+    const parsed = placed.percentile !== null;
+    bySpec.set(key, {
+      spec: row.spec,
+      class: row.class,
+      ranked: Math.max(found?.ranked ?? 0, placed.ranked),
+      parsed: parsed || (found?.parsed ?? false),
+    });
+  }
+  return [...bySpec.values()].sort((a, b) => a.ranked - b.ranked || a.spec.localeCompare(b.spec));
 }
 
 /** The placeholder of a Parse cell with no number. */

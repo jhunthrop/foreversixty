@@ -18,6 +18,9 @@
   import { unitLabel } from '../../lib/report/names.svelte';
   import { classColorVar } from '../../lib/report/format';
   import { believableHealth, healthPct } from '../../lib/report/death-health';
+  import { isUnnamed, loadSharedSpellNames, type SpellNames } from '../../lib/report/aura-names';
+  import activeBuild from '../../data/active-build.json';
+  import { LAST_HIT_UNLOGGED } from '../../lib/report/pulls';
   import type { StatFigure } from '../../lib/ui/stat-table';
   import Meter from '../ui/Meter.svelte';
   import Tag from '../ui/Tag.svelte';
@@ -58,6 +61,13 @@
   } = $props();
 
   const ordered = $derived([...deaths].sort((a, b) => a.at_ms - b.at_ms));
+  /** The build's spell names, for the auras held the log never named; empty until read. */
+  let spellNames = $state<SpellNames>({});
+  $effect(() => {
+    void loadSharedSpellNames(activeBuild.build).then((loaded) => {
+      spellNames = loaded;
+    });
+  });
   /** One line per death: when, who, what killed them and from whom, and the pull over a night. */
   function csvLines(): string[][] {
     return [
@@ -284,7 +294,7 @@
   /** The block's Row sub line: what killed them, how hard, over how much, and how full their bar was. */
   function killedBy(death: Death, card: { events: LastEvent[]; pcts: (number | null)[] }): string {
     const blow = death.killing_blow;
-    if (blow === undefined) return '';
+    if (blow === undefined) return LAST_HIT_UNLOGGED;
     const spell =
       NULL_GUID.test(blow.source_guid) && blow.spell_name === ''
         ? 'a fall, a hazard or an untracked source'
@@ -304,7 +314,11 @@
   }
   /** The block's foot: the run-up, what they held, and whether healing landed in the last 10 s. */
   function foot(death: Death, card: { events: LastEvent[]; pcts: (number | null)[] }): string {
-    const held = death.auras_held.map((aura) => aura.name || `Spell #${aura.spell_id}`);
+    // A spell the log never named reads the build's name, else is left out, never printed as its id
+    // (wow-player r5 MUST 2).
+    const held = death.auras_held
+      .map((aura) => (isUnnamed(aura.name) ? (spellNames[String(aura.spell_id)] ?? '') : aura.name))
+      .filter((name) => !isUnnamed(name));
     const healed = (death.heals ?? []).some((heal) => heal.at_ms >= death.at_ms - 10_000);
     const already = deadAt(death);
     return [

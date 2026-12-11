@@ -59,6 +59,17 @@ describe('compareRows', () => {
     ]);
   });
 
+  it('sets a kill, or a pull with no boss health, against the attempt before it', () => {
+    expect(compareRows(fights, 12).map((row) => [row.role, row.pull])).toEqual([
+      ['this', 3],
+      ['best-wipe', 2],
+    ]);
+    expect(compareRows(fights, 52).map((row) => [row.role, row.pull])).toEqual([
+      ['this', 2],
+      ['previous', 1],
+    ]);
+  });
+
   it('has nothing to say with no boss health and no kill, nor off a boss pull', () => {
     expect(compareRows(fights, 51)).toEqual([]);
     expect(compareRows([...fights, { ...pull(2, 'Trash'), kind: 'trash' }], 2)).toEqual([]);

@@ -357,6 +357,20 @@ export interface CombatantRow {
   talents: number[];
   raid_buffs: AuraRef[];
   missing_buffs: number[];
+  /** What the player brought into the pull (engine 0.6.5, logs/engine/mechanics/consumables): absent
+   *  when the role has no catalogue or on summaries written before it. */
+  prep?: CombatantPrep;
+}
+
+/** A consumable category the at-pull check reads. */
+export type PrepCategory = 'flask' | 'food' | 'weapon_enchant' | 'world_buffs' | 'combat_potion';
+
+/** summary.CombatantRow.prep: `known` false when the log has no character sheet (nothing is proved
+ *  missing then); `missing` lists only categories proved absent. */
+export interface CombatantPrep {
+  known: boolean;
+  present: Partial<Record<PrepCategory, string[]>>;
+  missing: PrepCategory[];
 }
 
 /** summary.RosterRow — the per-player line the Summary tab shows. */

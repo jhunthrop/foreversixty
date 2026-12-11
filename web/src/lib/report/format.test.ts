@@ -101,7 +101,7 @@ describe('report formatting', () => {
 
   it('says how far a wipe got when the log showed the boss', () => {
     const base = { kind: 'encounter', kill: false, in_progress: false, duration_ms: 120_000, deaths: 10 };
-    expect(outcomeLabel({ ...base, boss_health_pct: 23.4 })).toBe('Wipe 23%');
+    expect(outcomeLabel({ ...base, boss_health_pct: 23.4 })).toBe('Wipe 23.4%');
     expect(outcomeLabel({ ...base, boss_health_pct: -1 })).toBe('Wipe');
     expect(outcomeLabel({ ...base, kill: true, boss_health_pct: 0 })).toBe('Kill');
     // A few seconds with the boss untouched is a reset everywhere a pull is named (the select,
@@ -149,8 +149,8 @@ describe('the phase a fight reached', () => {
 
   it('a wipe’s outcome says which phase it got to; a kill’s does not need one', () => {
     const base = { kind: 'encounter', kill: false, in_progress: false, duration_ms: 120_000, deaths: 10 };
-    expect(outcomeLabel({ ...base, boss_health_pct: 59 }, 'Phase 3')).toBe('Wipe 59% · in Phase 3');
-    expect(outcomeLabel({ ...base, boss_health_pct: 59 })).toBe('Wipe 59%');
+    expect(outcomeLabel({ ...base, boss_health_pct: 59 }, 'Phase 3')).toBe('Wipe 59.0% · in Phase 3');
+    expect(outcomeLabel({ ...base, boss_health_pct: 59 })).toBe('Wipe 59.0%');
     expect(outcomeLabel({ ...base, kill: true }, 'Phase 3')).toBe('Kill');
   });
 });

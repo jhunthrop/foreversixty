@@ -64,14 +64,14 @@ export function pullLength(ms: number): string {
   return clockSeconds(Math.round(ms / 1000));
 }
 
-/** The Fight select's face: "Trash · 12:43", "Warden Kelthas #2 · Wipe 34% · 1:12". */
+/** The Fight select's face: "Trash · 12:43", "Warden Kelthas #2 · Wipe 34.0% · 1:12". */
 export function fightLabel(fight: FightEntry, attempt?: number): string {
   if (fight.kind !== 'encounter') return `${fight.name} · ${pullLength(fight.duration_ms)}`;
   const outcome = fight.in_progress ? 'Live' : fight.kill ? 'Kill' : outcomeLabel(fight);
   return joinFacts(`${fight.name} #${attempt ?? 1}`, outcome, pullLength(fight.duration_ms));
 }
 
-/** A boss pull's row under its boss's group: "Pull 4 · Wipe 47% · 2:21". */
+/** A boss pull's row under its boss's group: "Pull 4 · Wipe 47.2% · 2:21". */
 export function pullLabel(fight: FightEntry, attempt?: number): string {
   const outcome = fight.in_progress ? 'Live' : fight.kill ? 'Kill' : outcomeLabel(fight);
   return joinFacts(`Pull ${attempt ?? 1}`, outcome, pullLength(fight.duration_ms));

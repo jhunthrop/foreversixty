@@ -24,13 +24,29 @@
     onSelect: (index: number) => void;
   } = $props();
 
-  const COLUMNS = [...PULL_COLUMNS, { id: 'dps', label: 'Raid DPS' }];
+  const COLUMNS = [...PULL_COLUMNS, { id: 'dps', label: 'Raid DPS' }, { id: 'delta', label: 'This pull' }];
+
+  /** This pull's raid DPS against the row's: "+8.1%", "−3.0%"; the empty figure on this pull or unloaded. */
+  function delta(row: CompareRow): StatFigure {
+    const self = rows.find((entry) => entry.role === 'this');
+    const mine = self === undefined ? undefined : dps[self.index];
+    const theirs = dps[row.index];
+    if (row.role === 'this' || mine === undefined || theirs === undefined || theirs === 0)
+      return { value: EMPTY_FIGURE, muted: true };
+    const change = (mine / theirs - 1) * 100;
+    return {
+      value: `${change >= 0 ? '+' : '−'}${Math.abs(change).toFixed(1)}%`,
+      tone: change >= 0 ? 'kill' : 'wipe',
+      label: `This pull's raid DPS ${change >= 0 ? 'above' : 'below'} this row's`,
+    };
+  }
 
   function figures(row: CompareRow): StatFigure[] {
     const value = dps[row.index];
     return [
       ...pullFigures(row),
       value === undefined ? { value: EMPTY_FIGURE, muted: true } : { value: formatRate(value) },
+      delta(row),
     ];
   }
 
@@ -40,14 +56,14 @@
   }
 </script>
 
-<Section title="Against the best" panel flush testid="pull-compare">
+<Section title="Against other pulls" panel flush testid="pull-compare">
   <StatTable
     columns={COLUMNS}
     nameHead="Pull"
     icons={false}
     bar={false}
     dense
-    label="This pull against the best"
+    label="This pull against the other pulls"
   >
     {#each rows as row (row.role)}
       <StatRow bar={false} figures={figures(row)} phone={phoneLine(row)} testid={`pull-compare-${row.role}`}>

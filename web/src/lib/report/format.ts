@@ -4,7 +4,7 @@
 // with tabular numerals (the `numeric` utility), per design/DESIGN-SYSTEM.md.
 
 import { killCounts, killCountsLabel } from './kill-counts';
-import { PULL_RESULT_LABEL, pullResult, wipeBossPct } from './pulls';
+import { bossPctText, PULL_RESULT_LABEL, pullResult, wipeBossPct } from './pulls';
 import type { FightEntry, Phase, Taunt } from './types';
 import { compact, ordinal, percent, thousands } from '../format/number';
 import { CLASS_SLUGS } from '../ui/primitives';
@@ -121,10 +121,10 @@ export function outcomeLabel(
   if (fight.kill) return 'Kill';
   // A pull dropped in its first seconds reads as the pull history reads it (lib/report/pulls.ts).
   if (pullResult(fight) === 'reset') return PULL_RESULT_LABEL.reset;
-  // "Wipe 23%": how far the pull got, which is what separates one wipe from the next.
+  // "Wipe 23.4%" (one decimal, as the pull table reads it): how far the pull got, which is what separates one wipe from the next.
   // With phases curated for the boss, how far is also which phase it died in.
   const health = wipeBossPct(fight);
-  const wipe = health !== undefined ? `Wipe ${Math.round(health)}%` : 'Wipe';
+  const wipe = health !== undefined ? `Wipe ${bossPctText(health)}` : 'Wipe';
   return phase === '' ? wipe : `${wipe} · in ${phase}`;
 }
 

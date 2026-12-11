@@ -801,22 +801,15 @@ function mergeCounts(
  * kills and wipes (boss pulls only), the time in combat and the deaths.
  */
 export function nightFacts(night: Night, trash: boolean, trashPulls = 0): Fact[] {
-  const kills = night.bosses.reduce((sum, boss) => sum + boss.kills, 0);
-  // Wipes as the pull history counts them, resets apart, so the card, the boss panels and the
-  // Discord post say one number.
-  const wipes = night.histories.reduce((sum, boss) => sum + boss.wipes, 0);
-  const resets = night.histories.reduce((sum, boss) => sum + boss.resets, 0);
+  // The pulls, kills and wipes are the night ribbon's tally (NightRibbon, AI-slop r5 item 6): the
+  // card keeps what nothing else on the page says.
   const fastest = night.bosses
     .filter((boss) => boss.best !== undefined)
     .sort((a, b) => (a.best?.duration_ms ?? 0) - (b.best?.duration_ms ?? 0))[0];
   return [
-    { id: 'pulls', label: trash ? 'Trash pulls' : 'Boss pulls', value: String(night.expected) },
     ...(trash
-      ? []
+      ? [{ id: 'pulls', label: 'Trash pulls', value: String(night.expected) }]
       : [
-          { id: 'kills', label: 'Kills', value: String(kills) },
-          { id: 'wipes', label: 'Wipes', value: String(wipes) },
-          ...(resets > 0 ? [{ id: 'resets', label: 'Resets', value: String(resets) }] : []),
           ...(fastest?.best === undefined
             ? []
             : [

@@ -74,11 +74,12 @@ test('the whole night folds every boss pull into one table, and each pull opens 
   await page.goto('/reports/fixture2abcd?fight=all');
   await expect(page.locator('select[data-testid="report-fight"]')).toHaveValue('0');
   await expect(page.getByTestId('night-view')).toBeVisible();
-  // The Players panel's meta says what it sums (round 5); the pull history has a panel per boss
-  // (raid log spec 2026-12-09), each kill marked best.
-  await expect(page.getByTestId('night-summary')).toContainText('across every boss pull');
+  // The night's Players need no "across every boss pull" (AI-slop r5); bosses pulled once share
+  // one light panel with no Best (raid log r5), and the ribbon tallies the night.
+  await expect(page.getByTestId('night-summary')).toHaveCount(0);
   await expect(page.getByTestId('pull-history').locator('[data-testid^="pull-row-"]')).toHaveCount(2);
-  await expect(page.getByTestId('pull-best')).toHaveCount(2);
+  await expect(page.getByTestId('pull-best')).toHaveCount(0);
+  await expect(page.getByTestId('night-ribbon-pip')).toHaveCount(2);
   await expect(
     page.getByTestId('night-players').locator('[data-testid^="night-player-"]').first(),
   ).toBeVisible();
@@ -90,7 +91,7 @@ test('the whole night folds every boss pull into one table, and each pull opens 
     page.getByTestId('night-players').locator('[data-testid^="night-player-"]').first(),
   ).toBeVisible();
   await choose(bossSlice, '');
-  await expect(page.getByTestId('night-summary')).toContainText('across every boss pull');
+  await expect(page.getByTestId('night-summary')).toHaveCount(0);
   // The whole night keeps the tables and drops the chart: nothing draws a chart over a night.
   await expect(page.getByTestId('time-chart')).toHaveCount(0);
   await openTab(page, 'damage-done');

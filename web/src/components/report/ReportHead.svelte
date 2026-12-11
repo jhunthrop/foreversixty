@@ -69,10 +69,12 @@
     <!-- The why sits on the Sample report tag's title, so the band stays one line; read aloud here. -->
     <span class="sr-only" data-testid="report-sample-note">{reportCopy.sampleNote}</span>
   {:else if imported !== null}
-    <!-- An imported night: the real names, no owner, and the source report one click away. -->
+    <!-- An imported night: the real names, no owner, and the source report one click away. A quiet
+         source stamp, never the gold of the author's link (AI-slop r5 item 4, UX r5 SHOULD 8). -->
     <span data-testid="report-imported"
       >{#if imported.href !== ''}<a
-          class={LINK}
+          class="text-muted hover:text-strong focus-visible:outline-gold rounded-[2px] underline decoration-dotted underline-offset-4 focus-visible:outline-2"
+          title="Open the source report on Warcraft Logs"
           href={imported.href}
           target="_blank"
           rel="noopener noreferrer">{imported.label}</a

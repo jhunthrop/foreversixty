@@ -3,7 +3,13 @@
 // (report intw7rravd2v): a boss with no boss health logged, a reset, a DoT credited to its victim.
 import { describe, expect, it } from 'vitest';
 import {
+  attemptsOf,
+  bossAnchor,
   bossHistories,
+  bossTrend,
+  nightTally,
+  pullPanels,
+  wipeTimeMs,
   firstDeathLine,
   firstDeathOf,
   historyMeta,
@@ -99,8 +105,35 @@ describe('bossHistories', () => {
   it('marks the kill best, and counts wipes apart from resets', () => {
     expect(histories[0].best).toBe(20);
     expect(histories[0].bestWipePct).toBe(47.5);
-    expect(historyMeta(histories[0])).toBe('1 kill · 3 wipes');
-    expect(historyMeta(histories[1])).toBe('1 wipe · 1 reset');
+    expect(historyMeta(histories[0])).toMatch(/^1 kill · 3 wipes · best wipe 47\.5% · 4:2\d(\.\d)? wiping$/);
+    expect(historyMeta(histories[1])).toBe('1 wipe · 1 reset · 2:00 wiping');
+  });
+
+  it('a reset reads no boss %, and the trend and attempts leave resets out', () => {
+    const ancient = histories[1];
+    expect(ancient.pulls[1]).toMatchObject({ result: 'reset', bossPct: undefined });
+    expect(attemptsOf(ancient).map((row) => row.index)).toEqual([28]);
+    expect(bossTrend(histories[0])).toEqual([61.9, 97.9, 47.5, 0]);
+    expect(wipeTimeMs(ancient)).toBe(120_000);
+  });
+
+  it('a run of bosses pulled once shares one panel; a boss pulled again gets its own', () => {
+    const panels = pullPanels(
+      bossHistories(
+        [pull(1, 'Bandalar', { kill: true }), pull(2, 'Ancient', { kill: true }), ...night],
+        new Map(),
+      ),
+    );
+    expect(panels.map((panel) => panel.kind)).toEqual(['singles', 'boss', 'boss']);
+    expect(panels[0].kind === 'singles' && panels[0].histories.map((history) => history.name)).toEqual([
+      'Bandalar',
+      'Ancient',
+    ]);
+  });
+
+  it('tallies the night and anchors each boss', () => {
+    expect(nightTally(histories)).toBe('6 pulls · 1 kill · 4 wipes · 1 reset');
+    expect(bossAnchor("The Restoration of Ala'ro")).toBe('boss-the-restoration-of-ala-ro');
   });
 
   it('never names a best pull when no wipe has a boss %', () => {

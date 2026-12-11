@@ -172,43 +172,58 @@
   {#if byAbility.length === 0}
     <EmptyState inset message={EMPTY[metric]} />
   {:else}
-    <StatTable {columns} nameHead="Ability" label={TITLE[metric]}>
-      {#each byAbility as row (row.name)}
-        {@const figures = [
-          { value: `${(row.share * 100).toFixed(1)}%` },
-          { value: formatRate(row.total / seconds) },
-          { value: `${approximate ? '~' : ''}${compact(row.total)}` },
-          ...(detail ? details.map((id) => ({ value: detailValue(row, id) })) : []),
-        ]}
-        {@const phone = compact(row.total)}
-        {#if detail}
-          <!-- On a phone the detail columns fold into the sub line under the name. -->
-          <StatRow {figures} {phone}>
-            {#snippet icon()}<SpellIcon
-                socket
-                tip={row.spellId}
-                size={24}
-                url={spellIcon(row.spellId, row.name, row.school)}
-              />{/snippet}
-            {#snippet name()}<b class="text-strong">{row.name}</b>{/snippet}
-            {#snippet sub()}{#each details as id, i (id)}<span class="ui-st-phone"
-                  >{i > 0 ? ' · ' : ''}{detailValue(row, id)} {phoneLabel(row, id)}</span
-                >{/each}{/snippet}
-            {#snippet meter()}<Meter value={row.share} tone={TONE[metric]} />{/snippet}
-          </StatRow>
-        {:else}
-          <StatRow {figures} {phone}>
-            {#snippet icon()}<SpellIcon
-                socket
-                tip={row.spellId}
-                size={24}
-                url={spellIcon(row.spellId, row.name, row.school)}
-              />{/snippet}
-            {#snippet name()}<b class="text-strong">{row.name}</b>{/snippet}
-            {#snippet meter()}<Meter value={row.share} tone={TONE[metric]} />{/snippet}
-          </StatRow>
-        {/if}
-      {/each}
-    </StatTable>
+    <div class="ability-panel">
+      <StatTable {columns} nameHead="Ability" label={TITLE[metric]}>
+        {#each byAbility as row (row.name)}
+          {@const figures = [
+            { value: `${(row.share * 100).toFixed(1)}%` },
+            { value: formatRate(row.total / seconds) },
+            { value: `${approximate ? '~' : ''}${compact(row.total)}` },
+            ...(detail ? details.map((id) => ({ value: detailValue(row, id) })) : []),
+          ]}
+          {@const phone = compact(row.total)}
+          {#if detail}
+            <!-- On a phone the detail columns fold into the sub line under the name. -->
+            <StatRow {figures} {phone}>
+              {#snippet icon()}<SpellIcon
+                  socket
+                  tip={row.spellId}
+                  size={24}
+                  url={spellIcon(row.spellId, row.name, row.school)}
+                />{/snippet}
+              {#snippet name()}<b class="text-strong block truncate" title={row.name}>{row.name}</b>{/snippet}
+              {#snippet sub()}{#each details as id, i (id)}<span class="ui-st-phone"
+                    >{i > 0 ? ' · ' : ''}{detailValue(row, id)} {phoneLabel(row, id)}</span
+                  >{/each}{/snippet}
+              {#snippet meter()}<Meter value={row.share} tone={TONE[metric]} />{/snippet}
+            </StatRow>
+          {:else}
+            <StatRow {figures} {phone}>
+              {#snippet icon()}<SpellIcon
+                  socket
+                  tip={row.spellId}
+                  size={24}
+                  url={spellIcon(row.spellId, row.name, row.school)}
+                />{/snippet}
+              {#snippet name()}<b class="text-strong block truncate" title={row.name}>{row.name}</b>{/snippet}
+              {#snippet meter()}<Meter value={row.share} tone={TONE[metric]} />{/snippet}
+            </StatRow>
+          {/if}
+        {/each}
+      </StatTable>
+    </div>
   {/if}
 </Section>
+
+<style>
+  /* The ability's name is the row: one line, ellipsised with the full name on hover, and the
+     figures take only their own width so the name keeps the rest (UX r5 MUST 1). */
+  .ability-panel :global(.ui-st) {
+    --st-name: minmax(140px, 1fr);
+    --st-bar: minmax(0, 96px);
+    --st-fig: max-content;
+  }
+  .ability-panel :global(.ui-st-c) {
+    column-gap: 14px;
+  }
+</style>

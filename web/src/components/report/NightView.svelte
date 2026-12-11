@@ -22,6 +22,7 @@
   import StatTable from '../ui/StatTable.svelte';
   import Crest from '../ui/Crest.svelte';
   import CopyCsv from './CopyCsv.svelte';
+  import NightRibbon from './NightRibbon.svelte';
   import PullHistory from './PullHistory.svelte';
 
   let {
@@ -72,13 +73,16 @@
 
   const meta = $derived(
     [
+      // The night needs no "across every boss pull": the page says it. A slice or trash says its scope.
       trash
         ? 'across every trash pull'
         : sliceBoss === undefined
-          ? 'across every boss pull'
+          ? ''
           : `across ${counted(sliceBoss.pulls, 'pull')}`,
       ...(loading ? [`loading ${night.fights} of ${night.expected}`] : []),
-    ].join(' · '),
+    ]
+      .filter((part) => part !== '')
+      .join(' · '),
   );
 
   const csvLines = (): string[][] => [
@@ -120,10 +124,11 @@
 </script>
 
 {#if !trash}
+  <NightRibbon histories={night.histories} {onSelect} />
   <PullHistory histories={night.histories} {onSelect} />
 {/if}
 
-<Section title="Players" {meta} metaTestid="night-summary" testid="night-view" panel flush>
+<Section title="Players" meta={meta || undefined} metaTestid="night-summary" testid="night-view" panel flush>
   {#snippet head()}{#if !trash && night.bosses.length > 1}<Select
         id="night-players-boss"
         class="w-[160px] md:w-[220px]"

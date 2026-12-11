@@ -14,8 +14,6 @@
   import Page from '../ui/Page.svelte';
   import PageHeader from '../ui/PageHeader.svelte';
   import Plate from '../ui/Plate.svelte';
-  import Section from '../ui/Section.svelte';
-  import Disclosure from '../ui/Disclosure.svelte';
   import TabStripMore from '../ui/TabStripMore.svelte';
   import Tag from '../ui/Tag.svelte';
   import {
@@ -40,8 +38,7 @@
     sampleFightIndex,
   } from '../../lib/report/fights';
   import { aggregateNight, nightFacts, nightSummary, type Night } from '../../lib/report/night';
-  import { itemLevelSpan, schoolToken, TRASH_PARSE } from '../../lib/report/format';
-  import { counted } from '../../lib/format/number';
+  import { schoolToken, TRASH_PARSE } from '../../lib/report/format';
   import {
     FLAG_LETTERS,
     MISSING_FIGHT,
@@ -79,6 +76,7 @@
   import ActorTable from '../coach/GatedActorTable.svelte';
   import DeathsTab from './DeathsTab.svelte';
   import NightView from './NightView.svelte';
+  import AtPull from './AtPull.svelte';
   import { bossHistories, nightPost, pullPost } from '../../lib/report/pulls';
   import { wipeRead } from '../../lib/report/wipe';
   import WipeRead from './WipeRead.svelte';
@@ -116,7 +114,7 @@
   import { pageTitle } from '../../lib/seo';
   import { reportCredit } from '../../lib/report/credit';
   import { reportImport } from '../../lib/report/imported';
-  import { homeRealmOf, setHomeRealm, unitLabel } from '../../lib/report/names.svelte';
+  import { homeRealmOf, setHomeRealm } from '../../lib/report/names.svelte';
   import { unitClassMap } from '../../lib/report/roster-class';
   import SummaryTab from './SummaryTab.svelte';
   import TimeChart from './TimeChart.svelte';
@@ -127,9 +125,7 @@
   import { onCurrentCharacterChange, readCurrent, type CurrentCharacter } from '../../lib/current-character';
   import LoadError from '../ui/LoadError.svelte';
   import Skeleton from '../ui/Skeleton.svelte';
-  import Row from '../ui/Row.svelte';
   import Spinner from '../ui/Spinner.svelte';
-  import Crest from '../ui/Crest.svelte';
   import { REGION } from '../../lib/ui/regions';
   import { button as buttonClass } from '../../lib/ui/button';
   import { REPORT_LAZY_MIN_H } from '../../lib/report/layout';
@@ -166,7 +162,8 @@
   import {
     createPercentileLoader,
     noParseReason,
-    noParsesLine,
+    noParses as noParsesIn,
+    specSamples,
     parseMetric,
     percentileKey,
     type Placement,
@@ -1543,7 +1540,6 @@
     if (groupMissing) out.push({ id: 'report-group-missing', text: reportCopy.groupMissing });
     if (error !== '') out.push({ id: 'report-fight-error', text: error });
     if (parsesUnknownHere) out.push({ id: 'parse-unavailable-line', text: '' });
-    if (noParsesHere !== null) out.push({ id: 'parse-none-line', text: noParsesHere });
     // A flagged report says why once, on the tabs that would carry parses or ratings, night or pull.
     if (reportFlagged && (nightMode || fight?.kind === 'encounter') && FLAG_TABS.has(state.tab))
       out.push({ id: 'parse-flagged', text: flaggedLine(meta?.flagged ?? '') });
@@ -1574,16 +1570,13 @@
       fight.kill &&
       !percentilesUnavailable &&
       !reportFlagged &&
-      noParses === null,
+      !noParses,
   );
-  /** A kill where every bracket asked is under the minimum sample: no column of dashes, one
-   *  line over the table that says why (raid leader r4 N1). */
-  const noParses = $derived(percentilesPending ? null : noParsesLine(percentiles.values()));
-  const noParsesHere = $derived(
-    noParses !== null && showParse && fight?.kind === 'encounter' && PARSE_TABS.has(state.tab)
-      ? noParses
-      : null,
-  );
+  /** A kill where every bracket asked is under the minimum sample: no column of dashes; the rating
+   *  panel says how far each spec is (raid leader r4 N1, AI-slop r5 item 3). */
+  const noParses = $derived(!percentilesPending && noParsesIn(percentiles.values()));
+  /** Each spec's logged kills on this boss, for the rating panel's way to a parse. */
+  const samples = $derived(summary === null ? [] : specSamples(summary.roster, percentiles));
   /** A flagged report is not ranked: no Parse column, and one line over the table says why. */
   const reportFlagged = $derived((meta?.flagged ?? '') !== '');
   /** The tabs with a Parse column: the line that parses did not load shows on them alone. */
@@ -1692,8 +1685,9 @@
       ? wipeRead(scoped, playerSet)
       : null,
   );
-  /** A wipe set against the boss's best other wipe and fastest kill (verdict r2 N6). */
-  const compareTo = $derived(wipe === null ? [] : compareRows(fights, state.fight));
+  /** A pull set against the attempt before it, the boss's best other wipe and fastest kill (verdict
+   *  r2 N6; info-density r5 MUST 4: kills as well as wipes). */
+  const compareTo = $derived(compareRows(fights, state.fight));
   /** The compared pulls' raid DPS by fight index, filled in as their summaries land. */
   let compareDps = $state<Record<number, number>>({});
   $effect(() => {
@@ -1969,7 +1963,14 @@
        it moves in place (followInPage). -->
   <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
   <div class="reveal" onclick={followInPage}>
-    <Page layout="split" panels testid="report-page">
+    <!-- The night card leads on a phone (UX r5 MUST 3) and follows the scroll beside 37 pulls (SHOULD 6). -->
+    <Page
+      layout="split"
+      panels
+      railFirst={nightMode && state.tab === 'summary'}
+      stickyRail={nightMode}
+      testid="report-page"
+    >
       {#snippet header()}
         <ReportHead
           title={heading}
@@ -2049,6 +2050,7 @@
                 boss={fight?.name ?? ''}
                 roster={scoped.roster.map((row) => ({ guid: row.guid, name: row.name, class: row.class }))}
                 tabHref={hrefWith({ tab: 'rating' })}
+                {samples}
               />
             {/if}
             {#if !isTrashPull && summary !== null}
@@ -2062,36 +2064,12 @@
               tabHref={hrefWith({ tab: 'buffs' })}
             />
             {#if fight?.kind === 'encounter' && scoped.combatants.length > 0}
-              <!-- Folded to one line (raid log spec 2026-12-09 section 7): the players are the table's;
-                   this is the gear check, opened when wanted. -->
-              <Section title="At pull" panel testid="at-pull-card">
-                <Disclosure
-                  summary={counted(scoped.combatants.length, 'player')}
-                  meta={itemLevelSpan(scoped.combatants)}
-                  summaryTestid="at-pull-toggle"
-                >
-                  {#each scoped.combatants as combatant (combatant.guid)}
-                    {@const label = unitLabel(combatant.name).text}
-                    <Row
-                      title={label}
-                      sub={`${combatant.spec ?? classOf.get(combatant.guid) ?? ''} · ilvl ${combatant.item_level ?? 0}`}
-                      open
-                    >
-                      {#snippet lead()}<Crest cls={classOf.get(combatant.guid)} size={28} />{/snippet}
-                      {#snippet trail()}<span class="flex gap-3" data-testid="at-pull-links"
-                          ><a
-                            class="text-gold text-[14px] font-semibold [@media(pointer:coarse)]:-my-3 [@media(pointer:coarse)]:inline-block [@media(pointer:coarse)]:py-3"
-                            href={gearHref(combatant.guid)}>Gear ›</a
-                          ><a
-                            class="text-gold text-[14px] font-semibold [@media(pointer:coarse)]:-my-3 [@media(pointer:coarse)]:inline-block [@media(pointer:coarse)]:py-3"
-                            href={simLinkFor(reportId, state.fight, combatant.guid).href}
-                            data-testid="combatant-sim-link">Sim ›</a
-                          ></span
-                        >{/snippet}
-                    </Row>
-                  {/each}
-                </Disclosure>
-              </Section>
+              <AtPull
+                combatants={scoped.combatants}
+                {classOf}
+                {gearHref}
+                simHref={(guid) => simLinkFor(reportId, state.fight, guid).href}
+              />
             {/if}
             {#if rankingsHref !== null}
               <a
@@ -2202,7 +2180,8 @@
             <PullCompare rows={compareTo} dps={compareDps} onSelect={(index) => patch({ fight: index })} />
           {/if}
           {@render chart('damage-done')}
-          <!-- Two columns from 1440: the long list on the left, the two short ones stacked on the right. -->
+          <!-- One column under 1760, where a half would fold the ability names; from 1760 done beside
+               taken, healing the full width under them, so no column runs short of the other. -->
           <div class="report-abilities">
             <SummaryPanels
               metric="done"
@@ -2213,22 +2192,22 @@
               approximate={!windowIsWhole}
               {spellIcon}
             />
-            <div class="report-abilities-stack">
-              {#if wipe !== null && windowIsWhole && wipe.taken.length > 0}
-                <!-- A wipe's damage taken reads who it hit and how hard, not its rate. -->
-                <WipeRead read={wipe} part="taken" {spellIcon} tabHref={hrefWith({ tab: 'damage-taken' })} />
-              {:else}
-                <SummaryPanels
-                  metric="taken"
-                  tabHref={hrefWith({ tab: 'damage-taken' })}
-                  summary={scoped}
-                  durationMs={scoped.duration_ms}
-                  players={playerSet}
-                  approximate={!windowIsWhole}
-                  {spellIcon}
-                />
-              {/if}
-              {#if scoped.healing.some((actor) => playerSet.has(actor.guid) && actor.effective > 0)}
+            {#if wipe !== null && windowIsWhole && wipe.taken.length > 0}
+              <!-- A wipe's damage taken reads who it hit and how hard, not its rate. -->
+              <WipeRead read={wipe} part="taken" {spellIcon} tabHref={hrefWith({ tab: 'damage-taken' })} />
+            {:else}
+              <SummaryPanels
+                metric="taken"
+                tabHref={hrefWith({ tab: 'damage-taken' })}
+                summary={scoped}
+                durationMs={scoped.duration_ms}
+                players={playerSet}
+                approximate={!windowIsWhole}
+                {spellIcon}
+              />
+            {/if}
+            {#if scoped.healing.some((actor) => playerSet.has(actor.guid) && actor.effective > 0)}
+              <div class="report-abilities-wide">
                 <SummaryPanels
                   metric="healing"
                   tabHref={hrefWith({ tab: 'healing' })}
@@ -2238,8 +2217,8 @@
                   approximate={!windowIsWhole}
                   {spellIcon}
                 />
-              {/if}
-            </div>
+              </div>
+            {/if}
           </div>
         {:else if ACTOR_TABS.has(state.tab) && playerView}
           <PlayerView
@@ -2610,44 +2589,20 @@
       mask-image: linear-gradient(to right, var(--color-bg) calc(100% - 120px), transparent);
     }
   }
-  /* Damage done by ability beside taken and healing (stacked) where the main column has the room (1440 up). */
-  .report-abilities,
-  .report-abilities-stack {
+  /* The ability panels: one column, done beside taken from 1760 (see the markup). */
+  .report-abilities {
     display: grid;
     gap: var(--section-gap);
     grid-template-columns: minmax(0, 1fr);
     align-content: start;
   }
-  /* The halves keep the ability's name readable at every width: a floor on the name, a cap on the bar. */
-  .report-abilities :global(.ui-st) {
-    --st-name: minmax(120px, 2fr);
-    --st-bar: minmax(0, 120px);
-  }
-  @media (min-width: 1440px) {
+  @media (min-width: 1760px) {
     .report-abilities {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      align-items: start;
+      align-items: stretch;
     }
-  }
-  /* Side by side under 1760 the halves are narrow: the share figure stays, the share bar goes,
-     so the ability's name keeps its room. */
-  @media (min-width: 1440px) and (max-width: 1759px) {
-    /* The name's floor is its longest word (an ability never breaks inside a word) and the tracks
-       sit closer, so Share, Per sec and Amount keep the plate's right padding. */
-    .report-abilities :global(.ui-st) {
-      --st-name: minmax(min-content, 2fr);
-      --st-bar: 0px;
-    }
-    .report-abilities :global(.ui-st-c) {
-      column-gap: 8px;
-    }
-    .report-abilities :global(.ui-st-name) {
-      overflow-wrap: normal;
-    }
-    .report-abilities :global(.ui-st-bar) {
-      visibility: hidden;
-      overflow: hidden;
-      min-width: 0;
+    .report-abilities-wide {
+      grid-column: 1 / -1;
     }
   }
   .report-queries :global(.ui-seg) {

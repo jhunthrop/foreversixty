@@ -6,7 +6,7 @@
 import { splitUnitName } from '../characters';
 import { clockDuration, MINUTE_MS } from '../format/duration';
 import { counted } from '../format/number';
-import { deathOf, deathsInOrder, type FirstDeath } from './pulls';
+import { deathOf, deathsInOrder, LAST_HIT_UNLOGGED, type FirstDeath } from './pulls';
 import type { Summary } from './types';
 
 /** How many first deaths the read lists. */
@@ -49,7 +49,7 @@ export interface WipeRead {
 function causesOf(deaths: readonly FirstDeath[], schools: ReadonlyMap<number, number>): DeathCause[] {
   const byName = new Map<string, DeathCause>();
   for (const death of deaths) {
-    const spell = death.spell === '' ? 'Unknown' : death.spell;
+    const spell = death.spell === '' ? LAST_HIT_UNLOGGED : death.spell;
     const found = byName.get(spell);
     byName.set(
       spell,
@@ -58,7 +58,11 @@ function causesOf(deaths: readonly FirstDeath[], schools: ReadonlyMap<number, nu
         : { ...found, deaths: found.deaths + 1 },
     );
   }
-  return [...byName.values()].sort((a, b) => b.deaths - a.deaths || a.spell.localeCompare(b.spell));
+  // A death the log kept no last hit for says so, and goes last: it is no killer (raid leader r5 SHOULD 4).
+  const unlogged = (cause: DeathCause): number => (cause.spell === LAST_HIT_UNLOGGED ? 1 : 0);
+  return [...byName.values()].sort(
+    (a, b) => unlogged(a) - unlogged(b) || b.deaths - a.deaths || a.spell.localeCompare(b.spell),
+  );
 }
 
 function takenOf(summary: Pick<Summary, 'damage_taken'>, players: ReadonlySet<string>): TakenAbility[] {

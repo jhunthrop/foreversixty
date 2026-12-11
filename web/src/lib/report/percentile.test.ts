@@ -3,10 +3,12 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   createPercentileLoader,
   noParseReason,
-  noParsesLine,
+  noParses,
+  specSamples,
   parseCell,
   parseMetric,
   percentileKey,
+  type Placement,
 } from './percentile';
 
 const API = 'https://api.foreversixty.test';
@@ -157,22 +159,40 @@ describe('a parse waits for its bracket', () => {
   });
 });
 
-// Raid leader r4 N1: a kill where no spec had 20 logs showed a Parse column of dashes with
-// the reason only on hover, which reads as broken. The page says it once, in words.
-describe('a kill with no parse at all says why once', () => {
+// Raid leader r4 N1: a kill where no spec had 20 logs showed a Parse column of dashes. The column
+// goes, and the rating panel shows each spec's way to a parse (AI-slop r5 item 3).
+describe('a kill with no parse at all', () => {
   const thin = (ranked: number) => ({ percentile: null, ranked, minSample: 20, why: 'thin' });
   const tank = { percentile: null, ranked: 0, why: 'Tanks are not parsed' };
 
-  it('names the minimum and the closest spec when every parsed row is under it', () => {
-    expect(noParsesLine([thin(3), tank, thin(11), thin(0)])).toBe(
-      'No parses yet: a parse needs 20 logged kills of a spec on this boss, and the most any spec here has is 11.',
-    );
+  it('is every parsed row under the minimum', () => {
+    expect(noParses([thin(3), tank, thin(11), thin(0)])).toBe(true);
   });
 
-  it('says nothing while any row has a parse, or when no answer was a thin bracket', () => {
-    expect(noParsesLine([thin(3), { percentile: 42, ranked: 25 }])).toBeNull();
-    expect(noParsesLine([tank])).toBeNull();
-    expect(noParsesLine([])).toBeNull();
+  it('is not while any row has a parse, or when no answer was a thin bracket', () => {
+    expect(noParses([thin(3), { percentile: 42, ranked: 25 }])).toBe(false);
+    expect(noParses([tank])).toBe(false);
+    expect(noParses([])).toBe(false);
+  });
+
+  it('lists each spec once with its kills, fewest first, tanks and unanswered rows left out', () => {
+    const roster = [
+      { guid: 'a', spec: 'Fire', class: 'Mage' },
+      { guid: 'b', spec: 'Fire', class: 'Mage' },
+      { guid: 'c', spec: 'Fury', class: 'Warrior' },
+      { guid: 'd', spec: 'Protection', class: 'Warrior' },
+      { guid: 'e', spec: 'Holy', class: 'Priest' },
+    ];
+    const placements = new Map<string, Placement>([
+      ['a', thin(8)],
+      ['b', thin(8)],
+      ['c', { percentile: 40, ranked: 26 }],
+      ['d', tank],
+    ]);
+    expect(specSamples(roster, placements)).toEqual([
+      { spec: 'Fire', class: 'Mage', ranked: 8, parsed: false },
+      { spec: 'Fury', class: 'Warrior', ranked: 26, parsed: true },
+    ]);
   });
 });
 

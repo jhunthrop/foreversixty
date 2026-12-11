@@ -1,14 +1,15 @@
 // web/src/lib/report/pull-compare.ts
-// A wipe next to the night's best tries at the same boss (raid log verdict r2 N6): this pull, the
-// wipe that got the boss lowest (the next best on the best wipe itself) and the fastest kill, each with boss %, time, deaths and raid DPS.
+// A pull next to the night's other tries at the same boss (raid log verdict r2 N6; info-density r5
+// MUST 4, kills too): this pull, the attempt before it, the wipe that got the boss lowest (the next best on the best wipe itself) and the fastest kill, each with boss %, time, deaths and raid DPS.
 // Only pulls of the same boss in the same report; a row the night does not have is left out.
 import { bossHistories, type PullResult, type PullRow } from './pulls';
 import type { FightEntry, Summary } from './types';
 
-export type CompareRole = 'this' | 'best-wipe' | 'next-wipe' | 'kill';
+export type CompareRole = 'this' | 'previous' | 'best-wipe' | 'next-wipe' | 'kill';
 
 export const COMPARE_ROLE_LABEL: Readonly<Record<CompareRole, string>> = {
   this: 'This pull',
+  previous: 'Previous pull',
   'best-wipe': 'Best wipe',
   // On the night's best wipe itself, the other wipe beside it is the next best, not the best.
   'next-wipe': 'Next best wipe',
@@ -66,7 +67,11 @@ export function compareRows(fights: readonly FightEntry[], current: number): Com
     self.bossPct !== undefined &&
     bestWipe !== undefined &&
     self.bossPct <= (bestWipe.bossPct ?? 100);
+  // The attempt just before this one (resets are no attempt), unless it is already a row below.
+  const previous = history.pulls.filter((row) => row.index < current && row.result !== 'reset').at(-1);
+  const shown = new Set([bestWipe?.index, kill?.index]);
   const rows = [
+    previous === undefined || shown.has(previous.index) ? null : rowOf('previous', previous),
     bestWipe === undefined ? null : rowOf(selfIsBest ? 'next-wipe' : 'best-wipe', bestWipe),
     kill === undefined ? null : rowOf('kill', kill),
   ].filter((row): row is CompareRow => row !== null);

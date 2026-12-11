@@ -267,9 +267,10 @@ test('a kill no spec has enough logs for says so once, in words, with no Parse c
     }),
   );
   await page.goto(FIGHT);
-  await expect(page.getByTestId('parse-none-line')).toContainText(
-    'No parses yet: a parse needs 20 logged kills of a spec on this boss, and the most any spec here has is 4.',
-  );
+  // No column of dashes, and no sentence over the table: the rating panel says how far each spec is
+  // (AI-slop r5 item 3).
+  await expect(page.getByTestId('summary-tab')).toBeVisible();
+  await expect(page.getByTestId('parse-none-line')).toHaveCount(0);
   await expect(page.getByTestId('summary-tab').getByRole('columnheader', { name: 'Parse' })).toHaveCount(0);
   await expect(page.getByTestId('parse-unavailable')).toHaveCount(0);
   await page.goto(`${FIGHT}&tab=deaths`);
