@@ -413,6 +413,7 @@
     "officer.lockedNote": "Locked. Everyone signed up was told the roster; moves you make now tell the raider at once.",
     "officer.lockedToast": {
       "text": "Sign-ups locked. {n} Going and {b} on the Bench were told.",
+      "notPlural": true,
       "args": { "n": "int", "b": "int" }
     },
     "officer.memberLocked": "Sign-ups are locked. Members cannot change theirs; officers can.",

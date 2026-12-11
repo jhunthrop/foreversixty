@@ -5738,17 +5738,11 @@ enum Copy {
     /// Plan an event
     static var sharedRaidPlan: String { text("shared.raid.plan") }
 
-    /// Guides
-    static var sharedNavGuides: String { text("shared.nav.guides") }
-
     /// Tier list
     static var sharedNavTierList: String { text("shared.nav.tierList") }
 
     /// Sim
     static var sharedNavSim: String { text("shared.nav.sim") }
-
-    /// Planner
-    static var sharedNavPlanner: String { text("shared.nav.planner") }
 
     /// Upload a log
     static var sharedNavUploadLog: String { text("shared.nav.uploadLog") }
@@ -6006,9 +6000,6 @@ enum Copy {
     /// Best in slot
     static var sharedFeedTagBestInSlot: String { text("shared.feed.tag.bestInSlot") }
 
-    /// Guides
-    static var sharedFeedTagGuides: String { text("shared.feed.tag.guides") }
-
     /// Your guild
     static var sharedFeedTagYourGuild: String { text("shared.feed.tag.yourGuild") }
 
@@ -6082,7 +6073,7 @@ enum Copy {
     /// Add the addon to see how many of these slots you already wear.
     static var sharedBisLandingNoSync: String { text("shared.bisLanding.noSync") }
 
-    /// Best in slot starts at 20.
+    /// Best in slot is for level 60.
     static var sharedBisLandingUnder20: String { text("shared.bisLanding.under20") }
 
     /// No character on this account yet.
@@ -6194,9 +6185,6 @@ enum Copy {
 
     /// Character data from public sources, such as the Battle.net profile and public logs, no longer linked to you.
     static var sharedAccountDeleteKeptCharacters: String { text("shared.account.delete.kept.characters") }
-
-    /// Builds you shared, as anonymous links.
-    static var sharedAccountDeleteKeptBuilds: String { text("shared.account.delete.kept.builds") }
 
     /// Billing and seats
     static var sharedAccountDeleteLoseTitle: String { text("shared.account.delete.lose.title") }

@@ -26,17 +26,11 @@ const SharedRaidRoleLate = "{n} late"
 // SharedRaidPlan is shared.raid.plan: Plan an event
 const SharedRaidPlan = "Plan an event"
 
-// SharedNavGuides is shared.nav.guides: Guides
-const SharedNavGuides = "Guides"
-
 // SharedNavTierList is shared.nav.tierList: Tier list
 const SharedNavTierList = "Tier list"
 
 // SharedNavSim is shared.nav.sim: Sim
 const SharedNavSim = "Sim"
-
-// SharedNavPlanner is shared.nav.planner: Planner
-const SharedNavPlanner = "Planner"
 
 // SharedNavUploadLog is shared.nav.uploadLog: Upload a log
 const SharedNavUploadLog = "Upload a log"
@@ -266,9 +260,6 @@ const SharedFeedTagRankings = "Rankings"
 // SharedFeedTagBestInSlot is shared.feed.tag.bestInSlot: Best in slot
 const SharedFeedTagBestInSlot = "Best in slot"
 
-// SharedFeedTagGuides is shared.feed.tag.guides: Guides
-const SharedFeedTagGuides = "Guides"
-
 // SharedFeedTagYourGuild is shared.feed.tag.yourGuild: Your guild
 const SharedFeedTagYourGuild = "Your guild"
 
@@ -332,8 +323,8 @@ const SharedBisLandingCountFailed = "Your gear count did not load."
 // SharedBisLandingNoSync is shared.bisLanding.noSync: Add the addon to see how many of these slots you already wear.
 const SharedBisLandingNoSync = "Add the addon to see how many of these slots you already wear."
 
-// SharedBisLandingUnder20 is shared.bisLanding.under20: Best in slot starts at 20.
-const SharedBisLandingUnder20 = "Best in slot starts at 20."
+// SharedBisLandingUnder20 is shared.bisLanding.under20: Best in slot is for level 60.
+const SharedBisLandingUnder20 = "Best in slot is for level 60."
 
 // SharedBisLandingNoCharacter is shared.bisLanding.noCharacter: No character on this account yet.
 const SharedBisLandingNoCharacter = "No character on this account yet."
@@ -436,9 +427,6 @@ const SharedAccountDeleteKeptReports = "Public and guild reports, with your name
 
 // SharedAccountDeleteKeptCharacters is shared.account.delete.kept.characters: Character data from public sources, such as the Battle.net profile and public logs, no longer linked to you.
 const SharedAccountDeleteKeptCharacters = "Character data from public sources, such as the Battle.net profile and public logs, no longer linked to you."
-
-// SharedAccountDeleteKeptBuilds is shared.account.delete.kept.builds: Builds you shared, as anonymous links.
-const SharedAccountDeleteKeptBuilds = "Builds you shared, as anonymous links."
 
 // SharedAccountDeleteLoseTitle is shared.account.delete.lose.title: Billing and seats
 const SharedAccountDeleteLoseTitle = "Billing and seats"

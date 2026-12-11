@@ -20,8 +20,6 @@ export const sharedFeedTagLogs = 'Logs';
 export const sharedFeedTagRankings = 'Rankings';
 /** Best in slot */
 export const sharedFeedTagBestInSlot = 'Best in slot';
-/** Guides */
-export const sharedFeedTagGuides = 'Guides';
 /** Your guild */
 export const sharedFeedTagYourGuild = 'Your guild';
 /** Patch */

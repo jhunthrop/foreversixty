@@ -15779,17 +15779,6 @@
         }
       }
     },
-    "shared.account.delete.kept.builds": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Builds you shared, as anonymous links."
-          }
-        }
-      }
-    },
     "shared.account.delete.kept.characters": {
       "extractionState": "manual",
       "localizations": {
@@ -16135,7 +16124,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Best in slot starts at 20."
+            "value": "Best in slot is for level 60."
           }
         }
       }
@@ -16302,17 +16291,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Best in slot"
-          }
-        }
-      }
-    },
-    "shared.feed.tag.guides": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Guides"
           }
         }
       }
@@ -17076,28 +17054,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Changelog"
-          }
-        }
-      }
-    },
-    "shared.nav.guides": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Guides"
-          }
-        }
-      }
-    },
-    "shared.nav.planner": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Planner"
           }
         }
       }

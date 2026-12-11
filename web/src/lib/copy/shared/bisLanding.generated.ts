@@ -10,8 +10,8 @@ export const sharedBisLandingCountLabelStale = 'Pieces you wore at the last sync
 export const sharedBisLandingCountFailed = 'Your gear count did not load.';
 /** Add the addon to see how many of these slots you already wear. */
 export const sharedBisLandingNoSync = 'Add the addon to see how many of these slots you already wear.';
-/** Best in slot starts at 20. */
-export const sharedBisLandingUnder20 = 'Best in slot starts at 20.';
+/** Best in slot is for level 60. */
+export const sharedBisLandingUnder20 = 'Best in slot is for level 60.';
 /** No character on this account yet. */
 export const sharedBisLandingNoCharacter = 'No character on this account yet.';
 /** Set up your character */

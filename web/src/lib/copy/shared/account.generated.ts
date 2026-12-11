@@ -30,8 +30,6 @@ export const sharedAccountDeleteKeptBilling = 'Stripe billing records, which we 
 export const sharedAccountDeleteKeptReports = 'Public and guild reports, with your name removed.';
 /** Character data from public sources, such as the Battle.net profile and public logs, no longer linked to you. */
 export const sharedAccountDeleteKeptCharacters = 'Character data from public sources, such as the Battle.net profile and public logs, no longer linked to you.';
-/** Builds you shared, as anonymous links. */
-export const sharedAccountDeleteKeptBuilds = 'Builds you shared, as anonymous links.';
 /** Billing and seats */
 export const sharedAccountDeleteLoseTitle = 'Billing and seats';
 /** Your Premium plan is cancelled and does not renew. */

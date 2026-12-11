@@ -438,7 +438,7 @@
     <string name="officer_copied">Copied</string>
     <string name="officer_lockNote">Locking tells everyone signed up whether they are Going or on the Bench.</string>
     <string name="officer_lockedNote">Locked. Everyone signed up was told the roster; moves you make now tell the raider at once.</string>
-    <string name="officer_lockedToast">Sign-ups locked. %1$d Going and %2$d on the Bench were told.</string>
+    <string name="officer_lockedToast" tools:ignore="PluralsCandidate">Sign-ups locked. %1$d Going and %2$d on the Bench were told.</string>
     <string name="officer_memberLocked">Sign-ups are locked. Members cannot change theirs; officers can.</string>
     <string name="officer_menu_head">%1$s · %2$s as %3$s</string>
     <string name="officer_move_in">Move to Going</string>
@@ -1695,10 +1695,8 @@
     <string name="shared_raid_answered">%1$s: %2$s</string>
     <string name="shared_raid_roleLate" tools:ignore="PluralsCandidate">%1$d late</string>
     <string name="shared_raid_plan">Plan an event</string>
-    <string name="shared_nav_guides">Guides</string>
     <string name="shared_nav_tierList">Tier list</string>
     <string name="shared_nav_sim">Sim</string>
-    <string name="shared_nav_planner">Planner</string>
     <string name="shared_nav_uploadLog">Upload a log</string>
     <string name="shared_nav_reports">Your reports</string>
     <string name="shared_nav_rankings">Rankings</string>
@@ -1778,7 +1776,6 @@
     <string name="shared_feed_tag_logs">Logs</string>
     <string name="shared_feed_tag_rankings">Rankings</string>
     <string name="shared_feed_tag_bestInSlot">Best in slot</string>
-    <string name="shared_feed_tag_guides">Guides</string>
     <string name="shared_feed_tag_yourGuild">Your guild</string>
     <string name="shared_feed_tag_patch">Patch</string>
     <string name="shared_feed_failed">We could not load what is happening on Forever.</string>
@@ -1800,7 +1797,7 @@
     <string name="shared_bisLanding_countLabelStale">Pieces you wore at the last sync</string>
     <string name="shared_bisLanding_countFailed">Your gear count did not load.</string>
     <string name="shared_bisLanding_noSync">Add the addon to see how many of these slots you already wear.</string>
-    <string name="shared_bisLanding_under20">Best in slot starts at 20.</string>
+    <string name="shared_bisLanding_under20">Best in slot is for level 60.</string>
     <string name="shared_bisLanding_noCharacter">No character on this account yet.</string>
     <string name="shared_bisLanding_setupLink">Set up your character</string>
     <string name="shared_bisLanding_countUnit" tools:ignore="PluralsCandidate">of %1$d slots</string>
@@ -1835,7 +1832,6 @@
     <string name="shared_account_delete_kept_billing">Stripe billing records, which we must keep for tax and legal reasons. Your link to them is removed.</string>
     <string name="shared_account_delete_kept_reports">Public and guild reports, with your name removed.</string>
     <string name="shared_account_delete_kept_characters">Character data from public sources, such as the Battle.net profile and public logs, no longer linked to you.</string>
-    <string name="shared_account_delete_kept_builds">Builds you shared, as anonymous links.</string>
     <string name="shared_account_delete_lose_title">Billing and seats</string>
     <string name="shared_account_delete_lose_premium">Your Premium plan is cancelled and does not renew.</string>
     <string name="shared_account_delete_lose_founder">Your founder price is gone for good. A plan taken later is billed at the full price.</string>
