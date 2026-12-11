@@ -320,11 +320,10 @@ SCREENS: dict = {
     # BiS (tab BiS): the landing answers for your character; the spec list is the paperdoll page
     'bis-spec-60': W('web-bis-dps-60', 'gear', back='Gear', title='Marksmanship', share=True),
     'bis-spec-healer-60': W('web-bis-healer-60', 'gear', back='Gear', title='Holy', share=True),
-    'bis-spec-20': W('web-bis-low-20', 'gear', back='Gear', title='Beast Mastery', share=True),
-    # Raid first (2026-12-10): the tier lists are Gear's second segment, What changed is under Activity's feed
-    'tiers': W('web-tiers', 'gear', title='Tier lists'),
-    'tiers-you': W('web-tiers-you', 'gear', title='Tier lists'),
-    'changes': W('web-changelog-game', 'activity', title='Activity'),
+    # Tiers (Gear's Tier lists segment) and What changed (Activity)
+    'tiers': W('web-tiers', 'home', back='Home', title='Tiers'),
+    'tiers-you': W('web-tiers-you', 'home', back='Home', title='Tiers'),
+    'changes': W('web-changelog-game', 'home', back='Home', title='What changed'),
     # Sims (from Home's Next rows)
     'sim': W('web-sim', 'home', back='Home'),
     'sim-you': W('web-sim-you', 'home', back='Home'),

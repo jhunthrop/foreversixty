@@ -6,7 +6,7 @@ screens; the frame is ws_app_frame.py.
 One scenario runs through every screen: Thandrel, Fury Warrior 60 and the main, of Olympus XXVII (a member; the officer
 states say so); the guild's raid is Onyxia's Lair, Wed 6 Jan, 8:00 pm CST, four weeks after the first raids opened; 18 in and 3 late,
 2 of 2 tanks, 5 of 8 healers, 11 of 30 damage. Gear is the Fury Warrior 60 raid list and Onyxia's loot from data/builds
-1.60.1.70790; the leveler is Felsnap, Beast Mastery Hunter 34, on the Beast Mastery 30 list.
+1.60.1.70790; the leveler is Felsnap, Beast Mastery Hunter 34, with no upgrades until 60 (raid first, ruling 6).
 """
 from __future__ import annotations
 
@@ -261,8 +261,8 @@ LOW = [('Pockets', 'rogue', 'Rogue &middot; 6'), ('Bankalt', 'mage', 'Mage &midd
 YOU_LINE = 'Fury Warrior &middot; 60 &middot; Raider'
 ITEM_LEVEL = {'Lightvow': 61, 'Kaelor': 44, 'Felsnap': 31, 'Brewmist': 19, 'Ashmantle': 15, 'Pockets': 5}
 NEWEST_DEVICE = {'ios': 'iPhone 17', 'android': 'Pixel 9'}
-# The tools, in the order the owner ruled (2026-11-08); the ones a signed-out visitor can use carry True.
-# Raid first (2026-12-10): Guides and Planner are gone.
+# The tools, in the order the owner ruled (2026-11-08, raid first 2026-12-10: no Guides, no Planner); the ones a
+# signed-out visitor can use carry True.
 TOOLS = [('Tier list', 'Every spec, this week', True),
          ('Patch notes', 'The game and the site', True), ('Sim', 'Your server runs and saved sims', False),
          ('Your reports', 'Your reports and the coach', False),
@@ -337,8 +337,8 @@ def _menu_r5(state: str, platform: str) -> str:
 
     if state == 'out':
         you = ('<div class="you"><div data-region="head"><div data-region="head-title"><div class="yt" style="display:block">'
-               '<h2 style="color:#f3eee2">Forever Sixty</h2><span class="sub" data-region="head-meta">Sign in and your characters arrive with their gear, '
-               'talents and guild.</span></div></div><a class="btn wide" href="#">Sign in with Battle.net</a></div></div>')
+               '<h2 style="color:#f3eee2">Forever Sixty</h2><span class="sub" data-region="head-meta">Sign in and your characters arrive with their gear '
+               'and guild.</span></div></div><a class="btn wide" href="#">Sign in with Battle.net</a></div></div>')
         body = section('Tools', ''.join(row(n) for n, _, out in TOOLS if out))
     else:
         me = CHARACTERS[0]
@@ -434,9 +434,9 @@ ACTIVITY_PREVIEW = {
     'live': [('inv_misc_head_dragon_black', 'Brightwen is Late, 15 min', 'Onyxia&rsquo;s Lair', '4 min ago', True),
              ('inv_misc_head_dragon_black', 'Selka is In', 'Restoration Druid', '20 min ago', True),
              ('inv_misc_head_dragon_black', 'Healers short for Onyxia tonight', '3 of 8 missing', '3 h ago', False)],
-    'leveler': [('inv_misc_book_09', 'Level 34: your 30 to 39 list', 'Beast Mastery Hunter', '2 h ago', True),
+    'leveler': [('inv_misc_book_09', 'Beast Mastery Hunter moved to A', 'DPS tiers', '2 h ago', True),
                 ('inv_misc_pocketwatch_01', 'Sim done: 58.4 DPS &plusmn;1', '+3.1 vs your last', '6:02 pm', False),
-                ('inv_misc_book_09', 'Beast Mastery Hunter moved to A', 'Leveling tiers, 30 to 39', 'Sun', False)],
+                ('inv_misc_book_09', 'Beast Mastery Hunter BiS changed', 'A new pick for Ranged', 'Sun', False)],
 }
 
 
@@ -530,7 +530,6 @@ HOME = {
     'home-60-noavatar': lambda: _home(lambda p: _head() + _normal_day(p) + _changed('day'), 'Home', MEMBER, avatar=None),
     'home-60-answered': lambda: _home(lambda p: _head() + _normal_day(p, 'In') + _changed('day'), 'Home', ANSWERED),
     'home-noguild': lambda: _home(lambda p: _head() + _upgrades(p) + _changed('day', 2) + _find_guild(), 'Home', {'activity': 2}),
-    # raid first (2026-12-10): no Next upgrades below 60
     'home-34': lambda: _home(lambda p: _head(leveler=True) + _changed('leveler', 1), 'Home', {'activity': 1}, who='hunter'),
     # loading: the head and the blocks at their final size, no shift when they fill
     'home-loading': lambda: _home(_head() + _blk(''.join(f'<div style="margin-top:12px">{Skeleton(361, 56)}</div>' for _ in range(5)), 'section-loading'),
@@ -985,7 +984,7 @@ def gear(state: str):
         if state == 'in':
             return app_page(platform, _gear_page_r5(platform), 'gear', title='Gear', badges=MEMBER)
         if state == 'out':
-            body = (PageHeader('Best in slot for your class', meta=['Pick a class, then a spec and a level range.'])
+            body = (PageHeader('Best in slot for your class', meta=['Pick a class, then a spec.'])
                     + Section('Classes', Rows([Row(c.capitalize(), '', crest_img(c, 40), title_color=CLASS_COLOR[c])
                                                for c in ('warrior', 'paladin', 'hunter', 'rogue', 'priest', 'shaman', 'mage', 'warlock', 'druid')], open_=True)))
             return app_page(platform, _page(body, 'Gear'), 'gear', who=None)
