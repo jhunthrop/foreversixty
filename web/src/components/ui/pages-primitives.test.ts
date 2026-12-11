@@ -98,9 +98,7 @@ describe('CharacterAnswer', () => {
       id: 'nf-answer',
       testid: 'ans',
     });
-    expect(body).toMatch(
-      /id="nf-answer"[^>]*data-signed-in-only[^>]*data-state="loading"/,
-    );
+    expect(body).toMatch(/id="nf-answer"[^>]*data-signed-in-only[^>]*data-state="loading"/);
     expect(body).toContain('>Your character</span>');
     expect(body).toContain('data-answer-skeleton');
     for (const field of ['who', 'crest', 'name', 'detail', 'message', 'links', 'action']) {

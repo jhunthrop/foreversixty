@@ -7,7 +7,9 @@ import { addonCopy } from '../../src/lib/addon/copy';
 // Reads this spec does not answer go unanswered, as the API out of reach (support/test.ts).
 test.beforeEach(({ page }) => apiUnreachable(page, '**/v1/builds?*'));
 
-test('the /setup paste box offers the simulator, and no planner, once an export decodes', async ({ page }) => {
+test('the /setup paste box offers the simulator, and no planner, once an export decodes', async ({
+  page,
+}) => {
   await page.goto('/setup');
   await page.getByTestId('addon-paste-code').fill(`FS1:${ACTIVE_BUILD}:warrior:human:0/0/0:`);
   await page.getByTestId('addon-paste-submit').click();

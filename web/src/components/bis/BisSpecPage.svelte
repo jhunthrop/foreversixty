@@ -72,12 +72,7 @@
   import { bisBarGroups } from '../../lib/bis/bar-groups';
   import { bisBandPath } from '../../lib/bis/band-path';
   import { bisSeoCopy } from '../../lib/bis/seo-copy';
-  import {
-    PRE_RAID_KINDS,
-    isPreRaidView,
-    preRaidCopy,
-    preRaidOffered,
-  } from '../../lib/bis/pre-raid';
+  import { PRE_RAID_KINDS, isPreRaidView, preRaidCopy, preRaidOffered } from '../../lib/bis/pre-raid';
   import { specLabel } from '../../lib/sim/spec-row';
   import { SPEC_BY_KEY, type SpecStyle } from '../../lib/sim/specs';
   import { withParam } from '../../lib/ui/control-bar';

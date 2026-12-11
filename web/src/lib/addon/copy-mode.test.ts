@@ -29,9 +29,7 @@ describe('the site’s instruction for the addon’s copy mode (L8.5 ruling 5)',
   });
 
   it('says the same on /setup’s "Out of the game" card and the sim’s paste box', () => {
-    expect(addonCopy.flowOutBody).toBe(
-      'In game, type /fs copy, press Ctrl+C, then paste it into the sim.',
-    );
+    expect(addonCopy.flowOutBody).toBe('In game, type /fs copy, press Ctrl+C, then paste it into the sim.');
     // The lead once ran on into a bare sign-in link ("…here, or"); the polish lane's Task 8
     // removed that link, so the sentence closes.
     expect(landingCopy.pasteHeroHintLead).toBe('In game, type /fs copy, press Ctrl+C, then paste it here.');

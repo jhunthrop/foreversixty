@@ -388,9 +388,7 @@ export interface TierRowHrefs {
 
 /** Where a row's next steps go: its BiS page and, on a DPS row, the ranking sim behind its
  *  number. */
-export function hrefsFor(
-  row: Pick<TierRow, 'classSlug' | 'specSlug' | 'simHref'>,
-): TierRowHrefs {
+export function hrefsFor(row: Pick<TierRow, 'classSlug' | 'specSlug' | 'simHref'>): TierRowHrefs {
   return {
     bis: bisBandPath(row.classSlug, row.specSlug),
     sim: row.simHref,

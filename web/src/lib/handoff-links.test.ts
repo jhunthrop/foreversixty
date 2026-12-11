@@ -1,10 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  simCodeHref,
-  simCompareFightHref,
-  simFightHref,
-  simViewedCharacterHref,
-} from './handoff-links';
+import { simCodeHref, simCompareFightHref, simFightHref, simViewedCharacterHref } from './handoff-links';
 
 describe('handoff-links', () => {
   it('builds a simulator link carrying the FS1 code, URL-encoded', () => {

@@ -84,4 +84,3 @@ export function islandConfig(name: 'report-island' | 'sim-island' | 'sim-tools-i
     },
   };
 }
-

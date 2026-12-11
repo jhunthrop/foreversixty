@@ -66,7 +66,9 @@ function gearParagraph(): Part[] {
   return [
     text('Every spec has '),
     link('BiS', '/bis'),
-    text(' at level 60, ranked on its raid build, each piece with the quest, dungeon, vendor or boss it comes from.'),
+    text(
+      ' at level 60, ranked on its raid build, each piece with the quest, dungeon, vendor or boss it comes from.',
+    ),
   ];
 }
 

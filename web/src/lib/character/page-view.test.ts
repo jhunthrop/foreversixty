@@ -135,7 +135,9 @@ describe('below level 60: no score and no upgrades (raid first, ruling 6)', () =
     const leveling = { key: 'us/normal/felsnap', level: 45, build: { talents: { points: [36, 0, 0] } } };
     const top = { name: 'Hood', source: 'Wailing Caverns', icon: 'inv_helmet_01', quality: 3 };
     expect(
-      characterWaiting({ own: leveling as unknown as MeCharacter, top, bisHref: '/bis' }).map((fact) => fact.key),
+      characterWaiting({ own: leveling as unknown as MeCharacter, top, bisHref: '/bis' }).map(
+        (fact) => fact.key,
+      ),
     ).toEqual([]);
   });
 });

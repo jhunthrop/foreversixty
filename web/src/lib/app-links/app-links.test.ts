@@ -1,14 +1,7 @@
 // The universal links and App Links files open only /app/* and the site pages links.json names
 // in the native apps, and the committed copies under public/.well-known match web/app-links.json.
 
-const SITE_PAGES = [
-  '/bis/*/*',
-  '/sim/*',
-  '/reports/*',
-  '/character/*/*/*',
-  '/guild/*/*/*/raids/*',
-  '/tiers',
-];
+const SITE_PAGES = ['/bis/*/*', '/sim/*', '/reports/*', '/character/*/*/*', '/guild/*/*/*/raids/*', '/tiers'];
 const SIM_TOOLS = [
   '/sim/specs',
   '/sim/gear',

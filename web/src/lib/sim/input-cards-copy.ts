@@ -69,4 +69,3 @@ export const aurasCardCopy = {
   offHand: '(off hand)',
   improved: ', improved',
 } as const;
-

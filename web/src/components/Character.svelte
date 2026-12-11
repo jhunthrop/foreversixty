@@ -169,9 +169,7 @@
   const scored = $derived(hasScore(forever));
   const apiGear = $derived(data?.gear ?? []);
   const specBis = $derived(
-    data === null
-      ? null
-      : bisHref(data.character.class, pageSpec(data, own), data.character.race),
+    data === null ? null : bisHref(data.character.class, pageSpec(data, own), data.character.race),
   );
 
   /** Survival playstyles spec 4.6: the style the gear is measured against; a press this visit

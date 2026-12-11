@@ -57,6 +57,8 @@ describe('loadBisContextFor: upgrades are for level 60 only (raid first, ruling 
   });
 
   it('level 60 with no spec gets none: no leveling spec stands in', async () => {
-    expect(await loadBisContextFor({ class: 'Warrior', faction: 'alliance', level: 60 }, fetchFile)).toBeNull();
+    expect(
+      await loadBisContextFor({ class: 'Warrior', faction: 'alliance', level: 60 }, fetchFile),
+    ).toBeNull();
   });
 });

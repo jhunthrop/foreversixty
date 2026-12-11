@@ -85,7 +85,11 @@ describe('paintCharacterAnswer', () => {
   it('replaces the links on a repaint', () => {
     const root = mountMarkup();
     const links = [{ label: 'Your best in slot ›', href: '/bis/hunter/survival' }];
-    paintCharacterAnswer(root, { state: 'ready', character: BOW, links: [...links, ...links] }, () => undefined);
+    paintCharacterAnswer(
+      root,
+      { state: 'ready', character: BOW, links: [...links, ...links] },
+      () => undefined,
+    );
     paintCharacterAnswer(root, { state: 'ready', character: BOW, links }, () => undefined);
     expect(field(root, 'links').querySelectorAll('a')).toHaveLength(1);
   });
@@ -145,7 +149,9 @@ describe('paintCharacterAnswer', () => {
 
   it('throws on markup missing a field, naming it', () => {
     const root = document.createElement('div');
-    expect(() => paintCharacterAnswer(root, { state: 'hidden' }, () => undefined)).toThrow('[data-field="who"]');
+    expect(() => paintCharacterAnswer(root, { state: 'hidden' }, () => undefined)).toThrow(
+      '[data-field="who"]',
+    );
   });
 });
 

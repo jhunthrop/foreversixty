@@ -70,11 +70,7 @@
   });
 </script>
 
-<Section
-  panel
-  title={copy.title}
-  testid="sim-talents-card"
->
+<Section panel title={copy.title} testid="sim-talents-card">
   <div>
     {#if view.kind === 'loading'}
       <div>

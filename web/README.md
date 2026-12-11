@@ -94,9 +94,9 @@ for an island to fetch.
 `FOREVER_DATA` selects the source explicitly; any value other than the two below fails the sync
 rather than being guessed at.
 
-| Value            | Effect                                                                                           |
-| :--------------- | :----------------------------------------------------------------------------------------------- |
-| `real` (default) | Publishes `data/builds/` as described above, fixture fallback included.                          |
+| Value            | Effect                                                                                              |
+| :--------------- | :-------------------------------------------------------------------------------------------------- |
+| `real` (default) | Publishes `data/builds/` as described above, fixture fallback included.                             |
 | `fixture`        | Publishes `src/fixtures/build-data/` whatever `data/builds/` holds. Refused when `CF_PAGES` is set. |
 
 **The test suites run on the fixture.** `pretest` sets `FOREVER_DATA=fixture`, and
@@ -156,7 +156,7 @@ from the redirects, not from the Worker.
 | `PUBLIC_API_BASE_URL` | build time (Astro and the island bundle)       | `https://api.foreversixty.gg`; the e2e build uses `http://127.0.0.1:9`  |
 | `API_BASE_URL`        | `vars` in `wrangler.jsonc`, read by the Worker | `https://api.foreversixty.gg`                                           |
 | `CF_PAGES`            | deploy build only                              | unset; when set, placeholder links and fixture data both fail the build |
-| `FOREVER_DATA`        | `scripts/sync-data.mjs`, so every `pre*` hook  | `real`; `fixture` publishes `src/fixtures/build-data/` instead             |
+| `FOREVER_DATA`        | `scripts/sync-data.mjs`, so every `pre*` hook  | `real`; `fixture` publishes `src/fixtures/build-data/` instead          |
 
 ## Combat log reports
 
@@ -195,16 +195,16 @@ on 5.
 `scripts/check-island-size.mjs`. Everything it computes lives in plain TypeScript under
 `src/lib/report/`:
 
-| Module            | Responsibility                                                        |
-| ----------------- | --------------------------------------------------------------------- |
-| `types.ts`        | TypeScript mirrors of the engine's JSON, field for field              |
-| `url.ts`          | the page's whole state, which is its query string                     |
-| `load.ts`         | the API and `data_base_url`, plus the five-second live poll           |
-| `window.ts`       | rescoping every table to a brushed window, from the per-second series |
-| `filters.ts`      | target, ability, boss-only, players-only, overkill, after-death       |
-| `percentile.ts`   | parse percentiles, six at a time, cached                              |
-| `events.ts`       | the Events view's list, built from what the summary timestamps        |
-| `query.ts`        | the DuckDB-WASM query layer, behind an interface the tests fake       |
+| Module          | Responsibility                                                        |
+| --------------- | --------------------------------------------------------------------- |
+| `types.ts`      | TypeScript mirrors of the engine's JSON, field for field              |
+| `url.ts`        | the page's whole state, which is its query string                     |
+| `load.ts`       | the API and `data_base_url`, plus the five-second live poll           |
+| `window.ts`     | rescoping every table to a brushed window, from the per-second series |
+| `filters.ts`    | target, ability, boss-only, players-only, overkill, after-death       |
+| `percentile.ts` | parse percentiles, six at a time, cached                              |
+| `events.ts`     | the Events view's list, built from what the summary timestamps        |
+| `query.ts`      | the DuckDB-WASM query layer, behind an interface the tests fake       |
 
 ### Deep queries
 

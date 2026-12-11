@@ -283,12 +283,7 @@
     {/if}
   </Section>
 {:else}
-  <Section
-    title="Gear at the pull"
-    meta={gearMeta || undefined}
-    testid="report-gear"
-    panel
-  >
+  <Section title="Gear at the pull" meta={gearMeta || undefined} testid="report-gear" panel>
     {#if combatant === undefined || combatant.gear.every((item) => item.ID <= 0)}
       <EmptyState inset message={NO_GEAR} testid="report-no-gear" />
     {:else}

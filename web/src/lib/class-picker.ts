@@ -37,10 +37,7 @@ export const BIS_LINKS: PickerLinks = {
   specHref: (classSlug, specSlug) => `/bis/${classSlug}/${specSlug}`,
 };
 
-export function pickerClasses(
-  links: PickerLinks = BIS_LINKS,
-  specs: readonly Spec[] = SPECS,
-): PickerClass[] {
+export function pickerClasses(links: PickerLinks = BIS_LINKS, specs: readonly Spec[] = SPECS): PickerClass[] {
   return CLASS_SLUGS.map((slug) => ({
     slug,
     name: classDisplayName(slug),

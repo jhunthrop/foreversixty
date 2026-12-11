@@ -47,11 +47,7 @@ describe('parseSimState', () => {
   });
 
   it('reads every parameter the page writes', () => {
-    expect(
-      parseSimState(
-        '?source=fight&ref=fixture2abcd%3A2&mode=compare&fight=fixture2abcd%3A3',
-      ),
-    ).toEqual({
+    expect(parseSimState('?source=fight&ref=fixture2abcd%3A2&mode=compare&fight=fixture2abcd%3A3')).toEqual({
       source: 'fight',
       ref: 'fixture2abcd:2',
       code: '',

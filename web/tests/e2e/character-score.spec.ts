@@ -112,9 +112,9 @@ test('level 45 character page has gear and raid BiS, no score, no upgrades', asy
   await expect(page.getByTestId('character-score')).toHaveCount(0);
   await expect(page.getByTestId('character-score-figure')).toHaveCount(0);
   await expect(page.getByTestId('character-upgrades')).toHaveCount(0);
-  for (const href of await page.locator('a[href^="/bis/"]').evaluateAll((links) =>
-    links.map((link) => link.getAttribute('href') ?? ''),
-  )) {
+  for (const href of await page
+    .locator('a[href^="/bis/"]')
+    .evaluateAll((links) => links.map((link) => link.getAttribute('href') ?? ''))) {
     expect(href).not.toMatch(/#levels-|\/60(\/|\?|$)/);
   }
 });

@@ -46,9 +46,7 @@ describe('Did you mean', () => {
     new Function(SUGGEST_SCRIPT)();
     expect(document.getElementById('nf-path')?.textContent).toBe('/bis/hunter/beastmastery');
     expect(document.getElementById('nf-suggest')?.hidden).toBe(false);
-    expect(document.querySelector('#nf-suggest a')?.getAttribute('href')).toBe(
-      '/bis/hunter/beast-mastery',
-    );
+    expect(document.querySelector('#nf-suggest a')?.getAttribute('href')).toBe('/bis/hunter/beast-mastery');
     expect(document.querySelector('#nf-suggest a')?.textContent).toBe('Beast Mastery Hunter best in slot ›');
     window.history.replaceState(null, '', '/character/us/normal');
     new Function(SUGGEST_SCRIPT)();

@@ -123,9 +123,9 @@ describe('the BiS head script: the selected character band', () => {
       '::before{font-size:var(--cbar-toggle-size);content:"60 · Horde"}',
     );
     // Horde publishes the Profile group too, so it stays.
-    expect(getComputedStyle(document.querySelector('[data-param="preset"]')!.parentElement!).display).not.toBe(
-      'none',
-    );
+    expect(
+      getComputedStyle(document.querySelector('[data-param="preset"]')!.parentElement!).display,
+    ).not.toBe('none');
     // The style lives while the page is pending; once the island draws, its own marks are the truth.
     document.documentElement.removeAttribute(PENDING_ATTRIBUTE);
     expect(item('faction', 'alliance').boxShadow).not.toBe('none');

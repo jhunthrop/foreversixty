@@ -153,7 +153,9 @@ test.describe('signed in, desktop', () => {
     await expect(specRow(page, 'mage', 'frost')).toHaveAttribute('href', '/bis/mage/frost');
   });
 
-  test('a header switch moves the answer, the faction and Yours in place, with no reload', async ({ page }) => {
+  test('a header switch moves the answer, the faction and Yours in place, with no reload', async ({
+    page,
+  }) => {
     await openSignedIn(page, [FURY, HUNTER], [WARRIOR_SPEC, 'hunter-marksmanship']);
     await choose(page, HUNTER);
     await expect(answer(page)).toContainText('Quickshot');

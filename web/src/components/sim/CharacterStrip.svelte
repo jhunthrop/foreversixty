@@ -86,7 +86,6 @@
     plated?: boolean;
   } = $props();
 
-
   const colour = $derived(classColorVar(character.class_slug));
   /** An addon export that carried no gear and no talents (W.3): said as "not read yet" in place
    *  of the slot grid and the talent row, never drawn as seventeen empty slots. A saved sim

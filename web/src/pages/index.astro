@@ -51,9 +51,7 @@ const heroConfig: HomeHeroConfig = {
   heroes: Object.fromEntries(
     TIER_FACTION_ORDER.map((faction) => [faction, tierHeroViews(tiers.lists[faction], faction)]),
   ) as HomeHeroConfig['heroes'],
-  links: Object.fromEntries(
-    Object.entries(specViews).map(([key, view]) => [key, { bis: view.bisHref }]),
-  ),
+  links: Object.fromEntries(Object.entries(specViews).map(([key, view]) => [key, { bis: view.bisHref }])),
 };
 const week = loadWeekViews(tiers);
 const weekModels = Object.fromEntries(

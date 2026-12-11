@@ -24,14 +24,7 @@ describe('SavedSim: which view a kind gets', () => {
     for (const id of ['timeline', 'gear', 'talents', 'resource', 'buffs', 'settings']) {
       expect(body).toContain(`data-testid="sim-section-${id}"`);
     }
-    for (const region of [
-      'timeline',
-      'gear',
-      'talents',
-      'rage',
-      'buffs-and-debuffs',
-      'this-run',
-    ]) {
+    for (const region of ['timeline', 'gear', 'talents', 'rage', 'buffs-and-debuffs', 'this-run']) {
       expect(body).toContain(`data-region="section-${region}"`);
     }
     expect(body).not.toContain('sim-section-nav');

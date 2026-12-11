@@ -242,7 +242,10 @@ test.describe('the nav door states', () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/bis');
     await expect(door(page, 'Best in slot')).toHaveAttribute('aria-current', 'page');
-    expect(await ribbonRight(page, 'Best in slot')).toBeCloseTo(SIDE_NAV_PX + TEAR_PAST_NAV_PX + RIBBON_TAIL_PX, 0);
+    expect(await ribbonRight(page, 'Best in slot')).toBeCloseTo(
+      SIDE_NAV_PX + TEAR_PAST_NAV_PX + RIBBON_TAIL_PX,
+      0,
+    );
     const sim = door(page, 'Sim');
     await sim.hover();
     const hover = await tokenColour(page, '--color-chrome-hover');
@@ -271,7 +274,10 @@ test.describe('the nav door states', () => {
     expect(await tip.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(
       await tokenColour(page, '--color-bg'),
     );
-    expect(await ribbonRight(page, 'Best in slot')).toBeCloseTo(RAIL_PX + TEAR_PAST_NAV_PX + RIBBON_TAIL_PX, 0);
+    expect(await ribbonRight(page, 'Best in slot')).toBeCloseTo(
+      RAIL_PX + TEAR_PAST_NAV_PX + RIBBON_TAIL_PX,
+      0,
+    );
   });
 
   test('short window: doors scroll, paper stays', async ({ page }) => {

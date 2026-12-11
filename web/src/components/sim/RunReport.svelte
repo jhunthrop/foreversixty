@@ -27,11 +27,7 @@
   } from '../../lib/sim/action-names';
   import { loadBuffNames, type BuffNames } from '../../lib/sim/buff-names';
   import { extraAttackLines } from '../../lib/sim/extra-attacks';
-  import {
-    aurasCardCopy,
-    gearCardCopy,
-    talentsCardCopy,
-  } from '../../lib/sim/input-cards-copy';
+  import { aurasCardCopy, gearCardCopy, talentsCardCopy } from '../../lib/sim/input-cards-copy';
   import { withoutAbsentPets } from '../../lib/sim/pet-rows';
   import { damageCopy, spreadCopy, warningsCopy } from '../../lib/sim/result-copy';
   import { resourceLabel } from '../../lib/sim/result-sections';
@@ -259,11 +255,7 @@
     <div class="px-[var(--page-inset)]" data-region={REGION.summary} data-testid="sim-worth-knowing">
       {#each notes as note (`${note.id}:${note.actionKey ?? ''}`)}
         {@const icon = note.iconUrl}
-        <Notice
-          text={note.text}
-          tone="neutral"
-          testid={`sim-note-${note.id}`}
-        >
+        <Notice text={note.text} tone="neutral" testid={`sim-note-${note.id}`}>
           {#snippet lead()}
             <SpellIcon url={icon} size={WARNING_ICON} />
           {/snippet}

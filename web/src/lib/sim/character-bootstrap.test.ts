@@ -59,7 +59,10 @@ describe('decideBootstrap', () => {
   });
 
   it('does not fall through to the stored pointer when ?source=armory&ref= does not parse', () => {
-    const decision = decideBootstrap({ code: '', source: 'armory', ref: 'not-a-key' }, stored('fight', 'abcdefabcdef:1'));
+    const decision = decideBootstrap(
+      { code: '', source: 'armory', ref: 'not-a-key' },
+      stored('fight', 'abcdefabcdef:1'),
+    );
     expect(decision).toEqual({ kind: 'none', restored: false });
   });
 
@@ -193,7 +196,7 @@ describe('settleRestore', () => {
     for (const decision of [
       { kind: 'code', code: 'x', restored: true } as const,
       { kind: 'addon', code: 'x', restored: true } as const,
-        { kind: 'fight', ref: 'x', restored: true } as const,
+      { kind: 'fight', ref: 'x', restored: true } as const,
     ]) {
       expect(settleRestore(decision, false)).toEqual({
         clearPointer: true,

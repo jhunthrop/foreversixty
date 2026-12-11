@@ -34,7 +34,6 @@ const stateOf = <T>(file: string, id: string): T => {
   return state as unknown as T;
 };
 
-
 const PAGES: readonly [name: string, open: (page: Page) => Promise<void>][] = [
   ...(['landing-out', 'landing-in', 'result', 'saved'] as const).map(
     (id): [string, (page: Page) => Promise<void>] => [

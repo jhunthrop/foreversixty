@@ -33,4 +33,3 @@ export const OPEN_SELECTOR_EVENT = 'fs:open-character-selector';
 /** Dispatched on `window` by the selector island when its session settles; `detail` is the
  *  session's `SessionGuild` or `null`, and the header's Guild panel follows it. */
 export const SESSION_GUILD_EVENT = 'fs:session-guild';
-

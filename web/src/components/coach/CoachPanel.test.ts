@@ -162,7 +162,7 @@ describe('CoachPanel', () => {
   it('starter persona shows the early version and the hint', () => {
     const body = panel(coachModelReview({ persona: { label: 'x', status: 'starter' } }));
     expect(body).toContain('Your Fury coach · early version');
-    expect(body).toContain("This coach reads your log against the Fury raid rotation.");
+    expect(body).toContain('This coach reads your log against the Fury raid rotation.');
   });
 
   it('officer view is marked and titled with the player', () => {

@@ -320,9 +320,7 @@ test.describe('choosing a character', () => {
     await expect(page.getByTestId('bis-page')).not.toContainText(OBNOXIOUS.name);
   });
 
-  test('on /bis, a same-spec character updates the faction in place, with no reload', async ({
-    page,
-  }) => {
+  test('on /bis, a same-spec character updates the faction in place, with no reload', async ({ page }) => {
     await signInWith(page, [OBNOXIOUS, HORDE_FURY]);
     await storePointer(page, armoryPointer(OBNOXIOUS));
     await page.goto('/bis/warrior/fury');

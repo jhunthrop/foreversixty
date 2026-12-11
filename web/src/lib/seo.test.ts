@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { HOME_DESCRIPTION, HOME_TITLE, TITLE_MAX_LENGTH, articleLd, breadcrumbLd, pageTitle, toJsonLd, websiteLd } from './seo';
+import {
+  HOME_DESCRIPTION,
+  HOME_TITLE,
+  TITLE_MAX_LENGTH,
+  articleLd,
+  breadcrumbLd,
+  pageTitle,
+  toJsonLd,
+  websiteLd,
+} from './seo';
 
 describe('structured data', () => {
   it('describes the site by name and url, with no search action', () => {

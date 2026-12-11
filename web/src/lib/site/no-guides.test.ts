@@ -7,7 +7,8 @@ import { describe, expect, it } from 'vitest';
 
 const SRC = path.resolve(import.meta.dirname, '../..');
 const SOURCE_EXTENSIONS = ['.ts', '.mjs', '.svelte', '.astro'];
-const GUIDE_IMPORT = /(?:from\s+|import\()\s*['"][^'"]*\/(?:lib\/guides|components\/guides|guides)\/[^'"]*['"]/;
+const GUIDE_IMPORT =
+  /(?:from\s+|import\()\s*['"][^'"]*\/(?:lib\/guides|components\/guides|guides)\/[^'"]*['"]/;
 
 function sourceFiles(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {

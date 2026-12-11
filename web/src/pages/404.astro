@@ -38,7 +38,12 @@ const pages = knownPages(
     <Page layout="ledger" testid="not-found-body">
       <PageHeader slot="header" title={notFoundCopy.title}>
         <span slot="meta" id="nf-path" class="nf-path" data-testid="nf-path"></span>
-        <CharacterAnswer slot="answer" label={contentPagesCopy.answerLabel} id="nf-answer" testid="nf-answer" />
+        <CharacterAnswer
+          slot="answer"
+          label={contentPagesCopy.answerLabel}
+          id="nf-answer"
+          testid="nf-answer"
+        />
       </PageHeader>
       <div id="nf-suggest" data-region={REGION.notes} data-testid="nf-suggest" hidden>
         <Plate frame="framed" flush={false}>

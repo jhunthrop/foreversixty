@@ -107,10 +107,9 @@ test.describe('the 404', () => {
     const suggestion = page.getByTestId('nf-suggest');
     await expect(suggestion).toBeVisible();
     await expect(suggestion).toContainText('Did you mean');
-    await expect(suggestion.getByRole('link', { name: 'Beast Mastery Hunter best in slot ›' })).toHaveAttribute(
-      'href',
-      '/bis/hunter/beast-mastery',
-    );
+    await expect(
+      suggestion.getByRole('link', { name: 'Beast Mastery Hunter best in slot ›' }),
+    ).toHaveAttribute('href', '/bis/hunter/beast-mastery');
   });
 
   test('signed out on a dead /character/ address, the lookup comes first', async ({ page }) => {

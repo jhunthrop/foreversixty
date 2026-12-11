@@ -124,7 +124,14 @@ describe('feed mix', () => {
       ownGuild: GUILD,
       raidOnPlaque: false,
     });
-    expect(rows.map((r) => r.id)).toEqual(['s', 'floor:changelog:hunter-beast-mastery', 'bis', 'a', 'b', 'c']);
+    expect(rows.map((r) => r.id)).toEqual([
+      's',
+      'floor:changelog:hunter-beast-mastery',
+      'bis',
+      'a',
+      'b',
+      'c',
+    ]);
     expect(rows[1].tag).toBe('your_spec');
   });
 

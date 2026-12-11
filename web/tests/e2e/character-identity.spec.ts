@@ -92,9 +92,7 @@ test('a character nobody knows the identity of: no guild, realm, level or split,
   await expect(page.getByTestId('character')).not.toContainText(/null|undefined|Unknown/);
 });
 
-test('the owner’s head carries the sync line after the facts, the split as plain text', async ({
-  page,
-}) => {
+test('the owner’s head carries the sync line after the facts, the split as plain text', async ({ page }) => {
   await page.route('**/v1/me', (route) => route.fulfill(ok(ownerMe())));
   await stub(page, { ...CHARACTER.data, ...OWNER_SCORE });
   await page.goto(CHARACTER_PATH);
