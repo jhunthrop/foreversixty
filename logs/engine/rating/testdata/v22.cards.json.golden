@@ -435,7 +435,7 @@
       {
         "Name": "utility",
         "Score": 0,
-        "Weight": 80,
+        "Weight": 75,
         "Basis": "absolute",
         "Percentile": null,
         "BracketN": 0,
@@ -457,7 +457,7 @@
       {
         "Name": "activity",
         "Score": 100,
-        "Weight": 20,
+        "Weight": 25,
         "Basis": "absolute",
         "Percentile": null,
         "BracketN": 0,
@@ -469,7 +469,7 @@
     "Basis": "absolute",
     "ModelVersion": "rating-2026-10-28-consumables-at-pull",
     "KillTimeBand": "",
-    "Coverage": 0.25,
+    "Coverage": 0.2,
     "Insufficient": true,
     "InsufficientReason": "no output on a wipe; no mechanics table for this encounter; preparation not scored"
   }

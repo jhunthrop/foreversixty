@@ -2,7 +2,7 @@ package summary
 
 import "testing"
 
-// A role follows the spec when the spec is a tank's: report intw7rravd2v's Protection
+// A role follows the spec: a tank spec's: report intw7rravd2v's Protection
 // paladin was a tank on the pull he took more than he dealt and dps on the two he did not,
 // so his 183 DPS sat in the raid's dps median. Every other spec keeps the reading of what
 // the player did.
@@ -17,6 +17,13 @@ func TestATankSpecIsATankWhateverTheFightDealt(t *testing.T) {
 		{RosterRow{Spec: "Fury", DamageDone: 100, DamageTaken: 900}, "tank"},
 		{RosterRow{Spec: "Holy", HealingDone: 900, DamageDone: 100}, "healer"},
 		{RosterRow{Spec: "Retribution", DamageDone: 900, DamageTaken: 100}, "dps"},
+		// Report 26g4xo3x4nll fight 27: a Demonology warlock's Life Taps and Hellfire took
+		// 185,354 against 116,725 dealt; he is dps.
+		{RosterRow{Spec: "Demonology", DamageDone: 116725, DamageTaken: 185354}, "dps"},
+		{RosterRow{Spec: "Feral", DamageDone: 126427, DamageTaken: 274488}, "tank"},
+		{RosterRow{Spec: "Feral", DamageDone: 900, DamageTaken: 100}, "dps"},
+		{RosterRow{Spec: "Restoration", DamageDone: 900, HealingDone: 100}, "healer"},
+		{RosterRow{DamageDone: 100, DamageTaken: 900}, "tank"},
 		{RosterRow{DamageDone: 900, DamageTaken: 100}, "dps"},
 	}
 	for _, c := range cases {

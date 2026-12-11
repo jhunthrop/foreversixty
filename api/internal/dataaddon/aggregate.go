@@ -8,6 +8,7 @@ import (
 	"github.com/jhunthrop/foreversixty/api/internal/rating"
 	talentspec "github.com/jhunthrop/foreversixty/api/internal/spec"
 	"github.com/jhunthrop/foreversixty/api/internal/trees"
+	"github.com/jhunthrop/foreversixty/logs/engine/units"
 )
 
 // characterRecord is one character's entry in ForeverSixtyData.characters (contract 5).
@@ -72,5 +73,5 @@ func exportSpec(data *trees.Data, export string) string {
 	if tree == "" {
 		return ""
 	}
-	return rating.DataSpecSlug(decoded.ClassSlug, tree)
+	return units.DataSpecSlug(decoded.ClassSlug, tree)
 }

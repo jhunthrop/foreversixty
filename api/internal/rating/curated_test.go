@@ -4,6 +4,7 @@ import (
 	"testing"
 
 	"github.com/jhunthrop/foreversixty/logs/engine/summary"
+	"github.com/jhunthrop/foreversixty/logs/engine/units"
 )
 
 func TestCuratedTablesForSelectsBySpecAndRole(t *testing.T) {
@@ -38,7 +39,7 @@ func TestSpecSlugMatchesEveryClassSpecPattern(t *testing.T) {
 		{"Priest", "Holy", "priest-holy"},
 	}
 	for _, c := range cases {
-		if got := SpecSlug(c.class, c.spec); got != c.want {
+		if got := units.SpecSlug(c.class, c.spec); got != c.want {
 			t.Errorf("SpecSlug(%q, %q) = %q, want %q", c.class, c.spec, got, c.want)
 		}
 	}

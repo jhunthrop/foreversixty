@@ -255,3 +255,25 @@ func TestFightWritesEncounterLinesAndSkipsWhatHasNoLine(t *testing.T) {
 		t.Errorf("skipped = %v", c.Skipped)
 	}
 }
+
+// WCL names a pull after what it reached: report GxCpwQB94D8jnatZ's first 3342 wipe is
+// "Restoring the Polar God", the rest "The Restoration of Ala'ro". Every pull of an
+// encounter is written under the name of the report's kill of it.
+func TestEveryPullOfAnEncounterCarriesTheKillsName(t *testing.T) {
+	rep := Report{Fights: []Fight{
+		{ID: 16, Boss: 3342, Name: "Restoring the Polar God"},
+		{ID: 17, Boss: 3342, Name: "The Restoration of Ala'ro"},
+		{ID: 18, Boss: 3342, Name: "The Restoration of Ala'ro", Kill: true},
+		{ID: 19, Boss: 3343, Name: "Tracker Stillwind"},
+	}}
+	c := NewConverter(&bytes.Buffer{}, rep)
+	for _, f := range rep.Fights[:3] {
+		if got := c.encounterName(f); got != "The Restoration of Ala'ro" {
+			t.Errorf("fight %d named %q", f.ID, got)
+		}
+	}
+	unkilled := Report{Fights: []Fight{{ID: 1, Boss: 1, Name: "Early"}, {ID: 2, Boss: 1, Name: "Late"}}}
+	if got := NewConverter(&bytes.Buffer{}, unkilled).encounterName(unkilled.Fights[0]); got != "Late" {
+		t.Errorf("an unkilled encounter is named %q, want its last pull's", got)
+	}
+}

@@ -27,8 +27,8 @@ import (
 	"github.com/jhunthrop/foreversixty/api/internal/character"
 	"github.com/jhunthrop/foreversixty/api/internal/fs1"
 	"github.com/jhunthrop/foreversixty/api/internal/guilds"
-	"github.com/jhunthrop/foreversixty/api/internal/rating"
 	"github.com/jhunthrop/foreversixty/api/internal/sims"
+	"github.com/jhunthrop/foreversixty/logs/engine/units"
 	simapi "github.com/jhunthrop/foreversixty/sim/api"
 )
 
@@ -615,7 +615,7 @@ func (s *Service) lastRaidMessages(ctx context.Context, keys []string, now time.
 		m := &out[len(out)-1]
 		// Fights arrive oldest first, so the last one names the date and the spec.
 		m.Date = f.FoughtAt.UTC().Format(time.DateOnly)
-		raids[len(raids)-1].spec = rating.DataSpecSlug(f.Class, f.Spec)
+		raids[len(raids)-1].spec = units.DataSpecSlug(f.Class, f.Spec)
 		if f.Boss == "" {
 			continue
 		}

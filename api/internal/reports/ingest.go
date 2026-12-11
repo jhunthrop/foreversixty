@@ -20,6 +20,7 @@ import (
 	"github.com/jhunthrop/foreversixty/api/internal/httpx"
 	"github.com/jhunthrop/foreversixty/api/internal/metrics"
 	"github.com/jhunthrop/foreversixty/api/internal/zstdx"
+	"github.com/jhunthrop/foreversixty/logs/engine/mechanics/consumables"
 	logparquet "github.com/jhunthrop/foreversixty/logs/engine/parquet"
 	"github.com/jhunthrop/foreversixty/logs/engine/session"
 	"github.com/jhunthrop/foreversixty/logs/engine/store"
@@ -394,7 +395,7 @@ func (i *Ingest) putFight(w http.ResponseWriter, r *http.Request) {
 	alignDuration(&posted, rebuilt.DurationMS)
 
 	pub := store.Publisher{Keys: Keys(rep.ID), Put: i.Put}
-	if err := pub.WriteFight(r.Context(), n, posted, events); err != nil {
+	if err := pub.WriteFight(r.Context(), n, consumables.WithPrep(posted), events); err != nil {
 		i.fail(w, r, "fight", err, "could not store that fight just now")
 		return
 	}

@@ -28,6 +28,10 @@ type Options struct {
 	// DeathWindow is how many damage events to keep before each death.
 	// Default ten, which is what the deaths view shows.
 	DeathWindow int
+	// DeathRecapWindow is how far before each death a kept hit or heal may
+	// be: ten hits can span minutes on a pull where nothing threatened the
+	// player until the end. Default twenty seconds, what the recap says.
+	DeathRecapWindow time.Duration
 	// DeathAuraWindow is how far back to look for auras applied and
 	// removed around a death. Default ten seconds.
 	DeathAuraWindow time.Duration
@@ -36,9 +40,6 @@ type Options struct {
 	// Threat computes threat per point of damage and healing. Default
 	// BaseThreat{}, which reports itself as incomplete.
 	Threat ThreatModel
-	// RaidBuffSpells maps a spell id to a raid buff name, for the buffs-at-
-	// pull check. Empty means the check is skipped.
-	RaidBuffSpells map[int64]string
 	// SpecNames maps a COMBATANT_INFO spec id to the spec's name.
 	SpecNames map[int64]string
 	// Mechanics is the curated table for the fight's encounter; nil when there is none.
@@ -52,13 +53,14 @@ type Options struct {
 // be set by the caller.
 func DefaultOptions() Options {
 	return Options{
-		Bucket:          time.Second,
-		ActiveGap:       1500 * time.Millisecond,
-		DeathWindow:     10,
-		DeathHealWindow: 40,
-		DeathAuraWindow: 10 * time.Second,
-		Threat:          BaseThreat{},
-		EngagedWindow:   10 * time.Second,
+		Bucket:           time.Second,
+		ActiveGap:        1500 * time.Millisecond,
+		DeathWindow:      10,
+		DeathHealWindow:  40,
+		DeathAuraWindow:  10 * time.Second,
+		DeathRecapWindow: 20 * time.Second,
+		Threat:           BaseThreat{},
+		EngagedWindow:    10 * time.Second,
 	}
 }
 
@@ -75,6 +77,9 @@ func (o Options) withDefaults() Options {
 	}
 	if o.DeathHealWindow <= 0 {
 		o.DeathHealWindow = d.DeathHealWindow
+	}
+	if o.DeathRecapWindow <= 0 {
+		o.DeathRecapWindow = d.DeathRecapWindow
 	}
 	if o.DeathAuraWindow <= 0 {
 		o.DeathAuraWindow = d.DeathAuraWindow

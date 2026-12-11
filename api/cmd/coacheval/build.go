@@ -8,9 +8,9 @@ import (
 
 	"github.com/jhunthrop/foreversixty/api/internal/coach"
 	"github.com/jhunthrop/foreversixty/api/internal/phase"
-	"github.com/jhunthrop/foreversixty/api/internal/rating"
 	"github.com/jhunthrop/foreversixty/logs/engine/mechanics"
 	"github.com/jhunthrop/foreversixty/logs/engine/summary"
+	"github.com/jhunthrop/foreversixty/logs/engine/units"
 )
 
 // PoolReader is the read-only pool lookup (*coach.Pool satisfies it); nil offline.
@@ -52,7 +52,7 @@ func (b Builder) Build(ctx context.Context, t Target) (Built, error) {
 	if err != nil {
 		return Built{}, fmt.Errorf("tables: %w", err)
 	}
-	persona, err := b.Personas.For(rating.DataSpecSlug(row.Class, row.Spec))
+	persona, err := b.Personas.For(units.DataSpecSlug(row.Class, row.Spec))
 	if err != nil {
 		return Built{}, fmt.Errorf("%w: %v", errSkip, err)
 	}

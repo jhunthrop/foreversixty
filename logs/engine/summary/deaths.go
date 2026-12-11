@@ -280,31 +280,23 @@ func (a *Accumulator) addDeaths(e event.Event) {
 			d.Class = u.Class
 		}
 	}
-	d.Last = append([]DamageRef(nil), a.recent[e.Dest.GUID]...)
-	// Heals are kept only from the first kept hit onward: the ten hits may span
-	// a minute and the ten heals an earlier one, and a heal list that starts
-	// before the damage list reads as healing that never came.
-	heals := a.recentHeals[e.Dest.GUID]
-	if len(d.Last) > 0 {
-		for len(heals) > 0 && heals[0].AtMS < d.Last[0].AtMS {
-			heals = heals[1:]
-		}
-	}
-	d.Heals = append([]HealRef(nil), heals...)
+	hits := a.recent[e.Dest.GUID]
 	// The killing blow is the last hit that overkilled; a death the log never
 	// showed a lethal hit for (the hit landed after UNIT_DIED was written, or
 	// was not logged at all) falls back to the last hit, which the view can
 	// tell apart by its missing overkill.
-	if n := len(d.Last); n > 0 {
-		kb := d.Last[n-1]
+	if n := len(hits); n > 0 {
+		kb := hits[n-1]
 		for i := n - 1; i >= 0; i-- {
-			if d.Last[i].Overkill > 0 {
-				kb = d.Last[i]
+			if hits[i].Overkill > 0 {
+				kb = hits[i]
 				break
 			}
 		}
 		d.KillingBlow = &kb
 	}
+	d.Last = recapHits(hits, d.AtMS-a.opt.DeathRecapWindow.Milliseconds())
+	d.Heals = recapHeals(a.recentHeals[e.Dest.GUID], d.Last, d.AtMS-a.opt.DeathRecapWindow.Milliseconds())
 	cutoff := e.Time.Add(-a.opt.DeathAuraWindow)
 	for key, tr := range a.auras {
 		if key.target != e.Dest.GUID {
@@ -344,6 +336,39 @@ func (a *Accumulator) addDeaths(e event.Event) {
 	a.deaths = append(a.deaths, d)
 	a.recent[e.Dest.GUID] = nil
 	a.recentHeals[e.Dest.GUID] = nil
+}
+
+// recapHits is the kept hits from fromMS on. The last hit stays whenever it fell, so a
+// death with nothing in the window still names what last touched the player.
+func recapHits(hits []DamageRef, fromMS int64) []DamageRef {
+	out := []DamageRef{}
+	for _, h := range hits {
+		if h.AtMS >= fromMS {
+			out = append(out, h)
+		}
+	}
+	if len(out) == 0 && len(hits) > 0 {
+		out = append(out, hits[len(hits)-1])
+	}
+	return out
+}
+
+// recapHeals is the heals a recap shows: those inside the window and from the first kept
+// hit onward (a heal list that starts before the damage list reads as healing that never
+// came), less the ones that did nothing (a tick that landed all overheal and absorbed
+// nothing: forty "+0" rows on a player at full health say no more than none).
+func recapHeals(heals []HealRef, hits []DamageRef, fromMS int64) []HealRef {
+	if len(hits) > 0 {
+		fromMS = max(fromMS, hits[0].AtMS)
+	}
+	out := []HealRef{}
+	for _, h := range heals {
+		if h.AtMS < fromMS || (h.Amount-h.Overheal <= 0 && h.Absorbed <= 0) {
+			continue
+		}
+		out = append(out, h)
+	}
+	return out
 }
 
 func sortAuraRefs(rs []AuraRef) {

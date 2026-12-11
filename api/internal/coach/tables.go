@@ -14,11 +14,11 @@ import (
 	"sync"
 	"time"
 
-	"github.com/jhunthrop/foreversixty/api/internal/rating"
 	"github.com/jhunthrop/foreversixty/api/internal/sims"
 	"github.com/jhunthrop/foreversixty/logs/engine/mechanics"
 	"github.com/jhunthrop/foreversixty/logs/engine/mechanics/consumables"
 	"github.com/jhunthrop/foreversixty/logs/engine/summary"
+	"github.com/jhunthrop/foreversixty/logs/engine/units"
 	"github.com/jhunthrop/foreversixty/sim/rankchoices"
 )
 
@@ -164,7 +164,7 @@ func (f *FileTables) TablesFor(ctx context.Context, row summary.RosterRow, encou
 	if err != nil {
 		return Tables{}, err
 	}
-	slug := rating.DataSpecSlug(row.Class, row.Spec)
+	slug := units.DataSpecSlug(row.Class, row.Spec)
 	class, err := f.classFor(build, classSlug(row.Class))
 	if err != nil {
 		return Tables{}, err

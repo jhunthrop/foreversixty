@@ -9,19 +9,36 @@ import (
 	"github.com/jhunthrop/foreversixty/logs/engine/fight"
 )
 
-// CombatantRow is one player's gear, talents and raid buffs at the pull.
-// What the player brought into the pull is read from the seeded aura tracks
-// (Summary.Auras, AuraTrack.Seeded) by consumables.AtPull.
+// CombatantRow is one player's gear and talents at the pull, and what they brought into it.
 type CombatantRow struct {
-	GUID         string       `json:"guid"`
-	Name         string       `json:"name"`
-	SpecID       int64        `json:"spec_id,omitempty"`
-	Spec         string       `json:"spec,omitempty"`
-	ItemLevel    int64        `json:"item_level,omitempty"`
-	Gear         []event.Item `json:"gear"`
-	Talents      []int64      `json:"talents"`
-	RaidBuffs    []AuraRef    `json:"raid_buffs"`
-	MissingBuffs []int64      `json:"missing_buffs"`
+	GUID      string       `json:"guid"`
+	Name      string       `json:"name"`
+	SpecID    int64        `json:"spec_id,omitempty"`
+	Spec      string       `json:"spec,omitempty"`
+	ItemLevel int64        `json:"item_level,omitempty"`
+	Gear      []event.Item `json:"gear"`
+	Talents   []int64      `json:"talents"`
+	// RaidBuffs and MissingBuffs are always empty: no parse ever had a raid buff
+	// table, and the at-pull check is Prep. They stay only because
+	// api/internal/sims still reads RaidBuffs for a character's recorded buffs.
+	RaidBuffs    []AuraRef `json:"raid_buffs"`
+	MissingBuffs []int64   `json:"missing_buffs"`
+	// Prep is the at-pull consumable check, filled after the summary by
+	// consumables.WithPrep (which reads Auras and Casts, so it cannot run inside
+	// the accumulator). Nil when the player's role has no catalogue.
+	Prep *Prep `json:"prep,omitempty"`
+}
+
+// Prep is what one player brought into the pull against their role's catalogue, narrowed to
+// their spec's raid preset: the same reading the Forever Score's Preparation makes.
+type Prep struct {
+	// Known is false when the log has no character sheet for the player: then Present
+	// says nothing and Missing is empty.
+	Known bool `json:"known"`
+	// Present is, by category, the names of the catalogue entries up at the pull.
+	Present map[string][]string `json:"present"`
+	// Missing is the categories the pull proves absent (consumables MissedAtPull).
+	Missing []string `json:"missing"`
 }
 
 // Where a roster row's item level came from (RosterRow.ItemLevelSource).
@@ -122,32 +139,13 @@ func (a *Accumulator) combatantRows() []CombatantRow {
 			SpecID: c.SpecID, Spec: a.opt.SpecNames[c.SpecID],
 			ItemLevel: c.ItemLevel,
 			Gear:      copySlice(c.Gear), Talents: copySlice(c.Talents),
+			RaidBuffs: []AuraRef{}, MissingBuffs: []int64{},
 		}
 		if row.Gear == nil {
 			row.Gear = []event.Item{}
 		}
 		if row.Talents == nil {
 			row.Talents = []int64{}
-		}
-		seen := map[int64]bool{}
-		for _, au := range c.Auras {
-			seen[au.SpellID] = true
-			if name, ok := a.opt.RaidBuffSpells[au.SpellID]; ok {
-				row.RaidBuffs = append(row.RaidBuffs, AuraRef{SpellID: au.SpellID, SourceGUID: au.SourceGUID, Name: name})
-			}
-		}
-		for id := range a.opt.RaidBuffSpells {
-			if !seen[id] {
-				row.MissingBuffs = append(row.MissingBuffs, id)
-			}
-		}
-		sortAuraRefs(row.RaidBuffs)
-		sort.Slice(row.MissingBuffs, func(i, j int) bool { return row.MissingBuffs[i] < row.MissingBuffs[j] })
-		if row.RaidBuffs == nil {
-			row.RaidBuffs = []AuraRef{}
-		}
-		if row.MissingBuffs == nil {
-			row.MissingBuffs = []int64{}
 		}
 		out = append(out, row)
 	}
@@ -220,18 +218,36 @@ func (a *Accumulator) rosterRows(f fight.Fight, s Summary) []RosterRow {
 	return out
 }
 
-// tankSpecs are the specs whose players are tanks whatever one fight had them deal.
-var tankSpecs = map[string]bool{"Protection": true, "Guardian": true}
+// tankSpecs are the specs whose players are tanks whatever one fight had them deal, and
+// healerSpecs the ones whose players are healers whatever one fight had them heal.
+var (
+	tankSpecs   = map[string]bool{"Protection": true, "Guardian": true}
+	healerSpecs = map[string]bool{"Holy": true, "Discipline": true, "Restoration": true}
+	// tankableSpecs are the specs whose players tank on some pulls and deal damage on
+	// others: a bear and a cat are both Feral, and a deep Fury warrior tanks in Fury.
+	tankableSpecs = map[string]bool{"Feral": true, "Fury": true, "Arms": true}
+)
 
-// role picks the metric a player is ranked on. A tank spec is a tank on every pull, so a
-// Protection paladin is not ranked among the dps on the pull he out-dealt the damage he
-// took; every other player's role is what they did (ActivityRole), which works with or
-// without a spec.
+// role picks the metric a player is ranked on, from the spec when the log names one, so a
+// player keeps one role across every pull of a night. A tank spec is a tank on every pull,
+// so a Protection paladin is not ranked among the dps on the pull he out-dealt the damage he
+// took; a healer spec is a healer on the pull she died early in; a Feral druid or a Fury
+// or Arms warrior is a tank when they took more than they dealt; every other spec deals
+// damage, so a Demonology warlock whose Life Taps and Hellfire outweigh his damage is no
+// tank. With no spec, the role is what the player did (ActivityRole).
 func role(r RosterRow) string {
-	if tankSpecs[r.Spec] {
+	switch {
+	case r.Spec == "":
+		return ActivityRole(r)
+	case tankSpecs[r.Spec]:
 		return "tank"
+	case healerSpecs[r.Spec]:
+		return "healer"
+	case tankableSpecs[r.Spec] && r.DamageTaken > r.DamageDone:
+		return "tank"
+	default:
+		return "dps"
 	}
-	return ActivityRole(r)
 }
 
 // ActivityRole is the role read off what the player did alone: more healing than damage

@@ -433,9 +433,13 @@ func hostileCombat(e event.Event) bool {
 // Of those, the boss is every unit holding at least half the health of the biggest one, so
 // a council's members pool and a same-named helper or an add does not. The reading is the
 // pool's health as each unit's last block left it, over the pool's full health.
+//
+// An encounter whose named unit the players heal is an event fight ("The Restoration of
+// Ala'ro"): that unit's health measures no progress, so such a wipe reads -1 (unknown).
 type BossWatch struct {
-	name  string
-	units map[string]bossUnit
+	name   string
+	units  map[string]bossUnit
+	healed bool
 }
 
 // bossUnit is one candidate's last reading.
@@ -450,6 +454,11 @@ func NewBossWatch(name string) BossWatch { return BossWatch{name: name} }
 // Observe reads a hostile creature's health from an event's advanced block, whichever
 // side of the event the block described.
 func (w *BossWatch) Observe(e event.Event) {
+	if w.name != "" && e.Kind == event.Heal && e.Effective() > 0 &&
+		units.Parse(e.Source.GUID).Kind == units.KindPlayer &&
+		units.Parse(e.Dest.GUID).Kind == units.KindCreature && bossNameMatches(w.name, e.Dest.Name) {
+		w.healed = true
+	}
 	if w.name == "" || !e.Adv.OK || e.Adv.MaxHP <= 0 {
 		return
 	}
@@ -476,10 +485,13 @@ func (w *BossWatch) Observe(e event.Event) {
 func (w BossWatch) Seen() bool { return len(w.units) > 0 }
 
 // Pct is what the encounter left the boss at, as a percentage: 0 on a kill, -1 when no
-// block ever described a candidate.
+// block ever described a candidate or the players healed the named unit (an event fight).
 func (w BossWatch) Pct(kill bool) float64 {
 	if kill {
 		return 0
+	}
+	if w.healed {
+		return -1
 	}
 	pool := w.pool()
 	var top, hp, maxHP int64

@@ -20,6 +20,7 @@ import (
 	"github.com/jhunthrop/foreversixty/api/internal/reports"
 	"github.com/jhunthrop/foreversixty/api/internal/zstdx"
 	"github.com/jhunthrop/foreversixty/logs/engine/fight"
+	"github.com/jhunthrop/foreversixty/logs/engine/mechanics/consumables"
 	"github.com/jhunthrop/foreversixty/logs/engine/session"
 	"github.com/jhunthrop/foreversixty/logs/engine/store"
 	"github.com/jhunthrop/foreversixty/logs/engine/summary"
@@ -239,7 +240,7 @@ func (d Deps) failed(ctx context.Context, rep reports.Report, h session.Health, 
 // writeFight publishes one closed fight and indexes it, then rewrites
 // report.json so the open page sees the new fight within a poll.
 func (d Deps) writeFight(ctx context.Context, rep reports.Report, pub store.Publisher, c session.Closed) error {
-	if err := pub.WriteFight(ctx, c.Fight.Index, c.Summary, c.Events); err != nil {
+	if err := pub.WriteFight(ctx, c.Fight.Index, consumables.WithPrep(c.Summary), c.Events); err != nil {
 		return err
 	}
 	rec := reports.FightRecord{

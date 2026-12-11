@@ -14,12 +14,12 @@ import (
 	"github.com/jhunthrop/foreversixty/api/internal/character"
 	"github.com/jhunthrop/foreversixty/api/internal/jobs"
 	"github.com/jhunthrop/foreversixty/api/internal/phase"
-	"github.com/jhunthrop/foreversixty/api/internal/rating"
 	"github.com/jhunthrop/foreversixty/api/internal/reports"
 	"github.com/jhunthrop/foreversixty/api/internal/sims"
 	"github.com/jhunthrop/foreversixty/logs/engine/mechanics/consumables"
 	"github.com/jhunthrop/foreversixty/logs/engine/store"
 	"github.com/jhunthrop/foreversixty/logs/engine/summary"
+	"github.com/jhunthrop/foreversixty/logs/engine/units"
 )
 
 // ReviewJobCommand is the job that writes one review: coach-review <report> <fight>
@@ -311,7 +311,7 @@ func (s *Service) personaFor(p Pack) (Persona, bool) {
 	if s.Personas == nil || p.Context.SpecLabel == "" {
 		return Persona{}, false
 	}
-	persona, err := s.Personas.For(rating.DataSpecSlug(p.Context.Class, p.Context.SpecLabel))
+	persona, err := s.Personas.For(units.DataSpecSlug(p.Context.Class, p.Context.SpecLabel))
 	if err != nil {
 		s.logger().Warn("coach: no persona; serving the rule-only review",
 			slog.String("spec", p.Context.SpecLabel), slog.String("error", err.Error()))

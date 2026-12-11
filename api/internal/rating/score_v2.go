@@ -51,6 +51,7 @@ import (
 	"github.com/jhunthrop/foreversixty/api/internal/sims"
 	"github.com/jhunthrop/foreversixty/logs/engine/mechanics/consumables"
 	"github.com/jhunthrop/foreversixty/logs/engine/summary"
+	"github.com/jhunthrop/foreversixty/logs/engine/units"
 )
 
 // The component ceilings and rates (v1).
@@ -105,34 +106,6 @@ func Tier(score int) string {
 	default:
 		return TierCommon
 	}
-}
-
-// specAliases maps a spec slug as the combat log names it (logs/engine/units.RetailSpecName
-// gives retail names) onto the slug the build data keys specs by
-// (data/curated/stat-weights.json, data/builds/<build>/bis/<spec>.json). With it every
-// Classic class/spec pair RetailSpecName can produce resolves to one of the data's 28 spec
-// slugs; TestEveryLoggedClassicSpecResolvesToADataSpec holds that.
-var specAliases = map[string]string{
-	"rogue-outlaw":   "rogue-combat",
-	"druid-guardian": "druid-feral-bear",
-}
-
-// DataSpecSlug is the build data's spec slug ("warrior-arms") for a logged class and spec
-// ("Warrior", "Arms"), the one the addon inbox prices loot under. Empty when either is.
-func DataSpecSlug(class, spec string) string {
-	if class == "" || spec == "" {
-		return ""
-	}
-	return dataSpecSlug(class, spec)
-}
-
-// dataSpecSlug is the build data's slug for a logged class and spec.
-func dataSpecSlug(class, spec string) string {
-	slug := SpecSlug(class, spec)
-	if alias, ok := specAliases[slug]; ok {
-		return alias
-	}
-	return slug
 }
 
 // DisciplineEnchantSlots are the gear slots a fully prepared player has enchanted, as
@@ -352,7 +325,7 @@ func (s *Store) ratedFights(ctx context.Context, key string) (ratedFightSummary,
 		out.newest = *newest
 	}
 	if class != nil && spec != nil {
-		out.spec = dataSpecSlug(*class, *spec)
+		out.spec = units.DataSpecSlug(*class, *spec)
 	}
 	return out, nil
 }

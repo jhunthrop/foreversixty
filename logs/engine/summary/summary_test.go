@@ -683,9 +683,8 @@ func TestRosterAndRankingMetrics(t *testing.T) {
 	}
 }
 
-func TestCombatantRowsCarryGearTalentsAndRaidBuffs(t *testing.T) {
+func TestCombatantRowsCarryGearAndTalents(t *testing.T) {
 	o, reg := opts(t)
-	o.RaidBuffSpells = map[int64]string{17: "Power Word: Shield", 1459: "Arcane Intellect"}
 	a := New(o)
 	a.Start(at(0))
 	for _, e := range fixtureEvents() {
@@ -702,12 +701,6 @@ func TestCombatantRowsCarryGearTalentsAndRaidBuffs(t *testing.T) {
 	}
 	if len(c.Talents) != 1 || c.Talents[0] != 202751 {
 		t.Errorf("talents = %v", c.Talents)
-	}
-	if len(c.RaidBuffs) != 1 || c.RaidBuffs[0].SpellID != 17 {
-		t.Errorf("raid buffs = %+v", c.RaidBuffs)
-	}
-	if len(c.MissingBuffs) != 1 || c.MissingBuffs[0] != 1459 {
-		t.Errorf("missing buffs = %v", c.MissingBuffs)
 	}
 }
 
@@ -1242,5 +1235,44 @@ func TestCastRowsFoldARepeatedPetIntoOneRow(t *testing.T) {
 	want := []int64{1000, 2000, 3000, 11000, 12000, 21000}
 	if !slices.Equal(rows[0].Sequence, want) {
 		t.Errorf("sequence = %v, want the six casts in order %v", rows[0].Sequence, want)
+	}
+}
+
+// Report 26g4xo3x4nll fight 24: a shaman's recap ran from 1:07 to his death at 4:37, ten
+// Hurricane ticks over three and a half minutes and forty "+0" heals on him at full health.
+// The recap keeps the last twenty seconds and the heals that did something; a death with no
+// hit in the window still keeps the last hit, which is the killing blow.
+func TestADeathRecapKeepsTheLastTwentySecondsAndHealsThatLanded(t *testing.T) {
+	o, reg := opts(t)
+	a := New(o)
+	a.Start(at(0))
+	events := []event.Event{
+		dmg(10, boss, tank, 1, "Hurricane", 500, 0),
+		heal(11, healer, tank, 2, "Rejuvenation", 300, 300),
+		dmg(90, boss, tank, 1, "Hurricane", 500, 0),
+		heal(91, healer, tank, 2, "Rejuvenation", 300, 300),
+		heal(92, healer, tank, 2, "Rejuvenation", 300, 100),
+		dmg(100, boss, tank, 1, "Hurricane", 900, 400),
+		{Time: at(100.1), Kind: event.Death, Name: "UNIT_DIED", Dest: event.Unit{GUID: tank, Flags: 0x512}},
+		dmg(130, boss, healer, 1, "Hurricane", 900, 400),
+		{Time: at(160), Kind: event.Death, Name: "UNIT_DIED", Dest: event.Unit{GUID: healer, Flags: 0x512}},
+	}
+	for _, e := range events {
+		reg.Observe(e)
+		a.Add(e)
+	}
+	s := a.Snapshot(fight.Fight{Index: 1, Kind: fight.Encounter, Start: at(0), End: at(170), Players: []string{tank, healer}}, "test")
+	if len(s.Deaths) != 2 {
+		t.Fatalf("deaths = %d, want 2", len(s.Deaths))
+	}
+	tankDeath, healerDeath := s.Deaths[0], s.Deaths[1]
+	if len(tankDeath.Last) != 2 || tankDeath.Last[0].AtMS != 90000 {
+		t.Errorf("tank recap hits = %+v, want the two hits from 90s", tankDeath.Last)
+	}
+	if len(tankDeath.Heals) != 1 || tankDeath.Heals[0].AtMS != 92000 {
+		t.Errorf("tank recap heals = %+v, want only the heal that landed at 92s", tankDeath.Heals)
+	}
+	if len(healerDeath.Last) != 1 || healerDeath.KillingBlow == nil || healerDeath.KillingBlow.AtMS != 130000 {
+		t.Errorf("healer recap = %+v / %+v, want the 130s hit kept as the killing blow", healerDeath.Last, healerDeath.KillingBlow)
 	}
 }

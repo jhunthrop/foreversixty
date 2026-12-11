@@ -7,6 +7,7 @@ import (
 
 	ratingengine "github.com/jhunthrop/foreversixty/logs/engine/rating"
 	"github.com/jhunthrop/foreversixty/logs/engine/summary"
+	"github.com/jhunthrop/foreversixty/logs/engine/units"
 )
 
 // RebuildPreparationJobCommand is the Cloud Run job that re-rates every stored fight under
@@ -182,7 +183,7 @@ func foldPreparation(sum summary.Summary, adapter *percentileAdapter) bool {
 
 func preparationBracket(sum summary.Summary, row summary.RosterRow, band string) ratingengine.Bracket {
 	return ratingengine.Bracket{
-		EncounterID: sum.EncounterID, Difficulty: sum.Difficulty, Spec: SpecSlug(row.Class, row.Spec),
+		EncounterID: sum.EncounterID, Difficulty: sum.Difficulty, Spec: units.SpecSlug(row.Class, row.Spec),
 		Role: row.Role, KillTimeBand: band, Kill: true, Component: ratingengine.ComponentNamePreparation,
 	}
 }

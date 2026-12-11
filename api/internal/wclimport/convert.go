@@ -83,7 +83,7 @@ func (c *Converter) Fight(f Fight, raid Raid, events []Event) error {
 	}
 	encounter := GameEncounterID(f.Boss)
 	if err := c.line(f.StartTime, fmt.Sprintf("ENCOUNTER_START,%d,%s,%d,%d,%d",
-		encounter, quote(f.Name), raid.Difficulty, f.Size, raid.MapID)); err != nil {
+		encounter, quote(c.encounterName(f)), raid.Difficulty, f.Size, raid.MapID)); err != nil {
 		return err
 	}
 	if err := c.owners(f); err != nil {
@@ -103,7 +103,7 @@ func (c *Converter) Fight(f Fight, raid Raid, events []Event) error {
 		}
 	}
 	return c.line(f.EndTime, fmt.Sprintf("ENCOUNTER_END,%d,%s,%d,%d,%d,%d",
-		encounter, quote(f.Name), raid.Difficulty, f.Size, boolInt(f.Kill), f.EndTime-f.StartTime))
+		encounter, quote(c.encounterName(f)), raid.Difficulty, f.Size, boolInt(f.Kill), f.EndTime-f.StartTime))
 }
 
 // owners writes a SPELL_SUMMON from owner to pet for every pet of the pull, at its start.
@@ -139,6 +139,21 @@ func fightInstances(a Actor, fightID int64) (int64, bool) {
 		}
 	}
 	return 0, false
+}
+
+// encounterName is the one name every pull of an encounter is written under. WCL names a pull
+// after what the pull reached, so one encounter can carry two names in one report (3342's
+// wipe is "Restoring the Polar God", its kill "The Restoration of Ala'ro"); the name of the
+// report's last kill of the encounter wins, else that of its last pull.
+func (c *Converter) encounterName(f Fight) string {
+	name, killed := f.Name, false
+	for _, other := range c.rep.Fights {
+		if other.Boss != f.Boss || other.Name == "" || (killed && !other.Kill) {
+			continue
+		}
+		name, killed = other.Name, killed || other.Kill
+	}
+	return name
 }
 
 // Flush writes out what is buffered.

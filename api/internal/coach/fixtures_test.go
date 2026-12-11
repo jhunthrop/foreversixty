@@ -20,11 +20,11 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/jhunthrop/foreversixty/api/internal/rating"
 	"github.com/jhunthrop/foreversixty/logs/engine/event"
 	"github.com/jhunthrop/foreversixty/logs/engine/mechanics"
 	"github.com/jhunthrop/foreversixty/logs/engine/mechanics/consumables"
 	"github.com/jhunthrop/foreversixty/logs/engine/summary"
+	"github.com/jhunthrop/foreversixty/logs/engine/units"
 )
 
 const (
@@ -361,7 +361,7 @@ func protInput(t *testing.T) Input {
 func fixtureInput(t *testing.T, s summary.Summary, guid string, rules SpecRules, spells map[int64]SpellConst, trainable map[string][]TrainableRank) Input {
 	t.Helper()
 	row := rosterRowOf(t, s, guid)
-	slug := rating.DataSpecSlug(row.Class, row.Spec)
+	slug := units.DataSpecSlug(row.Class, row.Spec)
 	families, castSpells := fixtureCastSpells(t, slug)
 	cat := consumables.Load()
 	role, ok := cat.For(row.Role)

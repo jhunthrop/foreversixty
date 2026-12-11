@@ -503,3 +503,23 @@ func TestBossNameMatchesTheUnitLoosely(t *testing.T) {
 		}
 	}
 }
+
+// Report 26g4xo3x4nll's "The Restoration of Ala'ro" (encounter 3342) is an event fight: the
+// raid heals Ala'ro while killing the corrupted druids, so a 3:40 wipe read Ala'ro at 100.0%.
+// An encounter whose named unit the players heal reads -1, unknown, on a wipe.
+func TestBossWatchCallsAnEventFightsHealedUnitUnknown(t *testing.T) {
+	alaro := "Creature-0-0-2981-0-254170-0000000001"
+	w := NewBossWatch("The Restoration of Ala'ro")
+	w.Observe(bossSwing(1, alaro, "Ala'ro", 99_000, 100_000))
+	w.Observe(event.Event{Time: at(2), Kind: event.Heal, Name: "SPELL_HEAL",
+		Source:   event.Unit{GUID: "Player-1-A", Name: "Priest", Flags: 0x511},
+		Dest:     event.Unit{GUID: alaro, Name: "Ala'ro", Flags: 0xa48},
+		Amount:   event.OptInt{V: 900, OK: true},
+		Overheal: event.OptInt{V: 0, OK: true}})
+	if got := w.Pct(false); got != -1 {
+		t.Errorf("event fight wipe = %v, want -1", got)
+	}
+	if got := w.Pct(true); got != 0 {
+		t.Errorf("event fight kill = %v, want 0", got)
+	}
+}

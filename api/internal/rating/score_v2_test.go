@@ -148,7 +148,7 @@ func TestEveryLoggedClassicSpecResolvesToADataSpec(t *testing.T) {
 			continue
 		}
 		seen++
-		slug := dataSpecSlug(class, spec)
+		slug := units.DataSpecSlug(class, spec)
 		if _, err := sims.FullGearScore(context.Background(), "1.60.1.70291", slug, sims.FullGearBand); err != nil {
 			t.Errorf("%s %s -> %q: %v", class, spec, slug, err)
 		}
@@ -156,10 +156,10 @@ func TestEveryLoggedClassicSpecResolvesToADataSpec(t *testing.T) {
 	if seen != 28 {
 		t.Errorf("%d Classic spec ids, want 28 (nine classes, three specs each, four for the druid)", seen)
 	}
-	if got := dataSpecSlug("Rogue", "Outlaw"); got != "rogue-combat" {
+	if got := units.DataSpecSlug("Rogue", "Outlaw"); got != "rogue-combat" {
 		t.Errorf("Outlaw -> %q, want rogue-combat", got)
 	}
-	if got := dataSpecSlug("Druid", "Guardian"); got != "druid-feral-bear" {
+	if got := units.DataSpecSlug("Druid", "Guardian"); got != "druid-feral-bear" {
 		t.Errorf("Guardian -> %q, want druid-feral-bear", got)
 	}
 }
