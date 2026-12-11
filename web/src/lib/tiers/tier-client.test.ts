@@ -33,7 +33,7 @@ const heroes = (faction: 'alliance' | 'horde') => tierHeroViews({ dps, tank, hea
 const CARD = `<div id="tier-answer"><div data-hero-state="loading">
   <h2 data-hero-field="name"></h2><span data-hero-field="standing"></span>
   <p data-hero-field="message"></p>
-  <a data-hero-field="bis"></a><a data-hero-field="guide"></a>
+  <a data-hero-field="bis"></a>
   <a data-field="other" hidden></a>
   <button data-field="choose" hidden></button><button data-field="retry" hidden></button>
 </div></div>`;
@@ -88,8 +88,7 @@ describe('mountTierPage', () => {
     expect(card()).toBe('Arms Warrior | #1 of 3');
     expect(field('name').style.color).toBe('var(--color-class-warrior)');
     expect(shown()).toEqual([]);
-    expect(field('bis').getAttribute('href')).toBe('/bis/warrior/arms/60');
-    expect(field('guide').getAttribute('href')).toBe('/guides/warrior/arms');
+    expect(field('bis').getAttribute('href')).toBe('/bis/warrior/arms');
     expect(marked()).toEqual(['warrior/arms']);
 
     findTierMe.mockResolvedValue(spec('hunter/beast-mastery'));

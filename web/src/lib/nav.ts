@@ -5,8 +5,6 @@
 // directly, so a reordering shows up as a data-level test failure rather than a markup diff.
 
 import {
-  sharedNavGuides,
-  sharedNavPlanner,
   sharedNavRankings,
   sharedNavReports,
   sharedNavSim,
@@ -52,10 +50,8 @@ export const NAV_SECTIONS: readonly NavSection[] = [
     doors: [
       door('Home', '/', 'home'),
       door('Best in slot', '/bis', 'bis'),
-      door(sharedNavGuides, '/guides', 'guides'),
       door(sharedNavTierList, '/tiers', 'tier-list'),
       door(sharedNavSim, '/sim', 'sim'),
-      door(sharedNavPlanner, '/planner', 'planner'),
     ],
   },
   {
@@ -151,9 +147,9 @@ export function guildPageHref(guildPath: string, page: GuildPage, officer: boole
 }
 
 /**
- * True for the item's own page and any sub-path of it (`/guides/mage/fire` marks Guides), so a
+ * True for the item's own page and any sub-path of it (`/bis/mage/fire` marks Best in slot), so a
  * tool's own sub-pages still mark its door. Never a different page that merely shares a prefix
- * (`/planner` does not match `/plannerx`); Home and an `exact` door are current on their own path
+ * (`/bis` does not match `/bisx`); Home and an `exact` door are current on their own path
  * alone (the query, the hash and a trailing slash ignored).
  */
 export function isCurrent(item: NavItem, path: string): boolean {

@@ -1,12 +1,8 @@
 // web/tests/e2e/item-tooltip.spec.ts
 // Lane web-item-tooltips: hovering an equipped item's icon anywhere on the site shows its
-// real tooltip -- icon, stats and source -- the same way TalentCell's own tooltip already
-// works for talents (tenet 2, "an item is never just a name"). Runs against the default
-// fixture suite.
-//
-// Planner rebuild spec §11 (owner ruling): GearPanel left the planner page entirely, so
-// this file's own planner-gear tooltip coverage went with it; the BiS page's delegated
-// tooltip host below is untouched by that ruling and remains this file's full coverage.
+// real tooltip -- icon, stats and source (tenet 2, "an item is never just a name"). Runs
+// against the default fixture suite. The BiS page's delegated tooltip host below is this
+// file's full coverage.
 import type { Locator, Page } from '@playwright/test';
 import { expect, test } from './support/test';
 import { readFileSync } from 'node:fs';

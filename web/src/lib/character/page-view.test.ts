@@ -12,6 +12,7 @@ import {
   characterPageCopy,
   headFacts,
   pageSpec,
+  showScore,
   topUpgrade,
   upgradeTotal,
 } from './page-view';
@@ -44,7 +45,7 @@ function gain(slot: string, value: number | null): PaperdollSlot {
 }
 
 describe('headFacts', () => {
-  it('reads level and race, spec, the split to the planner, guild and the ruleset, never the realm', () => {
+  it('reads level and race, spec, the split, guild and the ruleset, never the realm', () => {
     const facts = headFacts(page, path, null);
     expect(facts.map((fact) => fact.text)).toEqual([
       'Level 60 Night Elf',
@@ -53,7 +54,7 @@ describe('headFacts', () => {
       '<Cx66 Olympus>',
       'Hardcore US',
     ]);
-    expect(facts.find((fact) => fact.key === 'split')?.href).toBe('/planner');
+    expect(facts.find((fact) => fact.key === 'split')?.href).toBeUndefined();
   });
 
   it('puts a stored or inferred playstyle after the spec as plain words (playstyles 4.6)', () => {
@@ -89,14 +90,14 @@ describe('bossOf', () => {
 describe('characterWaiting', () => {
   const own = {
     key: 'us/normal/felsnap',
-    level: 34,
-    build: { talents: { points: [23, 0, 0] } },
+    level: 60,
+    build: { talents: { points: [49, 0, 0] } },
   } as unknown as MeCharacter;
   const top = { name: 'Hood', source: 'Wailing Caverns', icon: 'inv_helmet_01', quality: 3 };
 
   it('reads unspent talent points, then the top upgrade, as plain facts', () => {
     expect(characterWaiting({ own, top, bisHref: '/bis' })).toEqual([
-      { key: 'talents', text: '2 talent points unspent', href: '/planner?character=us%2Fnormal%2Ffelsnap' },
+      { key: 'talents', text: '2 talent points unspent' },
       {
         key: 'upgrade',
         lead: 'Upgrade: ',
@@ -108,7 +109,7 @@ describe('characterWaiting', () => {
   });
 
   it('names only the upgrade when every point is spent, and nothing with neither', () => {
-    const spent = { ...own, build: { talents: { points: [25, 0, 0] } } } as unknown as MeCharacter;
+    const spent = { ...own, build: { talents: { points: [51, 0, 0] } } } as unknown as MeCharacter;
     expect(characterWaiting({ own: spent, top, bisHref: null })).toEqual([
       {
         key: 'upgrade',
@@ -119,6 +120,23 @@ describe('characterWaiting', () => {
       },
     ]);
     expect(characterWaiting({ own: spent, top: null, bisHref: null })).toEqual([]);
+  });
+});
+
+describe('below level 60: no score and no upgrades (raid first, ruling 6)', () => {
+  it('showScore is false below 60', () => {
+    expect(showScore(45)).toBe(false);
+    expect(showScore(59)).toBe(false);
+    expect(showScore(null)).toBe(false);
+    expect(showScore(60)).toBe(true);
+  });
+
+  it('a level 45 owner is offered no upgrade', () => {
+    const leveling = { key: 'us/normal/felsnap', level: 45, build: { talents: { points: [36, 0, 0] } } };
+    const top = { name: 'Hood', source: 'Wailing Caverns', icon: 'inv_helmet_01', quality: 3 };
+    expect(
+      characterWaiting({ own: leveling as unknown as MeCharacter, top, bisHref: '/bis' }).map((fact) => fact.key),
+    ).toEqual([]);
   });
 });
 

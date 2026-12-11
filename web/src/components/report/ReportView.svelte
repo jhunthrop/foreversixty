@@ -171,7 +171,6 @@
     type Placement,
   } from '../../lib/report/percentile';
   import activeBuild from '../../data/active-build.json';
-  import { loadTalents } from '../../lib/game/load';
   import { encounterSlug as slugFor } from '../../lib/rankings/api';
   import { phaseAt } from '../../lib/rankings/phases';
   import { inSource, scopeSource } from '../../lib/report/source';
@@ -201,10 +200,7 @@
   // is actually used. Only the types are imported statically; a type-only import is erased
   // at build and costs nothing.
   import type { CastCounts, ExactSplit, DeadSpan, ExactTotals, TargetScope } from '../../lib/report/exact';
-  import { resolveTreeSizes } from '../../lib/report/tree-sizes';
   import ReportSkeleton from './ReportSkeleton.svelte';
-  import { classSlugOf } from '../../lib/report/combatant-gear';
-  import { plannerLinkFor } from '../../lib/report/planner-link';
   import { simLinkFor } from '../../lib/report/sim-link';
 
   let { reportId, inlineMeta = null }: { reportId: string; inlineMeta?: ReportMeta | null } = $props();
@@ -913,41 +909,6 @@
       homeRealmOf((file?.units ?? []).filter((unit) => playerSet.has(unit.guid)).map((unit) => unit.name)),
     );
   });
-
-  /**
-   * Talents per tree, per class, fetched once per class the fight actually contains. The
-   * planner already publishes these files under /data/<build>/talents/<class>.json, so the
-   * report reuses them rather than shipping a second copy of the tree shapes.
-   */
-  // Replaced wholesale below, never keyed: SvelteMap's per-key tracking is machinery this
-  // does not need.
-  let treeSizes = $state(new Map<string, number[]>());
-
-  $effect(() => {
-    // Only classes this build has talent data for: a log from another client can carry
-    // classes Forever does not, and asking for their file is a 404 on every load.
-    const classes = [
-      ...new Set(
-        (summary?.roster ?? [])
-          .map((row) => row.class)
-          .filter((name): name is string => name !== undefined && classSlugOf(name) !== null),
-      ),
-    ];
-    // resolveTreeSizes (src/lib/report/tree-sizes.ts) only ever returns a class this build
-    // truly has no talent data for (a 404) or one it fetched successfully -- never a class
-    // that merely failed to load this time, so a network blip or a 5xx cannot pin that class
-    // to gear-only links forever: it stays out of `treeSizes` and this effect tries it again
-    // the next time it runs.
-    void resolveTreeSizes(classes, new Set(treeSizes.keys()), loadTalents, activeBuild.build).then(
-      (entries) => {
-        if (entries.length === 0) return;
-        treeSizes = new Map([...treeSizes, ...entries]);
-      },
-    );
-  });
-
-  const treeSizesFor = (className: string | undefined): number[] =>
-    className === undefined ? [] : (treeSizes.get(className) ?? []);
 
   /** Which Actor[] the current tab shows, scoped to `state.source` and then filtered. */
   /** The tab's rows under the source scope, before the filters: what the filter pickers list. */
@@ -1795,20 +1756,6 @@
   /** A night shows only the tabs that fold across pulls (section 6.3); the rest say pick a pull
    *  (Coach says so itself, in its own words). */
   const onePullTab = $derived(nightMode && !NIGHT_TABS.has(state.tab) && state.tab !== 'coach');
-  /** One player's worn set at the pull as a planner build, for Gear at the pull. */
-  function plannerHrefFor(guid: string | undefined): string | null {
-    const combatant = base?.combatants.find((row) => row.guid === guid);
-    if (combatant === undefined) return null;
-    const className = classOf.get(combatant.guid);
-    return (
-      plannerLinkFor({
-        dataBuild: activeBuild.build,
-        className,
-        treeSizes: treeSizesFor(className),
-        combatant,
-      })?.href ?? null
-    );
-  }
   /** The tabs the sibling lane draws: their main content in the main column, This pull in the rail. */
   let spellIcon = $state<SpellIconOf>(NO_SPELL_ICONS);
   $effect(() => {
@@ -2321,7 +2268,6 @@
             durationMs={scoped.duration_ms}
             {spellIcon}
             dataBuild={activeBuild.build}
-            plannerHref={plannerHrefFor(sourcePlayer)}
           />
         {:else if ACTOR_TABS.has(state.tab)}
           <ActorTable
@@ -2520,10 +2466,7 @@
             onPatch={patch}
             durationMs={summary?.duration_ms ?? scoped.duration_ms}
             pulls={scoped.pulls ?? []}
-            combatants={scoped.combatants}
             {classOf}
-            dataBuild={activeBuild.build}
-            {treeSizesFor}
             onWindow={setWindow}
             {spellIcon}
           />

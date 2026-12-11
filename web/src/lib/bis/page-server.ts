@@ -73,8 +73,10 @@ export function withStyleSlices(
 
 function buildFor(spec: string, classSlug: string, style?: string): BisServerPage | null {
   const build = activeBuild.build;
-  const file = loadBisFile(spec, build, style);
-  if (file === null) return null;
+  const loaded = loadBisFile(spec, build, style);
+  if (loaded === null) return null;
+  // Raid first (ruling 4): the page is level 60 only; an older file's leveling bands stay off it.
+  const file = { ...loaded, bands: loaded.bands.filter((band) => band.band >= MAX_BAND) };
   const talentFile = loadTalentFile(build, classSlug);
   if (talentFile === undefined) {
     throw new Error(

@@ -11,7 +11,6 @@ export type HeroState = 'spec' | 'message' | 'loading';
 
 export interface HeroLinks {
   bis: string;
-  guide: string;
 }
 
 const HERO_CREST_PX = 72;
@@ -119,7 +118,6 @@ export function fillHero(root: ParentNode, view: HeroView, links: HeroLinks): vo
   paintStanding(root, view);
   paintNeighbours(root, view.neighbours);
   each<HTMLAnchorElement>(root, 'bis', (link) => link.setAttribute('href', links.bis));
-  each<HTMLAnchorElement>(root, 'guide', (link) => link.setAttribute('href', links.guide));
   setHeroState(root, 'spec');
 }
 

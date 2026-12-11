@@ -13,7 +13,7 @@ import { addonCopy } from '../lib/addon/copy';
   <main id="main" tabindex="-1" class="flex w-full flex-col" data-testid="setup-page">
     <!-- `client:after-paint`, not `client:load` (src/directives/after-paint.ts): the island's module
          chain stays behind the server-drawn first paint, which Lighthouse would otherwise charge to
-         LCP (as on /planner, /guild and /rankings). The pre-paint hints keep the plate right until then. -->
+         LCP (as on /guild and /rankings). The pre-paint hints keep the plate right until then. -->
     <SetupPage client:after-paint />
   </main>
 </Base>

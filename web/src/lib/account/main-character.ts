@@ -42,7 +42,7 @@ export function mainCharacter(characters: readonly MeCharacter[], mainKey?: stri
 /** The current-character pointer for the hub's own arrival write (spec §3.1: "sets the
  *  current-character pointer to it"). Always an `'armory'`-kind pointer, the same kind
  *  every other stored-character load writes (`sources.ts`'s `fromStoredCharacter`) --
- *  `/sim`, `/planner` and the character page all restore one by key. */
+ *  `/sim` and the character page both restore one by key. */
 export function pointerForCharacter(character: MeCharacter): CurrentCharacter {
   const classSlug = character.class?.toLowerCase() ?? '';
   // The class as the game names it ("Survival Hunter"), whatever case the API sent.

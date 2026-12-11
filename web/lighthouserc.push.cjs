@@ -21,8 +21,8 @@
 //   '
 //
 // Dropped from the push list because another kept URL already carries their identical
-// assertMatrix entry: guides/warrior/fury.html and bis.html (guides.html's default-pattern
-// entry), setup.html and logs.html (planner.html's entry), and the five other
+// assertMatrix entry: tiers.html and the changelog (bis.html's default-pattern
+// entry), setup.html (logs.html's entry), and the four other
 // sim/*.html pages (sim.html's entry). Nothing here drops a budget -- every one of the 7
 // rules is still asserted on every push; the other 9 URLs only add page-specific coverage of
 // a rule already being checked, which is what makes them fit for nightly instead.
@@ -49,15 +49,15 @@ const base = require('./lighthouserc.json');
 const PUSH_GROUPS = [
   [
     'http://localhost/index.html', // index pattern
-    'http://localhost/guides.html', // default (catch-all) pattern
+    'http://localhost/bis.html', // default (catch-all) pattern
     'http://localhost/bis/hunter/marksmanship.html', // bis/<class>/<spec> pattern
   ],
   [
-    'http://localhost/planner.html', // planner|logs|setup pattern
+    'http://localhost/logs.html', // logs|setup pattern
     'http://localhost/reports/fixture2abcd.html', // reports/* pattern
   ],
   [
-    'http://localhost/sim.html', // sim(/specs|/gear|/talents|/drops|/weights)? pattern
+    'http://localhost/sim.html', // sim(/specs|/gear|/drops|/weights)? pattern
     'http://localhost/sim/simfixtureab.html', // sim/<12-char fixture slug> pattern
   ],
 ];

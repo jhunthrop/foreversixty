@@ -1,8 +1,6 @@
 // web/tests/e2e/logs-widths.spec.ts
-// The /logs band breaks out full-bleed the same way PlannerHeaderBand.svelte does
-// (`width: 100vw; margin-left: calc(50% - 50vw)`), which planner-widths.spec.ts's own history
-// shows is exactly the kind of breakout that can push a page wider than its own viewport at a
-// laptop width. Asserts the one invariant that matters: /logs never scrolls sideways, at every
+// The /logs band breaks out full-bleed (`width: 100vw; margin-left: calc(50% - 50vw)`), exactly
+// the kind of breakout that can push a page wider than its own viewport at a laptop width. Asserts the one invariant that matters: /logs never scrolls sideways, at every
 // width this pass was asked to check, signed out and signed in.
 import { apiUnreachable, expect, test } from './support/test';
 import { meAddonFixture } from '../../src/fixtures/me-addon';

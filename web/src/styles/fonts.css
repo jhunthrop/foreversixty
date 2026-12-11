@@ -1,10 +1,6 @@
 /* web/src/styles/fonts.css */
-/* The self-hosted faces, in one place because two pages load them by two different
-   routes: src/layouts/Base.astro for every page of the static site, and
-   src/planner-island.ts for the standalone bundle the Go API links from its server-rendered
-   /b/{id}. That page links planner-island.css and nothing else, so without this the header,
-   footer and planner it renders fall back to the system faces on the very domain every share
-   link points at.
+/* The self-hosted faces, in one place: src/layouts/Base.astro loads them for every page of the
+   static site, and the standalone island bundles carry the same set.
 
    Round 5 (design/specs/2026-11-09-directions.md section 4): Open Sans 400/600/700 for body,
    labels and figures (Blizzard's Forever page exactly), Archivo 600 for the navigation bar

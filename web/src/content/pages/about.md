@@ -8,7 +8,7 @@ sources:
     kind: site
 ---
 
-Forever Sixty is best in slot gear, talent builds, a simulator, rankings and logs for World of Warcraft: Forever. It is built and run by Commish LLC, an Arkansas company founded by players, and written and checked by players.
+Forever Sixty is level 60 raid best in slot gear, the sim, logs and guild raid tools for World of Warcraft: Forever. It is built and run by Commish LLC, an Arkansas company founded by players, and written and checked by players.
 
 Every page says when it was last updated, under its title. Numbers come from the game client and our own sims.
 

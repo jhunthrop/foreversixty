@@ -67,11 +67,11 @@ describe("the race label (the race is the raid build's, not simmed)", () => {
 });
 
 describe('readColumns', () => {
-  it('gives each role three labelled columns, linking the leveling bands', () => {
+  it('gives each role three labelled columns, with no leveling bands to link (raid first)', () => {
     for (const role of ['dps', 'tank', 'healer'] as const) {
       const columns = readColumns({ ...CTX, role, healSeconds: 300, bossSwingSeconds: 2 });
       expect(columns).toHaveLength(3);
-      expect(columns.flatMap((c) => c.body).some((s) => s.href === '/bis')).toBe(true);
+      expect(columns.flatMap((c) => c.body).some((s) => s.href === '/bis')).toBe(false);
     }
     expect(readColumns({ ...CTX, role: 'dps' }).map((c) => c.label)).toEqual([
       'What the number is',

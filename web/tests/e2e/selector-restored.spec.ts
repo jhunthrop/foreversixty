@@ -51,7 +51,7 @@ async function storedPointer(page: Page): Promise<string | null> {
 }
 
 test.describe('the retired Jump to bar', () => {
-  for (const path of ['/sim', '/sim/gear', '/planner', '/character/us/hardcore/elyra-duskvale']) {
+  for (const path of ['/sim', '/sim/gear', '/character/us/hardcore/elyra-duskvale']) {
     test(`${path} carries no Jump to bar, even with a stored character`, async ({ page }) => {
       await signInWith(page, [MAIN, ALT]);
       await storePointer(page, armoryPointer(ALT));
@@ -150,7 +150,7 @@ test.describe('the selector’s restored line and Forget', () => {
       },
       { earlierVisit: true },
     );
-    await page.goto('/guides');
+    await page.goto('/bis');
     await expect(page.getByTestId('selector-name')).toHaveText('Obnoxious Yell');
     await openSelector(page);
     await expect(restoredLine(page)).toContainText('Restored your last character');

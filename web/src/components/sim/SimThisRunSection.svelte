@@ -2,21 +2,15 @@
 <!-- This run (sim spec 2026-11-06 §4.5, §4.9; spec 2026-11-04-sim-results 3.12), its own chunk:
      the fight, the target and the engine as Facts, then On you, On the target and Consumables as
      IconLists (each count is the entries listed; the buffs with no effect on this spec dimmed and
-     last), then the three small actions: Copy for the game, Copy JSON and Download JSON. It loads
-     what only it reads: the buff table, the spec's weights and the talent layout Copy for the game
-     needs. DetailsCard stays for bulk and weights results (SavedKind). -->
+     last), then the two small actions: Copy JSON and Download JSON. It loads what only it reads:
+     the buff table and the spec's weights. DetailsCard stays for bulk and weights results
+     (SavedKind). -->
 <script lang="ts">
   import { iconUrl } from '../../lib/ui/assets';
-  import { onDestroy } from 'svelte';
   import activeBuild from '../../data/active-build.json';
-  import { addonCopy } from '../../lib/addon/copy';
-  import { copyForGameLabel, createCopyForGame, type CopyForGameState } from '../../lib/addon/copy-for-game';
-  import { loadItems, loadTalents, loadWeights } from '../../lib/game/load';
-  import { indexTalents, type TalentIndex } from '../../lib/game/rules';
-  import type { Item } from '../../lib/game/types';
+  import { loadWeights } from '../../lib/game/load';
   import { damageSchools, type SpecWeights } from '../../lib/sim/buff-effect';
   import { loadBuffNames } from '../../lib/sim/buff-names';
-  import { gameCodeForSimResult } from '../../lib/sim/game-code';
   import { settingsCopy as copy } from '../../lib/sim/settings-copy';
   import {
     settingsChipGroups,
@@ -36,15 +30,12 @@
 
   const ENGINE_SHA_LENGTH = 7;
   const build = activeBuild.build;
-  const classSlug = $derived(result.request.character.class);
 
   let buffs = $state<SettingsBuffs>({});
   let weights = $state<SpecWeights>({});
-  let items = $state<ReadonlyMap<number, Item>>(new Map());
-  let talentIndex = $state<TalentIndex | null>(null);
 
   // One load each, for the one result this section shows. A failed file leaves it standing: the
-  // lists fall back to legible names and Copy for the game stays disabled.
+  // lists fall back to legible names.
   void (async () => {
     try {
       buffs = (await loadBuffNames(build)).entries;
@@ -58,15 +49,6 @@
       weights = rows.find((row) => row.spec === result.request.spec)?.weights ?? {};
     } catch (error) {
       console.error('sim this run: the stat weights did not load', error);
-    }
-  })();
-  void (async () => {
-    try {
-      const [file, talents] = await Promise.all([loadItems(build, classSlug), loadTalents(build, classSlug)]);
-      items = new Map(file.items.map((item) => [item.id, item]));
-      talentIndex = indexTalents(talents);
-    } catch (error) {
-      console.error('sim this run: the character files did not load', error);
     }
   })();
 
@@ -93,7 +75,6 @@
     dim,
   });
 
-  const gameCode = $derived(gameCodeForSimResult(result, build, talentIndex, items));
   const fileName = $derived(copy.fileName(simId !== '' ? simId : (result.sim_id ?? 'result')));
   const resultJson = (): string => JSON.stringify(result, null, 2);
 
@@ -105,11 +86,6 @@
     anchor.click();
     URL.revokeObjectURL(url);
   }
-
-  let gameState = $state<CopyForGameState>('idle');
-  const gameCopier = createCopyForGame((next) => (gameState = next));
-
-  onDestroy(() => gameCopier.dispose());
 </script>
 
 <Section panel title={copy.title} testid="sim-settings-card">
@@ -125,18 +101,7 @@
     />
   {/each}
   <div class="flex flex-wrap gap-2 pt-5">
-    <Button
-      size="sm"
-      disabled={gameCode === ''}
-      onclick={() => void gameCopier.copy(gameCode)}
-      testid="sim-saved-copy-for-game">{copyForGameLabel(gameState)}</Button
-    >
     <CopyButton text={resultJson} label={copy.copyJson} testid="sim-copy-json" />
     <Button size="sm" onclick={downloadJson} testid="sim-download-json">{copy.downloadJson}</Button>
   </div>
-  {#if gameState === 'failed'}
-    <p class="text-muted pt-2 text-[13px]" role="status" data-testid="sim-saved-copy-for-game-failed">
-      {addonCopy.copyFailed} <code class="text-text break-all select-all">{gameCode}</code>
-    </p>
-  {/if}
 </Section>

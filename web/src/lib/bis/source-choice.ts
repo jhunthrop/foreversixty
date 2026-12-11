@@ -6,7 +6,6 @@
 // (`filtered_set_dps`), otherwise the unfiltered figure, labelled as the unfiltered one.
 import { oneDecimal } from '../format/number';
 import type { BisBandModel } from './page-model';
-import { MAX_BAND } from './page-state';
 import { SOURCE_FILTER_KINDS } from './source-filter';
 import type { SourceChoice } from './doll-view';
 import { PRE_RAID_SET_KEY, isPreRaidView } from './pre-raid';
@@ -34,22 +33,15 @@ export function sourceKindLabel(kind: SourceFilterKind): string {
   }
 }
 
-/** The state's kinds as the filter resolves them. Only the leveling default (below 60, every
- *  kind but Reputation) keeps standings up to Friendly, the set the ranker measures as
- *  `leveling_default`; any other selection without Reputation turns it off entirely, so
- *  "Dungeon only" is dungeon drops only at every band. */
-export function sourceChoiceFor(on: readonly SourceFilterKind[], band: number): SourceChoice {
-  return isLevelingDefault(on, band) ? { on, repCap: 'friendly' } : { on };
-}
-
-function isLevelingDefault(on: readonly SourceFilterKind[], band: number): boolean {
-  return band < MAX_BAND && on.length === SOURCE_FILTER_KINDS.length - 1 && !on.includes('rep');
+/** The state's kinds as the filter resolves them: a selection without Reputation turns it off
+ *  entirely, so "Dungeon only" is dungeon drops only. */
+export function sourceChoiceFor(on: readonly SourceFilterKind[]): SourceChoice {
+  return { on };
 }
 
 /** The closed field's text: `All sources`, `Dungeon only`, `7 of 8 sources`. */
 export function sourcesFieldLabel(on: readonly SourceFilterKind[], band: number): string {
   if (on.length === SOURCE_FILTER_KINDS.length) return 'All sources';
-  if (isLevelingDefault(on, band)) return 'No rep above Friendly';
   if (isPreRaidView(band, on)) return 'Pre-raid';
   if (on.length === 1) return `${sourceKindLabel(on[0]!)} only`;
   if (on.length === 0) return 'No sources';
@@ -63,17 +55,9 @@ export function sourcesButtonLabel(on: readonly SourceFilterKind[]): string {
 
 /** The words inside "Re-picked (…)". */
 export function choiceWords(on: readonly SourceFilterKind[], band: number): string {
-  if (isLevelingDefault(on, band)) return 'no reputation above Friendly';
   if (isPreRaidView(band, on)) return 'pre-raid';
   if (on.length === 1) return `${sourceKindLabel(on[0]!).toLowerCase()} only`;
   return 'your sources';
-}
-
-/** The default rule, stated once under the summary when it applies (§5.11 leveling defaults).
- *  Crafts are not gated by skill (no rule for a leveler's likely skill is decided yet). */
-export function defaultRuleLine(on: readonly SourceFilterKind[], band: number): string | undefined {
-  if (!isLevelingDefault(on, band)) return undefined;
-  return 'Reputation above Friendly is off below level 60, so those slots are re-picked without it. Turn it on in Sources to include it.';
 }
 
 export interface SetFigure {
@@ -88,7 +72,6 @@ export interface SetFigure {
 function filteredKey(on: readonly SourceFilterKind[], band: number): BisFilteredSetKey | undefined {
   if (on.length === SOURCE_FILTER_KINDS.length) return 'all';
   if (isPreRaidView(band, on)) return PRE_RAID_SET_KEY;
-  if (isLevelingDefault(on, band)) return 'leveling_default';
   if (on.length === 1 && on[0] === 'dungeon') return 'dungeon';
   return undefined;
 }

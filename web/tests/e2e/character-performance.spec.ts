@@ -10,7 +10,7 @@ test('/setup says "type /fs copy, press Ctrl+C" (L8.5 ruling 5)', async ({ page 
   await page.goto('/setup');
   await expect(
     page.getByText(
-      'In game, type /fs copy, press Ctrl+C, then paste it into the planner’s Import from addon box.',
+      'In game, type /fs copy, press Ctrl+C, then paste it into the sim.',
     ),
   ).toHaveCount(1);
   await expect(page.getByText('/fs export')).toHaveCount(0);

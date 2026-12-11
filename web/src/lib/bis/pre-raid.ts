@@ -4,8 +4,7 @@
 // (high-rank PvP gear is not pre-raid), the same kinds the ranker measures as `filtered_set_dps`
 // `pre_raid` (sim/cmd/raid-bis/filtered_sets.go). It needs no code change when raids open: it
 // shows on any level 60 band with a pick had only from a raid or PvP (those slots re-pick from
-// their `by_kind` entries), and its own page, /bis/<class>/<spec>/60/pre-raid, is canonical to /60
-// for as long as the plain list has no such pick.
+// their `by_kind` entries), and its own page is /bis/<class>/<spec>/pre-raid, its own canonical.
 import { MAX_BAND } from './band-levels';
 import { SOURCE_FILTER_KINDS, pickKinds, type FilterableSlot } from './source-filter';
 import type { SourceFilterKind } from './types';
@@ -18,7 +17,7 @@ export const PRE_RAID_KINDS: readonly SourceFilterKind[] = SOURCE_FILTER_KINDS.f
   (kind) => !PRE_RAID_OFF.includes(kind),
 );
 
-/** The path segment after /60: /bis/warrior/fury/60/pre-raid. */
+/** The path segment after the spec: /bis/warrior/fury/pre-raid. */
 export const PRE_RAID_SLUG = 'pre-raid';
 
 /** The toggle's words: a link on the summary line, where a lower band shows its next band. */

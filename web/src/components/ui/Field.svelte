@@ -43,7 +43,7 @@
     rows?: number;
     /** One muted line under the field. */
     hint?: string;
-    /** The label for assistive tech only: a field whose row already names it ("From a build"). */
+    /** The label for assistive tech only: a field whose row already names it. */
     labelHidden?: boolean;
     /** Marked invalid without its own error line (a form that says why once, under its button). */
     invalid?: boolean;

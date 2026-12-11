@@ -150,14 +150,5 @@ for (const width of [1024, 1440, 2000, 390] as const) {
       }
       await shot(page, 'home-search', width);
     });
-
-    test(`planner ${width}`, async ({ page }) => {
-      test.skip(width === 1024, 'the planner captures are 1440, 2000 and 390');
-      await page.goto('/planner');
-      await page.locator('select[data-testid="control-race"]').waitFor({ state: 'attached' });
-      if (phone) await page.getByTestId('planner-bar').locator('[data-control-bar-toggle]').click();
-      else await open(page, 'control-race', phone);
-      await shot(page, 'planner', width);
-    });
   });
 }

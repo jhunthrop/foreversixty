@@ -1,6 +1,6 @@
 // web/src/lib/character-selector/paste.ts
-// "Paste an export" inside the selector (spec 3.F): the same decoder the planner and /addon
-// paste box use, then the pointer it earns. An export that names a character already on the
+// "Paste an export" inside the selector (spec 3.F): the same decoder the /addon
+// paste box uses, then the pointer it earns. An export that names a character already on the
 // account becomes that account character ('armory', by key); anything else stays a pasted
 // export ('code'). Loaded on demand: the decoder is not on the page-load path of every page.
 import { fetchMeOnce, type MeCharacter } from '../account/api';
@@ -51,7 +51,7 @@ export function resolvePastedExport(
 }
 
 /**
- * A player pasting an export into a box on a page (the planner's Import, /addon, /setup) is
+ * A player pasting an export into a box on a page (/addon, /setup) is
  * choosing it: an export that names a character becomes the current one (the account's own
  * when it holds one by that name, else a pasted export). One that names nobody is read and
  * changes nothing -- a class word is never made the pointer. Never throws.

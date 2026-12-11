@@ -1,6 +1,6 @@
 // web/src/lib/bis/copy.ts
 // Every string the /bis pages show, in one module (the site's own pattern -- see
-// lib/planner/copy.ts and lib/sim/copy.ts). `craftedSourceLabel`/`pvpSourceLabel` (and
+// lib/sim/copy.ts). `craftedSourceLabel`/`pvpSourceLabel` (and
 // `pvpRankTitle`, re-exported below for existing importers) live in
 // `lib/items/source-labels.ts`, not here, and are only re-attached to this object -- see
 // that file's own header for why (the item tooltip needs those two functions but must
@@ -14,7 +14,6 @@ import {
   worldDropLevelsLabel,
 } from '../items/source-labels';
 import { utcDayMonth } from '../dates';
-import { bandRangeLabel } from '../planner/band-title';
 import type { RateUnit } from './types';
 import { upperFirst } from '../text';
 
@@ -65,8 +64,6 @@ export const bisCopy = {
   noDataYet: 'No leveling BiS list yet for this spec.',
   noDataYetBody:
     'The simulator has not ranked this spec’s gear across the level ranges yet. Check back once the nightly ranking run covers it.',
-  /** The spec page's Leveling section head (lib/bis/leveling-fold.ts): "Leveling 30 to 59". */
-  levelingTitle: (fromLevel: number, toLevel: number): string => `Leveling ${fromLevel} to ${toLevel}`,
   backToIndex: 'Back to BiS',
   classGuideLink: 'See leveling BiS gear for this class',
   levelLabel: (band: number): string => `Level ${band}`,
@@ -371,7 +368,7 @@ export const bisCopy = {
    *  design system's own explicit rule, never `"60 to 60"` (spec §4.A). Every band in this
    *  contract is a ten-level bracket (`bands` are `[20, 30, 40, 50, 60]`, one entry per
    *  lower bound) except the last, which has no bracket to show. */
-  bandRangeLabel,
+  bandRangeLabel: (band: number): string => (band === 60 ? '60' : `${band} to ${band + 9}`),
   /** The header's one summary sentence (spec §4.A) -- `bandHigh` is `undefined` only for
    *  the plain-60 band, which drops the whole "from X to Y" clause rather than say "at 60
    *  to 60" or invent a range the contract does not have. */
@@ -390,7 +387,6 @@ export const bisCopy = {
   simmedLine: (generatedAtDate: string): string => `Simmed ${utcDayMonth(generatedAtDate)}`,
   openInSimulator: 'Open in simulator',
   viewRankingSim: 'View ranking sim',
-  talentsInPlanner: 'Talents in planner',
   /** The Stat weights card's title; its band label is the head's meta (site alignment §5.3). */
   statWeightsTitle: 'Stat weights',
   /** The Play it card's title; its band label is the head's meta. */
@@ -481,8 +477,6 @@ export const bisCopy = {
   togetherDpsValue: (delta: number): string => `+${oneDecimal(delta)} DPS`,
   equippedLabel: 'Equipped',
   equippedValue: (n: number, total: number): string => `${n} / ${total}`,
-  /** The addon's inbox carries builds, not lists, so the spec page's card offers the planner. */
-  openInPlanner: 'Open in the planner',
   /** The list row's own "You" column (spec §4.D/§7 `GearRow`'s `you` slot) -- unused today
    *  (the column itself is omitted entirely while the worn-gear gap is open, §9), kept here
    *  so the component that renders it needs no second copy module once a future lane

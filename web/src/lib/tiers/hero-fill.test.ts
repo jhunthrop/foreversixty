@@ -37,7 +37,7 @@ function hero(): HTMLElement {
           <span data-hero-field="nb-name"></span><span data-hero-field="nb-value"></span><span data-hero-field="nb-delta"></span></li>
         <li data-hero-nb="below"><span data-hero-field="nb-name"></span></li>
       </ol>
-      <a data-hero-field="bis" href="/bis"></a><a data-hero-field="guide" href="/guides"></a>
+      <a data-hero-field="bis" href="/bis"></a>
     </div>
     <a data-hero-state="loading" data-hero-field="bis" href="/bis"><span data-hero-field="phone"></span></a>`;
   return root;
@@ -49,7 +49,7 @@ const field = (root: HTMLElement, name: string) =>
 describe('fillHero', () => {
   it('paints the card and the phone line from the view', () => {
     const root = hero();
-    fillHero(root, VIEW, { bis: '/bis/warrior/fury/60', guide: '/guides/warrior/fury' });
+    fillHero(root, VIEW, { bis: '/bis/warrior/fury' });
     expect(field(root, 'name').textContent).toBe('Fury Warrior');
     expect(field(root, 'name').style.color).toBe('var(--color-class-warrior)');
     expect(field(root, 'plate').dataset.tier).toBe('A');
@@ -70,7 +70,7 @@ describe('fillHero', () => {
     expect(root.querySelector<HTMLElement>('[data-hero-faction="horde"]')!.hidden).toBe(false);
     expect(root.querySelector<HTMLElement>('[data-hero-faction="alliance"]')!.hidden).toBe(true);
     const links = [...root.querySelectorAll('[data-hero-field="bis"]')].map((a) => a.getAttribute('href'));
-    expect(links).toEqual(['/bis/warrior/fury/60', '/bis/warrior/fury/60']);
+    expect(links).toEqual(['/bis/warrior/fury', '/bis/warrior/fury']);
     for (const node of root.querySelectorAll<HTMLElement>('[data-hero-state]')) {
       expect(node.dataset.heroState).toBe('spec');
     }

@@ -5,7 +5,7 @@
 // reintroduce a sideways scroll or a 20px button.
 //
 // 360x800, not the Pixel 7's own 412px: 360 is the narrowest phone design/DESIGN-SYSTEM.md
-// covers, and it is the width layout.spec.ts, gear.spec.ts, planner-phone.spec.ts and
+// covers, and it is the width layout.spec.ts, gear.spec.ts and
 // report-brush.spec.ts all measure at. The project skip keeps the run to one device rather
 // than one per project, the same pairing report-brush.spec.ts uses.
 import { apiUnreachable, expect, test } from './support/test';
@@ -167,7 +167,7 @@ test('every interactive control clears 44px', async ({ page }) => {
       expect(Math.max(box.height, box.width), where).toBeGreaterThanOrEqual(44);
       // Height as well as the larger dimension, for the island this page is here to audit:
       // a 200x20 control clears the line above and is still unusable with a thumb, and
-      // height is the dimension layout.spec.ts, planner-phone.spec.ts and
+      // height is the dimension layout.spec.ts and
       // report-brush.spec.ts each pin. Scoped to #report because the shared header and
       // footer are every page's, not this one's -- layout.spec.ts measures those.
       const inIsland = await target.evaluate((element) => element.closest('#report') !== null);

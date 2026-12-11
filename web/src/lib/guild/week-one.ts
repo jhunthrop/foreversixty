@@ -4,7 +4,6 @@
 // profession, and the viewer's one next step. Pure, so every branch is pinned without a page;
 // GuildWeekOneCard.svelte draws it under the first raids' countdown.
 import phases from '../../data/phases.json';
-import { levelingGuideHref, levelingSpecKey } from '../leveling/leveling-plan';
 import { specRow } from '../sim/spec-label';
 import { SPECS } from '../sim/specs';
 import type { GuildRosterEntry, NextRaidView } from './api';
@@ -246,32 +245,28 @@ function officerStep(input: WeekOneInput): WeekOneStep {
   };
 }
 
-/** The raider's own character: how far to 60 and how to get there, or at 60 what to check. */
+/** The raider's own character: how far to 60 and its spec's raid list, or at 60 what to check. */
 function characterStep(character: WeekOneCharacter, level: number, input: WeekOneInput): WeekOneStep {
   const specKey = characterSpecKey(character.class, character.spec);
+  const slug = SPECS.find((entry) => entry.spec === specKey)?.spec_slug;
+  const bisHref = slug === undefined ? '/bis' : `/bis/${character.class}/${slug}`;
   if (level >= RAID_LEVEL) {
-    const slug = SPECS.find((entry) => entry.spec === specKey)?.spec_slug;
     const before = raidsAreOpen(input.now) ? 'the first raid' : raidsOpenDay();
     return {
       name: character.name,
       text: ` is level ${RAID_LEVEL}. Check your gear before ${before}.`,
-      action: {
-        kind: 'link',
-        href: slug === undefined ? '/bis' : `/bis/${character.class}/${slug}`,
-        label: 'Open your best in slot',
-      },
+      action: { kind: 'link', href: bisHref, label: 'Open your best in slot' },
       invite: false,
     };
   }
-  // At zero logs a character has no spec yet: the class guide's own leveling spec stands in.
-  const levelingKey = specKey ?? levelingSpecKey({ class: character.class }) ?? '';
+  const specName = specKey === null ? undefined : specRow(specKey)?.name;
   return {
     name: character.name,
     text: ` is level ${level}, ${RAID_LEVEL - level} levels to ${RAID_LEVEL}.`,
     action: {
       kind: 'link',
-      href: levelingGuideHref(levelingKey) ?? '/guides',
-      label: `Level as ${specRow(levelingKey)?.name ?? character.class}`,
+      href: bisHref,
+      label: specName === undefined ? 'Open your best in slot' : `Level as ${specName}`,
     },
     invite: false,
   };

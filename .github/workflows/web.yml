@@ -139,10 +139,6 @@ jobs:
       # tokens.css and both apps' token files against design/tokens/tokens.json (node:test).
       - name: the generated design tokens
         run: node --test ../design/tokens/tokens.test.mjs
-      # LAUNCH MODE (docs/runbooks/landing.md, "Launch mode"): the guide prose test alone.
-      - name: the guide prose test (launch mode)
-        if: vars.LAUNCH_MODE == 'true'
-        run: npm test -- src/content/guides/_prose.test.ts
       # The fixture build: this is the dist/ that both `e2e` and `lhci` need. Previously
       # Playwright's own webServer (`playwright.config.ts`) rebuilt this implicitly, on the
       # fixture, right before the e2e suite ran, and lhci then audited whatever that left

@@ -1,6 +1,6 @@
 // web/src/lib/home/about-load.ts
 // Build-time facts for home's server-rendered words (lib/home/about.ts): the active client build and
-// when the pipeline last read it (its manifest), which specs have a BiS file, the bands they cover
+// when the pipeline last read it (its manifest), which specs have a BiS file
 // and when they were ranked, the first tier's opening, and the busiest ranked encounters (the
 // rankings snapshot). Node only; index.astro calls it.
 import { existsSync, readFileSync } from 'node:fs';
@@ -39,15 +39,12 @@ export function loadAboutFacts(
     const file = loadBisFile(spec.spec, build);
     return file === null ? [] : [{ spec: spec.spec, file }];
   });
-  const bandNumbers = files.flatMap(({ file }) => file.bands.map((band) => band.band));
   const ranked = files.map(({ file }) => file.generated_at).sort();
   return {
     build,
     readAt: readAt(build),
     bisRankedAt: ranked.at(-1) ?? null,
     bisSpecs: new Set(files.map(({ spec }) => spec)),
-    bands:
-      bandNumbers.length === 0 ? null : { first: Math.min(...bandNumbers), last: Math.max(...bandNumbers) },
     raids: raidsFacts(now),
     ranked: snapshot.encounters.map(({ name, slug, size }) => ({ name, slug, size })),
   };

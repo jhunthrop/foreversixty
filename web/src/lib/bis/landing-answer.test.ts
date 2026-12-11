@@ -79,14 +79,13 @@ function character(overrides: Partial<MeCharacter> = {}): MeCharacter {
 }
 
 describe('characterBand', () => {
-  it('rounds a level down into its band and clamps the top', () => {
-    expect(characterBand(47)).toBe(40);
-    expect(characterBand(20)).toBe(20);
+  it('is the level 60 band at the cap (raid first)', () => {
     expect(characterBand(60)).toBe(60);
   });
 
-  it('is undefined for a level under 20 or an unknown level', () => {
-    expect(characterBand(12)).toBeUndefined();
+  it('is undefined for a level under 60 or an unknown level', () => {
+    expect(characterBand(59)).toBeUndefined();
+    expect(characterBand(20)).toBeUndefined();
     expect(characterBand(undefined)).toBeUndefined();
   });
 });
@@ -167,28 +166,24 @@ describe('countAnswer', () => {
 });
 
 describe('landingAction', () => {
-  it('opens the character’s own spec at its own band and faction', () => {
-    expect(landingAction(character({ faction: 'horde' }), CONFIG)).toEqual({
-      label: 'Fury gear for 40 to 49',
-      href: '/bis/warrior/fury?faction=horde#levels-40-49',
+  it('opens the character’s own spec page at its faction', () => {
+    expect(landingAction(character({ level: 60, faction: 'horde' }), CONFIG)).toEqual({
+      label: 'Fury gear for 60',
+      href: '/bis/warrior/fury?faction=horde',
     });
   });
 
-  it('names the top band plainly', () => {
-    expect(landingAction(character({ level: 60 }), CONFIG).label).toBe('Fury gear for 60');
-  });
-
-  it('under 20 opens the first band', () => {
+  it('opens the level 60 list for a character still leveling', () => {
     expect(landingAction(character({ level: 12 }), CONFIG)).toEqual({
-      label: 'Fury gear for 20 to 29',
-      href: '/bis/warrior/fury#levels-20-29',
+      label: 'Fury gear for 60',
+      href: '/bis/warrior/fury',
     });
   });
 
-  it('a character with no spec yet opens the class’s leveling spec', () => {
+  it('a character with no spec yet opens the class’s default spec', () => {
     expect(landingAction(character({ spec: undefined }), CONFIG)).toEqual({
-      label: 'Arms gear for 40 to 49',
-      href: '/bis/warrior/arms#levels-40-49',
+      label: 'Arms gear for 60',
+      href: '/bis/warrior/arms',
     });
   });
 
@@ -233,9 +228,9 @@ describe('loadBisAnswer', () => {
 });
 
 describe('bisAnswerSpec', () => {
-  it('starts at level 20, reads gear and carries the page’s sentences', () => {
+  it('starts at level 60, reads gear and carries the page’s sentences', () => {
     const spec = bisAnswerSpec({ build: 'b1', specKeyOf: () => undefined });
-    expect(spec.levelFloor).toBe(20);
+    expect(spec.levelFloor).toBe(60);
     expect(spec.needsGear).toBe(true);
     expect(spec.strings.belowLevelFloor).toBe('Best in slot starts at 20.');
     expect(spec.strings.noGear?.link).toEqual({ label: ctaCopy.getAddonAndCompanion, href: '/setup' });

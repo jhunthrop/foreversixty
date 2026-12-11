@@ -14,7 +14,7 @@ describe('the best-in-slot set rail', () => {
     expect(rail.some((klass) => klass.slug === 'warrior')).toBe(true);
   });
 
-  it("gives each spec its set's DPS, its strongest stats best first, its guide and its level 60 BiS page", () => {
+  it("gives each spec its set's DPS, its strongest stats best first and its level 60 BiS page, no guide", () => {
     const specs = rail.flatMap((klass) => klass.specs);
     expect(specs.some((spec) => spec.dps !== null)).toBe(true);
     for (const spec of specs) {
@@ -22,7 +22,7 @@ describe('the best-in-slot set rail', () => {
       expect(spec.stats.length).toBeLessThanOrEqual(3);
       const factors = spec.stats.map((stat) => Number(stat.factor));
       expect(factors).toEqual([...factors].sort((a, b) => b - a));
-      expect(spec.guideHref).toMatch(/^\/guides\/[a-z]+\/[a-z-]+$/);
+      expect(spec).not.toHaveProperty('guideHref');
       expect(spec.bisHref).toMatch(/^\/bis\/[a-z]+\/[a-z-]+/);
       expect(spec.stats.every((stat) => !stat.label.endsWith(' rating'))).toBe(true);
     }

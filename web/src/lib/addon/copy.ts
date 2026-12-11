@@ -1,9 +1,7 @@
-import { ctaCopy } from './cta-copy';
 import { INSTALL_ADDON_LINK } from './install-link';
-import { copiedThen } from '../ui/copy';
 // web/src/lib/addon/copy.ts
-// Every string this lane adds to the site: the FSB1 decoder's refusals, the share
-// panel's button, the planner's import box and the /addon page. Components import from
+// The addon's strings on the site: the paste boxes, the /setup page and what the addon does in
+// the game. Components import from
 // here and tests assert against the same constants, the way web/src/lib/sim/copy.ts and
 // web/src/lib/game/rules.ts's `messages` already do.
 //
@@ -26,64 +24,10 @@ export interface AddonSurface {
 }
 
 export const addonCopy = {
-  // --- codec refusals. Each names what is wrong; never a generic failure. ---
-  wrongPrefix: (found: string, wanted: string): string => `That code is ${found}; this site reads ${wanted}.`,
-  /** Stands in for `found` in `wrongPrefix` when the code has no prefix segment to name. */
-  unlabelledCode: 'unlabelled',
-  tooLong: 'That code is too long to read.',
-  shortCode: 'That code is missing its talent and gear fields.',
-  orderLength: 'That code’s talent order is not a whole number of points.',
-  orderCell: (cell: string): string => `That code names talent cell ${cell}, which is not on any tree.`,
-  unknownSlot: (slot: string): string => `That code names a slot this planner does not have: ${slot}.`,
-  gearEntry: (entry: string): string => `That code has an unreadable gear entry: ${entry}.`,
-  statPair: (pair: string): string => `That code has an unreadable stat: ${pair}.`,
-  emptyField: (field: string): string => `That code’s ${field} field is empty.`,
-  /** Names the wire field in `emptyField`; the grammar's own two mandatory fields. */
-  dataBuildField: 'data build',
-  classField: 'class',
-
-  // --- bags and bank (Battle.net-sourced characters) ---
-  /** Spec 2026-09-22 §3.3: shown wherever a Battle.net-sourced character's bags/bank are
-   *  unavailable (no current render site yet — the bulk gear tool has no per-slot "why is
-   *  this empty" note today; this is the copy ready for when it does). */
-  bagsNeedAddonForBlizzard: 'Bags and bank come from the addon. Install it to include them.',
-
-  // --- "Copy for the game" (CopyForGame.svelte): the planner's share panel, Top Gear and a
-  //     saved sim all copy the same FSB1 build code through the same button. ---
-  copyForGame: 'Copy for the game',
-  /** Stands for 3 s after a copy, then the button reads `copyForGame` again. */
-  copiedForGame: copiedThen('Paste it in game with /fs'),
-  /** The clipboard refused (permission, an insecure page, no clipboard at all): the code is
-   *  shown in a read-only field under this line instead. */
-  copyFailed: 'Could not copy; select the code below instead',
-  /** The accessible name of that read-only field. */
-  buildCodeLabel: 'Build code',
-  addonCodeHint:
-    'Paste this in game with /fs; the Forever Sixty line and the talent window follow it from then on.',
-
-  // --- planner import box ---
-  importTitle: 'Import from addon',
-  importPlaceholder: 'FS1:…',
-  importAction: 'Import',
-  importNoExport: "Don't have an export?",
-  importGetAddon: ctaCopy.getAddonAndCompanion,
-  importOrderApproximated:
-    'Nothing in the game records the order a build was spent in, so this order is our best reconstruction: the main tree first, each talent as soon as its row opens. The finished tree is exact.',
-  importDropped: (names: string): string =>
-    `Imported, but these could not be placed under the planner’s own rules: ${names}.`,
-  importOlderBuild: (exported: string, active: string): string =>
-    `That export is from data build ${exported}; this site is on ${active}. Update the addon.`,
-  importWrongClass: (exported: string, current: string): string =>
-    `That export is for ${exported}; this planner is on ${current}. Switch to ${exported} and import again.`,
-  /** The standalone planner switches class itself and imports once those talents load. */
-  importSwitchingClass: (exported: string): string =>
-    `That export is for ${exported}; switching the planner to it.`,
-
   // --- /addon page's own paste box ---
   pasteTitle: 'Try an export',
   pastePlaceholder: 'FS1:…',
   pasteAction: 'Load',
-  pasteOpenPlanner: 'Open in planner',
   pasteOpenSim: 'Open in simulator',
 
   // --- /addon page's signed-in save (spec 2026-09-22 §7.4) ---
@@ -114,9 +58,7 @@ export const addonCopy = {
   /** The addon's copy mode (L8.5 ruling 5): `/fs copy` opens it with the box selected, and
    *  Ctrl+C is the action; there is no button, and the old export command is gone. */
   flowOutBody:
-    'In game, type /fs copy, press Ctrl+C, then paste it into the planner’s Import from addon box.',
-  flowInTitle: 'Into the game',
-  flowInBody: 'Save a build here, press Copy for the game, then type /fs in game and paste it.',
+    'In game, type /fs copy, press Ctrl+C, then paste it into the sim.',
 
   // --- /setup page's three steps (spec 2026-09-25 §3.4; the companion second, owner 2026-11-10) ---
   setupSignInTitle: 'Sign in',
@@ -408,14 +350,10 @@ export const addonCopy = {
   handshakeTitle: 'The companion handshake',
   handshake: [
     'When you log out, the addon saves your character export (level, spec, talents, equipped gear, and bags when the bag switch is on), any sim request and the guild tab’s live roster.',
-    'The roster is saved only while “Share my build with my guild” is on, and members who opted out appear as “seen HH:MM” only; the companion uploads all of it and brings back what the site has for you, builds and sim results included.',
+    'The roster is saved only while “Share my build with my guild” is on, and members who opted out appear as “seen HH:MM” only; the companion uploads all of it and brings back what the site has for you, sim results included.',
     'The build dialog’s Copy my character tab then says “Site has your save from” and how long ago once the site has your latest copy, and “Not sent to the site yet · log out to send” until then.',
   ],
 
   // --- gear panel weights ---
-  scoreColumn: 'Score',
-  sortByScore: 'Sort by score',
   weightsTitle: (specName: string): string => `${specName} stat weights`,
-  weightsAreOpinions: 'Weights are opinions. These are ours, with the sources we took them from.',
-  weightsMissing: 'No stat weights for this spec yet, so nothing is scored.',
 } as const;

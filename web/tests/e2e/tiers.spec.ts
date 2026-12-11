@@ -101,7 +101,7 @@ for (const role of ['dps', 'tank', 'healer'] as const) {
       // The spec's full name links to its best in slot. A DPS row's figure links to the
       // ranking sim behind it (1b3853d60); a tank or healer figure stays plain, since the
       // browser sim reproduces neither damage taken nor healing.
-      const bisLink = rendered.locator(`a[href^="/bis/${row.entry.class_slug}/${row.entry.spec_slug}/60"]`);
+      const bisLink = rendered.locator(`a[href="/bis/${row.entry.class_slug}/${row.entry.spec_slug}"]`);
       await expect(bisLink).toHaveCount(1);
       await expect(bisLink).toContainText(fullName(row.entry.class_slug, row.entry.spec_slug));
       await expect(rendered.getByRole('link')).toHaveCount(role === 'dps' ? 2 : 1);
@@ -393,8 +393,8 @@ test('signed in on a DPS spec: the hero names it with its standing and marks its
   await page.goto('/tiers');
   await expect(page.getByTestId('tier-answer-name')).toHaveText('Fury Warrior');
   await expect(page.getByTestId('tier-answer-standing')).toHaveText(/^#\d+ of \d+$/);
-  await expect(page.getByTestId('tier-answer-bis')).toHaveAttribute('href', '/bis/warrior/fury/60');
-  await expect(page.getByTestId('tier-answer-guide')).toHaveAttribute('href', '/guides/warrior/fury');
+  await expect(page.getByTestId('tier-answer-bis')).toHaveAttribute('href', '/bis/warrior/fury');
+  await expect(page.getByTestId('tier-answer-guide')).toHaveCount(0);
   await expect(page.getByTestId('tier-card-signed-out')).toBeHidden();
   const mine = page.getByTestId('tier-row-warrior-fury').first();
   await expect(mine).toHaveAttribute('aria-current', 'true');

@@ -61,8 +61,6 @@ export const homeCopy = {
 export const homeHrefs = {
   paste: '/setup#paste',
   addon: '/setup',
-  guide: (classSlug: string) => `/guides/${classSlug}`,
-  planner: (key: string) => `/planner?character=${encodeURIComponent(key)}`,
 } as const;
 
 /** A band as words: `30 to 39`, `60`. */
@@ -95,7 +93,7 @@ export interface HomeLink {
 
 /** The character's best-in-slot page at its band, or null when its class or spec is unknown. */
 export function bisLink(character: MeCharacter): HomeLink | null {
-  const href = bisHref(character.class, character.spec ?? null, character.level, character.race);
+  const href = bisHref(character.class, character.spec ?? null, character.race);
   return href === null ? null : { label: homeCopy.openBis, href };
 }
 

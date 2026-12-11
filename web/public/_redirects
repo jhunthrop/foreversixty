@@ -15,6 +15,9 @@
 /checkout                   /support      301
 /checkout/*                 /support      301
 /sources                    /about        301
-/bis/:class/:spec/30-39     /bis/:class/:spec#levels-30-39  301
-/bis/:class/:spec/40-49     /bis/:class/:spec#levels-40-49  301
-/bis/:class/:spec/50-59     /bis/:class/:spec#levels-50-59  301
+/bis/:class/:spec/60/pre-raid  /bis/:class/:spec/pre-raid  301
+/bis/:class/:spec/20-29     /bis/:class/:spec  301
+/bis/:class/:spec/30-39     /bis/:class/:spec  301
+/bis/:class/:spec/40-49     /bis/:class/:spec  301
+/bis/:class/:spec/50-59     /bis/:class/:spec  301
+/bis/:class/:spec/60        /bis/:class/:spec  301

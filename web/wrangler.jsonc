@@ -11,7 +11,7 @@
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
     "binding": "ASSETS",
-    // /b/* is the shared build proxy. /logs-data/* is report files out of the R2 bucket,
+    // /logs-data/* is report files out of the R2 bucket,
     // and /duckdb-runtime/* the two DuckDB engine modules out of the same one (they are
     // over the 25 MiB static-asset cap; see scripts/duckdb-runtime.mjs).
     // /_sim/*/sim.wasm.gz is the engine module: a browser that accepts brotli is sent the
@@ -26,7 +26,6 @@
     "run_worker_first": [
       "/go/*",
       "/dl/*",
-      "/b/*",
       "/logs-data/*",
       "/duckdb-runtime/*",
       "/_sim/*/sim.wasm.gz",

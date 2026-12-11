@@ -30,7 +30,7 @@
   import { specViewKeyForCharacter } from '../../lib/tiers/tier-callout';
   import { tiersCopy } from '../../lib/tiers/tier-copy';
   import { markOwnRow } from '../../lib/ui/rank-mark';
-  import { classSlugFromName } from '../../lib/report/tree-sizes';
+  import { classSlugFromName } from '../../lib/report/format';
   import { button } from '../../lib/ui/button';
   import { LINK } from '../../lib/ui/primitives';
   import BisTooltipHost from '../BisTooltipHost.svelte';

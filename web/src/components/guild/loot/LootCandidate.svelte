@@ -7,7 +7,7 @@
 <script lang="ts">
   import type { LootCouncilCandidate, MsOs, Vote } from '../../../lib/guild/loot-council-api';
   import { candidateSub, msOsTag } from '../../../lib/guild/loot-council-view';
-  import { classSlugFromName } from '../../../lib/report/tree-sizes';
+  import { classSlugFromName } from '../../../lib/report/format';
   import { isClassSlug } from '../../../lib/ui/primitives';
   import Crest from '../../ui/Crest.svelte';
   import Button from '../../ui/Button.svelte';

@@ -14,16 +14,13 @@
     comboKey,
     comboRows,
     deltaLabel,
-    planItHref,
     rowName,
     sourceNameOfCombo,
     type ComboRow,
   } from '../../../lib/sim/combos';
   import { bulkCopy, toolFixCopy } from '../../../lib/sim/copy';
   import type { UntriedPick } from '../../../lib/sim/drop-picks';
-  import { handoffCopy } from '../../../lib/sim/handoff-copy';
   import { confidenceBand, formatMargin } from '../../../lib/sim/estimate';
-  import { button } from '../../../lib/ui/button';
   import type { StatColumn } from '../../../lib/ui/stat-table';
   import Button from '../../ui/Button.svelte';
   import Row from '../../ui/Row.svelte';
@@ -186,7 +183,6 @@
         <div class="pt-1">
           {#each upgrades as row (comboKey(row))}
             {@const pinId = comboKey(row)}
-            {@const href = planItHref(result, row.combo, treeVersion)}
             <Row title={rowName(row)} open wrapTrail>
               {#snippet titleContent()}
                 <SubstitutionChips
@@ -199,11 +195,6 @@
               {#snippet trail()}
                 <span class="text-gold text-[15px] font-bold tabular-nums">{deltaLabel(row.combo.delta)}</span
                 >
-                {#if href !== null}
-                  <a class={button('ghost', 'sm')} {href} data-testid={`sim-drops-plan-it-${pinId}`}
-                    >{handoffCopy.planIt}</a
-                  >
-                {/if}
                 <Button size="sm" testid={`sim-drops-pin-${pinId}`} onclick={() => pin(row)}
                   >{bulkCopy.dropsPin}</Button
                 >

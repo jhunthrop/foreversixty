@@ -1,7 +1,6 @@
 // web/src/lib/not-found/suggest.ts
 // The 404's "Did you mean" (pages spec 2026-11-08 decision N3): the failed path against a
-// build-time list of the site's pages (the footer's pages, every guide, class landing and BiS
-// spec page), the nearest one within an edit distance of 3. `SUGGEST_SCRIPT` is the same
+// build-time list of the site's pages (the footer's pages and every BiS class and spec page), the nearest one within an edit distance of 3. `SUGGEST_SCRIPT` is the same
 // search as an inline script, run before the class picker paints so the line never shifts it.
 import { FOOTER_COLUMNS, FOOTER_LEGAL_LINKS } from '../footer-copy';
 import { notFoundCopy } from './copy';
@@ -19,7 +18,7 @@ export interface SpecPage {
   specName: string;
 }
 
-/** The footer's pages (no fragments), then each class landing, spec guide and BiS spec page. */
+/** The footer's pages (no fragments), then each BiS class page and BiS spec page. */
 export function knownPages(
   classes: readonly { slug: string; name: string }[],
   specs: readonly SpecPage[],
@@ -29,10 +28,10 @@ export function knownPages(
     .map((link): KnownPage => [link.href, link.label]);
   return [
     ...footer,
-    ...classes.map((c): KnownPage => [`/guides/${c.slug}`, notFoundCopy.classGuideTitle(c.name)]),
-    ...specs.flatMap((s): KnownPage[] => [
-      [`/guides/${s.classSlug}/${s.specSlug}`, notFoundCopy.guideTitle(s.specName, s.className)],
-      [`/bis/${s.classSlug}/${s.specSlug}`, notFoundCopy.bisTitle(s.specName, s.className)],
+    ...classes.map((c): KnownPage => [`/bis/${c.slug}`, notFoundCopy.classBisTitle(c.name)]),
+    ...specs.map((s): KnownPage => [
+      `/bis/${s.classSlug}/${s.specSlug}`,
+      notFoundCopy.bisTitle(s.specName, s.className),
     ]),
   ];
 }

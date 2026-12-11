@@ -7,8 +7,8 @@ export const SITE_ALTERNATE_NAME = 'foreversixty.gg';
 export const GAME_NAME = 'World of Warcraft: Forever';
 /** The short game name every inner page title carries, so a search for the game finds us. */
 export const TITLE_GAME_TAG = 'WoW Forever';
-export const HOME_TITLE = `${SITE_NAME} · Best in slot, talents, sims and logs for ${GAME_NAME}`;
-export const HOME_DESCRIPTION = `Best in slot gear, talent builds, a simulator, rankings and logs for ${GAME_NAME}.`;
+export const HOME_TITLE = `${SITE_NAME} · Raid BiS, sims, logs and raid tools for ${GAME_NAME}`;
+export const HOME_DESCRIPTION = `Level 60 raid BiS, the sim, logs and guild raid tools for ${GAME_NAME}.`;
 
 /** Past this many characters a search result cuts the title off, so a long one sheds the brand. */
 export const TITLE_MAX_LENGTH = 60;
@@ -89,7 +89,6 @@ export function articleLd(input: ArticleInput) {
 }
 
 const sectionNames: Record<string, string> = {
-  guides: 'Class guides',
   bis: 'Best in slot',
   zones: 'Zones',
   dungeons: 'Dungeons',
@@ -97,7 +96,7 @@ const sectionNames: Record<string, string> = {
 
 export interface Crumb {
   name: string;
-  /** The site path, `/guides/hunter`. */
+  /** The site path, `/bis/hunter`. */
   path: string;
 }
 
@@ -130,7 +129,7 @@ export function breadcrumbLd(path: string, title: string) {
   return breadcrumbListLd([...crumbs, { name: title, path }]);
 }
 
-/** A free tool page (/sim, /planner): what it is, that it runs in the browser and costs nothing.
+/** A free tool page (/sim): what it is, that it runs in the browser and costs nothing.
  *  No rating or review: the site has none to report. */
 export function webApplicationLd(input: {
   name: string;

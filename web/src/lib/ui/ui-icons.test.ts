@@ -35,7 +35,6 @@ describe('UI_ICONS', () => {
   it('holds the nav doors and the account menu in the custom set, each one even-odd path', () => {
     for (const name of [
       'bis',
-      'guides',
       'tier-list',
       'sim',
       'planner',

@@ -3,14 +3,9 @@ import { describe, expect, it } from 'vitest';
 import bulkResultJson from '../../fixtures/sim/bulk-result.json';
 import itemsJson from '../../fixtures/build-data/items/warrior.json';
 import setsJson from '../../fixtures/build-data/sets.json';
-import talentsJson from '../../fixtures/build-data/talents/warrior.json';
-import { buildCodeFor } from '../addon/build-code';
-import { decodeFSB1 } from '../addon/fsb1';
-import { ranksFromTalentsString } from './character';
 import {
   MINUS,
   anyKeepsSetBonus,
-  canPlanCombo,
   closestOverlappingPair,
   collapsedComboCount,
   comboKey,
@@ -18,28 +13,22 @@ import {
   deltaLabel,
   exactTieGroups,
   gainLabel,
-  gearForCombo,
   headlineFor,
   isEmptiedOffHand,
   keepsSetBonus,
   percentOf,
-  planItHref,
   rowName,
   signedGainLabel,
   slotSummary,
   sourceNameOfCombo,
   substitutionChipLabel,
   substitutionLabel,
-  winningGear,
-  winningTalents,
   type ComboRow,
 } from './combos';
 import { bulkCopy } from './copy';
-import { decodeFS1 } from '../fs1/fs1';
 import type { BulkResult, Combo } from './bulk-types';
-import type { Estimate, GearSlot } from './types';
-import { indexTalents } from '../game/rules';
-import type { Item, ItemSet, TalentFile } from '../game/types';
+import type { Estimate } from './types';
+import type { Item, ItemSet } from '../game/types';
 
 const result = bulkResultJson as unknown as BulkResult;
 const items = new Map((itemsJson.items as unknown as Item[]).map((item) => [item.id, item]));
@@ -259,253 +248,6 @@ describe('collapsedComboCount', () => {
       substitutions: [{ kind: 'item', slot: 'finger2', item_id: 19325, name: 'Band of Accuria' }],
     };
     expect(collapsedComboCount({ ...result, combos: [finger1Band, finger2Band] })).toBe(1);
-  });
-});
-
-/**
- * Engine-lane rule 5's two-hander: the winner replaces main-hand and off-hand with one
- * weapon, which the engine reports as the new main hand PLUS
- * `{kind:"item", slot:"off_hand", item_id:0}`. The shared fixture has no off-hand, so the
- * case is built here from it rather than changed in a file eight other tests read.
- */
-const twoHanded: BulkResult = {
-  ...result,
-  request: {
-    ...result.request,
-    character: {
-      ...result.request.character,
-      gear: [...result.request.character.gear, { slot: 'off_hand', item_id: 11684 }],
-    },
-  },
-  combos: [
-    {
-      ...result.combos[0],
-      substitutions: [
-        { kind: 'item', slot: 'main_hand', item_id: 17182, name: 'Sulfuras' },
-        { kind: 'item', slot: 'off_hand', item_id: 0, name: '<item removed>' },
-      ],
-    },
-    ...result.combos.slice(1),
-  ],
-};
-
-describe('winningGear', () => {
-  it('writes the leader’s substitutions over the base character’s gear', () => {
-    const gear = winningGear(result);
-    expect(gear.find((slot) => slot.slot === 'head')?.item_id).toBe(16963);
-    expect(gear.find((slot) => slot.slot === 'shoulder')?.item_id).toBe(16966);
-    // untouched by the winner
-    expect(gear.find((slot) => slot.slot === 'main_hand')?.item_id).toBe(12784);
-  });
-
-  it('leaves the base character’s own gear untouched', () => {
-    const before = JSON.stringify(result.request.character.gear);
-    winningGear(result);
-    expect(JSON.stringify(result.request.character.gear)).toBe(before);
-  });
-
-  it('drops the slot a two-hander emptied rather than writing item 0 over it', () => {
-    const gear = winningGear(twoHanded);
-    expect(gear.find((slot) => slot.slot === 'main_hand')?.item_id).toBe(17182);
-    // Not `{item_id: 0}`: nothing downstream defines 0 as "empty", so the slot is gone.
-    expect(gear.some((slot) => slot.slot === 'off_hand')).toBe(false);
-  });
-
-  it('copies a game code with no off-hand entry at all', () => {
-    // The fixture item file carries neither weapon, so both get a record here: the point is
-    // that the emptied off-hand never reaches the code, not that a missing record drops it.
-    const withWeapons = new Map(items);
-    const template = items.get(12784)!;
-    withWeapons.set(17182, { ...template, id: 17182 });
-    withWeapons.set(11684, { ...template, id: 11684 });
-    const code = buildCodeFor({
-      kind: 'sim',
-      dataBuild: '1.60.1',
-      classSlug: 'warrior',
-      talents: winningTalents(twoHanded),
-      gear: winningGear(twoHanded),
-      talentIndex: indexTalents(talentsJson as unknown as TalentFile),
-      items: withWeapons,
-    });
-    const decoded = decodeFSB1(code);
-    expect(decoded.ok).toBe(true);
-    if (!decoded.ok) return;
-    expect(decoded.build.gear.find((slot) => slot.slot === 'main_hand')?.itemId).toBe(17182);
-    expect(decoded.build.gear.some((slot) => slot.slot === 'off_hand')).toBe(false);
-  });
-});
-
-describe('winningTalents', () => {
-  it('reads the base character’s talents when the leader changed only gear', () => {
-    expect(winningTalents(twoHanded)).toBe(result.request.character.talents);
-  });
-
-  it('reads a talents-only leader’s own string, not the base character’s', () => {
-    const talentsLeader: BulkResult = {
-      ...result,
-      combos: [
-        { ...result.combos[0], substitutions: [{ kind: 'talents', name: 'Other', talents: '05-0-55' }] },
-        ...result.combos.slice(1),
-      ],
-    };
-    expect(winningTalents(talentsLeader)).toBe('05-0-55');
-  });
-
-  it('reads the base character’s talents for a run with no combinations', () => {
-    expect(winningTalents({ ...result, combos: [] })).toBe(result.request.character.talents);
-  });
-});
-
-describe('gearForCombo', () => {
-  it('writes one substitution over the base gear, same as winningGear does for the leader', () => {
-    const base: GearSlot[] = [{ slot: 'head', item_id: 1 }];
-    const combo: Combo = {
-      substitutions: [{ kind: 'item', slot: 'head', item_id: 2 }],
-      dps: { mean: 0, stddev: 0, error: 0, min: 0, max: 0 },
-      delta: { mean: 0, stddev: 0, error: 0, min: 0, max: 0 },
-      group: 0,
-    };
-    expect(gearForCombo(base, combo)).toEqual([{ slot: 'head', item_id: 2 }]);
-  });
-
-  it('agrees with winningGear on the leader combo', () => {
-    expect(gearForCombo(result.request.character.gear, result.combos[0])).toEqual(winningGear(result));
-  });
-
-  it('removes an emptied off-hand rather than writing item_id 0, same rule as winningGear', () => {
-    const base: GearSlot[] = [
-      { slot: 'main_hand', item_id: 1 },
-      { slot: 'off_hand', item_id: 2 },
-    ];
-    const combo: Combo = {
-      substitutions: [
-        { kind: 'item', slot: 'main_hand', item_id: 3 },
-        { kind: 'item', slot: 'off_hand', item_id: 0 },
-      ],
-      dps: { mean: 0, stddev: 0, error: 0, min: 0, max: 0 },
-      delta: { mean: 0, stddev: 0, error: 0, min: 0, max: 0 },
-      group: 0,
-    };
-    expect(gearForCombo(base, combo)).toEqual([{ slot: 'main_hand', item_id: 3 }]);
-  });
-
-  it('ignores a talents, set or consumes substitution, leaving the base gear untouched', () => {
-    const base: GearSlot[] = [{ slot: 'head', item_id: 1 }];
-    const combo: Combo = {
-      substitutions: [
-        { kind: 'talents', name: 'Deep Fury', talents: '0-5530515-' },
-        { kind: 'set', name: 'Battlegear of Wrath' },
-        { kind: 'consumes', name: 'flask_of_supreme_power' },
-      ],
-      dps: { mean: 0, stddev: 0, error: 0, min: 0, max: 0 },
-      delta: { mean: 0, stddev: 0, error: 0, min: 0, max: 0 },
-      group: 0,
-    };
-    expect(gearForCombo(base, combo)).toEqual(base);
-  });
-});
-
-/**
- * The fixture's own three non-item combos (task 7 fix round 1 added the talents and
- * set+consumes rows) are reused directly rather than re-built here: `comboRows(result)`'s
- * groups already carry one of each kind this predicate has to tell apart.
- */
-describe('canPlanCombo', () => {
-  const itemCombo = result.combos[0];
-  const talentsCombo = result.combos.find((combo) =>
-    combo.substitutions.every((sub) => sub.kind === 'talents'),
-  )!;
-  const setAndConsumesCombo = result.combos.find((combo) =>
-    combo.substitutions.some((sub) => sub.kind === 'set'),
-  )!;
-
-  it('is true for a combo with an item substitution', () => {
-    expect(canPlanCombo(itemCombo)).toBe(true);
-  });
-
-  it('is true for a talents-only combo -- its own talents string can ride onto the spec', () => {
-    expect(canPlanCombo(talentsCombo)).toBe(true);
-  });
-
-  it('is false for a set (plus consumes) combo -- a named set carries no gear on the wire', () => {
-    expect(canPlanCombo(setAndConsumesCombo)).toBe(false);
-  });
-
-  it('is false for a consumes-only combo -- consumables change neither gear nor talents', () => {
-    const consumesOnly: Combo = {
-      substitutions: [{ kind: 'consumes', name: 'flask_of_supreme_power' }],
-      dps: { mean: 0, stddev: 0, error: 0, min: 0, max: 0 },
-      delta: { mean: 0, stddev: 0, error: 0, min: 0, max: 0 },
-      group: 0,
-    };
-    expect(canPlanCombo(consumesOnly)).toBe(false);
-  });
-
-  it('is false for a set substitution even mixed with an item substitution -- the set’s own gear is still unknown', () => {
-    const setPlusItem: Combo = {
-      substitutions: [
-        { kind: 'set', name: 'Battlegear of Wrath' },
-        { kind: 'item', slot: 'trinket1', item_id: 13968 },
-      ],
-      dps: { mean: 0, stddev: 0, error: 0, min: 0, max: 0 },
-      delta: { mean: 0, stddev: 0, error: 0, min: 0, max: 0 },
-      group: 0,
-    };
-    expect(canPlanCombo(setPlusItem)).toBe(false);
-  });
-});
-
-describe('planItHref', () => {
-  const itemCombo = result.combos[0];
-  const talentsCombo = result.combos.find((combo) =>
-    combo.substitutions.every((sub) => sub.kind === 'talents'),
-  )!;
-  const setAndConsumesCombo = result.combos.find((combo) =>
-    combo.substitutions.some((sub) => sub.kind === 'set'),
-  )!;
-
-  function decodedGearOf(href: string): { slot: string; itemId: number }[] {
-    const code = decodeURIComponent(href.replace(/^\/planner\?code=/, ''));
-    const decoded = decodeFS1(code);
-    if (!decoded.ok) throw new Error(decoded.message);
-    return decoded.build.gearSlots;
-  }
-
-  it('encodes an item row’s own substituted item into the planner link', () => {
-    const href = planItHref(result, itemCombo, 'test-build');
-    expect(href).not.toBeNull();
-    const gear = decodedGearOf(href!);
-    expect(gear.find((slot) => slot.slot === 'head')?.itemId).toBe(16963);
-    expect(gear.find((slot) => slot.slot === 'shoulder')?.itemId).toBe(16966);
-  });
-
-  // FS1's own tree encoding writes a fully empty tree as a single "0" digit (`encodeTree`'s
-  // trailing-zero trim falls back to "0" rather than the empty string), so a wholly-unspent
-  // tree round-trips as `[0]`, not `[]`. Trailing zeros are trimmed on both sides before
-  // comparing -- the same normalisation `encodeTree` itself already applies -- so this test
-  // asserts what the talents STRING actually said, not an FS1 encoding artifact.
-  function trimTrailingZeros(tree: readonly number[]): number[] {
-    const trimmed = [...tree];
-    while (trimmed.length > 0 && trimmed[trimmed.length - 1] === 0) trimmed.pop();
-    return trimmed;
-  }
-
-  it('carries a talents-only row’s own talents string, with the base gear untouched', () => {
-    const href = planItHref(result, talentsCombo, 'test-build');
-    expect(href).not.toBeNull();
-    const code = decodeURIComponent(href!.replace(/^\/planner\?code=/, ''));
-    const decoded = decodeFS1(code);
-    if (!decoded.ok) throw new Error(decoded.message);
-    expect(decoded.build.treeRanks.map(trimTrailingZeros)).toEqual(
-      ranksFromTalentsString(talentsCombo.substitutions[0].talents!).map(trimTrailingZeros),
-    );
-    expect(decoded.build.gearSlots.map((slot) => slot.itemId).sort()).toEqual(
-      result.request.character.gear.map((slot) => slot.item_id).sort(),
-    );
-  });
-
-  it('is null for a set (plus consumes) row -- no link opens gear the row never carried', () => {
-    expect(planItHref(result, setAndConsumesCombo, 'test-build')).toBeNull();
   });
 });
 

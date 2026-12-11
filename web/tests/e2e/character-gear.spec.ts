@@ -37,8 +37,8 @@ const ok = (data: unknown) => ({
   body: JSON.stringify({ ok: true, data, error: null, request_id: 'r' }),
 });
 
-const BIS_HREF = '/bis/priest/discipline/60';
-const OWNER_BIS_HREF = '/bis/priest/holy/60';
+const BIS_HREF = '/bis/priest/discipline';
+const OWNER_BIS_HREF = '/bis/priest/holy';
 
 const frameSlot = (page: Page, key: string) => page.getByTestId(`paperdoll-frame-slot-${key}`);
 const listSlot = (page: Page, key: string) => page.getByTestId(`paperdoll-list-slot-${key}`);

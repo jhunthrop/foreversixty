@@ -72,24 +72,24 @@ describe('followDefault', () => {
     root.addEventListener(BIS_SHOW_EVENT, (event) => shows.push((event as CustomEvent).detail));
   }
 
-  it("shows the cached account's band and faction before the island mounts, keeping the hold", async () => {
+  it("shows the cached account's faction at the level 60 band before the island mounts, keeping the hold", async () => {
     cached = meWith(35, 'horde');
     const root = specPage();
     listen(root);
     await followDefault(root);
-    expect(shows).toEqual([{ faction: 'horde', band: 30 }]);
-    expect(peekPendingShow(root)).toEqual({ faction: 'horde', band: 30 });
-    // The island lifts the hold once it has drawn that band.
+    expect(shows).toEqual([{ faction: 'horde', band: 60 }]);
+    expect(peekPendingShow(root)).toEqual({ faction: 'horde', band: 60 });
+    // The island lifts the hold once it has drawn that faction.
     expect(document.documentElement.getAttribute(PENDING_ATTRIBUTE)).toBe(PENDING_FOLLOW);
   });
 
-  it('releases the hold at once when the character keeps the default band', async () => {
-    cached = meWith(60, 'alliance');
+  it('releases the hold at once when the character keeps the default faction, at any level', async () => {
+    cached = meWith(35, 'alliance');
     await followDefault(specPage());
     expect(document.documentElement.hasAttribute(PENDING_ATTRIBUTE)).toBe(false);
   });
 
-  it('redraws only when the revalidated account answers a different band', async () => {
+  it('redraws only when the revalidated account answers a different faction', async () => {
     cached = meWith(35, 'horde');
     fresh = meWith(35, 'horde');
     const root = specPage();
@@ -99,14 +99,14 @@ describe('followDefault', () => {
     expect(shows).toHaveLength(1);
 
     shows.length = 0;
-    fresh = meWith(47, 'horde');
+    fresh = meWith(47, 'alliance');
     const other = specPage();
     listen(other);
     await followDefault(other);
     await vi.waitFor(() =>
       expect(shows).toEqual([
-        { faction: 'horde', band: 30 },
-        { faction: 'horde', band: 40 },
+        { faction: 'horde', band: 60 },
+        { faction: 'alliance', band: 60 },
       ]),
     );
   });

@@ -17,7 +17,6 @@
     pasteError = '',
     message = null,
     onpaste,
-    onbuild,
     onfight,
     onsignin,
     notice,
@@ -28,7 +27,6 @@
     pasteError?: string;
     message?: string | null;
     onpaste?: (code: string) => void;
-    onbuild?: (ref: string) => void;
     onfight?: (ref: string) => void;
     onsignin?: () => void;
     /** A line between the head and the body (signed in with no characters yet). */
@@ -42,4 +40,4 @@
   {#snippet tabs()}<SimToolTabs />{/snippet}
 </PageHeader>
 {#if notice}{@render notice()}{/if}
-<SimLanding {bisSets} {busy} {pasteError} {message} {onpaste} {onbuild} {onfight} {onsignin} {railTail} />
+<SimLanding {bisSets} {busy} {pasteError} {message} {onpaste} {onfight} {onsignin} {railTail} />

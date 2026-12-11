@@ -86,7 +86,7 @@ describe('the single site column', () => {
       slots: { default: '<main data-probe>body</main>' },
     });
     expect(html).toMatch(
-      /<div class="page-column"[^>]*>\s*<!--fs:page-content-->\s*<main data-probe>body<\/main>\s*<!--\/fs:page-content-->\s*<\/div>/,
+      /<div class="page-column"[^>]*>\s*<main data-probe>body<\/main>\s*<\/div>/,
     );
   });
 

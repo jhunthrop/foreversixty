@@ -18,7 +18,7 @@ export interface SectionReserve {
   wide: number;
 }
 
-export type LazySectionId = 'timeline' | 'gear' | 'talents' | 'resource' | 'buffs' | 'rotation' | 'settings';
+export type LazySectionId = 'timeline' | 'gear' | 'talents' | 'resource' | 'buffs' | 'settings';
 
 type Widths<T> = Readonly<{ phone: T; wide: T }>;
 
@@ -109,9 +109,8 @@ function settingsHeight(result: SimResult, phone: boolean): number {
   return at.base + at.perEntry * (buffs.length + consumes.length);
 }
 
-/** Sections whose height comes from data the main chunk does not have (the trees, the rotation file). */
+/** A section whose height comes from data the main chunk does not have (the trees). */
 const TALENTS: SectionReserve = { phone: 1098, wide: 400 };
-const ROTATION: SectionReserve = { phone: 1682, wide: 1814 };
 
 function both(
   height: (result: SimResult, phone: boolean) => number | null,
@@ -130,7 +129,6 @@ export function sectionReserves(result: SimResult): Record<LazySectionId, Sectio
     talents: TALENTS,
     resource: both(resourceHeight, result),
     buffs: both(buffsHeight, result),
-    rotation: ROTATION,
     settings: both(settingsHeight, result),
   };
 }

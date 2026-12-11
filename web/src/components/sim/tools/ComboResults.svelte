@@ -1,20 +1,11 @@
 <!-- web/src/components/sim/tools/ComboResults.svelte -->
 <!-- Design 3.3. Every number here comes from the result: the ranking, the within-error
-     grouping and each delta's own error are the planner's, and this component neither sorts
-     nor recomputes any of them.
-
-     "Open in planner" goes through `codeForCharacterSpec` (character.ts), not a hand-built
-     `encodeFS1` call: that helper exists precisely so a winning combination's enchant and
-     suffix survive into the planner link (it encodes FS1 version 2), where a manual
-     `encodeFS1(...)` over `gearFromSlots(winner)` would silently drop both -- `gearFromSlots`
-     returns a bare slot->item_id map with no room for either. -->
+     grouping and each delta's own error are the engine's, and this component neither sorts
+     nor recomputes any of them. -->
 <script lang="ts">
-  import { buildCodeFor } from '../../../lib/addon/build-code';
-  import { indexTalents } from '../../../lib/game/rules';
-  import type { Item, ItemSet, TalentFile } from '../../../lib/game/types';
+  import type { Item, ItemSet } from '../../../lib/game/types';
   import { slotLabelForClass } from '../../../lib/bis/slot-display-labels';
   import type { BulkResult } from '../../../lib/sim/bulk-types';
-  import { codeForCharacterSpec } from '../../../lib/sim/character';
   import { confidenceBand, formatMargin } from '../../../lib/sim/estimate';
   import {
     anyKeepsSetBonus,
@@ -26,20 +17,13 @@
     exactTieGroups,
     headlineFor,
     keepsSetBonus,
-    planItHref,
     rowName,
     signedGainLabel,
     slotSummary,
-    winningGear,
-    winningTalents,
   } from '../../../lib/sim/combos';
   import { bulkCopy, toolFixCopy } from '../../../lib/sim/copy';
-  import { handoffCopy } from '../../../lib/sim/handoff-copy';
   import { poolQualityCopy } from '../../../lib/sim/pool-quality-copy';
-  import { LINK } from '../../../lib/ui/primitives';
   import type { StatColumn } from '../../../lib/ui/stat-table';
-  import CopyForGame from '../../CopyForGame.svelte';
-  import Button from '../../ui/Button.svelte';
   import Row from '../../ui/Row.svelte';
   import StatRow from '../../ui/StatRow.svelte';
   import StatTable from '../../ui/StatTable.svelte';
@@ -55,7 +39,6 @@
     treeVersion,
     partial,
     onsave,
-    talents = null,
   }: {
     result: BulkResult;
     items: ReadonlyMap<number, Item>;
@@ -65,10 +48,6 @@
     /** `store.save`, kept a callback rather than a `store` prop -- this component only
      *  ever needs the one method. */
     onsave: (title: string) => Promise<string | null>;
-    /** The class's talent file, already loaded by the bulk store: the layout the game
-     *  code's talent cells are read from. Null (not loaded, or failed) leaves "Copy for the
-     *  game" disabled rather than copying a build with no talents in it. */
-    talents?: TalentFile | null;
   } = $props();
 
   /** The ranking's figure columns: the combination's DPS (primary), its gain, its share. */
@@ -98,7 +77,6 @@
    */
   const collapsed = $derived(collapsedComboCount(result));
   const summary = $derived(slotSummary(result));
-  const winner = $derived(winningGear(result));
 
   /**
    * dps D24: "Only combinations keeping a 4-piece set bonus" and its checkbox used to show
@@ -129,22 +107,6 @@
   const equippedBand = $derived(formatMargin(confidenceBand(result.equipped)));
 
   /**
-   * The winning set into the planner, through the same ?code= bootstrap /sim already uses.
-   * The leader's own row, through `planItHref` -- the identical conversion every per-row
-   * "Plan it" link below uses, so this page's one "Open in planner" link can never disagree
-   * with a row's own link about what a code encodes. Falls back to `winner` (`winningGear`)
-   * when there is no leader to ask (an empty run) or the leader is one `planItHref` cannot
-   * honestly open (a named set or consumables alone, `canPlanCombo`'s own rule) -- this
-   * button has always shown a link regardless, and still does.
-   */
-  const plannerHref = $derived(
-    (result.combos.length > 0 ? planItHref(result, result.combos[0], treeVersion) : null) ??
-      `/planner?code=${encodeURIComponent(
-        codeForCharacterSpec({ ...result.request.character, gear: winner }, treeVersion),
-      )}`,
-  );
-
-  /**
    * `store.save` (bulk-store.svelte.ts) has no fallback title of its own -- unlike `/sim`'s
    * `save()`, which falls back to the settings clause -- so this page always passes one,
    * composed from the result's own headline (combos.ts's `headlineFor`) with `bulkCopy`'s
@@ -154,28 +116,6 @@
 
   /** A stopped run has nothing finished worth naming and saving. */
   const canSave = $derived(!partial);
-
-  /**
-   * Task L8.1: the winning set as the FSB1 build code the addon's build dialog reads -- the
-   * leader's gear (`winner`) with each item's own stats, and the leader's talents
-   * (`winningTalents`, so a talents run copies the build that won). The old "Copy to addon"
-   * copied an FS1 character export here, which the build dialog refuses by design; the
-   * sim's own numbers reach the addon through the companion, never inside a build code.
-   */
-  const talentIndex = $derived(talents === null ? null : indexTalents(talents));
-  const gameCode = $derived(
-    talentIndex === null
-      ? ''
-      : buildCodeFor({
-          kind: 'sim',
-          dataBuild: treeVersion,
-          classSlug: result.request.character.class,
-          talents: winningTalents(result),
-          gear: winner,
-          talentIndex,
-          items,
-        }),
-  );
 </script>
 
 <ToolSection title={bulkCopy.resultsTitle} testid="sim-combos">
@@ -216,9 +156,8 @@
         </p>
       {/if}
       <!-- The ranking as a ui/StatTable: the rank in the lead column, what the combination
-           changed as the name, then DPS, gain and share. Each row's "Plan it" link sits on its
-           sub line, under the items it would open, with the leader's within-error group named
-           there too. Below 1024 the
+           changed as the name, then DPS, gain and share. The leader's within-error group is
+           named on its sub line. Below 1024 the
            table keeps the DPS with the gain under it. -->
       <StatTable
         columns={COLUMNS}
@@ -228,9 +167,6 @@
         label={bulkCopy.resultsTitle}
       >
         {#each rows as row (comboKey(row))}
-          <!-- Review fix round 1: one function (`comboKey`, combos.ts) serves both the
-               each-key and the plan-it test id. -->
-          {@const href = planItHref(result, row.combo, treeVersion)}
           <StatRow
             bar={false}
             figures={[
@@ -256,13 +192,8 @@
               />
             {/snippet}
             {#snippet sub()}
-              {#if href !== null}
-                <a class="{LINK} text-[13px]" {href} data-testid={`sim-combo-plan-it-${comboKey(row)}`}
-                  >{handoffCopy.planIt} ›</a
-                >
-              {/if}
               {#if row.withinError}
-                <span>{href !== null ? ' · ' : ''}{bulkCopy.withinError}</span>
+                <span>{bulkCopy.withinError}</span>
               {/if}
             {/snippet}
           </StatRow>
@@ -307,11 +238,6 @@
         </div>
       </div>
     {/if}
-
-    <div class="flex flex-wrap gap-3 pt-2">
-      <Button size="sm" href={plannerHref} testid="sim-open-in-planner">{bulkCopy.openInPlanner}</Button>
-      <CopyForGame code={gameCode} testid="sim-copy-addon" />
-    </div>
 
     <!-- The bulk store's `save()` has no fallback title of its own, so `saveTitleFor` above is
          always passed explicitly. SaveSimForm is the one save flow every bulk tool page and

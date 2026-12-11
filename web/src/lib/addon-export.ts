@@ -1,5 +1,5 @@
 // Whether the API's newest source for a character is an addon export -- the one signal
-// this site can turn into a working `/sim?source=addon&ref=` or `/planner?code=` link
+// this site can turn into a working `/sim?source=addon&ref=` link
 // today. See the ruling in docs/superpowers/plans/2026-09-21-op-handoffs.md, Task 4: this
 // makes the same read-only call the sim's own signed-in landing state makes
 // (fetchSimInput, lib/sim/api.ts) and applies the same check fromStoredCharacter does

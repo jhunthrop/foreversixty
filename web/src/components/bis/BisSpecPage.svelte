@@ -70,11 +70,10 @@
   import type { ControlOption } from '../../lib/ui/primitives';
   import { bisContext } from '../../lib/bis/page-context';
   import { bisBarGroups } from '../../lib/bis/bar-groups';
-  import { bandHash, bisBandPath, bisSpecPath, isFoldedBand } from '../../lib/bis/band-path';
+  import { bisBandPath } from '../../lib/bis/band-path';
   import { bisSeoCopy } from '../../lib/bis/seo-copy';
   import {
     PRE_RAID_KINDS,
-    PRE_RAID_SLUG,
     isPreRaidView,
     preRaidCopy,
     preRaidOffered,
@@ -117,7 +116,7 @@
     /** The path names the band (/60, /60/pre-raid); false on /bis/<class>/<spec>, which opens on
      *  level 60 and then follows the selected character. */
     bandInPath?: boolean;
-    /** The URL is the band's pre-raid list, /bis/<class>/<spec>/60/pre-raid (lib/bis/pre-raid.ts). */
+    /** The URL is the band's pre-raid list, /bis/<class>/<spec>/pre-raid (lib/bis/pre-raid.ts). */
     pathPreRaid?: boolean;
     /** The level 60 list holds no raid drop: its h1 says Pre-Raid (lib/bis/seo-copy.ts). */
     preRaid: boolean;
@@ -138,18 +137,9 @@
   let lateTooltips = $state.raw<ReadonlyMap<number, ItemTooltipModel>>(new Map());
   let data = $state.raw(inline);
   const context = $derived(bisContext(data, raceOptions, pathBand, pathPreRaid));
-  const firstBand = (): number => data.bands[0] ?? pathBand;
-  /** A state's page (lib/bis/band-path.ts): the spec's path below 60 and, on the spec page, at 60
-   *  too (its own band); /60 on a band page; /60/pre-raid for the pre-raid list. */
-  const stateHref = (next: Pick<BisPageState, 'band' | 'sources'>): string => {
-    if (isPreRaidView(next.band, next.sources))
-      return `${bisBandPath(classSlug, specSlug, next.band, firstBand())}/${PRE_RAID_SLUG}`;
-    return bandInPath
-      ? bisBandPath(classSlug, specSlug, next.band, firstBand())
-      : bisSpecPath(classSlug, specSlug);
-  };
-  /** A folded band's hash (`#levels-40-49`), the part of the URL after the query. */
-  const stateHash = (band: number): string => (isFoldedBand(band) ? bandHash(band) : '');
+  /** A state's page (lib/bis/band-path.ts): the spec's raid page, or /pre-raid for the pre-raid list. */
+  const stateHref = (next: Pick<BisPageState, 'band' | 'sources'>): string =>
+    bisBandPath(classSlug, specSlug, isPreRaidView(next.band, next.sources));
   /** Settles once the full data is in (at once when the page inlined all of it). */
   let ready: Promise<void> = Promise.resolve();
 
@@ -207,7 +197,7 @@
   const model = $derived(styleModel ?? (styleMissing ? numberlessModel(baseModel) : baseModel));
   const items = $derived(styleModel && styleData ? { ...data.items, ...styleData.items } : data.items);
   const marked = $derived(styleModel !== undefined && showsMarker(styles, shownStyle));
-  const choice = $derived(sourceChoiceFor(state.sources, state.band));
+  const choice = $derived(sourceChoiceFor(state.sources));
   const picks = $derived(filteredPicks(model, choice));
   const changed = $derived(changedCount(model, picks));
   const deps = $derived({ items, unit: model.unit, character });
@@ -295,7 +285,6 @@
     classSlug,
     specSlug,
     bands: data.bands,
-    firstBand: firstBand(),
     specOptions,
     raceOptions,
   });
@@ -328,7 +317,7 @@
   /** The address for the shown state and style: the style leaves the URL at its default. */
   function writeUrl(): void {
     const search = withParam(stateSearch(state, context), STYLE_PARAM, shownStyle ?? '', fallbackStyle);
-    window.history.replaceState(null, '', `${stateHref(state)}${search}${stateHash(state.band)}`);
+    window.history.replaceState(null, '', `${stateHref(state)}${search}`);
   }
 
   /** The Playstyle press: shown at once, the URL and the guest choice written (spec 3.2). */

@@ -194,7 +194,7 @@
   {#if benchmark !== null}
     <Row
       title={spreadCopy.benchmark(benchmark.band, benchmark.preset)}
-      href={bisPageHref(spec, benchmark.faction, benchmark.band)}
+      href={bisPageHref(spec, benchmark.faction)}
       open
       testid="sim-spread-benchmark"
     >

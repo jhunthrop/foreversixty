@@ -16,7 +16,7 @@ export interface UiIconShape {
   readonly body: string;
 }
 
-// Custom set: account, bell, bis, character, download, envelope, guides, guild, home, link, logs, manage, paste-export, planner, premium, rankings, search, setup, sign-out, sim, tier-list, upload.
+// Custom set: account, bell, bis, character, download, envelope, guild, home, link, logs, manage, paste-export, planner, premium, rankings, search, setup, sign-out, sim, tier-list, upload.
 // Line family: arrow-right, bolt, check, chevron-down, chevron-right, close, menu, pin, refresh, send, skull, spinner, target, upgrade.
 
 import { ICON_ACCOUNT } from './icons/account';
@@ -31,7 +31,6 @@ import { ICON_CHEVRON_RIGHT } from './icons/chevron-right';
 import { ICON_CLOSE } from './icons/close';
 import { ICON_DOWNLOAD } from './icons/download';
 import { ICON_ENVELOPE } from './icons/envelope';
-import { ICON_GUIDES } from './icons/guides';
 import { ICON_GUILD } from './icons/guild';
 import { ICON_HOME } from './icons/home';
 import { ICON_LINK } from './icons/link';
@@ -69,7 +68,6 @@ export {
   ICON_CLOSE,
   ICON_DOWNLOAD,
   ICON_ENVELOPE,
-  ICON_GUIDES,
   ICON_GUILD,
   ICON_HOME,
   ICON_LINK,
@@ -109,7 +107,6 @@ export const UI_ICONS = {
   'close': ICON_CLOSE,
   'download': ICON_DOWNLOAD,
   'envelope': ICON_ENVELOPE,
-  'guides': ICON_GUIDES,
   'guild': ICON_GUILD,
   'home': ICON_HOME,
   'link': ICON_LINK,

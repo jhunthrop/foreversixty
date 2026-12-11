@@ -43,9 +43,8 @@ afterEach(() => localStorage.clear());
 
 describe('TOOLS and MODE_OF_TOOL', () => {
   it('maps each tool page to its bulk mode', () => {
-    expect([...TOOLS]).toEqual(['gear', 'talents', 'drops', 'weights']);
+    expect([...TOOLS]).toEqual(['gear', 'drops', 'weights']);
     expect(MODE_OF_TOOL.gear).toBe('gear');
-    expect(MODE_OF_TOOL.talents).toBe('talents');
     expect(MODE_OF_TOOL.drops).toBe('drops');
   });
 });
@@ -283,15 +282,6 @@ describe('running', () => {
     await s.run();
     expect(s.result).toBeNull();
     expect(s.message).not.toBeNull();
-    s.dispose();
-  });
-
-  it('runs a talents request from loadouts alone, with no candidates', async () => {
-    const s = store('talents');
-    await s.loadAddon(FURY);
-    s.addLoadout({ name: 'Deep Fury', talents: '0-5530515-' });
-    await s.run();
-    expect((s.result as BulkResult).request.bulk?.candidates).toEqual([]);
     s.dispose();
   });
 
@@ -654,33 +644,6 @@ describe('saving a browser result', () => {
     const s = store();
     const id = await s.save();
     expect(id).toBeNull();
-    s.dispose();
-  });
-});
-
-describe('talent compare', () => {
-  it('locks every slot the moment a character loads, so nothing gear-shaped can be sent', async () => {
-    const s = store('talents');
-    await s.loadAddon(FURY);
-    expect(s.locked).toEqual(expect.arrayContaining(['head', 'main_hand', 'finger1']));
-    s.dispose();
-  });
-
-  it('sends the loadouts and nothing else', async () => {
-    const s = store('talents');
-    await s.loadAddon(FURY);
-    s.addSearchItem(16963);
-    s.addLoadout({ name: 'Deep Fury', talents: '0-5530515-' });
-    await s.run();
-    const bulk = (s.result as BulkResult).request.bulk!;
-    expect(bulk.mode).toBe('talents');
-    // The two halves of validateBulk's talents rule, as they actually reach the wire: every
-    // gear slot locked, and not one candidate -- an item ticked before the tool was opened
-    // (addSearchItem above) is dropped rather than sent (final whole-branch review,
-    // Important 4).
-    expect(bulk.candidates).toEqual([]);
-    expect(bulk.locked).toEqual(expect.arrayContaining(['head', 'main_hand', 'finger1']));
-    expect(bulk.talents).toEqual([{ name: 'Deep Fury', talents: '0-5530515-' }]);
     s.dispose();
   });
 });

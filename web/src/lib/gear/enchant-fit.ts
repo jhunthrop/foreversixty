@@ -1,6 +1,6 @@
 // web/src/lib/gear/enchant-fit.ts
-// The client's rule for which item an enchant goes on, shared by the guide's enchant table
-// (lib/guides/gear-extras.ts) and Top Gear's enchant picker (lib/sim/enchants.ts). An enchant
+// The client's rule for which item an enchant goes on, read by Top Gear's enchant picker
+// (lib/sim/enchants.ts). An enchant
 // row carries its spell's SpellEquippedItems class, subclass mask and inventory-type mask
 // (`enchants.json`, pipeline loot/gear.py); an item carries its ItemClass, ItemSubClass and
 // InventoryType (`items.json`, `items/<class>.json`). A held-in-off-hand item (class 4,

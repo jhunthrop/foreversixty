@@ -82,7 +82,7 @@
 <!-- Every talent tree on the site (talent-tree lane 2026-11-10; planner spec 2026-11-08 section 3A,
      4.4; guides spec 2026-11-08 §3A): a build's trees in one of three modes with one look, one
      tooltip and one keyboard. `edit` (the planner) on the page's Plate or a titled Section, with
-     the per-tree Reset and a foot; `view` (a read-only build: the sim, /sim/talents) bare, at the md
+     the per-tree Reset and a foot; `view` (a read-only build: the sim) bare, at the md
      cell; `compact` (a guide) three trees fitted to the box. lg and md show the tree tabs and the
      open tree below 768, one column per tree from 768; sm keeps the trees side by side and stacks
      them under the 18 px floor. The look lives in components/ui/talent-tree.css. -->

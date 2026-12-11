@@ -4,12 +4,11 @@
 // to its level 60 band's "View ranking sim" (the tier list's own link, lib/tiers/tier-load.ts).
 //
 // 2026-11-15 (SEO lane, owner-approved server render of the tool pages): each spec also carries
-// the set's DPS and its top stat weights from the same band, plus its guide and BiS page, so the
+// the set's DPS and its top stat weights from the same band, plus its BiS page, so the
 // server HTML of /sim reads the figures a player gets from the run. Still no ranking: the specs
 // keep the client's class order, with no gap or bar (the tier list owns the ranking). Figures are
 // formatted here, at build time, so the island renders the same strings and carries no
 // formatter. Read at build time (node fs).
-import { MIN_BAND } from '../bis/band-levels';
 import { bisBandPath } from '../bis/band-path';
 import { bandScaleView } from '../bis/band-scale-view';
 import { bandEntry, loadBisFile, readSpecCatalog } from '../bis/load';
@@ -42,7 +41,6 @@ export interface BisSetSpec {
   dps: string | null;
   /** The band's strongest significant stats, best first; empty when unmeasured. */
   stats: BisSetStat[];
-  guideHref: string;
   bisHref: string;
 }
 
@@ -110,8 +108,7 @@ function specLine(entry: SpecCatalogEntry, band: BisBand, href: string): BisSetS
     href,
     dps: band.set_dps > 0 && band.set_dps_partial !== true ? oneDecimal(band.set_dps) : null,
     stats: topStats(band, entry.spec),
-    guideHref: `/guides/${entry.class_slug}/${entry.spec_slug}`,
-    bisHref: bisBandPath(entry.class_slug, entry.spec_slug, RAIL_BAND, MIN_BAND),
+    bisHref: bisBandPath(entry.class_slug, entry.spec_slug),
   };
 }
 

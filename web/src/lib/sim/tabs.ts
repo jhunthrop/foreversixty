@@ -1,6 +1,6 @@
 // web/src/lib/sim/tabs.ts
 // The one tab strip every simulator page carries (task-1-brief.md: the newcomer and
-// raid-leader personas both found /sim/gear, /sim/drops, /sim/talents and /sim/weights
+// raid-leader personas both found /sim/gear, /sim/drops and /sim/weights
 // "from nowhere"). SIM_TABS is the single source both `SimTabs.astro` (the server-rendered
 // strip; no page can render a partial copy of it) and this module's own client rewrite
 // (the strip keeps the loaded character's query on every href) read.
@@ -15,7 +15,7 @@ import type { SourceKind } from './types';
 import { defaultSimState, MAX_CODE, simSearch, withSimState, type SimState } from './url';
 
 /** The simulator's tool tabs, by id. */
-export type SimTabId = 'quick-sim' | 'gear' | 'drops' | 'talents' | 'weights' | 'specs';
+export type SimTabId = 'quick-sim' | 'gear' | 'drops' | 'weights' | 'specs';
 
 /** One entry in the tab strip every simulator page carries. */
 export interface SimTabEntry {
@@ -35,7 +35,7 @@ export interface SimTabEntry {
 }
 
 /**
- * Exactly the six entries task-1-brief.md names, in its order. `SimTabs.astro` renders
+ * The five tool tabs, in task-1-brief.md's order (talent compare left with the planner). `SimTabs.astro` renders
  * this directly; this module's `syncTabHrefs` rewrites the `href` on the anchors it
  * produces once a character is loaded.
  */
@@ -43,7 +43,6 @@ export const SIM_TABS: readonly SimTabEntry[] = [
   { id: 'quick-sim', label: simCopy.tabQuickSim, href: '/sim', supportsCode: true },
   { id: 'gear', label: KIND_TITLES.gear, href: '/sim/gear', supportsCode: true },
   { id: 'drops', label: KIND_TITLES.drops, href: '/sim/drops', supportsCode: true },
-  { id: 'talents', label: simCopy.tabTalents, href: '/sim/talents', supportsCode: true },
   { id: 'weights', label: simCopy.tabWeights, href: '/sim/weights', supportsCode: true },
   { id: 'specs', label: simCopy.tabSpecs, href: '/sim/specs', supportsCode: true },
 ];

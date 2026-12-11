@@ -119,7 +119,7 @@ test.describe('the top bar lookup', () => {
   test('lists the matches under the search and a click opens the second', async ({ page }) => {
     await stubSearch(page);
     await page.setViewportSize({ width: 1280, height: 900 });
-    await page.goto('/guides');
+    await page.goto('/bis');
     await wired(page);
     const form = page.locator('[data-top-bar] form[data-character-search]');
     const input = page.getByTestId('site-search-input');
@@ -137,7 +137,7 @@ test.describe('the top bar lookup', () => {
   test('searches every realm: no region or ruleset filter', async ({ page }) => {
     const asked = await stubSearch(page);
     await page.setViewportSize({ width: 1280, height: 900 });
-    await page.goto('/guides');
+    await page.goto('/bis');
     await wired(page);
     await page.getByTestId('site-search-input').fill('bo');
     await expect(options(page.locator('[data-top-bar] form[data-character-search]'))).toHaveCount(3);

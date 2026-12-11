@@ -1,13 +1,13 @@
 <!-- web/src/components/ui/CharacterAnswer.svelte -->
-<!-- "Your character" as a PageHeader answer (pages spec 2026-11-08 §3A; the guides' answer as a
-     primitive): the label (12 px caps), then, painted after load by a page script
-     (lib/character-answer/answer-mount.ts paintGuideAnswer: the same data-field contract), the crest
+<!-- "Your character" as a PageHeader answer (pages spec 2026-11-08 §3A): the label (12 px caps),
+     then, painted after load by a page script
+     (lib/character-answer/answer-mount.ts paintCharacterAnswer: the same data-field contract), the crest
      40 left of the name 18/22 in the class colour and a Small level line, then its links; or a
      Small message and a link or a retry. Reserved at its final size (380 x 96 from 900) while
      the account loads when a session is hinted (the skeleton); no answer column signed out.
-     `crest="end"` (the guides) puts the crest at the outer right edge of the right-aligned box
-     from 900, the name and level line right-aligned beside it. With `testid`, the detail, next
-     and action fields carry `<testid>-detail`, `-next` and `-action`. `figure` (the /bis landing,
+     `crest="end"` (the /bis landing) puts the crest at the outer right edge of the right-aligned
+     box from 900, the name and level line right-aligned beside it. With `testid`, the detail and
+     action fields carry `<testid>-detail` and `-action`. `figure` (the /bis landing,
      design/specs/2026-11-07-bis-landing.md) puts a Figure over a Meter between the name and the
      links, on one line with the Meter, reserved in the skeleton with the 44 px button the page
      paints into its links. -->
@@ -18,7 +18,6 @@
   let {
     label,
     id,
-    page,
     testid,
     crest = 'start',
     figure,
@@ -26,8 +25,6 @@
     label: string;
     /** The element the page script paints. */
     id: string;
-    /** What the page tells its script (JSON in `data-page`). */
-    page?: unknown;
     testid?: string;
     /** Which side of the name the crest sits on from 900: left (`start`) or the outer right edge (`end`). */
     crest?: 'start' | 'end';
@@ -43,7 +40,6 @@
   {id}
   data-signed-in-only
   data-state="loading"
-  data-page={page === undefined ? undefined : JSON.stringify(page)}
   data-crest={crest}
   data-figure={figure === undefined ? undefined : ''}
   data-testid={testid}
@@ -74,8 +70,6 @@
     {#if figure}<div class="ui-cans-fig" data-field="figure" hidden>{@render figure()}</div>{/if}
     <span class="text-small text-muted" data-field="message" hidden></span>
     <span class="ui-cans-links">
-      <span class="text-small text-muted ui-cans-next" data-field="next" data-testid={sub('next')} hidden
-      ></span>
       <span class="ui-cans-links" data-field="links"></span>
       <button type="button" class={LINK} data-field="action" data-testid={sub('action')} hidden></button>
     </span>
@@ -271,10 +265,6 @@
     .ui-cans-sk-fig,
     .ui-cans-fig {
       flex-direction: row-reverse;
-    }
-    .ui-cans-next {
-      flex-basis: 100%;
-      text-align: right;
     }
     .ui-cans[data-crest='end'] .ui-cans-row {
       flex-direction: row-reverse;

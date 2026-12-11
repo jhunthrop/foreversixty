@@ -5,19 +5,18 @@
 // one runs only under FOREVER_DATA=real -- `npm run test:e2e:real` -- and asserts on
 // structure plus the names it reads back out of the synced data itself, never on hardcoded
 // Forever facts, so regenerating data/builds cannot turn it red on its own.
+//
+// The talent files stay for the exports, the sim and the read-only talent views; the planner
+// that once drove this smoke is gone (raid first, 2026-12-10), so it reads the served files.
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import type { Locator, Page } from '@playwright/test';
 import { expect, test } from './support/test';
-import { collectPageErrors } from './support/console';
 import { ACTIVE_BUILD } from './support/active-build';
-import { chooseClass, expectClass, pointsSpent, spentIs, shareBuild } from './support/planner';
-import { POINTS_PER_TIER } from '../../src/lib/game/types';
 
 const WEB_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
-/** Classic's three trees per class -- the shape the planner lays out its columns for. */
+/** Classic's three trees per class. */
 const TREES_PER_CLASS = 3;
 
 // The suite defaults to the fixture, so an unset FOREVER_DATA means the served build is the
@@ -27,274 +26,42 @@ test.skip(
   'real-data smoke; run it with FOREVER_DATA=real (npm run test:e2e:real)',
 );
 
-function readSynced<T>(...segments: string[]): T {
-  const { build } = readJson<{ build: string }>(path.join(WEB_ROOT, 'src/data/active-build.json'));
-  return readJson<T>(path.join(WEB_ROOT, 'public/data', build, ...segments));
+interface SyncedTree {
+  name: string;
+  position: number;
+  background: string;
 }
 
 function readJson<T>(file: string): T {
   return JSON.parse(readFileSync(file, 'utf8')) as T;
 }
 
-/** The tree names the planner currently has laid out, in column order. */
-function renderedTreeNames(page: Page): Promise<string[]> {
-  return page
-    .locator('[data-testid="planner-trees"] [role="grid"]')
-    .evaluateAll((nodes) =>
-      nodes.map((node) => (node.getAttribute('aria-label') ?? '').replace(/ talents$/, '')),
-    );
+function readSynced<T>(...segments: string[]): T {
+  const { build } = readJson<{ build: string }>(path.join(WEB_ROOT, 'src/data/active-build.json'));
+  return readJson<T>(path.join(WEB_ROOT, 'public/data', build, ...segments));
 }
 
-/** The tree names the synced talent file lists for a class, in position order. */
-function syncedTreeNames(slug: string): string[] {
-  const talents = readSynced<{ trees: { name: string; position: number }[] }>('talents', `${slug}.json`);
-  return [...talents.trees].sort((a, b) => a.position - b.position).map((tree) => tree.name);
+function classSlugs(): string[] {
+  return readSynced<{ slug: string }[]>('classes.json').map((row) => row.slug);
 }
 
-/**
- * Opens /planner and waits for the talent data to land, returning the class it opened on (the
- * ControlBar's checked crest). The trees appearing is the signal that the reference and talent
- * fetches have both resolved.
- */
-async function openPlanner(page: Page): Promise<string> {
-  await page.goto('/planner');
-  await expect.poll(() => renderedTreeNames(page)).toHaveLength(TREES_PER_CLASS);
-  const slug =
-    (await page
-      .getByTestId('control-class')
-      .locator('[role="radio"][aria-checked="true"]')
-      .getAttribute('data-value')) ?? '';
-  expect(slug).not.toBe('');
-  return slug;
-}
-
-/**
- * The prerequisite links a tree draws (TalentEditor), one per prerequisite, sorted by the
- * prerequisite's id then the talent's (lib/talents/connectors.ts) -- they carry no id of their own.
- */
-function treeLinks(page: Page, treeId: number): Locator {
-  return page.getByTestId(`tree-${treeId}`).locator('path[data-met]');
-}
-
-test('the planner opens on the default class with its three real trees', async ({ page }) => {
-  const errors = collectPageErrors(page);
-
-  const slug = await openPlanner(page);
-  const expected = syncedTreeNames(slug);
-  expect(expected).toHaveLength(TREES_PER_CLASS);
-  expect(await renderedTreeNames(page)).toEqual(expected);
-  expect(errors).toEqual([]);
-});
-
-test('switching class lays out the new class real trees', async ({ page }) => {
-  const from = await openPlanner(page);
-  expect(await renderedTreeNames(page)).toEqual(syncedTreeNames(from));
-
-  const classes = readSynced<{ slug: string }[]>('classes.json');
-  // Tree names repeat across classes (Holy, Protection, Restoration), so the switch is only
-  // observable when the two name lists differ. Picking the first class that differs keeps
-  // this deterministic without naming a class the data may one day reshape.
-  const to = classes
-    .map((row) => row.slug)
-    .find(
-      (candidate) =>
-        candidate !== from && syncedTreeNames(candidate).join('|') !== syncedTreeNames(from).join('|'),
-    );
-  expect(to, 'no second class with a distinguishable set of tree names').toBeDefined();
-
-  await chooseClass(page, to!);
-  await expectClass(page, to!);
-  await expect.poll(() => renderedTreeNames(page)).toEqual(syncedTreeNames(to!));
-});
-
-test('the planner offers the share panel once a point is spent', async ({ page }) => {
-  await openPlanner(page);
-  await expect(page.getByTestId('share-panel')).toHaveCount(0);
-  // The first talent of the first tree sits in the opening row, open to a first point.
-  await page.locator('[data-testid^="talent-"][data-rank]').first().click();
-  await expect(page.getByTestId('share-panel')).toBeAttached();
-  await expect(page.getByRole('button', { name: 'Share' })).toBeAttached();
-});
-
-/** The synced talent file for a class, trees in position order. */
-interface SyncedTalent {
-  id: number;
-  name: string;
-  tier: number;
-  column: number;
-  max_rank: number;
-  prereq_talent_id: number | null;
-  prereq_rank: number | null;
-  spell_id: number;
-}
-interface SyncedTree {
-  id: number;
-  name: string;
-  position: number;
-  background: string;
-  talents: SyncedTalent[];
-}
-
-function syncedTrees(slug: string): SyncedTree[] {
-  const file = readSynced<{ trees: SyncedTree[] }>('talents', `${slug}.json`);
-  return [...file.trees].sort((a, b) => a.position - b.position);
-}
-
-/**
- * Spends `points` in a tree by always taking the leftmost cell that is open. "Open" means
- * addable -- `avail` (untouched) or `part` (already ranked, but not yet maxed) -- not
- * only untouched: the real client's trees mix in authentic multi-rank talents (Arms' tier 0
- * alone is Improved Heroic Strike/3, Deflection/5, Improved Rend/3), and a tier needs
- * POINTS_PER_TIER points spent in the tree as a whole before the next one unlocks. Clicking
- * only ever-untouched cells caps a tier at one point per talent in it, which is fewer than
- * POINTS_PER_TIER whenever a tier holds fewer talents than that -- true of every tier here --
- * so the tree would wedge itself long before 51 points. The fixture's two-tree warrior never
- * exercised this because every one of its talents happens to be single-rank.
- */
-async function spend(page: Page, treeId: number, points: number): Promise<void> {
-  for (let i = 0; i < points; i += 1) {
-    await page
-      .locator(`[data-testid="tree-${treeId}"] :is([data-state="avail"], [data-state="part"])`)
-      .first()
-      .click();
+test('every class serves its talent file with three named trees', async ({ page }) => {
+  for (const slug of classSlugs()) {
+    const response = await page.request.get(`/data/${ACTIVE_BUILD}/talents/${slug}.json`);
+    expect(response.status(), slug).toBe(200);
+    const trees = ((await response.json()) as { trees: SyncedTree[] }).trees;
+    expect(trees, slug).toHaveLength(TREES_PER_CLASS);
+    for (const tree of trees) expect(tree.name, slug).not.toBe('');
   }
-}
-
-test('the trees are laid out in the order the client draws them', async ({ page }) => {
-  await openPlanner(page);
-  await chooseClass(page, 'warrior');
-  await expect.poll(() => renderedTreeNames(page)).toEqual(['Arms', 'Fury', 'Protection']);
-  expect(syncedTrees('warrior').map((tree) => tree.name)).toEqual(['Arms', 'Fury', 'Protection']);
-});
-
-test('the banner names the build the trees were read from', async ({ page }) => {
-  await openPlanner(page);
-  await expect(page.getByText(`Client build ${ACTIVE_BUILD}`)).toBeVisible();
-});
-
-test('a 31/20/0 warrior is spent and read back as 31/20/0', async ({ page }) => {
-  await openPlanner(page);
-  await chooseClass(page, 'warrior');
-  await expect.poll(() => renderedTreeNames(page)).toEqual(['Arms', 'Fury', 'Protection']);
-  const [arms, fury] = syncedTrees('warrior');
-
-  await spend(page, arms.id, 31);
-  await spend(page, fury.id, 20);
-
-  await expect(pointsSpent(page)).toHaveText(spentIs(51));
-  // The level is always shown (the head's meta line): the base level plus every point.
-  await expect(page.getByTestId('planner-meta')).toContainText('Level 60');
-  await expect(page.getByTestId(`tree-points-${arms.id}`)).toHaveText('31');
-  await expect(page.getByTestId(`tree-points-${fury.id}`)).toHaveText('20');
-});
-
-test('a prerequisite link is drawn for every prerequisite the client has', async ({ page }) => {
-  await openPlanner(page);
-  await chooseClass(page, 'warrior');
-  await expect.poll(() => renderedTreeNames(page)).toEqual(['Arms', 'Fury', 'Protection']);
-  const pairs = syncedTrees('warrior').flatMap((tree) =>
-    tree.talents.filter((talent) => talent.prereq_talent_id !== null).map((talent) => ({ tree, talent })),
-  );
-  expect(pairs.length).toBeGreaterThan(0);
-  for (const tree of syncedTrees('warrior')) {
-    const count = pairs.filter((pair) => pair.tree.id === tree.id).length;
-    await expect(treeLinks(page, tree.id), tree.name).toHaveCount(count);
-  }
-
-  // The first one turns gold once its prerequisite is maxed. The prerequisite's own tier
-  // has to be unlocked first -- POINTS_PER_TIER points spent anywhere in the tree, per
-  // tier -- before its talent cell will even accept a click.
-  const { tree, talent } = pairs[0];
-  const prereq = tree.talents.find((t) => t.id === talent.prereq_talent_id)!;
-  const sorted = pairs
-    .filter((pair) => pair.tree.id === tree.id)
-    .map((pair) => pair.talent)
-    .sort((a, b) => a.prereq_talent_id! - b.prereq_talent_id! || a.id - b.id);
-  const link = treeLinks(page, tree.id).nth(sorted.findIndex((t) => t.id === talent.id));
-  await expect(link).toHaveAttribute('data-met', 'false');
-  await spend(page, tree.id, POINTS_PER_TIER * prereq.tier);
-  for (let i = 0; i < prereq.max_rank; i += 1) {
-    await page.getByTestId(`talent-${prereq.id}`).click();
-  }
-  await expect(link).toHaveAttribute('data-met', 'true');
-  await expect(page.getByTestId(`talent-${prereq.id}`)).toHaveAttribute('data-state', 'max');
 });
 
 test('every tree ships its own processed art', async ({ page }) => {
-  await openPlanner(page);
-  for (const slug of readSynced<{ slug: string }[]>('classes.json').map((row) => row.slug)) {
-    for (const tree of syncedTrees(slug)) {
+  for (const slug of classSlugs()) {
+    const trees = readSynced<{ trees: SyncedTree[] }>('talents', `${slug}.json`).trees;
+    for (const tree of trees) {
       const response = await page.request.get(`/data/${ACTIVE_BUILD}/trees/${tree.background}.webp`);
       expect(response.status(), `${slug} ${tree.name}`).toBe(200);
       expect(response.headers()['content-type']).toContain('image/webp');
     }
   }
-});
-
-test('a build shared on the new trees reopens from its link, on desktop and on a phone', async ({ page }) => {
-  let body: { point_order: number[]; tree_version: string } | undefined;
-  await page.route('**/v1/builds', async (route) => {
-    body = route.request().postDataJSON();
-    await route.fulfill({
-      status: 201,
-      contentType: 'application/json',
-      body: JSON.stringify({
-        ok: true,
-        data: { id: 'real1234', url: 'https://foreversixty.gg/b/real1234' },
-        error: null,
-        request_id: 'req-1',
-      }),
-    });
-  });
-
-  await openPlanner(page);
-  await chooseClass(page, 'warrior');
-  await expect.poll(() => renderedTreeNames(page)).toEqual(['Arms', 'Fury', 'Protection']);
-  const [arms, fury] = syncedTrees('warrior');
-  await spend(page, arms.id, 31);
-  await spend(page, fury.id, 20);
-  await page.getByLabel('Title').fill('Arms PvE');
-  await shareBuild(page);
-  await expect(page.getByTestId('share-link')).toHaveText('https://foreversixty.gg/b/real1234');
-
-  expect(body!.tree_version).toBe(ACTIVE_BUILD);
-  expect(body!.point_order).toHaveLength(51);
-
-  // /b/:id is rendered by the Go API in production; the static preview gets the
-  // same markup the interface contract specifies, carrying the body just posted.
-  const record = {
-    id: 'real1234',
-    class_id: 1,
-    race_id: 1,
-    tree_version: ACTIVE_BUILD,
-    point_order: body!.point_order,
-    gear: {},
-    title: 'Arms PvE',
-    created_at: '2026-09-17T09:00:00Z',
-    views: 1,
-  };
-  const shared = `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Arms PvE · 31/20/0 · Forever Sixty</title>
-<link rel="stylesheet" href="/planner-island.css"></head>
-<body><main id="main">
-<div id="planner" data-build='${JSON.stringify(record)}' data-tree-version="${ACTIVE_BUILD}"></div>
-<script type="module" src="/planner-island.js"></script>
-</main></body></html>`;
-  await page.route('**/b/real1234', (route) =>
-    route.fulfill({ status: 200, contentType: 'text/html', body: shared }),
-  );
-
-  await page.goto('/b/real1234');
-  await expect(page.getByTestId(`tree-points-${arms.id}`)).toHaveText('31');
-  await expect(page.getByTestId(`tree-points-${fury.id}`)).toHaveText('20');
-  await expect(page.getByTestId('planner-fork-button')).toBeVisible();
-
-  await page.setViewportSize({ width: 390, height: 800 });
-  await page.reload();
-  await expect(page.getByTestId(`tree-points-${arms.id}`)).toHaveText('31');
-  await expect(page.getByTestId(`tree-points-${fury.id}`)).toHaveText('20');
-  const overflow = await page.evaluate(
-    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-  );
-  expect(overflow).toBeLessThanOrEqual(0);
 });

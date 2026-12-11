@@ -161,9 +161,6 @@ export const gearCopy = {
     claimEnd: ' to claim this character.',
     end: '.',
   },
-  /** The primary when a character has a score but no gear: the planner builds a set to compare. */
-  noGearPlanner: 'Open the planner',
-  noGearPlannerHref: '/planner',
   /** The footer link to the spec's best-in-slot page (fix round 1 ruling 3): "Full Holy BiS list
    *  at 60", a band below 60 by its range as the /bis band tabs name it ("30 to 39"). */
   bisLink: (spec: string, band: number | null): string =>

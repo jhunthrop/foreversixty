@@ -158,7 +158,7 @@ function enchantsRow(item: ChecklistItem): ChecklistRow {
 /** The checklist as rows, tracked items only, in the API's order. */
 export function checklistRows(list: GuildChecklist, race: string | null = null): ChecklistRow[] {
   const zone = list.raid?.zone_name ?? 'the raid';
-  const bis = bisHref(list.character.class, list.character.spec || null, list.character.level, race);
+  const bis = bisHref(list.character.class, list.character.spec || null, race);
   // Gear and enchants both go unread when the export carries no gear: one row asks for it.
   const asked = new Set<string>();
   return list.items.flatMap((item): ChecklistRow[] => {

@@ -22,9 +22,6 @@ const QUALITY = 70;
 const FRAME_IDS = [
   'home',
   'tiers',
-  'guides',
-  'guides-class',
-  'guides-spec',
   'bis-landing',
   'bis',
   'changelog',

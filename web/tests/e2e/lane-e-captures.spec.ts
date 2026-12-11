@@ -3,8 +3,8 @@
 //
 //   LANE_E_CAPTURE=1 npx playwright test tests/e2e/lane-e-captures.spec.ts --project=desktop --workers=1
 //
-// An empty guild page, an error state, a filter popover, the planner share panel and the boss
-// picker, full page at 1440 and 390, into design/reviews/2026-11-11-lane-e/.
+// An empty guild page, an error state, a filter popover and the boss picker, full page at 1440
+// and 390, into design/reviews/2026-11-11-lane-e/.
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
 import type { Page } from '@playwright/test';
@@ -16,7 +16,6 @@ import { GUILD_PARITY_NOW, GUILD_PARITY_ZONE } from './support/guild-parity/cloc
 import { REPO_ROOT, prepareParityPage, settleParityPage } from './support/parity';
 import { stubRankingsApi } from './support/rankings-fixture';
 import { signedOut } from './support/selector';
-import { shareBuild } from './support/planner';
 import { openFilters } from './support/rankings-filters';
 import { openBis } from './support/bis-page';
 import {
@@ -93,32 +92,6 @@ test.describe('Lane E captures', () => {
           await expect(page.getByTestId('bis-source-chip-dungeon')).toBeVisible();
         }
         await shoot(page, 'filter-popover-bis', width);
-      });
-
-      test('planner share panel', async ({ page }) => {
-        await page.route('**/v1/builds', (route) =>
-          route.fulfill(
-            fulfil(
-              {
-                ok: true,
-                data: { id: 'k7x2qm4a', url: 'https://foreversixty.gg/b/k7x2qm4a' },
-                error: null,
-                request_id: 'r',
-              },
-              201,
-            ),
-          ),
-        );
-        await page.goto('/planner');
-        for (let i = 0; i < 3; i += 1) await page.getByTestId('talent-1001').click();
-        await page.getByLabel('Title').fill('Arms leveling');
-        await shareBuild(page);
-        await expect(page.getByTestId('share-link')).toBeVisible();
-        await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
-        await shoot(page, 'planner-share', width);
-        await page.getByRole('button', { name: 'Copy link' }).click();
-        await page.getByTestId('share-link').scrollIntoViewIfNeeded();
-        await page.screenshot({ path: path.join(OUT, `planner-share-copied-${width}.png`) });
       });
 
       test('boss picker', async ({ page }) => {

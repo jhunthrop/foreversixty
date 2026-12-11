@@ -1,7 +1,7 @@
 // web/src/lib/ui/talent-tree.ts
 // The one talent tree's data and pure rules (talent-tree lane 2026-11-10; planner spec 2026-11-08
 // section 3A, 4.4). Every tree on the site, the planner's editable trees and every read-only
-// copy (guides, sim, /sim/talents), is ui/TalentTrees over these views: the caller resolves its
+// copy (sim, character), is ui/TalentTrees over these views: the caller resolves its
 // talents to cells (rank, state, tooltip text) and the component draws and routes gestures, never
 // reading a planner store. The grid helpers are the keyboard model: trees are sparse, so focus
 // moves over the occupied cells.
@@ -12,7 +12,7 @@ export type TalentCellState = 'avail' | 'part' | 'max' | 'lock';
 
 /**
  * What a tree is for. `edit`: the planner (points, rules, the per-tree reset, a foot). `view`: a
- * read-only build at a readable size (the sim, /sim/talents). `compact`: a read-only build sized
+ * read-only build at a readable size (the sim). `compact`: a read-only build sized
  * to its box, three trees side by side (a guide's At a glance and Leveling lane). The look, the
  * tooltip and the keyboard are the same in all three; only `edit` adds and removes points.
  */

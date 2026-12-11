@@ -35,11 +35,10 @@ describe('heroCharacter', () => {
     expect(heroCharacter({ ...named, source: 'code' }, [CHAR])).toBe(CHAR);
   });
 
-  it('does not match a pasted pointer whose label is only the class, or a fight or build pointer', () => {
+  it('does not match a pasted pointer whose label is only the class, or a fight pointer', () => {
     const nameless = { ...POINTER, source: 'code' as const, ref: 'FS1:x', label: 'Warrior' };
     expect(heroCharacter(nameless, [CHAR])).toBeNull();
     expect(heroCharacter({ ...POINTER, source: 'fight' }, [CHAR])).toBeNull();
-    expect(heroCharacter({ ...POINTER, source: 'build' }, [CHAR])).toBeNull();
   });
 
   it('returns the character even when it has no render_url (an addon-only import)', () => {

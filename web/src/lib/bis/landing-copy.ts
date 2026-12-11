@@ -2,7 +2,7 @@
 // Every string the /bis landing shows (design/specs/2026-11-07-bis-landing.md, verbatim). A module
 // of its own, not part of `bisCopy`: the landing's browser script loads it, and it must not pull in
 // the spec page's much larger copy object.
-import { bandLabel } from './landing-bands';
+import { MAX_BAND } from './band-levels';
 import { ctaCopy } from '../addon/cta-copy';
 import { fillShared } from '../copy/shared';
 import {
@@ -46,17 +46,16 @@ export const landingCopy = {
   /** `Trinkets have no pick at this level range.` / `Neck has no pick at this level range.` */
   excludedNote: (slots: string, plural: boolean): string =>
     fillShared(plural ? sharedBisLandingExcludedMany : sharedBisLandingExcludedOne, { slots }),
-  /** The one button, sentence case: `Fury gear for 40 to 49`, `Fury gear for 60`. */
-  leadButton: (specName: string, band: number): string =>
-    fillShared(sharedBisLandingLeadButton, { spec: specName, band: bandLabel(band) }),
+  /** The one button, sentence case: `Fury gear for 60`. */
+  leadButton: (specName: string): string =>
+    fillShared(sharedBisLandingLeadButton, { spec: specName, band: String(MAX_BAND) }),
   /** A character whose class the site does not know: the action points at the classes below. */
   fallbackAction: sharedBisLandingFallbackAction,
   fallbackHref: '#bis-classes',
 
-  /** The ControlBar's one group. */
-  bandGroupLabel: 'Level range',
-  /** The link to the character's own range while another is selected: `Your range: 30 to 39`. */
-  yourRange: (rangeLabel: string): string => `Your range: ${rangeLabel}`,
+  /** The ControlBar's name and its phone line: the one level the lists are for. */
+  barLabel: 'Best in slot choices',
+  barSummary: `Level ${MAX_BAND}`,
   plateLabel: 'Classes and specs',
   yours: 'Yours',
 } as const;

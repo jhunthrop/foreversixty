@@ -8,7 +8,6 @@ import {
   MAX_BAND,
   MIN_BAND,
   resetBisHoverCache,
-  slotHoverDiff,
 } from './hover';
 import type { BisBand, BisFile, BisSlot } from './types';
 
@@ -54,15 +53,11 @@ function fileWith(bands: BisBand[]): BisFile {
 }
 
 describe('bandForLevel', () => {
-  it('rounds down to the nearest 10', () => {
-    expect(bandForLevel(27)).toBe(20);
-    expect(bandForLevel(30)).toBe(30);
-    expect(bandForLevel(39)).toBe(30);
-  });
-
-  it('clamps below the lowest band to the lowest band', () => {
-    expect(bandForLevel(1)).toBe(MIN_BAND);
-    expect(bandForLevel(19)).toBe(MIN_BAND);
+  it('reads the one level 60 band at every level below the cap (raid first)', () => {
+    expect(MIN_BAND).toBe(MAX_BAND);
+    expect(bandForLevel(1)).toBe(60);
+    expect(bandForLevel(27)).toBe(60);
+    expect(bandForLevel(59)).toBe(60);
   });
 
   it('clamps at and above the top band to the top band', () => {
@@ -79,78 +74,14 @@ describe('bisAssetUrl', () => {
   });
 });
 
-describe('slotHoverDiff', () => {
-  it('is not new at the file’s lowest band, even with a pick', () => {
-    const file = fileWith([band(10, 'alliance', [slot(1, 'Old Cap')])]);
-    const diff = slotHoverDiff(file, 10, 'alliance', 'head');
-    expect(diff.pick?.item_name).toBe('Old Cap');
-    expect(diff.previous).toBeUndefined();
-    expect(diff.isNewAtBand).toBe(false);
-  });
-
-  it('marks a slot new when the pick changes from the previous band', () => {
-    const file = fileWith([
-      band(20, 'alliance', [slot(1, 'Old Cap')]),
-      band(30, 'alliance', [slot(2, 'New Cap')]),
-    ]);
-    const diff = slotHoverDiff(file, 30, 'alliance', 'head');
-    expect(diff.pick?.item_name).toBe('New Cap');
-    expect(diff.previous).toEqual({ band: 20, pick: expect.objectContaining({ item_name: 'Old Cap' }) });
-    expect(diff.isNewAtBand).toBe(true);
-  });
-
-  it('is not new when the pick is unchanged from the previous band', () => {
-    const file = fileWith([
-      band(10, 'alliance', [slot(1, 'Same Cap')]),
-      band(15, 'alliance', [slot(1, 'Same Cap')]),
-    ]);
-    const diff = slotHoverDiff(file, 15, 'alliance', 'head');
-    expect(diff.isNewAtBand).toBe(false);
-  });
-
-  it('is new when the slot had no known source at the previous band', () => {
-    const file = fileWith([band(20, 'alliance', []), band(30, 'alliance', [slot(1, 'First Cap')])]);
-    const diff = slotHoverDiff(file, 30, 'alliance', 'head');
-    expect(diff.isNewAtBand).toBe(true);
-    expect(diff.previous?.pick).toBeUndefined();
-  });
-
-  it('is not new when the slot still has no known source', () => {
-    const file = fileWith([band(20, 'alliance', []), band(30, 'alliance', [])]);
-    const diff = slotHoverDiff(file, 30, 'alliance', 'head');
-    expect(diff.pick).toBeUndefined();
-    expect(diff.isNewAtBand).toBe(false);
-  });
-
-  it('the previous band is band - 10 by arithmetic, not a walk back through whichever bands the file has', () => {
-    // No band 30 alliance entry at all; the previous band for 40 is still exactly 30 (with
-    // no pick), never band 20, even though the file does carry one.
-    const file = fileWith([
-      band(20, 'alliance', [slot(1, 'Old Cap')]),
-      band(40, 'alliance', [slot(2, 'New Cap')]),
-    ]);
-    const diff = slotHoverDiff(file, 40, 'alliance', 'head');
-    expect(diff.previous?.band).toBe(30);
-    expect(diff.previous?.pick).toBeUndefined();
-    expect(diff.isNewAtBand).toBe(true);
-  });
-
-  it('reads faction independently: the same band number, different faction, different pick', () => {
-    const file = fileWith([band(10, 'alliance', [slot(1, 'A Cap')]), band(10, 'horde', [slot(2, 'H Cap')])]);
-    expect(slotHoverDiff(file, 10, 'alliance', 'head').pick?.item_name).toBe('A Cap');
-    expect(slotHoverDiff(file, 10, 'horde', 'head').pick?.item_name).toBe('H Cap');
-  });
-});
-
 describe('bisPageHref', () => {
-  it('links to the band’s own page, Horde in the query', () => {
-    expect(bisPageHref('hunter-marksmanship', 'alliance', 30)).toBe('/bis/hunter/marksmanship#levels-30-39');
-    expect(bisPageHref('hunter-marksmanship', 'horde', 60)).toBe('/bis/hunter/marksmanship/60?faction=horde');
-    expect(bisPageHref('hunter-marksmanship', 'alliance', 20)).toBe('/bis/hunter/marksmanship#levels-20-29');
+  it('links to the spec’s level 60 page, Horde in the query', () => {
+    expect(bisPageHref('hunter-marksmanship', 'alliance')).toBe('/bis/hunter/marksmanship');
+    expect(bisPageHref('hunter-marksmanship', 'horde')).toBe('/bis/hunter/marksmanship?faction=horde');
   });
 
   it('falls back to the index for a spec key the generated list does not carry', () => {
-    expect(bisPageHref('not-a-real-spec', 'horde', 10)).toBe('/bis');
+    expect(bisPageHref('not-a-real-spec', 'horde')).toBe('/bis');
   });
 });
 

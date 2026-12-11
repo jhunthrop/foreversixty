@@ -5,7 +5,7 @@
 // can never start or end a line.
 import type { MeCharacter } from '../account/api';
 import type { Faction } from '../faction-mark';
-import { classSlugFromName } from '../report/tree-sizes';
+import { classSlugFromName } from '../report/format';
 import { characterSpecName } from '../character-spec';
 import { classDisplayName } from '../sim/spec-label';
 import { characterHeaderCopy } from './copy';

@@ -22,13 +22,6 @@ import { openCharacter, type CharacterState } from '../../e2e/support/character-
 import { openHome, type HomeState } from '../../e2e/support/home-page';
 import { openBis } from '../../e2e/support/bis-page';
 import { openBisLanding, type BisLandingState } from '../../e2e/support/bis-landing-page';
-import { openGuidesState, type GuidesState } from '../../e2e/support/guides-page';
-import {
-  openPlanner,
-  plannerAccount,
-  PLANNER_CODES,
-  type PlannerState,
-} from '../../e2e/support/planner-page';
 
 const OUT = process.env.CAPTURE_OUT ?? path.join(REPO_ROOT, 'design/reviews/2026-11-09-h-audit/first');
 const ONLY = process.env.CAPTURE_ONLY ? new RegExp(process.env.CAPTURE_ONLY) : null;
@@ -41,9 +34,6 @@ const stateOf = <T>(file: string, id: string): T => {
   return state as unknown as T;
 };
 
-const plannerCode = (code: string, spec: string): string =>
-  `/planner?code=${encodeURIComponent(code)}&spec=${spec}`;
-const felsnapKey = plannerAccount().characters[0].key;
 
 const PAGES: readonly [name: string, open: (page: Page) => Promise<void>][] = [
   ...(['landing-out', 'landing-in', 'result', 'saved'] as const).map(
@@ -90,15 +80,6 @@ const PAGES: readonly [name: string, open: (page: Page) => Promise<void>][] = [
     `character-${id}`,
     (page) => openCharacter(page, stateOf<CharacterState>('character-parity.json', id)),
   ]),
-  ['planner', (page) => openPlanner(page, '/planner', 'out' as PlannerState)],
-  [
-    'planner-you',
-    (page) => openPlanner(page, `/planner?character=${encodeURIComponent(felsnapKey)}`, 'felsnap'),
-  ],
-  [
-    'planner-guide',
-    (page) => openPlanner(page, plannerCode(PLANNER_CODES.survival, 'hunter-survival'), 'out'),
-  ],
   ...(['dps', 'dps-you'] as const).map((id): [string, (page: Page) => Promise<void>] => [
     `tiers-${id}`,
     (page) => openTiersState(page, id as TiersParityState),
@@ -112,10 +93,6 @@ const PAGES: readonly [name: string, open: (page: Page) => Promise<void>][] = [
     `home-${id}`,
     (page) => openHome(page, stateOf<HomeState>('home-parity.json', id)),
   ]),
-  ['guides', (page) => openGuidesState(page, '/guides', 'out' as GuidesState)],
-  ['guides-you', (page) => openGuidesState(page, '/guides', 'hunter34')],
-  ['guides-class', (page) => openGuidesState(page, '/guides/hunter', 'out')],
-  ['guides-spec', (page) => openGuidesState(page, '/guides/hunter/survival', 'out')],
 ];
 
 mkdirSync(OUT, { recursive: true });

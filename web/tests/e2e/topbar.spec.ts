@@ -14,7 +14,7 @@ const bar = (page: Page) => page.getByTestId('top-bar');
 const bell = (page: Page) => page.getByTestId('topbar-bell');
 const wired = (page: Page) => expect(page.locator('[data-top-bar][data-header-wired]')).toHaveCount(1);
 
-async function officerPage(page: Page, path = '/guides', mine = false) {
+async function officerPage(page: Page, path = '/bis', mine = false) {
   await signInAsOfficer(page);
   const stubs = await stubTopBar(page, { mine });
   await page.goto(path);
@@ -82,7 +82,7 @@ test.describe('the bar on a desktop', () => {
     await page.clock.setFixedTime(morning);
     await signInAsOfficer(page);
     await stubTopBar(page, { now: morning });
-    await page.goto('/guides');
+    await page.goto('/bis');
     await bell(page).click();
     const first = page.getByTestId('bell-panel').getByTestId('bell-row').first();
     await expect(first).toHaveAttribute('data-kind', 'raid.not_ready');
@@ -95,7 +95,7 @@ test.describe('the bar on a desktop', () => {
     await signInAsOfficer(page);
     await stubTopBar(page);
     await page.route('**/v1/me/activity*', () => new Promise<void>(() => undefined));
-    await page.goto('/guides');
+    await page.goto('/bis');
     await bell(page).click();
     await expect(page.getByTestId('bell-loading')).toBeVisible();
     await expect(page.getByTestId('bell-error')).toBeVisible({ timeout: TOPBAR_REQUEST_TIMEOUT_MS + 5_000 });
@@ -143,7 +143,7 @@ test.describe('the bar on a desktop', () => {
   });
 
   test("a supporter's popover shows their own boost", async ({ page }) => {
-    await officerPage(page, '/guides', true);
+    await officerPage(page, '/bis', true);
     await expect(page.getByTestId('topbar-boost').locator('img')).toHaveAttribute('alt', 'Level II');
     await page.getByTestId('topbar-boost').click();
     await expect(page.getByTestId('boost-panel').getByTestId('boost-mine')).toContainText('You give');
@@ -154,7 +154,7 @@ test.describe('the bar on a desktop', () => {
   }) => {
     await signInAsOfficer(page, []);
     await stubTopBar(page, { viewer: 'member' });
-    await page.goto('/guides');
+    await page.goto('/bis');
     const unread = fixtureUnread(new Date(), {}, { viewer: 'member' });
     await expect(page.getByTestId('topbar-bell-count')).toHaveText(String(unread.notifications));
     await bell(page).click();
@@ -171,7 +171,7 @@ test.describe('the bar on a desktop', () => {
 
   test('signed out the bar holds the lookup and Sign in only', async ({ page }) => {
     await signedOut(page);
-    await page.goto('/guides');
+    await page.goto('/bis');
     await expect(bar(page).getByRole('button', { name: 'Sign in or choose a character' })).toBeVisible();
     await expect(bell(page)).toHaveCount(0);
     await expect(page.getByTestId('topbar-boost')).toHaveCount(0);
@@ -204,7 +204,7 @@ test.describe('the bar on a desktop', () => {
         }),
       }),
     );
-    await page.goto('/guides');
+    await page.goto('/bis');
     await wired(page);
     await page.getByTestId('site-search-input').fill('emb');
     const list = bar(page).getByRole('listbox');
@@ -250,7 +250,7 @@ test.describe('the phone bar', () => {
 
   test('Search opens the lookup as a sheet under the bar; Escape closes it', async ({ page }) => {
     await signedOut(page);
-    await page.goto('/guides');
+    await page.goto('/bis');
     await wired(page);
     const button = page.getByTestId('top-search-button');
     await button.click();
@@ -288,7 +288,7 @@ test.describe('the book bar on a desktop', () => {
     test(`badges at ${unread} unread`, async ({ page }) => {
       await signInAsOfficer(page);
       await stubTopBar(page, { unread: { notifications: unread } });
-      await page.goto('/guides');
+      await page.goto('/bis');
       await expect(bell(page)).toBeVisible();
       const pill = page.getByTestId('topbar-bell-count');
       if (unread === 0) {
@@ -311,7 +311,7 @@ test.describe('the book bar on a desktop', () => {
   }) => {
     await signInAsOfficer(page);
     await stubTopBar(page);
-    await page.goto('/guides');
+    await page.goto('/bis');
     const name = page.getByTestId('selector-name');
     await expect(name).toBeVisible();
     const [nameColour, ink] = await name.evaluate((el) => {
@@ -329,7 +329,7 @@ test.describe('the book bar on a desktop', () => {
     await signInAsOfficer(page);
     await stubTopBar(page);
     await withSupportLevel(page, 0);
-    await page.goto('/guides');
+    await page.goto('/bis');
     // Owner 2026-12-09: the level I seal is the Boost mark at level 0 and with no guild.
     const boost = page.getByTestId('topbar-boost');
     await expect(boost.locator('img[src*="/art/boost/boost-1-"]')).toBeVisible();
@@ -339,7 +339,7 @@ test.describe('the book bar on a desktop', () => {
     await signInWith(guildless, [TOPBAR_VIEWER], []);
     await storePointer(guildless, armoryPointer(TOPBAR_VIEWER));
     await stubTopBar(guildless);
-    await guildless.goto('/guides');
+    await guildless.goto('/bis');
     const empty = guildless.getByTestId('topbar-boost');
     await expect(empty.locator('img[src*="/art/boost/boost-1-"]')).toBeVisible();
     await expect(empty.locator('.boost-ring')).toHaveCount(0);
@@ -351,7 +351,7 @@ test.describe('the book bar on a desktop', () => {
       await signInAsOfficer(page);
       await stubTopBar(page);
       await withSupportLevel(page, level);
-      await page.goto('/guides');
+      await page.goto('/bis');
       const boost = page.getByTestId('topbar-boost');
       const seal = boost.locator('img');
       // The tiny, gilt-rimmed set at 24 px in the pill (owner 2026-12-09).
@@ -380,7 +380,7 @@ test.describe('the book bar on a desktop', () => {
       if (fail) await route.fulfill({ status: 500, body: '{}' });
       else await route.fulfill(answer(fixtureSupport(false)));
     });
-    await page.goto('/guides');
+    await page.goto('/bis');
     const boost = page.getByTestId('topbar-boost');
     await expect(boost).toHaveAttribute('aria-busy', 'true');
     await expect(boost.locator('img')).toHaveCount(0);
@@ -398,7 +398,7 @@ test.describe('the book bar on a desktop', () => {
     await signInAsOfficer(page);
     await stubTopBar(page);
     await withSupportLevel(page, 2);
-    await page.goto('/guides');
+    await page.goto('/bis');
     const card = page.getByTestId('nav-support');
     await expect(card).toBeVisible();
     await page.setViewportSize({ width: 1100, height: 900 });
@@ -415,7 +415,7 @@ test.describe('the book bar on a phone', () => {
   test('phone bar', async ({ page }) => {
     await signInAsOfficer(page);
     await stubTopBar(page, { unread: { messages: 1, notifications: 3 } });
-    await page.goto('/guides');
+    await page.goto('/bis');
     await expect(page.getByTestId('topbar-boost')).toBeHidden();
     await expect(page.getByTestId('topbar-bell')).toHaveCount(1);
     await expect(page.getByTestId('topbar-bell-count')).toHaveText('4');
@@ -430,7 +430,7 @@ test.describe('the book bar on a phone', () => {
   test('drawer', async ({ page }) => {
     await signInAsOfficer(page);
     await stubTopBar(page);
-    await page.goto('/guides');
+    await page.goto('/bis');
     const menu = page.getByTestId('menu-button');
     // Waits for the menu's island: a click before hydration opened nothing.
     await openPhoneNav(page);
@@ -457,7 +457,7 @@ test.describe('the book bar on a phone', () => {
   test('drawer without motion has no slide', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await signedOut(page);
-    await page.goto('/guides');
+    await page.goto('/bis');
     const duration = await page
       .locator('[data-site-nav]')
       .evaluate((el) => getComputedStyle(el).transitionDuration);
@@ -475,7 +475,7 @@ test.describe('the book bar on a phone', () => {
     );
     await storePointer(page, armoryPointer(TOPBAR_VIEWER));
     await stubTopBar(page);
-    await page.goto('/guides');
+    await page.goto('/bis');
     await openPhoneNav(page);
     const card = page.getByTestId('nav-support');
     const button = card.getByRole('link', { name: `Boost ${long}` });

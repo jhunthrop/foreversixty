@@ -17,7 +17,7 @@ const envelope = (data: unknown) => ({
 test.describe('the header of a signed-in account with no characters', () => {
   test('shows the battletag and "No characters yet", never "Sign in"', async ({ page }) => {
     await signInWith(page, []);
-    await page.goto('/guides');
+    await page.goto('/bis');
     const control = page.getByTestId('character-selector');
     await expect(control).toBeVisible();
     await expect(control).toContainText('Fixture#1');
@@ -31,7 +31,7 @@ test.describe('the header of a signed-in account with no characters', () => {
 
   test('opens the signed-in empty panel with Get set up and Your account', async ({ page }) => {
     await signInWith(page, []);
-    await page.goto('/guides');
+    await page.goto('/bis');
     await page.getByTestId('character-selector').click();
     const panel = page.getByTestId('selector-panel');
     await expect(panel).toContainText(

@@ -1,11 +1,11 @@
 // web/vite.island.config.ts
-// A second Vite build, writing dist/planner-island.js and dist/planner-island.css next to
-// the Astro output (emptyOutDir: false). The Astro build cannot produce this: its island
-// chunks are hashed and referenced only from its own HTML, while the API needs one stable,
-// unhashed URL.
+// The shared config of the standalone island builds (vite.report-island.config.ts and the two
+// sim ones), each writing one stable, unhashed entry next to the Astro output
+// (emptyOutDir: false). The Astro build cannot produce this: its island chunks are hashed and
+// referenced only from its own HTML.
 import { svelte } from '@sveltejs/vite-plugin-svelte';
 import tailwindcss from '@tailwindcss/vite';
-import { defineConfig, type Plugin } from 'vite';
+import type { Plugin } from 'vite';
 
 /**
  * Vite always wraps a dynamic `import()` in its own asset-preload helper
@@ -42,13 +42,12 @@ function stripPreloadHelperPlugin(): Plugin {
 }
 
 /**
- * Both standalone islands are built the same way and differ only in their entry name, so
- * the config is a function. The planner's bundle is loaded by the Go API's /b/:id page and
- * the report's by the Worker-served report shells; both need one stable, unhashed URL,
- * which the Astro build cannot produce because its island chunks are hashed and referenced
- * only from its own HTML.
+ * Every standalone island is built the same way and differs only in its entry name, so the
+ * config is a function. The report's bundle is loaded by the Worker-served report shells and
+ * needs one stable, unhashed URL, which the Astro build cannot produce because its island
+ * chunks are hashed and referenced only from its own HTML.
  */
-export function islandConfig(name: 'planner-island' | 'report-island' | 'sim-island' | 'sim-tools-island') {
+export function islandConfig(name: 'report-island' | 'sim-island' | 'sim-tools-island') {
   return {
     // Astro exposes PUBLIC_*; plain Vite exposes VITE_* only, so PUBLIC_API_BASE_URL has to be
     // allow-listed or lib/config.ts would silently fall back to the default origin.
@@ -66,10 +65,10 @@ export function islandConfig(name: 'planner-island' | 'report-island' | 'sim-isl
       modulePreload: false,
       // A plain entry with pinned output names rather than `build.lib`. Library mode inlines
       // every referenced asset as a base64 data URL whatever `assetsInlineLimit` says, and
-      // src/styles/fonts.css references ten font files: it turned planner-island.css from 26 kB
-      // into 307 kB of render-blocking base64 that no browser can cache separately. This emits
-      // the faces as files under /assets/ instead, which is also what lets the `src:` URLs stay
-      // root-absolute and resolve from https://foreversixty.gg/planner-island.css.
+      // src/styles/fonts.css references ten font files: it turned an island's stylesheet from
+      // 26 kB into 307 kB of render-blocking base64 that no browser can cache separately. This
+      // emits the faces as files under /assets/ instead, which is also what lets the `src:` URLs
+      // stay root-absolute.
       rollupOptions: {
         input: `src/${name}.ts`,
         output: {
@@ -86,4 +85,3 @@ export function islandConfig(name: 'planner-island' | 'report-island' | 'sim-isl
   };
 }
 
-export default defineConfig(islandConfig('planner-island'));

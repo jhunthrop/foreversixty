@@ -1,7 +1,7 @@
 // web/src/lib/home/upgrades.ts
 // Home rebuild spec §3.B.2/§3.B.3: compares a signed-in character's actually-worn gear
 // (`MeCharacter.build.gear`, the API lane's own extension to the contract) against a
-// leveling-BiS band's picks (`data/builds/<build>/bis/<spec>.json`), slot by slot. Pure and
+// level 60 BiS band's picks (`data/builds/<build>/bis/<spec>.json`), slot by slot. Pure and
 // synchronous -- every async concern (which band, which items file, which BiS file) is
 // `lib/home/upgrades-loader.ts`'s job, so this stays trivially unit-testable against hand-
 // built fixtures.

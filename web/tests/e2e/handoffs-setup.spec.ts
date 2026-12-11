@@ -7,18 +7,14 @@ import { addonCopy } from '../../src/lib/addon/copy';
 // Reads this spec does not answer go unanswered, as the API out of reach (support/test.ts).
 test.beforeEach(({ page }) => apiUnreachable(page, '**/v1/builds?*'));
 
-test('the /setup paste box offers the planner and the simulator once an export decodes', async ({ page }) => {
+test('the /setup paste box offers the simulator, and no planner, once an export decodes', async ({ page }) => {
   await page.goto('/setup');
   await page.getByTestId('addon-paste-code').fill(`FS1:${ACTIVE_BUILD}:warrior:human:0/0/0:`);
   await page.getByTestId('addon-paste-submit').click();
 
   await expect(page.getByTestId('addon-paste-error')).toHaveCount(0);
-  const planner = page.getByTestId('addon-paste-planner');
+  await expect(page.getByTestId('addon-paste-planner')).toHaveCount(0);
   const sim = page.getByTestId('addon-paste-sim');
-  await expect(planner).toHaveAttribute(
-    'href',
-    `/planner?code=${encodeURIComponent(`FS1:${ACTIVE_BUILD}:warrior:human:0/0/0:`)}`,
-  );
   await expect(sim).toHaveAttribute(
     'href',
     `/sim?source=addon&code=${encodeURIComponent(`FS1:${ACTIVE_BUILD}:warrior:human:0/0/0:`)}`,
@@ -30,16 +26,16 @@ test('a code from another format is refused by name, not silently dropped', asyn
   await page.getByTestId('addon-paste-code').fill('FS2:nope');
   await page.getByTestId('addon-paste-submit').click();
   await expect(page.getByTestId('addon-paste-error')).toHaveText('That code is FS2; this site reads FS1.');
-  await expect(page.getByTestId('addon-paste-planner')).toHaveCount(0);
+  await expect(page.getByTestId('addon-paste-sim')).toHaveCount(0);
 });
 
 // The in-game window's own card retired (U9): the surfaces section is the evidence, with real
-// client captures; How the addon works keeps its two flows.
-test('How the addon works keeps two flows and never says the addon ships no screenshot', async ({ page }) => {
+// client captures; How the addon works keeps its one flow out of the game.
+test('How the addon works keeps its flow and never says the addon ships no screenshot', async ({ page }) => {
   await page.goto('/setup');
   const flows = page.getByTestId('setup-flows');
   await expect(flows.getByText(addonCopy.flowOutTitle)).toBeVisible();
-  await expect(flows.getByText(addonCopy.flowInTitle)).toBeVisible();
+  await expect(flows.getByText('Into the game')).toHaveCount(0);
   await expect(page.getByText('no screenshot', { exact: false })).toHaveCount(0);
 });
 

@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import path_ from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { FIXTURE_BUILD_ID, createSimApi, envelope } from '../../test-support/sim-api';
+import { createSimApi, envelope } from '../../test-support/sim-api';
 import { readCurrent, writeCurrent } from '../current-character';
 import { simCopy } from './copy';
 import type { CharacterPath } from '../characters';
@@ -12,7 +12,6 @@ import {
   fromLinkedExport,
   fromLoggedFight,
   fromManualCode,
-  fromPlannerBuild,
   fightRefOf,
   fromStoredCharacter,
   parseFightRef,
@@ -282,27 +281,6 @@ describe('fromManualCode', () => {
   });
 });
 
-describe('fromPlannerBuild', () => {
-  it('builds a character from a saved build, keeping its point order', async () => {
-    const result = await fromPlannerBuild(FIXTURE_BUILD_ID, ctx);
-    expect(result.ok).toBe(true);
-    if (!result.ok) return;
-    expect(result.character.point_order).toHaveLength(13);
-    expect(result.character.source).toEqual({
-      kind: 'build',
-      ref: FIXTURE_BUILD_ID,
-      captured_at: '2026-09-13T20:00:00Z',
-    });
-  });
-
-  it('says so when the link points at nothing', async () => {
-    expect(await fromPlannerBuild('zzzzzzzzzzzz', ctx)).toEqual({
-      ok: false,
-      message: simCopy.buildNotFound,
-    });
-  });
-});
-
 describe('parseFightRef', () => {
   it('reads <report_id>:<fight_index>', () => {
     expect(parseFightRef('fixture2abcd:2')).toEqual({ reportId: 'fixture2abcd', fightIndex: 2 });
@@ -474,11 +452,11 @@ describe('sourceAge', () => {
   });
 });
 
-describe('sourcePill for planner and linked builds', () => {
+describe('sourcePill for codes and linked exports', () => {
   const at = new Date('2026-09-14T12:00:00Z');
-  it('names the character whose gear a planner build carries', () => {
+  it('names the character whose gear a code carries', () => {
     const source = { kind: 'manual' as const, ref: '', captured_at: '2026-09-14T11:59:50Z' };
-    expect(sourcePill(source, at, 'Bow Jackzon')).toBe('Build from planner · Bow Jackzon’s gear');
+    expect(sourcePill(source, at, 'Bow Jackzon')).toBe('Bow Jackzon’s gear');
     expect(sourcePill(source, at)).toBe('Entered by hand');
   });
 
@@ -500,9 +478,6 @@ describe('sourcePill', () => {
     expect(
       sourcePill({ kind: 'blizzard', ref: 'us/normal/kiloz', captured_at: '2026-09-12T12:00:00Z' }, now),
     ).toBe('Battle.net, 2 days ago');
-    expect(sourcePill({ kind: 'build', ref: 'bld1', captured_at: '2026-09-13T20:00:00Z' }, now)).toBe(
-      'Build from planner',
-    );
     expect(sourcePill({ kind: 'fight', ref: 'abc:2', captured_at: '2026-09-13T20:00:00Z' }, now)).toBe(
       'From this fight',
     );
@@ -669,12 +644,6 @@ describe('current-character pointer writes', () => {
     expect(result.ok && result.character.source).toMatchObject({ kind: 'addon', captured_at: '' });
   });
 
-  it('fromPlannerBuild writes a build-sourced pointer with the build id as ref', async () => {
-    const storage = fakeStorage();
-    await fromPlannerBuild(FIXTURE_BUILD_ID, ctx, storage);
-    expect(readCurrent(storage)).toMatchObject({ source: 'build', ref: FIXTURE_BUILD_ID });
-  });
-
   it('writes nothing when the load fails', async () => {
     const storage = fakeStorage();
     await fromAddonExport('garbage', ctx, storage);
@@ -685,7 +654,7 @@ describe('current-character pointer writes', () => {
     const storage = fakeStorage();
     await fromAddonExport(FURY, ctx, storage);
     const before = readCurrent(storage);
-    await fromPlannerBuild('zzzzzzzzzzzz', ctx, storage);
+    await fromAddonExport('garbage', ctx, storage);
     expect(readCurrent(storage)).toEqual(before);
   });
 

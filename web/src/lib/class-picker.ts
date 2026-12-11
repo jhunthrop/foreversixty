@@ -1,8 +1,8 @@
 // web/src/lib/class-picker.ts
 // The one class picker model (component audit 2026-11-10 cluster 26): the nine classes in the
-// game's order, each with its specs in talent-tree order, its guide links and its spec icons. The
-// home and 404 grid (ui/ClassPicker), the /guides spec panels (guides/ClassSpecPicker) and the
-// header's Guides panel all read it.
+// game's order, each with its specs in talent-tree order, its best in slot links and its spec
+// icons. The home and 404 grid (ui/ClassPicker) and the /bis spec panels (bis/ClassSpecPicker)
+// read it.
 import { classDisplayName } from './sim/spec-label';
 import { SPECS, type Spec } from './sim/specs';
 import { CLASS_SLUGS, type ClassSlug } from './ui/primitives';
@@ -31,12 +31,6 @@ export interface PickerLinks {
   specIcon?: (spec: Spec) => string;
 }
 
-/** The guides: /guides/<class> and /guides/<class>/<spec>. */
-export const GUIDE_LINKS: PickerLinks = {
-  classHref: (classSlug) => `/guides/${classSlug}`,
-  specHref: (classSlug, specSlug) => `/guides/${classSlug}/${specSlug}`,
-};
-
 /** Best in slot: /bis/<class> and /bis/<class>/<spec> (Home's "Best in slot by class"). */
 export const BIS_LINKS: PickerLinks = {
   classHref: (classSlug) => `/bis/${classSlug}`,
@@ -44,7 +38,7 @@ export const BIS_LINKS: PickerLinks = {
 };
 
 export function pickerClasses(
-  links: PickerLinks = GUIDE_LINKS,
+  links: PickerLinks = BIS_LINKS,
   specs: readonly Spec[] = SPECS,
 ): PickerClass[] {
   return CLASS_SLUGS.map((slug) => ({

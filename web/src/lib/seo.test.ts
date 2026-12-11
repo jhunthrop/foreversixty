@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { HOME_TITLE, TITLE_MAX_LENGTH, articleLd, breadcrumbLd, pageTitle, toJsonLd, websiteLd } from './seo';
+import { HOME_DESCRIPTION, HOME_TITLE, TITLE_MAX_LENGTH, articleLd, breadcrumbLd, pageTitle, toJsonLd, websiteLd } from './seo';
 
 describe('structured data', () => {
   it('describes the site by name and url, with no search action', () => {
@@ -32,9 +32,9 @@ describe('structured data', () => {
   });
 
   it('builds breadcrumbs from the path with a named section', () => {
-    const ld = breadcrumbLd('/guides/paladin', 'Paladin in Forever');
-    expect(ld.itemListElement.map((x) => x.name)).toEqual(['Home', 'Class guides', 'Paladin in Forever']);
-    expect(ld.itemListElement[1]?.item).toBe('https://foreversixty.gg/guides');
+    const ld = breadcrumbLd('/dungeons/stratholme', 'Stratholme');
+    expect(ld.itemListElement.map((x) => x.name)).toEqual(['Home', 'Dungeons', 'Stratholme']);
+    expect(ld.itemListElement[1]?.item).toBe('https://foreversixty.gg/dungeons');
     expect(breadcrumbLd('/skyborne', 'Skyborne').itemListElement).toHaveLength(2);
   });
 
@@ -64,10 +64,16 @@ describe('pageTitle', () => {
   });
 });
 
-describe('the home title (no slogan, tenet 14)', () => {
+describe('the home title and description (no slogan, tenet 14)', () => {
+  it('home title and description name no talents or builds', () => {
+    for (const line of [HOME_TITLE, HOME_DESCRIPTION]) {
+      expect(line).not.toMatch(/talent|build|guide|planner/i);
+    }
+  });
+
   it('names what the site holds', () => {
     expect(HOME_TITLE).toBe(
-      'Forever Sixty · Best in slot, talents, sims and logs for World of Warcraft: Forever',
+      'Forever Sixty · Raid BiS, sims, logs and raid tools for World of Warcraft: Forever',
     );
   });
 });

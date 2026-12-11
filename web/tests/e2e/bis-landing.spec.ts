@@ -1,7 +1,7 @@
 // web/tests/e2e/bis-landing.spec.ts
-// /bis in the flat system (design/specs/2026-11-07-bis-landing.md): the head, the level range bar
-// (the character's own range by default, owner 2026-11-07), the summary line and the class plate,
-// signed out and signed in with the header selector stubbed. Layout is the parity spec's job
+// /bis in the flat system (design/specs/2026-11-07-bis-landing.md): the head, the bar with the tier
+// list link and the class plate, signed out and signed in with the header selector stubbed. Raid
+// first: every list is level 60, so the bar has no level range. Layout is the parity spec's job
 // (parity-bis-landing.spec.ts); this spec pins the behaviour.
 import type { Page } from '@playwright/test';
 import { expect, test } from './support/test';
@@ -16,33 +16,32 @@ import {
   type FixtureCharacter,
 } from './support/selector';
 import { ctaCopy } from '../../src/lib/addon/cta-copy';
+import { landingCopy } from '../../src/lib/bis/landing-copy';
 
 const DESKTOP = { width: 1440, height: 900 };
 const PHONE = { width: 390, height: 844 };
-const BANDS = [20, 30, 40, 50, 60];
 const MIN_TOUCH_TARGET_PX = 44;
 
 const WARRIOR_SPEC = 'warrior-fury';
-const warriorBand = bisBand(WARRIOR_SPEC, 'alliance', 40, 'bare');
+const warriorBand = bisBand(WARRIOR_SPEC, 'alliance', 60, 'bare');
 const sourcedPicks = (warriorBand.slots ?? []).filter((slot) => typeof slot.item_id === 'number');
 const WORN_COUNT = 4;
 const wornGear = Object.fromEntries(
   sourcedPicks.slice(0, WORN_COUNT).map((slot) => [slot.slot, slot.item_id as number]),
 );
 
-const FURY: FixtureCharacter = { ...OBNOXIOUS, level: 47, gear: wornGear };
+const FURY: FixtureCharacter = { ...OBNOXIOUS, level: 60, gear: wornGear };
 const HUNTER: FixtureCharacter = {
   name: 'Quickshot',
   class: 'Hunter',
   spec: 'Marksmanship',
-  level: 33,
+  level: 60,
   faction: 'horde',
   buildDaysAgo: 1,
 };
 
 const specRow = (page: Page, classSlug: string, specSlug: string) =>
   page.getByTestId(`bis-spec-row-${classSlug}/${specSlug}`);
-const band = (page: Page, value: number) => page.getByTestId(`control-band-${value}`);
 const answer = (page: Page) => page.getByTestId('bis-answer');
 const action = (page: Page) => page.getByTestId('bis-answer-button');
 
@@ -105,10 +104,11 @@ test.describe('signed out, desktop', () => {
     await expect(answer(page)).toBeHidden();
   });
 
-  test('the bar defaults to 60 and every spec row opens the spec page (level 60) with no faction', async ({
+  test('the bar has no level range and every spec row opens the spec page with no faction', async ({
     page,
   }) => {
-    await expect(band(page, 60)).toHaveAttribute('aria-checked', 'true');
+    await expect(page.locator('[data-testid^="control-band-"]')).toHaveCount(0);
+    await expect(page.getByTestId('bis-landing-bar')).toHaveAttribute('aria-label', landingCopy.barLabel);
     const rows = page.locator('a[data-testid^="bis-spec-row-"]');
     await expect(rows).toHaveCount(readSpecCatalog().length);
     for (const row of await rows.all()) {
@@ -116,20 +116,9 @@ test.describe('signed out, desktop', () => {
     }
   });
 
-  test('a range rewrites every spec link, keeps the choice in the URL and in storage', async ({ page }) => {
-    await band(page, 40).click();
-    await expect(band(page, 40)).toHaveAttribute('aria-checked', 'true');
-    await expect(page).toHaveURL(/\?band=40$/);
-    await expect(specRow(page, 'warrior', 'fury')).toHaveAttribute('href', '/bis/warrior/fury#levels-40-49');
-    await page.goto('/bis');
-    await expect(band(page, 40)).toHaveAttribute('aria-checked', 'true');
-  });
-
-  test('?band= opens on its range', async ({ page }) => {
-    for (const value of BANDS) {
-      await page.goto(`/bis?band=${value}`);
-      await expect(band(page, value)).toHaveAttribute('aria-checked', 'true');
-    }
+  test('an old ?band= link still opens the landing with the same spec links', async ({ page }) => {
+    await page.goto('/bis?band=40');
+    await expect(specRow(page, 'warrior', 'fury')).toHaveAttribute('href', '/bis/warrior/fury');
   });
 
   test('no spec row carries a role tag; every class has a crest and every spec an icon', async ({ page }) => {
@@ -145,47 +134,32 @@ test.describe('signed out, desktop', () => {
 test.describe('signed in, desktop', () => {
   test.use({ viewport: DESKTOP });
 
-  test('the answer names the character, counts its range and has one sentence-case button', async ({
+  test('the answer names the character, counts its level 60 list and has one sentence-case button', async ({
     page,
   }) => {
     await openSignedIn(page, [FURY]);
     await expect(answer(page)).toContainText(FURY.name);
     await expect(page.getByTestId('bis-answer-figure')).toContainText(`${WORN_COUNT}`);
     await expect(page.getByTestId('bis-answer-figure')).toContainText(`of ${sourcedPicks.length} slots`);
-    await expect(action(page)).toHaveText('Fury gear for 40 to 49');
+    await expect(action(page)).toHaveText('Fury gear for 60');
     await expect(action(page)).toHaveCSS('text-transform', 'none');
-    await expect(action(page)).toHaveAttribute('href', '/bis/warrior/fury#levels-40-49');
+    await expect(action(page)).toHaveAttribute('href', '/bis/warrior/fury');
   });
 
-  test('the range follows the character, even over a stored pick, and its spec row is Yours', async ({
-    page,
-  }) => {
-    await page.addInitScript(() => window.localStorage.setItem('fs.bisBand', '60'));
+  test('the character’s spec row is Yours', async ({ page }) => {
     await openSignedIn(page, [FURY]);
-    await expect(band(page, 40)).toHaveAttribute('aria-checked', 'true');
     await expect(specRow(page, 'warrior', 'fury')).toHaveAttribute('aria-current', 'true');
     await expect(page.locator('[data-your-spec]:visible')).toHaveCount(1);
-    await expect(specRow(page, 'mage', 'frost')).toHaveAttribute('href', '/bis/mage/frost#levels-40-49');
+    await expect(specRow(page, 'mage', 'frost')).toHaveAttribute('href', '/bis/mage/frost');
   });
 
-  test('another range keeps the answer and offers the way back to the own range', async ({ page }) => {
-    await openSignedIn(page, [FURY]);
-    await band(page, 60).click();
-    await expect(action(page)).toHaveText('Fury gear for 40 to 49');
-    const own = page.locator('[data-your-range]');
-    await expect(own).toHaveText('Your range: 40 to 49 ›');
-    await own.click();
-    await expect(band(page, 40)).toHaveAttribute('aria-checked', 'true');
-    await expect(own).toBeHidden();
-  });
-
-  test('a header switch moves the answer, the range and Yours in place, with no reload', async ({ page }) => {
+  test('a header switch moves the answer, the faction and Yours in place, with no reload', async ({ page }) => {
     await openSignedIn(page, [FURY, HUNTER], [WARRIOR_SPEC, 'hunter-marksmanship']);
     await choose(page, HUNTER);
     await expect(answer(page)).toContainText('Quickshot');
-    await expect(action(page)).toHaveText('Marksmanship gear for 30 to 39');
-    await expect(action(page)).toHaveAttribute('href', '/bis/hunter/marksmanship?faction=horde#levels-30-39');
-    await expect(band(page, 30)).toHaveAttribute('aria-checked', 'true');
+    await expect(action(page)).toHaveText('Marksmanship gear for 60');
+    await expect(action(page)).toHaveAttribute('href', '/bis/hunter/marksmanship?faction=horde');
+    await expect(specRow(page, 'mage', 'frost')).toHaveAttribute('href', '/bis/mage/frost?faction=horde');
     await expect(specRow(page, 'hunter', 'marksmanship')).toHaveAttribute('aria-current', 'true');
     await expect(specRow(page, 'warrior', 'fury')).not.toHaveAttribute('aria-current', 'true');
     expect(await page.evaluate(() => (window as unknown as { __kept?: boolean }).__kept)).toBe(true);
@@ -206,20 +180,14 @@ test.describe('signed in, desktop', () => {
       answer(page).getByRole('link', { name: `${ctaCopy.getAddonAndCompanion} ›` }),
     ).toHaveAttribute('href', '/setup');
     await expect(page.getByTestId('bis-answer-figure')).toBeHidden();
-    await expect(action(page)).toHaveText('Fury gear for 40 to 49');
-  });
-
-  test('a character under 20 gets one sentence and the first range', async ({ page }) => {
-    await openSignedIn(page, [{ ...FURY, level: 12 }]);
-    await expect(answer(page)).toContainText('Best in slot starts at 20.');
-    await expect(action(page)).toHaveText('Fury gear for 20 to 29');
-    await expect(band(page, 20)).toHaveAttribute('aria-checked', 'true');
-  });
-
-  test('a level 60 character reads the plain top range', async ({ page }) => {
-    await openSignedIn(page, [{ ...FURY, level: 60, gear: undefined }]);
     await expect(action(page)).toHaveText('Fury gear for 60');
-    await expect(band(page, 60)).toHaveAttribute('aria-checked', 'true');
+  });
+
+  test('a character below 60 gets one sentence, no count, and its spec’s level 60 list', async ({ page }) => {
+    await openSignedIn(page, [{ ...FURY, level: 45 }]);
+    await expect(answer(page)).toContainText(landingCopy.under20);
+    await expect(page.getByTestId('bis-answer-figure')).toBeHidden();
+    await expect(action(page)).toHaveText('Fury gear for 60');
   });
 });
 

@@ -92,24 +92,24 @@ test.describe('the 404', () => {
     await expect(page.locator('[data-region="plate"]:visible')).toHaveCount(1);
     await expect(page.getByTestId('nf-answer')).toBeHidden();
     const hunter = page.getByTestId('not-found-class-hunter');
-    await expect(hunter.getByRole('link', { name: 'Hunter' })).toHaveAttribute('href', '/guides/hunter');
+    await expect(hunter.getByRole('link', { name: 'Hunter' })).toHaveAttribute('href', '/bis/hunter');
     await expect(hunter.getByRole('link', { name: 'Beast Mastery' })).toHaveAttribute(
       'href',
-      '/guides/hunter/beast-mastery',
+      '/bis/hunter/beast-mastery',
     );
     const picker = (await page.getByTestId('not-found-classes').boundingBox())!;
     const lookup = (await page.getByTestId('home-character-search').boundingBox())!;
     expect(lookup.y).toBeGreaterThan(picker.y);
   });
 
-  test('a mistyped guide address suggests the guide', async ({ page }) => {
-    await openPagesState(page, '/guides/hunter/beastmastery', 'out');
+  test('a mistyped BiS address suggests the BiS page', async ({ page }) => {
+    await openPagesState(page, '/bis/hunter/beastmastery', 'out');
     const suggestion = page.getByTestId('nf-suggest');
     await expect(suggestion).toBeVisible();
     await expect(suggestion).toContainText('Did you mean');
-    await expect(suggestion.getByRole('link', { name: 'Beast Mastery Hunter guide ›' })).toHaveAttribute(
+    await expect(suggestion.getByRole('link', { name: 'Beast Mastery Hunter best in slot ›' })).toHaveAttribute(
       'href',
-      '/guides/hunter/beast-mastery',
+      '/bis/hunter/beast-mastery',
     );
   });
 
@@ -120,7 +120,7 @@ test.describe('the 404', () => {
     expect(lookup.y).toBeLessThan(picker.y);
   });
 
-  test('signed in: your character, your guide, your best in slot, then the smaller Your character', async ({
+  test('signed in: your character, your raid best in slot, then the smaller Your character', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 1000 });
@@ -129,10 +129,10 @@ test.describe('the 404', () => {
     await expect(answer).toHaveAttribute('data-state', 'ready');
     await expect(answer).toContainText('Felsnap');
     const links = answer.locator('[data-field="links"] a');
-    await expect(links).toHaveText(['Beast Mastery Hunter ›', 'Your best in slot ›', 'Your character ›']);
-    await expect(links.nth(1)).toHaveAttribute('href', '/bis/hunter/beast-mastery?band=30');
-    await expect(links.nth(2)).toHaveAttribute('href', '/character/us/normal/felsnap');
-    await expect(links.nth(2)).toHaveAttribute('data-size', 'small');
+    await expect(links).toHaveText(['Your best in slot ›', 'Your character ›']);
+    await expect(links.nth(0)).toHaveAttribute('href', '/bis/hunter/beast-mastery');
+    await expect(links.nth(1)).toHaveAttribute('href', '/character/us/normal/felsnap');
+    await expect(links.nth(1)).toHaveAttribute('data-size', 'small');
   });
 
   test('the account read failing says so, with Try again', async ({ page }) => {

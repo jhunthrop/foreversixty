@@ -179,22 +179,21 @@ describe('the raider step', () => {
     expect(step.action).toEqual({ kind: 'link', href: '/r/7', label: 'Sign up' });
   });
 
-  it('signed up, a leveling character reads its level and its guide', () => {
+  it('signed up, a leveling character reads its level and its spec’s raid best in slot', () => {
     const own = { character_key: 'k', state: 'in' as const, role: 'dps' as const };
     const step = weekOneStep(input({ nextRaid: raid({ own }), raidHref: '/r/7' }));
     expect(step.name).toBe('Rootbound');
     expect(step.text).toBe(' is level 52, 8 levels to 60.');
     expect(step.action).toEqual({
       kind: 'link',
-      href: '/guides/hunter/beast-mastery#leveling',
+      href: '/bis/hunter/beast-mastery',
       label: 'Level as Beast Mastery',
     });
   });
 
-  it('with no spec yet, the class guide says which spec to level as', () => {
+  it('with no spec yet, the step opens best in slot and names no spec', () => {
     const step = weekOneStep(input({ character: { name: 'A', class: 'warrior', level: 20, spec: null } }));
-    expect(step.action?.kind === 'link' && step.action.href).toMatch(/^\/guides\/warrior\/\w+#leveling$/);
-    expect(step.action?.label).toMatch(/^Level as \w+$/);
+    expect(step.action).toEqual({ kind: 'link', href: '/bis', label: 'Open your best in slot' });
   });
 
   it('at 60 reads the gear check and its best in slot', () => {

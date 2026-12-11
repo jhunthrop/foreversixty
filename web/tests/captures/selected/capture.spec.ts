@@ -8,8 +8,6 @@ import { fileURLToPath } from 'node:url';
 import { expect, test, type Page } from '@playwright/test';
 import { openBis } from '../../e2e/support/bis-page';
 import { openBisLanding } from '../../e2e/support/bis-landing-page';
-import { openGuidesState } from '../../e2e/support/guides-page';
-import { openPlanner } from '../../e2e/support/planner-page';
 import { armoryPointer, signInWith, storePointer, type FixtureCharacter } from '../../e2e/support/selector';
 import { openSimState } from '../../e2e/support/sim-parity';
 
@@ -74,8 +72,6 @@ const SHOTS: readonly Shot[] = [
     },
   },
   { id: 'sim-buffs', open: (page) => openSimState(page, 'landing-in') },
-  { id: 'planner', open: (page) => openPlanner(page, '/planner', 'felsnap') },
-  { id: 'guides-spec-picker', open: (page) => openGuidesState(page, '/guides/hunter', 'hunter34') },
   {
     id: 'selector-panel',
     viewport: true,

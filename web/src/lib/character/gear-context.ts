@@ -1,9 +1,11 @@
 // web/src/lib/character/gear-context.ts
 // What the character page's worn paperdoll is read against (design/specs/2026-11-06-character.md
 // C2, C4): the class's items file (names' colours, icons, two-handedness, the gain rule's stat
-// score) and the spec's BiS band at the character's level and faction. Each half settles on its
-// own: a failed items file is null (plain names), a missing band is null (no gain is priced).
-import { bandEntryFor, bandForLevel, fetchBisFile } from '../bis/hover';
+// score) and the spec's level 60 raid BiS at the character's faction, whatever the character's
+// level (raid first, ruling 6). Each half settles on its own: a failed items file is null (plain
+// names), a missing band is null (no gain is priced).
+import { MAX_BAND } from '../bis/band-levels';
+import { bandEntryFor, fetchBisFile } from '../bis/hover';
 import { selectBand } from '../bis/presets';
 import type { BisBand, BisFile, BisSlot } from '../bis/types';
 import type { Faction } from '../faction-mark';
@@ -23,38 +25,35 @@ export interface GearContextInput {
   classSlug: string | null;
   /** `gear_spec` ("priest-holy"). */
   gearSpec: string | null;
-  level: number | null;
   faction: Faction | null;
   /** A non-default playstyle (`weave`): the gap is measured against its band. */
   style?: string;
 }
 
-/** The band a style reads, the default style's when the style has none at this level. */
+/** The band a style reads, the default style's when the style has none. */
 export function styledBand(
   file: BisFile,
-  level: number,
   faction: Faction,
   style?: string,
 ): { band: BisBand | null; styleMissing: boolean } {
-  const own =
-    style === undefined ? undefined : selectBand(file, bandForLevel(level), faction, undefined, style);
+  const own = style === undefined ? undefined : selectBand(file, MAX_BAND, faction, undefined, style);
   if (own !== undefined) return { band: own, styleMissing: false };
   return {
-    band: bandEntryFor(file, bandForLevel(level), faction) ?? null,
+    band: bandEntryFor(file, MAX_BAND, faction) ?? null,
     styleMissing: style !== undefined,
   };
 }
 
 /** Both reads at once; never rejects. */
 export async function loadGearContext(input: GearContextInput): Promise<GearContext> {
-  const { build, classSlug, gearSpec, level, faction, style } = input;
+  const { build, classSlug, gearSpec, faction, style } = input;
   const table = classSlug === null ? Promise.resolve(null) : itemFacts(build, classSlug);
   const none = { band: null, styleMissing: false };
   const band =
-    gearSpec === null || level === null || faction === null
+    gearSpec === null || faction === null
       ? Promise.resolve(none)
       : fetchBisFile(build, gearSpec)
-          .then((file) => (file === null ? none : styledBand(file, level, faction, style)))
+          .then((file) => (file === null ? none : styledBand(file, faction, style)))
           .catch(() => none);
   const [loadedTable, loaded] = await Promise.all([table, band]);
   return loaded.styleMissing

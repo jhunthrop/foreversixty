@@ -16,13 +16,13 @@ describe('styledBand (survival playstyles spec 4.6: the gap is measured against 
   const file = { bands: [band(300), band(900, 'weave')] } as unknown as BisFile;
 
   it("reads the style's band, the default's without a style", () => {
-    expect(styledBand(file, 60, 'alliance', 'weave')).toEqual({ band: file.bands[1], styleMissing: false });
-    expect(styledBand(file, 60, 'alliance')).toEqual({ band: file.bands[0], styleMissing: false });
+    expect(styledBand(file, 'alliance', 'weave')).toEqual({ band: file.bands[1], styleMissing: false });
+    expect(styledBand(file, 'alliance')).toEqual({ band: file.bands[0], styleMissing: false });
   });
 
   it("falls back to the default's band and says so when the style has none", () => {
     const melee = { bands: [band(300)] } as unknown as BisFile;
-    expect(styledBand(melee, 60, 'alliance', 'weave')).toEqual({ band: melee.bands[0], styleMissing: true });
+    expect(styledBand(melee, 'alliance', 'weave')).toEqual({ band: melee.bands[0], styleMissing: true });
   });
 });
 

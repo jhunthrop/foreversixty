@@ -154,7 +154,6 @@ const SHOTS: Shot[] = [
   { name: 'bis', path: '/bis/warrior/fury' },
   { name: 'bis-landing', path: '/bis' },
   { name: 'tiers', path: '/tiers' },
-  { name: 'guides', path: '/guides/warrior/fury' },
   { name: 'premium', path: '/premium' },
   { name: 'changelog', path: '/changelog' },
   {

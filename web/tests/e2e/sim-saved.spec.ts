@@ -7,7 +7,6 @@
 // same reason sim-sources.spec.ts and sim-specs.spec.ts read their own fixtures this way.
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { curatedRotationNotes } from './support/rotation-notes';
 import {
   expectSimGearSlot,
   gotoSavedSim,
@@ -67,8 +66,7 @@ function failure(message: string, status: number) {
 // for any other id) emits: a mount div carrying no `data-sim-id`, so the island falls back
 // to reading the id off `window.location.pathname` -- `sim-island.ts`'s own `simIdFor`.
 // `astro preview` has no Worker in front of it (that rewrite is Cloudflare-only), so a
-// non-prerendered `/sim/<id>` 404s unless the navigation itself is stubbed, the same reason
-// shared-build.spec.ts stubs `/b/k7x2qm4a` rather than navigating to it directly.
+// non-prerendered `/sim/<id>` 404s unless the navigation itself is stubbed.
 const SHELL_HTML = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>Saved sim</title>
 <link rel="stylesheet" href="/sim-island.css"></head>
@@ -113,7 +111,7 @@ test.describe('a saved sim from the prerendered fixture', () => {
     await expect(page.getByTestId('sim-settings-runs')).toContainText(
       fixtureResult.iterations_run.toLocaleString('en-US'),
     );
-    await expect(page.getByTestId('sim-saved-copy-for-game')).toBeVisible();
+    await expect(page.getByTestId('sim-saved-copy-for-game')).toHaveCount(0);
     await expect(page.getByTestId('sim-copy-json')).toBeVisible();
   });
 
@@ -217,38 +215,14 @@ function fidelityRoute(state: 'validated' | 'in_progress') {
   });
 }
 
-// Spec 2026-11-04-sim-results 3.11: the saved page's Rotation section is an always-open list (no
-// drawer). It names the rotation the run used with the run's spec and level, prints each line's
-// note in place and links the spec's guide. The spec's fidelity note, when the sim has not
-// validated the spec (tenet 8), is the answer's caption now (spec 2026-11-06-sim §4.6). The
-// prerendered fixture's own client-side fetch of /v1/specs is stubbed, as sim-specs.spec.ts
+// Raid first: the saved page carries no rotation section. The spec's fidelity note, when the
+// sim has not validated the spec (tenet 8), is the answer's caption (spec 2026-11-06-sim §4.6).
+// The prerendered fixture's own client-side fetch of /v1/specs is stubbed, as sim-specs.spec.ts
 // stubs it, so the note has a row to read.
-test('a saved sim names the rotation it used, prints its notes in place, and carries its fidelity', async ({
-  page,
-}) => {
+test('a saved sim carries its fidelity and no rotation section', async ({ page }) => {
   await page.route('**/v1/specs', (route) => route.fulfill(fidelityRoute('in_progress')));
   await gotoSavedSim(page, '/sim/simfixtureab');
-  await openSimSection(page, 'rotation');
-  const card = page.getByTestId('sim-rotation-saved-card');
-  await expect(card).toBeVisible();
-  await expect(card).toContainText('Fury guide');
-  await expect(card).toContainText('Then, from the top at every decision');
-
-  const notes = curatedRotationNotes('warrior-fury');
-  await expect(card.getByTestId('rotation-line').first()).toBeVisible();
-  // A note that only says "on cooldown" is dropped (h-audit, lib/sim/rotation-card.ts obviousNote):
-  // Bloodthirst's line carries no note; a note that says when to press is printed in place.
-  const bloodthirst = notes.find((note) => note.startsWith('On cooldown: the button'));
-  expect(bloodthirst).toBeDefined();
-  await expect(card).not.toContainText(bloodthirst!);
-  const execute = notes.find((note) => note.startsWith('In the Execute phase, or in the last 15 seconds'));
-  expect(execute).toBeDefined();
-  await expect(card).toContainText(execute!);
-
-  const url = page.url();
-  const guide = card.getByRole('link', { name: /Fury guide/ });
-  await expect(guide).toHaveAttribute('href', '/guides/warrior/fury');
-  expect(page.url()).toBe(url);
+  await expect(page.getByTestId('sim-rotation-saved-card')).toHaveCount(0);
 
   // The fixture's warrior-fury row is not validated, so the note is there, pill linking the spec list.
   const note = page.getByTestId('sim-answer').getByTestId('spec-fidelity-note');
@@ -258,15 +232,10 @@ test('a saved sim names the rotation it used, prints its notes in place, and car
 
 // A validated spec renders no note at all, rather than a green "all is well" line: dropping the
 // `!== 'validated'` clause in needsFidelityNote would break nothing without this.
-test('a saved sim for a validated spec carries the rotation section with no fidelity note', async ({
-  page,
-}) => {
+test('a saved sim for a validated spec carries no fidelity note', async ({ page }) => {
   await page.route('**/v1/specs', (route) => route.fulfill(fidelityRoute('validated')));
   await gotoSavedSim(page, '/sim/simfixtureab');
-  await openSimSection(page, 'rotation');
-  const card = page.getByTestId('sim-rotation-saved-card');
-  await expect(card).toBeVisible();
-  await expect(card.getByTestId('rotation-line').first()).toBeVisible();
+  await expect(page.getByTestId('sim-answer')).toBeVisible();
   await expect(page.getByTestId('spec-fidelity-note')).toHaveCount(0);
 });
 

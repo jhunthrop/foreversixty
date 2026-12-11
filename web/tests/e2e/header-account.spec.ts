@@ -21,7 +21,7 @@ const bar = (page: Page) => page.getByTestId('top-bar');
 async function signedInPage(page: Page, me: Record<string, unknown> = {}): Promise<void> {
   await signInWith(page, [OBNOXIOUS], [], me);
   await storePointer(page, armoryPointer(OBNOXIOUS));
-  await page.goto('/guides');
+  await page.goto('/bis');
   await expect(control(page)).toBeVisible();
 }
 
@@ -139,7 +139,7 @@ test.describe('the account panel, signed in', () => {
     await control(page).click();
     await Promise.all([page.waitForNavigation(), rows(page).getByTestId('selector-row-sign-out').click()]);
     expect(deleted).toBe(true);
-    await expect(page).toHaveURL(/\/guides$/);
+    await expect(page).toHaveURL(/\/bis$/);
   });
 
   test('a failed sign-out says so under the row and the row works again', async ({ page }) => {
@@ -227,7 +227,7 @@ test.describe('the account panel, signed out', () => {
 
   test('Sign in with Battle.net is the one sign-in button, over paste and the addon', async ({ page }) => {
     await signedOut(page);
-    await page.goto('/guides');
+    await page.goto('/bis');
     await control(page).click();
     await expect(panel(page).getByTestId('selector-sign-in-bnet')).toBeVisible();
     await expect(panel(page).getByTestId('selector-sign-in-email')).toHaveCount(0);
@@ -246,7 +246,7 @@ test.describe('the account sheet on a phone', () => {
   test('fits 360 px with every row a 44 px target, no sideways scroll', async ({ page }) => {
     await signInWith(page, [OBNOXIOUS], [], ACCOUNT_ME);
     await storePointer(page, armoryPointer(OBNOXIOUS));
-    await page.goto('/guides');
+    await page.goto('/bis');
     await expect(control(page)).toBeVisible();
     await control(page).click();
     const sheet = (await panel(page).boundingBox())!;
@@ -273,7 +273,7 @@ test.describe('the account sheet on a phone', () => {
     }));
     await signInWith(page, many, [], ACCOUNT_ME);
     await storePointer(page, armoryPointer(many[0]));
-    await page.goto('/guides');
+    await page.goto('/bis');
     await control(page).click();
     const sheet = (await panel(page).boundingBox())!;
     expect(sheet.y).toBeGreaterThanOrEqual(0);
@@ -293,7 +293,7 @@ test.describe('the account sheet on a phone', () => {
     page,
   }) => {
     await signedOut(page);
-    await page.goto('/guides');
+    await page.goto('/bis');
     await expect(control(page)).toHaveAttribute('aria-label', /Sign in/);
     await control(page).click();
     await expect(panel(page).getByTestId('selector-sign-in-bnet')).toBeVisible();

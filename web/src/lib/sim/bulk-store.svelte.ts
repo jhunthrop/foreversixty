@@ -64,14 +64,13 @@ import { loadLoot, sourcesByItem, type LootFile } from './loot';
 import { BUILT_IN_PHASES, fetchPhases, type PhaseRow } from './phase';
 import { loadItems, loadSets, loadTalents } from '../game/load';
 import { isKnownItem, knownItemIds, loadSimItems } from './sim-items';
-import { SLOTS, type Item, type ItemSet, type Slot, type TalentFile } from '../game/types';
+import { type Item, type ItemSet, type Slot, type TalentFile } from '../game/types';
 import { defaultSettings, withSpecForPreset, type SimSettings } from './settings';
 import { loadSimBuffs, type SimBuffFile } from './sim-buffs';
 import {
   fromAddonExport,
   fromLoggedFight,
   fromManualCode,
-  fromPlannerBuild,
   fromStoredCharacter,
   type LoadContext,
   type SourceResult,
@@ -80,13 +79,12 @@ import type { SimResult, SpecFidelity } from './types';
 import { weightStatsFor } from './weights';
 import { createPool, type SimPool } from './worker';
 
-export const TOOLS = ['gear', 'talents', 'drops', 'weights'] as const;
+export const TOOLS = ['gear', 'drops', 'weights'] as const;
 export type SimTool = (typeof TOOLS)[number];
 
-/** The three tools that send a `bulk` block, and which mode each sends. */
+/** The two tools that send a `bulk` block, and which mode each sends. */
 export const MODE_OF_TOOL: Record<Exclude<SimTool, 'weights'>, BulkMode> = {
   gear: 'gear',
-  talents: 'talents',
   drops: 'drops',
 };
 
@@ -232,11 +230,6 @@ export function createBulkStore(init: BulkStoreInit) {
     submittedDropPicks = [];
     await loadDataFor(outcome.character);
     rows = seedRows(outcome.character);
-    // Design 3.4: talent compare is Top Gear with the gear locked. Locking every slot here
-    // rather than hiding the grid means the invariant holds for the request too -- the
-    // contract validates "no candidate on a locked slot", and a page that only hid the UI
-    // could still send one through the request drawer.
-    if (init.tool === 'talents') locked = [...SLOTS];
     // `drops` mode's candidates are the picked sources alone (validateBulk rule 3) -- a
     // fresh load has no picks yet, so this replaces the seeded equipped/bag/bank rows with
     // the empty list rather than leaving them there for a mode that must refuse them.
@@ -536,7 +529,6 @@ export function createBulkStore(init: BulkStoreInit) {
     },
 
     loadAddon: (code: string) => adopt(fromAddonExport(code, ctx)),
-    loadBuild: (id: string) => adopt(fromPlannerBuild(id, ctx)),
     loadFight: (ref: string) => adopt(fromLoggedFight(ref, ctx)),
     loadCode: (code: string) => adopt(fromManualCode(code, ctx)),
     loadStored: (path: CharacterPath) => adopt(fromStoredCharacter(path, ctx)),

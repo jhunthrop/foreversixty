@@ -96,28 +96,27 @@ describe('CharacterAnswer', () => {
     const body = html(CharacterAnswer, {
       label: 'Your character',
       id: 'nf-answer',
-      page: { a: 1 },
       testid: 'ans',
     });
     expect(body).toMatch(
-      /id="nf-answer"[^>]*data-signed-in-only[^>]*data-state="loading"[^>]*data-page="\{&quot;a&quot;:1\}"/,
+      /id="nf-answer"[^>]*data-signed-in-only[^>]*data-state="loading"/,
     );
     expect(body).toContain('>Your character</span>');
     expect(body).toContain('data-answer-skeleton');
-    for (const field of ['who', 'crest', 'name', 'detail', 'message', 'next', 'links', 'action']) {
+    for (const field of ['who', 'crest', 'name', 'detail', 'message', 'links', 'action']) {
       expect(body).toContain(`data-field="${field}"`);
     }
     // the crest comes before the name: it sits at the name's left (ruling SHOULD)
     expect(body.indexOf('data-field="crest"')).toBeLessThan(body.indexOf('data-field="name"'));
     expect(body).toContain('data-crest="start"');
-    for (const sub of ['detail', 'next', 'action']) expect(body).toContain(`data-testid="ans-${sub}"`);
+    expect(body).not.toContain('data-field="next"');
+    for (const sub of ['detail', 'action']) expect(body).toContain(`data-testid="ans-${sub}"`);
   });
 
-  it("takes the guides' outer-edge crest, and names no sub-fields without a testid", () => {
-    const body = html(CharacterAnswer, { label: 'Your character', id: 'guide-answer', crest: 'end' });
+  it("takes the BiS landing's outer-edge crest, and names no sub-fields without a testid", () => {
+    const body = html(CharacterAnswer, { label: 'Your character', id: 'bis-answer', crest: 'end' });
     expect(body).toContain('data-crest="end"');
     expect(body).not.toContain('data-testid');
-    expect(body).not.toContain('data-page');
   });
 });
 

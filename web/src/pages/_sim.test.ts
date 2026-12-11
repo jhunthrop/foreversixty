@@ -1,6 +1,6 @@
 // web/src/pages/_sim.test.ts
 // The Svelte renderer has to be handed to the container explicitly, exactly as
-// _planner.test.ts and _logs.test.ts do: sim.astro mounts the Account island through
+// _logs.test.ts does: sim.astro mounts the Account island through
 // Base's `session` prop, and Astro's integrations are not loaded in a unit test, so
 // without this the container throws NoMatchingRenderer rather than rendering an empty
 // shell. sim/specs.astro takes no `session` prop and would pass either way; it shares the
@@ -48,10 +48,10 @@ describe('the sim shell', () => {
     expect(html).not.toContain('src="/sim-island.js"');
   });
 
-  it('says what the page needs and offers the planner when there is no JavaScript', async () => {
+  it('says what the page needs and offers best in slot when there is no JavaScript', async () => {
     const html = await container.renderToString(Sim);
     expect(html).toContain('runs in your browser and needs JavaScript');
-    expect(html).toContain('href="/planner"');
+    expect(html).toContain('href="/bis"');
   });
 
   it('ships no Astro island for the simulator itself, so nothing competes with the standalone bundle', async () => {
@@ -92,20 +92,20 @@ describe('the shells', () => {
   });
 
   // SEO lane 2026-11-15: the rail's spec lines carry the set's DPS, its top stats and the spec's
-  // guide and BiS links in the server HTML, from the build's own BiS files.
-  it('sim.astro server-renders every spec line with its DPS, stats, guide and BiS link', async () => {
+  // BiS links in the server HTML, from the build's own BiS files.
+  it('sim.astro server-renders every spec line with its DPS, stats and BiS link, and no guide link', async () => {
     const html = await container.renderToString(Sim);
     const rail = loadBisSetRail(activeBuild.build);
     const specs = rail.flatMap((klass) => klass.specs);
     expect(specs.length).toBeGreaterThan(0);
     expect(html.match(/data-testid="sim-bis-spec"/g)?.length).toBe(specs.length);
     for (const spec of specs) {
-      expect(html, spec.guideHref).toContain(`href="${spec.guideHref}"`);
       expect(html, spec.bisHref).toContain(`href="${spec.bisHref}"`);
       if (spec.dps !== null) expect(html, spec.name).toContain(`${spec.dps} DPS`);
       for (const stat of spec.stats) expect(html, stat.label).toContain(stat.label);
     }
     expect(html).toContain('href="/sim/weights"');
+    expect(html).not.toContain('href="/guides');
   });
 
   // The page is the tool head and the grid's mount on the flat primitives (b6ab00174): no view-gap

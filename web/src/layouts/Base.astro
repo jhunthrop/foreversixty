@@ -1,10 +1,7 @@
 ---
 // web/src/layouts/Base.astro
 // The self-hosted faces and their size-adjusted fallbacks live in
-// ../styles/fonts.css, which carries the reasoning for all of it. They are a shared module
-// rather than an import list here because src/planner-island.ts needs exactly the same set:
-// planner-island.css is the only stylesheet the API's server-rendered /b/{id} page links,
-// so a copy that lived only in this layout would leave that page in Georgia and Arial.
+// ../styles/fonts.css, which carries the reasoning for all of it.
 import '../styles/fonts.css';
 // The faces every page paints first are preloaded so the swap from the fallback face
 // happens before first paint on most connections; Vite gives them the same hashed URL
@@ -390,14 +387,8 @@ const meStorageKey = storageKey(meKey(API_BASE_URL));
           <CharacterSelector client:idle-after-load slot="account" />
         </TopBar>
         {/* A fixed breath above the footer (owner 2026-11-09), whatever the page's last block is. */}
-        {/* The API's /b/{id} page wears this shell around its own content: chrome_test.go
-            (api/internal/site) cuts a built page at the two inert comments around the slot;
-            everything above the first is its header half, everything below the second its
-            footer half. */}
         <div class="page-column" data-page-body>
-          <!--fs:page-content-->
           <slot />
-          <!--/fs:page-content-->
         </div>
         <Footer />
       </div>

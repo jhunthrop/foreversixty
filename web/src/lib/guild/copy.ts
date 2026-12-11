@@ -94,7 +94,6 @@ export const guildHomeCopy = {
     `You are not verified yet. Nobody in ${guildName} can approve members until its guild master claims it.`,
   sendGuildMasterLink: 'Send your guild master a link',
   openSim: 'Open in simulator',
-  openPlanner: 'Open in planner',
   untitledReport: 'Untitled report',
   contestButton: 'Contest this claim',
   // The true contest rules. One plain fact per line, in this order: account eligibility,

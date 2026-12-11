@@ -25,7 +25,7 @@
   import { GEAR_DOLL_WIDTH, GEAR_PAIR_GRID } from '../../lib/sim/gear-layout';
   import { HOLD_DOLL_TESTID, HOLD_META_SAMPLE, HOLD_SPEC_TOKEN } from '../../lib/sim/hold';
   import { simPageCopy as copy } from '../../lib/sim/page-copy';
-  import { gearCardCopy, rotationCardCopy } from '../../lib/sim/input-cards-copy';
+  import { gearCardCopy } from '../../lib/sim/input-cards-copy';
   import { defaultSettings } from '../../lib/sim/settings';
 
   const settings = defaultSettings();
@@ -102,9 +102,6 @@
         </div>
       </div>
     </Section>
-    {#snippet rail()}
-      <Section panel title={rotationCardCopy.title} testid="sim-hold-rotation"><span></span></Section>
-    {/snippet}
   </Page>
 </div>
 

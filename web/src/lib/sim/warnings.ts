@@ -15,7 +15,7 @@ import { grouped } from '../format/number';
 export type WarningId = 'stale' | 'capstone' | 'missing-talent' | 'at-cap' | 'wide-error';
 
 /** Where a note's trailing link goes. */
-export type WarningAction = 'sim' | 'planner';
+export type WarningAction = 'sim';
 
 export interface SimWarning {
   id: WarningId;
@@ -96,7 +96,6 @@ function missingTalentWarning(input: WarningInput, capstone: SimWarning | null):
       specDisplayName(result.request.spec),
     ),
     actionKey: gap.actionKey,
-    action: 'planner',
   };
 }
 

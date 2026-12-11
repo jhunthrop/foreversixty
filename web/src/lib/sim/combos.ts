@@ -1,12 +1,11 @@
 // web/src/lib/sim/combos.ts
 // Reading a ranked bulk result. Nothing here is a statistic: `group` already says which
 // runs are within error of the leader, `delta` already carries its own error, and the
-// ordering is the planner's. This turns those into rows, labels and a winning gear list.
+// ordering is the engine's. This turns those into rows and labels.
 import type { BulkResult, Combo, Substitution } from './bulk-types';
-import { plannerHrefForSpec } from './character';
 import { bulkCopy } from './copy';
 import { confidenceBand, formatMargin } from './estimate';
-import type { CharacterSpec, Estimate, GearSlot } from './types';
+import type { Estimate } from './types';
 import type { Item, ItemSet } from '../game/types';
 
 import { grouped } from '../format/number';
@@ -251,104 +250,6 @@ export function isEmptiedOffHand(sub: Substitution): boolean {
   return sub.kind === 'item' && sub.slot === 'off_hand' && sub.item_id === 0;
 }
 
-/**
- * One combination's substitutions written over a base gear list.
- *
- * The rule-5 sentinel REMOVES its slot rather than writing `item_id: 0` over it: this list
- * is what `buildCodeFor` (addon/build-code.ts) turns into a game code and what
- * `codeForCharacterSpec` encodes into a planner link, and neither the addon grammar nor
- * FS1 defines 0 as "empty" -- a decoder reads `off_hand=0` as an item that does not exist
- * (final whole-branch review, Important 1).
- *
- * Every step returns a new list: `baseGear` is copied once at the top and never written
- * through -- `winningGear` below and `planItHref`'s own per-row gear both rely on that to
- * leave the caller's own list untouched.
- */
-export function gearForCombo(baseGear: readonly GearSlot[], combo: Combo): GearSlot[] {
-  let gear: GearSlot[] = baseGear.map((slot) => ({ ...slot }));
-  for (const sub of combo.substitutions) {
-    if (sub.kind !== 'item' || sub.slot === undefined || sub.item_id === undefined) continue;
-    if (isEmptiedOffHand(sub)) {
-      gear = gear.filter((slot) => slot.slot !== sub.slot);
-      continue;
-    }
-    const next: GearSlot = { slot: sub.slot, item_id: sub.item_id };
-    if (sub.enchant !== undefined && sub.enchant > 0) next.enchant = sub.enchant;
-    if (sub.suffix !== undefined && sub.suffix > 0) next.suffix = sub.suffix;
-    const at = gear.findIndex((slot) => slot.slot === sub.slot);
-    gear = at >= 0 ? gear.map((slot, index) => (index === at ? next : slot)) : [...gear, next];
-  }
-  return gear;
-}
-
-/**
- * The leader's substitutions written over the base character's gear.
- *
- * Reads `result.combos[0]` directly, not the de-duplicated list `comboRows` builds: index 0
- * is always the FIRST occurrence of its own identity (nothing ranked ahead of it could share
- * it), so a de-dupe can never change which combo is at index 0 or what it contains.
- *
- * A result with no combos at all (an empty run) has no leader to write over the base gear
- * with, so this reads back the base character's own gear -- a copy of what is genuinely
- * equipped, never a fabricated `Combo` standing in for "no winner".
- */
-export function winningGear(result: BulkResult): GearSlot[] {
-  const leader = result.combos[0];
-  return leader === undefined
-    ? result.request.character.gear.map((slot) => ({ ...slot }))
-    : gearForCombo(result.request.character.gear, leader);
-}
-
-/**
- * The talents the leader ran with: a talent-compare leader's own `talents` substitution,
- * otherwise the base character's. `winningGear`'s partner, so "Copy for the game" on a
- * talents run copies the build that won rather than the one the player came in with --
- * the same substitution `planItHref` already rides onto its own link.
- */
-export function winningTalents(result: BulkResult): string {
-  const talents = result.combos[0]?.substitutions.find((sub) => sub.kind === 'talents')?.talents;
-  return talents ?? result.request.character.talents;
-}
-
-/**
- * Whether `planItHref` below has anything to open for this row. An `item` substitution
- * changes gear, so `gearForCombo` can write it over the base set. A `talents` substitution
- * changes the loadout instead, so its own `Substitution.talents` string -- the engine's
- * talents string, exactly `CharacterSpec.talents` -- can ride onto the encoded spec in its
- * place, gear untouched.
- *
- * A `set` substitution carries only the set's `name` (contract 10.1's `Substitution` has no
- * gear field -- `sim/bulk`'s own `apply` never puts a named set's items into `subs`, only
- * its label), so a row naming one can never be reconstructed without silently opening the
- * base gear and calling it the set the row actually won with. Excluded whether it is the
- * row's only substitution or mixed with others, since the row's true gear is unknowable
- * either way. A `consumes` substitution changes neither gear nor talents at all.
- */
-export function canPlanCombo(combo: Combo): boolean {
-  const kinds = new Set(combo.substitutions.map((sub) => sub.kind));
-  if (kinds.has('set')) return false;
-  return kinds.has('item') || kinds.has('talents');
-}
-
-/**
- * "Plan it" (design 1): the base character with this one row's own change opened in the
- * planner, through the same `plannerHrefForSpec`/`codeForCharacterSpec` conversion every
- * other "Open in planner" link uses (`character.ts`) -- one encoder, so no two links can
- * ever disagree about what a code encodes. Null when `canPlanCombo` says the row has
- * nothing a planner link can honestly open (see its own doc comment); the caller draws no
- * link rather than one that opens gear or a loadout this row never actually tried.
- */
-export function planItHref(result: BulkResult, combo: Combo, treeVersion: string): string | null {
-  if (!canPlanCombo(combo)) return null;
-  const talents = combo.substitutions.find((sub) => sub.kind === 'talents')?.talents;
-  const spec: CharacterSpec = {
-    ...result.request.character,
-    gear: gearForCombo(result.request.character.gear, combo),
-    ...(talents === undefined ? {} : { talents }),
-  };
-  return plannerHrefForSpec(spec, treeVersion);
-}
-
 export interface SlotSummaryRow {
   slot: string;
   item_id: number;
@@ -367,7 +268,7 @@ export interface SlotSummaryRow {
  * Design 3.3's per-slot summary: what the winner uses, and what that slot was worth.
  *
  * Reads `result.combos` directly, not `comboRows`' de-duplicated list: `winner` is index 0
- * (unaffected by a de-dupe, same reasoning as `winningGear`), and the `alone` map below is
+ * (a de-dupe never changes index 0), and the `alone` map below is
  * keyed by `${slot}:${item_id}` -- SLOT included, unlike a combo's own de-dupe identity --
  * so a finger1/finger2 duplicate pair writes two distinct keys and can never collide with
  * the one key `winner`'s own substitutions look up. A literal duplicate (the same slot
@@ -549,9 +450,8 @@ export function substitutionChipLabel(sub: Substitution): string {
  * at save time, with its own rules for several substitutions ("… and 2 more") and for an
  * empty result ("no combinations"). `SimListRow.headline` is read, never recomputed.
  *
- * Reads `result.combos[0]` directly, not `comboRows`' de-duplicated list, for the same
- * reason `winningGear` does: index 0 is always the first occurrence of its own identity, so
- * a de-dupe can never change it.
+ * Reads `result.combos[0]` directly, not `comboRows`' de-duplicated list: index 0 is always
+ * the first occurrence of its own identity, so a de-dupe can never change it.
  */
 export function headlineFor(result: BulkResult): string {
   const winner = result.combos[0];

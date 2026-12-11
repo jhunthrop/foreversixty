@@ -28,7 +28,6 @@ export const simPageCopy = {
   },
   bisSet: {
     dps: (figure: string): string => `${figure} DPS`,
-    guide: 'Guide',
     bis: 'BiS',
     /** The panel's head link: every stat's weight for one spec. */
     weights: 'All stat weights',
@@ -37,8 +36,6 @@ export const simPageCopy = {
   ways: {
     characters: 'Your characters',
     signIn: 'Sign in with Battle.net',
-    build: 'A planner build',
-    buildPlaceholder: 'foreversixty.gg/b/…',
     fight: 'A logged fight',
     fightPlaceholder: 'foreversixty.gg/reports/…?fight=2',
     load: 'Load',
@@ -59,7 +56,6 @@ export const simPageCopy = {
       armory: 'Battle.net',
       blizzard: 'Battle.net',
       manual: 'a pasted export',
-      build: 'a build',
       fight: 'a logged fight',
     } as Readonly<Record<string, string>>,
     savedMeta: (

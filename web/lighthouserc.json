@@ -4,15 +4,12 @@
       "staticDistDir": "./dist",
       "url": [
         "http://localhost/index.html",
-        "http://localhost/guides.html",
-        "http://localhost/guides/warrior/fury.html",
         "http://localhost/bis.html",
         "http://localhost/tiers.html",
         "http://localhost/tiers/tank.html",
         "http://localhost/tiers/healer.html",
         "http://localhost/bis/hunter/marksmanship.html",
         "http://localhost/setup.html",
-        "http://localhost/planner.html",
         "http://localhost/logs.html",
         "http://localhost/rankings.html",
         "http://localhost/rankings/warden-kelthas.html",
@@ -24,7 +21,6 @@
         "http://localhost/sim/specs.html",
         "http://localhost/sim/simfixtureab.html",
         "http://localhost/sim/gear.html",
-        "http://localhost/sim/talents.html",
         "http://localhost/sim/drops.html",
         "http://localhost/sim/weights.html",
         "http://localhost/changelog.html",
@@ -53,7 +49,7 @@
     "assert": {
       "assertMatrix": [
         {
-          "matchingUrlPattern": "^(?!.*/(?:index|planner|logs|setup)\\.html$)(?!.*/(?:account|premium/checkout)\\.html(?:\\?|$))(?!.*/reports/)(?!.*/sim(?:/specs|/gear|/talents|/drops|/weights)?\\.html$)(?!.*/sim/[a-z2-7]{12}\\.html$)(?!.*/bis/[a-z]+/[a-z]+\\.html$)(?!.*/guild/).*$",
+          "matchingUrlPattern": "^(?!.*/(?:index|logs|setup)\\.html$)(?!.*/(?:account|premium/checkout)\\.html(?:\\?|$))(?!.*/reports/)(?!.*/sim(?:/specs|/gear|/drops|/weights)?\\.html$)(?!.*/sim/[a-z2-7]{12}\\.html$)(?!.*/bis/[a-z]+/[a-z]+\\.html$)(?!.*/guild/).*$",
           "aggregationMethod": "median",
           "assertions": {
             "categories:performance": ["error", { "minScore": 0.95 }],
@@ -113,7 +109,7 @@
           }
         },
         {
-          "matchingUrlPattern": ".*/(?:planner|logs|setup)\\.html$",
+          "matchingUrlPattern": ".*/(?:logs|setup)\\.html$",
           "aggregationMethod": "median",
           "assertions": {
             "categories:performance": ["error", { "minScore": 0.9 }],
@@ -150,7 +146,7 @@
           }
         },
         {
-          "matchingUrlPattern": ".*/sim(?:/specs|/gear|/talents|/drops|/weights)?\\.html$",
+          "matchingUrlPattern": ".*/sim(?:/specs|/gear|/drops|/weights)?\\.html$",
           "aggregationMethod": "median",
           "assertions": {
             "categories:performance": ["error", { "minScore": 0.95 }],

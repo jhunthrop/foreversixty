@@ -11,15 +11,13 @@ export interface FloorInputs {
   raidsOpen: string | null;
   /** Each spec's published best-in-slot file. */
   bis: readonly { spec: string; generatedAt: string; href: string; icon: string }[];
-  /** Each spec guide's `updated` date. */
-  guides: readonly { spec: string; updated: string; href: string; icon: string }[];
   /** The site changelog. */
   changelog: readonly { id: string; title: string; date: string }[];
 }
 
 /** Rows that are about no one spec, kept newest first. */
 const GENERAL_KEPT = 10;
-/** Rows kept per spec (its BiS refresh and its guide update). */
+/** Rows kept per spec (its BiS refreshes). */
 const PER_SPEC_KEPT = 2;
 const CHANGELOG_ICON = 'inv_misc_book_09';
 
@@ -42,7 +40,7 @@ function raidRow(at: string): FeedRow {
     at,
     tag: 'patch',
     icon: FIRST_RAIDS[2].icon,
-    href: '/guides',
+    href: '/bis',
     date_only: true,
     segments: [
       { text: 'First raids open', style: 'strong' },
@@ -52,7 +50,7 @@ function raidRow(at: string): FeedRow {
 }
 
 function specRows(inputs: FloorInputs): FeedRow[] {
-  const bis = inputs.bis.map((file) =>
+  return inputs.bis.map((file) =>
     row({
       id: `floor:bis:${file.spec}`,
       kind: 'site',
@@ -68,20 +66,6 @@ function specRows(inputs: FloorInputs): FeedRow[] {
       ],
     }),
   );
-  const guides = inputs.guides.map((guide) =>
-    row({
-      id: `floor:guide:${guide.spec}`,
-      kind: 'site',
-      at: guide.updated,
-      tag: 'guides',
-      icon: guide.icon,
-      href: guide.href,
-      spec: guide.spec,
-      crest: specCrest(guide.spec),
-      segments: [{ text: `${specLabel(guide.spec)} guide`, style: 'strong' }, { text: ' updated' }],
-    }),
-  );
-  return [...bis, ...guides];
 }
 
 const newestFirst = (a: FeedRow, b: FeedRow) => b.at.localeCompare(a.at);

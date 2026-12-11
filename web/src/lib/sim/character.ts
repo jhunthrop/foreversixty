@@ -30,7 +30,6 @@ import {
   type FS1Set,
 } from '../fs1/fs1';
 import { indexTalents, type TalentIndex } from '../game/rules';
-import type { PlannerStore } from '../planner/store.svelte';
 import type { BuildDraft, ClassRow, Gear, RaceRow, Slot, TalentFile } from '../game/types';
 import { BASE_LEVEL, SLOTS } from '../game/types';
 import { SPECS } from './specs';
@@ -100,9 +99,6 @@ export const PLACEHOLDER_CHARACTER_NAMES: ReadonlySet<string> = new Set([
   'Sim',
   'breakdown',
 ]);
-
-/** `<region>/<ruleset>/<slug>`: the key a stored character's source carries. */
-const CHARACTER_KEY = /^[a-z0-9-]+\/[a-z0-9-]+\/[^/\s]+$/;
 
 /**
  * `race_slug` for a character whose source did not record a race. A combat log records
@@ -220,26 +216,6 @@ export function fromBuildDraft(
 }
 
 /**
- * The planner's live state as a character. It is `fromBuildDraft` over `store.toDraft()`,
- * so there is exactly one conversion in the codebase and the sim cannot disagree with the
- * planner about what a build is. Null while the planner's data is still loading, and null
- * again when `classRow` or `raceRow` cannot resolve: `store.toDraft()` throws for either
- * (`store.svelte.ts`'s own guard), and both can go unresolved on untrusted input this
- * function does not control -- an unvalidated `?class=`/`?race=` query string, or a decoded
- * FS1 code naming a class or race the reference data does not have. Treating that the same
- * as "still loading" is what keeps the automatic `$effect` in `Planner.svelte` from throwing
- * on a bad link instead of simply staying idle.
- */
-export function characterFromPlanner(store: PlannerStore): SimCharacter | null {
-  if (store.talents === null || store.classes.length === 0) return null;
-  if (store.classRow === null || store.raceRow === null) return null;
-  return fromBuildDraft(store.toDraft(), store.talents, store.classes, store.races, {
-    name: '',
-    source: { kind: 'manual', ref: '', captured_at: new Date().toISOString() },
-  });
-}
-
-/**
  * The engine's talents string: one decimal digit per talent in tab order, trees joined by
  * "-", trailing zeros trimmed inside each tree. An empty tree is the empty string, which is
  * why a build with nothing in the last tree ends in a dash, exactly as the contract's
@@ -324,25 +300,6 @@ export function codeForCharacterSpec(spec: CharacterSpec, dataBuild: string): st
 }
 
 /**
- * `/planner?code=...` for a `CharacterSpec`, through `codeForCharacterSpec` -- the one URL
- * template every "Open in planner"/"Plan it" link builds. `plannerHrefFor` below reaches it
- * once it has turned a live character's `point_order` into a `CharacterSpec` via
- * `toCharacterSpec`; `combos.ts`'s `planItHref` reaches it straight from a bulk result's own
- * stored `CharacterSpec`, substitutions applied; a saved sim's "Open in planner" link
- * (SavedSim.svelte) reaches it the same way `planItHref` does -- the stored request's own
- * `CharacterSpec.talents` is already the ground truth there, with no `TalentIndex` or
- * `point_order` to reconstruct one through at all (defect fixed here: SavedSim.svelte used
- * to build its strip's `character` with `point_order: []` and hand it to `plannerHrefFor`,
- * which zeroed every talent through `toCharacterSpec`'s `talentsString(index, [])` -- a
- * saved sim's own point-order is genuinely unknowable, the honest-empty rule `sources.ts`
- * already follows for a combat log, but its final talent RANKS are not: they are sitting
- * in the stored request's own `character.talents` string, untouched).
- */
-export function plannerHrefForSpec(spec: CharacterSpec, dataBuild: string): string {
-  return `/planner?code=${encodeURIComponent(codeForCharacterSpec(spec, dataBuild))}`;
-}
-
-/**
  * The inverse of talentsString: one decimal digit per talent in tab order, per tree,
  * dash-joined ("01102123133-12312312-"). Every rank talentsString ever wrote is a single
  * digit, so this is exact, unlike an FS1 code's own base-36 tree field, which loses
@@ -417,41 +374,6 @@ export function toCharacterSpec(
   return cooldowns.length === 0
     ? spec
     : { ...spec, cooldowns: cooldowns.map((row) => ({ ...row, at_sec: [...row.at_sec] })) };
-}
-
-/**
- * Where "Open in planner" goes. `index` is null while the character's talent file is still
- * streaming in (or never resolves): the link must render from first paint rather than stay
- * absent or disabled, so it starts here -- class and race only, exactly the URL this
- * function has always emitted -- and upgrades in place once the file loads.
- *
- * With an index, the character's talents, gear and professions ride along as an FS1 v2
- * code, through `codeForCharacterSpec` -- the same conversion `ComboResults.svelte`'s own
- * "Open in planner" link already uses, so the two links can never disagree about what a
- * code encodes (newcomer MAJOR, review.md:82-88: the link used to open a blank character).
- *
- * The spec itself is `toCharacterSpec`, not a second hand-built literal: a first version of
- * this function rebuilt the same fields inline and, in doing so, dropped `professions` --
- * `toCharacterSpec` omits that key only when the character truly has none (character.ts:319),
- * and the hand-built literal had no such key at all, so a combat-log character with
- * professions silently lost them from its own planner link (task-2 fix round 1's review,
- * Important). `character.buffs`/`character.consumables` ride along because `toCharacterSpec`
- * requires them, but `codeForCharacterSpec` never reads a spec's `buffs`/`consumes` fields
- * (character.ts:296-309 above), so neither ends up in the encoded code either way.
- */
-export function plannerHrefFor(character: SimCharacter, index: TalentIndex | null): string {
-  // A character the site holds opens in the planner by its key, so the planner loads the
-  // account's own build and the click leaves the pointer where it is.
-  const { kind, ref } = character.source;
-  if ((kind === 'armory' || kind === 'blizzard' || kind === 'addon') && CHARACTER_KEY.test(ref)) {
-    return `/planner?character=${encodeURIComponent(ref)}`;
-  }
-  if (index === null) {
-    const params = new URLSearchParams({ class: character.class_slug, race: character.race_slug });
-    return `/planner?${params.toString()}`;
-  }
-  const spec = toCharacterSpec(character, index, character.buffs, character.consumables);
-  return plannerHrefForSpec(spec, character.tree_version);
 }
 
 export type CharacterResult = { ok: true; character: SimCharacter } | { ok: false; message: string };

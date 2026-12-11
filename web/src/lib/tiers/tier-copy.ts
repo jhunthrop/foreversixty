@@ -23,7 +23,6 @@ export interface NoteSegment {
 const DPS_FIGHT_SECONDS = 180;
 /** The stand-in tank boss: the target the character already fights, three levels above a 60. */
 const TANK_BOSS_LEVEL = 63;
-const LEVELING_BANDS_HREF = '/bis';
 /** The log rankings: how specs do in real raid logs, the counterpart to this page's sim. */
 const LOG_RANKINGS_HREF = '/rankings';
 
@@ -97,14 +96,6 @@ function gearSentence(ctx: NoteContext): string {
   return `Every spec is simmed in its best ${ctx.presetLabel} gear, with enchants a fresh level 60 can buy, raid buffs and consumables, as ${raceBasis(ctx.faction)}, named under it.`;
 }
 
-function freshSixty(): NoteSegment[] {
-  return [
-    { text: ' At a fresh 60 the order differs: ' },
-    { text: 'see the leveling bands', href: LEVELING_BANDS_HREF },
-    { text: '.' },
-  ];
-}
-
 /** "S is within 5% of the top, A within 10%, ..., D beyond." */
 function tierLetterSentence(): string {
   const last = TIER_BANDS[TIER_BANDS.length - 1]!;
@@ -133,7 +124,6 @@ function dpsColumns(ctx: NoteContext): ReadColumn[] {
         },
         { text: 'the log rankings', href: LOG_RANKINGS_HREF },
         { text: '.' },
-        ...freshSixty(),
       ],
     },
     {
@@ -217,7 +207,6 @@ function raidFightColumns(ctx: NoteContext): ReadColumn[] {
         {
           text: `${HEALER_LEAD} The healer heals its share alone, so no other healer snipes its heals. No level-60 Forever log exists yet: the fight is fitted to Classic logs until launch logs exist.`,
         },
-        ...freshSixty(),
       ],
     },
     {
@@ -244,7 +233,6 @@ function gearFightColumns(ctx: NoteContext): ReadColumn[] {
         {
           text: `${HEALER_LEAD} No level-60 log is behind this order yet: it rests on the sim’s heal model until launch logs exist.`,
         },
-        ...freshSixty(),
       ],
     },
     {
@@ -277,7 +265,7 @@ function tankColumns(ctx: NoteContext): ReadColumn[] {
         },
       ],
     },
-    { label: 'The gear', body: [{ text: gearSentence(ctx) }, ...freshSixty()] },
+    { label: 'The gear', body: [{ text: gearSentence(ctx) }] },
   ];
 }
 
@@ -476,7 +464,6 @@ export const tiersCopy = {
     signIn: 'Sign in',
     signInHref: (path: string): string => `/login?next=${encodeURIComponent(path)}`,
     bis: 'Best in slot',
-    guide: 'Guide',
     /** The hero's stat labels (book spec 3.5); the figure's own label is its unit. */
     gapLabel: 'Gap to #1',
     leaderLabel: '#1',

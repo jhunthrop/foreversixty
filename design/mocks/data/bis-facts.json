@@ -1,7 +1,7 @@
 {
  "dps-60": {
   "id": "dps-60",
-  "path": "/bis/hunter/marksmanship/60",
+  "path": "/bis/hunter/marksmanship",
   "mock": "web-bis-dps-60.html",
   "class": "hunter",
   "spec": "marksmanship",
@@ -562,7 +562,7 @@
  },
  "healer-60": {
   "id": "healer-60",
-  "path": "/bis/priest/holy/60",
+  "path": "/bis/priest/holy",
   "mock": "web-bis-healer-60.html",
   "class": "priest",
   "spec": "holy",
@@ -1135,7 +1135,7 @@
  },
  "tank-60": {
   "id": "tank-60",
-  "path": "/bis/warrior/protection/60",
+  "path": "/bis/warrior/protection",
   "mock": "web-bis-tank-60.html",
   "class": "warrior",
   "spec": "protection",

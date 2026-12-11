@@ -1,7 +1,7 @@
 <!-- web/src/components/sim/SimTalentsSection.svelte -->
 <!-- The character's talents (sim spec 2026-11-06 §4.5 item 4; spec 2026-11-04-sim-results 4.7): an
-     open Section with Open in planner as its action, holding the site's read-only trees (TalentTrees
-     view, talent-tree lane 2026-11-10): the planner's cells, arrows, art and tooltip, the tree tabs
+     open Section holding the site's read-only trees (TalentTrees view, talent-tree lane
+     2026-11-10): the cells, arrows, art and tooltip, the tree tabs
      below 768. It reads the request only, so the landing shows it before a run. A string that does
      not fit today's trees keeps its split and says why nothing is drawn. -->
 <script lang="ts">
@@ -10,7 +10,6 @@
   import { loadOptional, dataUrl, loadTalents } from '../../lib/game/load';
   import { indexTalents } from '../../lib/game/rules';
   import type { TalentFile } from '../../lib/game/types';
-  import { plannerHrefForSpec } from '../../lib/sim/character';
   import { talentsCardCopy as copy } from '../../lib/sim/input-cards-copy';
   import { talentRanks } from '../../lib/sim/talent-loadouts';
   import { talentsFit } from '../../lib/sim/talents-fit';
@@ -69,14 +68,11 @@
   $effect(() => {
     void load();
   });
-
-  const plannerHref = $derived(plannerHrefForSpec(character, activeBuild.build));
 </script>
 
 <Section
   panel
   title={copy.title}
-  action={{ label: copy.planner, href: plannerHref }}
   testid="sim-talents-card"
 >
   <div>

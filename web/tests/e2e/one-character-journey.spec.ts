@@ -11,7 +11,6 @@
 import type { Page } from '@playwright/test';
 import { expect, test, apiUnreachable, GUILD_OVERVIEW_READS } from './support/test';
 import { API, devLogin, pointerOf, serveShells, signInThroughProxy } from './support/local-stack';
-import { expectClass, pointsSpent, raceSelect } from './support/planner';
 
 test.beforeEach(({ page }) => apiUnreachable(page, ...GUILD_OVERVIEW_READS));
 
@@ -21,7 +20,7 @@ const BOW = 'us/pvp/bow-jackzon';
 const PIPSQUEAK = 'us/pvp/pipsqueak';
 
 /** What the account's record says Bow Jackzon is: the journey asserts the page agrees with it. */
-const bow = { race: '', raceSlug: '', spec: '', headId: 0, points: 0, split: '' };
+const bow = { race: '', spec: '', split: '' };
 
 test.skip(process.env.W11_JOURNEY !== '1', 'needs the local stack (W11_JOURNEY=1)');
 test.use({ viewport: { width: 1280, height: 900 } });
@@ -40,11 +39,8 @@ test.beforeEach(async ({ page, context }) => {
   };
   const record = me.data.characters.find((character) => character.key === BOW);
   bow.race = record?.race ?? '';
-  bow.raceSlug = bow.race.toLowerCase().replace(/[ ]+/g, '-');
   bow.spec = (record?.spec ?? '').replace(/([a-z])([A-Z])/g, '$1 $2');
-  bow.headId = record?.build?.gear?.head ?? 0;
   const points = record?.build?.talents?.points ?? [];
-  bow.points = points.reduce((sum, count) => sum + count, 0);
   bow.split = points.join('/');
   await signInThroughProxy(context, WEB, session);
   await serveShells(context, `${process.cwd()}/dist`);
@@ -92,39 +88,9 @@ test('the chosen character follows the player through every page', async ({ page
   });
   await shot(page, '01-selector-chosen');
 
-  // 2. The planner opens on that character: its race, level, talents and gear, not the first legal race.
-  await page.goto('/planner');
-  await expectClass(page, 'hunter');
-  await expect(raceSelect(page)).toHaveValue(bow.raceSlug);
-  await expect(page.getByTestId('planner-code-note')).toHaveCount(0);
-  // Spec 2026-11-08 4.1: the title, then the meta line (race, level, the leading spec).
-  await expect(page.getByTestId('page-title')).toHaveText('Hunter talents');
-  await expect(page.getByTestId('planner-meta')).toHaveText(`${bow.race} · Level 60 · ${bow.spec} Hunter`);
-  await expect(page.getByRole('main')).toContainText('Bow Jackzon');
-  const spent = Number.parseInt((await pointsSpent(page).innerText()).trim(), 10);
-  expect(spent).toBeGreaterThan(0);
-  // The planner shows the points the record carries, never "25 of 51" beside "has spent 51".
-  expect(spent).toBe(bow.points);
-  await expect(page.getByTestId('planner-build-origin')).toHaveCount(0);
-  await expect(page.getByTestId('planner-send')).toHaveText('Send this build to Bow Jackzon');
-  const simLink = page.getByTestId('planner-sim-link');
-  // "Sim this build" is in the head's answer (the card under Send is retired), inside the first screen.
-  await expect(page.getByTestId('planner-answer').getByTestId('planner-sim-link')).toBeVisible();
-  const simBox = (await simLink.boundingBox())!;
-  expect(simBox.y + simBox.height).toBeLessThan(900);
-  const href = (await simLink.getAttribute('href')) ?? '';
-  const code = new URL(href, WEB).searchParams.get('code') ?? '';
-  expect(code).toContain(`hunter:${bow.raceSlug}`);
-  expect(code).toContain(`head=${bow.headId}`);
-  expect(code).toContain('who=Bow%20Jackzon');
-  expect(code).toContain('level=60');
-  await expect(selector(page)).toContainText('Bow Jackzon');
-  expect(await pointerOf(page)).toMatchObject({ source: 'armory', ref: BOW });
-  await shot(page, '02-planner');
-
-  // 3. "Sim this build": the simulator shows the character, not a bare code.
+  // 2. The simulator opens on that character, not a bare code.
   // The head (spec 2026-11-06-sim §4.3): the name as the title, the meta line, the gear's source.
-  await simLink.click();
+  await page.goto('/sim');
   await expect(page.getByTestId('page-title')).toHaveText('Bow Jackzon');
   await expect(page.getByTestId('sim-head-meta')).toContainText(`${bow.race} ${bow.spec} Hunter · Level 60`);
   await expect(page.getByTestId('sim-head-source')).toHaveText(/^Gear from /);
@@ -143,7 +109,7 @@ test('the chosen character follows the player through every page', async ({ page
   await expect(page.getByText('Sign in with Battle.net to find your characters')).toHaveCount(0);
   expect(await pointerOf(page)).toMatchObject({ source: 'armory', ref: BOW });
 
-  // 4. The character's own page reads as owned.
+  // 3. The character's own page reads as owned.
   await page.goto('/character/us/pvp/bow-jackzon');
   // Owned: the page reads its gear against the player's levels.
   await expect(page.getByRole('main')).toContainText('from your talents');
@@ -154,7 +120,7 @@ test('the chosen character follows the player through every page', async ({ page
   await headerIs(page, 'Bow Jackzon', `${bow.spec} Hunter · 60`);
   await shot(page, '04-character');
 
-  // 5. Rankings, BiS and the account page speak for the same character.
+  // 4. Rankings, BiS and the account page speak for the same character.
   await page.goto('/rankings');
   await expect(page.getByRole('main')).toContainText(`${bow.spec} Hunters`);
   await expect(page.getByRole('main')).toContainText('Bow Jackzon');
@@ -173,36 +139,7 @@ test('the chosen character follows the player through every page', async ({ page
   await expect(page.getByTestId('character-current-pill')).toHaveCount(1);
   await shot(page, '07-account');
 
-  // 6. A guild member's gear opens in the planner without changing the header.
-  await page.goto('/guild/us/pvp/lifecycle-test#roster');
-  const ashenveil = page.getByText('Ashenveil').first();
-  await expect(ashenveil).toBeVisible();
-  // Ashenveil's row, by her class: the link carries her own export. A roster that holds her back
-  // for approval has no such link (the shared local guild moves between walks), so the same
-  // export, named as her addon names it, opens the planner directly.
-  const rosterLink = page.locator('a[href*="%3Apaladin%3A"]', { hasText: 'Open in planner' }).first();
-  if ((await rosterLink.count()) > 0) {
-    await rosterLink.click();
-  } else {
-    const input = await fetch(`${API}/v1/characters/us/pvp/ashenveil/sim-input`);
-    const exported = ((await input.json()) as { data: { gear: string } }).data.gear;
-    const named = exported.includes('who=') ? exported : `${exported}|who=Ashenveil:Realm`;
-    await page.goto(`/planner?code=${encodeURIComponent(named)}`);
-  }
-  await expectClass(page, 'paladin');
-  await headerIs(page, 'Bow Jackzon', `${bow.spec} Hunter · 60`);
-  expect(await pointerOf(page)).toMatchObject({ source: 'armory', ref: BOW });
-  // Never a Paladin build sent to a Hunter. The origin is said once (spec 2026-11-08 ruling
-  // MUST 1): her export arrives with its note, so the gold origin line is dropped beside it.
-  await expect(page.getByTestId('planner-code-note')).toBeVisible();
-  await expect(page.getByTestId('planner-build-origin')).toHaveCount(0);
-  await expect(page.getByTestId('planner-send')).toHaveText(
-    'This is a Paladin build; Bow Jackzon is a Hunter',
-  );
-  await expect(page.getByTestId('planner-send')).toBeDisabled();
-  await shot(page, '08-guild-gear-in-planner');
-
-  // 7. On a later visit (a fresh tab session) the header says the character was restored, and
+  // 5. On a later visit (a fresh tab session) the header says the character was restored, and
   // its Forget clears the pointer so the header falls back to the account's main.
   await page.evaluate(() => window.localStorage.removeItem('fs.lastActiveAt'));
   await page.goto('/sim');
@@ -224,39 +161,6 @@ test('the chosen character follows the player through every page', async ({ page
   await expect(page.getByTestId('sim-answer-label')).toHaveText('Not simulated yet');
   await expect(page.getByTestId('sim-run-button')).toBeDisabled();
   await shot(page, '13-sim-landing');
-});
-
-test('a class tile opens a class and leaves the character alone', async ({ page }) => {
-  await page.goto('/tiers');
-  await choose(page, BOW);
-  await headerIs(page, 'Bow Jackzon', `${bow.spec} Hunter · 60`);
-  await page.goto('/planner?class=mage');
-  await expectClass(page, 'mage');
-  await expect(page.getByTestId('planner-sim-link')).toHaveCount(0);
-  await headerIs(page, 'Bow Jackzon', `${bow.spec} Hunter · 60`);
-  expect(await pointerOf(page)).toMatchObject({ source: 'armory', ref: BOW });
-  await expect(page.getByTestId('planner-send')).toHaveText('This is a Mage build; Bow Jackzon is a Hunter');
-  await expect(page.getByTestId('planner-send')).toBeDisabled();
-  await shot(page, '10-class-tile');
-});
-
-test('a linked code never replaces the character, and a nameless one is never the pointer', async ({
-  page,
-}) => {
-  await page.goto('/tiers');
-  await choose(page, BOW);
-  const nameless = 'FS1:1.60.1.70450:hunter:human:0/0/0:';
-  await page.goto(`/sim?code=${encodeURIComponent(nameless)}`);
-  await expect(page.getByTestId('sim-head-meta')).toBeVisible();
-  // Nobody is named: the title is the spec, and the gear is not claimed for the addon.
-  await expect(page.getByTestId('page-title')).not.toHaveText('Bow Jackzon');
-  await expect(page.getByTestId('sim-head-source')).toHaveText(/^Gear from a pasted export/);
-  expect(await pointerOf(page)).toMatchObject({ source: 'armory', ref: BOW });
-  await page.goto(`/planner?code=${encodeURIComponent(nameless)}`);
-  await expectClass(page, 'hunter');
-  expect(await pointerOf(page)).toMatchObject({ source: 'armory', ref: BOW });
-  await headerIs(page, 'Bow Jackzon', `${bow.spec} Hunter · 60`);
-  await shot(page, '11-linked-code');
 });
 
 test('pasting Pipsqueak’s export makes Pipsqueak the current character', async ({ page }) => {
@@ -314,26 +218,13 @@ test('signing in settles the pointer on the main, and signing out clears it', as
 test.describe('at 360 px', () => {
   test.use({ viewport: { width: 360, height: 800 } });
 
-  test('In the game, the simulator card and the account card hold at phone width', async ({ page }) => {
+  test('the simulator and the account card hold at phone width', async ({ page }) => {
     // The header chooser is a desktop control: choose there, then narrow the window.
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto('/tiers');
     await choose(page, BOW);
     await page.setViewportSize({ width: 360, height: 800 });
-    await page.goto('/planner');
-    // The retired character card's successor is the In the game section (spec 2026-11-08 4.7).
-    const card = page.getByTestId('planner-in-game');
-    await expect(card).toContainText('Bow Jackzon');
-    await expect(page.getByTestId('planner-send')).toHaveText('Send this build to Bow Jackzon');
-    await expect(page.getByTestId('planner-sim-link')).toBeVisible();
-    // The section holds at phone width: nothing in it is wider than it is, and it sits inside 360.
-    const fits = await card.evaluate((el) => el.scrollWidth <= el.clientWidth);
-    expect(fits).toBe(true);
-    expect((await card.boundingBox())!.x + (await card.boundingBox())!.width).toBeLessThanOrEqual(360);
-    await card.scrollIntoViewIfNeeded();
-    if (CAPTURES !== undefined) await card.screenshot({ path: `${CAPTURES}/w12-16-planner-card-360.png` });
-
-    await page.getByTestId('planner-sim-link').click();
+    await page.goto('/sim');
     await expect(page.getByTestId('page-title')).toHaveText('Bow Jackzon');
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
     if (CAPTURES !== undefined)

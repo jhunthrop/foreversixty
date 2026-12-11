@@ -33,7 +33,6 @@ export const gearCardCopy = {
 
 export const talentsCardCopy = {
   title: 'Talents',
-  planner: 'Open in planner',
   doesNotFit:
     'These talents were saved on an older talent layout. The point split above is as saved; the trees have changed since, so they are not drawn.',
   failed: "Talents didn't load.",
@@ -71,20 +70,3 @@ export const aurasCardCopy = {
   improved: ', improved',
 } as const;
 
-export const rotationCardCopy = {
-  title: 'Rotation',
-  /** The section's meta: before a run, then with this run's casts. */
-  meta: (spec: string, level: number) => `${spec}, at ${level}`,
-  metaRan: (spec: string, level: number) => `${spec}, at ${level} · casts per fight`,
-  beforePull: 'Before the pull',
-  thenPriority: 'Then, from the top at every decision',
-  cast: 'Cast',
-  notCast: 'Not cast in this run',
-  casts: (count: number) => (count === 1 ? '1 cast' : `${count} casts`),
-  otherCooldowns: 'Other cooldowns as they come up',
-  thisRun: (names: string) => `This run: ${names}.`,
-  rank: (rank: number) => `Rank ${rank}`,
-  prepullAt: (seconds: number) => `-${seconds} s`,
-  guide: (spec: string) => `${spec} guide`,
-  noRotation: (spec: string) => `The ${spec} rotation is not on file for this build.`,
-} as const;

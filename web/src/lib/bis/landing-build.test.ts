@@ -3,7 +3,6 @@ import { describe, expect, it } from 'vitest';
 import classes from '../../data/classes.json';
 import activeBuild from '../../data/active-build.json';
 import { SPECS } from '../sim/specs';
-import { LANDING_BANDS } from './landing-bands';
 import { loadLandingData } from './landing-build';
 
 const data = loadLandingData(activeBuild.build);
@@ -24,11 +23,6 @@ describe('loadLandingData', () => {
       .find((card) => card.slug === 'druid')
       ?.specs.find((spec) => spec.specSlug === 'feral-bear');
     expect(bear?.role).toBe('tank');
-  });
-
-  it('has one caption per band, the first always naming its sources', () => {
-    expect(data.captions.map((caption) => caption.band)).toEqual([...LANDING_BANDS]);
-    expect(data.captions[0]?.same).toBe(false);
   });
 
   it('keys the browser config by class slug and spec key, with each class’s first spec as its default', () => {

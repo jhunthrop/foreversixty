@@ -104,7 +104,7 @@ test.describe('book step 3 captures (BiS)', () => {
     await view(page, 'bis-fury-1440-loading');
     await page.unrouteAll({ behavior: 'ignoreErrors' });
     // Empty: a source filter that leaves every slot without a pick.
-    await page.goto('/bis/hunter/marksmanship?band=20&sources=pvp');
+    await page.goto('/bis/hunter/marksmanship?sources=pvp');
     await ready(page);
     await view(page, 'bis-hunter-1440-empty');
     // Error: the full data answers 500; the page keeps its first band shown.
@@ -118,7 +118,7 @@ test.describe('book step 3 captures (BiS)', () => {
     await page.setViewportSize({ width: 1440, height: 1000 });
     await page.goto(SPECS[0].path);
     await ready(page);
-    await page.getByTestId('control-band-50').hover();
+    await page.getByTestId('control-faction-horde').hover();
     await view(page, 'bis-fury-1440-control-hover');
     await page.getByTestId('control-faction-alliance').focus();
     await page.keyboard.press('ArrowRight');

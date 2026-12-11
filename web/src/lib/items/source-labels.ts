@@ -4,11 +4,8 @@ import { upperFirst } from '../text';
 // own source cell (`lib/bis/copy.ts`'s `bisCopy.craftedSourceLabel`/`pvpSourceLabel`) say
 // identically for the same source -- split out of `bis/copy.ts` itself, which otherwise
 // pulls every OTHER /bis-page-only string (headers, panels, footer, character card -- the
-// full leveling-BiS rebuild) into every bundle that imports these two small functions
-// (harness review, 2026-09-30: `tooltip.ts` importing the whole `bisCopy` object for only
-// `craftedSourceLabel`/`pvpSourceLabel` bloated `planner-island.js`, which never shows a
-// word of /bis copy, by ~2.7 KB raw once that rebuild's own copy module grew -- a module's
-// unused object properties are not tree-shakeable, only its unused EXPORTS are). This file
+// full BiS rebuild) into every bundle that imports these two small functions
+// (a module's unused object properties are not tree-shakeable, only its unused EXPORTS are). This file
 // has no dependency on `bis/copy.ts` or anything else BiS-specific, so any shared surface
 // (the tooltip, a future non-BiS source line) can import it without paying for a page it
 // never renders.

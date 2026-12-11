@@ -52,7 +52,7 @@ const heroConfig: HomeHeroConfig = {
     TIER_FACTION_ORDER.map((faction) => [faction, tierHeroViews(tiers.lists[faction], faction)]),
   ) as HomeHeroConfig['heroes'],
   links: Object.fromEntries(
-    Object.entries(specViews).map(([key, view]) => [key, { bis: view.bisHref, guide: view.guideHref }]),
+    Object.entries(specViews).map(([key, view]) => [key, { bis: view.bisHref }]),
   ),
 };
 const week = loadWeekViews(tiers);
@@ -91,7 +91,7 @@ const classes = pickerClasses(BIS_LINKS);
       <div class="home-in" data-testid="home-signed-in-root">
         <h1 class="sr-only">{tiersCopy.card.heading}</h1>
         <div id={HOME_HERO_ID} data-testid="home-signed-in">
-          <SpecHero background="art" nameSize="home" bisHref="/bis" guideHref="/guides" testid="home-hero">
+          <SpecHero background="art" nameSize="home" bisHref="/bis" testid="home-hero">
             <button type="button" class={button('secondary')} data-field="retry" hidden>
               {homeCopy.tryAgain}
             </button>

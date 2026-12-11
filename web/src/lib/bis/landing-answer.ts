@@ -2,7 +2,7 @@
 // What the /bis landing's head answer counts (landing-answer-view.ts paints it): how many of the
 // character's band's best-in-slot slots it already wears and which slots the band has no pick for,
 // as the shared AnswerSpec contract (lib/character-header/types.ts), and the one action (the
-// character's own spec page at its own band).
+// character's own spec page at level 60).
 import type { MeCharacter } from '../account/api';
 import type { AnswerSpec, HeaderAction, HeaderAnswer } from '../character-header/types';
 import { characterSpecName } from '../character-spec';
@@ -10,10 +10,10 @@ import { homeHeroCardsCopy } from '../home-panel-copy';
 import { SLOTS, type Slot } from '../game/types';
 import { wearsListedBest } from './best-in-slot';
 import { bandEntryFor, fetchBisFile } from './hover';
-import { FIRST_BAND_LEVEL, bandForCharacter } from './landing-bands';
+import { MAX_BAND } from './band-levels';
+import { FIRST_BAND_LEVEL } from './landing-bands';
 import { classFor, specKeyFor, type LandingConfig } from './landing-config';
 import { landingCopy } from './landing-copy';
-import { levelingSpecKey } from '../leveling/leveling-plan';
 import { specLinkHref } from './landing-links';
 import { slotDisplayLabel } from './slot-display-labels';
 import { hasKnownSource } from './source-cell';
@@ -109,8 +109,7 @@ async function bandEntryOf(
 ): Promise<BisBand | undefined> {
   const file = await (options.fetchFile ?? fetchBisFile)(options.build, specKey);
   if (file === null) return undefined;
-  const band = bandForCharacter(character.level);
-  return bandEntryFor(file, band, character.faction ?? DEFAULT_LOOKUP_FACTION);
+  return bandEntryFor(file, MAX_BAND, character.faction ?? DEFAULT_LOOKUP_FACTION);
 }
 
 /** The BiS count answer for a character that is at or above level 20 and has gear on file. */
@@ -152,28 +151,24 @@ export function landingAnswerSpec(
   return bisAnswerSpec({
     build: config.build,
     ...(fetchFile === undefined ? {} : { fetchFile }),
-    specKeyOf: (character) =>
-      specKeyFor(config, character.class, characterSpecName(character)) ?? levelingSpecKey(character),
+    specKeyOf: (character) => specKeyFor(config, character.class, characterSpecName(character)),
   });
 }
 
 /** The character's own spec page at its own band and faction; the pointer to the grid for an unknown class. */
 export function landingAction(character: MeCharacter, config: LandingConfig): HeaderAction {
   const cls = classFor(config, character.class);
-  // No spec yet (a fresh import): the class's leveling spec, never a "pick a spec" prompt.
-  const specKey =
-    specKeyFor(config, character.class, characterSpecName(character)) ?? levelingSpecKey(character);
+  // No spec yet (a fresh import): the class's default spec, never a "pick a spec" prompt.
+  const specKey = specKeyFor(config, character.class, characterSpecName(character));
   const spec = cls === undefined ? undefined : config.specs[specKey ?? cls.defaultSpecKey];
   if (cls === undefined || spec === undefined) {
     return { label: landingCopy.fallbackAction, href: landingCopy.fallbackHref };
   }
-  const band = bandForCharacter(character.level);
   return {
-    label: landingCopy.leadButton(spec.name, band),
+    label: landingCopy.leadButton(spec.name),
     href: specLinkHref({
       classSlug: spec.classSlug,
       specSlug: spec.specSlug,
-      band,
       faction: character.faction,
     }),
   };

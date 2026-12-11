@@ -34,9 +34,9 @@ test.describe('aria-current', () => {
     await expect(door(page, 'Sim')).toHaveAttribute('aria-current', 'page');
   });
 
-  test('the Guides door carries aria-current=page on a guide sub-path', async ({ page }) => {
-    await page.goto('/guides/warrior');
-    await expect(door(page, 'Guides')).toHaveAttribute('aria-current', 'page');
+  test('the Best in slot door carries aria-current=page on a BiS sub-path', async ({ page }) => {
+    await page.goto('/bis/warrior/fury');
+    await expect(door(page, 'Best in slot')).toHaveAttribute('aria-current', 'page');
     await expect(door(page, 'Home')).not.toHaveAttribute('aria-current', 'page');
   });
 });
@@ -51,6 +51,10 @@ test.describe('the side nav', () => {
     await page.goto('/');
     const labels = await primaryNav(page).locator('a.door .door-label').allTextContents();
     expect(labels).toEqual(NAV_SECTIONS.flatMap((section) => section.doors.map((d) => d.label)));
+    // The class and spec guides and the talent planner are gone (raid-first rework).
+    expect(labels).not.toContain('Guides');
+    expect(labels).not.toContain('Planner');
+    await expect(primaryNav(page).locator('a[href^="/guides"], a[href^="/planner"]')).toHaveCount(0);
     const headings = await primaryNav(page).locator('.grp-h').allTextContents();
     expect(headings).toEqual(NAV_SECTIONS.flatMap((section) => (section.label ? [section.label] : [])));
     await expect(sideNav(page).locator('.foot')).toHaveCount(0);
@@ -60,7 +64,7 @@ test.describe('the side nav', () => {
   });
 
   test('is 272 px wide, pinned left, with the page beside it', async ({ page }) => {
-    await page.goto('/guides');
+    await page.goto('/bis');
     expect(await navWidth(page)).toBe(SIDE_NAV_PX);
     const nav = (await navColumn(page).boundingBox())!;
     expect(nav.x).toBe(0);
@@ -86,7 +90,7 @@ test.describe("the viewer's guild", () => {
   const GUILD = { id: 1, region: 'us', ruleset: 'normal', name: 'OLYMPUS XXVII', verified: true };
   const BASE = guildHref(GUILD.region, GUILD.ruleset, GUILD.name);
 
-  async function signedInWithGuild(page: Page, can: string[], path = '/guides'): Promise<void> {
+  async function signedInWithGuild(page: Page, can: string[], path = '/bis'): Promise<void> {
     const line = { guild: { id: GUILD.id, name: GUILD.name, verified: true } };
     await signInWith(page, [{ ...OBNOXIOUS, ...line }], [{ ...GUILD, rank: 'Member', can }]);
     await storePointer(page, armoryPointer(OBNOXIOUS));
@@ -117,7 +121,7 @@ test.describe("the viewer's guild", () => {
 
   test('signed out there is no guild block', async ({ page }) => {
     await signedOut(page);
-    await page.goto('/guides');
+    await page.goto('/bis');
     await expect(door(page, 'Find a guild')).toBeVisible();
     await expect(page.getByTestId('nav-guild')).toHaveCount(0);
   });
@@ -128,9 +132,9 @@ test.describe('the rail', () => {
   test.skip(() => test.info().project.name !== 'desktop', 'desktop layout only');
 
   test('from 1024 to 1279 the nav is the 72 px icon rail and the labels are hidden', async ({ page }) => {
-    await page.goto('/guides');
+    await page.goto('/bis');
     expect(Math.round((await navColumn(page).boundingBox())!.width)).toBe(RAIL_PX);
-    await expect(door(page, 'Guides').locator('svg')).toBeVisible();
+    await expect(door(page, 'Best in slot').locator('svg')).toBeVisible();
     await expect(page.getByTestId('menu-button')).toBeHidden();
   });
 });
@@ -150,7 +154,7 @@ test.describe('phone nav', () => {
     expect((await bar.boundingBox())!.height).toBeLessThanOrEqual(PHONE_BAR_MAX_PX);
     await button.click();
     await expect(button).toHaveAttribute('aria-expanded', 'true');
-    await expect(door(page, 'Planner')).toBeInViewport();
+    await expect(door(page, 'Best in slot')).toBeInViewport();
     await page.keyboard.press('Escape');
     await expect(button).toHaveAttribute('aria-expanded', 'false');
     await expect(button).toBeFocused();
@@ -159,7 +163,7 @@ test.describe('phone nav', () => {
   test('the open sheet lists every door without sideways scroll, no two links touching', async ({ page }) => {
     await gotoHydrated(page, '/', 'menu-button');
     await page.getByTestId('menu-button').click();
-    for (const label of ['Planner', 'Best in slot', 'Sim', 'Upload a log', 'Rankings', 'Tier list']) {
+    for (const label of ['Best in slot', 'Sim', 'Upload a log', 'Rankings', 'Tier list']) {
       await expect(door(page, label)).toBeVisible();
     }
     const fits = await sideNav(page).evaluate((element) => element.scrollWidth <= element.clientWidth + 1);
@@ -202,7 +206,7 @@ test.describe('sign in on every page', () => {
   test.skip(() => test.info().project.name !== 'desktop', 'desktop layout only');
   test.use({ viewport: { width: 1440, height: 900 } });
 
-  for (const path of ['/', '/planner', '/sim', '/guides', '/setup']) {
+  for (const path of ['/', '/sim', '/bis', '/setup']) {
     test(`${path} shows Sign in in the top bar`, async ({ page }) => {
       await signedOut(page);
       await page.goto(path);
@@ -212,7 +216,7 @@ test.describe('sign in on every page', () => {
 
   test('a content page gets the same character selector island as the tool pages', async ({ page }) => {
     await signedOut(page);
-    await page.goto('/guides');
+    await page.goto('/changelog');
     await expect(page.locator('astro-island[component-url*="CharacterSelector"]')).toHaveCount(1);
     await topBar(page).getByRole('button', { name: 'Sign in or choose a character' }).click();
     await expect(page.getByTestId('selector-sign-in-bnet')).toHaveAttribute('href', /battlenet/);
@@ -236,10 +240,9 @@ test.describe('the nav door states', () => {
 
   test('door states', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto('/guides');
-    const guides = door(page, 'Guides');
-    await expect(guides).toHaveAttribute('aria-current', 'page');
-    expect(await ribbonRight(page, 'Guides')).toBeCloseTo(SIDE_NAV_PX + TEAR_PAST_NAV_PX + RIBBON_TAIL_PX, 0);
+    await page.goto('/bis');
+    await expect(door(page, 'Best in slot')).toHaveAttribute('aria-current', 'page');
+    expect(await ribbonRight(page, 'Best in slot')).toBeCloseTo(SIDE_NAV_PX + TEAR_PAST_NAV_PX + RIBBON_TAIL_PX, 0);
     const sim = door(page, 'Sim');
     await sim.hover();
     const hover = await tokenColour(page, '--color-chrome-hover');
@@ -257,7 +260,7 @@ test.describe('the nav door states', () => {
 
   test('rail at 1100', async ({ page }) => {
     await page.setViewportSize({ width: 1100, height: 900 });
-    await page.goto('/guides');
+    await page.goto('/bis');
     const sim = door(page, 'Sim');
     await expect(sim.locator('.door-label')).toBeHidden();
     await sim.focus();
@@ -268,13 +271,13 @@ test.describe('the nav door states', () => {
     expect(await tip.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(
       await tokenColour(page, '--color-bg'),
     );
-    expect(await ribbonRight(page, 'Guides')).toBeCloseTo(RAIL_PX + TEAR_PAST_NAV_PX + RIBBON_TAIL_PX, 0);
+    expect(await ribbonRight(page, 'Best in slot')).toBeCloseTo(RAIL_PX + TEAR_PAST_NAV_PX + RIBBON_TAIL_PX, 0);
   });
 
   test('short window: doors scroll, paper stays', async ({ page }) => {
     // Signed out the doors fit 600 px; 480 gives a nav taller than its window.
     await page.setViewportSize({ width: 1280, height: 480 });
-    await page.goto('/guides');
+    await page.goto('/bis');
     const side = sideNav(page);
     expect(await side.evaluate((el) => el.scrollHeight > el.clientHeight)).toBe(true);
     const tear = page.locator('.paper .tear-v');
@@ -287,7 +290,7 @@ test.describe('the nav door states', () => {
   test('signed out has no guild doors', async ({ page }) => {
     await signedOut(page);
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto('/guides');
+    await page.goto('/bis');
     await expect(page.getByTestId('nav-guild')).toHaveCount(0);
     await expect(page.getByTestId('nav-support')).toHaveCount(0);
   });
@@ -300,13 +303,13 @@ test.describe('the phone drawer', () => {
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto('/guides');
+    await page.goto('/bis');
     await openPhoneNav(page);
-    await expect(door(page, 'Guides')).toHaveAttribute('aria-current', 'page');
+    await expect(door(page, 'Best in slot')).toHaveAttribute('aria-current', 'page');
     // The drawer's tear runs down min(86vw, 360px); the tail ends 16 px past it, unclipped.
     const tear = Math.min(390 * 0.86, 360);
     // The drawer slides in; measure once it rests.
-    await expect.poll(() => ribbonRight(page, 'Guides')).toBeCloseTo(tear + RIBBON_TAIL_PX, 0);
+    await expect.poll(() => ribbonRight(page, 'Best in slot')).toBeCloseTo(tear + RIBBON_TAIL_PX, 0);
     const side = await sideNav(page).evaluate((el) => el.getBoundingClientRect().right);
     expect(side).toBeGreaterThanOrEqual(tear + RIBBON_TAIL_PX);
   });

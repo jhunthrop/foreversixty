@@ -189,7 +189,7 @@ export async function openSimState(page: Page, state: SimParityState): Promise<v
 }
 
 /** The tool pages' parity states (parity-sim-tools.spec.ts, design/mocks/web/simtools-parity.json). */
-export type ToolParityState = 'gear' | 'gear-empty' | 'talents' | 'drops' | 'weights' | 'specs';
+export type ToolParityState = 'gear' | 'gear-empty' | 'drops' | 'weights' | 'specs';
 
 /**
  * The tool mocks' character (design/mocks/ws_simtools.py `CODE`): a level 60 Orc Fury Warrior
@@ -232,7 +232,6 @@ export async function openToolState(page: Page, state: ToolParityState): Promise
   await openToolWithFury(page, state);
   const ready: Record<Exclude<ToolParityState, 'specs' | 'gear-empty'>, string> = {
     gear: 'sim-slot-grid',
-    talents: 'sim-talent-candidates',
     drops: 'sim-source-picker',
     weights: 'sim-weights-pick',
   };

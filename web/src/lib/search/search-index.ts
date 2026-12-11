@@ -1,12 +1,10 @@
 // web/src/lib/search/search-index.ts
 // `/data/{build}/search.json` (Wave 3 contract W3-C8): the one file the apps' search reads to
-// find items, talents and guides on the phone, offline. Names, quality, slot, levels, icon and
-// the classes that may use each item the class files carry, every talent of every class, and
-// every written guide. Pure: the endpoint (`pages/data/[build]/search.json.ts`) reads the
-// build's files and hands them here.
+// find items on the phone, offline: names, quality, slot, levels, icon and the classes that may
+// use each item the class files carry. Pure: the endpoint (`pages/data/[build]/search.json.ts`)
+// reads the build's files and hands them here.
 import { gzipSync } from 'node:zlib';
-import type { Item, TalentFile } from '../game/types';
-import type { SpecCatalogEntry } from '../bis/types';
+import type { Item } from '../game/types';
 
 /** How many `item-uses/{shard}.json` files the build splits its item uses into; an item's
  *  shard is `id % ITEM_USES_SHARDS`. Published in search.json so the apps never hardcode it. */
@@ -27,34 +25,10 @@ export interface SearchItem {
   classes: string[];
 }
 
-export interface SearchTalent {
-  id: number;
-  name: string;
-  icon: string;
-  class: string;
-  /** The talent tree's own name ("Elemental", "Feral Combat"). */
-  tree: string;
-  /** The spec the tree is played as ("Feral" for Feral Combat); the tree's name when no
-   *  written spec names it. */
-  spec_name: string;
-  max_rank: number;
-}
-
-export interface SearchGuide {
-  class: string;
-  /** The spec's slug inside its class (`elemental`), the guide's path segment. */
-  spec: string;
-  spec_name: string;
-  role: string;
-  icon: string;
-}
-
 export interface SearchIndex {
   build: string;
   item_uses_shards: number;
   items: SearchItem[];
-  talents: SearchTalent[];
-  guides: SearchGuide[];
 }
 
 export interface ClassItemsInput {
@@ -66,11 +40,6 @@ export interface SearchIndexInput {
   build: string;
   /** One entry per class items file, in class order. */
   classItems: readonly ClassItemsInput[];
-  talents: readonly TalentFile[];
-  /** The written specs (`readSpecCatalog`), each with its icon stem from the spec-icon map. */
-  specs: readonly SpecCatalogEntry[];
-  /** `{class}/{spec}` of every spec with a written guide. */
-  guidePaths: ReadonlySet<string>;
 }
 
 function searchItems(classItems: readonly ClassItemsInput[]): SearchItem[] {
@@ -97,51 +66,11 @@ function searchItems(classItems: readonly ClassItemsInput[]): SearchItem[] {
   return [...byId.values()].sort((a, b) => a.id - b.id);
 }
 
-function treeSpecName(
-  specs: SearchIndexInput['specs'],
-  classSlug: string,
-  position: number,
-  tree: string,
-): string {
-  return specs.find((spec) => spec.class_slug === classSlug && spec.tree_index === position)?.name ?? tree;
-}
-
-function searchTalents(talents: readonly TalentFile[], specs: SearchIndexInput['specs']): SearchTalent[] {
-  return talents.flatMap((file) =>
-    file.trees.flatMap((tree) => {
-      const specName = treeSpecName(specs, file.class_slug, tree.position, tree.name);
-      return tree.talents.map((talent) => ({
-        id: talent.id,
-        name: talent.name,
-        icon: talent.icon,
-        class: file.class_slug,
-        tree: tree.name,
-        spec_name: specName,
-        max_rank: talent.max_rank,
-      }));
-    }),
-  );
-}
-
-function searchGuides(specs: SearchIndexInput['specs'], guidePaths: ReadonlySet<string>): SearchGuide[] {
-  return specs
-    .filter((spec) => guidePaths.has(`${spec.class_slug}/${spec.spec_slug}`))
-    .map((spec) => ({
-      class: spec.class_slug,
-      spec: spec.spec_slug,
-      spec_name: spec.name,
-      role: spec.role,
-      icon: spec.icon,
-    }));
-}
-
 export function buildSearchIndex(input: SearchIndexInput): SearchIndex {
   return {
     build: input.build,
     item_uses_shards: ITEM_USES_SHARDS,
     items: searchItems(input.classItems),
-    talents: searchTalents(input.talents, input.specs),
-    guides: searchGuides(input.specs, input.guidePaths),
   };
 }
 

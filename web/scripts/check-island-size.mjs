@@ -15,7 +15,7 @@ import { startupClosure } from './island-closure.mjs';
 // its own (scripts/island-closure.mjs), which the entry budget alone never saw: a heavy static
 // import split into its own chunk left the entry small and the page just as slow. Each limit is
 // the closure measured on the fixture build (FOREVER_DATA=fixture) of 2026-11-07 plus 10%:
-// planner 98,497, report 147,156, sim 114,927, sim tools 85,455, Rankings 103,282, Character
+// report 147,156, sim 114,927, sim tools 85,455, Rankings 103,282, Character
 // 125,590, GuildShell 128,665, BisTooltipHost 23,746, BisSpecPage 70,428, listbox 15,705 bytes.
 
 /** Checks one island's closure; true when it is within its limit. */
@@ -32,53 +32,9 @@ async function checkClosure(label, entry, limitBytes) {
   return false;
 }
 
-// Two standalone islands, two budgets. The planner's 60 KB came from the Phase 1 spec; it is
-// 66 KB since the character spine (spec 2026-09-25 section 4): the bar's identity, switch
-// list and session read weigh about 3 KB gzipped on the real-data build (64.2 KB on CI on
-// 2026-09-25 against 61.4 KB), and the guides and states lanes add a little more to the
-// same island; 67 KB since the addon import round of 2026-09-26 (the planner switches
-// class itself on a mismatched export and imports once the talents load, plus the
-// unknown-item and character-name copy), which read 67,641 bytes on CI against 67,584.
-// 70 KB since the web-item-tooltips lane (2026-09-28, rotation-accuracy program): every
-// gear slot's icon is now its own ItemHover (tenet 2's "an item is never just a name"),
-// which eagerly ships the hover/focus/tap open-close state machine and the edge-aware
-// positioning math GearPanel's own BisSlotPopover trigger already paid for once, now
-// duplicated for a second, independent tooltip. The heavy panel itself
-// (ItemTooltip.svelte) stays code-split behind a dynamic import exactly like
-// BisSlotPopover, so only ItemHover's small shell rides here. Measured 69,975 bytes
-// gzipped on a fixture build (FOREVER_DATA=fixture) on 2026-09-28; 72 KB leaves headroom
-// for the fixture/CI gap this file's own history already shows (the character spine line
-// above is ~3 KB apart between the two).
+// The standalone islands' budgets (the planner island went with the planner, raid first
+// 2026-12-10).
 const BUDGETS = [
-  // 73 KB since 2026-09-29: the shared item tooltip now renders damage, speed, armor,
-  // "Requires Level" and a capped source block the way the client does (tooltip-polish
-  // lane), and the BiS popover normalises the ranker's alternatives; the growth was
-  // measured at 73,951 bytes gzipped against the earlier 72 KB line.
-  // 75 KB since 2026-09-30: the tooltip's PvP source line names the rank title and
-  // faction (pvp-faction lane), measured at 75,793 bytes gzipped against the 73 KB line.
-  // Debt: the tooltip copy tables should split out of the planner's boot chunk.
-  // 77 KB since the lifecycle round of 2026-10-19: the selector's signed-in-empty state
-  // (W.1), the card's send-to-addon state machine (W.2; the send itself loads on the first
-  // press) and the unread-export panel (W.3) read 78,030 bytes on CI against 76,800.
-  // 78 KB since the site alignment of 2026-10-29: the planner moved onto the shared PageHead,
-  // Card and compact CardHead and its band compare gained the still-to-take line; CI read
-  // 79,107 bytes against 78,848.
-  // 82 KB since the shared dropdown of 2026-10-30: the planner's selects moved onto the shared
-  // Select, whose closed-field and fine-pointer core ship in the boot chunk. The deploy's
-  // real-data build read 82,747 bytes against 79,872 (the fixture build reads ~79.5 KB).
-  // Debt: lazy-load the listbox core from the planner so its boot chunk drops back under 79 KB.
-  // 83 KB since sim-accuracy round 5 (2026-11-01): the Raid-buffed preset carries each spec's
-  // published consumable set (sim/request/raid-consumes.json, about 0.7 KB gzipped) so the
-  // planner's live figure and the /sim page match the published numbers; the real-data build
-  // read 84,126 bytes against 83,968.
-  // 86 KB since the redesign batch of 2026-11-09 (ship-fast mode): the planner's density pass
-  // and the shared corner frame; the fixture build read 85,274 bytes against 84,992. Debt as above.
-  // Closure 108,347 -> 111,000, batch L (2026-11-11): the shared Crest, CharacterName and crest.css (lane D) and the shared states, copy and retry (lane E) ride in every island's startup closure; measured on the box's fixture and real-data builds of the merged tree, which read the same, with the usual ~2% slack. Planner read 109,083.
-  // 90 KB since the raid-first Phase 0 move (2026-12-10): the shared planner modules moved to
-  // lib/game, lib/fs1 and lib/talents, and the bundler now inlines three shared chunks (specs,
-  // reference data, config and query) into the entry; the startup closure is unchanged (102,949
-  // -> 103,031 bytes on the real-data build), entry 85,837 -> 89,932. The planner goes in Task W2.
-  { file: 'dist/planner-island.js', limitBytes: 90 * 1024, closureLimitBytes: 111000 },
   // Closure 165,000 since batch L lane E (2026-11-11): the report's empties, errors and filter
   // popover moved onto the shared EmptyState, LoadError (the busy Button with its spinner) and
   // FilterPopover; the fixture build read 163,673 against 161,872. One copy of each, site-wide.

@@ -37,8 +37,8 @@ test('a cold paste decodes, runs with no further click, and writes the current-c
   await expect(page.getByTestId('sim-answer')).toHaveAttribute('data-state', 'result');
   await expect(page.getByTestId('sim-dps')).toHaveText(/\d/);
 
-  // The pointer current-character.spec.ts's own restore tests prove a bare /planner or
-  // /sim load reads back -- this proves this box writes the same one, not a parallel copy.
+  // The pointer current-character.spec.ts's own restore tests prove a bare /sim load
+  // reads back -- this proves this box writes the same one, not a parallel copy.
   const pointer = await page.evaluate(() => localStorage.getItem('fs.currentCharacter'));
   expect(pointer).not.toBeNull();
   const parsed = JSON.parse(pointer ?? '{}') as { source: string; ref: string };

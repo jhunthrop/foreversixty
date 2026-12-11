@@ -32,7 +32,7 @@ export const coachCopy = {
   titleOfficer: "{Name}'s {Spec} review",
   titleStarter: 'Your {Spec} coach · early version',
   titleGeneric: 'Your coach',
-  starterHint: "This coach reads your log against our guide's {Spec} rotation.",
+  starterHint: 'This coach reads your log against the {Spec} raid rotation.',
   officerNote: 'Written to {Name}. You see it as an officer of the guild.',
   officerPill: 'Officer view',
   officerPick: "Open a player's row and choose Coach review.",

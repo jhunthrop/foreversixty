@@ -5,9 +5,9 @@ import { CLASS_SLUGS } from './ui/primitives';
 describe('pickerClasses', () => {
   const classes = pickerClasses();
 
-  it('lists the nine classes in the game order, linked to their guides', () => {
+  it('lists the nine classes in the game order, linked to their best in slot (no guides)', () => {
     expect(classes.map((c) => c.slug)).toEqual(CLASS_SLUGS);
-    expect(classes[2]).toMatchObject({ name: 'Hunter', href: '/guides/hunter' });
+    expect(classes[2]).toMatchObject({ name: 'Hunter', href: '/bis/hunter' });
   });
 
   it('lists each class in talent-tree order with every spec linked', () => {
@@ -15,7 +15,7 @@ describe('pickerClasses', () => {
     expect(hunter?.specs.map((s) => s.name)).toEqual(['Beast Mastery', 'Marksmanship', 'Survival']);
     expect(hunter?.specs[0]).toMatchObject({
       key: 'hunter/beast-mastery',
-      href: '/guides/hunter/beast-mastery',
+      href: '/bis/hunter/beast-mastery',
     });
   });
 

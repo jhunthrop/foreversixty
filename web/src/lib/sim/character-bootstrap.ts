@@ -35,7 +35,6 @@ export interface BootstrapUrl {
 export type BootstrapLoad =
   | { kind: 'code'; code: string }
   | { kind: 'addon'; code: string }
-  | { kind: 'build'; id: string }
   | { kind: 'fight'; ref: string }
   | { kind: 'stored'; path: CharacterPath }
   | { kind: 'none' };
@@ -70,7 +69,6 @@ function toStoredLoad(ref: string, restored: boolean): BootstrapDecision {
 function fromStoredPointer(stored: CurrentCharacter): BootstrapDecision {
   if (stored.source === 'addon') return { kind: 'addon', code: stored.ref, restored: true };
   if (stored.source === 'code') return { kind: 'code', code: stored.ref, restored: true };
-  if (stored.source === 'build') return { kind: 'build', id: stored.ref, restored: true };
   if (stored.source === 'fight') return { kind: 'fight', ref: stored.ref, restored: true };
   // The only source left is 'armory': the same character-key ref `?source=armory&ref=<key>`
   // carries, parsed the same way -- `store.loadStored` (both stores) takes a structured
@@ -91,7 +89,6 @@ export function decideBootstrap(url: BootstrapUrl, stored: CurrentCharacter | nu
   if (url.code !== '') return { kind: 'code', code: url.code, restored: false };
   if (url.source !== '' && url.ref !== '') {
     if (url.source === 'addon') return { kind: 'addon', code: url.ref, restored: false };
-    if (url.source === 'build') return { kind: 'build', id: url.ref, restored: false };
     if (url.source === 'fight') return { kind: 'fight', ref: url.ref, restored: false };
     // 'manual' has no ref-shaped loader either (store.svelte.ts's own `bootstrapSource`
     // agrees): a link naming it bootstraps nothing rather than guessing at one.
@@ -127,7 +124,6 @@ export function sourceIdForInstance(sources: readonly LootSource[], slug: string
 export interface CharacterLoaders {
   loadCode(code: string): Promise<void>;
   loadAddon(code: string): Promise<void>;
-  loadBuild(id: string): Promise<void>;
   loadFight(ref: string): Promise<void>;
   loadStored(path: CharacterPath): Promise<void>;
   setMessage(text: string | null): void;
@@ -142,7 +138,6 @@ export function startBootstrapLoad(
 ): Promise<void> | null {
   if (decision.kind === 'code') return loaders.loadCode(decision.code);
   if (decision.kind === 'addon') return loaders.loadAddon(decision.code);
-  if (decision.kind === 'build') return loaders.loadBuild(decision.id);
   if (decision.kind === 'fight') return loaders.loadFight(decision.ref);
   if (decision.kind === 'stored') return loaders.loadStored(decision.path);
   return null;

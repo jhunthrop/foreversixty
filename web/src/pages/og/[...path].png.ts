@@ -22,7 +22,6 @@ interface CardProps extends OgContent {
 
 export const getStaticPaths: GetStaticPaths = async () => {
   const pages = await getCollection('pages');
-  const guides = await getCollection('guides');
   return [
     ...Object.entries(STATIC_OG_PAGES).map(([path, card]) => ({
       params: { path },
@@ -31,10 +30,6 @@ export const getStaticPaths: GetStaticPaths = async () => {
     ...pages.map((p) => ({
       params: { path: p.id },
       props: { title: p.data.title, kicker: 'Forever Sixty' },
-    })),
-    ...guides.map((g) => ({
-      params: { path: `guides/${g.id}` },
-      props: { title: g.data.title, kicker: 'Class guide' },
     })),
     ...readSpecCatalog().map((spec) => ({
       params: { path: `bis/${spec.class_slug}/${spec.spec_slug}` },

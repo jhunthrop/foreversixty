@@ -3,6 +3,7 @@ import { logClock } from '../dates';
 import { describe, expect, it } from 'vitest';
 import {
   classColorVar,
+  classSlugFromName,
   formatPerSecond,
   joinFacts,
   outcomeLabel,
@@ -184,5 +185,11 @@ describe('per-fight averages under one', () => {
     expect(formatShare(0.0025)).toBe('<0.1%');
     expect(formatShare(0)).toBe('0.0%');
     expect(formatShare(7.8)).toBe('7.8%');
+  });
+});
+
+describe('classSlugFromName', () => {
+  it('lowercases and hyphenates', () => {
+    expect(classSlugFromName('Death Knight')).toBe('death-knight');
   });
 });

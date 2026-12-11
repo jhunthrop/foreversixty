@@ -1,7 +1,6 @@
 // web/src/lib/sitemap-canonical.mjs
 // The sitemap lists only pages that are their own canonical. A page whose <link rel="canonical">
-// names another URL (/bis/<class>/<spec>/60/pre-raid while the level 60 list is already the
-// pre-raid list) is an alias: listing it asks Google to index a URL the page itself says not to,
+// names another URL is an alias: listing it asks Google to index a URL the page itself says not to,
 // which Search Console reports as "Alternate page with proper canonical tag" and which spends
 // crawl on duplicates. astro.config.mjs's sitemap filter reads the built page through this.
 import { readFileSync } from 'node:fs';
