@@ -15,7 +15,7 @@ import (
 	"slices"
 	"strconv"
 
-	"github.com/jhunthrop/foreversixty/sim/request"
+	"github.com/jhunthrop/foreversixty/sim/request/apl"
 )
 
 // spellConstFile is the shape of data/builds/<build>/spellconst/<class>.json, the fields
@@ -182,10 +182,10 @@ func ParseSpellFamilies(data []byte, class string) (map[int64]string, error) {
 }
 
 // CastSpellsFor is Tables.CastSpells: the spell ids spec's embedded rotation casts
-// (request.CastSpellIDs), grouped by family. An id that is no rank of a class spell (an
+// (apl.CastSpellIDs), grouped by family. An id that is no rank of a class spell (an
 // item's or a racial's) is left out. A spec with no embedded rotation is an error.
 func CastSpellsFor(spec string, families map[int64]string) (map[string][]int64, error) {
-	ids, err := request.CastSpellIDs(spec)
+	ids, err := apl.CastSpellIDs(spec)
 	if err != nil {
 		return nil, fmt.Errorf("coach cast spells: %w", err)
 	}

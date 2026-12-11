@@ -31,7 +31,7 @@ type Tables struct {
 	// those low. Nil where no row holds the level.
 	RankChoices map[string][]int
 	// CastSpells is family -> the spell ids the spec's own rotation casts
-	// (request.CastSpellIDs, the embedded APL), at the ranks it was authored at: F5 never
+	// (apl.CastSpellIDs, the embedded APL), at the ranks it was authored at: F5 never
 	// calls those ranks low. Nil when the spec has no rotation, which turns F5's low-rank
 	// read off.
 	CastSpells map[string][]int64

@@ -23,6 +23,7 @@ import (
 	"github.com/jhunthrop/foreversixty/sim/adapter"
 	"github.com/jhunthrop/foreversixty/sim/api"
 	"github.com/jhunthrop/foreversixty/sim/internal/spellranks"
+	"github.com/jhunthrop/foreversixty/sim/request/apl"
 	"github.com/jhunthrop/foreversixty/sim/specs"
 	"github.com/wowsims/classic/sim/core/proto"
 )
@@ -1134,57 +1135,6 @@ func ladderTopCasts(tallies []castTally, n int) string {
 	return strings.Join(parts, ", ")
 }
 
-// extractCastSpellIDs walks a decoded APL JSON tree (any of
-// map[string]any, []any, or a scalar) and collects the spell id of
-// every castSpell action it finds, at any depth - a compound action
-// (sequence, resetSequence, ...) can hold cast actions nested inside
-// it, so this does not stop at the top level of prepullActions or
-// priorityList.
-func extractCastSpellIDs(node any, out map[int]bool) {
-	switch v := node.(type) {
-	case map[string]any:
-		if cs, ok := v["castSpell"].(map[string]any); ok {
-			if sid, ok := cs["spellId"].(map[string]any); ok {
-				if raw, ok := sid["spellId"].(float64); ok {
-					out[int(raw)] = true
-				}
-			}
-		}
-		for _, child := range v {
-			extractCastSpellIDs(child, out)
-		}
-	case []any:
-		for _, child := range v {
-			extractCastSpellIDs(child, out)
-		}
-	}
-}
-
-// CastSpellIDs is every spell id spec's embedded rotation
-// (apl/<spec>.apl.json, kept equal to data/curated/apl/<spec>.json by
-// `make apl-check`) names in a castSpell action, at the ranks it was
-// authored at, sorted ascending with no duplicates. The log coach's F5
-// reads it for the ranks the site's own rotation casts. A spec with no
-// embedded rotation is an error naming it.
-func CastSpellIDs(spec string) ([]int, error) {
-	b, err := aplFS.ReadFile(aplPath(spec))
-	if err != nil {
-		return nil, fmt.Errorf("request: no embedded rotation for spec %s: %w", spec, err)
-	}
-	var tree any
-	if err := json.Unmarshal(b, &tree); err != nil {
-		return nil, fmt.Errorf("request: parsing the embedded rotation for spec %s: %w", spec, err)
-	}
-	found := map[int]bool{}
-	extractCastSpellIDs(tree, found)
-	ids := make([]int, 0, len(found))
-	for id := range found {
-		ids = append(ids, id)
-	}
-	sort.Ints(ids)
-	return ids, nil
-}
-
 // authoredCastSpellIDs is every spell id a curated rotation's own JSON
 // (its "rotation" field, the same source apl/<spec>.apl.json embeds)
 // names in a castSpell action - the lines the rotation lane wrote down,
@@ -1195,7 +1145,7 @@ func authoredCastSpellIDs(rotation json.RawMessage) (map[int]bool, error) {
 		return nil, fmt.Errorf("ladder: parsing the curated rotation: %w", err)
 	}
 	out := map[int]bool{}
-	extractCastSpellIDs(tree, out)
+	apl.ExtractCastSpellIDs(tree, out)
 	return out, nil
 }
 
