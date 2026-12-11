@@ -12304,9 +12304,9 @@
         "factions": {
           "alliance": {
             "head": {
-              "item_id": 226947,
-              "source_kind": "quest",
-              "source": "Saving the Best for Last",
+              "item_id": 19132,
+              "source_kind": "world",
+              "source": "Azuregos",
               "chance": null,
               "alternatives": [
                 {
@@ -12315,9 +12315,9 @@
                   "source": "PvP rank 13 · Field Marshal · Alliance"
                 },
                 {
-                  "item_id": 227121,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 10 · Lieutenant Commander · Alliance"
+                  "item_id": 278318,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Elder Minderel"
                 }
               ]
             },
@@ -12328,45 +12328,45 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 22327,
-                  "source_kind": "dungeon",
-                  "source": "Stratholme: Sothos and Jarien's Heirlooms"
-                },
-                {
                   "item_id": 13141,
                   "source_kind": "dungeon",
                   "source": "Blackrock Spire: General Drakkisath"
+                },
+                {
+                  "item_id": 10829,
+                  "source_kind": "dungeon",
+                  "source": "Sunken Temple: Shade of Eranikus"
                 }
               ]
             },
             "shoulder": {
-              "item_id": 22405,
-              "source_kind": "dungeon",
-              "source": "Stratholme: Cannon Master Willey",
+              "item_id": 273926,
+              "source_kind": "crafted",
+              "source": "Tailoring",
               "chance": null,
               "alternatives": [
-                {
-                  "item_id": 16695,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: Solakar Flamewreath"
-                },
                 {
                   "item_id": 227119,
                   "source_kind": "pvp",
                   "source": "PvP rank 10 · Lieutenant Commander · Alliance"
+                },
+                {
+                  "item_id": 231628,
+                  "source_kind": "pvp",
+                  "source": "PvP rank 13 · Field Marshal · Alliance"
                 }
               ]
             },
             "back": {
-              "item_id": 272413,
-              "source_kind": "vendor",
-              "source": "Pix Xizzix",
+              "item_id": 278317,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Elder Minderel",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 15421,
-                  "source_kind": "quest",
-                  "source": "In Dreams"
+                  "item_id": 18208,
+                  "source_kind": "world",
+                  "source": "Azuregos"
                 },
                 {
                   "item_id": 18743,
@@ -12376,10 +12376,10 @@
               ]
             },
             "chest": {
-              "item_id": 12462,
-              "source_kind": "world",
-              "source": "Avatar of Hakkar",
-              "chance": 0.005,
+              "item_id": 226945,
+              "source_kind": "quest",
+              "source": "Saving the Best for Last",
+              "chance": null,
               "alternatives": [
                 {
                   "item_id": 231624,
@@ -12387,9 +12387,9 @@
                   "source": "PvP rank 13 · Field Marshal · Alliance"
                 },
                 {
-                  "item_id": 13346,
-                  "source_kind": "dungeon",
-                  "source": "Stratholme: Baron Rivendare"
+                  "item_id": 278420,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Old Gloomlurker"
                 }
               ]
             },
@@ -12405,9 +12405,9 @@
                   "source": "PvP rank 12 · Marshal · Alliance"
                 },
                 {
-                  "item_id": 13958,
-                  "source_kind": "quest",
-                  "source": "Maxwell's Mission"
+                  "item_id": 278210,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Bandalar, Summit Guardian"
                 }
               ]
             },
@@ -12418,39 +12418,39 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 273925,
+                  "source_kind": "crafted",
+                  "source": "Tailoring"
+                },
+                {
                   "item_id": 12554,
                   "source_kind": "dungeon",
                   "source": "Blackrock Depths: Princess Moira Bronzebeard "
-                },
-                {
-                  "item_id": 16692,
-                  "source_kind": "dungeon",
-                  "source": "Stratholme: Archivist Galford"
                 }
               ]
             },
             "waist": {
-              "item_id": 226948,
-              "source_kind": "quest",
-              "source": "Just Compensation",
+              "item_id": 278272,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Sylvestris Dusksong",
               "chance": null,
               "alternatives": [
+                {
+                  "item_id": 226948,
+                  "source_kind": "quest",
+                  "source": "Just Compensation"
+                },
                 {
                   "item_id": 17609,
                   "source_kind": "pvp",
                   "source": "PvP rank 12 · Marshal · Alliance"
-                },
-                {
-                  "item_id": 272394,
-                  "source_kind": "vendor",
-                  "source": "Pix Xizzix"
                 }
               ]
             },
             "legs": {
-              "item_id": 16694,
-              "source_kind": "dungeon",
-              "source": "Stratholme: Baron Rivendare",
+              "item_id": 273924,
+              "source_kind": "crafted",
+              "source": "Tailoring",
               "chance": null,
               "alternatives": [
                 {
@@ -12459,63 +12459,63 @@
                   "source": "PvP rank 12 · Marshal · Alliance"
                 },
                 {
-                  "item_id": 227125,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 8 · Knight-Captain · Alliance"
+                  "item_id": 278203,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Bandalar, Summit Guardian"
                 }
               ]
             },
             "feet": {
-              "item_id": 15802,
-              "source_kind": "crafted",
-              "source": "Tailoring",
+              "item_id": 278501,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Elder Minderel",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 231627,
-                  "source_kind": "vendor",
-                  "source": "PvP rank 12 · Marshal · Alliance"
+                  "item_id": 20631,
+                  "source_kind": "world",
+                  "source": "Taerar"
                 },
                 {
-                  "item_id": 22247,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: Warchief Rend Blackhand"
+                  "item_id": 15802,
+                  "source_kind": "crafted",
+                  "source": "Tailoring"
                 }
               ]
             },
             "finger1": {
+              "item_id": 278519,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Bandalar, Summit Guardian",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 18543,
+                  "source_kind": "world",
+                  "source": "Lord Kazzak"
+                },
+                {
+                  "item_id": 13178,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Spire: Urok Doomhowl"
+                }
+              ]
+            },
+            "finger2": {
               "item_id": 22334,
               "source_kind": "dungeon",
               "source": "Stratholme: Balnazzar",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 276073,
+                  "item_id": 13178,
                   "source_kind": "dungeon",
-                  "source": "Scholomance: Vectus"
+                  "source": "Blackrock Spire: Urok Doomhowl"
                 },
-                {
-                  "item_id": 272407,
-                  "source_kind": "vendor",
-                  "source": "Pix Xizzix"
-                }
-              ]
-            },
-            "finger2": {
-              "item_id": 13178,
-              "source_kind": "dungeon",
-              "source": "Blackrock Spire: Urok Doomhowl",
-              "chance": null,
-              "alternatives": [
                 {
                   "item_id": 276073,
                   "source_kind": "dungeon",
                   "source": "Scholomance: Vectus"
-                },
-                {
-                  "item_id": 272407,
-                  "source_kind": "vendor",
-                  "source": "Pix Xizzix"
                 }
               ]
             },
@@ -12526,22 +12526,22 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 11832,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Depths: Ambassador Flamelash"
+                },
+                {
                   "item_id": 10659,
                   "source_kind": "quest",
                   "source": "Heroes of Old"
-                },
-                {
-                  "item_id": 280060,
-                  "source_kind": "dungeon",
-                  "source": "Blackmaw Hold: Bonesnout the Unbroken"
                 }
               ]
             },
             "trinket2": {
-              "item_id": 11832,
-              "source_kind": "dungeon",
-              "source": "Blackrock Depths: Ambassador Flamelash",
-              "chance": 0.17,
+              "item_id": 17064,
+              "source_kind": "raid",
+              "source": "Onyxia's Lair: Onyxia",
+              "chance": 0.08,
               "alternatives": [
                 {
                   "item_id": 10659,
@@ -12556,9 +12556,9 @@
               ]
             },
             "main_hand": {
-              "item_id": 812,
-              "source_kind": "world_drop",
-              "source": "World drop",
+              "item_id": 278664,
+              "source_kind": "raid",
+              "source": "The Barrow Deeps: Khalith the Dreadspinner",
               "chance": null,
               "alternatives": [
                 {
@@ -12574,40 +12574,40 @@
               ]
             },
             "ranged": {
-              "item_id": 22254,
-              "source_kind": "dungeon",
-              "source": "Blackrock Depths: Watchman Doomgrip",
-              "chance": 0.0075,
+              "item_id": 279246,
+              "source_kind": "crafted",
+              "source": "Enchanting",
+              "chance": null,
               "alternatives": [
                 {
-                  "item_id": 9654,
-                  "source_kind": "quest",
-                  "source": "The Morrow Stone"
+                  "item_id": 278226,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Old Gloomlurker"
                 },
                 {
-                  "item_id": 18761,
-                  "source_kind": "dungeon",
-                  "source": "Scholomance: Death Knight Darkreaver"
+                  "item_id": 278667,
+                  "source_kind": "raid",
+                  "source": "The Barrow Deeps: Well of Sorrow"
                 }
               ]
             }
           },
           "horde": {
             "head": {
-              "item_id": 226947,
-              "source_kind": "quest",
-              "source": "Saving the Best for Last",
+              "item_id": 19132,
+              "source_kind": "world",
+              "source": "Azuregos",
               "chance": null,
               "alternatives": [
+                {
+                  "item_id": 16921,
+                  "source_kind": "raid",
+                  "source": "Onyxia's Lair: Onyxia"
+                },
                 {
                   "item_id": 231635,
                   "source_kind": "vendor",
                   "source": "PvP rank 13 · Warlord · Horde"
-                },
-                {
-                  "item_id": 227118,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 10 · Champion · Horde"
                 }
               ]
             },
@@ -12630,9 +12630,9 @@
               ]
             },
             "shoulder": {
-              "item_id": 22405,
-              "source_kind": "dungeon",
-              "source": "Stratholme: Cannon Master Willey",
+              "item_id": 273926,
+              "source_kind": "crafted",
+              "source": "Tailoring",
               "chance": null,
               "alternatives": [
                 {
@@ -12648,20 +12648,20 @@
               ]
             },
             "back": {
-              "item_id": 272413,
-              "source_kind": "vendor",
-              "source": "Pix Xizzix",
+              "item_id": 278317,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Elder Minderel",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 19526,
-                  "source_kind": "rep",
-                  "source": "Warsong Outriders"
+                  "item_id": 18208,
+                  "source_kind": "world",
+                  "source": "Azuregos"
                 },
                 {
-                  "item_id": 15421,
-                  "source_kind": "quest",
-                  "source": "In Dreams"
+                  "item_id": 272413,
+                  "source_kind": "vendor",
+                  "source": "Pix Xizzix"
                 }
               ]
             },
@@ -12677,70 +12677,70 @@
                   "source": "PvP rank 13 · Warlord · Horde"
                 },
                 {
-                  "item_id": 13346,
-                  "source_kind": "dungeon",
-                  "source": "Stratholme: Baron Rivendare"
+                  "item_id": 278420,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Old Gloomlurker"
                 }
               ]
             },
             "wrist": {
-              "item_id": 226949,
-              "source_kind": "quest",
-              "source": "An Earnest Proposition",
+              "item_id": 278505,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Kathris",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 19595,
-                  "source_kind": "rep",
-                  "source": "Warsong Outriders"
+                  "item_id": 278210,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Bandalar, Summit Guardian"
                 },
                 {
-                  "item_id": 17619,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 12 · General · Horde"
+                  "item_id": 226949,
+                  "source_kind": "quest",
+                  "source": "An Earnest Proposition"
                 }
               ]
             },
             "hands": {
-              "item_id": 226950,
-              "source_kind": "quest",
-              "source": "Just Compensation",
+              "item_id": 278508,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Old Gloomlurker",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 231633,
-                  "source_kind": "vendor",
-                  "source": "PvP rank 12 · General · Horde"
+                  "item_id": 226950,
+                  "source_kind": "quest",
+                  "source": "Just Compensation"
                 },
                 {
-                  "item_id": 272097,
-                  "source_kind": "vendor",
-                  "source": "Creeg Bothunk"
+                  "item_id": 12554,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Depths: Princess Moira Bronzebeard "
                 }
               ]
             },
             "waist": {
-              "item_id": 226948,
-              "source_kind": "quest",
-              "source": "Just Compensation",
+              "item_id": 278272,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Sylvestris Dusksong",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 19047,
-                  "source_kind": "crafted",
-                  "source": "Tailoring"
+                  "item_id": 279491,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Gharalis the Abyssal"
                 },
                 {
-                  "item_id": 17621,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 12 · General · Horde"
+                  "item_id": 226948,
+                  "source_kind": "quest",
+                  "source": "Just Compensation"
                 }
               ]
             },
             "legs": {
-              "item_id": 16694,
-              "source_kind": "dungeon",
-              "source": "Stratholme: Baron Rivendare",
+              "item_id": 273924,
+              "source_kind": "crafted",
+              "source": "Tailoring",
               "chance": null,
               "alternatives": [
                 {
@@ -12749,16 +12749,16 @@
                   "source": "PvP rank 12 · General · Horde"
                 },
                 {
-                  "item_id": 227123,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 8 · Legionnaire · Horde"
+                  "item_id": 16694,
+                  "source_kind": "dungeon",
+                  "source": "Stratholme: Baron Rivendare"
                 }
               ]
             },
             "feet": {
-              "item_id": 15802,
-              "source_kind": "crafted",
-              "source": "Tailoring",
+              "item_id": 278501,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Elder Minderel",
               "chance": null,
               "alternatives": [
                 {
@@ -12767,49 +12767,67 @@
                   "source": "PvP rank 12 · General · Horde"
                 },
                 {
-                  "item_id": 22247,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: Warchief Rend Blackhand"
+                  "item_id": 15802,
+                  "source_kind": "crafted",
+                  "source": "Tailoring"
                 }
               ]
             },
             "finger1": {
+              "item_id": 278519,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Bandalar, Summit Guardian",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 280213,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: The Wild King"
+                },
+                {
+                  "item_id": 13178,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Spire: Urok Doomhowl"
+                }
+              ]
+            },
+            "finger2": {
               "item_id": 22334,
               "source_kind": "dungeon",
               "source": "Stratholme: Balnazzar",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 272407,
-                  "source_kind": "vendor",
-                  "source": "Pix Xizzix"
+                  "item_id": 280213,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: The Wild King"
                 },
                 {
-                  "item_id": 16058,
-                  "source_kind": "quest",
-                  "source": "In Dreams"
-                }
-              ]
-            },
-            "finger2": {
-              "item_id": 13178,
-              "source_kind": "dungeon",
-              "source": "Blackrock Spire: Urok Doomhowl",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 272407,
-                  "source_kind": "vendor",
-                  "source": "Pix Xizzix"
-                },
-                {
-                  "item_id": 16058,
-                  "source_kind": "quest",
-                  "source": "In Dreams"
+                  "item_id": 13178,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Spire: Urok Doomhowl"
                 }
               ]
             },
             "trinket1": {
+              "item_id": 17064,
+              "source_kind": "raid",
+              "source": "Onyxia's Lair: Onyxia",
+              "chance": 0.08,
+              "alternatives": [
+                {
+                  "item_id": 11832,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Depths: Ambassador Flamelash"
+                },
+                {
+                  "item_id": 10659,
+                  "source_kind": "quest",
+                  "source": "Heroes of Old"
+                }
+              ]
+            },
+            "trinket2": {
               "item_id": 1713,
               "source_kind": "world_drop",
               "source": "World drop",
@@ -12821,34 +12839,16 @@
                   "source": "Heroes of Old"
                 },
                 {
-                  "item_id": 272439,
-                  "source_kind": "vendor",
-                  "source": "Pix Xizzix"
-                }
-              ]
-            },
-            "trinket2": {
-              "item_id": 11832,
-              "source_kind": "dungeon",
-              "source": "Blackrock Depths: Ambassador Flamelash",
-              "chance": 0.17,
-              "alternatives": [
-                {
-                  "item_id": 10659,
-                  "source_kind": "quest",
-                  "source": "Heroes of Old"
-                },
-                {
-                  "item_id": 272439,
-                  "source_kind": "vendor",
-                  "source": "Pix Xizzix"
+                  "item_id": 11832,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Depths: Ambassador Flamelash"
                 }
               ]
             },
             "main_hand": {
-              "item_id": 812,
-              "source_kind": "world_drop",
-              "source": "World drop",
+              "item_id": 278664,
+              "source_kind": "raid",
+              "source": "The Barrow Deeps: Khalith the Dreadspinner",
               "chance": null,
               "alternatives": [
                 {
@@ -12857,27 +12857,27 @@
                   "source": "PvP rank 14 · High Warlord · Horde"
                 },
                 {
-                  "item_id": 22394,
-                  "source_kind": "dungeon",
-                  "source": "Scholomance: Jandice Barov"
+                  "item_id": 812,
+                  "source_kind": "world_drop",
+                  "source": "World drop"
                 }
               ]
             },
             "ranged": {
-              "item_id": 22254,
-              "source_kind": "dungeon",
-              "source": "Blackrock Depths: Watchman Doomgrip",
-              "chance": 0.0075,
+              "item_id": 279246,
+              "source_kind": "crafted",
+              "source": "Enchanting",
+              "chance": null,
               "alternatives": [
                 {
-                  "item_id": 18761,
-                  "source_kind": "dungeon",
-                  "source": "Scholomance: Death Knight Darkreaver"
+                  "item_id": 278667,
+                  "source_kind": "raid",
+                  "source": "The Barrow Deeps: Well of Sorrow"
                 },
                 {
-                  "item_id": 249385,
-                  "source_kind": "crafted",
-                  "source": "Enchanting"
+                  "item_id": 22254,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Depths: Watchman Doomgrip"
                 }
               ]
             }
@@ -12885,40 +12885,40 @@
         },
         "new_at_band": {
           "alliance": [
-            226947,
+            19132,
             1443,
-            22405,
-            272413,
-            12462,
+            273926,
+            278317,
+            226945,
             226949,
             226950,
-            226948,
-            16694,
-            15802,
+            278272,
+            273924,
+            278501,
+            278519,
             22334,
-            13178,
             1713,
-            11832,
-            812,
-            22254
+            17064,
+            278664,
+            279246
           ],
           "horde": [
-            226947,
+            19132,
             1443,
-            22405,
-            272413,
+            273926,
+            278317,
             14154,
-            226949,
-            226950,
-            226948,
-            16694,
-            15802,
+            278505,
+            278508,
+            278272,
+            273924,
+            278501,
+            278519,
             22334,
-            13178,
+            17064,
             1713,
-            11832,
-            812,
-            22254
+            278664,
+            279246
           ]
         },
         "weights": {
@@ -12937,20 +12937,20 @@
         "factions": {
           "alliance": {
             "head": {
-              "item_id": 226947,
-              "source_kind": "quest",
-              "source": "Saving the Best for Last",
+              "item_id": 19132,
+              "source_kind": "world",
+              "source": "Azuregos",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 231622,
-                  "source_kind": "vendor",
-                  "source": "PvP rank 13 · Field Marshal · Alliance"
+                  "item_id": 16921,
+                  "source_kind": "raid",
+                  "source": "Onyxia's Lair: Onyxia"
                 },
                 {
-                  "item_id": 227121,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 10 · Lieutenant Commander · Alliance"
+                  "item_id": 278318,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Elder Minderel"
                 }
               ]
             },
@@ -12961,21 +12961,21 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 10829,
-                  "source_kind": "dungeon",
-                  "source": "Sunken Temple: Shade of Eranikus"
-                },
-                {
                   "item_id": 18723,
                   "source_kind": "dungeon",
                   "source": "Stratholme: Ramstein the Gorger"
+                },
+                {
+                  "item_id": 13960,
+                  "source_kind": "dungeon",
+                  "source": "Scholomance: Kirtonos the Herald"
                 }
               ]
             },
             "shoulder": {
-              "item_id": 22405,
-              "source_kind": "dungeon",
-              "source": "Stratholme: Cannon Master Willey",
+              "item_id": 273926,
+              "source_kind": "crafted",
+              "source": "Tailoring",
               "chance": null,
               "alternatives": [
                 {
@@ -12991,15 +12991,15 @@
               ]
             },
             "back": {
-              "item_id": 272413,
-              "source_kind": "vendor",
-              "source": "Pix Xizzix",
+              "item_id": 278317,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Elder Minderel",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 10843,
+                  "item_id": 18208,
                   "source_kind": "world",
-                  "source": "Avatar of Hakkar"
+                  "source": "Azuregos"
                 },
                 {
                   "item_id": 276072,
@@ -13027,45 +13027,45 @@
               ]
             },
             "wrist": {
-              "item_id": 226949,
-              "source_kind": "quest",
-              "source": "An Earnest Proposition",
+              "item_id": 278505,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Kathris",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 13958,
-                  "source_kind": "quest",
-                  "source": "Maxwell's Mission"
+                  "item_id": 278434,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Gharalis the Abyssal"
                 },
                 {
-                  "item_id": 254131,
-                  "source_kind": "crafted",
-                  "source": "Tailoring"
+                  "item_id": 278210,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Bandalar, Summit Guardian"
                 }
               ]
             },
             "hands": {
-              "item_id": 226950,
-              "source_kind": "quest",
-              "source": "Just Compensation",
+              "item_id": 273925,
+              "source_kind": "crafted",
+              "source": "Tailoring",
               "chance": null,
               "alternatives": [
+                {
+                  "item_id": 278508,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Old Gloomlurker"
+                },
                 {
                   "item_id": 12554,
                   "source_kind": "dungeon",
                   "source": "Blackrock Depths: Princess Moira Bronzebeard "
-                },
-                {
-                  "item_id": 16692,
-                  "source_kind": "dungeon",
-                  "source": "Stratholme: Archivist Galford"
                 }
               ]
             },
             "waist": {
-              "item_id": 226948,
-              "source_kind": "quest",
-              "source": "Just Compensation",
+              "item_id": 278272,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Sylvestris Dusksong",
               "chance": null,
               "alternatives": [
                 {
@@ -13074,9 +13074,9 @@
                   "source": "Pix Xizzix"
                 },
                 {
-                  "item_id": 19047,
-                  "source_kind": "crafted",
-                  "source": "Tailoring"
+                  "item_id": 279491,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Gharalis the Abyssal"
                 }
               ]
             },
@@ -13087,36 +13087,54 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 273924,
+                  "source_kind": "crafted",
+                  "source": "Tailoring"
+                },
+                {
                   "item_id": 231626,
                   "source_kind": "vendor",
                   "source": "PvP rank 12 · Marshal · Alliance"
-                },
-                {
-                  "item_id": 13206,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: Gizrul the Slavener"
                 }
               ]
             },
             "feet": {
-              "item_id": 15802,
-              "source_kind": "crafted",
-              "source": "Tailoring",
+              "item_id": 278501,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Elder Minderel",
               "chance": null,
               "alternatives": [
+                {
+                  "item_id": 15802,
+                  "source_kind": "crafted",
+                  "source": "Tailoring"
+                },
                 {
                   "item_id": 16691,
                   "source_kind": "dungeon",
                   "source": "Stratholme: Maleki the Pallid"
-                },
-                {
-                  "item_id": 22247,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: Warchief Rend Blackhand"
                 }
               ]
             },
             "finger1": {
+              "item_id": 278519,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Bandalar, Summit Guardian",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 22334,
+                  "source_kind": "dungeon",
+                  "source": "Stratholme: Balnazzar"
+                },
+                {
+                  "item_id": 272407,
+                  "source_kind": "vendor",
+                  "source": "Pix Xizzix"
+                }
+              ]
+            },
+            "finger2": {
               "item_id": 13178,
               "source_kind": "dungeon",
               "source": "Blackrock Spire: Urok Doomhowl",
@@ -13134,64 +13152,46 @@
                 }
               ]
             },
-            "finger2": {
-              "item_id": 22334,
-              "source_kind": "dungeon",
-              "source": "Stratholme: Balnazzar",
-              "chance": null,
+            "trinket1": {
+              "item_id": 17064,
+              "source_kind": "raid",
+              "source": "Onyxia's Lair: Onyxia",
+              "chance": 0.08,
               "alternatives": [
                 {
-                  "item_id": 272407,
-                  "source_kind": "vendor",
-                  "source": "Pix Xizzix"
+                  "item_id": 11832,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Depths: Ambassador Flamelash"
                 },
                 {
-                  "item_id": 13392,
+                  "item_id": 280060,
                   "source_kind": "dungeon",
-                  "source": "Stratholme: Postmaster Malown"
+                  "source": "Blackmaw Hold: Bonesnout the Unbroken"
                 }
               ]
             },
-            "trinket1": {
+            "trinket2": {
               "item_id": 1713,
               "source_kind": "world_drop",
               "source": "World drop",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 280060,
+                  "item_id": 11832,
                   "source_kind": "dungeon",
-                  "source": "Blackmaw Hold: Bonesnout the Unbroken"
+                  "source": "Blackrock Depths: Ambassador Flamelash"
                 },
-                {
-                  "item_id": 10659,
-                  "source_kind": "quest",
-                  "source": "Heroes of Old"
-                }
-              ]
-            },
-            "trinket2": {
-              "item_id": 11832,
-              "source_kind": "dungeon",
-              "source": "Blackrock Depths: Ambassador Flamelash",
-              "chance": 0.17,
-              "alternatives": [
                 {
                   "item_id": 280060,
                   "source_kind": "dungeon",
                   "source": "Blackmaw Hold: Bonesnout the Unbroken"
-                },
-                {
-                  "item_id": 10659,
-                  "source_kind": "quest",
-                  "source": "Heroes of Old"
                 }
               ]
             },
             "main_hand": {
-              "item_id": 22406,
-              "source_kind": "dungeon",
-              "source": "Stratholme: Cannon Master Willey",
+              "item_id": 278664,
+              "source_kind": "raid",
+              "source": "The Barrow Deeps: Khalith the Dreadspinner",
               "chance": null,
               "alternatives": [
                 {
@@ -13207,40 +13207,40 @@
               ]
             },
             "ranged": {
-              "item_id": 22254,
-              "source_kind": "dungeon",
-              "source": "Blackrock Depths: Watchman Doomgrip",
-              "chance": 0.0075,
+              "item_id": 279246,
+              "source_kind": "crafted",
+              "source": "Enchanting",
+              "chance": null,
               "alternatives": [
+                {
+                  "item_id": 278667,
+                  "source_kind": "raid",
+                  "source": "The Barrow Deeps: Well of Sorrow"
+                },
                 {
                   "item_id": 9654,
                   "source_kind": "quest",
                   "source": "The Morrow Stone"
-                },
-                {
-                  "item_id": 13064,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
                 }
               ]
             }
           },
           "horde": {
             "head": {
-              "item_id": 226947,
-              "source_kind": "quest",
-              "source": "Saving the Best for Last",
+              "item_id": 19132,
+              "source_kind": "world",
+              "source": "Azuregos",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 231635,
-                  "source_kind": "vendor",
-                  "source": "PvP rank 13 · Warlord · Horde"
+                  "item_id": 278318,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Elder Minderel"
                 },
                 {
-                  "item_id": 227118,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 10 · Champion · Horde"
+                  "item_id": 16921,
+                  "source_kind": "raid",
+                  "source": "Onyxia's Lair: Onyxia"
                 }
               ]
             },
@@ -13263,9 +13263,9 @@
               ]
             },
             "shoulder": {
-              "item_id": 22405,
-              "source_kind": "dungeon",
-              "source": "Stratholme: Cannon Master Willey",
+              "item_id": 273926,
+              "source_kind": "crafted",
+              "source": "Tailoring",
               "chance": null,
               "alternatives": [
                 {
@@ -13281,20 +13281,20 @@
               ]
             },
             "back": {
-              "item_id": 276072,
-              "source_kind": "dungeon",
-              "source": "Scholomance: Vectus",
+              "item_id": 278317,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Elder Minderel",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 10843,
+                  "item_id": 18208,
                   "source_kind": "world",
-                  "source": "Avatar of Hakkar"
+                  "source": "Azuregos"
                 },
                 {
-                  "item_id": 272413,
-                  "source_kind": "vendor",
-                  "source": "Pix Xizzix"
+                  "item_id": 276072,
+                  "source_kind": "dungeon",
+                  "source": "Scholomance: Vectus"
                 }
               ]
             },
@@ -13317,87 +13317,87 @@
               ]
             },
             "wrist": {
-              "item_id": 226949,
-              "source_kind": "quest",
-              "source": "An Earnest Proposition",
+              "item_id": 278505,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Kathris",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 254131,
-                  "source_kind": "crafted",
-                  "source": "Tailoring"
+                  "item_id": 278434,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Gharalis the Abyssal"
                 },
                 {
-                  "item_id": 17619,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 12 · General · Horde"
+                  "item_id": 278210,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Bandalar, Summit Guardian"
                 }
               ]
             },
             "hands": {
-              "item_id": 226950,
-              "source_kind": "quest",
-              "source": "Just Compensation",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 12554,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Depths: Princess Moira Bronzebeard "
-                },
-                {
-                  "item_id": 16692,
-                  "source_kind": "dungeon",
-                  "source": "Stratholme: Archivist Galford"
-                }
-              ]
-            },
-            "waist": {
-              "item_id": 226948,
-              "source_kind": "quest",
-              "source": "Just Compensation",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 19047,
-                  "source_kind": "crafted",
-                  "source": "Tailoring"
-                },
-                {
-                  "item_id": 17621,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 12 · General · Horde"
-                }
-              ]
-            },
-            "legs": {
-              "item_id": 16694,
-              "source_kind": "dungeon",
-              "source": "Stratholme: Baron Rivendare",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 231634,
-                  "source_kind": "vendor",
-                  "source": "PvP rank 12 · General · Horde"
-                },
-                {
-                  "item_id": 11123,
-                  "source_kind": "quest",
-                  "source": "Jammal'an the Prophet"
-                }
-              ]
-            },
-            "feet": {
-              "item_id": 15802,
+              "item_id": 273925,
               "source_kind": "crafted",
               "source": "Tailoring",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 22247,
+                  "item_id": 278508,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Old Gloomlurker"
+                },
+                {
+                  "item_id": 12554,
                   "source_kind": "dungeon",
-                  "source": "Blackrock Spire: Warchief Rend Blackhand"
+                  "source": "Blackrock Depths: Princess Moira Bronzebeard "
+                }
+              ]
+            },
+            "waist": {
+              "item_id": 278272,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Sylvestris Dusksong",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 272394,
+                  "source_kind": "vendor",
+                  "source": "Pix Xizzix"
+                },
+                {
+                  "item_id": 279491,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Gharalis the Abyssal"
+                }
+              ]
+            },
+            "legs": {
+              "item_id": 273924,
+              "source_kind": "crafted",
+              "source": "Tailoring",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 16694,
+                  "source_kind": "dungeon",
+                  "source": "Stratholme: Baron Rivendare"
+                },
+                {
+                  "item_id": 231634,
+                  "source_kind": "vendor",
+                  "source": "PvP rank 12 · General · Horde"
+                }
+              ]
+            },
+            "feet": {
+              "item_id": 278501,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Elder Minderel",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 15802,
+                  "source_kind": "crafted",
+                  "source": "Tailoring"
                 },
                 {
                   "item_id": 16691,
@@ -13407,33 +13407,33 @@
               ]
             },
             "finger1": {
+              "item_id": 278519,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Bandalar, Summit Guardian",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 22334,
+                  "source_kind": "dungeon",
+                  "source": "Stratholme: Balnazzar"
+                },
+                {
+                  "item_id": 272407,
+                  "source_kind": "vendor",
+                  "source": "Pix Xizzix"
+                }
+              ]
+            },
+            "finger2": {
               "item_id": 13178,
               "source_kind": "dungeon",
               "source": "Blackrock Spire: Urok Doomhowl",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 272407,
-                  "source_kind": "vendor",
-                  "source": "Pix Xizzix"
-                },
-                {
-                  "item_id": 13392,
+                  "item_id": 22334,
                   "source_kind": "dungeon",
-                  "source": "Stratholme: Postmaster Malown"
-                }
-              ]
-            },
-            "finger2": {
-              "item_id": 22334,
-              "source_kind": "dungeon",
-              "source": "Stratholme: Balnazzar",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 13392,
-                  "source_kind": "dungeon",
-                  "source": "Stratholme: Postmaster Malown"
+                  "source": "Stratholme: Balnazzar"
                 },
                 {
                   "item_id": 272407,
@@ -13443,45 +13443,45 @@
               ]
             },
             "trinket1": {
+              "item_id": 17064,
+              "source_kind": "raid",
+              "source": "Onyxia's Lair: Onyxia",
+              "chance": 0.08,
+              "alternatives": [
+                {
+                  "item_id": 1713,
+                  "source_kind": "world_drop",
+                  "source": "World drop"
+                },
+                {
+                  "item_id": 280060,
+                  "source_kind": "dungeon",
+                  "source": "Blackmaw Hold: Bonesnout the Unbroken"
+                }
+              ]
+            },
+            "trinket2": {
               "item_id": 11832,
               "source_kind": "dungeon",
               "source": "Blackrock Depths: Ambassador Flamelash",
               "chance": 0.17,
               "alternatives": [
                 {
-                  "item_id": 280060,
-                  "source_kind": "dungeon",
-                  "source": "Blackmaw Hold: Bonesnout the Unbroken"
+                  "item_id": 1713,
+                  "source_kind": "world_drop",
+                  "source": "World drop"
                 },
-                {
-                  "item_id": 18951,
-                  "source_kind": "quest",
-                  "source": "Look at the Size of It!"
-                }
-              ]
-            },
-            "trinket2": {
-              "item_id": 1713,
-              "source_kind": "world_drop",
-              "source": "World drop",
-              "chance": null,
-              "alternatives": [
                 {
                   "item_id": 280060,
                   "source_kind": "dungeon",
                   "source": "Blackmaw Hold: Bonesnout the Unbroken"
-                },
-                {
-                  "item_id": 18951,
-                  "source_kind": "quest",
-                  "source": "Look at the Size of It!"
                 }
               ]
             },
             "main_hand": {
-              "item_id": 22406,
-              "source_kind": "dungeon",
-              "source": "Stratholme: Cannon Master Willey",
+              "item_id": 278664,
+              "source_kind": "raid",
+              "source": "The Barrow Deeps: Khalith the Dreadspinner",
               "chance": null,
               "alternatives": [
                 {
@@ -13490,27 +13490,27 @@
                   "source": "PvP rank 14 · High Warlord · Horde"
                 },
                 {
-                  "item_id": 812,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
+                  "item_id": 22394,
+                  "source_kind": "dungeon",
+                  "source": "Scholomance: Jandice Barov"
                 }
               ]
             },
             "ranged": {
-              "item_id": 22254,
-              "source_kind": "dungeon",
-              "source": "Blackrock Depths: Watchman Doomgrip",
-              "chance": 0.0075,
+              "item_id": 279246,
+              "source_kind": "crafted",
+              "source": "Enchanting",
+              "chance": null,
               "alternatives": [
                 {
-                  "item_id": 13064,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
+                  "item_id": 22254,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Depths: Watchman Doomgrip"
                 },
                 {
-                  "item_id": 18761,
-                  "source_kind": "dungeon",
-                  "source": "Scholomance: Death Knight Darkreaver"
+                  "item_id": 278667,
+                  "source_kind": "raid",
+                  "source": "The Barrow Deeps: Well of Sorrow"
                 }
               ]
             }
@@ -13518,40 +13518,40 @@
         },
         "new_at_band": {
           "alliance": [
-            226947,
+            19132,
             1443,
-            22405,
-            272413,
+            273926,
+            278317,
             12462,
-            226949,
-            226950,
-            226948,
+            278505,
+            273925,
+            278272,
             16694,
-            15802,
+            278501,
+            278519,
             13178,
-            22334,
+            17064,
             1713,
-            11832,
-            22406,
-            22254
+            278664,
+            279246
           ],
           "horde": [
-            226947,
+            19132,
             1443,
-            22405,
-            276072,
+            273926,
+            278317,
             12462,
-            226949,
-            226950,
-            226948,
-            16694,
-            15802,
+            278505,
+            273925,
+            278272,
+            273924,
+            278501,
+            278519,
             13178,
-            22334,
+            17064,
             11832,
-            1713,
-            22406,
-            22254
+            278664,
+            279246
           ]
         },
         "weights": {
@@ -13570,9 +13570,9 @@
         "factions": {
           "alliance": {
             "head": {
-              "item_id": 226947,
-              "source_kind": "quest",
-              "source": "Saving the Best for Last",
+              "item_id": 279484,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Ancient of Decay",
               "chance": null,
               "alternatives": [
                 {
@@ -13606,9 +13606,9 @@
               ]
             },
             "shoulder": {
-              "item_id": 19050,
-              "source_kind": "crafted",
-              "source": "Tailoring",
+              "item_id": 271953,
+              "source_kind": "rep",
+              "source": "Theramore Expeditionary Force",
               "chance": null,
               "alternatives": [
                 {
@@ -13624,27 +13624,27 @@
               ]
             },
             "back": {
-              "item_id": 272411,
-              "source_kind": "vendor",
-              "source": "Pix Xizzix",
+              "item_id": 278539,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Vaelorian",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 15421,
-                  "source_kind": "quest",
-                  "source": "In Dreams"
+                  "item_id": 272411,
+                  "source_kind": "vendor",
+                  "source": "Pix Xizzix"
                 },
                 {
-                  "item_id": 18743,
-                  "source_kind": "dungeon",
-                  "source": "Stratholme: Ghostly Citizen"
+                  "item_id": 17078,
+                  "source_kind": "raid",
+                  "source": "Onyxia's Lair: Onyxia"
                 }
               ]
             },
             "chest": {
-              "item_id": 226945,
-              "source_kind": "quest",
-              "source": "Saving the Best for Last",
+              "item_id": 20635,
+              "source_kind": "world",
+              "source": "Ysondre",
               "chance": null,
               "alternatives": [
                 {
@@ -13660,38 +13660,38 @@
               ]
             },
             "wrist": {
-              "item_id": 226949,
-              "source_kind": "quest",
-              "source": "An Earnest Proposition",
+              "item_id": 19595,
+              "source_kind": "rep",
+              "source": "Silverwing Sentinels",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 17606,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 12 · Marshal · Alliance"
+                  "item_id": 278210,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Bandalar, Summit Guardian"
                 },
                 {
-                  "item_id": 19595,
-                  "source_kind": "rep",
-                  "source": "Silverwing Sentinels"
+                  "item_id": 19135,
+                  "source_kind": "world",
+                  "source": "Lord Kazzak"
                 }
               ]
             },
             "hands": {
-              "item_id": 226966,
-              "source_kind": "quest",
-              "source": "Just Compensation",
+              "item_id": 278413,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Old Gloomlurker",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 14146,
-                  "source_kind": "crafted",
-                  "source": "Tailoring"
+                  "item_id": 20618,
+                  "source_kind": "world",
+                  "source": "Emeriss"
                 },
                 {
-                  "item_id": 271945,
-                  "source_kind": "rep",
-                  "source": "Theramore Expeditionary Force"
+                  "item_id": 278508,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Old Gloomlurker"
                 }
               ]
             },
@@ -13702,21 +13702,21 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 17609,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 12 · Marshal · Alliance"
+                  "item_id": 278272,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Sylvestris Dusksong"
                 },
                 {
-                  "item_id": 16696,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: Blackhand Summoner"
+                  "item_id": 278659,
+                  "source_kind": "raid",
+                  "source": "The Barrow Deeps: Khalith the Dreadspinner"
                 }
               ]
             },
             "legs": {
-              "item_id": 237815,
-              "source_kind": "vendor",
-              "source": "Illiyana Moonblaze",
+              "item_id": 279495,
+              "source_kind": "raid",
+              "source": "The Barrow Deeps: Well of Sorrow",
               "chance": null,
               "alternatives": [
                 {
@@ -13732,92 +13732,92 @@
               ]
             },
             "feet": {
-              "item_id": 18102,
-              "source_kind": "dungeon",
-              "source": "Blackrock Spire: Warchief Rend Blackhand",
+              "item_id": 273923,
+              "source_kind": "crafted",
+              "source": "Tailoring",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 17607,
-                  "source_kind": "vendor",
-                  "source": "PvP rank 12 · Marshal · Alliance"
+                  "item_id": 19131,
+                  "source_kind": "world",
+                  "source": "Azuregos"
                 },
                 {
-                  "item_id": 22231,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: War Master Voone"
+                  "item_id": 20631,
+                  "source_kind": "world",
+                  "source": "Taerar"
                 }
               ]
             },
             "finger1": {
+              "item_id": 20632,
+              "source_kind": "world",
+              "source": "Taerar",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 18543,
+                  "source_kind": "world",
+                  "source": "Lord Kazzak"
+                },
+                {
+                  "item_id": 276073,
+                  "source_kind": "dungeon",
+                  "source": "Scholomance: Vectus"
+                }
+              ]
+            },
+            "finger2": {
               "item_id": 272406,
               "source_kind": "vendor",
               "source": "Pix Xizzix",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 13345,
+                  "item_id": 276073,
                   "source_kind": "dungeon",
-                  "source": "Stratholme: Baron Rivendare"
+                  "source": "Scholomance: Vectus"
                 },
                 {
-                  "item_id": 13001,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
-                }
-              ]
-            },
-            "finger2": {
-              "item_id": 276073,
-              "source_kind": "dungeon",
-              "source": "Scholomance: Vectus",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 13345,
-                  "source_kind": "dungeon",
-                  "source": "Stratholme: Baron Rivendare"
-                },
-                {
-                  "item_id": 13001,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
+                  "item_id": 278519,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Bandalar, Summit Guardian"
                 }
               ]
             },
             "trinket1": {
-              "item_id": 11832,
-              "source_kind": "dungeon",
-              "source": "Blackrock Depths: Ambassador Flamelash",
-              "chance": 0.17,
-              "alternatives": [
-                {
-                  "item_id": 10659,
-                  "source_kind": "quest",
-                  "source": "Heroes of Old"
-                },
-                {
-                  "item_id": 272438,
-                  "source_kind": "vendor",
-                  "source": "Pix Xizzix"
-                }
-              ]
-            },
-            "trinket2": {
               "item_id": 11819,
               "source_kind": "dungeon",
               "source": "Blackrock Depths: Golem Lord Argelmach",
               "chance": 0.08,
               "alternatives": [
                 {
-                  "item_id": 10659,
-                  "source_kind": "quest",
-                  "source": "Heroes of Old"
+                  "item_id": 11832,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Depths: Ambassador Flamelash"
                 },
                 {
-                  "item_id": 271903,
-                  "source_kind": "rep",
-                  "source": "Theramore Expeditionary Force"
+                  "item_id": 17064,
+                  "source_kind": "raid",
+                  "source": "Onyxia's Lair: Onyxia"
+                }
+              ]
+            },
+            "trinket2": {
+              "item_id": 13968,
+              "source_kind": "quest",
+              "source": "General Drakkisath's Demise",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 11832,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Depths: Ambassador Flamelash"
+                },
+                {
+                  "item_id": 272438,
+                  "source_kind": "vendor",
+                  "source": "Pix Xizzix"
                 }
               ]
             },
@@ -13828,39 +13828,39 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 13161,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: Overlord Wyrmthalak"
-                },
-                {
                   "item_id": 20069,
                   "source_kind": "rep",
                   "source": "The League of Arathor"
+                },
+                {
+                  "item_id": 234571,
+                  "source_kind": "pvp",
+                  "source": "PvP rank 14 · Grand Marshal · Alliance"
                 }
               ]
             },
             "off_hand": {
-              "item_id": 13353,
-              "source_kind": "dungeon",
-              "source": "Stratholme: Balnazzar",
+              "item_id": 17067,
+              "source_kind": "raid",
+              "source": "Onyxia's Lair: Onyxia",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 234589,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 14 · Grand Marshal · Alliance"
+                  "item_id": 13353,
+                  "source_kind": "dungeon",
+                  "source": "Stratholme: Balnazzar"
                 },
                 {
-                  "item_id": 234590,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 14 · Grand Marshal · Alliance"
+                  "item_id": 20582,
+                  "source_kind": "world",
+                  "source": "Emeriss"
                 }
               ]
             },
             "ranged": {
-              "item_id": 18761,
-              "source_kind": "dungeon",
-              "source": "Scholomance: Death Knight Darkreaver",
+              "item_id": 278226,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Old Gloomlurker",
               "chance": null,
               "alternatives": [
                 {
@@ -13878,9 +13878,9 @@
           },
           "horde": {
             "head": {
-              "item_id": 22267,
-              "source_kind": "dungeon",
-              "source": "Blackrock Spire: General Drakkisath",
+              "item_id": 279484,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Ancient of Decay",
               "chance": null,
               "alternatives": [
                 {
@@ -13902,57 +13902,57 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 1443,
+                  "source_kind": "world_drop",
+                  "source": "World drop"
+                },
+                {
                   "item_id": 22403,
                   "source_kind": "dungeon",
                   "source": "Stratholme: Cannon Master Willey"
-                },
-                {
-                  "item_id": 12103,
-                  "source_kind": "dungeon",
-                  "source": "Stratholme: Balnazzar"
                 }
               ]
             },
             "shoulder": {
-              "item_id": 18720,
-              "source_kind": "dungeon",
-              "source": "Stratholme: Balnazzar",
+              "item_id": 272103,
+              "source_kind": "vendor",
+              "source": "Creeg Bothunk",
               "chance": null,
               "alternatives": [
+                {
+                  "item_id": 227130,
+                  "source_kind": "vendor",
+                  "source": "PvP rank 10 · Champion · Horde"
+                },
                 {
                   "item_id": 231611,
                   "source_kind": "vendor",
                   "source": "PvP rank 13 · Warlord · Horde"
-                },
-                {
-                  "item_id": 19050,
-                  "source_kind": "crafted",
-                  "source": "Tailoring"
                 }
               ]
             },
             "back": {
-              "item_id": 272411,
-              "source_kind": "vendor",
-              "source": "Pix Xizzix",
+              "item_id": 278539,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Vaelorian",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 11623,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Depths: High Interrogator Gerstahn "
+                  "item_id": 272411,
+                  "source_kind": "vendor",
+                  "source": "Pix Xizzix"
                 },
                 {
-                  "item_id": 20697,
-                  "source_kind": "world",
-                  "source": "Chillwind Ravager"
+                  "item_id": 17078,
+                  "source_kind": "raid",
+                  "source": "Onyxia's Lair: Onyxia"
                 }
               ]
             },
             "chest": {
-              "item_id": 14136,
-              "source_kind": "crafted",
-              "source": "Tailoring",
+              "item_id": 20635,
+              "source_kind": "world",
+              "source": "Ysondre",
               "chance": null,
               "alternatives": [
                 {
@@ -13974,32 +13974,32 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 17619,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 12 · General · Horde"
+                  "item_id": 19135,
+                  "source_kind": "world",
+                  "source": "Lord Kazzak"
                 },
                 {
-                  "item_id": 226949,
-                  "source_kind": "quest",
-                  "source": "An Earnest Proposition"
+                  "item_id": 20626,
+                  "source_kind": "world",
+                  "source": "Lethon"
                 }
               ]
             },
             "hands": {
-              "item_id": 14146,
-              "source_kind": "crafted",
-              "source": "Tailoring",
+              "item_id": 278413,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Old Gloomlurker",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 272097,
-                  "source_kind": "vendor",
-                  "source": "Creeg Bothunk"
+                  "item_id": 20618,
+                  "source_kind": "world",
+                  "source": "Emeriss"
                 },
                 {
-                  "item_id": 226966,
-                  "source_kind": "quest",
-                  "source": "Just Compensation"
+                  "item_id": 278508,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Old Gloomlurker"
                 }
               ]
             },
@@ -14010,21 +14010,21 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 17621,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 12 · General · Horde"
+                  "item_id": 278272,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Sylvestris Dusksong"
                 },
                 {
-                  "item_id": 18740,
-                  "source_kind": "dungeon",
-                  "source": "Stratholme: Nerub'enkan"
+                  "item_id": 278659,
+                  "source_kind": "raid",
+                  "source": "The Barrow Deeps: Khalith the Dreadspinner"
                 }
               ]
             },
             "legs": {
-              "item_id": 22747,
-              "source_kind": "rep",
-              "source": "Warsong Outriders",
+              "item_id": 279495,
+              "source_kind": "raid",
+              "source": "The Barrow Deeps: Well of Sorrow",
               "chance": null,
               "alternatives": [
                 {
@@ -14033,88 +14033,88 @@
                   "source": "PvP rank 12 · General · Horde"
                 },
                 {
-                  "item_id": 22342,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: Lord Valthalak"
+                  "item_id": 19133,
+                  "source_kind": "world",
+                  "source": "Lord Kazzak"
                 }
               ]
             },
             "feet": {
-              "item_id": 18102,
-              "source_kind": "dungeon",
-              "source": "Blackrock Spire: Warchief Rend Blackhand",
+              "item_id": 273923,
+              "source_kind": "crafted",
+              "source": "Tailoring",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 17618,
-                  "source_kind": "vendor",
-                  "source": "PvP rank 12 · General · Horde"
+                  "item_id": 19131,
+                  "source_kind": "world",
+                  "source": "Azuregos"
                 },
                 {
-                  "item_id": 231610,
-                  "source_kind": "vendor",
-                  "source": "PvP rank 12 · General · Horde"
+                  "item_id": 20631,
+                  "source_kind": "world",
+                  "source": "Taerar"
                 }
               ]
             },
             "finger1": {
+              "item_id": 20632,
+              "source_kind": "world",
+              "source": "Taerar",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 18543,
+                  "source_kind": "world",
+                  "source": "Lord Kazzak"
+                },
+                {
+                  "item_id": 276073,
+                  "source_kind": "dungeon",
+                  "source": "Scholomance: Vectus"
+                }
+              ]
+            },
+            "finger2": {
               "item_id": 272406,
               "source_kind": "vendor",
               "source": "Pix Xizzix",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 13001,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
+                  "item_id": 276073,
+                  "source_kind": "dungeon",
+                  "source": "Scholomance: Vectus"
                 },
                 {
-                  "item_id": 13345,
-                  "source_kind": "dungeon",
-                  "source": "Stratholme: Baron Rivendare"
-                }
-              ]
-            },
-            "finger2": {
-              "item_id": 276073,
-              "source_kind": "dungeon",
-              "source": "Scholomance: Vectus",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 13001,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
-                },
-                {
-                  "item_id": 13345,
-                  "source_kind": "dungeon",
-                  "source": "Stratholme: Baron Rivendare"
+                  "item_id": 278519,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Bandalar, Summit Guardian"
                 }
               ]
             },
             "trinket1": {
-              "item_id": 11819,
-              "source_kind": "dungeon",
-              "source": "Blackrock Depths: Golem Lord Argelmach",
-              "chance": 0.08,
+              "item_id": 13968,
+              "source_kind": "quest",
+              "source": "For The Horde!",
+              "chance": null,
               "alternatives": [
                 {
-                  "item_id": 13213,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: Mother Smolderweb"
+                  "item_id": 10659,
+                  "source_kind": "quest",
+                  "source": "Heroes of Old"
                 },
                 {
-                  "item_id": 272438,
-                  "source_kind": "vendor",
-                  "source": "Pix Xizzix"
+                  "item_id": 11832,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Depths: Ambassador Flamelash"
                 }
               ]
             },
             "trinket2": {
-              "item_id": 13968,
-              "source_kind": "quest",
-              "source": "For The Horde!",
+              "item_id": 272438,
+              "source_kind": "vendor",
+              "source": "Pix Xizzix",
               "chance": null,
               "alternatives": [
                 {
@@ -14123,9 +14123,9 @@
                   "source": "Blackrock Depths: Ambassador Flamelash"
                 },
                 {
-                  "item_id": 13213,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: Mother Smolderweb"
+                  "item_id": 17064,
+                  "source_kind": "raid",
+                  "source": "Onyxia's Lair: Onyxia"
                 }
               ]
             },
@@ -14141,45 +14141,45 @@
                   "source": "PvP rank 14 · High Warlord · Horde"
                 },
                 {
-                  "item_id": 280082,
-                  "source_kind": "dungeon",
-                  "source": "Blackmaw Hold: Mopes"
+                  "item_id": 278229,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Kathris"
                 }
               ]
             },
             "off_hand": {
-              "item_id": 13353,
-              "source_kind": "dungeon",
-              "source": "Stratholme: Balnazzar",
+              "item_id": 17067,
+              "source_kind": "raid",
+              "source": "Onyxia's Lair: Onyxia",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 234563,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 14 · High Warlord · Horde"
+                  "item_id": 13353,
+                  "source_kind": "dungeon",
+                  "source": "Stratholme: Balnazzar"
                 },
                 {
-                  "item_id": 22329,
-                  "source_kind": "dungeon",
-                  "source": "Stratholme: Sothos and Jarien's Heirlooms"
+                  "item_id": 20582,
+                  "source_kind": "world",
+                  "source": "Emeriss"
                 }
               ]
             },
             "ranged": {
-              "item_id": 18761,
-              "source_kind": "dungeon",
-              "source": "Scholomance: Death Knight Darkreaver",
+              "item_id": 278226,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Old Gloomlurker",
               "chance": null,
               "alternatives": [
-                {
-                  "item_id": 13938,
-                  "source_kind": "dungeon",
-                  "source": "Scholomance: Darkmaster Gandling"
-                },
                 {
                   "item_id": 249385,
                   "source_kind": "crafted",
                   "source": "Enchanting"
+                },
+                {
+                  "item_id": 13938,
+                  "source_kind": "dungeon",
+                  "source": "Scholomance: Darkmaster Gandling"
                 }
               ]
             }
@@ -14187,58 +14187,58 @@
         },
         "new_at_band": {
           "alliance": [
-            226947,
+            279484,
             1443,
-            19050,
-            272411,
-            226945,
-            226949,
-            226966,
-            272393,
-            237815,
-            18102,
-            272406,
-            276073,
-            11832,
-            11819,
-            2243,
-            13353,
-            18761
-          ],
-          "horde": [
-            22267,
-            14558,
-            18720,
-            272411,
-            14136,
+            271953,
+            278539,
+            20635,
             19595,
-            14146,
+            278413,
             272393,
-            22747,
-            18102,
+            279495,
+            273923,
+            20632,
             272406,
-            276073,
             11819,
             13968,
             2243,
-            13353,
-            18761
+            17067,
+            278226
+          ],
+          "horde": [
+            279484,
+            14558,
+            272103,
+            278539,
+            20635,
+            19595,
+            278413,
+            272393,
+            279495,
+            273923,
+            20632,
+            272406,
+            13968,
+            272438,
+            2243,
+            17067,
+            278226
           ]
         },
         "weights": {
           "spell_power": 1.0,
-          "intellect": 1.853,
-          "crit": 0.762,
-          "hit": 1.157,
+          "intellect": 1.272,
+          "crit": 0.773,
+          "hit": 1.137,
           "shadow_power": 1.0,
-          "mp5": 3.118
+          "mp5": 2.811
         },
         "hit_to_cap": {
           "alliance": {
             "hit": null,
             "white": null,
             "spell": [
-              9.0,
+              7.0,
               16.0
             ],
             "school": null
@@ -14247,7 +14247,7 @@
             "hit": null,
             "white": null,
             "spell": [
-              8.0,
+              7.0,
               16.0
             ],
             "school": null
@@ -30855,9 +30855,9 @@
         "factions": {
           "alliance": {
             "head": {
-              "item_id": 226947,
-              "source_kind": "quest",
-              "source": "Saving the Best for Last",
+              "item_id": 19132,
+              "source_kind": "world",
+              "source": "Azuregos",
               "chance": null,
               "alternatives": [
                 {
@@ -30866,9 +30866,9 @@
                   "source": "PvP rank 13 · Field Marshal · Alliance"
                 },
                 {
-                  "item_id": 17602,
-                  "source_kind": "vendor",
-                  "source": "PvP rank 13 · Field Marshal · Alliance"
+                  "item_id": 278247,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Ancient of Decay"
                 }
               ]
             },
@@ -30879,21 +30879,21 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 22327,
+                  "source_kind": "dungeon",
+                  "source": "Stratholme: Sothos and Jarien's Heirlooms"
+                },
+                {
                   "item_id": 18723,
                   "source_kind": "dungeon",
                   "source": "Stratholme: Ramstein the Gorger"
-                },
-                {
-                  "item_id": 13141,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: General Drakkisath"
                 }
               ]
             },
             "shoulder": {
-              "item_id": 22234,
-              "source_kind": "dungeon",
-              "source": "Blackrock Depths: Lord Roccor",
+              "item_id": 273926,
+              "source_kind": "crafted",
+              "source": "Tailoring",
               "chance": null,
               "alternatives": [
                 {
@@ -30909,15 +30909,15 @@
               ]
             },
             "back": {
-              "item_id": 272413,
-              "source_kind": "vendor",
-              "source": "Pix Xizzix",
+              "item_id": 278317,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Elder Minderel",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 19530,
-                  "source_kind": "rep",
-                  "source": "Silverwing Sentinels"
+                  "item_id": 18208,
+                  "source_kind": "world",
+                  "source": "Azuregos"
                 },
                 {
                   "item_id": 276072,
@@ -30933,79 +30933,79 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 14154,
-                  "source_kind": "crafted",
-                  "source": "Tailoring"
-                },
-                {
                   "item_id": 231624,
                   "source_kind": "vendor",
                   "source": "PvP rank 13 · Field Marshal · Alliance"
+                },
+                {
+                  "item_id": 278420,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Old Gloomlurker"
                 }
               ]
             },
             "wrist": {
-              "item_id": 226949,
-              "source_kind": "quest",
-              "source": "An Earnest Proposition",
+              "item_id": 278505,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Kathris",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 19595,
-                  "source_kind": "rep",
-                  "source": "Silverwing Sentinels"
+                  "item_id": 278210,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Bandalar, Summit Guardian"
                 },
                 {
-                  "item_id": 13958,
+                  "item_id": 226949,
                   "source_kind": "quest",
-                  "source": "Maxwell's Mission"
+                  "source": "An Earnest Proposition"
                 }
               ]
             },
             "hands": {
-              "item_id": 12554,
-              "source_kind": "dungeon",
-              "source": "Blackrock Depths: Princess Moira Bronzebeard ",
+              "item_id": 278508,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Old Gloomlurker",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 231623,
-                  "source_kind": "vendor",
-                  "source": "PvP rank 12 · Marshal · Alliance"
+                  "item_id": 226950,
+                  "source_kind": "quest",
+                  "source": "Just Compensation"
                 },
                 {
-                  "item_id": 271945,
-                  "source_kind": "rep",
-                  "source": "Theramore Expeditionary Force"
+                  "item_id": 12554,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Depths: Princess Moira Bronzebeard "
                 }
               ]
             },
             "waist": {
-              "item_id": 226948,
-              "source_kind": "quest",
-              "source": "Just Compensation",
+              "item_id": 278272,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Sylvestris Dusksong",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 19047,
-                  "source_kind": "crafted",
-                  "source": "Tailoring"
+                  "item_id": 279491,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Gharalis the Abyssal"
                 },
                 {
-                  "item_id": 272393,
-                  "source_kind": "vendor",
-                  "source": "Pix Xizzix"
+                  "item_id": 226948,
+                  "source_kind": "quest",
+                  "source": "Just Compensation"
                 }
               ]
             },
             "legs": {
-              "item_id": 237815,
-              "source_kind": "vendor",
-              "source": "Illiyana Moonblaze",
+              "item_id": 273924,
+              "source_kind": "crafted",
+              "source": "Tailoring",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 17603,
+                  "item_id": 231626,
                   "source_kind": "vendor",
                   "source": "PvP rank 12 · Marshal · Alliance"
                 },
@@ -31017,364 +31017,74 @@
               ]
             },
             "feet": {
-              "item_id": 15802,
-              "source_kind": "crafted",
-              "source": "Tailoring",
+              "item_id": 278501,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Elder Minderel",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 231627,
-                  "source_kind": "vendor",
-                  "source": "PvP rank 12 · Marshal · Alliance"
+                  "item_id": 15802,
+                  "source_kind": "crafted",
+                  "source": "Tailoring"
                 },
                 {
-                  "item_id": 22247,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: Warchief Rend Blackhand"
+                  "item_id": 20631,
+                  "source_kind": "world",
+                  "source": "Taerar"
                 }
               ]
             },
             "finger1": {
+              "item_id": 278519,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Bandalar, Summit Guardian",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 18543,
+                  "source_kind": "world",
+                  "source": "Lord Kazzak"
+                },
+                {
+                  "item_id": 20632,
+                  "source_kind": "world",
+                  "source": "Taerar"
+                }
+              ]
+            },
+            "finger2": {
               "item_id": 22334,
               "source_kind": "dungeon",
               "source": "Stratholme: Balnazzar",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 13178,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: Urok Doomhowl"
+                  "item_id": 20632,
+                  "source_kind": "world",
+                  "source": "Taerar"
                 },
                 {
-                  "item_id": 272407,
-                  "source_kind": "vendor",
-                  "source": "Pix Xizzix"
-                }
-              ]
-            },
-            "finger2": {
-              "item_id": 16058,
-              "source_kind": "quest",
-              "source": "In Dreams",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 13178,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: Urok Doomhowl"
-                },
-                {
-                  "item_id": 272407,
-                  "source_kind": "vendor",
-                  "source": "Pix Xizzix"
+                  "item_id": 280213,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: The Wild King"
                 }
               ]
             },
             "trinket1": {
-              "item_id": 11832,
-              "source_kind": "dungeon",
-              "source": "Blackrock Depths: Ambassador Flamelash",
-              "chance": 0.17,
+              "item_id": 17064,
+              "source_kind": "raid",
+              "source": "Onyxia's Lair: Onyxia",
+              "chance": 0.08,
               "alternatives": [
                 {
-                  "item_id": 272439,
-                  "source_kind": "vendor",
-                  "source": "Pix Xizzix"
+                  "item_id": 11832,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Depths: Ambassador Flamelash"
                 },
                 {
-                  "item_id": 11302,
+                  "item_id": 1713,
                   "source_kind": "world_drop",
                   "source": "World drop"
-                }
-              ]
-            },
-            "trinket2": {
-              "item_id": 249473,
-              "source_kind": "crafted",
-              "source": "Enchanting",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 11302,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
-                },
-                {
-                  "item_id": 272438,
-                  "source_kind": "vendor",
-                  "source": "Pix Xizzix"
-                }
-              ]
-            },
-            "main_hand": {
-              "item_id": 812,
-              "source_kind": "world_drop",
-              "source": "World drop",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 13249,
-                  "source_kind": "quest",
-                  "source": "The Argent Hold"
-                },
-                {
-                  "item_id": 22406,
-                  "source_kind": "dungeon",
-                  "source": "Stratholme: Cannon Master Willey"
-                }
-              ]
-            },
-            "ranged": {
-              "item_id": 22254,
-              "source_kind": "dungeon",
-              "source": "Blackrock Depths: Watchman Doomgrip",
-              "chance": 0.0075,
-              "alternatives": [
-                {
-                  "item_id": 18761,
-                  "source_kind": "dungeon",
-                  "source": "Scholomance: Death Knight Darkreaver"
-                },
-                {
-                  "item_id": 249385,
-                  "source_kind": "crafted",
-                  "source": "Enchanting"
-                }
-              ]
-            }
-          },
-          "horde": {
-            "head": {
-              "item_id": 226947,
-              "source_kind": "quest",
-              "source": "Saving the Best for Last",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 231635,
-                  "source_kind": "vendor",
-                  "source": "PvP rank 13 · Warlord · Horde"
-                },
-                {
-                  "item_id": 17623,
-                  "source_kind": "vendor",
-                  "source": "PvP rank 13 · Warlord · Horde"
-                }
-              ]
-            },
-            "neck": {
-              "item_id": 1443,
-              "source_kind": "world_drop",
-              "source": "World drop",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 18723,
-                  "source_kind": "dungeon",
-                  "source": "Stratholme: Ramstein the Gorger"
-                },
-                {
-                  "item_id": 13141,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: General Drakkisath"
-                }
-              ]
-            },
-            "shoulder": {
-              "item_id": 22234,
-              "source_kind": "dungeon",
-              "source": "Blackrock Depths: Lord Roccor",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 227120,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 10 · Champion · Horde"
-                },
-                {
-                  "item_id": 231631,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 13 · Warlord · Horde"
-                }
-              ]
-            },
-            "back": {
-              "item_id": 272413,
-              "source_kind": "vendor",
-              "source": "Pix Xizzix",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 19526,
-                  "source_kind": "rep",
-                  "source": "Warsong Outriders"
-                },
-                {
-                  "item_id": 276072,
-                  "source_kind": "dungeon",
-                  "source": "Scholomance: Vectus"
-                }
-              ]
-            },
-            "chest": {
-              "item_id": 226945,
-              "source_kind": "quest",
-              "source": "Saving the Best for Last",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 14154,
-                  "source_kind": "crafted",
-                  "source": "Tailoring"
-                },
-                {
-                  "item_id": 231632,
-                  "source_kind": "vendor",
-                  "source": "PvP rank 13 · Warlord · Horde"
-                }
-              ]
-            },
-            "wrist": {
-              "item_id": 226949,
-              "source_kind": "quest",
-              "source": "An Earnest Proposition",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 19595,
-                  "source_kind": "rep",
-                  "source": "Warsong Outriders"
-                },
-                {
-                  "item_id": 13958,
-                  "source_kind": "quest",
-                  "source": "Warlord's Command"
-                }
-              ]
-            },
-            "hands": {
-              "item_id": 12554,
-              "source_kind": "dungeon",
-              "source": "Blackrock Depths: Princess Moira Bronzebeard ",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 231633,
-                  "source_kind": "vendor",
-                  "source": "PvP rank 12 · General · Horde"
-                },
-                {
-                  "item_id": 272097,
-                  "source_kind": "vendor",
-                  "source": "Creeg Bothunk"
-                }
-              ]
-            },
-            "waist": {
-              "item_id": 226948,
-              "source_kind": "quest",
-              "source": "Just Compensation",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 19047,
-                  "source_kind": "crafted",
-                  "source": "Tailoring"
-                },
-                {
-                  "item_id": 272393,
-                  "source_kind": "vendor",
-                  "source": "Pix Xizzix"
-                }
-              ]
-            },
-            "legs": {
-              "item_id": 16694,
-              "source_kind": "dungeon",
-              "source": "Stratholme: Baron Rivendare",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 227123,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 8 · Legionnaire · Horde"
-                },
-                {
-                  "item_id": 231614,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 12 · General · Horde"
-                }
-              ]
-            },
-            "feet": {
-              "item_id": 15802,
-              "source_kind": "crafted",
-              "source": "Tailoring",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 231630,
-                  "source_kind": "vendor",
-                  "source": "PvP rank 12 · General · Horde"
-                },
-                {
-                  "item_id": 22247,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: Warchief Rend Blackhand"
-                }
-              ]
-            },
-            "finger1": {
-              "item_id": 22334,
-              "source_kind": "dungeon",
-              "source": "Stratholme: Balnazzar",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 13178,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: Urok Doomhowl"
-                },
-                {
-                  "item_id": 272407,
-                  "source_kind": "vendor",
-                  "source": "Pix Xizzix"
-                }
-              ]
-            },
-            "finger2": {
-              "item_id": 16058,
-              "source_kind": "quest",
-              "source": "In Dreams",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 13178,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: Urok Doomhowl"
-                },
-                {
-                  "item_id": 272407,
-                  "source_kind": "vendor",
-                  "source": "Pix Xizzix"
-                }
-              ]
-            },
-            "trinket1": {
-              "item_id": 249473,
-              "source_kind": "crafted",
-              "source": "Enchanting",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 11302,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
-                },
-                {
-                  "item_id": 11819,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Depths: Golem Lord Argelmach"
                 }
               ]
             },
@@ -31385,413 +31095,70 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 11832,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Depths: Ambassador Flamelash"
-                },
-                {
-                  "item_id": 11302,
+                  "item_id": 1713,
                   "source_kind": "world_drop",
                   "source": "World drop"
+                },
+                {
+                  "item_id": 280060,
+                  "source_kind": "dungeon",
+                  "source": "Blackmaw Hold: Bonesnout the Unbroken"
                 }
               ]
             },
             "main_hand": {
-              "item_id": 812,
-              "source_kind": "world_drop",
-              "source": "World drop",
+              "item_id": 278664,
+              "source_kind": "raid",
+              "source": "The Barrow Deeps: Khalith the Dreadspinner",
               "chance": null,
               "alternatives": [
+                {
+                  "item_id": 812,
+                  "source_kind": "world_drop",
+                  "source": "World drop"
+                },
                 {
                   "item_id": 13249,
                   "source_kind": "quest",
                   "source": "The Argent Hold"
-                },
-                {
-                  "item_id": 22406,
-                  "source_kind": "dungeon",
-                  "source": "Stratholme: Cannon Master Willey"
                 }
               ]
             },
             "ranged": {
-              "item_id": 22254,
-              "source_kind": "dungeon",
-              "source": "Blackrock Depths: Watchman Doomgrip",
-              "chance": 0.0075,
-              "alternatives": [
-                {
-                  "item_id": 18761,
-                  "source_kind": "dungeon",
-                  "source": "Scholomance: Death Knight Darkreaver"
-                },
-                {
-                  "item_id": 249385,
-                  "source_kind": "crafted",
-                  "source": "Enchanting"
-                }
-              ]
-            }
-          }
-        },
-        "new_at_band": {
-          "alliance": [
-            226947,
-            1443,
-            22234,
-            272413,
-            226945,
-            226949,
-            12554,
-            226948,
-            237815,
-            15802,
-            22334,
-            16058,
-            11832,
-            249473,
-            812,
-            22254
-          ],
-          "horde": [
-            226947,
-            1443,
-            22234,
-            272413,
-            226945,
-            226949,
-            12554,
-            226948,
-            16694,
-            15802,
-            22334,
-            16058,
-            249473,
-            272439,
-            812,
-            22254
-          ]
-        },
-        "weights": {
-          "healing_power": 1.0,
-          "intellect": 1.015,
-          "spirit": 0.834,
-          "mp5": 2.345,
-          "crit": 0.644
-        },
-        "hit_to_cap": {}
-      }
-    ],
-    "priest-holy": [
-      {
-        "level": 60,
-        "factions": {
-          "alliance": {
-            "head": {
-              "item_id": 226947,
-              "source_kind": "quest",
-              "source": "Saving the Best for Last",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 231622,
-                  "source_kind": "vendor",
-                  "source": "PvP rank 13 · Field Marshal · Alliance"
-                },
-                {
-                  "item_id": 227121,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 10 · Lieutenant Commander · Alliance"
-                }
-              ]
-            },
-            "neck": {
-              "item_id": 1443,
-              "source_kind": "world_drop",
-              "source": "World drop",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 18723,
-                  "source_kind": "dungeon",
-                  "source": "Stratholme: Ramstein the Gorger"
-                },
-                {
-                  "item_id": 22327,
-                  "source_kind": "dungeon",
-                  "source": "Stratholme: Sothos and Jarien's Heirlooms"
-                }
-              ]
-            },
-            "shoulder": {
-              "item_id": 14139,
-              "source_kind": "crafted",
-              "source": "Tailoring",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 227119,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 10 · Lieutenant Commander · Alliance"
-                },
-                {
-                  "item_id": 231628,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 13 · Field Marshal · Alliance"
-                }
-              ]
-            },
-            "back": {
-              "item_id": 272413,
-              "source_kind": "vendor",
-              "source": "Pix Xizzix",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 19530,
-                  "source_kind": "rep",
-                  "source": "Silverwing Sentinels"
-                },
-                {
-                  "item_id": 276072,
-                  "source_kind": "dungeon",
-                  "source": "Scholomance: Vectus"
-                }
-              ]
-            },
-            "chest": {
-              "item_id": 14154,
-              "source_kind": "crafted",
-              "source": "Tailoring",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 231624,
-                  "source_kind": "vendor",
-                  "source": "PvP rank 13 · Field Marshal · Alliance"
-                },
-                {
-                  "item_id": 12462,
-                  "source_kind": "world",
-                  "source": "Avatar of Hakkar"
-                }
-              ]
-            },
-            "wrist": {
-              "item_id": 226949,
-              "source_kind": "quest",
-              "source": "An Earnest Proposition",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 13958,
-                  "source_kind": "quest",
-                  "source": "Maxwell's Mission"
-                },
-                {
-                  "item_id": 19595,
-                  "source_kind": "rep",
-                  "source": "Silverwing Sentinels"
-                }
-              ]
-            },
-            "hands": {
-              "item_id": 226950,
-              "source_kind": "quest",
-              "source": "Just Compensation",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 12554,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Depths: Princess Moira Bronzebeard "
-                },
-                {
-                  "item_id": 231623,
-                  "source_kind": "vendor",
-                  "source": "PvP rank 12 · Marshal · Alliance"
-                }
-              ]
-            },
-            "waist": {
-              "item_id": 226948,
-              "source_kind": "quest",
-              "source": "Just Compensation",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 19047,
-                  "source_kind": "crafted",
-                  "source": "Tailoring"
-                },
-                {
-                  "item_id": 272394,
-                  "source_kind": "vendor",
-                  "source": "Pix Xizzix"
-                }
-              ]
-            },
-            "legs": {
-              "item_id": 16694,
-              "source_kind": "dungeon",
-              "source": "Stratholme: Baron Rivendare",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 227125,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 8 · Knight-Captain · Alliance"
-                },
-                {
-                  "item_id": 231626,
-                  "source_kind": "vendor",
-                  "source": "PvP rank 12 · Marshal · Alliance"
-                }
-              ]
-            },
-            "feet": {
-              "item_id": 15802,
-              "source_kind": "crafted",
-              "source": "Tailoring",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 231627,
-                  "source_kind": "vendor",
-                  "source": "PvP rank 12 · Marshal · Alliance"
-                },
-                {
-                  "item_id": 22247,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: Warchief Rend Blackhand"
-                }
-              ]
-            },
-            "finger1": {
-              "item_id": 22334,
-              "source_kind": "dungeon",
-              "source": "Stratholme: Balnazzar",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 13178,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: Urok Doomhowl"
-                },
-                {
-                  "item_id": 272407,
-                  "source_kind": "vendor",
-                  "source": "Pix Xizzix"
-                }
-              ]
-            },
-            "finger2": {
-              "item_id": 16058,
-              "source_kind": "quest",
-              "source": "In Dreams",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 13178,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: Urok Doomhowl"
-                },
-                {
-                  "item_id": 272407,
-                  "source_kind": "vendor",
-                  "source": "Pix Xizzix"
-                }
-              ]
-            },
-            "trinket1": {
-              "item_id": 11832,
-              "source_kind": "dungeon",
-              "source": "Blackrock Depths: Ambassador Flamelash",
-              "chance": 0.17,
-              "alternatives": [
-                {
-                  "item_id": 272439,
-                  "source_kind": "vendor",
-                  "source": "Pix Xizzix"
-                },
-                {
-                  "item_id": 10659,
-                  "source_kind": "quest",
-                  "source": "Heroes of Old"
-                }
-              ]
-            },
-            "trinket2": {
-              "item_id": 249473,
+              "item_id": 279246,
               "source_kind": "crafted",
               "source": "Enchanting",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 10659,
-                  "source_kind": "quest",
-                  "source": "Heroes of Old"
+                  "item_id": 278667,
+                  "source_kind": "raid",
+                  "source": "The Barrow Deeps: Well of Sorrow"
                 },
                 {
-                  "item_id": 272438,
-                  "source_kind": "vendor",
-                  "source": "Pix Xizzix"
-                }
-              ]
-            },
-            "main_hand": {
-              "item_id": 812,
-              "source_kind": "world_drop",
-              "source": "World drop",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 22406,
+                  "item_id": 22254,
                   "source_kind": "dungeon",
-                  "source": "Stratholme: Cannon Master Willey"
-                },
-                {
-                  "item_id": 22394,
-                  "source_kind": "dungeon",
-                  "source": "Scholomance: Jandice Barov"
-                }
-              ]
-            },
-            "ranged": {
-              "item_id": 22254,
-              "source_kind": "dungeon",
-              "source": "Blackrock Depths: Watchman Doomgrip",
-              "chance": 0.0075,
-              "alternatives": [
-                {
-                  "item_id": 18761,
-                  "source_kind": "dungeon",
-                  "source": "Scholomance: Death Knight Darkreaver"
-                },
-                {
-                  "item_id": 249385,
-                  "source_kind": "crafted",
-                  "source": "Enchanting"
+                  "source": "Blackrock Depths: Watchman Doomgrip"
                 }
               ]
             }
           },
           "horde": {
             "head": {
-              "item_id": 226947,
-              "source_kind": "quest",
-              "source": "Saving the Best for Last",
+              "item_id": 19132,
+              "source_kind": "world",
+              "source": "Azuregos",
               "chance": null,
               "alternatives": [
+                {
+                  "item_id": 16921,
+                  "source_kind": "raid",
+                  "source": "Onyxia's Lair: Onyxia"
+                },
                 {
                   "item_id": 231635,
                   "source_kind": "vendor",
                   "source": "PvP rank 13 · Warlord · Horde"
-                },
-                {
-                  "item_id": 227118,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 10 · Champion · Horde"
                 }
               ]
             },
@@ -31802,9 +31169,9 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 18723,
+                  "item_id": 13141,
                   "source_kind": "dungeon",
-                  "source": "Stratholme: Ramstein the Gorger"
+                  "source": "Blackrock Spire: General Drakkisath"
                 },
                 {
                   "item_id": 22327,
@@ -31814,7 +31181,7 @@
               ]
             },
             "shoulder": {
-              "item_id": 14139,
+              "item_id": 273926,
               "source_kind": "crafted",
               "source": "Tailoring",
               "chance": null,
@@ -31832,20 +31199,20 @@
               ]
             },
             "back": {
-              "item_id": 272413,
-              "source_kind": "vendor",
-              "source": "Pix Xizzix",
+              "item_id": 278317,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Elder Minderel",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 19526,
-                  "source_kind": "rep",
-                  "source": "Warsong Outriders"
+                  "item_id": 18208,
+                  "source_kind": "world",
+                  "source": "Azuregos"
                 },
                 {
-                  "item_id": 276072,
-                  "source_kind": "dungeon",
-                  "source": "Scholomance: Vectus"
+                  "item_id": 272413,
+                  "source_kind": "vendor",
+                  "source": "Pix Xizzix"
                 }
               ]
             },
@@ -31861,22 +31228,22 @@
                   "source": "PvP rank 13 · Warlord · Horde"
                 },
                 {
-                  "item_id": 12462,
-                  "source_kind": "world",
-                  "source": "Avatar of Hakkar"
+                  "item_id": 278420,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Old Gloomlurker"
                 }
               ]
             },
             "wrist": {
-              "item_id": 226949,
-              "source_kind": "quest",
-              "source": "An Earnest Proposition",
+              "item_id": 278505,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Kathris",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 13958,
+                  "item_id": 226949,
                   "source_kind": "quest",
-                  "source": "Warlord's Command"
+                  "source": "An Earnest Proposition"
                 },
                 {
                   "item_id": 19595,
@@ -31886,45 +31253,45 @@
               ]
             },
             "hands": {
-              "item_id": 226950,
-              "source_kind": "quest",
-              "source": "Just Compensation",
+              "item_id": 278508,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Old Gloomlurker",
               "chance": null,
               "alternatives": [
-                {
-                  "item_id": 12554,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Depths: Princess Moira Bronzebeard "
-                },
                 {
                   "item_id": 231633,
                   "source_kind": "vendor",
                   "source": "PvP rank 12 · General · Horde"
+                },
+                {
+                  "item_id": 20618,
+                  "source_kind": "world",
+                  "source": "Emeriss"
                 }
               ]
             },
             "waist": {
-              "item_id": 226948,
-              "source_kind": "quest",
-              "source": "Just Compensation",
+              "item_id": 278272,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Sylvestris Dusksong",
               "chance": null,
               "alternatives": [
+                {
+                  "item_id": 279491,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Gharalis the Abyssal"
+                },
                 {
                   "item_id": 19047,
                   "source_kind": "crafted",
                   "source": "Tailoring"
-                },
-                {
-                  "item_id": 272394,
-                  "source_kind": "vendor",
-                  "source": "Pix Xizzix"
                 }
               ]
             },
             "legs": {
-              "item_id": 16694,
-              "source_kind": "dungeon",
-              "source": "Stratholme: Baron Rivendare",
+              "item_id": 273924,
+              "source_kind": "crafted",
+              "source": "Tailoring",
               "chance": null,
               "alternatives": [
                 {
@@ -31940,9 +31307,9 @@
               ]
             },
             "feet": {
-              "item_id": 15802,
-              "source_kind": "crafted",
-              "source": "Tailoring",
+              "item_id": 278501,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Elder Minderel",
               "chance": null,
               "alternatives": [
                 {
@@ -31951,22 +31318,40 @@
                   "source": "PvP rank 12 · General · Horde"
                 },
                 {
-                  "item_id": 22247,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: Warchief Rend Blackhand"
+                  "item_id": 19131,
+                  "source_kind": "world",
+                  "source": "Azuregos"
                 }
               ]
             },
             "finger1": {
+              "item_id": 278519,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Bandalar, Summit Guardian",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 280213,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: The Wild King"
+                },
+                {
+                  "item_id": 16058,
+                  "source_kind": "quest",
+                  "source": "In Dreams"
+                }
+              ]
+            },
+            "finger2": {
               "item_id": 22334,
               "source_kind": "dungeon",
               "source": "Stratholme: Balnazzar",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 13178,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: Urok Doomhowl"
+                  "item_id": 16058,
+                  "source_kind": "quest",
+                  "source": "In Dreams"
                 },
                 {
                   "item_id": 272407,
@@ -31975,16 +31360,341 @@
                 }
               ]
             },
-            "finger2": {
-              "item_id": 16058,
-              "source_kind": "quest",
-              "source": "In Dreams",
+            "trinket1": {
+              "item_id": 17064,
+              "source_kind": "raid",
+              "source": "Onyxia's Lair: Onyxia",
+              "chance": 0.08,
+              "alternatives": [
+                {
+                  "item_id": 11302,
+                  "source_kind": "world_drop",
+                  "source": "World drop"
+                },
+                {
+                  "item_id": 272438,
+                  "source_kind": "vendor",
+                  "source": "Pix Xizzix"
+                }
+              ]
+            },
+            "trinket2": {
+              "item_id": 11832,
+              "source_kind": "dungeon",
+              "source": "Blackrock Depths: Ambassador Flamelash",
+              "chance": 0.17,
+              "alternatives": [
+                {
+                  "item_id": 11302,
+                  "source_kind": "world_drop",
+                  "source": "World drop"
+                },
+                {
+                  "item_id": 272438,
+                  "source_kind": "vendor",
+                  "source": "Pix Xizzix"
+                }
+              ]
+            },
+            "main_hand": {
+              "item_id": 278664,
+              "source_kind": "raid",
+              "source": "The Barrow Deeps: Khalith the Dreadspinner",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 13178,
+                  "item_id": 13249,
+                  "source_kind": "quest",
+                  "source": "The Argent Hold"
+                },
+                {
+                  "item_id": 22394,
                   "source_kind": "dungeon",
-                  "source": "Blackrock Spire: Urok Doomhowl"
+                  "source": "Scholomance: Jandice Barov"
+                }
+              ]
+            },
+            "ranged": {
+              "item_id": 279246,
+              "source_kind": "crafted",
+              "source": "Enchanting",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 278305,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Anara Chillwind"
+                },
+                {
+                  "item_id": 278226,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Old Gloomlurker"
+                }
+              ]
+            }
+          }
+        },
+        "new_at_band": {
+          "alliance": [
+            19132,
+            1443,
+            273926,
+            278317,
+            226945,
+            278505,
+            278508,
+            278272,
+            273924,
+            278501,
+            278519,
+            22334,
+            17064,
+            272439,
+            278664,
+            279246
+          ],
+          "horde": [
+            19132,
+            1443,
+            273926,
+            278317,
+            14154,
+            278505,
+            278508,
+            278272,
+            273924,
+            278501,
+            278519,
+            22334,
+            17064,
+            11832,
+            278664,
+            279246
+          ]
+        },
+        "weights": {
+          "healing_power": 1.0,
+          "intellect": 1.84,
+          "spirit": 2.294,
+          "mp5": 4.087,
+          "crit": 1.405
+        },
+        "hit_to_cap": {}
+      }
+    ],
+    "priest-holy": [
+      {
+        "level": 60,
+        "factions": {
+          "alliance": {
+            "head": {
+              "item_id": 19132,
+              "source_kind": "world",
+              "source": "Azuregos",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 16921,
+                  "source_kind": "raid",
+                  "source": "Onyxia's Lair: Onyxia"
+                },
+                {
+                  "item_id": 231622,
+                  "source_kind": "vendor",
+                  "source": "PvP rank 13 · Field Marshal · Alliance"
+                }
+              ]
+            },
+            "neck": {
+              "item_id": 1443,
+              "source_kind": "world_drop",
+              "source": "World drop",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 18723,
+                  "source_kind": "dungeon",
+                  "source": "Stratholme: Ramstein the Gorger"
+                },
+                {
+                  "item_id": 13960,
+                  "source_kind": "dungeon",
+                  "source": "Scholomance: Kirtonos the Herald"
+                }
+              ]
+            },
+            "shoulder": {
+              "item_id": 273926,
+              "source_kind": "crafted",
+              "source": "Tailoring",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 227119,
+                  "source_kind": "pvp",
+                  "source": "PvP rank 10 · Lieutenant Commander · Alliance"
+                },
+                {
+                  "item_id": 231628,
+                  "source_kind": "pvp",
+                  "source": "PvP rank 13 · Field Marshal · Alliance"
+                }
+              ]
+            },
+            "back": {
+              "item_id": 278317,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Elder Minderel",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 18208,
+                  "source_kind": "world",
+                  "source": "Azuregos"
+                },
+                {
+                  "item_id": 272413,
+                  "source_kind": "vendor",
+                  "source": "Pix Xizzix"
+                }
+              ]
+            },
+            "chest": {
+              "item_id": 14154,
+              "source_kind": "crafted",
+              "source": "Tailoring",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 231624,
+                  "source_kind": "vendor",
+                  "source": "PvP rank 13 · Field Marshal · Alliance"
+                },
+                {
+                  "item_id": 278420,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Old Gloomlurker"
+                }
+              ]
+            },
+            "wrist": {
+              "item_id": 278505,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Kathris",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 278434,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Gharalis the Abyssal"
+                },
+                {
+                  "item_id": 226949,
+                  "source_kind": "quest",
+                  "source": "An Earnest Proposition"
+                }
+              ]
+            },
+            "hands": {
+              "item_id": 278508,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Old Gloomlurker",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 231623,
+                  "source_kind": "vendor",
+                  "source": "PvP rank 12 · Marshal · Alliance"
+                },
+                {
+                  "item_id": 20618,
+                  "source_kind": "world",
+                  "source": "Emeriss"
+                }
+              ]
+            },
+            "waist": {
+              "item_id": 278272,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Sylvestris Dusksong",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 279491,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Gharalis the Abyssal"
+                },
+                {
+                  "item_id": 19047,
+                  "source_kind": "crafted",
+                  "source": "Tailoring"
+                }
+              ]
+            },
+            "legs": {
+              "item_id": 273924,
+              "source_kind": "crafted",
+              "source": "Tailoring",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 227125,
+                  "source_kind": "pvp",
+                  "source": "PvP rank 8 · Knight-Captain · Alliance"
+                },
+                {
+                  "item_id": 231626,
+                  "source_kind": "vendor",
+                  "source": "PvP rank 12 · Marshal · Alliance"
+                }
+              ]
+            },
+            "feet": {
+              "item_id": 278501,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Elder Minderel",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 231627,
+                  "source_kind": "vendor",
+                  "source": "PvP rank 12 · Marshal · Alliance"
+                },
+                {
+                  "item_id": 19131,
+                  "source_kind": "world",
+                  "source": "Azuregos"
+                }
+              ]
+            },
+            "finger1": {
+              "item_id": 278519,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Bandalar, Summit Guardian",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 280213,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: The Wild King"
+                },
+                {
+                  "item_id": 16058,
+                  "source_kind": "quest",
+                  "source": "In Dreams"
+                }
+              ]
+            },
+            "finger2": {
+              "item_id": 22334,
+              "source_kind": "dungeon",
+              "source": "Stratholme: Balnazzar",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 16058,
+                  "source_kind": "quest",
+                  "source": "In Dreams"
                 },
                 {
                   "item_id": 272407,
@@ -32000,27 +31710,27 @@
               "chance": 0.17,
               "alternatives": [
                 {
-                  "item_id": 272439,
-                  "source_kind": "vendor",
-                  "source": "Pix Xizzix"
+                  "item_id": 11302,
+                  "source_kind": "world_drop",
+                  "source": "World drop"
                 },
                 {
-                  "item_id": 10659,
-                  "source_kind": "quest",
-                  "source": "Heroes of Old"
+                  "item_id": 272438,
+                  "source_kind": "vendor",
+                  "source": "Pix Xizzix"
                 }
               ]
             },
             "trinket2": {
-              "item_id": 249473,
-              "source_kind": "crafted",
-              "source": "Enchanting",
-              "chance": null,
+              "item_id": 17064,
+              "source_kind": "raid",
+              "source": "Onyxia's Lair: Onyxia",
+              "chance": 0.08,
               "alternatives": [
                 {
-                  "item_id": 10659,
-                  "source_kind": "quest",
-                  "source": "Heroes of Old"
+                  "item_id": 11302,
+                  "source_kind": "world_drop",
+                  "source": "World drop"
                 },
                 {
                   "item_id": 272438,
@@ -32030,38 +31740,328 @@
               ]
             },
             "main_hand": {
-              "item_id": 812,
+              "item_id": 278664,
+              "source_kind": "raid",
+              "source": "The Barrow Deeps: Khalith the Dreadspinner",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 13249,
+                  "source_kind": "quest",
+                  "source": "The Argent Hold"
+                },
+                {
+                  "item_id": 812,
+                  "source_kind": "world_drop",
+                  "source": "World drop"
+                }
+              ]
+            },
+            "ranged": {
+              "item_id": 279246,
+              "source_kind": "crafted",
+              "source": "Enchanting",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 278305,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Anara Chillwind"
+                },
+                {
+                  "item_id": 278667,
+                  "source_kind": "raid",
+                  "source": "The Barrow Deeps: Well of Sorrow"
+                }
+              ]
+            }
+          },
+          "horde": {
+            "head": {
+              "item_id": 19132,
+              "source_kind": "world",
+              "source": "Azuregos",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 231635,
+                  "source_kind": "vendor",
+                  "source": "PvP rank 13 · Warlord · Horde"
+                },
+                {
+                  "item_id": 16921,
+                  "source_kind": "raid",
+                  "source": "Onyxia's Lair: Onyxia"
+                }
+              ]
+            },
+            "neck": {
+              "item_id": 1443,
               "source_kind": "world_drop",
               "source": "World drop",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 22406,
+                  "item_id": 13960,
                   "source_kind": "dungeon",
-                  "source": "Stratholme: Cannon Master Willey"
+                  "source": "Scholomance: Kirtonos the Herald"
                 },
                 {
-                  "item_id": 22394,
+                  "item_id": 18723,
                   "source_kind": "dungeon",
-                  "source": "Scholomance: Jandice Barov"
+                  "source": "Stratholme: Ramstein the Gorger"
+                }
+              ]
+            },
+            "shoulder": {
+              "item_id": 273926,
+              "source_kind": "crafted",
+              "source": "Tailoring",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 227120,
+                  "source_kind": "pvp",
+                  "source": "PvP rank 10 · Champion · Horde"
+                },
+                {
+                  "item_id": 231631,
+                  "source_kind": "pvp",
+                  "source": "PvP rank 13 · Warlord · Horde"
+                }
+              ]
+            },
+            "back": {
+              "item_id": 278317,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Elder Minderel",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 18208,
+                  "source_kind": "world",
+                  "source": "Azuregos"
+                },
+                {
+                  "item_id": 272413,
+                  "source_kind": "vendor",
+                  "source": "Pix Xizzix"
+                }
+              ]
+            },
+            "chest": {
+              "item_id": 14154,
+              "source_kind": "crafted",
+              "source": "Tailoring",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 231632,
+                  "source_kind": "vendor",
+                  "source": "PvP rank 13 · Warlord · Horde"
+                },
+                {
+                  "item_id": 278420,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Old Gloomlurker"
+                }
+              ]
+            },
+            "wrist": {
+              "item_id": 278505,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Kathris",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 278434,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Gharalis the Abyssal"
+                },
+                {
+                  "item_id": 226949,
+                  "source_kind": "quest",
+                  "source": "An Earnest Proposition"
+                }
+              ]
+            },
+            "hands": {
+              "item_id": 278508,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Old Gloomlurker",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 231633,
+                  "source_kind": "vendor",
+                  "source": "PvP rank 12 · General · Horde"
+                },
+                {
+                  "item_id": 20618,
+                  "source_kind": "world",
+                  "source": "Emeriss"
+                }
+              ]
+            },
+            "waist": {
+              "item_id": 278272,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Sylvestris Dusksong",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 279491,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Gharalis the Abyssal"
+                },
+                {
+                  "item_id": 19047,
+                  "source_kind": "crafted",
+                  "source": "Tailoring"
+                }
+              ]
+            },
+            "legs": {
+              "item_id": 273924,
+              "source_kind": "crafted",
+              "source": "Tailoring",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 227123,
+                  "source_kind": "pvp",
+                  "source": "PvP rank 8 · Legionnaire · Horde"
+                },
+                {
+                  "item_id": 231634,
+                  "source_kind": "vendor",
+                  "source": "PvP rank 12 · General · Horde"
+                }
+              ]
+            },
+            "feet": {
+              "item_id": 278501,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Elder Minderel",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 231630,
+                  "source_kind": "vendor",
+                  "source": "PvP rank 12 · General · Horde"
+                },
+                {
+                  "item_id": 15802,
+                  "source_kind": "crafted",
+                  "source": "Tailoring"
+                }
+              ]
+            },
+            "finger1": {
+              "item_id": 278519,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Bandalar, Summit Guardian",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 22334,
+                  "source_kind": "dungeon",
+                  "source": "Stratholme: Balnazzar"
+                },
+                {
+                  "item_id": 16058,
+                  "source_kind": "quest",
+                  "source": "In Dreams"
+                }
+              ]
+            },
+            "finger2": {
+              "item_id": 280213,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: The Wild King",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 16058,
+                  "source_kind": "quest",
+                  "source": "In Dreams"
+                },
+                {
+                  "item_id": 272407,
+                  "source_kind": "vendor",
+                  "source": "Pix Xizzix"
+                }
+              ]
+            },
+            "trinket1": {
+              "item_id": 11832,
+              "source_kind": "dungeon",
+              "source": "Blackrock Depths: Ambassador Flamelash",
+              "chance": 0.17,
+              "alternatives": [
+                {
+                  "item_id": 11302,
+                  "source_kind": "world_drop",
+                  "source": "World drop"
+                },
+                {
+                  "item_id": 272438,
+                  "source_kind": "vendor",
+                  "source": "Pix Xizzix"
+                }
+              ]
+            },
+            "trinket2": {
+              "item_id": 17064,
+              "source_kind": "raid",
+              "source": "Onyxia's Lair: Onyxia",
+              "chance": 0.08,
+              "alternatives": [
+                {
+                  "item_id": 11302,
+                  "source_kind": "world_drop",
+                  "source": "World drop"
+                },
+                {
+                  "item_id": 272438,
+                  "source_kind": "vendor",
+                  "source": "Pix Xizzix"
+                }
+              ]
+            },
+            "main_hand": {
+              "item_id": 278664,
+              "source_kind": "raid",
+              "source": "The Barrow Deeps: Khalith the Dreadspinner",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 812,
+                  "source_kind": "world_drop",
+                  "source": "World drop"
+                },
+                {
+                  "item_id": 13249,
+                  "source_kind": "quest",
+                  "source": "The Argent Hold"
                 }
               ]
             },
             "ranged": {
-              "item_id": 22254,
-              "source_kind": "dungeon",
-              "source": "Blackrock Depths: Watchman Doomgrip",
-              "chance": 0.0075,
+              "item_id": 279246,
+              "source_kind": "crafted",
+              "source": "Enchanting",
+              "chance": null,
               "alternatives": [
                 {
-                  "item_id": 18761,
-                  "source_kind": "dungeon",
-                  "source": "Scholomance: Death Knight Darkreaver"
+                  "item_id": 278305,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Anara Chillwind"
                 },
                 {
-                  "item_id": 249385,
-                  "source_kind": "crafted",
-                  "source": "Enchanting"
+                  "item_id": 278226,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Old Gloomlurker"
                 }
               ]
             }
@@ -32069,48 +32069,48 @@
         },
         "new_at_band": {
           "alliance": [
-            226947,
+            19132,
             1443,
-            14139,
-            272413,
+            273926,
+            278317,
             14154,
-            226949,
-            226950,
-            226948,
-            16694,
-            15802,
+            278505,
+            278508,
+            278272,
+            273924,
+            278501,
+            278519,
             22334,
-            16058,
             11832,
-            249473,
-            812,
-            22254
+            17064,
+            278664,
+            279246
           ],
           "horde": [
-            226947,
+            19132,
             1443,
-            14139,
-            272413,
+            273926,
+            278317,
             14154,
-            226949,
-            226950,
-            226948,
-            16694,
-            15802,
-            22334,
-            16058,
+            278505,
+            278508,
+            278272,
+            273924,
+            278501,
+            278519,
+            280213,
             11832,
-            249473,
-            812,
-            22254
+            17064,
+            278664,
+            279246
           ]
         },
         "weights": {
           "healing_power": 1.0,
-          "intellect": 1.138,
-          "spirit": 1.426,
-          "mp5": 3.165,
-          "crit": 0.734
+          "intellect": 0.82,
+          "spirit": 0.922,
+          "mp5": 1.989,
+          "crit": 0.469
         },
         "hit_to_cap": {}
       }
@@ -32121,28 +32121,28 @@
         "factions": {
           "alliance": {
             "head": {
-              "item_id": 22267,
-              "source_kind": "dungeon",
-              "source": "Blackrock Spire: General Drakkisath",
+              "item_id": 279484,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Ancient of Decay",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 17602,
-                  "source_kind": "vendor",
-                  "source": "PvP rank 13 · Field Marshal · Alliance"
+                  "item_id": 22267,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Spire: General Drakkisath"
                 },
                 {
-                  "item_id": 231616,
+                  "item_id": 17602,
                   "source_kind": "vendor",
                   "source": "PvP rank 13 · Field Marshal · Alliance"
                 }
               ]
             },
             "neck": {
-              "item_id": 18691,
-              "source_kind": "dungeon",
-              "source": "Scholomance: Vectus",
-              "chance": 0.07,
+              "item_id": 18404,
+              "source_kind": "quest",
+              "source": "Celebrating Good Times",
+              "chance": null,
               "alternatives": [
                 {
                   "item_id": 22403,
@@ -32150,9 +32150,9 @@
                   "source": "Stratholme: Cannon Master Willey"
                 },
                 {
-                  "item_id": 12929,
+                  "item_id": 18691,
                   "source_kind": "dungeon",
-                  "source": "Blackrock Spire: Pyroguard Emberseer"
+                  "source": "Scholomance: Vectus"
                 }
               ]
             },
@@ -32168,27 +32168,27 @@
                   "source": "PvP rank 13 · Field Marshal · Alliance"
                 },
                 {
-                  "item_id": 14112,
+                  "item_id": 273922,
                   "source_kind": "crafted",
                   "source": "Tailoring"
                 }
               ]
             },
             "back": {
-              "item_id": 272411,
-              "source_kind": "vendor",
-              "source": "Pix Xizzix",
+              "item_id": 278539,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Vaelorian",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 20697,
-                  "source_kind": "world",
-                  "source": "Chillwind Ravager"
+                  "item_id": 272411,
+                  "source_kind": "vendor",
+                  "source": "Pix Xizzix"
                 },
                 {
-                  "item_id": 11623,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Depths: High Interrogator Gerstahn "
+                  "item_id": 279269,
+                  "source_kind": "crafted",
+                  "source": "Tailoring"
                 }
               ]
             },
@@ -32199,14 +32199,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 20635,
+                  "source_kind": "world",
+                  "source": "Ysondre"
+                },
+                {
                   "item_id": 280057,
                   "source_kind": "dungeon",
                   "source": "Blackmaw Hold: Impaan the Imprisoner"
-                },
-                {
-                  "item_id": 17605,
-                  "source_kind": "vendor",
-                  "source": "PvP rank 13 · Field Marshal · Alliance"
                 }
               ]
             },
@@ -32217,14 +32217,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 254067,
-                  "source_kind": "crafted",
-                  "source": "Tailoring"
+                  "item_id": 20626,
+                  "source_kind": "world",
+                  "source": "Lethon"
                 },
                 {
-                  "item_id": 254123,
-                  "source_kind": "crafted",
-                  "source": "Tailoring"
+                  "item_id": 278210,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Bandalar, Summit Guardian"
                 }
               ]
             },
@@ -32235,14 +32235,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 17608,
-                  "source_kind": "vendor",
-                  "source": "PvP rank 12 · Marshal · Alliance"
+                  "item_id": 20618,
+                  "source_kind": "world",
+                  "source": "Emeriss"
                 },
                 {
-                  "item_id": 231617,
-                  "source_kind": "vendor",
-                  "source": "PvP rank 12 · Marshal · Alliance"
+                  "item_id": 278413,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Old Gloomlurker"
                 }
               ]
             },
@@ -32271,21 +32271,21 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 22342,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: Lord Valthalak"
+                  "item_id": 19133,
+                  "source_kind": "world",
+                  "source": "Lord Kazzak"
                 },
                 {
-                  "item_id": 17603,
-                  "source_kind": "vendor",
-                  "source": "PvP rank 12 · Marshal · Alliance"
+                  "item_id": 279495,
+                  "source_kind": "raid",
+                  "source": "The Barrow Deeps: Well of Sorrow"
                 }
               ]
             },
             "feet": {
-              "item_id": 11822,
-              "source_kind": "dungeon",
-              "source": "Blackrock Depths: Golem Lord Argelmach",
+              "item_id": 273923,
+              "source_kind": "crafted",
+              "source": "Tailoring",
               "chance": null,
               "alternatives": [
                 {
@@ -32294,45 +32294,45 @@
                   "source": "PvP rank 12 · Marshal · Alliance"
                 },
                 {
-                  "item_id": 231620,
-                  "source_kind": "vendor",
-                  "source": "PvP rank 12 · Marshal · Alliance"
+                  "item_id": 19131,
+                  "source_kind": "world",
+                  "source": "Azuregos"
                 }
               ]
             },
             "finger1": {
+              "item_id": 20632,
+              "source_kind": "world",
+              "source": "Taerar",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 22433,
+                  "source_kind": "dungeon",
+                  "source": "Scholomance: Darkmaster Gandling"
+                },
+                {
+                  "item_id": 22339,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Spire: Lord Valthalak"
+                }
+              ]
+            },
+            "finger2": {
               "item_id": 19325,
               "source_kind": "rep",
               "source": "Stormpike Guard",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 272406,
-                  "source_kind": "vendor",
-                  "source": "Pix Xizzix"
-                },
-                {
                   "item_id": 22433,
                   "source_kind": "dungeon",
                   "source": "Scholomance: Darkmaster Gandling"
-                }
-              ]
-            },
-            "finger2": {
-              "item_id": 22339,
-              "source_kind": "dungeon",
-              "source": "Blackrock Spire: Lord Valthalak",
-              "chance": 0.1549,
-              "alternatives": [
-                {
-                  "item_id": 272406,
-                  "source_kind": "vendor",
-                  "source": "Pix Xizzix"
                 },
                 {
-                  "item_id": 22433,
+                  "item_id": 22339,
                   "source_kind": "dungeon",
-                  "source": "Scholomance: Darkmaster Gandling"
+                  "source": "Blackrock Spire: Lord Valthalak"
                 }
               ]
             },
@@ -32361,14 +32361,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 278304,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Anara Chillwind"
+                },
+                {
                   "item_id": 13213,
                   "source_kind": "dungeon",
                   "source": "Blackrock Spire: Mother Smolderweb"
-                },
-                {
-                  "item_id": 276744,
-                  "source_kind": "dungeon",
-                  "source": "Alcaz Prison: Blazeroar"
                 }
               ]
             },
@@ -32384,65 +32384,65 @@
                   "source": "PvP rank 14 · Grand Marshal · Alliance"
                 },
                 {
-                  "item_id": 13937,
-                  "source_kind": "dungeon",
-                  "source": "Scholomance: Darkmaster Gandling"
+                  "item_id": 278229,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Kathris"
                 }
               ]
             },
             "ranged": {
-              "item_id": 13938,
-              "source_kind": "dungeon",
-              "source": "Scholomance: Darkmaster Gandling",
+              "item_id": 278226,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Old Gloomlurker",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 20082,
-                  "source_kind": "quest",
-                  "source": "Blood of Morphaz"
+                  "item_id": 278667,
+                  "source_kind": "raid",
+                  "source": "The Barrow Deeps: Well of Sorrow"
                 },
                 {
-                  "item_id": 22408,
+                  "item_id": 13938,
                   "source_kind": "dungeon",
-                  "source": "Stratholme: Baron Rivendare"
+                  "source": "Scholomance: Darkmaster Gandling"
                 }
               ]
             }
           },
           "horde": {
             "head": {
-              "item_id": 22267,
-              "source_kind": "dungeon",
-              "source": "Blackrock Spire: General Drakkisath",
+              "item_id": 279484,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Ancient of Decay",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 17623,
-                  "source_kind": "vendor",
-                  "source": "PvP rank 13 · Warlord · Horde"
+                  "item_id": 22267,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Spire: General Drakkisath"
                 },
                 {
-                  "item_id": 231615,
+                  "item_id": 17623,
                   "source_kind": "vendor",
                   "source": "PvP rank 13 · Warlord · Horde"
                 }
               ]
             },
             "neck": {
-              "item_id": 22403,
-              "source_kind": "dungeon",
-              "source": "Stratholme: Cannon Master Willey",
+              "item_id": 18404,
+              "source_kind": "quest",
+              "source": "For All To See",
               "chance": null,
               "alternatives": [
+                {
+                  "item_id": 22403,
+                  "source_kind": "dungeon",
+                  "source": "Stratholme: Cannon Master Willey"
+                },
                 {
                   "item_id": 18691,
                   "source_kind": "dungeon",
                   "source": "Scholomance: Vectus"
-                },
-                {
-                  "item_id": 12929,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: Pyroguard Emberseer"
                 }
               ]
             },
@@ -32458,27 +32458,27 @@
                   "source": "PvP rank 13 · Warlord · Horde"
                 },
                 {
-                  "item_id": 14112,
+                  "item_id": 273922,
                   "source_kind": "crafted",
                   "source": "Tailoring"
                 }
               ]
             },
             "back": {
-              "item_id": 272411,
-              "source_kind": "vendor",
-              "source": "Pix Xizzix",
+              "item_id": 278539,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Vaelorian",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 20697,
-                  "source_kind": "world",
-                  "source": "Chillwind Ravager"
+                  "item_id": 272411,
+                  "source_kind": "vendor",
+                  "source": "Pix Xizzix"
                 },
                 {
-                  "item_id": 11623,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Depths: High Interrogator Gerstahn "
+                  "item_id": 279269,
+                  "source_kind": "crafted",
+                  "source": "Tailoring"
                 }
               ]
             },
@@ -32489,14 +32489,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 20635,
+                  "source_kind": "world",
+                  "source": "Ysondre"
+                },
+                {
                   "item_id": 280057,
                   "source_kind": "dungeon",
                   "source": "Blackmaw Hold: Impaan the Imprisoner"
-                },
-                {
-                  "item_id": 231612,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 13 · Warlord · Horde"
                 }
               ]
             },
@@ -32507,14 +32507,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 254067,
-                  "source_kind": "crafted",
-                  "source": "Tailoring"
+                  "item_id": 20626,
+                  "source_kind": "world",
+                  "source": "Lethon"
                 },
                 {
-                  "item_id": 254123,
-                  "source_kind": "crafted",
-                  "source": "Tailoring"
+                  "item_id": 278210,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Bandalar, Summit Guardian"
                 }
               ]
             },
@@ -32525,14 +32525,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 17620,
-                  "source_kind": "vendor",
-                  "source": "PvP rank 12 · General · Horde"
+                  "item_id": 20618,
+                  "source_kind": "world",
+                  "source": "Emeriss"
                 },
                 {
-                  "item_id": 231613,
-                  "source_kind": "vendor",
-                  "source": "PvP rank 12 · General · Horde"
+                  "item_id": 278413,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Old Gloomlurker"
                 }
               ]
             },
@@ -32543,39 +32543,39 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 11662,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Depths: Ok'thor the Breaker"
-                },
-                {
                   "item_id": 272393,
                   "source_kind": "vendor",
                   "source": "Pix Xizzix"
+                },
+                {
+                  "item_id": 278659,
+                  "source_kind": "raid",
+                  "source": "The Barrow Deeps: Khalith the Dreadspinner"
                 }
               ]
             },
             "legs": {
-              "item_id": 22342,
-              "source_kind": "dungeon",
-              "source": "Blackrock Spire: Lord Valthalak",
-              "chance": 0.231,
+              "item_id": 279495,
+              "source_kind": "raid",
+              "source": "The Barrow Deeps: Well of Sorrow",
+              "chance": null,
               "alternatives": [
                 {
-                  "item_id": 231614,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 12 · General · Horde"
+                  "item_id": 19133,
+                  "source_kind": "world",
+                  "source": "Lord Kazzak"
                 },
                 {
-                  "item_id": 22747,
-                  "source_kind": "rep",
-                  "source": "Warsong Outriders"
+                  "item_id": 278389,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Tracker Stillwind"
                 }
               ]
             },
             "feet": {
-              "item_id": 11822,
-              "source_kind": "dungeon",
-              "source": "Blackrock Depths: Golem Lord Argelmach",
+              "item_id": 273923,
+              "source_kind": "crafted",
+              "source": "Tailoring",
               "chance": null,
               "alternatives": [
                 {
@@ -32584,45 +32584,45 @@
                   "source": "PvP rank 12 · General · Horde"
                 },
                 {
-                  "item_id": 231610,
-                  "source_kind": "vendor",
-                  "source": "PvP rank 12 · General · Horde"
+                  "item_id": 19131,
+                  "source_kind": "world",
+                  "source": "Azuregos"
                 }
               ]
             },
             "finger1": {
+              "item_id": 20632,
+              "source_kind": "world",
+              "source": "Taerar",
+              "chance": null,
+              "alternatives": [
+                {
+                  "item_id": 22433,
+                  "source_kind": "dungeon",
+                  "source": "Scholomance: Darkmaster Gandling"
+                },
+                {
+                  "item_id": 22339,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Spire: Lord Valthalak"
+                }
+              ]
+            },
+            "finger2": {
               "item_id": 19325,
               "source_kind": "rep",
               "source": "Frostwolf Clan",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 272406,
-                  "source_kind": "vendor",
-                  "source": "Pix Xizzix"
-                },
-                {
                   "item_id": 22433,
                   "source_kind": "dungeon",
                   "source": "Scholomance: Darkmaster Gandling"
-                }
-              ]
-            },
-            "finger2": {
-              "item_id": 22339,
-              "source_kind": "dungeon",
-              "source": "Blackrock Spire: Lord Valthalak",
-              "chance": 0.1549,
-              "alternatives": [
-                {
-                  "item_id": 272406,
-                  "source_kind": "vendor",
-                  "source": "Pix Xizzix"
                 },
                 {
-                  "item_id": 22433,
+                  "item_id": 22339,
                   "source_kind": "dungeon",
-                  "source": "Scholomance: Darkmaster Gandling"
+                  "source": "Blackrock Spire: Lord Valthalak"
                 }
               ]
             },
@@ -32633,9 +32633,9 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 249469,
-                  "source_kind": "crafted",
-                  "source": "Enchanting"
+                  "item_id": 13213,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Spire: Mother Smolderweb"
                 },
                 {
                   "item_id": 276744,
@@ -32656,9 +32656,9 @@
                   "source": "Blackrock Spire: Mother Smolderweb"
                 },
                 {
-                  "item_id": 249469,
-                  "source_kind": "crafted",
-                  "source": "Enchanting"
+                  "item_id": 278304,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Anara Chillwind"
                 }
               ]
             },
@@ -32674,27 +32674,27 @@
                   "source": "PvP rank 14 · High Warlord · Horde"
                 },
                 {
-                  "item_id": 13937,
-                  "source_kind": "dungeon",
-                  "source": "Scholomance: Darkmaster Gandling"
+                  "item_id": 278229,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Kathris"
                 }
               ]
             },
             "ranged": {
-              "item_id": 13938,
-              "source_kind": "dungeon",
-              "source": "Scholomance: Darkmaster Gandling",
+              "item_id": 278226,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Old Gloomlurker",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 20082,
-                  "source_kind": "quest",
-                  "source": "Blood of Morphaz"
+                  "item_id": 278667,
+                  "source_kind": "raid",
+                  "source": "The Barrow Deeps: Well of Sorrow"
                 },
                 {
-                  "item_id": 22408,
+                  "item_id": 13938,
                   "source_kind": "dungeon",
-                  "source": "Stratholme: Baron Rivendare"
+                  "source": "Scholomance: Darkmaster Gandling"
                 }
               ]
             }
@@ -32702,48 +32702,48 @@
         },
         "new_at_band": {
           "alliance": [
-            22267,
-            18691,
+            279484,
+            18404,
             19050,
-            272411,
+            278539,
             14136,
             19595,
             14146,
             20047,
             237815,
-            11822,
+            273923,
+            20632,
             19325,
-            22339,
             13968,
             272438,
             20069,
-            13938
+            278226
           ],
           "horde": [
-            22267,
-            22403,
+            279484,
+            18404,
             19050,
-            272411,
+            278539,
             14136,
             19595,
             14146,
             20163,
-            22342,
-            11822,
+            279495,
+            273923,
+            20632,
             19325,
-            22339,
             13968,
             272438,
             20220,
-            13938
+            278226
           ]
         },
         "weights": {
           "spell_power": 1.0,
-          "intellect": 0.269,
-          "crit": 0.948,
-          "hit": 1.154,
-          "spell_haste": 1.526,
+          "intellect": 0.28,
+          "crit": 1.005,
+          "hit": 1.172,
+          "spell_haste": 1.599,
           "shadow_power": 1.0
         },
         "hit_to_cap": {
@@ -32751,7 +32751,7 @@
             "hit": null,
             "white": null,
             "spell": [
-              7.0,
+              6.0,
               16.0
             ],
             "school": null
@@ -41831,7 +41831,6 @@
     "2243": "Hand of Edward the Odd",
     "2245": "Helm of Narv",
     "2246": "Myrmidon's Signet",
-    "2277": "Necromancer Leggings",
     "2564": "Elven Spirit Claws",
     "3075": "Eye of Flame",
     "4117": "Scorching Sash",
@@ -41862,7 +41861,6 @@
     "9381": "Earthen Rod",
     "9402": "Earthborn Kilt",
     "9429": "Miner's Hat of the Deep",
-    "9431": "Papal Fez",
     "9448": "Spidertank Oilrag",
     "9533": "Masons Fraternity Ring",
     "9534": "Engineer's Guild Headpiece",
@@ -41885,7 +41883,6 @@
     "10508": "Mithril Blunderbuss",
     "10583": "Quillward Harness",
     "10588": "Goblin Rocket Helmet",
-    "10629": "Mistwalker Boots",
     "10630": "Soulcatcher Halo",
     "10634": "Mindseye Circle",
     "10659": "Shard of the Splithooves",
@@ -41933,7 +41930,6 @@
     "11904": "Spirit of Aquementas",
     "11908": "Archaeologist's Quarry Boots",
     "11909": "Excavator's Utility Belt",
-    "11911": "Treetop Leggings",
     "11918": "Grotslab Gloves",
     "11927": "Legplates of the Eternal Guardian",
     "11929": "Haunting Specter Leggings",
@@ -42079,11 +42075,9 @@
     "13986": "Crown of Caer Darrow",
     "14002": "Darrowshire Strongguard",
     "14044": "Cindercloth Cloak",
-    "14107": "Felcloth Pants",
     "14111": "Felcloth Hood",
     "14112": "Felcloth Shoulders",
     "14136": "Robe of Winter Night",
-    "14137": "Mooncloth Leggings",
     "14138": "Mooncloth Vest",
     "14139": "Mooncloth Shoulders",
     "14140": "Mooncloth Circlet",
@@ -42092,9 +42086,6 @@
     "14152": "Robe of the Archmage",
     "14153": "Robe of the Void",
     "14154": "Truefaith Vestments",
-    "14444": "Venomshroud Leggings",
-    "14451": "Highborne Gloves",
-    "14457": "Elunarian Cuffs",
     "14461": "Elunarian Handgrips",
     "14465": "Elunarian Belt",
     "14503": "Death's Clutch",
@@ -42231,6 +42222,7 @@
     "16789": "Captain Rackmore's Tiller",
     "16908": "Bloodfang Hood",
     "16914": "Netherwind Crown",
+    "16921": "Halo of Transcendence",
     "16929": "Nemesis Skullcap",
     "16939": "Dragonstalker's Helm",
     "16955": "Judgement Crown",
@@ -42253,12 +42245,8 @@
     "17605": "Field Marshal's Satin Vestments",
     "17606": "Marshal's Satin Bracers",
     "17607": "Marshal's Satin Sandals",
-    "17608": "Marshal's Satin Gloves",
     "17609": "Marshal's Satin Sash",
     "17618": "General's Satin Boots",
-    "17619": "General's Satin Bracers",
-    "17620": "General's Satin Gloves",
-    "17621": "General's Satin Cinch",
     "17623": "Warlord's Satin Cowl",
     "17713": "Blackstone Ring",
     "17714": "Bracers of the Stone Princess",
@@ -42321,7 +42309,6 @@
     "18726": "Magistrate's Cuffs",
     "18727": "Crimson Felt Hat",
     "18728": "Anastari Heirloom",
-    "18730": "Shadowy Laced Handwraps",
     "18736": "Plaguehound Leggings",
     "18737": "Bone Slicing Hatchet",
     "18738": "Carapace Spine Crossbow",
@@ -42716,12 +42703,11 @@
     "227104": "Champion's Silk Mantle",
     "227107": "Legionnaire's Silk Legguards",
     "227109": "Knight-Captain's Silk Legguards",
-    "227118": "Champion's Satin Hood",
     "227119": "Lieutenant Commander's Satin Mantle",
     "227120": "Champion's Satin Mantle",
-    "227121": "Lieutenant Commander's Satin Hood",
     "227123": "Legionnaire's Satin Legguards",
     "227125": "Knight-Captain's Satin Legguards",
+    "227130": "Champion's Satin Epaulets",
     "227136": "Lieutenant Commander's Satin Epaulets",
     "227148": "Lieutenant Commander's Lamellar Pauldrons",
     "227151": "Knight-Captain's Lamellar Chestplate",
@@ -42811,17 +42797,13 @@
     "231604": "Field Marshal's Coronet",
     "231605": "Marshal's Silk Leggings",
     "231606": "Marshal's Silk Footwraps",
-    "231610": "General's Satin Treads",
     "231611": "Warlord's Satin Epaulets",
     "231612": "Warlord's Satin Robes",
-    "231613": "General's Satin Grips",
     "231614": "General's Satin Leggings",
     "231615": "Warlord's Satin Crown",
     "231616": "Field Marshal's Satin Crown",
-    "231617": "Marshal's Satin Grips",
     "231618": "Field Marshal's Satin Robe",
     "231619": "Marshal's Satin Leggings",
-    "231620": "Marshal's Satin Treads",
     "231621": "Field Marshal's Satin Epaulets",
     "231622": "Field Marshal's Satin Hood",
     "231623": "Marshal's Satin Handwraps",
@@ -42944,7 +42926,6 @@
     "249456": "Twisting Essence Jar",
     "249469": "Frozen Heart of the Mountain",
     "249470": "Molten Heart of the Mountain",
-    "249473": "Dormant Heart of the Mountain",
     "250552": "Sentinel's Gloves",
     "250572": "Sentinel's Waistguard",
     "250581": "Officer's Wristguards",
@@ -42984,10 +42965,8 @@
     "254083": "Frothing Waistcord",
     "254085": "Fiery Waistcord",
     "254087": "Black Waistcord",
-    "254095": "Gilded Gloves",
     "254113": "Black Sandals",
     "254123": "Runecloth Cuffs",
-    "254125": "Earthenweave Leggings",
     "254131": "Earthenweave Cuffs",
     "254135": "Ghostweave Hood",
     "263411": "Idol of Shifting Tides",
@@ -43054,7 +43033,7 @@
     "272440": "Defender's Grip Stabilizer",
     "272957": "Theramore Shoulderguards",
     "272958": "Darkspear Shoulderguards",
-    "273034": "Ephemeral Grips",
+    "273043": "Wand of Mana Concentration",
     "273900": "Wildstalker's Legguards",
     "273901": "Wildstalker's Gauntlets",
     "273902": "Wildstalker's Spaulders",
@@ -43071,6 +43050,12 @@
     "273915": "Justice Treads",
     "273918": "Justice Pauldrons",
     "273919": "Justice Sabatons",
+    "273920": "Pants of Conviction",
+    "273922": "Mantle of Conviction",
+    "273923": "Treads of Conviction",
+    "273924": "Leggings of Conviction",
+    "273925": "Handguards of Conviction",
+    "273926": "Pauldrons of Conviction",
     "273928": "Grimstitch Pants",
     "273929": "Grimstitch Gloves",
     "273930": "Grimstitch Spaulders",
@@ -43162,6 +43147,7 @@
     "278301": "Phasewalkers",
     "278303": "Shattering Star Girdle",
     "278304": "Prism of Duality",
+    "278305": "Wand of Pale Light",
     "278307": "Starshaper Vestments",
     "278311": "Ring of Last Light",
     "278312": "Frozen Shoulderpads",
@@ -43188,6 +43174,7 @@
     "278431": "Pauldrons of the Hollow God",
     "278432": "Helm of the Empty Vessel",
     "278433": "Loop of Lingering Echoes",
+    "278434": "Specterskin Bracers",
     "278435": "Bands of the Abyss",
     "278436": "Leggings of Borrowed Flesh",
     "278439": "Monolith Sabatons",
@@ -43432,6 +43419,7 @@
     "271928": 27.5,
     "271936": 41.4,
     "272091": 41.4,
+    "273043": 31.2,
     "276069": 37.6,
     "276403": 51.4,
     "278218": 47.2,
@@ -43441,6 +43429,7 @@
     "278227": 47.2,
     "278229": 45.6,
     "278260": 42.5,
+    "278305": 76.8,
     "278555": 47.2,
     "278614": 61.5,
     "278664": 45.6,
