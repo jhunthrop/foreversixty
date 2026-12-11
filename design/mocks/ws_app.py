@@ -320,29 +320,16 @@ SCREENS: dict = {
     # BiS (tab BiS): the landing answers for your character; the spec list is the paperdoll page
     'bis-spec-60': W('web-bis-dps-60', 'gear', back='Gear', title='Marksmanship', share=True),
     'bis-spec-healer-60': W('web-bis-healer-60', 'gear', back='Gear', title='Holy', share=True),
-    'bis-spec-20': W('web-bis-low-20', 'gear', back='Gear', title='Beast Mastery', share=True),
-    # Guides (tab Guides): Guide | Tiers | What changed segments
-    'guides': W('web-guides', 'home', back='Home', title='Guides'),
-    'guides-you': W('web-guides-you', 'home', back='Home', title='Guides'),
-    'guides-class': W('web-guides-hunter', 'home', back='Guides', title='Hunter'),
-    'guide': W('web-guides-hunter-survival', 'home', back='Hunter', title='Survival', share=True),
-    'guide-you': W('web-guides-hunter-survival-you', 'home', back='Hunter', title='Survival', share=True),
-    'guide-loading': W('web-guides-hunter-survival-loading', 'home', back='Hunter'),
-    'guide-error': W('web-guides-hunter-survival-error', 'home', back='Hunter'),
+    # Tiers (Gear's Tier lists segment) and What changed (Activity)
     'tiers': W('web-tiers', 'home', back='Home', title='Tiers'),
     'tiers-you': W('web-tiers-you', 'home', back='Home', title='Tiers'),
     'changes': W('web-changelog-game', 'home', back='Home', title='What changed'),
-    # Sims, talents and the planner (from Home's Next rows)
+    # Sims (from Home's Next rows)
     'sim': W('web-sim', 'home', back='Home'),
     'sim-you': W('web-sim-you', 'home', back='Home'),
     'sim-running': W('web-sim-running', 'home', back='Sims'),
     'sim-result': W('web-sim-result', 'home', back='Sims', title='Sim result', share=True),
     'sim-saved': W('web-sim-saved', 'home', back='Sims'),
-    'planner-you': W('web-planner-you', 'home', back='Home', title='Talents', share=True),
-    'planner-guide': W('web-planner-guide', 'home', back='Home', title='Talents', share=True),
-    'planner-loading': W('web-planner-loading', 'home', back='Home'),
-    'planner-error': W('web-planner-error', 'home', back='Home'),
-    'build-shared': W('web-b', 'home', back='Home', share=True),
     # Logs, reports and rankings (You > Logs; Home's Next rows)
     'reports': W('web-reports-list', 'home', back='Home'),
     'reports-empty': W('web-reports-empty', 'home', back='Home'),

@@ -187,9 +187,6 @@ enum Copy {
     /// Loading your upgrades…
     static var homeAnswerLoading: String { text("home.answer.loading") }
 
-    /// Upgrades start at level 60.
-    static var homeAnswerBelow60: String { text("home.answer.below60") }
-
     /// Your upgrades
     static var homeUpgradesTitle: String { text("home.upgrades.title") }
 
@@ -740,14 +737,14 @@ enum Copy {
         format("bis.specChip", spec, className)
     }
 
-    /// {from} to {to}
-    static func bisRangeSpan(from: Int, to: Int) -> String {
-        format("bis.range.span", from, to)
-    }
-
     /// {n}
     static func bisRangeTop(n: Int) -> String {
         format("bis.range.top", n)
+    }
+
+    /// Pre-raid {n}
+    static func bisRangePreRaid(n: Int) -> String {
+        format("bis.range.preRaid", n)
     }
 
     /// DPS
@@ -4018,6 +4015,9 @@ enum Copy {
     /// What changed did not load.
     static var changesError: String { text("changes.error") }
 
+    /// Sources
+    static var changesSources: String { text("changes.sources") }
+
     /// Site
     static var changesTagSite: String { text("changes.tag.site") }
 
@@ -4422,12 +4422,6 @@ enum Copy {
 
     /// Updates
     static var offlineDataUpdates: String { text("offlineData.updates") }
-
-    /// Keep my classes ready
-    static var offlineDataKeep: String { text("offlineData.keep") }
-
-    /// Saves the lists for every class you have a character in.
-    static var offlineDataKeepNote: String { text("offlineData.keepNote") }
 
     /// Download on Wi-Fi only
     static var offlineDataWifi: String { text("offlineData.wifi") }

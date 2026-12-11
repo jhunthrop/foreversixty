@@ -158,9 +158,6 @@ const HomeAnswerFailed = "Your upgrades did not load."
 // HomeAnswerLoading is home.answer.loading: Loading your upgrades…
 const HomeAnswerLoading = "Loading your upgrades…"
 
-// HomeAnswerBelow60 is home.answer.below60: Upgrades start at level 60.
-const HomeAnswerBelow60 = "Upgrades start at level 60."
-
 // HomeUpgradesTitle is home.upgrades.title: Your upgrades
 const HomeUpgradesTitle = "Your upgrades"
 
@@ -641,11 +638,11 @@ const BisUnitScore = "score"
 // BisSpecChip is bis.specChip: {spec} {class}
 const BisSpecChip = "{spec} {class}"
 
-// BisRangeSpan is bis.range.span: {from} to {to}
-const BisRangeSpan = "{from} to {to}"
-
 // BisRangeTop is bis.range.top: {n}
 const BisRangeTop = "{n}"
+
+// BisRangePreRaid is bis.range.preRaid: Pre-raid {n}
+const BisRangePreRaid = "Pre-raid {n}"
 
 // BisRoleDps is bis.role.dps: DPS
 const BisRoleDps = "DPS"
@@ -3287,6 +3284,9 @@ const ChangesList = "What changed"
 // ChangesError is changes.error: What changed did not load.
 const ChangesError = "What changed did not load."
 
+// ChangesSources is changes.sources: Sources
+const ChangesSources = "Sources"
+
 // ChangesTagSite is changes.tag.site: Site
 const ChangesTagSite = "Site"
 
@@ -3637,12 +3637,6 @@ const OfflineDataEmptySub = "Lists save here the first time you open them."
 
 // OfflineDataUpdates is offlineData.updates: Updates
 const OfflineDataUpdates = "Updates"
-
-// OfflineDataKeep is offlineData.keep: Keep my classes ready
-const OfflineDataKeep = "Keep my classes ready"
-
-// OfflineDataKeepNote is offlineData.keepNote: Saves the lists for every class you have a character in.
-const OfflineDataKeepNote = "Saves the lists for every class you have a character in."
 
 // OfflineDataWifi is offlineData.wifi: Download on Wi-Fi only
 const OfflineDataWifi = "Download on Wi-Fi only"

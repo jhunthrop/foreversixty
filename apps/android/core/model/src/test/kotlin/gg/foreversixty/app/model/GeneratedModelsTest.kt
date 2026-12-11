@@ -56,12 +56,9 @@ class GeneratedModelsTest {
     }
 
     @Test
-    fun `report, build and app fixtures decode`() {
+    fun `report and app fixtures decode`() {
         data(ReportList.serializer(), "reports.list")
         data(Report.serializer(), "reports.get")
-        data(BuildList.serializer(), "builds.list")
-        data(Build.serializer(), "builds.get")
-        data(BuildSaved.serializer(), "builds.save")
         data(AppSession.serializer(), "app.signin.exchange")
         data(SignedOut.serializer(), "app.logout")
         data(NotificationSettings.serializer(), "app.notifications")

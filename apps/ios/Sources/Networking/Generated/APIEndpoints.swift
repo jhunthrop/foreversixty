@@ -26,62 +26,6 @@ public extension Endpoint where Response == HomeBlocks {
     }
 }
 
-public extension Endpoint where Response == BuildList {
-    /// GET /v1/builds: The caller's own saved builds
-    static func listMyBuilds(page: Int? = nil) -> Endpoint {
-        Endpoint(method: .get, path: "/v1/builds", query: [
-            URLQueryItem(name: "mine", value: "1"),
-            page.map { URLQueryItem(name: "page", value: "\($0)") },
-        ].compactMap { $0 })
-    }
-}
-
-public extension Endpoint where Response == BuildSaved {
-    /// POST /v1/builds: Save a build
-    static func saveBuild(_ body: BuildInput) throws(APIError) -> Endpoint {
-        try .json(.post, "/v1/builds", body: body)
-    }
-}
-
-public extension Endpoint where Response == Build {
-    /// GET /v1/builds/{id}: Fetch a build record
-    static func getBuild(id: String) -> Endpoint {
-        Endpoint(method: .get, path: "/v1/builds/\(id)")
-    }
-}
-
-public extension Endpoint where Response == Empty {
-    /// DELETE /v1/builds/{id}: Take a build off the caller's own list (W3-C9)
-    static func removeBuild(id: String) -> Endpoint {
-        Endpoint(method: .delete, path: "/v1/builds/\(id)")
-    }
-
-    /// DELETE /v1/devices/{id}: Revoke a device; its token answers 401 at once
-    static func revokeDevice(id: String) -> Endpoint {
-        Endpoint(method: .delete, path: "/v1/devices/\(id)")
-    }
-
-    /// DELETE /v1/me/watching/{region}/{ruleset}/{name}: Stop watching a character (W3-C7)
-    static func unwatchCharacter(region: String, ruleset: String, name: String) -> Endpoint {
-        Endpoint(method: .delete, path: "/v1/me/watching/\(region)/\(ruleset)/\(name)")
-    }
-
-    /// POST /v1/sims/{id}/seen: Mark the caller's finished server run as looked at
-    static func markSimSeen(id: String) -> Endpoint {
-        Endpoint(method: .post, path: "/v1/sims/\(id)/seen")
-    }
-
-    /// DELETE /v1/me/push-tokens/{token}: Drop this device's push token (dark, APP_NOTIFICATIONS_ENABLED; device token only)
-    static func deletePushToken(token: String) -> Endpoint {
-        Endpoint(method: .delete, path: "/v1/me/push-tokens/\(token)")
-    }
-
-    /// DELETE /v1/me/live-activities/{id}: End a live registration (dark, APP_WIDGETS)
-    static func deleteLiveActivity(id: Int64) -> Endpoint {
-        Endpoint(method: .delete, path: "/v1/me/live-activities/\(id)")
-    }
-}
-
 public extension Endpoint where Response == Me {
     /// GET /v1/me: The signed-in account, its characters and its guilds
     static var getMe: Endpoint { Endpoint(method: .get, path: "/v1/me") }
@@ -107,6 +51,33 @@ public extension Endpoint where Response == [Device] {
 public extension Endpoint where Response == RevokedDevices {
     /// POST /v1/devices/revoke-others: Sign out everywhere else
     static var revokeOtherDevices: Endpoint { Endpoint(method: .post, path: "/v1/devices/revoke-others") }
+}
+
+public extension Endpoint where Response == Empty {
+    /// DELETE /v1/devices/{id}: Revoke a device; its token answers 401 at once
+    static func revokeDevice(id: String) -> Endpoint {
+        Endpoint(method: .delete, path: "/v1/devices/\(id)")
+    }
+
+    /// DELETE /v1/me/watching/{region}/{ruleset}/{name}: Stop watching a character (W3-C7)
+    static func unwatchCharacter(region: String, ruleset: String, name: String) -> Endpoint {
+        Endpoint(method: .delete, path: "/v1/me/watching/\(region)/\(ruleset)/\(name)")
+    }
+
+    /// POST /v1/sims/{id}/seen: Mark the caller's finished server run as looked at
+    static func markSimSeen(id: String) -> Endpoint {
+        Endpoint(method: .post, path: "/v1/sims/\(id)/seen")
+    }
+
+    /// DELETE /v1/me/push-tokens/{token}: Drop this device's push token (dark, APP_NOTIFICATIONS_ENABLED; device token only)
+    static func deletePushToken(token: String) -> Endpoint {
+        Endpoint(method: .delete, path: "/v1/me/push-tokens/\(token)")
+    }
+
+    /// DELETE /v1/me/live-activities/{id}: End a live registration (dark, APP_WIDGETS)
+    static func deleteLiveActivity(id: Int64) -> Endpoint {
+        Endpoint(method: .delete, path: "/v1/me/live-activities/\(id)")
+    }
 }
 
 public extension Endpoint where Response == ReportList {
@@ -569,22 +540,8 @@ public extension StaticResource where Response == Changelog {
     static var getChangelog: StaticResource { StaticResource(path: "/data/changelog.json") }
 }
 
-public extension StaticResource where Response == GuideIndex {
-    /// /data/{build}/guides/index.json: Every spec guide of a build (W3-C1)
-    static func getGuideIndex(build: String) -> StaticResource {
-        StaticResource(path: "/data/\(build)/guides/index.json")
-    }
-}
-
-public extension StaticResource where Response == GuideFile {
-    /// /data/{build}/guides/{spec}.json: One spec guide (W3-C1)
-    static func getGuide(build: String, spec: String) -> StaticResource {
-        StaticResource(path: "/data/\(build)/guides/\(spec).json")
-    }
-}
-
 public extension StaticResource where Response == TiersFile {
-    /// /data/{build}/tiers.json: The ranked tier lists (W3-C1; the apps show them only behind guide_tiers)
+    /// /data/{build}/tiers.json: The ranked tier lists (W3-C1)
     static func getTiers(build: String) -> StaticResource {
         StaticResource(path: "/data/\(build)/tiers.json")
     }
@@ -665,9 +622,6 @@ public enum ContractRoutes {
     public static let api: [FixtureRoute] = [
         FixtureRoute(.get, "/v1/feed", fixture: "feed", status: 200),
         FixtureRoute(.get, "/v1/home", fixture: "home", status: 200),
-        FixtureRoute(.get, "/v1/builds", fixture: "builds.list", status: 200),
-        FixtureRoute(.get, "/v1/builds/{id}", fixture: "builds.get", status: 200),
-        FixtureRoute(.delete, "/v1/builds/{id}", fixture: nil, status: 204),
         FixtureRoute(.get, "/v1/me", fixture: "me", status: 200),
         FixtureRoute(.patch, "/v1/me", fixture: "me.patch", status: 200),
         FixtureRoute(.delete, "/v1/me", fixture: "me.delete", status: 200),
@@ -741,8 +695,6 @@ public enum ContractRoutes {
         FixtureRoute(.get, "/data/active-build.json", fixture: "cdn.active-build", status: 200),
         FixtureRoute(.get, "/data/dates.json", fixture: "cdn.dates", status: 200),
         FixtureRoute(.get, "/data/changelog.json", fixture: "cdn.changelog", status: 200),
-        FixtureRoute(.get, "/data/{build}/guides/index.json", fixture: "cdn.guides.index", status: 200),
-        FixtureRoute(.get, "/data/{build}/guides/{spec}.json", fixture: "cdn.guides.{spec}", status: 200),
         FixtureRoute(.get, "/data/{build}/tiers.json", fixture: "cdn.tiers", status: 200),
         FixtureRoute(.get, "/data/{build}/classes.json", fixture: "cdn.classes", status: 200),
         FixtureRoute(.get, "/data/{build}/races.json", fixture: "cdn.races", status: 200),

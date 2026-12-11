@@ -653,14 +653,14 @@
         }
       }
     },
-    "bis.range.span": {
-      "comment": "Arguments: 1 from (int), 2 to (int)",
+    "bis.range.preRaid": {
+      "comment": "Arguments: 1 n (int)",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$lld to %2$lld"
+            "value": "Pre-raid %1$lld"
           }
         }
       }
@@ -1345,6 +1345,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "What changed"
+          }
+        }
+      }
+    },
+    "changes.sources": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sources"
           }
         }
       }
@@ -3786,17 +3797,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Every slot matches the %1$@ list."
-          }
-        }
-      }
-    },
-    "home.answer.below60": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Upgrades start at level 60."
           }
         }
       }
@@ -9178,28 +9178,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Item icons"
-          }
-        }
-      }
-    },
-    "offlineData.keep": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Keep my classes ready"
-          }
-        }
-      }
-    },
-    "offlineData.keepNote": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Saves the lists for every class you have a character in."
           }
         }
       }
