@@ -27,7 +27,7 @@ test('bis', async ({ page }) => {
   await signInWith(page, [ME], [{ id: world.guild.id, region: 'us', ruleset: 'normal', name: 'Culture', verified: true, rank: 'Member', can: [] }]);
   await storePointer(page, armoryPointer(ME));
   await stubTopBar(page, { world, viewer: 'member', unread: { next_raid: null, notifications: 3, messages: 1 } as never });
-  await page.goto('/bis/warrior/fury/60.html');
+  await page.goto('/bis/warrior/fury.html');
   await page.waitForLoadState('networkidle');
   await page.waitForTimeout(4000);
   await page.screenshot({ path: 'ref-bis.png' });

@@ -58,7 +58,7 @@ function publishedWeightsAt(file: BisFile, at: PublishedWeightsAt): PublishedWei
     spec: at.spec,
     view,
     label: bulkCopy.weightsPublishedBand(level, presetOf(band)),
-    href: bisPageHref(at.spec, at.faction, level),
+    href: bisPageHref(at.spec, at.faction),
   };
 }
 

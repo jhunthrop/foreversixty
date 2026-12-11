@@ -1,17 +1,16 @@
 // web/src/lib/bis/hover.ts
-// The planner gear slot's "Best in slot at <band>" popover: band math, the per-spec file
-// fetch (with an in-memory cache so a spec is fetched at most once per page), and the
-// previous-band diff that drives the "new at this band" marker and the "was: …" line.
+// The browser side of a spec's BiS file: band math, a band's entry, the spec page link and the
+// per-spec file fetch (with an in-memory cache so a spec is fetched at most once per page).
 //
 // Deliberately does not import web/src/lib/bis/load.ts: that module reads data/curated/ and
 // data/builds/ straight off disk with node:fs for Astro's build-time /bis pages, which never
-// runs in a browser bundle. The planner island is a browser bundle (design step 2: it must
-// not bundle every spec's BiS JSON at all), so this file re-derives the handful of pure
+// runs in a browser bundle. The islands that hover gear are browser bundles (design step 2: they
+// must not bundle every spec's BiS JSON at all), so this file re-derives the handful of pure
 // lookups load.ts also has (band levels, a band's entry) against the same BisFile shape
 // (./types) rather than pulling node:fs into the island.
 import { specRow } from '../sim/spec-row';
 import { selectBand } from './presets';
-import type { BisBand, BisFile, BisSlot, Faction } from './types';
+import type { BisBand, BisFile, Faction } from './types';
 
 import { BAND_STEP, MAX_BAND, MIN_BAND } from './band-levels';
 import { bisBandHref } from './band-path';
@@ -20,9 +19,8 @@ export { BAND_STEP, MAX_BAND, MIN_BAND };
 
 /**
  * The band a character level falls into: rounded down to the nearest step, clamped to the
- * range the BiS files cover. A level below 20 still gets the level 20
- * band -- the earliest gear list is the honest answer for "not leveled yet" -- and a level
- * at or above 60 gets the level 60 band.
+ * range the BiS files cover. Raid first, that range is the one level 60 band, so every level
+ * reads it.
  */
 export function bandForLevel(level: number): number {
   const clamped = Math.min(MAX_BAND, Math.max(MIN_BAND, level));
@@ -44,62 +42,17 @@ export function bandEntryFor(file: BisFile, band: number, faction: Faction): Bis
   return selectBand(file, band, faction);
 }
 
-export interface SlotBandPick {
-  band: number;
-  pick: BisSlot | undefined;
-}
-
-export interface SlotHoverDiff {
-  band: number;
-  faction: Faction;
-  /** This band's pick for the slot, or undefined when the band has no known source for it. */
-  pick: BisSlot | undefined;
-  /** The next lower band this file has data for, or undefined at the file's lowest band. */
-  previous: SlotBandPick | undefined;
-  /** True once a lower band exists and its pick differs from this one (including "had none,
-   *  now has one"). Always false at the file's lowest band -- there is nothing to be new
-   *  relative to. */
-  isNewAtBand: boolean;
-}
-
 /**
- * The single-slot diff the popover shows: this band's pick, the previous band's pick for
- * the same slot (for "was: …"), and whether this band's pick is new relative to it. Mirrors
- * the pipeline's own per-band `new_at_band` diff (types.ts's doc comment on `BisBand`), but
- * computed for one slot on demand rather than parsed back out of that field's `"<slot>:
- * <item name>"` strings.
- *
- * The previous band is `band - BAND_STEP` by arithmetic, not a walk back through whichever
- * bands the file happens to carry: every band from MIN_BAND..MAX_BAND is ranked for both
- * factions by contract, so a band a faction's file is missing (which the real pipeline
- * never produces) reads as "nothing known at the previous band" rather than reaching
- * further back for one that exists -- a smaller, cheaper rule than that reach would need
- * (this ships in the planner island, which has its own tight gzipped budget; see
- * scripts/check-island-size.mjs), and one the real data can never actually exercise.
- */
-export function slotHoverDiff(file: BisFile, band: number, faction: Faction, slot: string): SlotHoverDiff {
-  const pick = bandEntryFor(file, band, faction)?.slots.find((row) => row.slot === slot);
-  if (band <= MIN_BAND) {
-    return { band, faction, pick, previous: undefined, isNewAtBand: false };
-  }
-  const previousBand = band - BAND_STEP;
-  const previousPick = bandEntryFor(file, previousBand, faction)?.slots.find((row) => row.slot === slot);
-  const isNewAtBand = pick !== undefined && pick.item_id !== previousPick?.item_id;
-  return { band, faction, pick, previous: { band: previousBand, pick: previousPick }, isNewAtBand };
-}
-
-/**
- * The page that holds the band (lib/bis/band-path.ts bisBandHref): `/bis/<class>/<spec>/60`, or
- * the spec page with a mid-level band's anchor, with `?faction=horde` for Horde, built from the spec key the planner already computes
+ * The spec's level 60 page (lib/bis/band-path.ts bisBandHref), with `?faction=horde` for Horde, built from the spec key the caller already computes
  * (addon/score.ts's specKeyFor) rather than a class/spec slug pair the caller would otherwise
  * have to carry alongside it. An unrecognised spec key links to the index rather than a
  * broken route.
  */
-export function bisPageHref(spec: string, faction: Faction, band: number): string {
+export function bisPageHref(spec: string, faction: Faction): string {
   const row = specRow(spec);
   if (row === null) return '/bis';
   const query = faction === 'horde' ? '?faction=horde' : '';
-  return bisBandHref(row.class_slug, row.spec_slug, bandForLevel(band), MIN_BAND, query);
+  return bisBandHref(row.class_slug, row.spec_slug, query);
 }
 
 // --- fetch + in-memory cache -------------------------------------------------------------
@@ -135,7 +88,7 @@ export async function fetchBisFileStrict(build: string, spec: string): Promise<B
 
 /**
  * A spec's BiS file, fetched at most once per (build, spec) for the life of the page and
- * cached in memory -- the planner island never bundles this data (design step 2), so
+ * cached in memory -- no island bundles this data (design step 2), so
  * hovering a spec nobody has hovered yet costs exactly one small fetch, and every later
  * hover of the same spec (a different slot, a second hover) costs none. Concurrent hovers of
  * the same spec before the first fetch resolves share the one in-flight request.

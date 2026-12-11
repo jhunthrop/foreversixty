@@ -1,10 +1,9 @@
 ---
 // web/src/components/bis/BisSpecRoute.astro
-// The Best in slot page (web layout spec 2026-11-05 §5, mock web-bis rev 3) for one spec at one
-// band: /bis/<class>/<spec> opens on level 60 (owner 2026-11-17), /bis/<class>/<spec>/60 level 60
-// (lib/bis/band-path.ts),
-// each its own server-rendered URL with its own title, description, canonical, h1 and
-// breadcrumb, so a crawler reads every band's list without running the page.
+// The Best in slot page (web layout spec 2026-11-05 §5, mock web-bis rev 3) for one spec: the level
+// 60 raid list at /bis/<class>/<spec> and its pre-raid list at /bis/<class>/<spec>/pre-raid
+// (lib/bis/band-path.ts, raid first ruling 4), each its own server-rendered URL with its own title,
+// description, canonical, h1 and breadcrumb, so a crawler reads both lists without running the page.
 // One island (components/bis/BisSpecPage.svelte, the paperdoll page) server-rendered at the page's band, so first
 // paint needs no script. The page builds the compact per-band view models once
 // (lib/bis/page-data.ts), registers the page band's slice for the server render and inlines it
@@ -21,7 +20,6 @@ import activeBuild from '../../data/active-build.json';
 import { bisCopy } from '../../lib/bis/copy';
 import { bisSeoCopy } from '../../lib/bis/seo-copy';
 import { bisBandPath, bisSpecPath, specPageBand } from '../../lib/bis/band-path';
-import { PRE_RAID_SLUG } from '../../lib/bis/pre-raid';
 import { readSpecCatalog } from '../../lib/bis/load';
 import {
   bisPreRaid,
@@ -54,13 +52,11 @@ import type { ControlOption } from '../../lib/ui/primitives';
 
 interface Props {
   spec: SpecCatalogEntry;
-  /** The band this URL names; absent on /bis/<class>/<spec>, which opens on specPageBand. */
-  band?: number;
-  /** The band's pre-raid list, /bis/<class>/<spec>/60/pre-raid (lib/bis/pre-raid.ts). */
+  /** The pre-raid list, /bis/<class>/<spec>/pre-raid (lib/bis/pre-raid.ts). */
   preRaidPage?: boolean;
 }
 
-const { spec: specEntry, band: pathBand, preRaidPage = false } = Astro.props;
+const { spec: specEntry, preRaidPage = false } = Astro.props;
 const classSlug = specEntry.class_slug;
 const className = classes.find((c) => c.slug === classSlug)?.name ?? classSlug;
 const specPath = bisSpecPath(classSlug, specEntry.spec_slug);
@@ -72,34 +68,22 @@ const styleStatOrder = Object.fromEntries(
 const build = activeBuild.build;
 
 const server = bisServerPage(specEntry.spec, classSlug) ?? undefined;
-const firstBand = server?.data.bands[0];
-const band = pathBand ?? (server === undefined ? undefined : specPageBand(server.data.bands));
+const band = server === undefined ? undefined : specPageBand(server.data.bands);
 const subject = { fullName: specEntry.full_name, preRaid: bisPreRaid(specEntry.spec) };
-const isBandPage = pathBand !== undefined && pathBand !== firstBand;
-const bandPath =
-  !isBandPage || band === undefined || firstBand === undefined
-    ? specPath
-    : bisBandPath(classSlug, specEntry.spec_slug, band, firstBand);
-const path = preRaidPage ? `${bandPath}/${PRE_RAID_SLUG}` : bandPath;
-// While the plain level 60 list holds no raid or PvP pick it is the pre-raid list itself, so
-// /60/pre-raid points its canonical at /60; once raid gear enters the data it is its own page.
-const canonicalPath = preRaidPage && subject.preRaid ? bandPath : path;
+// Each page is its own canonical (raid first: the pre-raid list is a page of its own).
+const path = bisBandPath(classSlug, specEntry.spec_slug, preRaidPage);
 const title =
-  firstBand === undefined || band === undefined
-    ? `${className} ${specEntry.name} leveling BiS`
+  band === undefined
+    ? `${className} ${specEntry.name} BiS`
     : preRaidPage
       ? bisSeoCopy.preRaidTitle(subject)
-      : isBandPage
-        ? bisSeoCopy.bandTitle(subject, band)
-        : bisSeoCopy.specTitle(subject);
+      : bisSeoCopy.specTitle(subject);
 const description =
-  firstBand === undefined || band === undefined
+  band === undefined
     ? bisCopy.metaDescription(specEntry.name, className)
     : preRaidPage
       ? bisSeoCopy.preRaidDescription(subject)
-      : isBandPage
-        ? bisSeoCopy.bandDescription(subject, band)
-        : bisSeoCopy.specDescription(subject, firstBand);
+      : bisSeoCopy.specDescription(subject);
 const jsonLd =
   band === undefined
     ? []
@@ -107,15 +91,6 @@ const jsonLd =
         breadcrumbListLd([
           { name: 'Best in slot', path: '/bis' },
           { name: bisSeoCopy.heading(subject), path: specPath },
-          // Under the pre-raid page the band crumb is the plain level 60 list, named as such.
-          ...(isBandPage
-            ? [
-                {
-                  name: bisSeoCopy.bandCrumb(preRaidPage ? { ...subject, preRaid: false } : subject, band),
-                  path: bandPath,
-                },
-              ]
-            : []),
           ...(preRaidPage ? [{ name: bisSeoCopy.preRaidCrumb(subject), path }] : []),
         ]),
       ];
@@ -170,11 +145,11 @@ const raceOptions: Record<Faction, { value: string; label: string }[]> = {
   horde: raceOptionsFor('horde'),
 };
 
-// The spec page opens on the selected character's band: the head script reads the cached account
-// before first paint (lib/bis/page-pending.ts) and shows that band's bar (lib/bis/bar-groups.ts)
-// in it. A band page names its own band, so it hands none.
+// The spec page opens on the selected character's faction: the head script reads the cached
+// account before first paint (lib/bis/page-pending.ts) and shows that bar (lib/bis/bar-groups.ts)
+// in it. The pre-raid page names its own list, so it hands none.
 const followAttributes =
-  server === undefined || band === undefined || pathBand !== undefined
+  server === undefined || band === undefined || preRaidPage
     ? {}
     : bisFollowAttributes({
         meStorageKey: storageKey(meKey(API_BASE_URL)),
@@ -187,7 +162,6 @@ const followAttributes =
             classSlug,
             specSlug: specEntry.spec_slug,
             bands: server.data.bands,
-            firstBand: firstBand ?? band,
             specOptions,
             raceOptions,
           },
@@ -198,7 +172,7 @@ const followAttributes =
       });
 ---
 
-<Base title={title} description={description} path={path} {canonicalPath} jsonLd={jsonLd}>
+<Base title={title} description={description} path={path} jsonLd={jsonLd}>
   <script is:inline {...followAttributes} set:html={BIS_PENDING_SCRIPT}></script>
   <main id="main" tabindex="-1" class="bis-page">
     {server === undefined || band === undefined ? (
@@ -218,7 +192,7 @@ const followAttributes =
           classSlug={classSlug}
           specSlug={specEntry.spec_slug}
           pathBand={band}
-          bandInPath={pathBand !== undefined}
+          bandInPath={preRaidPage}
           pathPreRaid={preRaidPage}
           preRaid={subject.preRaid}
           crestColor={classColorVar(className)}

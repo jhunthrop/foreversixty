@@ -171,7 +171,7 @@
   const specBis = $derived(
     data === null
       ? null
-      : bisHref(data.character.class, pageSpec(data, own), data.character.level, data.character.race),
+      : bisHref(data.character.class, pageSpec(data, own), data.character.race),
   );
 
   /** Survival playstyles spec 4.6: the style the gear is measured against; a press this visit

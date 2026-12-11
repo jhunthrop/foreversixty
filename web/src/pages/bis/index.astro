@@ -2,12 +2,11 @@
 // web/src/pages/bis/index.astro
 // /bis in the flat system (design/specs/2026-11-07-bis-landing.md, mocks web-bis-landing*): the
 // PageHeader (Best in slot, the Updated stamp, the signed-in answer: the
-// header selector's character, how many of its range's pieces it wears, one button to its own
-// spec at its own range), the finished server sim line when one waits, the ControlBar's level
-// range (the character's own range by default, owner 2026-11-07) with the tier list link, the
-// range's summary line, then the one Plate: every class as a group, its specs as slim link rows
-// that open at the selected range. Everything is prerendered; lib/bis/landing-client.ts follows
-// the bar and the header selector in place after paint.
+// header selector's character, how many of its level 60 pieces it wears, one button to its own
+// spec), the finished server sim line when one waits, the ControlBar with the tier list link,
+// then the one Plate: every class as a group, its specs as slim link rows to their level 60
+// pages. Everything is prerendered; lib/bis/landing-client.ts follows the header selector in
+// place after paint.
 import Base from '../../layouts/Base.astro';
 import ClassSpecPicker from '../../components/bis/ClassSpecPicker.astro';
 import { pickerClasses } from '../../lib/class-picker';
@@ -21,27 +20,16 @@ import PageHeader from '../../components/ui/PageHeader.svelte';
 import activeBuild from '../../data/active-build.json';
 import { landingCopy } from '../../lib/bis/landing-copy';
 import { loadLandingData } from '../../lib/bis/landing-build';
-import { DEFAULT_LANDING_BAND, LANDING_BANDS, bandLabel } from '../../lib/bis/landing-bands';
-import { BAND_PARAM, SPEC_ROW_PREFIX } from '../../lib/bis/landing-client';
-import { landingSpecHref } from '../../lib/bis/landing-links';
+import { SPEC_ROW_PREFIX } from '../../lib/bis/landing-client';
+import { specLinkHref } from '../../lib/bis/landing-links';
 import UpdatedStamp from '../../components/UpdatedStamp.astro';
-import { REGION } from '../../lib/ui/regions';
 import { searchCopy } from '../../lib/search-copy';
-import { LINK, type ControlGroup } from '../../lib/ui/primitives';
+import { LINK } from '../../lib/ui/primitives';
 
 const { updated, config } = loadLandingData(activeBuild.build);
 const configJson = JSON.stringify(config).replace(/</g, '\\u003c');
-const groups: ControlGroup[] = [
-  {
-    label: landingCopy.bandGroupLabel,
-    param: BAND_PARAM,
-    kind: 'segmented',
-    value: String(DEFAULT_LANDING_BAND),
-    options: LANDING_BANDS.map((band) => ({ value: String(band), label: bandLabel(band) })),
-  },
-];
 const pickerGroups = pickerClasses({
-  specHref: (classSlug, specSlug) => landingSpecHref({ classSlug, specSlug, band: DEFAULT_LANDING_BAND }),
+  specHref: (classSlug, specSlug) => specLinkHref({ classSlug, specSlug }),
   specIcon: (spec) => catalogueIconUrl(activeBuild.build, spec.icon),
 });
 ---
@@ -59,9 +47,9 @@ const pickerGroups = pickerClasses({
       </PageHeader>
       <Fragment slot="bar">
         <ControlBar
-          groups={groups}
-          label={landingCopy.bandGroupLabel}
-          labelsFrom={1920}
+          groups={[]}
+          label={landingCopy.barLabel}
+          summary={landingCopy.barSummary}
           testid="bis-landing-bar"
         >
           <span slot="end" class="bis-tier">
@@ -72,19 +60,6 @@ const pickerGroups = pickerClasses({
         </ControlBar>
       </Fragment>
       <div class="bis-body">
-        <p
-          class="text-small text-muted bis-summary"
-          data-region={REGION.summary}
-          data-testid="bis-landing-summary"
-        >
-          <a
-            class={LINK}
-            href="?band="
-            data-your-range
-            data-label={landingCopy.yourRange('{band}')}
-            hidden
-          ></a>
-        </p>
         <div id="bis-classes">
           <ClassSpecPicker
             classes={pickerGroups}
@@ -114,13 +89,6 @@ const pickerGroups = pickerClasses({
     flex-wrap: wrap;
     align-items: center;
     column-gap: 8px;
-  }
-  .bis-summary {
-    margin: 0;
-    padding-bottom: 16px;
-  }
-  .bis-summary [hidden] {
-    display: none;
   }
   .bis-finished {
     --ch-foot-h: 44px;

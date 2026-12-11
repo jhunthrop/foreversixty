@@ -11,44 +11,36 @@ describe('bisSeoCopy', () => {
   it('puts the spec before the class, as players search, and never an em dash', () => {
     const all = [
       bisSeoCopy.specTitle(fury),
-      bisSeoCopy.bandTitle(fury, 40),
-      bisSeoCopy.bandTitle(fury, 60),
       bisSeoCopy.heading(fury),
-      bisSeoCopy.bandCrumb(fury, 40),
-      bisSeoCopy.specDescription(fury, 20),
-      bisSeoCopy.bandDescription(fury, 50),
+      bisSeoCopy.specDescription(fury),
+      bisSeoCopy.preRaidTitle(fury),
+      bisSeoCopy.preRaidCrumb(fury),
     ];
     for (const text of all) {
       expect(text.startsWith('Fury Warrior')).toBe(true);
       expect(text).not.toContain('—');
     }
-    expect(bisSeoCopy.specTitle(fury)).toBe('Fury Warrior BiS: Pre-Raid and Leveling, WoW Forever');
-    expect(bisSeoCopy.bandTitle(fury, 40)).toBe('Fury Warrior BiS, Levels 40 to 49, WoW Forever');
+    expect(bisSeoCopy.specTitle(fury)).toBe('Fury Warrior BiS: Pre-Raid, Level 60, WoW Forever');
+  });
+
+  it('names level 60 only, never leveling', () => {
+    for (const text of [bisSeoCopy.specTitle(fury), bisSeoCopy.specDescription(furyRaids)]) {
+      expect(text).toContain('60');
+      expect(text).not.toMatch(/[Ll]eveling/);
+    }
   });
 
   it('says Pre-Raid only while the level 60 list holds no raid drop', () => {
-    expect(bisSeoCopy.meta(fury, 60)).toBe('Pre-raid best in slot · Level 60');
-    expect(bisSeoCopy.meta(furyRaids, 60)).toBe('Best in slot · Level 60');
-    expect(bisSeoCopy.bandCrumb(fury, 60)).toBe('Fury Warrior Pre-Raid BiS');
-    expect(bisSeoCopy.bandCrumb(furyRaids, 60)).toBe('Fury Warrior BiS, Level 60');
-    expect(bisSeoCopy.specTitle(furyRaids)).not.toContain('Pre-Raid');
-    expect(bisSeoCopy.bandTitle(furyRaids, 60)).toBe('Fury Warrior BiS, Level 60, WoW Forever');
+    expect(bisSeoCopy.meta(fury)).toBe('Pre-raid best in slot · Level 60');
+    expect(bisSeoCopy.meta(furyRaids)).toBe('Best in slot · Level 60');
+    expect(bisSeoCopy.specTitle(furyRaids)).toBe('Fury Warrior BiS: Level 60, WoW Forever');
   });
 
-  it('keeps the h1 to the spec heading and names the band in words under it', () => {
-    expect(bisSeoCopy.heading(fury)).toBe('Fury Warrior BiS');
-    expect(bisSeoCopy.meta(fury, 40)).toBe('Best in slot · Levels 40 to 49');
-  });
-
-  it('keeps every spec page and band page title within the search cut-off', () => {
+  it('keeps every spec page and pre-raid page title within the search cut-off', () => {
     const titles = readSpecCatalog().flatMap((spec) =>
       [true, false].flatMap((preRaid) => {
         const subject = { fullName: spec.full_name, preRaid };
-        return [
-          bisSeoCopy.specTitle(subject),
-          bisSeoCopy.preRaidTitle(subject),
-          ...[20, 30, 40, 50, 60].map((band) => bisSeoCopy.bandTitle(subject, band)),
-        ];
+        return [bisSeoCopy.specTitle(subject), bisSeoCopy.preRaidTitle(subject)];
       }),
     );
     expect(titles.length).toBeGreaterThan(0);

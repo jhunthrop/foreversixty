@@ -131,7 +131,6 @@ export interface BisAnswerModel {
   simmed: string;
   simHref?: string;
   rankingSimHref?: string;
-  plannerHref: string;
   /** The raid preset's effect names as one plain line, for the trust line's hover title. */
   trustTitle?: string;
 }
@@ -204,7 +203,6 @@ export interface PageModelDeps {
   unit: GainUnit;
   simHrefFor: (band: BisBand) => string | undefined;
   rankingSimHrefFor: (band: BisBand) => string | undefined;
-  plannerHrefFor: (band: BisBand) => string;
 }
 
 function sourceInfo(
@@ -398,7 +396,6 @@ function answerModel(file: BisFile, raw: BisBand, info: BandInfo, deps: PageMode
     simmed: bisCopy.simmedLine(file.generated_at.slice(0, 10)),
     simHref: info.healer === undefined ? deps.simHrefFor(raw) : undefined,
     rankingSimHref: deps.rankingSimHrefFor(raw),
-    plannerHref: deps.plannerHrefFor(raw),
     ...(meta === undefined ? {} : { trustTitle: effectLineFor(meta) }),
   };
 }

@@ -387,7 +387,6 @@ export const bisCopy = {
   simmedLine: (generatedAtDate: string): string => `Simmed ${utcDayMonth(generatedAtDate)}`,
   openInSimulator: 'Open in simulator',
   viewRankingSim: 'View ranking sim',
-  talentsInPlanner: 'Talents in planner',
   /** The Stat weights card's title; its band label is the head's meta (site alignment §5.3). */
   statWeightsTitle: 'Stat weights',
   /** The Play it card's title; its band label is the head's meta. */
@@ -478,8 +477,6 @@ export const bisCopy = {
   togetherDpsValue: (delta: number): string => `+${oneDecimal(delta)} DPS`,
   equippedLabel: 'Equipped',
   equippedValue: (n: number, total: number): string => `${n} / ${total}`,
-  /** The addon's inbox carries builds, not lists, so the spec page's card offers the planner. */
-  openInPlanner: 'Open in the planner',
   /** The list row's own "You" column (spec §4.D/§7 `GearRow`'s `you` slot) -- unused today
    *  (the column itself is omitted entirely while the worn-gear gap is open, §9), kept here
    *  so the component that renders it needs no second copy module once a future lane

@@ -1,11 +1,10 @@
 // web/src/lib/bis/bar-groups.ts
-// The BiS control bar for one state (components/bis/BisSpecPage.svelte): Spec, Level, Faction,
+// The BiS control bar for one state (components/bis/BisSpecPage.svelte): Spec, Faction,
 // Profile where the band publishes more than one preset, and Race; and its phone line. The page
 // island draws the bar from it, and the spec page's server (BisSpecRoute.astro) reads the same
 // bar for every faction and band, so the head script can show the selected character's state in
 // the first paint (lib/bis/page-pending.ts) without computing it again.
 import { controlSummary, type ControlGroup, type ControlOption } from '../ui/primitives';
-import { bandSlug, bisBandHref } from './band-path';
 import { presetLabel, presetsOffered } from './page-context';
 import { parseState, withChange, type BisPageState, type BisStateContext } from './page-state';
 import type { BisPageData } from './page-model';
@@ -22,7 +21,6 @@ export interface BisBarPage {
   classSlug: string;
   specSlug: string;
   bands: readonly number[];
-  firstBand: number;
   specOptions: readonly ControlOption[];
   raceOptions: Readonly<Record<Faction, readonly { value: string; label: string }[]>>;
 }
@@ -44,19 +42,6 @@ export function bisBarGroups(
       options: page.specOptions,
       value: page.spec,
       summary: false,
-    },
-    {
-      label: 'Level',
-      caption: 'Level',
-      param: 'band',
-      kind: 'segmented',
-      options: page.bands.map((band) => ({
-        value: String(band),
-        label: bandSlug(band),
-        href: bisBandHref(page.classSlug, page.specSlug, band, page.firstBand),
-        inPlace: true,
-      })),
-      value: String(state.band),
     },
     {
       label: 'Faction',

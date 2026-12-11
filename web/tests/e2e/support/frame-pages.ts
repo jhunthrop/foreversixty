@@ -50,7 +50,7 @@ async function openAccount(page: Page): Promise<void> {
 export const FRAME_PAGES: readonly FramePage[] = [
   { id: 'home', open: (page) => openHome(page, {}) },
   { id: 'bis-landing', open: (page) => openBisLanding(page, '/bis', 'out') },
-  { id: 'bis', open: (page) => openBis(page, '/bis/hunter/marksmanship/60') },
+  { id: 'bis', open: (page) => openBis(page, '/bis/hunter/marksmanship') },
   { id: 'tiers', open: (page) => openTiersState(page, 'dps') },
   { id: 'sim', open: (page) => openSimState(page, 'landing-out') },
   { id: 'sim-result', open: (page) => openSimState(page, 'result') },

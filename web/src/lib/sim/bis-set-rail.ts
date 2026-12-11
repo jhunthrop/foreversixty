@@ -9,7 +9,6 @@
 // keep the client's class order, with no gap or bar (the tier list owns the ranking). Figures are
 // formatted here, at build time, so the island renders the same strings and carries no
 // formatter. Read at build time (node fs).
-import { MIN_BAND } from '../bis/band-levels';
 import { bisBandPath } from '../bis/band-path';
 import { bandScaleView } from '../bis/band-scale-view';
 import { bandEntry, loadBisFile, readSpecCatalog } from '../bis/load';
@@ -109,7 +108,7 @@ function specLine(entry: SpecCatalogEntry, band: BisBand, href: string): BisSetS
     href,
     dps: band.set_dps > 0 && band.set_dps_partial !== true ? oneDecimal(band.set_dps) : null,
     stats: topStats(band, entry.spec),
-    bisHref: bisBandPath(entry.class_slug, entry.spec_slug, RAIL_BAND, MIN_BAND),
+    bisHref: bisBandPath(entry.class_slug, entry.spec_slug),
   };
 }
 

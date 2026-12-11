@@ -8,13 +8,13 @@ import {
   type BisPageState,
 } from './follow-selector';
 
-const PAGE: BisPageState = { specKey: 'hunter-beast-mastery', faction: 'alliance', band: 20 };
+const PAGE: BisPageState = { specKey: 'hunter-beast-mastery', faction: 'alliance', band: 60 };
 
 describe('decideBisFollow', () => {
-  it('goes to the new character’s page when the class differs, with its band and faction', () => {
+  it('goes to the new character’s page when the class differs, with its faction', () => {
     expect(
       decideBisFollow(PAGE, { classSlug: 'warrior', specKey: 'warrior-arms', level: 20, faction: 'horde' }),
-    ).toEqual({ kind: 'navigate', href: '/bis/warrior/arms?faction=horde#levels-20-29' });
+    ).toEqual({ kind: 'navigate', href: '/bis/warrior/arms?faction=horde' });
   });
 
   it('goes to the other spec’s page when only the spec differs', () => {
@@ -25,10 +25,10 @@ describe('decideBisFollow', () => {
         level: 45,
         faction: 'alliance',
       }),
-    ).toEqual({ kind: 'navigate', href: '/bis/hunter/marksmanship#levels-40-49' });
+    ).toEqual({ kind: 'navigate', href: '/bis/hunter/marksmanship' });
   });
 
-  it('updates band and faction in place when class and spec match', () => {
+  it('updates the faction in place when class and spec match, keeping the level 60 band', () => {
     expect(
       decideBisFollow(PAGE, {
         classSlug: 'hunter',
@@ -36,10 +36,10 @@ describe('decideBisFollow', () => {
         level: 34,
         faction: 'horde',
       }),
-    ).toEqual({ kind: 'update', faction: 'horde', band: 30 });
+    ).toEqual({ kind: 'update', faction: 'horde', band: 60 });
   });
 
-  it('stays when class, spec, band and faction already match', () => {
+  it('stays when class, spec and faction already match, at any level (raid first)', () => {
     expect(
       decideBisFollow(PAGE, {
         classSlug: 'hunter',
@@ -62,7 +62,7 @@ describe('decideBisFollow', () => {
     expect(decideBisFollow(PAGE, { classSlug: '' })).toEqual({ kind: 'stay' });
   });
 
-  it('uses the 60 band for a level 60 character', () => {
+  it('stays for a level 60 character of the same spec and faction', () => {
     expect(
       decideBisFollow(PAGE, {
         classSlug: 'hunter',
@@ -70,19 +70,18 @@ describe('decideBisFollow', () => {
         level: 60,
         faction: 'alliance',
       }),
-    ).toEqual({ kind: 'update', faction: 'alliance', band: 60 });
+    ).toEqual({ kind: 'stay' });
   });
 
-  it('keeps the page’s band and faction for a class-only pointer on a different class', () => {
-    expect(decideBisFollow(PAGE, { classSlug: 'warrior', specKey: 'warrior-fury' })).toEqual({
-      kind: 'navigate',
-      href: '/bis/warrior/fury#levels-20-29',
-    });
+  it('keeps the page’s faction for a class-only pointer on a different class', () => {
+    expect(
+      decideBisFollow({ ...PAGE, faction: 'horde' }, { classSlug: 'warrior', specKey: 'warrior-fury' }),
+    ).toEqual({ kind: 'navigate', href: '/bis/warrior/fury?faction=horde' });
   });
 });
 
 describe('decideBisDefault', () => {
-  it('opens on the selected character’s band and faction when it is this spec', () => {
+  it('opens on the selected character’s faction when it is this spec, at the level 60 band', () => {
     expect(
       decideBisDefault(PAGE, {
         classSlug: 'hunter',
@@ -90,10 +89,10 @@ describe('decideBisDefault', () => {
         level: 34,
         faction: 'horde',
       }),
-    ).toEqual({ kind: 'update', faction: 'horde', band: 30 });
+    ).toEqual({ kind: 'update', faction: 'horde', band: 60 });
   });
 
-  it('keeps the band 20 list for a character under 20', () => {
+  it('keeps the level 60 list for a character under 20', () => {
     expect(
       decideBisDefault(PAGE, {
         classSlug: 'hunter',
@@ -118,10 +117,10 @@ describe('decideBisDefault', () => {
 });
 
 describe('bandFromParam', () => {
-  it('reads ?band=60 and a raw level as their band', () => {
+  it('reads ?band=60 and any raw level as the level 60 band', () => {
     expect(bandFromParam('60')).toBe(60);
-    expect(bandFromParam('34')).toBe(30);
-    expect(bandFromParam('5')).toBe(20);
+    expect(bandFromParam('34')).toBe(60);
+    expect(bandFromParam('5')).toBe(60);
   });
 
   it('ignores anything that is not a level', () => {

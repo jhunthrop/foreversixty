@@ -56,19 +56,17 @@ describe('specClassLabel', () => {
 
 describe('bisHref', () => {
   it('links the spec’s best-in-slot page when class and spec are known', () => {
-    expect(bisHref('Priest', 'Holy', null, null)).toBe('/bis/priest/holy');
-    expect(bisHref('Hunter', 'Beast Mastery', null, null)).toBe('/bis/hunter/beast-mastery');
-    expect(bisHref('Priest', null, 60, 'Night Elf')).toBeNull();
-    expect(bisHref(undefined, 'Holy', 60, 'Night Elf')).toBeNull();
+    expect(bisHref('Priest', 'Holy', null)).toBe('/bis/priest/holy');
+    expect(bisHref('Hunter', 'Beast Mastery', null)).toBe('/bis/hunter/beast-mastery');
+    expect(bisHref('Priest', null, 'Night Elf')).toBeNull();
+    expect(bisHref(undefined, 'Holy', 'Night Elf')).toBeNull();
   });
 
-  // L8.4 fix round 4 item 2: "Gear" opens the spec's page at this character's band (and, when
-  // the race gives one, faction), the same route and anchor the /bis landing links use.
-  it('opens the spec’s page at the character’s band and faction (fix round 4 item 2)', () => {
-    expect(bisHref('Priest', 'Holy', 60, 'Night Elf')).toBe('/bis/priest/holy/60');
-    expect(bisHref('Warrior', 'Fury', 37, 'Orc')).toBe('/bis/warrior/fury?faction=horde#levels-30-39');
-    // Below 20 the earliest band; an unknown race keeps the band, with the default panel.
-    expect(bisHref('Priest', 'Holy', 12, null)).toBe('/bis/priest/holy#levels-20-29');
+  // Raid first: "Gear" opens the spec's level 60 page at any level, with the faction the race
+  // gives, the same route the /bis landing links use.
+  it('opens the spec’s level 60 page with the race’s faction', () => {
+    expect(bisHref('Priest', 'Holy', 'Night Elf')).toBe('/bis/priest/holy');
+    expect(bisHref('Warrior', 'Fury', 'Orc')).toBe('/bis/warrior/fury?faction=horde');
   });
 });
 

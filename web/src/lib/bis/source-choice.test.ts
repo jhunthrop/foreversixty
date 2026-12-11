@@ -21,7 +21,6 @@ function model(band: number): BisBandModel {
       error: 0.2,
       simmed: 'Simmed 5 Nov',
       trust: [],
-      plannerHref: '/planner',
       filtered: {
         dungeon: { dps: 105.1, error: 0.3, changed_slots: 4 },
         leveling_default: { dps: 109.0, error: 0.2, changed_slots: 1 },

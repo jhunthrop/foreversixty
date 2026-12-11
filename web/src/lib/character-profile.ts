@@ -1,7 +1,6 @@
 // web/src/lib/character-profile.ts
 // Small reads off the character page's GET /v1/characters/... answer (rankings/api.ts's
 // CharacterPage) that the profile header and the Forever Score card share.
-import { bandForLevel } from './bis/hover';
 import { specLinkHref } from './bis/landing-links';
 import type { MeCharacter } from './account/api';
 import { characterSpecName, specFromPoints } from './character-spec';
@@ -35,23 +34,18 @@ function slug(text: string): string {
  * The Gear section's footer link, "Every pick for Holy at 60" (L8.6 ruling 2; "Most to gain:
  * Gear" lands on that section now, and comes here only for an API that sends no `gear`; L8.4 fix
  * round 4 item 2 first pointed it here):
- * the spec's best-in-slot page at this character's band, and its faction when the race gives
- * one -- `/bis/priest/holy/60`, the band page the /bis
- * landing's spec links open (bis/landing-links.ts). With no level, the spec's page as it opens
- * (`/bis/priest/holy`). Null when the class or spec is unknown.
+ * the spec's level 60 best-in-slot page, and its faction when the race gives one --
+ * `/bis/priest/holy?faction=horde`, the page the /bis landing's spec links open
+ * (bis/landing-links.ts). Null when the class or spec is unknown.
  */
 export function bisHref(
   className: string | undefined,
   spec: string | null,
-  level: number | null | undefined,
   race: string | null | undefined,
 ): string | null {
   if (className === undefined || className === '' || spec === null) return null;
-  const classSlug = slug(className);
-  const specSlug = slug(spec);
-  if (typeof level !== 'number' || !Number.isFinite(level)) return `/bis/${classSlug}/${specSlug}`;
   const faction = factionOfRace(race) ?? undefined;
-  return specLinkHref({ classSlug, specSlug, band: bandForLevel(level), faction });
+  return specLinkHref({ classSlug: slug(className), specSlug: slug(spec), faction });
 }
 
 /** The two fight tables' column headers (fix round 2 item 6). */
@@ -190,13 +184,13 @@ export function seenSplits(builds: readonly BuildSeen[] | null | undefined): str
 }
 
 /** The page's one line with JavaScript off (fix round 3 item 9): the island fetches the
- *  character in the browser, so without JavaScript there is nothing to show; the Planner works
- *  without this page. Rendered "{lead} {link}{tail}" with the link to `href`. */
+ *  character in the browser, so without JavaScript there is nothing to show; the BiS pages work
+ *  without it. Rendered "{lead} {link}{tail}" with the link to `href`. */
 export const characterNoScriptCopy = {
   title: 'Character',
-  lead: 'Forever Sixty needs JavaScript to show this character. Turn it on and reload, or open the',
-  link: 'Planner',
-  href: '/planner',
+  lead: 'Forever Sixty needs JavaScript to show this character. Turn it on and reload, or open',
+  link: 'Best in slot',
+  href: '/bis',
   tail: '.',
 } as const;
 

@@ -2,7 +2,7 @@
 // What the /bis landing's head answer counts (landing-answer-view.ts paints it): how many of the
 // character's band's best-in-slot slots it already wears and which slots the band has no pick for,
 // as the shared AnswerSpec contract (lib/character-header/types.ts), and the one action (the
-// character's own spec page at its own band).
+// character's own spec page at level 60).
 import type { MeCharacter } from '../account/api';
 import type { AnswerSpec, HeaderAction, HeaderAnswer } from '../character-header/types';
 import { characterSpecName } from '../character-spec';
@@ -10,7 +10,8 @@ import { homeHeroCardsCopy } from '../home-panel-copy';
 import { SLOTS, type Slot } from '../game/types';
 import { wearsListedBest } from './best-in-slot';
 import { bandEntryFor, fetchBisFile } from './hover';
-import { FIRST_BAND_LEVEL, bandForCharacter } from './landing-bands';
+import { MAX_BAND } from './band-levels';
+import { FIRST_BAND_LEVEL } from './landing-bands';
 import { classFor, specKeyFor, type LandingConfig } from './landing-config';
 import { landingCopy } from './landing-copy';
 import { specLinkHref } from './landing-links';
@@ -108,8 +109,7 @@ async function bandEntryOf(
 ): Promise<BisBand | undefined> {
   const file = await (options.fetchFile ?? fetchBisFile)(options.build, specKey);
   if (file === null) return undefined;
-  const band = bandForCharacter(character.level);
-  return bandEntryFor(file, band, character.faction ?? DEFAULT_LOOKUP_FACTION);
+  return bandEntryFor(file, MAX_BAND, character.faction ?? DEFAULT_LOOKUP_FACTION);
 }
 
 /** The BiS count answer for a character that is at or above level 20 and has gear on file. */
@@ -164,13 +164,11 @@ export function landingAction(character: MeCharacter, config: LandingConfig): He
   if (cls === undefined || spec === undefined) {
     return { label: landingCopy.fallbackAction, href: landingCopy.fallbackHref };
   }
-  const band = bandForCharacter(character.level);
   return {
-    label: landingCopy.leadButton(spec.name, band),
+    label: landingCopy.leadButton(spec.name),
     href: specLinkHref({
       classSlug: spec.classSlug,
       specSlug: spec.specSlug,
-      band,
       faction: character.faction,
     }),
   };

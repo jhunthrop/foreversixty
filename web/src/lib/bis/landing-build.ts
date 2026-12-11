@@ -1,16 +1,14 @@
 // web/src/lib/bis/landing-build.ts
 // Build-time data for the /bis landing (node only: it reads the BiS files off disk, like load.ts):
-// the class cards in game order with their spec rows, the band strip's captions, the raid preset's
-// label for the strip's note, the newest `generated_at` for the one Updated stamp, and the config
-// the page's browser script reads. A spec with no ranked list yet keeps its row -- its own page
+// the class cards in game order with their spec rows, the newest `generated_at` for the one
+// Updated stamp, and the config the page's browser script reads. A spec with no ranked list yet keeps its row -- its own page
 // carries the empty state -- rather than vanishing from the index.
 import classes from '../../data/classes.json';
 import { SPECS } from '../sim/specs';
 import { latest } from '../dates';
-import { LANDING_BANDS, bandCaptions, type BandCaption } from './landing-bands';
 import type { LandingConfig } from './landing-config';
-import { bandEntry, loadBisFile } from './load';
-import type { BisFile, BisSlot } from './types';
+import { loadBisFile } from './load';
+import type { BisFile } from './types';
 import { classColor } from '../ui/primitives';
 import { catalogueIconUrl } from '../ui/assets';
 
@@ -32,7 +30,6 @@ export interface LandingClassCard {
 
 export interface LandingData {
   cards: LandingClassCard[];
-  captions: BandCaption[];
   /** The newest file's `generated_at`, or null when no spec has a file. */
   updated: Date | null;
   config: LandingConfig;
@@ -54,15 +51,6 @@ function cardsFor(build: string): LandingClassCard[] {
       })),
     }))
     .filter((card) => card.specs.length > 0);
-}
-
-function slotsByBand(files: readonly BisFile[]): Map<number, BisSlot[]> {
-  return new Map(
-    LANDING_BANDS.map((band) => [
-      band,
-      files.flatMap((file) => bandEntry(file, band, 'alliance')?.slots ?? []),
-    ]),
-  );
 }
 
 function configFor(build: string, cards: readonly LandingClassCard[]): LandingConfig {
@@ -93,7 +81,6 @@ export function loadLandingData(build: string): LandingData {
     .filter((file): file is BisFile => file !== null);
   return {
     cards,
-    captions: bandCaptions(slotsByBand(files)),
     updated: files.length === 0 ? null : latest(files.map((file) => new Date(file.generated_at))),
     config: configFor(build, cards),
   };

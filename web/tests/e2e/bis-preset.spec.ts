@@ -87,9 +87,3 @@ test('a band without the key shows no hit-to-cap line and keeps the weights in p
   await expect(page.getByTestId('bis-weights')).toBeAttached();
   await expect(page.getByTestId('bis-hit-cap')).toHaveCount(0);
 });
-
-test('below level 60 there is no Profile control: bare only', async ({ page }) => {
-  await open(page, '/bis/hunter/marksmanship#levels-20-29');
-  await expect(page.locator('[data-testid^="bis-band-alliance-"]')).toBeVisible();
-  await expect(page.locator('[data-testid^="control-preset-"]')).toHaveCount(0);
-});

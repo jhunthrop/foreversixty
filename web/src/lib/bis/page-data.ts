@@ -78,8 +78,6 @@ export function buildBisPageData(input: BisPageDataInput): BisServerPage {
     unit,
     simHrefFor: (band: BisBand) => bisSimHref(band, talentIndex, build),
     rankingSimHrefFor: (band: BisBand) => rankingSimHrefFor(band, talentIndex, build),
-    plannerHrefFor: (band: BisBand) =>
-      `/planner?spec=${spec}&talents=${encodeURIComponent(band.talents ?? '')}`,
   };
   const models: Record<string, BisBandModel> = {};
   for (const faction of BIS_FACTIONS) {

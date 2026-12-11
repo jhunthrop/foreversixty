@@ -147,7 +147,7 @@ test.describe('the BiS frame centre at 1440', () => {
   test.skip(() => test.info().project.name !== 'desktop', 'desktop layout only');
 
   test('the whole title and the figure with its unit sit inside the centre', async ({ page }) => {
-    await page.goto('/bis/hunter/marksmanship/60');
+    await page.goto('/bis/hunter/marksmanship');
     const centre = page.locator('.pdf-centre').first();
     await expect(centre.locator('.pdf-figure')).toBeVisible();
     const edges = await centre.evaluate((el) => {

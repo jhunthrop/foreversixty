@@ -37,7 +37,7 @@ export function decideBisFollow(page: BisPageState, target: SelectedTarget): Bis
   if (specKey === undefined) return { kind: 'stay' };
   const faction = target.faction ?? page.faction;
   const band = target.level === undefined ? page.band : bandForLevel(target.level);
-  if (specKey !== page.specKey) return { kind: 'navigate', href: bisPageHref(specKey, faction, band) };
+  if (specKey !== page.specKey) return { kind: 'navigate', href: bisPageHref(specKey, faction) };
   if (faction === page.faction && band === page.band) return { kind: 'stay' };
   return { kind: 'update', faction, band };
 }

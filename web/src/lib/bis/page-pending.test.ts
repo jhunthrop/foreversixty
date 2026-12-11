@@ -6,6 +6,7 @@ import {
   BIS_PENDING_SCRIPT,
   PENDING_ATTRIBUTE,
   bisFollowAttributes,
+  type BisFollowHint,
 } from './page-pending';
 
 function run(url: string): boolean {
@@ -23,8 +24,9 @@ describe('the BiS head script', () => {
     expect(run('/bis/hunter/marksmanship#band-horde-40')).toBe(true);
   });
 
-  it('leaves the default URL alone', () => {
+  it('leaves the default URL alone, and an old leveling band hash with it', () => {
     expect(run('/bis/hunter/marksmanship')).toBe(false);
+    expect(run('/bis/hunter/marksmanship#levels-40-49')).toBe(false);
   });
 
   it('marks a remembered Sources choice', () => {
@@ -35,24 +37,20 @@ describe('the BiS head script', () => {
 
 describe('the BiS head script: the selected character band', () => {
   const ME_KEY = 'fs.q.me';
-  const hint = {
-    meStorageKey: ME_KEY,
-    classSlug: 'paladin',
-    band: 60,
-    faction: 'alliance',
-    states: Object.fromEntries(
-      ['alliance', 'horde'].flatMap((faction) =>
-        [20, 30, 40, 50, 60].map((band) => [
-          `${faction}-${band}`,
-          {
-            summary: `${band === 60 ? '60' : `${band}-${band + 9}`} · ${faction === 'horde' ? 'Horde' : 'Alliance'}`,
-            profile: band === 60,
-          },
-        ]),
-      ),
-    ),
-    dataHref: '/bis/paladin/holy.json',
-  };
+  /** The level 60 bar at each faction; `hordeProfile` false for a faction that publishes one preset. */
+  function hintWith(hordeProfile = true): BisFollowHint {
+    return {
+      meStorageKey: ME_KEY,
+      classSlug: 'paladin',
+      band: 60,
+      faction: 'alliance',
+      states: {
+        'alliance-60': { summary: '60 · Alliance', profile: true },
+        'horde-60': { summary: '60 · Horde', profile: hordeProfile },
+      },
+      dataHref: '/bis/paladin/holy.json',
+    };
+  }
   const pointer = {
     source: 'armory',
     ref: 'us/pvp/marceline',
@@ -75,7 +73,7 @@ describe('the BiS head script: the selected character band', () => {
   }
 
   /** Runs the script as the spec page's tag does, its attributes in place; the pending mark's value. */
-  function runOnSpecPage(url = '/bis/paladin/holy'): string | null {
+  function runOnSpecPage(url = '/bis/paladin/holy', hint: BisFollowHint = hintWith()): string | null {
     window.history.replaceState(null, '', url);
     document.documentElement.removeAttribute(PENDING_ATTRIBUTE);
     const tag = document.createElement('script');
@@ -97,7 +95,7 @@ describe('the BiS head script: the selected character band', () => {
     document.body.innerHTML = '';
   });
 
-  /** The server-rendered bar at the default (60, Alliance): the Level, Faction and Profile groups. */
+  /** The server-rendered bar at the default (60, Alliance): the Faction and Profile groups. */
   function renderDefaultBar(): void {
     const items = (param: string, values: readonly string[], on: string): string =>
       `<div class="ui-cbar-group"><div class="ui-seg" data-param="${param}">${values
@@ -106,37 +104,40 @@ describe('the BiS head script: the selected character band', () => {
             `<a class="ui-seg-item" data-value="${value}" aria-checked="${value === on}">${value}</a>`,
         )
         .join('')}</div></div>`;
-    document.body.innerHTML = `<div data-testid="${BIS_CONTROLS_TESTID}"><button class="ui-cbar-toggle"><span>60 · Alliance · Raid ready</span></button>${items(
-      'band',
-      ['20', '30', '40', '50', '60'],
-      '60',
-    )}${items('faction', ['alliance', 'horde'], 'alliance')}${items('preset', ['raid', 'bare'], 'raid')}</div>`;
+    document.body.innerHTML = `<div data-testid="${BIS_CONTROLS_TESTID}"><button class="ui-cbar-toggle"><span>60 · Alliance · Raid ready</span></button>${items('faction', ['alliance', 'horde'], 'alliance')}${items('preset', ['raid', 'bare'], 'raid')}</div>`;
   }
 
   function item(param: string, value: string): CSSStyleDeclaration {
     return getComputedStyle(document.querySelector(`[data-param="${param}"] [data-value="${value}"]`)!);
   }
 
-  it("paints the bar at the character's band and faction from the first frame, before the island", () => {
+  it("paints the bar at the character's faction from the first frame, before the island", () => {
     store({ characters: [character] });
     renderDefaultBar();
     runOnSpecPage();
-    expect(item('band', '30').boxShadow).toBe('var(--seg-on-mark)');
-    expect(item('band', '30').color).toBe('var(--seg-on)');
-    expect(item('band', '60').boxShadow).toBe('none');
     expect(item('faction', 'horde').boxShadow).toBe('var(--seg-on-mark)');
+    expect(item('faction', 'horde').color).toBe('var(--seg-on)');
     expect(item('faction', 'alliance').boxShadow).toBe('none');
     // The phone line (jsdom computes no pseudo-element, so the rule itself).
     expect(document.head.querySelector('style')?.textContent).toContain(
-      '::before{font-size:var(--cbar-toggle-size);content:"30-39 · Horde"}',
+      '::before{font-size:var(--cbar-toggle-size);content:"60 · Horde"}',
     );
-    // 30 publishes one preset: no Profile group, so the race beside it never moves.
-    expect(getComputedStyle(document.querySelector('[data-param="preset"]')!.parentElement!).display).toBe(
+    // Horde publishes the Profile group too, so it stays.
+    expect(getComputedStyle(document.querySelector('[data-param="preset"]')!.parentElement!).display).not.toBe(
       'none',
     );
     // The style lives while the page is pending; once the island draws, its own marks are the truth.
     document.documentElement.removeAttribute(PENDING_ATTRIBUTE);
-    expect(item('band', '60').boxShadow).not.toBe('none');
+    expect(item('faction', 'alliance').boxShadow).not.toBe('none');
+  });
+
+  it('drops the Profile group when the character’s faction publishes one preset', () => {
+    store({ characters: [character] });
+    renderDefaultBar();
+    runOnSpecPage(undefined, hintWith(false));
+    expect(getComputedStyle(document.querySelector('[data-param="preset"]')!.parentElement!).display).toBe(
+      'none',
+    );
   });
 
   it('adds no bar style when the page paints its own default', () => {
@@ -146,7 +147,7 @@ describe('the BiS head script: the selected character band', () => {
     expect(document.head.querySelector('style')).toBeNull();
   });
 
-  it('holds the page and preloads its full data when the cached account puts the character at another band', () => {
+  it('holds the page and preloads its full data when the cached account puts the character at another faction', () => {
     store({ characters: [character] });
     expect(runOnSpecPage()).toBe(PENDING_FOLLOW);
     expect(document.documentElement.hasAttribute(FOLLOW_ATTRIBUTE)).toBe(true);
@@ -155,7 +156,7 @@ describe('the BiS head script: the selected character band', () => {
     );
   });
 
-  it('holds for a faction alone, and finds a pasted export by its name and class', () => {
+  it('finds a pasted export by its name and class', () => {
     store(
       { characters: [{ ...character, level: 60 }] },
       { ...pointer, source: 'addon', ref: 'FS1:x', label: 'Marceline · Holy Paladin' },
@@ -163,10 +164,12 @@ describe('the BiS head script: the selected character band', () => {
     expect(runOnSpecPage()).toBe(PENDING_FOLLOW);
   });
 
-  it("paints the default when the character's band and faction are the page's", () => {
+  it("paints the default when the character's faction is the page's, at any level (raid first)", () => {
     store({ characters: [{ ...character, level: 60, faction: 'alliance' }] });
     expect(runOnSpecPage()).toBeNull();
     expect(document.head.querySelector('link[rel="preload"]')).toBeNull();
+    store({ characters: [{ ...character, level: 35, faction: 'alliance' }] });
+    expect(runOnSpecPage()).toBeNull();
   });
 
   it('paints the default for another class, a signed-out visit, or no cached account', () => {
@@ -186,7 +189,7 @@ describe('the BiS head script: the selected character band', () => {
     expect(document.documentElement.hasAttribute(FOLLOW_ATTRIBUTE)).toBe(false);
   });
 
-  it('keeps a remembered Sources hold for the island even when the character moves the band', () => {
+  it('keeps a remembered Sources hold for the island even when the character moves the faction', () => {
     store({ characters: [character] });
     localStorage.setItem('fs.bis.sources.leveling', 'dungeon');
     expect(runOnSpecPage()).toBe('');
