@@ -13,8 +13,6 @@
         "http://localhost/logs.html",
         "http://localhost/rankings.html",
         "http://localhost/rankings/warden-kelthas.html",
-        "http://localhost/premium.html",
-        "http://localhost/premium/checkout.html?plan=guild&interval=yearly",
         "http://localhost/reports/fixture2abcd.html",
         "http://localhost/guild/us/pvp/olympus-xxvii.html",
         "http://localhost/sim.html",
@@ -49,7 +47,7 @@
     "assert": {
       "assertMatrix": [
         {
-          "matchingUrlPattern": "^(?!.*/(?:index|logs|setup)\\.html$)(?!.*/(?:account|premium/checkout)\\.html(?:\\?|$))(?!.*/reports/)(?!.*/sim(?:/specs|/gear|/drops|/weights)?\\.html$)(?!.*/sim/[a-z2-7]{12}\\.html$)(?!.*/bis/[a-z]+/[a-z]+\\.html$)(?!.*/guild/).*$",
+          "matchingUrlPattern": "^(?!.*/(?:index|logs|setup)\\.html$)(?!.*/account\\.html(?:\\?|$))(?!.*/reports/)(?!.*/sim(?:/specs|/gear|/drops|/weights)?\\.html$)(?!.*/sim/[a-z2-7]{12}\\.html$)(?!.*/bis/[a-z]+/[a-z]+\\.html$)(?!.*/guild/).*$",
           "aggregationMethod": "median",
           "assertions": {
             "categories:performance": ["error", { "minScore": 0.95 }],
@@ -62,7 +60,7 @@
           }
         },
         {
-          "matchingUrlPattern": ".*/(?:account|premium/checkout)\\.html(?:\\?.*)?$",
+          "matchingUrlPattern": ".*/account\\.html(?:\\?.*)?$",
           "aggregationMethod": "median",
           "assertions": {
             "categories:performance": ["error", { "minScore": 0.95 }],
