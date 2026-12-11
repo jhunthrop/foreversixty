@@ -56,12 +56,12 @@ func useRepoData(t *testing.T) *trees.Data {
 	return repoTrees
 }
 
-// goldenGear is docs/contracts/fixtures/gearscore.json's gear code (the warrior-arms
-// band-20 alliance best-in-slot set), with a level= section: a level-24 warrior is
-// measured against its own band-20 set.
-const goldenGear = "FS1:1.60.1.70291:warrior:human:371000000/0/0:back=4706,chest=6627,feet=10402," +
-	"finger1=20439,finger2=12054,hands=10401,head=250528,legs=10400,main_hand=7230,neck=20444," +
-	"ranged=285279,shoulder=3480,waist=10403,wrist=2868|level=24"
+// goldenGear is the warrior-arms level 60 horde bare best-in-slot set of build 1.60.1.70291
+// (data/builds/1.60.1.70291/bis/warrior-arms.json), the band's top-scoring set and so the
+// gear component's own mark, worn by a level 60 human: the gear component's full 500.
+const goldenGear = "FS1:1.60.1.70291:warrior:human:371000000/0/0:back=272414,chest=252484," +
+	"feet=21995,finger1=234034,finger2=19325,hands=272095,head=12640,legs=22385,main_hand=19323,neck=22150,ranged=22656," +
+	"shoulder=272105,trinket1=19289,trinket2=19120,waist=227814,wrist=19578|level=60"
 
 // goldenEncounter is the first of this file's own encounter ids (990701..990704).
 const goldenEncounter = 990701
@@ -73,7 +73,7 @@ const goldenEncounter = 990701
 //
 //   - Obnoxious Yell (us/normal, Battle.net realm "Classic Beta PvE 2"), in Dav2 Olympus:
 //     four rated fights over three of the guild's four nights (one without a flask), a
-//     ranked Lucifron kill placed against a 1..100 curve, a level-24 export of the band-20
+//     ranked Lucifron kill placed against a 1..100 curve, a level 60 export of the level 60 raid
 //     best-in-slot set, a Battle.net item level of 31, and a linked alt (Little Yell) with a
 //     kill of its own.
 //   - Quiet Fern (us/normal, realm from its export's who=), a verified member of Dav2
