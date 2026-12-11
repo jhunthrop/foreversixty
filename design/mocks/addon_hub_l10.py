@@ -354,7 +354,7 @@ def board_talents():
 # --- Settings -------------------------------------------------------------------------------------------
 
 COMMANDS = ['/fs: open the Forever Sixty window', '/fs copy: copy my character for the site',
-            '/fs me, builds, gear, rotation, guild, officer: open that tab', "/fs link: copy a player's site page",
+            '/fs me, gear, guild, officer: open that tab', "/fs link: copy a player's site page",
             '/fs tour: see the tour again', '/fs help: all the commands']
 SECTIONS = [
     ('Tooltips and marks', [

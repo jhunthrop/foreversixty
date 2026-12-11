@@ -336,7 +336,7 @@ export const addonCopy = {
   commands: [
     { command: '/fs', description: 'open the Forever Sixty window' },
     { command: '/fs copy', description: 'copy my character for the site' },
-    { command: '/fs me, builds, gear, rotation, guild, officer', description: 'open that tab' },
+    { command: '/fs me, gear, guild, officer', description: 'open that tab' },
     { command: '/fs link', description: "copy a player's site page" },
     { command: '/fs tour', description: 'the Set up steps on Me again' },
     { command: '/fs ready', description: 'check flasks, food and buffs now' },

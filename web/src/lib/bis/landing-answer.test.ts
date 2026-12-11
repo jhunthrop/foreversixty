@@ -232,7 +232,7 @@ describe('bisAnswerSpec', () => {
     const spec = bisAnswerSpec({ build: 'b1', specKeyOf: () => undefined });
     expect(spec.levelFloor).toBe(60);
     expect(spec.needsGear).toBe(true);
-    expect(spec.strings.belowLevelFloor).toBe('Best in slot starts at 20.');
+    expect(spec.strings.belowLevelFloor).toBe('Best in slot is for level 60.');
     expect(spec.strings.noGear?.link).toEqual({ label: ctaCopy.getAddonAndCompanion, href: '/setup' });
   });
 });

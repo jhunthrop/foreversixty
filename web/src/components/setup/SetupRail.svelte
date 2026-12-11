@@ -49,7 +49,7 @@
     padding-right: 12px;
   }
   /* A command keeps its width up to 45% of the rail: the description takes the rest and wraps.
-     Only the one long command (/fs me, builds, gear, rotation, guild, officer) reaches the cap,
+     Only the one long command (/fs me, gear, guild, officer) reaches the cap,
      and it wraps between its words. */
   .setup-commands :global(dl) {
     grid-template-columns: minmax(0, 1fr) fit-content(45%);

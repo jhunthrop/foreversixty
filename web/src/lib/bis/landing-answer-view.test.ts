@@ -55,10 +55,10 @@ describe('the /bis landing answer', () => {
     expect(answerBodyOf('load', COUNT, true)).toMatchObject({ caption: 'Pieces you wore at the last sync' });
   });
 
-  it('under 20 and no gear are sentences; a failed count offers a retry', () => {
+  it('below 60 and no gear are sentences; a failed count offers a retry', () => {
     expect(answerBodyOf('below-floor', undefined, false)).toEqual({
       kind: 'sentence',
-      text: 'Best in slot starts at 20.',
+      text: 'Best in slot is for level 60.',
     });
     expect(answerBodyOf('no-gear', undefined, false)).toMatchObject({
       kind: 'sentence',
