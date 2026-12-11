@@ -68,6 +68,9 @@ android {
     testOptions {
         unitTests.all {
             it.systemProperty("robolectric.pixelCopyRenderMode", "hardware")
+            // The screens format times in the system zone; the goldens are Chicago renders, so every
+            // machine (a UTC runner, a lane's Mac) renders the same clock and day.
+            it.systemProperty("user.timezone", "America/Chicago")
             // Robolectric's SDK 36 sandbox reaches into FileDescriptor internals; JDK 17+ needs them opened.
             it.jvmArgs(
                 "--add-opens=java.base/java.io=ALL-UNNAMED",
