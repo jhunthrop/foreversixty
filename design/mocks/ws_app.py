@@ -173,7 +173,7 @@ def delete(state: str):
                    f'<input class="field" aria-label="{label}"></label><div class="stack">{Button(_delete_copy("button"), tone="danger")}</div></div>')
         body = (title(head) + f'<p class="t-lead" style="margin-top:8px">{_delete_copy("intro")}</p>'
                 + _delete_group('deleted.title', ['deleted.identity', 'deleted.discord', 'deleted.private', 'deleted.guild'])
-                + _delete_group('kept.title', ['kept.billing', 'kept.reports', 'kept.characters', 'kept.builds'])
+                + _delete_group('kept.title', ['kept.billing', 'kept.reports', 'kept.characters'])
                 + confirm + f'<p class="t-small" style="margin-top:16px">{_delete_copy("email")}</p>')
         return app_page(platform, page(body, head), 'home', back='Home', title=head)
     return b
