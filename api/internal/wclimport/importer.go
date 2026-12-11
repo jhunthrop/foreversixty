@@ -8,6 +8,7 @@ import (
 	"log/slog"
 	"maps"
 	"slices"
+	"time"
 
 	"github.com/klauspost/compress/zstd"
 
@@ -138,21 +139,27 @@ func encounterRaids(ctx context.Context, src Source) (map[int64]Raid, error) {
 	return out, nil
 }
 
-// rankedCodes is every report code on the tier's rankings, each once, taken from the bosses'
-// boards in turn so a capped run reaches every boss (Onyxia's id sorts after Hyjal's thirteen).
+// rankedCodes is every report code on the tier's rankings, each once, taken from the raids in
+// turn and, within a raid, from its bosses' boards in turn, so a capped run reaches every raid:
+// Onyxia's one board would otherwise wait behind Hyjal's thirteen and Barrow's eight.
 // A budget that runs out mid-walk returns what was found with ErrBudget.
 func rankedCodes(ctx context.Context, src Source, raids map[int64]Raid, pages int) ([]string, error) {
-	var boards [][]string
+	byRaid := map[string][][]string{}
 	var walkErr error
 	for _, encounter := range sortedKeys(raids) {
 		codes, err := encounterCodes(ctx, src, encounter, pages)
-		boards = append(boards, codes)
+		zone := raids[encounter].Zone
+		byRaid[zone] = append(byRaid[zone], codes)
 		if err != nil {
 			walkErr = err
 			break
 		}
 	}
-	return roundRobin(boards), walkErr
+	var perRaid [][]string
+	for _, raid := range Raids {
+		perRaid = append(perRaid, roundRobin(byRaid[raid.Zone]))
+	}
+	return roundRobin(perRaid), walkErr
 }
 
 // encounterCodes is the report codes on one boss's boards, in board order.
@@ -202,6 +209,7 @@ func roundRobin(lists [][]string) []string {
 // importReport converts one WCL report's boss pulls to a log, stores it as an upload, makes
 // the report and parses it. It returns the report id and the pulls imported by raid.
 func importReport(ctx context.Context, d Deps, raids map[int64]Raid, code string) (string, map[string]int, error) {
+	began := time.Now()
 	rep, err := d.WCL.Fights(ctx, code)
 	if err != nil {
 		return "", nil, err
@@ -210,6 +218,7 @@ func importReport(ctx context.Context, d Deps, raids map[int64]Raid, code string
 	if err != nil {
 		return "", nil, err
 	}
+	fetchMS := time.Since(began).Milliseconds()
 	if len(fights) == 0 {
 		return "", nil, fmt.Errorf("wclimport: %s has no boss pull of the tier", code)
 	}
@@ -233,10 +242,12 @@ func importReport(ctx context.Context, d Deps, raids map[int64]Raid, code string
 	}); err != nil {
 		return "", nil, err
 	}
+	parsing := time.Now()
 	if err := d.Parse(ctx, reportID); err != nil {
 		return "", nil, fmt.Errorf("wclimport: parse %s (%s): %w", reportID, code, err)
 	}
-	d.logger().Info("wclimport", "op", "imported", "code", code, "report", reportID, "fights", fights)
+	d.logger().Info("wclimport", "op", "imported", "code", code, "report", reportID, "fights", fights,
+		"bytes", len(body), "fetch_ms", fetchMS, "parse_ms", time.Since(parsing).Milliseconds())
 	return reportID, fights, nil
 }
 
