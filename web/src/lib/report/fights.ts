@@ -13,6 +13,32 @@ import type { FightEntry } from './types';
 import { ALL_FIGHTS, trashScope, trashScopeKey } from './url';
 
 /**
+ * One name per encounter: every boss pull of an encounter id reads the name its kill carries, else
+ * its last pull's. Warcraft Logs names one encounter's pulls differently ("Restoring the Polar God"
+ * then "The Restoration of Ala'ro", encounter 3342 on 26g4xo3x4nll), and every per-boss grouping on
+ * the page (pull history, night slices, the Fight select, compare) keys on the name, so one boss
+ * split into two (raid leader r5 MUST 1). Fights with no encounter id keep their own names.
+ */
+export function canonicalBossNames(fights: readonly FightEntry[]): FightEntry[] {
+  const names = new Map<number, string>();
+  for (const fight of fights) {
+    if (fight.kind !== 'encounter' || fight.encounter_id === undefined) continue;
+    const held = names.get(fight.encounter_id);
+    const killNamed = fights.some(
+      (other) => other.encounter_id === fight.encounter_id && other.kill && other.name === held,
+    );
+    if (!killNamed) names.set(fight.encounter_id, fight.name);
+  }
+  return fights.map((fight) => {
+    const name =
+      fight.kind === 'encounter' && fight.encounter_id !== undefined
+        ? names.get(fight.encounter_id)
+        : undefined;
+    return name === undefined || name === fight.name ? fight : { ...fight, name };
+  });
+}
+
+/**
  * `wanted` when the report has that fight, otherwise `fallback` (the default fight).
  * ALL_FIGHTS (the whole night) is a fight the report has whenever it has a boss pull, and a
  * trash scope whenever the report has that zone's trash group.

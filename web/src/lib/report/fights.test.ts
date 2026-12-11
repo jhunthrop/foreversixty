@@ -7,6 +7,7 @@
 // the end, and a gap.
 import { describe, expect, it } from 'vitest';
 import {
+  canonicalBossNames,
   bossPullsLabel,
   combinedFights,
   combinedLabel,
@@ -200,5 +201,42 @@ describe('combined views', () => {
     expect(bossPullsLabel(6)).toBe('6 boss pulls');
     expect(bossPullsLabel(1)).toBe('1 boss pull');
     expect(bossPullsLabel(0)).toBe('No boss pulls');
+  });
+});
+
+describe('canonicalBossNames', () => {
+  const pull = (index: number, name: string, extra: Partial<FightEntry> = {}): FightEntry =>
+    ({
+      index,
+      kind: 'encounter',
+      name,
+      encounter_id: 3342,
+      kill: false,
+      duration_ms: 1,
+      ...extra,
+    }) as FightEntry;
+
+  it('names every pull of an encounter after its kill, and leaves other fights alone', () => {
+    const named = canonicalBossNames([
+      pull(16, 'Restoring the Polar God'),
+      pull(17, "The Restoration of Ala'ro"),
+      pull(18, "The Restoration of Ala'ro", { kill: true }),
+      pull(19, 'Tracker Stillwind', { encounter_id: 3343, kill: true }),
+      { ...pull(20, 'Trash'), kind: 'trash', encounter_id: undefined },
+    ]);
+    expect(named.map((fight) => fight.name)).toEqual([
+      "The Restoration of Ala'ro",
+      "The Restoration of Ala'ro",
+      "The Restoration of Ala'ro",
+      'Tracker Stillwind',
+      'Trash',
+    ]);
+  });
+
+  it('keeps the kill name even when a later pull is named otherwise, and the last name with no kill', () => {
+    expect(
+      canonicalBossNames([pull(1, 'A', { kill: true }), pull(2, 'B')]).map((fight) => fight.name),
+    ).toEqual(['A', 'A']);
+    expect(canonicalBossNames([pull(1, 'A'), pull(2, 'B')]).map((fight) => fight.name)).toEqual(['B', 'B']);
   });
 });

@@ -188,7 +188,7 @@
     thisPullFacts,
     reportMetaTail,
   } from '../../lib/report/frame';
-  import { pullNumbers } from '../../lib/report/fights';
+  import { canonicalBossNames, pullNumbers } from '../../lib/report/fights';
   import { createCoachViewerState } from '../../lib/coach/viewer-state.svelte';
   import { coachTabListed } from '../../lib/coach/viewer';
   import { loadSpellIcons, NO_SPELL_ICONS, type SpellIconOf } from '../../lib/guild/report-spell-icons';
@@ -231,7 +231,8 @@
   // eslint-disable-next-line svelte/prefer-svelte-reactivity
   const inflight = new Map<number, Promise<void>>();
 
-  const fights = $derived<FightEntry[]>(meta?.fights ?? file?.fights ?? []);
+  // One name per encounter id, so one boss never splits into two panels (lib/report/fights).
+  const fights = $derived<FightEntry[]>(canonicalBossNames(meta?.fights ?? file?.fights ?? []));
   /** The fight a bare url opens on: the first boss pull, not the first trash; the sample's own rule for the sample. */
   const firstFight = $derived(
     isSampleReport(reportId) ? sampleFightIndex(fights) : defaultFightIndex(fights),
