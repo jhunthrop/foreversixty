@@ -5,7 +5,9 @@ import (
 	"errors"
 	"fmt"
 	"strings"
+	"sync"
 	"testing"
+	"time"
 
 	"github.com/jhunthrop/foreversixty/api/internal/reports"
 	"github.com/jhunthrop/foreversixty/api/internal/zstdx"
@@ -136,6 +138,58 @@ func TestRunImportsEachNewReportOnce(t *testing.T) {
 	}
 	if !strings.Contains(string(text), logHeader) || !strings.Contains(string(text), `ENCOUNTER_START,1084,"Onyxia",186,40,249`) {
 		t.Errorf("stored log starts %q", string(text[:min(len(text), 200)]))
+	}
+}
+
+// slowSource answers Events after a pause, counting how many are in flight at once.
+type slowSource struct {
+	mu            sync.Mutex
+	inFlight, top int
+}
+
+func (s *slowSource) Zones(context.Context) ([]Zone, error) { return nil, nil }
+func (s *slowSource) Rankings(context.Context, int64, string, int) (Rankings, error) {
+	return Rankings{}, nil
+}
+func (s *slowSource) Fights(context.Context, string) (Report, error) { return Report{}, nil }
+func (s *slowSource) Events(_ context.Context, _ string, start, _ int64) ([]Event, error) {
+	s.mu.Lock()
+	s.inFlight++
+	s.top = max(s.top, s.inFlight)
+	s.mu.Unlock()
+	time.Sleep(5 * time.Millisecond)
+	s.mu.Lock()
+	s.inFlight--
+	s.mu.Unlock()
+	return []Event{{Timestamp: start}}, nil
+}
+
+func TestFetchAheadKeepsOrderAndTheWindow(t *testing.T) {
+	var pulls []Fight
+	for i := range 20 {
+		pulls = append(pulls, Fight{ID: int64(i), StartTime: int64(i * 10), EndTime: int64(i*10 + 5)})
+	}
+	src := &slowSource{}
+	out, release := fetchAhead(context.Background(), src, "abc", pulls, 3)
+	for i := range pulls {
+		got := <-out[i]
+		if got.err != nil || len(got.events) != 1 || got.events[0].Timestamp != int64(i*10) {
+			t.Fatalf("pull %d = %+v", i, got)
+		}
+		release()
+	}
+	if src.top < 2 || src.top > 3 {
+		t.Fatalf("%d requests in flight at most, want 2-3", src.top)
+	}
+}
+
+func TestFetchAheadStopsWhenCancelled(t *testing.T) {
+	pulls := make([]Fight, 10)
+	ctx, cancel := context.WithCancel(context.Background())
+	out, _ := fetchAhead(ctx, &slowSource{}, "abc", pulls, 2)
+	cancel() // nothing is released: the dispatcher waits on a slot and sees the cancel
+	if got := <-out[9]; !errors.Is(got.err, context.Canceled) {
+		t.Fatalf("last pull = %+v, want the cancel", got)
 	}
 }
 

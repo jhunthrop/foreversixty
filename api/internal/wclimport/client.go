@@ -10,6 +10,7 @@ import (
 	"net/http"
 	"net/url"
 	"strconv"
+	"sync"
 	"time"
 
 	"github.com/jhunthrop/foreversixty/api/internal/reports"
@@ -44,6 +45,7 @@ type Client struct {
 	Pause  time.Duration
 	Budget int
 	sleep  func(context.Context, time.Duration) error
+	mu     sync.Mutex // guards used: a report's pulls are fetched concurrently
 	used   int
 }
 
@@ -59,7 +61,22 @@ func NewClient(key string, budget int, log *slog.Logger) (*Client, error) {
 }
 
 // Used is how many requests the client has made.
-func (c *Client) Used() int { return c.used }
+func (c *Client) Used() int {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	return c.used
+}
+
+// spend counts one request, or refuses it once the budget is spent.
+func (c *Client) spend() error {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	if c.Budget > 0 && c.used >= c.Budget {
+		return ErrBudget
+	}
+	c.used++
+	return nil
+}
 
 // Zones is /v1/zones.
 func (c *Client) Zones(ctx context.Context) ([]Zone, error) {
@@ -112,13 +129,12 @@ func (c *Client) get(ctx context.Context, path string, q url.Values, out any) er
 	}
 	keyed.Set("api_key", c.Key)
 	for attempt := 1; ; attempt++ {
-		if c.Budget > 0 && c.used >= c.Budget {
-			return ErrBudget
+		if err := c.spend(); err != nil {
+			return err
 		}
 		if err := c.wait(ctx, c.Pause); err != nil {
 			return err
 		}
-		c.used++
 		retry, err := c.once(ctx, c.Base+path+"?"+keyed.Encode(), shown, out)
 		if err == nil || !retry || attempt == maxAttempts {
 			return err

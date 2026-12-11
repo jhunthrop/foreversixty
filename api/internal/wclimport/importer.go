@@ -251,17 +251,21 @@ func buildLog(ctx context.Context, src Source, rep Report, raids map[int64]Raid,
 	if err := conv.Header(); err != nil {
 		return nil, nil, err
 	}
+	// An early return cancels the pulls still to fetch.
+	ctx, cancel := context.WithCancel(ctx)
+	defer cancel()
+	pulls := bossPulls(rep, raids)
+	fetched, release := fetchAhead(ctx, src, code, pulls, FetchWindow)
 	fights := map[string]int{}
-	for _, f := range rep.Fights {
-		raid, ok := raids[f.Boss]
-		if !ok || f.Boss == 0 || f.EndTime <= f.StartTime {
-			continue
+	for i, f := range pulls {
+		got := <-fetched[i]
+		if got.err != nil {
+			return nil, nil, got.err
 		}
-		events, err := src.Events(ctx, code, f.StartTime, f.EndTime)
+		raid := raids[f.Boss]
+		err := conv.Fight(f, raid, got.events)
+		release()
 		if err != nil {
-			return nil, nil, err
-		}
-		if err := conv.Fight(f, raid, events); err != nil {
 			return nil, nil, err
 		}
 		fights[raid.Zone]++
@@ -273,6 +277,56 @@ func buildLog(ctx context.Context, src Source, rep Report, raids map[int64]Raid,
 		return nil, nil, fmt.Errorf("wclimport: zstd: %w", err)
 	}
 	return buf.Bytes(), fights, nil
+}
+
+// FetchWindow is how many of a report's pulls are fetched at once. A request is a ~2 s round
+// trip for up to ~5 MB of events, and the v1 limit (800 a window of about a minute) is far
+// above what a few requests in flight spend; the window also bounds the events held in memory.
+const FetchWindow = 6
+
+// bossPulls is the report's boss pulls of the tier, in report order.
+func bossPulls(rep Report, raids map[int64]Raid) []Fight {
+	var out []Fight
+	for _, f := range rep.Fights {
+		if _, ok := raids[f.Boss]; ok && f.Boss != 0 && f.EndTime > f.StartTime {
+			out = append(out, f)
+		}
+	}
+	return out
+}
+
+type fetchedPull struct {
+	events []Event
+	err    error
+}
+
+// fetchAhead fetches the pulls' events at most window at a time, each into its own buffered
+// channel, so the caller converts them in order while the next ones load. The caller calls
+// release once it is done with a pull, which frees a slot: no more than window pulls' events
+// are ever held. Cancelling ctx stops pulls not yet started; their channels carry its error.
+func fetchAhead(ctx context.Context, src Source, code string, pulls []Fight, window int) (out []chan fetchedPull, release func()) {
+	out = make([]chan fetchedPull, len(pulls))
+	for i := range out {
+		out[i] = make(chan fetchedPull, 1)
+	}
+	slots := make(chan struct{}, max(window, 1))
+	go func() {
+		for i, f := range pulls {
+			select {
+			case slots <- struct{}{}:
+			case <-ctx.Done():
+				for _, ch := range out[i:] {
+					ch <- fetchedPull{err: ctx.Err()}
+				}
+				return
+			}
+			go func() {
+				events, err := src.Events(ctx, code, f.StartTime, f.EndTime)
+				out[i] <- fetchedPull{events: events, err: err}
+			}()
+		}
+	}()
+	return out, func() { <-slots }
 }
 
 func (d Deps) ids() (string, string) {
