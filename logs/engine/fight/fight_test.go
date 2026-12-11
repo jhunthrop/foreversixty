@@ -522,4 +522,16 @@ func TestBossWatchCallsAnEventFightsHealedUnitUnknown(t *testing.T) {
 	if got := w.Pct(true); got != 0 {
 		t.Errorf("event fight kill = %v, want 0", got)
 	}
+	// WCL names the first wipe "Restoring the Polar God": no unit carries that name, and
+	// the healed hostile still marks the event fight.
+	polar := NewBossWatch("Restoring the Polar God")
+	polar.Observe(bossSwing(1, alaro, "Ala'ro", 99_000, 100_000))
+	polar.Observe(event.Event{Time: at(2), Kind: event.Heal, Name: "SPELL_HEAL",
+		Source:   event.Unit{GUID: "Player-1-A", Name: "Priest", Flags: 0x511},
+		Dest:     event.Unit{GUID: alaro, Name: "Ala'ro", Flags: 0xa48},
+		Amount:   event.OptInt{V: 900, OK: true},
+		Overheal: event.OptInt{V: 0, OK: true}})
+	if got := polar.Pct(false); got != -1 {
+		t.Errorf("event fight wipe under another name = %v, want -1", got)
+	}
 }

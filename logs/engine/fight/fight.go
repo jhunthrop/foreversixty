@@ -434,8 +434,9 @@ func hostileCombat(e event.Event) bool {
 // a council's members pool and a same-named helper or an add does not. The reading is the
 // pool's health as each unit's last block left it, over the pool's full health.
 //
-// An encounter whose named unit the players heal is an event fight ("The Restoration of
-// Ala'ro"): that unit's health measures no progress, so such a wipe reads -1 (unknown).
+// An encounter whose named unit, or any hostile creature, the players heal is an event
+// fight ("The Restoration of Ala'ro", whose first wipe WCL names "Restoring the Polar God"):
+// that unit's health measures no progress, so such a wipe reads -1 (unknown).
 type BossWatch struct {
 	name   string
 	units  map[string]bossUnit
@@ -456,7 +457,8 @@ func NewBossWatch(name string) BossWatch { return BossWatch{name: name} }
 func (w *BossWatch) Observe(e event.Event) {
 	if w.name != "" && e.Kind == event.Heal && e.Effective() > 0 &&
 		units.Parse(e.Source.GUID).Kind == units.KindPlayer &&
-		units.Parse(e.Dest.GUID).Kind == units.KindCreature && bossNameMatches(w.name, e.Dest.Name) {
+		units.Parse(e.Dest.GUID).Kind == units.KindCreature &&
+		(units.Enemy(e.Dest.Flags) || bossNameMatches(w.name, e.Dest.Name)) {
 		w.healed = true
 	}
 	if w.name == "" || !e.Adv.OK || e.Adv.MaxHP <= 0 {
