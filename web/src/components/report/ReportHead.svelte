@@ -71,8 +71,11 @@
   {:else if imported !== null}
     <!-- An imported night: the real names, no owner, and the source report one click away. -->
     <span data-testid="report-imported"
-      >{#if imported.href !== ''}<a class={LINK} href={imported.href} target="_blank" rel="noopener noreferrer"
-          >{imported.label}</a
+      >{#if imported.href !== ''}<a
+          class={LINK}
+          href={imported.href}
+          target="_blank"
+          rel="noopener noreferrer">{imported.label}</a
         >{:else}{imported.label}{/if}</span
     >
   {:else if credit.credited}
