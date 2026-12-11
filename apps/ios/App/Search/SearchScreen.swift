@@ -4,12 +4,6 @@ import Models
 import Routing
 import SwiftUI
 
-/// A talent result's sheet, by the talent it names.
-struct SearchTalentRoute: Identifiable {
-    let talent: SearchTalent
-    var id: Int { talent.id }
-}
-
 /// What a keystroke or a chip changes for the character ask (`.task(id:)` restarts on it).
 private struct CharacterAskKey: Equatable {
     let query: String
@@ -23,7 +17,6 @@ struct SearchScreen: View {
 
     @State private var store: SearchStore
     @State private var path: [ItemPageRoute] = []
-    @State private var talent: SearchTalentRoute?
     @State private var watching: [WatchedCharacter] = []
     @FocusState private var focused: Bool
     @Environment(\.openURL) private var openURL
@@ -42,10 +35,9 @@ struct SearchScreen: View {
                 SearchContentView(
                     hasQuery: store.hasQuery, query: store.query, scope: store.scope, index: store.index,
                     results: store.results, characters: store.characters, recent: store.recent,
-                    forCharacter: SearchForCharacter(store.context, specs: dependencies.specs),
+                    forCharacter: SearchForCharacter(store.context),
                     viewer: store.context.viewer, build: build, actions: actions,
-                    watching: watching.map(SearchWords.row), nativeRankings: dependencies.nativeRankings,
-                    nativeGuides: dependencies.nativeGuides
+                    watching: watching.map(SearchWords.row), nativeRankings: dependencies.nativeRankings
                 )
             }
             .navigationTitle(Copy.itemPageBack)
@@ -53,9 +45,6 @@ struct SearchScreen: View {
             .navigationDestination(for: ItemPageRoute.self) { route in
                 ItemPageScreen(route: route, dependencies: dependencies) { navigator.openList($0) }
             }
-        }
-        .sheet(item: $talent) { route in
-            SearchTalentSheet(talent: route.talent, build: build, index: dependencies.index) { openURL(SearchLinks.planner) }
         }
         .task { await store.loadIndex() }
         .task(id: CharacterAskKey(query: store.query, scope: store.scope)) { await store.searchCharacters() }
@@ -78,14 +67,6 @@ struct SearchScreen: View {
                 store.opened(RecentSearch(character: row))
                 openCharacter(row.key)
             },
-            openGuide: { hit in
-                store.opened(RecentSearch(guide: hit))
-                openGuide(hit.guide.className, hit.guide.spec)
-            },
-            openTalent: { found in
-                store.opened(RecentSearch(talent: found))
-                talent = SearchTalentRoute(talent: found)
-            },
             openRecent: open,
             showAll: { store.showAll($0) },
             clearRecent: { store.clearRecent() },
@@ -95,20 +76,10 @@ struct SearchScreen: View {
                 navigator.openList(store.context.character.flatMap { BisSelection.forCharacter($0, catalog: dependencies.specs) })
             },
             openURL: { openURL($0) },
-            openGuideLink: { openGuide($0, $1) },
             openRankings: {
                 if dependencies.nativeRankings { navigator.leave(to: .rankingsBoard) } else { openURL(SearchLinks.rankings) }
             }
         )
-    }
-
-    /// F9 in the app when `guides` is on (lane F15), else the website as before.
-    private func openGuide(_ className: String, _ spec: String) {
-        guard dependencies.nativeGuides else {
-            openURL(SearchLinks.guide(className: className, spec: spec))
-            return
-        }
-        navigator.leave(to: .link(.guide(className: className, spec: spec)))
     }
 
     /// F11.4 in the app when `rankings` is on (lane F15), else the website as before.
@@ -130,10 +101,6 @@ struct SearchScreen: View {
             path.append(ItemPageRoute(itemID: id))
         case let .character(key):
             openCharacter(key)
-        case let .guide(className, spec):
-            openGuide(className, spec)
-        case let .talent(id, _):
-            if let found = store.index.corpus?.talent(id) { talent = SearchTalentRoute(talent: found) }
         }
     }
 }

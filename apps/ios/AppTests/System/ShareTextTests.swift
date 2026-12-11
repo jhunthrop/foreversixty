@@ -15,13 +15,6 @@ struct ShareTextTests {
         #expect(ShareText.character(key: SystemStory.key, name: "Lightningbolltz", spec: nil, className: nil, level: nil).text == "Lightningbolltz")
     }
 
-    @Test("a guide")
-    func guide() throws {
-        let item = ShareText.guide(try GuidesTestData.elemental())
-        #expect(item.url.absoluteString == "https://foreversixty.gg/guides/shaman/elemental")
-        #expect(item.text == "Elemental Shaman guide")
-    }
-
     @Test("the tier lists")
     func tiers() {
         #expect(ShareText.tiers(.dps) == ShareItem(url: URL(string: "https://foreversixty.gg/tiers")!, text: "DPS tier list"))

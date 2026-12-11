@@ -33,8 +33,9 @@ struct SearchStoreTests {
         #expect(store.index.corpus != nil)
         store.query = "spritec"
         #expect(store.results.items.rows.map(\.id) == [SearchTestData.cape])
+        // Talents are in search.json but no longer searched (raid first).
         store.query = "convection"
-        #expect(store.results.talents.rows.first?.name == "Convection")
+        #expect(store.results.isEmpty)
     }
 
     @Test("no build, or a failed index, is the failed state")
@@ -94,10 +95,10 @@ struct SearchStoreTests {
         let store = SearchStore(dependencies: dependencies(recent: recent))
         store.opened(SearchTestData.recents[1])
         store.opened(SearchTestData.recents[0])
-        #expect(recent.load().map(\.title) == ["Spritecaster Cape", "Elemental Shaman"])
+        #expect(recent.load().map(\.title) == ["Spritecaster Cape", "Lightningbolltz"])
         store.clearRecent()
         #expect(store.recent.isEmpty && recent.load().isEmpty)
-        store.showAll(.talents)
-        #expect(store.scope == .talents)
+        store.showAll(.characters)
+        #expect(store.scope == .characters)
     }
 }

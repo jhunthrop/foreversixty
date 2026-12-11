@@ -10,8 +10,8 @@ struct SearchLogicTests {
         SearchItem(id: id, name: name, icon: "x", quality: quality, slot: "back", itemLevel: level, requiredLevel: 45, classes: classes)
     }
 
-    private func corpus(items: [SearchItem], talents: [SearchTalent] = [], guides: [SearchGuide] = []) -> SearchCorpus {
-        SearchCorpus(SearchIndex(build: "b", itemUsesShards: 64, items: items, talents: talents, guides: guides))
+    private func corpus(items: [SearchItem]) -> SearchCorpus {
+        SearchCorpus(SearchIndex(build: "b", itemUsesShards: 64, items: items))
     }
 
     @Test("match order: exact, prefix, word prefix, contains; nothing for no match")
@@ -43,8 +43,7 @@ struct SearchLogicTests {
     @Test("All caps each group at five with the total; a scope lifts the cap and hides the rest")
     func capsAndScope() {
         let items = (1...8).map { item($0, "Cape \($0)") }
-        let guides = [SearchGuide(className: "mage", spec: "arcane", specName: "Arcane", role: "dps", icon: "x")]
-        let corpus = corpus(items: items, guides: guides)
+        let corpus = corpus(items: items)
         let all = SearchLogic.results(corpus: corpus, query: "cape", scope: .all, viewer: .anonymous, characters: [])
         #expect(all.items.rows.count == 5)
         #expect(all.items.total == 8)
@@ -52,22 +51,20 @@ struct SearchLogicTests {
         let scoped = SearchLogic.results(corpus: corpus, query: "Cape", scope: .items, viewer: .anonymous, characters: [])
         #expect(scoped.items.rows.count == 8)
         #expect(!scoped.items.hasMore)
-        let guidesOnly = SearchLogic.results(corpus: corpus, query: "cape", scope: .guides, viewer: .anonymous, characters: [])
-        #expect(guidesOnly.items.rows.isEmpty && guidesOnly.isEmpty)
+        let charactersOnly = SearchLogic.results(corpus: corpus, query: "cape", scope: .characters, viewer: .anonymous, characters: [])
+        #expect(charactersOnly.items.rows.isEmpty && charactersOnly.isEmpty)
         #expect(SearchLogic.results(corpus: corpus, query: "  ", scope: .all, viewer: .anonymous, characters: []) == .empty)
     }
 
-    @Test("a guide matches by `{Spec} {Class}`; the viewer's class comes first")
-    func guides() {
-        let guides = [
-            SearchGuide(className: "mage", spec: "frost", specName: "Frost", role: "dps", icon: "x"),
-            SearchGuide(className: "shaman", spec: "elemental", specName: "Elemental", role: "dps", icon: "x"),
-            SearchGuide(className: "shaman", spec: "enhancement", specName: "Enhancement", role: "dps", icon: "x"),
-        ]
-        let hits = SearchLogic.guides(corpus(items: [], guides: guides).guides, query: "shaman", viewer: .anonymous)
-        #expect(hits.map(\.title) == ["Elemental Shaman", "Enhancement Shaman"])
-        let mine = SearchLogic.guides(corpus(items: [], guides: guides).guides, query: "e", viewer: SearchViewer(classSlug: "shaman"))
-        #expect(mine.first?.guide.className == "shaman")
+    @Test("guides and talents in search.json are not searched: the scopes are All, Items and Characters")
+    func noGuidesOrTalents() {
+        let guides = [SearchGuide(className: "shaman", spec: "elemental", specName: "Elemental", role: "dps", icon: "x")]
+        let talents = [SearchTalent(id: 1, name: "Convection", icon: "x", className: "shaman", tree: "Elemental", specName: "Elemental", maxRank: 5)]
+        let corpus = SearchCorpus(SearchIndex(build: "b", itemUsesShards: 64, items: [], talents: talents, guides: guides))
+        for query in ["elemental", "convection"] {
+            #expect(SearchLogic.results(corpus: corpus, query: query, scope: .all, viewer: .anonymous, characters: []).isEmpty)
+        }
+        #expect(SearchScope.allCases == [.all, .items, .characters])
     }
 
     @Test("characters: the viewer's region and ruleset first, then by match, at most 8")
@@ -112,13 +109,24 @@ struct SearchLogicTests {
         #expect(storage.load().isEmpty)
     }
 
-    @Test("the real 70658 index: `ele` finds all four kinds and keystrokes stay under the budget")
+    @Test("stored guide and talent recents are dropped on load; the rest are kept")
+    func staleRecentsDropped() throws {
+        let defaults = try #require(UserDefaults(suiteName: "search-recent-\(UUID().uuidString)"))
+        let stored = #"[{"target":{"item":{"id":11623}},"title":"Spritecaster Cape","icon":"inv_misc_cape_20","quality":3},"#
+            + #"{"target":{"guide":{"className":"shaman","spec":"elemental"}},"title":"Elemental Shaman","className":"shaman"},"#
+            + #"{"target":{"talent":{"id":1,"className":"shaman"}},"title":"Convection"},"#
+            + #"{"target":{"character":{"key":"us/normal/lightningbolltz"}},"title":"Lightningbolltz","className":"shaman"}]"#
+        defaults.set(Data(stored.utf8), forKey: "gg.foreversixty.search.recent")
+        let loaded = UserDefaultsRecentSearches(defaults: defaults).load()
+        #expect(loaded.map(\.title) == ["Spritecaster Cape", "Lightningbolltz"])
+    }
+
+    @Test("the real 70658 index: `ele` finds items and characters and keystrokes stay under the budget")
     func realIndex() throws {
         let corpus = try SearchTestData.corpus()
         let viewer = SearchTestData.context.viewer
         let results = SearchLogic.results(corpus: corpus, query: "ele", scope: .all, viewer: viewer, characters: SearchTestData.eleCharacters)
-        #expect(results.guides.rows.first?.title == "Elemental Shaman")
-        #expect(!results.talents.rows.isEmpty && !results.items.rows.isEmpty && results.characters.rows.count == 3)
+        #expect(!results.items.rows.isEmpty && results.characters.rows.count == 3)
         let clock = ContinuousClock()
         let elapsed = clock.measure {
             for query in ["d", "de", "dev", "devo", "devou", "devout"] {

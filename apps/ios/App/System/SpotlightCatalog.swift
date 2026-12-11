@@ -11,7 +11,7 @@ struct SpotlightRow: Codable, Equatable, Sendable {
 }
 
 /// What the app puts in Spotlight: your characters (up to 9) and the first 50 watched, the next
-/// 5 planned raids and the guides saved on the phone. Items are never indexed. Pure.
+/// 5 planned raids. Items are never indexed. Pure.
 struct SpotlightCatalog: Codable, Equatable, Sendable {
     static let ownLimit = 9
     static let watchedLimit = 50
@@ -19,19 +19,12 @@ struct SpotlightCatalog: Codable, Equatable, Sendable {
 
     let characters: [SpotlightRow]
     let raids: [SpotlightRow]
-    let guides: [SpotlightRow]
 
-    static let empty = SpotlightCatalog(characters: [], raids: [], guides: [])
-
-    /// A saved guide: its spec and the guide index's `updated` day (the Guides root's date).
-    struct SavedGuide: Equatable, Sendable {
-        let spec: SpecInfo
-        let updated: String
-    }
+    static let empty = SpotlightCatalog(characters: [], raids: [])
 
     static func build(
         own: [AccountCharacter], watched: [WatchedCharacter], planned: [RaidView], guildID: Int64?,
-        guides: [SavedGuide], answers: IntentAnswers, now: Date
+        answers: IntentAnswers, now: Date
     ) -> SpotlightCatalog {
         let mine = own.prefix(ownLimit).map(row)
         let ownKeys = Set(mine.map(\.id))
@@ -42,7 +35,7 @@ struct SpotlightCatalog: Codable, Equatable, Sendable {
                 .prefix(raidLimit)
                 .map { raidRow($0, guild: guild, answers: answers) }
         } ?? []
-        return SpotlightCatalog(characters: mine + others, raids: raids, guides: guides.map(guideRow))
+        return SpotlightCatalog(characters: mine + others, raids: raids)
     }
 
     /// `Elemental Shaman · 60 · Olympus XXVII`.
@@ -69,16 +62,6 @@ struct SpotlightCatalog: Codable, Equatable, Sendable {
         return SpotlightRow(
             id: "\(guild)/\(raid.id)", title: answers.raidTitle(zone: raid.zoneName, startsAt: raid.startsAt),
             subtitle: Copy.spotlightRaidSub(date: date)
-        )
-    }
-
-    /// `Elemental Shaman guide`, `Guide · Updated 1 Nov 2026` (the index's date, as the Guides root
-    /// prints it). The id is the guide file's key.
-    static func guideRow(_ guide: SavedGuide) -> SpotlightRow {
-        let className = SearchWords.className(guide.spec.classSlug)
-        return SpotlightRow(
-            id: guide.spec.spec, title: Copy.shareGuide(spec: guide.spec.name, className: className),
-            subtitle: Copy.spotlightGuideSub(date: DateStamps.long(guide.updated))
         )
     }
 

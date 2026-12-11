@@ -26,15 +26,11 @@ enum SearchWords {
         case .all: Copy.searchScopeAll
         case .items: Copy.searchScopeItems
         case .characters: Copy.searchScopeCharacters
-        case .guides: Copy.searchScopeGuides
-        case .talents: Copy.searchScopeTalents
         }
     }
 
     static func group(_ group: SearchGroupKind) -> String {
         switch group {
-        case .guides: Copy.searchGroupGuides
-        case .talents: Copy.searchGroupTalents
         case .items: Copy.searchGroupItems
         case .characters: Copy.searchGroupCharacters
         }
@@ -58,48 +54,23 @@ enum SearchWords {
         return row.className == nil ? meta.trimmingCharacters(in: CharacterSet(charactersIn: " ·")) : meta
     }
 
-    /// `Guide · DPS`.
-    static func guideMeta(_ guide: SearchGuide) -> String {
-        Copy.searchGuideMeta(role: BisLabels.role(guide.role))
-    }
-
-    /// `Elemental Shaman · Elemental · 3 ranks`.
-    static func talentMeta(_ talent: SearchTalent) -> String {
-        Copy.searchTalentMeta(
-            spec: talent.specName, className: className(talent.className), tree: talent.tree,
-            ranks: Copy.searchTalentRanks(n: talent.maxRank)
-        )
-    }
-
     /// Recent's second line: what kind of thing it is.
     static func kind(_ target: SearchTarget) -> String {
         switch target {
         case .item: Copy.searchRecentItem
         case .character: Copy.searchRecentCharacter
-        case .guide: Copy.searchRecentGuide
-        case .talent: Copy.searchRecentTalent
         }
     }
 }
 
 /// The site pages a search result opens in the browser until its app screen exists:
-/// guides (F9), character pages and rankings (F11), the planner (F13).
+/// character pages and rankings (F11).
 enum SearchLinks {
     static let site = URL(string: "https://foreversixty.gg")!
     static let rankings = site.appending(path: "rankings")
-    static let planner = HomeLinks.planner
-
-    static func guide(className: String, spec: String) -> URL {
-        site.appending(path: "guides/\(className)/\(spec)")
-    }
 
     /// `key` is `{region}/{ruleset}/{slug}`, the page's own path.
     static func character(key: String) -> URL {
         site.appending(path: "character/\(key)")
-    }
-
-    /// A spec key's guide path segment: `hunter-beast-mastery` → `beast-mastery`.
-    static func guideSpec(specKey: String, className: String) -> String {
-        specKey.hasPrefix(className + "-") ? String(specKey.dropFirst(className.count + 1)) : specKey
     }
 }

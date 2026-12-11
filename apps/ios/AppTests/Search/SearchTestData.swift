@@ -5,7 +5,8 @@ import Networking
 
 /// F12's test data, from the repo's active build 70707: every class's items
 /// file folded into a search index as the site's generator does, the talents files, the spec
-/// catalogue's guides, and the contract fixtures for the item-uses shard and the characters.
+/// catalogue's guides (both still in search.json, neither searched since raid first), and the
+/// contract fixtures for the item-uses shard and the characters.
 enum SearchTestData {
     static let build = "1.60.1.70707"
     static let classes = ["druid", "hunter", "mage", "paladin", "priest", "rogue", "shaman", "warlock", "warrior"]
@@ -62,7 +63,7 @@ enum SearchTestData {
         }
         let guides = try BisTestData.catalog().specs.map { spec in
             SearchGuide(
-                className: spec.classSlug, spec: SearchLinks.guideSpec(specKey: spec.spec, className: spec.classSlug),
+                className: spec.classSlug, spec: String(spec.spec.dropFirst(spec.classSlug.count + 1)),
                 specName: spec.name, role: spec.role, icon: spec.icon
             )
         }
@@ -121,7 +122,7 @@ enum SearchTestData {
 
     static let recents = [
         RecentSearch(target: .item(id: cape), title: "Spritecaster Cape", icon: "inv_misc_cape_20", quality: 3, className: nil),
-        RecentSearch(target: .guide(className: "shaman", spec: "elemental"), title: "Elemental Shaman", icon: "spell_nature_lightning", quality: nil, className: "shaman"),
+        RecentSearch(target: .character(key: lightningbolltz.key), title: "Lightningbolltz", icon: nil, quality: nil, className: "shaman"),
     ]
 
     static func requireValue<T>(_ value: T?) throws -> T {

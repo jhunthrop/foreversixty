@@ -46,7 +46,7 @@ struct SearchSnapshotTests {
         let phase = characters ?? .loaded(query: SearchLogic.normalized(query), rows: rows)
         let asked: [CharacterSearchRow] = if case let .loaded(_, found) = phase { found } else { [] }
         let results = SearchLogic.results(corpus: corpus, query: query, scope: scope, viewer: context.viewer, characters: asked)
-        let forCharacter = SearchForCharacter(context, specs: try BisTestData.catalog())
+        let forCharacter = SearchForCharacter(context)
         return SearchHost(query: query, scope: scope) {
             SearchContentView(
                 hasQuery: !SearchLogic.normalized(query).isEmpty, query: query, scope: scope, index: .ready(corpus),

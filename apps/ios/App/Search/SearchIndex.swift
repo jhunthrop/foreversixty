@@ -24,37 +24,21 @@ struct SearchEntry<Value: Sendable>: Sendable {
     }
 }
 
-/// A guide as the search lists it: `Elemental Shaman`, `Guide · DPS`.
-struct SearchGuideHit: Equatable, Sendable {
-    let guide: SearchGuide
-    let title: String
-}
-
 /// The phone's search over one build's `search.json` (W3-C8), built once per build.
 struct SearchCorpus: Sendable {
     let build: String
     let itemUsesShards: Int
     let items: [SearchEntry<SearchItem>]
-    let talents: [SearchEntry<SearchTalent>]
-    let guides: [SearchEntry<SearchGuideHit>]
     private let itemsByID: [Int: SearchItem]
-    private let talentsByID: [Int: SearchTalent]
 
     init(_ index: SearchIndex) {
         build = index.build
         itemUsesShards = index.itemUsesShards
         items = index.items.map { SearchEntry($0, name: $0.name) }
-        talents = index.talents.map { SearchEntry($0, name: $0.name) }
-        guides = index.guides.map { guide in
-            let title = SearchWords.specClass(spec: guide.specName, classSlug: guide.className)
-            return SearchEntry(SearchGuideHit(guide: guide, title: title), name: title)
-        }
         itemsByID = Dictionary(index.items.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
-        talentsByID = Dictionary(index.talents.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
     }
 
     func item(_ id: Int) -> SearchItem? { itemsByID[id] }
-    func talent(_ id: Int) -> SearchTalent? { talentsByID[id] }
 
     /// The item-uses shard that holds `id` (`id % item_uses_shards`).
     func shard(of id: Int) -> Int { itemUsesShards > 0 ? id % itemUsesShards : 0 }
@@ -83,10 +67,5 @@ actor SearchIndexReader {
     func uses(of id: Int, in corpus: SearchCorpus) async throws(APIError) -> ItemUses? {
         let shard = try await store.file(.getItemUses(build: corpus.build, shard: corpus.shard(of: id)))
         return shard.items[String(id)]
-    }
-
-    /// A class's talents file, for the talent sheet.
-    func talents(className: String, build: String) async throws(APIError) -> TalentsFile {
-        try await store.file(.getTalents(build: build, className: className))
     }
 }

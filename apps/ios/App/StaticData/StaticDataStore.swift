@@ -103,7 +103,7 @@ actor StaticDataStore {
 
 /// One saved static file, for the Offline data report.
 struct SavedStaticFile: Equatable, Sendable {
-    /// Under the store's directory: `1.60.1.70658/guides/shaman-elemental.json`.
+    /// Under the store's directory: `1.60.1.70658/bis/shaman-elemental.json`.
     let relativePath: String
     let bytes: Int
     let savedAt: Date

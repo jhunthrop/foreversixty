@@ -154,34 +154,13 @@ struct RingedCapsule: View {
     }
 }
 
-/// A guide by its class and spec slugs (`/app/guides/{class}/{spec}`).
-struct SearchGuideLink: Equatable {
-    let className: String
-    let spec: String
-}
-
-/// The `For {name}` card's character: the BiS link, the guide link when the spec is known.
+/// The `For {name}` card's character: its BiS and Rankings links.
 struct SearchForCharacter: Equatable {
     let name: String
-    let guideTitle: String?
-    let guideURL: URL?
-    /// The guide's class and spec slugs, for the in-app guide (lane F15).
-    let guideLink: SearchGuideLink?
 
-    init?(_ context: SearchContext, specs: SpecCatalog) {
+    init?(_ context: SearchContext) {
         guard let character = context.character else { return nil }
         name = character.name
-        let spec = character.className.flatMap { slug in character.spec.flatMap { specs.spec(classSlug: slug, named: $0) } }
-        if let spec, let specName = character.spec {
-            guideTitle = Copy.searchForCharacterGuide(spec: specName, className: SearchWords.className(spec.classSlug))
-            let slug = SearchLinks.guideSpec(specKey: spec.spec, className: spec.classSlug)
-            guideURL = SearchLinks.guide(className: spec.classSlug, spec: slug)
-            guideLink = SearchGuideLink(className: spec.classSlug, spec: slug)
-        } else {
-            guideTitle = nil
-            guideURL = nil
-            guideLink = nil
-        }
     }
 }
 
@@ -189,8 +168,6 @@ struct SearchForCharacter: Equatable {
 struct SearchActions {
     var openItem: (SearchItem) -> Void = { _ in }
     var openCharacter: (CharacterSearchRow) -> Void = { _ in }
-    var openGuide: (SearchGuideHit) -> Void = { _ in }
-    var openTalent: (SearchTalent) -> Void = { _ in }
     var openRecent: (RecentSearch) -> Void = { _ in }
     var showAll: (SearchGroupKind) -> Void = { _ in }
     var clearRecent: () -> Void = {}
@@ -198,8 +175,6 @@ struct SearchActions {
     var retryCharacters: () -> Void = {}
     var openMyBis: () -> Void = {}
     var openURL: (URL) -> Void = { _ in }
-    /// Lane F15: a guide by its class and spec slugs, F9 in the app when `guides` is on.
-    var openGuideLink: (String, String) -> Void = { _, _ in }
     /// Lane F15: the `Rankings` link, F11 in the app when its switch is on.
     var openRankings: () -> Void = {}
 }
@@ -221,11 +196,6 @@ struct SearchContentView: View {
     var watching: [CharacterSearchRow] = []
     /// Lane F15: characters and Rankings open in the app (a chevron, not the external glyph).
     var nativeRankings = false
-    /// Lane F15: guides open in the app (F9) rather than the website.
-    var nativeGuides = false
-
-    private var guideTrailing: SearchRowTrailing { nativeGuides ? .chevron : SearchDestination.guide.trailing }
-
     private var characterTrailing: SearchRowTrailing { nativeRankings ? .chevron : SearchDestination.character.trailing }
 
     var body: some View {
@@ -245,9 +215,6 @@ struct SearchContentView: View {
             SearchSection(title: Copy.searchGroupForCharacter(name: forCharacter.name)) {
                 SearchCard {
                     SearchRows.link(Copy.searchForCharacterBis(name: forCharacter.name), systemImage: "shield", trailing: SearchDestination.bis.trailing, action: actions.openMyBis)
-                    if let title = forCharacter.guideTitle, let link = forCharacter.guideLink {
-                        SearchRows.link(title, systemImage: "book.closed", trailing: guideTrailing) { actions.openGuideLink(link.className, link.spec) }
-                    }
                     SearchRows.link(Copy.searchForCharacterRankings, systemImage: "trophy", trailing: characterTrailing, action: actions.openRankings)
                 }
             }
@@ -278,8 +245,6 @@ struct SearchContentView: View {
     @ViewBuilder
     private var resultsBody: some View {
         indexStatus
-        group(.guides, results.guides) { hit in SearchRows.guide(hit, build: build, trailing: guideTrailing) { actions.openGuide(hit) } }
-        group(.talents, results.talents) { talent in SearchRows.talent(talent, build: build) { actions.openTalent(talent) } }
         group(.items, results.items) { item in SearchRows.item(item, build: build) { actions.openItem(item) } }
         group(.characters, results.characters) { row in
             SearchRows.character(row, isYours: viewer.ownKeys.contains(row.key), trailing: characterTrailing) { actions.openCharacter(row) }
