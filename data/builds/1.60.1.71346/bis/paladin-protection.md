@@ -1,142 +1,14 @@
-# Leveling BiS: Protection
+# Raid BiS: Protection
 
-Prototype output of `sim/cmd/leveling-bis` (lane `bis-proto`). See the lane report for method, run times and gaps.
+Prototype output of `sim/cmd/raid-bis` (lane `bis-proto`). See the lane report for method, run times and gaps.
 
 Forever unifies melee, ranged and spell hit into one stat. An item's crit rating reaches every table too, one point higher on melee, ranged and spell crit at once, while Agility raises melee and ranged crit only and Intellect spell crit only (wowsims-forever's `proto/common.proto` StatHit/StatCrit, `data/pipeline/simdb/statmap.py`, `research/01-official-facts.md`). So a caster item carrying only Hit/Crit with no Intellect or Spell Power still raises that caster's own spell hit and crit chance, and is a correct pick, not a scoring bug.
 
 ## Alliance
 
-### Band 20 (dwarf, 00000000000000000-15301100000000000-00000000000000000)
-
-Set DPS (verified): 24.1. Weights run: 5.0s. Verify run: 5.9s. 310 eligible items had no known source.
-
-Race sweep: human 46.6 ± 0.1, dwarf 46.3 ± 0.1 (threat_per_second); human beats the guide race dwarf by 0.3 (0.68%) ± 0.1, beyond error.
-
-Stat weights (normalized to stamina = 1.0, error under 25% of the weight to publish - see report.go's isWeightSignificant; a rating-family stat's weight is per RATING point, matching the item tooltip, not per 1% hit/crit/dodge/parry/block/defense): stamina=1.000 ± 0.000, armor=0.031 ± 0.000, defense=0.462 ± 0.091 per rating point (1 rating = 1%, 0.462 per %), dodge=0.169 ± 0.019 per rating point (12 rating = 1%, 2.023 per %), parry=0.135 ± 0.014 per rating point (15 rating = 1%, 2.021 per %), block=0.313 ± 0.036 per rating point (5 rating = 1%, 1.565 per %), block_value=0.352 ± 0.005, strength=0.051 ± 0.000, agility=0.222 ± 0.012, attack_power=0.017 ± 0.000, hit=not significant (0.040 ± 0.011) per rating point (10 rating = 1%, 0.401 per %), crit=0.036 ± 0.002 per rating point (14 rating = 1%, 0.508 per %), expertise=1.497 ± 0.138
-
-| Slot | Item | Source | Score (stamina points) | Verified | Alternatives |
-|---|---|---|---|---|---|
-| head | Protector's Silvered Chain Helm (250530) | Blacksmithing [crafted] | 17.3 stamina points (522.91 DPS) | yes | Guard's Silvered Chain Helm (250529, -30.70 DPS) [crafted]; Veteran's Silvered Chain Helm (250528, -82.36 DPS) [crafted]; Brawler's Leather Hood (252504, -95.44 DPS) [crafted] |
-| neck | Tarnished Locket (279870) | Remember That I Love You [quest] | 5.8 stamina points (176.87 DPS) | yes | Erudite's Amulet (277204, -31.60 DPS, sim-verified) [quest]; Sentinel's Medallion (20444, -76.08 DPS) [rep]; Scholarly Pendant (277203, -86.11 DPS) [quest] |
-| shoulder | Durable Chain Shoulders (6189) | WANTED: Chok'sul [quest] | 10.2 stamina points (308.06 DPS) | yes | Rough Bronze Shoulders (3480, -25.34 DPS, sim-verified) [crafted]; Silvered Bronze Shoulders (3481, -84.24 DPS) [crafted]; Forest Leather Mantle (4709, -127.06 DPS) [world_drop] |
-| back | Sporid Cape (6629) | Wailing Caverns: Verdan the Everliving [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Sentry Cloak (2059, -2.46 DPS) [world_drop]; Firebane Cloak (12979, -31.19 DPS) [world_drop]; Cape of the Brotherhood (5193, -56.25 DPS) [dungeon] |
-| chest | Guard's Chain Shirt (250489) | Blacksmithing [crafted] | 15.2 stamina points (460.32 DPS) | yes | Protector's Chain Shirt (250490, -34.15 DPS) [crafted]; Blackened Defias Armor (10399, -48.05 DPS) [dungeon]; Rough Bronze Cuirass (2866, -52.39 DPS) [crafted] |
-| wrist | Rift Bracers (5943) | Shadowfang Keep: Arugal's Voidwalker [dungeon] | 6.5 stamina points (196.00 DPS) | yes | Rough Bronze Bracers (2867, -2.81 DPS) [crafted]; Bear Bracers (4795, -10.06 DPS) [vendor]; Hulking Bands (14743, -34.00 DPS) [world_drop] |
-| hands | Protector's Gloves (250510) | Blacksmithing [crafted] | sim-verified (+9.5 DPS vs the runner-up, not corroborated against the finished set) | yes | Guard's Gloves (250509, -9.54 DPS, sim-verified) [crafted]; Veteran's Gloves (250508, -14.05 DPS) [crafted]; Crusader's Gloves (250512, -37.29 DPS) [crafted] |
-| waist | Deviate Scale Belt (6468) | Leatherworking [crafted] | 8.8 stamina points (267.53 DPS) | yes | Guard's Chain Belt (250514, -6.53 DPS) [crafted]; Protector's Chain Belt (250515, -26.70 DPS) [crafted]; Veteran's Chain Belt (250513, -28.32 DPS) [crafted] |
-| legs | Guard's Chain Leggings (250494) | Blacksmithing [crafted] | 17.9 stamina points (542.83 DPS) | yes | Protector's Chain Leggings (250495, -35.69 DPS) [crafted]; Veteran's Chain Leggings (250493, -118.58 DPS) [crafted]; Crusader's Chain Leggings (250497, -161.44 DPS) [crafted] |
-| feet | Nat Pagle's Extreme Anglin' Boots (19969) | Rare Fish - Brownell's Blue Striped Racer [quest] | 13.1 stamina points (396.76 DPS) | yes | Guard's Boots (250504, -44.06 DPS, sim-verified) [crafted]; Savage Trodders (6459, -59.39 DPS) [dungeon]; Silver-linked Footguards (12982, -59.43 DPS) [world_drop] |
-| finger1 | Blood Ring (4998) | World drop [world_drop] | 5.0 stamina points (151.26 DPS) | yes | Slain Baron's Signet (279867, -46.53 DPS) [quest]; Protector's Band (20439, -57.71 DPS) [rep]; Ring of the Moon (12052, -58.96 DPS) [world_drop] |
-| finger2 | Sustaining Ring (6743) | Knowledge in the Deeps [quest] | 4.0 stamina points (121.01 DPS) | yes | Slain Baron's Signet (279867, -16.27 DPS) [quest]; Protector's Band (20439, -27.46 DPS) [rep]; Ring of the Moon (12052, -28.70 DPS) [world_drop] |
-| trinket1 | Rune of Duty (21568) | Silverwing Sentinels [rep] | sim-decided (no score - a real sim tournament chose this pick) | yes | Rune of Perfection (21566, +0.00 DPS) [rep] |
-| trinket2 | - | - |  |  |  |
-| main_hand | Diamond Hammer (2194) | World drop [world_drop] | 8.0 stamina points (240.75 DPS) | yes | Night Watch Shortsword (935, -24.10 DPS) [world_drop]; Buzz Saw (1937, -25.28 DPS, sim-verified) [dungeon]; Butcher's Slicer (6633, -40.38 DPS) [dungeon] |
-| off_hand | Redbeard Crest (12997) | World drop [world_drop] | 20.3 stamina points (612.82 DPS) | yes | Thornwoven Shield (276889, -25.44 DPS, sim-verified) [quest]; Kresh's Back (13245, -47.97 DPS) [dungeon]; Guardian Buckler (4820, -58.03 DPS) [vendor] |
-| ranged | - | - |  |  |  |
-
-**New at 20:** head: Protector's Silvered Chain Helm; neck: Tarnished Locket; shoulder: Durable Chain Shoulders; back: Sporid Cape; chest: Guard's Chain Shirt; wrist: Rift Bracers; hands: Protector's Gloves; waist: Deviate Scale Belt; legs: Guard's Chain Leggings; feet: Nat Pagle's Extreme Anglin' Boots; finger1: Blood Ring; finger2: Sustaining Ring; trinket1: Rune of Duty; main_hand: Diamond Hammer; off_hand: Redbeard Crest
-
-No-known-source sample (15 of 310, see the JSON for more): 1189 Overseer's Ring; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2952 Fine Light Hide Jerkin; 3579 Ornate Copper Shoulders; 4642 Star of Xil'yeh; 4797 Fiery Cloak; 4798 Heavy Runed Cloak; 4799 Antiquated Cloak; 4800 Mighty Chain Pants; 4816 Legionnaire's Leggings; 4964 Goblin Smasher; 5255 Quilboar Tomahawk; 5821 Darkstalker Boots
-
-### Band 30 (dwarf, 00000000000000000-15302102510001000-00000000000000000)
-
-Set DPS (verified): 48.4. Weights run: 5.1s. Verify run: 9.8s. 536 eligible items had no known source.
-
-Race sweep: human 111.5 ± 0.2, dwarf 111.1 ± 0.2 (threat_per_second); human beats the guide race dwarf by 0.4 (0.34%) ± 0.3, beyond error.
-
-Stat weights (normalized to stamina = 1.0, error under 25% of the weight to publish - see report.go's isWeightSignificant; a rating-family stat's weight is per RATING point, matching the item tooltip, not per 1% hit/crit/dodge/parry/block/defense): stamina=1.000 ± 0.008, armor=0.036 ± 0.000, defense=not significant (0.336 ± 0.094) per rating point (1 rating = 1%, 0.336 per %), dodge=0.188 ± 0.024 per rating point (12 rating = 1%, 2.262 per %), parry=0.158 ± 0.019 per rating point (15 rating = 1%, 2.368 per %), block=0.275 ± 0.047 per rating point (5 rating = 1%, 1.376 per %), block_value=0.932 ± 0.011, strength=0.062 ± 0.000, agility=0.219 ± 0.015, attack_power=0.013 ± 0.000, hit=not significant (0.055 ± 0.015) per rating point (10 rating = 1%, 0.551 per %), crit=0.038 ± 0.002 per rating point (14 rating = 1%, 0.531 per %), expertise=1.562 ± 0.195
-
-| Slot | Item | Source | Score (stamina points) | Verified | Alternatives |
-|---|---|---|---|---|---|
-| head | Frostreaver Crown (13127) | World drop [world_drop] | 21.7 stamina points (749.19 DPS) | yes | Guard's Chain Helm (250499, -61.92 DPS) [crafted]; Protector's Chain Helm (250500, -71.61 DPS) [crafted]; Brawler's Leather Helm (252512, -122.04 DPS) [crafted] |
-| neck | River Pride Choker (13087) | World drop [world_drop] | 9.2 stamina points (319.09 DPS) | yes | Master Sergeant's Insignia (18442, -8.57 DPS) [vendor]; Seal of the Expedition (271920, -43.07 DPS) [rep]; Sentinel's Medallion (19541, -86.05 DPS) [rep] |
-| shoulder | Sparkleshell Mantle (13131) | World drop [world_drop] | 16.6 stamina points (572.63 DPS) | yes | Cloudy Skyforged Pauldrons (277041, -37.97 DPS, sim-verified) [crafted]; Azure Skyforged Pauldrons (277049, -82.04 DPS) [crafted]; Watchman Pauldrons (7727, -88.62 DPS) [dungeon] |
-| back | Sergeant's Cape (18440) | PvP rank 3 · Sergeant · Alliance [vendor] | sim-decided (no score - a real sim tournament chose this pick) | yes | Tigerstrike Mantle (13108, -37.38 DPS, sim-verified) [world_drop]; Mourning Shawl (6751, -39.41 DPS) [quest]; Enduring Cape (14763, -54.49 DPS) [world_drop] |
-| chest | Protector's Silvered Chain Shirt (250520) | Blacksmithing [crafted] | sim-verified (+15.2 DPS vs the runner-up, not corroborated against the finished set) | yes | Guard's Silvered Chain Shirt (250519, -15.24 DPS, sim-verified) [crafted]; Glimmering Mail Breastplate (4071, -48.75 DPS) [world_drop]; Martyr's Chain (3416, -92.64 DPS) [dungeon] |
-| wrist | Mail Combat Armguards (6403) | World drop [world_drop] | 9.7 stamina points (333.69 DPS) | yes | Beastial Manacles (6722, -17.89 DPS) [quest]; Enduring Bracers (14759, -26.85 DPS) [world_drop]; Barbaric Bracers (18948, -30.23 DPS) [crafted] |
-| hands | Enduring Gauntlets (14764) | World drop [world_drop] | 10.8 stamina points (373.23 DPS) | yes | Green Iron Gauntlets (3485, -3.51 DPS) [crafted]; Guard's Gloves (250509, -14.29 DPS) [crafted]; Slayer's Gloves (14754, -16.67 DPS) [world_drop] |
-| waist | Warder's Belt (250558) | Blacksmithing [crafted] | sim-verified (+15.2 DPS vs the runner-up, not corroborated against the finished set) | yes | Sentinel's Belt (250557, -15.24 DPS, sim-verified) [crafted]; Officer's Belt (250556, -117.79 DPS) [crafted]; Warden's Leather Belt (252460, -141.93 DPS) [crafted] |
-| legs | Protector's Silvered Chain Leggings (250525) | Blacksmithing [crafted] | sim-verified (+17.0 DPS vs the runner-up, not corroborated against the finished set) | yes | Guard's Silvered Chain Leggings (250524, -16.97 DPS, sim-verified) [crafted]; Guard's Chain Leggings (250494, -88.26 DPS) [crafted]; Veteran's Silvered Chain Leggings (250523, -119.66 DPS) [crafted] |
-| feet | Scarlet Boots (10332) | Scarlet Monastery [dungeon] | 18.8 stamina points (649.20 DPS) | yes | Ravasaur Scale Boots (13124, -65.90 DPS) [world_drop]; Caverndeep Trudgers (9510, -106.84 DPS) [dungeon]; Gnomebot Operating Boots (9450, -142.02 DPS) [dungeon] |
-| finger1 | Theramore Signet (271911) | Theramore Expeditionary Force [rep] | 8.1 stamina points (280.11 DPS) | yes | Plains Ring (2039, -4.09 DPS) [dungeon]; Defias Renegade Ring (1076, -42.84 DPS) [dungeon]; Boar Signet (274078, -60.13 DPS) [quest] |
-| finger2 | Militant's Band (271916) (or Plains Ring (2039)) | Theramore Expeditionary Force [rep] | 8.0 stamina points (276.02 DPS) | yes | Plains Ring (2039, +0.00 DPS) [dungeon]; Defias Renegade Ring (1076, -38.74 DPS) [dungeon]; Boar Signet (274078, -56.04 DPS) [quest] |
-| trinket1 | Rune of Duty (21568) | Silverwing Sentinels [rep] | sim-verified (+69.7 DPS vs the runner-up, not corroborated against the finished set) | yes | Rune of Perfection (21566, +0.00 DPS) [rep] |
-| trinket2 | Talisman of Arathor (21119) | The League of Arathor [rep] | sim-decided (no score - a real sim tournament chose this pick) | yes | - |
-| main_hand | Looming Gavel (13048) | World drop [world_drop] | 10.3 stamina points (355.74 DPS) | yes | The Butcher (8226, -54.82 DPS) [dungeon]; Headsplitter (7786, -56.37 DPS) [dungeon]; Crested Scepter (3414, -71.58 DPS) [dungeon] |
-| off_hand | Heart of Agamaggan (6694) | Razorfen Kraul: Charlga Razorflank [dungeon] | sim-verified (+15.6 DPS vs the runner-up, not corroborated against the finished set) | yes | Bonepile Gaze (273055, -15.60 DPS, sim-verified) [world]; Resplendent Guardian (7787, -46.91 DPS) [dungeon]; Arctic Buckler (7002, -106.46 DPS) [quest] |
-| ranged | - | - |  |  |  |
-
-**New at 30:** head: Frostreaver Crown; neck: River Pride Choker; shoulder: Sparkleshell Mantle; back: Sergeant's Cape; chest: Protector's Silvered Chain Shirt; wrist: Mail Combat Armguards; hands: Enduring Gauntlets; waist: Warder's Belt; legs: Protector's Silvered Chain Leggings; feet: Scarlet Boots; finger1: Theramore Signet; finger2: Militant's Band; trinket2: Talisman of Arathor; main_hand: Looming Gavel; off_hand: Heart of Agamaggan
-
-No-known-source sample (15 of 536, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3579 Ornate Copper Shoulders; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4797 Fiery Cloak; 4798 Heavy Runed Cloak; 4799 Antiquated Cloak
-
-### Band 40 (dwarf, 00000000000000000-15302102513501011-00000000000000000)
-
-Set DPS (verified): 105.5. Weights run: 4.6s. Verify run: 11.5s. 773 eligible items had no known source.
-
-Race sweep: human 256.9 ± 0.5, dwarf 256.4 ± 0.5 (threat_per_second); human beats the guide race dwarf by 0.5 (0.19%) ± 0.7, inside error.
-
-Stat weights (normalized to stamina = 1.0, error under 25% of the weight to publish - see report.go's isWeightSignificant; a rating-family stat's weight is per RATING point, matching the item tooltip, not per 1% hit/crit/dodge/parry/block/defense): stamina=1.000 ± 0.024, armor=0.033 ± 0.001, defense=not significant (0.423 ± 0.122) per rating point (1 rating = 1%, 0.423 per %), dodge=0.299 ± 0.030 per rating point (12 rating = 1%, 3.592 per %), parry=0.242 ± 0.023 per rating point (15 rating = 1%, 3.630 per %), block=0.323 ± 0.056 per rating point (5 rating = 1%, 1.615 per %), block_value=0.683 ± 0.021, strength=0.067 ± 0.001, agility=0.277 ± 0.019, attack_power=0.020 ± 0.000, hit=not significant (0.059 ± 0.023) per rating point (10 rating = 1%, 0.594 per %), crit=0.041 ± 0.002 per rating point (14 rating = 1%, 0.574 per %), expertise=2.243 ± 0.272
-
-| Slot | Item | Source | Score (stamina points) | Verified | Alternatives |
-|---|---|---|---|---|---|
-| head | Horned Viking Helmet (9394) | Uldaman: Eric \"The Swift\" [dungeon] | 27.7 stamina points (1121.15 DPS) | yes | Symbolic Crown (14831, -62.46 DPS) [world_drop]; War Handler's Gaze (275002, -165.38 DPS) [dungeon]; Serpentbane Crown (274609, -191.21 DPS) [dungeon] |
-| neck | Shriveled Heart (9243) | Zul'Farrak: Chief Ukorz Sandscalp [dungeon] | 12.7 stamina points (512.26 DPS) | yes | Gazlowe's Charm (13088, -56.41 DPS) [dungeon]; Seal of the Expedition (271919, -67.30 DPS) [rep]; Sentinel's Medallion (19540, -105.68 DPS) [rep] |
-| shoulder | Resistance Breaker Spaulder (274996) | Krol'dok Stronghold: Slavecrusher Grox [dungeon] | 24.4 stamina points (987.09 DPS) | yes | Tyrant's Epaulets (14841, -30.72 DPS) [world_drop]; Skeletal Shoulders (13132, -99.85 DPS) [world_drop]; Herod's Shoulder (7718, -110.29 DPS) [dungeon] |
-| back | Wing of the Whelpling (13121) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | Heraldic Cloak (8120, -37.80 DPS) [dungeon]; Silky Spider Cape (10776, -42.23 DPS) [dungeon]; Well Oiled Cloak (12254, -43.55 DPS) [vendor] |
-| chest | Icemail Jerkin (1981) | World drop [world_drop] | 31.9 stamina points (1290.33 DPS) | yes | Carapace of Tuten'kash (10775, -71.49 DPS) [dungeon]; Scarlet Chestpiece (10328, -168.15 DPS) [dungeon]; Steel Breastplate (7963, -367.63 DPS) [crafted] |
-| wrist | Crushridge Bindings (13199) | World drop [world_drop] | 15.0 stamina points (608.56 DPS) | yes | Skullplate Bracers (9432, -14.54 DPS) [dungeon]; Chromite Bracers (8137, -18.40 DPS) [dungeon]; Scarlet Wristguards (10333, -25.55 DPS) [dungeon] |
-| hands | Plated Fist of Hakoo (13071) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | Crawler's Clackers (276200, -124.92 DPS) [vendor]; Sentinel's Gauntlet (250567, -182.20 DPS) [crafted]; Warder's Gauntlet (250568, -206.69 DPS) [crafted] |
-| waist | Chain of Binding (274997) | Krol'dok Stronghold: Slavecrusher Grox [dungeon] | 20.0 stamina points (808.52 DPS) | yes | Sentinel's Belt (250557, -71.92 DPS, sim-verified) [crafted]; Warder's Belt (250558, -108.93 DPS) [crafted]; Chromite Girdle (8140, -134.59 DPS) [dungeon] |
-| legs | Risen Sentry's Links (287002) | The Drowned City: Risen Sentry [dungeon] | 26.2 stamina points (1060.21 DPS) | yes | Shadecaster's Leggings (274999, -135.08 DPS) [dungeon]; Legguards of the Vault (9396, -153.51 DPS) [dungeon]; Guard's Silvered Chain Leggings (250524, -205.67 DPS) [crafted] |
-| feet | Boots of Avoidance (14549) | World drop [world_drop] | 28.6 stamina points (1157.11 DPS) | yes | Sentinel's Boots (250547, -20.05 DPS) [crafted]; Warder's Boots (250548, -39.10 DPS) [crafted]; Officer's Boots (250546, -241.11 DPS) [crafted] |
-| finger1 | Zarmok's Plated Signet (275000) | Krol'dok Stronghold: Twilight Commander Zarmok [dungeon] | 16.8 stamina points (680.16 DPS) | yes | Talvash's Gold Ring (9538, -224.27 DPS) [quest]; Theramore Signet (271910, -225.32 DPS) [rep]; Militant's Band (271915, -235.19 DPS) [rep] |
-| finger2 | Underworld Band (1980) | World drop [world_drop] | 12.0 stamina points (485.41 DPS) | yes | Talvash's Gold Ring (9538, -29.53 DPS) [quest]; Theramore Signet (271910, -30.58 DPS) [rep]; Militant's Band (271915, -40.45 DPS) [rep] |
-| trinket1 | Enriched Seal (271905) | Theramore Expeditionary Force [rep] | sim-decided (no score - a real sim tournament chose this pick) | yes | Arena Master (18706, +0.00 DPS) [world]; Talisman of Arathor (21118, +0.00 DPS) [rep]; Volunteer's Lucky Seal (271904, +0.00 DPS) [rep] |
-| trinket2 | Rune of Duty (21567) | Silverwing Sentinels [rep] | sim-decided (no score - a real sim tournament chose this pick) | yes | Talisman of Arathor (21118, +0.00 DPS) [rep]; Rune of Perfection (21565, +0.00 DPS) [rep]; Arena Master (18706, -40.45 DPS) [world] |
-| main_hand | Slavecrusher Scepter (274995) | Krol'dok Stronghold: Slavecrusher Grox [dungeon] | 17.9 stamina points (723.80 DPS) | yes | Sword of Serenity (6829, -14.11 DPS) [quest]; Steelclaw Reaver (7761, -68.91 DPS) [dungeon]; Dreadfrost Saber (274603, -83.37 DPS) [dungeon] |
-| off_hand | Aegis of the Scarlet Commander (7726) | Scarlet Monastery: Scarlet Commander Mograine [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Thrash's Trash (276204, -97.93 DPS) [vendor]; Olaf's All Purpose Shield (9404, -244.13 DPS) [dungeon]; The Green Tower (1204, -359.01 DPS) [world_drop] |
-| ranged | - | - |  |  |  |
-
-**New at 40:** head: Horned Viking Helmet; neck: Shriveled Heart; shoulder: Resistance Breaker Spaulder; back: Wing of the Whelpling; chest: Icemail Jerkin; wrist: Crushridge Bindings; hands: Plated Fist of Hakoo; waist: Chain of Binding; legs: Risen Sentry's Links; feet: Boots of Avoidance; finger1: Zarmok's Plated Signet; finger2: Underworld Band; trinket1: Enriched Seal; trinket2: Rune of Duty; main_hand: Slavecrusher Scepter; off_hand: Aegis of the Scarlet Commander
-
-No-known-source sample (15 of 773, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3579 Ornate Copper Shoulders; 4081 Blackforge Leggings; 4116 Olmann Sewar; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4797 Fiery Cloak
-
-### Band 50 (dwarf, 05003000000000000-15302102513501031-00000000000000000)
-
-Set DPS (verified): 141.2. Weights run: 4.7s. Verify run: 14.7s. 996 eligible items had no known source.
-
-Race sweep: human 357.9 ± 0.7, dwarf 355.5 ± 0.7 (threat_per_second); human beats the guide race dwarf by 2.3 (0.66%) ± 1.0, beyond error.
-
-Stat weights (normalized to stamina = 1.0, error under 25% of the weight to publish - see report.go's isWeightSignificant; a rating-family stat's weight is per RATING point, matching the item tooltip, not per 1% hit/crit/dodge/parry/block/defense): stamina=1.000 ± 0.053, armor=0.033 ± 0.004, defense=not significant (0.472 ± 0.200) per rating point (1 rating = 1%, 0.472 per %), dodge=0.382 ± 0.047 per rating point (12 rating = 1%, 4.586 per %), parry=0.307 ± 0.036 per rating point (15 rating = 1%, 4.607 per %), block=not significant (0.329 ± 0.090) per rating point (5 rating = 1%, 1.646 per %), block_value=0.453 ± 0.065, strength=0.081 ± 0.003, agility=0.329 ± 0.029, attack_power=0.028 ± 0.000, hit=not significant (0.093 ± 0.036) per rating point (10 rating = 1%, 0.925 per %), crit=0.050 ± 0.004 per rating point (14 rating = 1%, 0.705 per %), expertise=3.367 ± 0.439
-
-| Slot | Item | Source | Score (stamina points) | Verified | Alternatives |
-|---|---|---|---|---|---|
-| head | Avenguard Helm (10749) | The God Hakkar [quest] | 43.2 stamina points (1810.23 DPS) | yes | Knight-Lieutenant's Plate Helm (220804, -419.59 DPS) [vendor]; Mugthol's Helm (13073, -455.13 DPS, sim-verified) [world_drop]; Knight-Lieutenant's Lamellar Helm (220819, -484.51 DPS) [vendor] |
-| neck | Lifeblood Amulet (9641) (or Master Sergeant's Insignia (18444)) | Zul'Farrak: Antu'sul [dungeon] | 14.0 stamina points (586.85 DPS) | yes | Master Sergeant's Insignia (18444, +0.00 DPS) [vendor]; Chain of the Corruptor (275004, -28.64 DPS) [dungeon]; Seal of the Expedition (271918, -41.92 DPS) [rep] |
-| shoulder | Stockade Pauldrons (14552) | World drop [world_drop] | 40.3 stamina points (1689.66 DPS) | yes | Warder's Pauldrons (250578, -427.69 DPS) [crafted]; Sentinel's Pauldrons (250577, -445.39 DPS, sim-verified) [crafted]; Wyrmslayer Spaulders (13066, -477.48 DPS) [world_drop] |
-| back | Graverot Cape (11677) | Blackrock Depths: Anub'shiah [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Nightfall Drape (12465, -43.30 DPS) [dungeon]; Sergeant's Cape (18441, -46.07 DPS) [vendor]; Emberscale Cape (11311, -48.84 DPS) [dungeon] |
-| chest | Warrior's Embrace (10845) | Avatar of Hakkar [world] | sim-verified (+266.5 DPS vs the runner-up, not corroborated against the finished set) | yes | Hydralick Armor (13067, -123.29 DPS) [world_drop]; Warbear Harness (15064, -264.82 DPS) [crafted]; Carapace of Anub'shiah (11678, -266.50 DPS, sim-verified) [dungeon] |
-| wrist | Sentinel's Wristguards (250582) | Blacksmithing [crafted] | 22.9 stamina points (959.70 DPS) | yes | Warder's Wristguards (250583, -20.48 DPS) [crafted]; Sergeant Major's Plate Wristguards (18447, -32.63 DPS) [vendor]; Rubicund Armguards (11679, -64.52 DPS) [dungeon] |
-| hands | Sentinel's Gloves (250552) | Blacksmithing [crafted] | sim-decided (no score - a real sim tournament chose this pick) | yes | Warder's Gloves (250553, -30.72 DPS) [crafted]; Sergeant Major's Plate Gauntlets (220806, -277.24 DPS) [vendor]; Officer's Gloves (250551, -279.29 DPS) [crafted] |
-| waist | Sentinel's Waistguard (250572) | Blacksmithing [crafted] | 30.5 stamina points (1277.67 DPS) | yes | Warder's Waistguard (250573, -44.37 DPS) [crafted]; Officer's Waistguard (250571, -98.50 DPS) [crafted]; Girdle of Extracted Answers (276742, -174.70 DPS) [dungeon] |
-| legs | Knight's Plate Leggings (220797) | PvP rank 6 · Knight · Alliance [vendor] | 36.1 stamina points (1511.34 DPS) | yes | Elemental Rockridge Leggings (17711, -85.85 DPS) [dungeon]; Silvershell Leggings (10633, -163.76 DPS) [dungeon]; Knight's Lamellar Legplates (220816, -164.12 DPS) [vendor] |
-| feet | Sergeant Major's Plate Greaves (220799) | PvP rank 5 · Sergeant Major · Alliance [vendor] | 32.1 stamina points (1347.26 DPS) | yes | Sentinel's Sabatons (250562, -62.74 DPS) [crafted]; Boots of Avoidance (14549, -79.00 DPS) [world_drop]; Warder's Sabatons (250563, -103.70 DPS) [crafted] |
-| finger1 | Ring of Saviors (1447) | World drop [world_drop] | 15.0 stamina points (628.77 DPS) | yes | Theramore Signet (271909, -24.43 DPS) [rep]; Militant's Band (271914, -41.92 DPS) [rep]; Wrex's Pinky Ring (276734, -99.72 DPS) [dungeon] |
-| finger2 | Zarmok's Plated Signet (275000) | Krol'dok Stronghold: Twilight Commander Zarmok [dungeon] | 14.4 stamina points (605.34 DPS) | yes | Theramore Signet (271909, -1.01 DPS) [rep]; Militant's Band (271914, -18.49 DPS) [rep]; Wrex's Pinky Ring (276734, -76.29 DPS) [dungeon] |
-| trinket1 | Volunteer's Lucky Seal (271906) | Theramore Expeditionary Force [rep] | sim-verified (+373.9 DPS vs the runner-up, not corroborated against the finished set) | yes | Enriched Seal (271903, +0.00 DPS) [rep]; Guardian Talisman (1490, -41.92 DPS) [quest]; Rune of Perfection (21565, -83.84 DPS) [rep] |
-| trinket2 | Talisman of Arathor (21117) | The League of Arathor [rep] | sim-decided (no score - a real sim tournament chose this pick) | yes | Guardian Talisman (1490, -41.92 DPS) [quest]; Rune of Perfection (21565, -83.84 DPS) [rep]; Rune of Duty (21567, -83.84 DPS) [rep] |
-| main_hand | Axe of Rin'ji (13014) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | Viking Warhammer (1721, -38.33 DPS) [world_drop]; Grizzle's Skinner (11702, -144.69 DPS) [dungeon]; Might of Hakkar (10838, -240.21 DPS, sim-verified) [world] |
-| off_hand | Wall of the Dead (1979) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | Aegis of Stormwind (1203, -242.73 DPS, sim-verified) [world_drop]; Stoneshell Guard (11631, -450.64 DPS) [dungeon]; Troll Protector (2040, -470.37 DPS) [dungeon] |
-| ranged | - | - |  |  |  |
-
-**New at 50:** head: Avenguard Helm; neck: Lifeblood Amulet; shoulder: Stockade Pauldrons; back: Graverot Cape; chest: Warrior's Embrace; wrist: Sentinel's Wristguards; hands: Sentinel's Gloves; waist: Sentinel's Waistguard; legs: Knight's Plate Leggings; feet: Sergeant Major's Plate Greaves; finger1: Ring of Saviors; finger2: Zarmok's Plated Signet; trinket1: Volunteer's Lucky Seal; trinket2: Talisman of Arathor; main_hand: Axe of Rin'ji; off_hand: Wall of the Dead
-
-No-known-source sample (15 of 996, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3579 Ornate Copper Shoulders; 4081 Blackforge Leggings; 4116 Olmann Sewar; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4797 Fiery Cloak
-
 ### Band 60 (dwarf, 05005000000000000-15302102513501031-50030000000000000)
 
-Set DPS (verified): 182.8. Weights run: 13.0s. Verify run: 100.7s. 2588 eligible items had no known source.
+Set DPS (verified): 182.8. Weights run: 15.7s. Verify run: 117.5s. 2588 eligible items had no known source.
 
 Race sweep: dwarf 473.3 ± 0.7, human 472.9 ± 0.7 (threat_per_second); the guide race dwarf is best.
 
@@ -162,13 +34,11 @@ Stat weights (normalized to stamina = 1.0, error under 25% of the weight to publ
 | off_hand | The Immovable Object (19321) | Stormpike Guard [rep] | sim-decided (no score - a real sim tournament chose this pick) | yes | Grand Marshal's Aegis (234588, +0.00 DPS) [pvp]; Grand Marshal's Barricade (235473, +0.00 DPS) [vendor]; Draconian Deflector (12602, -183.87 DPS) [dungeon] |
 | ranged | - | - |  |  |  |
 
-**New at 60:** head: Helm of Narv; neck: Master Sergeant's Insignia; shoulder: Theramore Spaulders; back: Bloodmoon Cloak; chest: Breastplate of the Chromatic Flight; wrist: Vigorsteel Vambraces; hands: Deathbone Gauntlets; waist: Redeemer's Waistcord; legs: Sentinel's Lamellar Legguards; feet: Deathbone Sabatons; finger1: Myrmidon's Signet; finger2: Band of Flesh; trinket1: Enriched Seal; trinket2: Talisman of Arathor; main_hand: Sageblade; off_hand: The Immovable Object
-
 No-known-source sample (15 of 2588, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3579 Ornate Copper Shoulders; 4081 Blackforge Leggings; 4116 Olmann Sewar; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4797 Fiery Cloak
 
 ### Band 60, raid preset (dwarf, 05005000000000000-15302102513501031-50030000000000000)
 
-Set DPS (verified): 469.8. Weights run: 11.6s. Verify run: 83.6s. 2588 eligible items had no known source.
+Set DPS (verified): 469.8. Weights run: 14.0s. Verify run: 95.1s. 2588 eligible items had no known source.
 
 Race sweep: dwarf 1088.5 ± 1.0, human 1086.4 ± 1.0 (threat_per_second); the guide race dwarf is best.
 
@@ -194,143 +64,13 @@ Stat weights (normalized to stamina = 1.0, error under 25% of the weight to publ
 | off_hand | The Immovable Object (19321) | Stormpike Guard [rep] | sim-decided (no score - a real sim tournament chose this pick) | yes | Grand Marshal's Aegis (234588, +0.00 DPS) [pvp]; Grand Marshal's Barricade (235473, +0.00 DPS) [vendor]; Draconian Deflector (12602, -1226.22 DPS) [dungeon] |
 | ranged | - | - |  |  |  |
 
-**New at 60:** head: Enchanted Thorium Helm; neck: Talisman of Evasion; shoulder: Highlander's Plate Spaulders; back: Bloodmoon Cloak; chest: Breastplate of the Chromatic Flight; wrist: Vigorsteel Vambraces; hands: Stronghold Gauntlets; waist: Deathbone Girdle; legs: Sentinel's Plate Legguards; feet: Ribsteel Footguards; finger1: Ring of Awareness; finger2: Myrmidon's Signet; trinket1: Defender's Grip Stabilizer; trinket2: Stormpike Insignia Rank 6; main_hand: Hurley's Tankard; off_hand: The Immovable Object
-
 No-known-source sample (15 of 2588, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3579 Ornate Copper Shoulders; 4081 Blackforge Leggings; 4116 Olmann Sewar; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4797 Fiery Cloak
 
 ## Horde
 
-### Band 20 (undead, 00000000000000000-15301100000000000-00000000000000000)
-
-Set DPS (verified): 27.0. Weights run: 5.0s. Verify run: 5.5s. 297 eligible items had no known source.
-
-Race sweep: undead 49.9 ± 0.1 (threat_per_second); the guide race undead is best.
-
-Stat weights (normalized to stamina = 1.0, error under 25% of the weight to publish - see report.go's isWeightSignificant; a rating-family stat's weight is per RATING point, matching the item tooltip, not per 1% hit/crit/dodge/parry/block/defense): stamina=1.000 ± 0.000, armor=0.031 ± 0.000, defense=0.462 ± 0.091 per rating point (1 rating = 1%, 0.462 per %), dodge=0.169 ± 0.019 per rating point (12 rating = 1%, 2.023 per %), parry=0.135 ± 0.014 per rating point (15 rating = 1%, 2.021 per %), block=0.313 ± 0.036 per rating point (5 rating = 1%, 1.565 per %), block_value=0.352 ± 0.005, strength=0.051 ± 0.000, agility=0.222 ± 0.012, attack_power=0.017 ± 0.000, hit=not significant (0.040 ± 0.011) per rating point (10 rating = 1%, 0.401 per %), crit=0.036 ± 0.002 per rating point (14 rating = 1%, 0.508 per %), expertise=1.497 ± 0.138
-
-| Slot | Item | Source | Score (stamina points) | Verified | Alternatives |
-|---|---|---|---|---|---|
-| head | Protector's Silvered Chain Helm (250530) | Blacksmithing [crafted] | 17.3 stamina points (522.91 DPS) | yes | Guard's Silvered Chain Helm (250529, -30.70 DPS) [crafted]; Veteran's Silvered Chain Helm (250528, -82.36 DPS) [crafted]; Brawler's Leather Hood (252504, -95.44 DPS) [crafted] |
-| neck | Erudite's Amulet (277204) | Friend of the Library [quest] | 3.4 stamina points (104.18 DPS) | yes | Scout's Medallion (20442, -3.40 DPS) [rep]; Scholarly Pendant (277203, -13.43 DPS) [quest] |
-| shoulder | Rough Bronze Shoulders (3480) | Blacksmithing [crafted] | 8.2 stamina points (247.52 DPS) | yes | Silvered Bronze Shoulders (3481, -17.08 DPS, sim-verified) [crafted]; Criminal's Pauldrons (276720, -65.15 DPS) [quest]; Forest Leather Mantle (4709, -66.51 DPS) [world_drop] |
-| back | Sporid Cape (6629) | Wailing Caverns: Verdan the Everliving [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Sentry Cloak (2059, -2.46 DPS) [world_drop]; Firebane Cloak (12979, -31.19 DPS) [world_drop]; Cape of the Brotherhood (5193, -56.25 DPS) [dungeon] |
-| chest | Guard's Chain Shirt (250489) | Blacksmithing [crafted] | 15.2 stamina points (460.32 DPS) | yes | Protector's Chain Shirt (250490, -34.15 DPS) [crafted]; Blackened Defias Armor (10399, -48.05 DPS) [dungeon]; Rough Bronze Cuirass (2866, -52.39 DPS) [crafted] |
-| wrist | Rift Bracers (5943) | Shadowfang Keep: Arugal's Voidwalker [dungeon] | 6.5 stamina points (196.00 DPS) | yes | Rough Bronze Bracers (2867, -2.81 DPS) [crafted]; Bear Bracers (4795, -10.06 DPS) [vendor]; Hulking Bands (14743, -34.00 DPS) [world_drop] |
-| hands | Protector's Gloves (250510) | Blacksmithing [crafted] | sim-verified (+8.4 DPS vs the runner-up, not corroborated against the finished set) | yes | Guard's Gloves (250509, -8.42 DPS, sim-verified) [crafted]; Veteran's Gloves (250508, -14.05 DPS) [crafted]; Crusader's Gloves (250512, -37.29 DPS) [crafted] |
-| waist | Deviate Scale Belt (6468) | Leatherworking [crafted] | 8.8 stamina points (267.53 DPS) | yes | Guard's Chain Belt (250514, -6.53 DPS) [crafted]; Protector's Chain Belt (250515, -26.70 DPS) [crafted]; Veteran's Chain Belt (250513, -28.32 DPS) [crafted] |
-| legs | Guard's Chain Leggings (250494) | Blacksmithing [crafted] | 17.9 stamina points (542.83 DPS) | yes | Protector's Chain Leggings (250495, -35.69 DPS) [crafted]; Veteran's Chain Leggings (250493, -118.58 DPS) [crafted]; Crusader's Chain Leggings (250497, -161.44 DPS) [crafted] |
-| feet | Nat Pagle's Extreme Anglin' Boots (19969) | Rare Fish - Brownell's Blue Striped Racer [quest] | 13.1 stamina points (396.76 DPS) | yes | Guard's Boots (250504, -48.80 DPS, sim-verified) [crafted]; Savage Trodders (6459, -59.39 DPS) [dungeon]; Silver-linked Footguards (12982, -59.43 DPS) [world_drop] |
-| finger1 | Blood Ring (4998) | World drop [world_drop] | 5.0 stamina points (151.26 DPS) | yes | Slain Baron's Signet (279867, -46.53 DPS) [quest]; Legionnaire's Band (20429, -57.71 DPS) [rep]; Ring of the Moon (12052, -58.96 DPS) [world_drop] |
-| finger2 | Ring of Scorn (3235) | A Husband's Revenge [quest] | 4.0 stamina points (121.01 DPS) | yes | Slain Baron's Signet (279867, -16.27 DPS) [quest]; Legionnaire's Band (20429, -27.46 DPS) [rep]; Ring of the Moon (12052, -28.70 DPS) [world_drop] |
-| trinket1 | Rune of Duty (21568) | Warsong Outriders [rep] | sim-decided (no score - a real sim tournament chose this pick) | yes | Rune of Perfection (21566, +0.00 DPS) [rep] |
-| trinket2 | - | - |  |  |  |
-| main_hand | Diamond Hammer (2194) | World drop [world_drop] | 8.0 stamina points (240.75 DPS) | yes | Night Watch Shortsword (935, -24.10 DPS) [world_drop]; Buzz Saw (1937, -27.49 DPS, sim-verified) [dungeon]; Wingblade (6504, -35.26 DPS) [quest] |
-| off_hand | Redbeard Crest (12997) | World drop [world_drop] | 20.3 stamina points (612.82 DPS) | yes | Thornwoven Shield (276889, -30.70 DPS, sim-verified) [quest]; Kresh's Back (13245, -47.97 DPS) [dungeon]; Guardian Buckler (4820, -58.03 DPS) [vendor] |
-| ranged | - | - |  |  |  |
-
-**New at 20:** head: Protector's Silvered Chain Helm; neck: Erudite's Amulet; shoulder: Rough Bronze Shoulders; back: Sporid Cape; chest: Guard's Chain Shirt; wrist: Rift Bracers; hands: Protector's Gloves; waist: Deviate Scale Belt; legs: Guard's Chain Leggings; feet: Nat Pagle's Extreme Anglin' Boots; finger1: Blood Ring; finger2: Ring of Scorn; trinket1: Rune of Duty; main_hand: Diamond Hammer; off_hand: Redbeard Crest
-
-No-known-source sample (15 of 297, see the JSON for more): 1189 Overseer's Ring; 1832 Lucky Trousers; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2952 Fine Light Hide Jerkin; 3579 Ornate Copper Shoulders; 4642 Star of Xil'yeh; 5255 Quilboar Tomahawk; 5821 Darkstalker Boots; 5822 Hedgeseed Gauntlets; 5968 Rugged Boots; 6189 Durable Chain Shoulders; 6360 Steelscale Crushfish; 6478 Rat Stompers
-
-### Band 30 (undead, 00000000000000000-15302102510001000-00000000000000000)
-
-Set DPS (verified): 52.5. Weights run: 5.1s. Verify run: 10.0s. 523 eligible items had no known source.
-
-Race sweep: undead 115.7 ± 0.2 (threat_per_second); the guide race undead is best.
-
-Stat weights (normalized to stamina = 1.0, error under 25% of the weight to publish - see report.go's isWeightSignificant; a rating-family stat's weight is per RATING point, matching the item tooltip, not per 1% hit/crit/dodge/parry/block/defense): stamina=1.000 ± 0.063, armor=0.023 ± 0.005, defense=not significant (0.251 ± 0.122) per rating point (1 rating = 1%, 0.251 per %), dodge=0.115 ± 0.025 per rating point (12 rating = 1%, 1.383 per %), parry=0.102 ± 0.019 per rating point (15 rating = 1%, 1.537 per %), block=not significant (0.155 ± 0.048) per rating point (5 rating = 1%, 0.773 per %), block_value=0.388 ± 0.073, strength=0.061 ± 0.004, agility=0.151 ± 0.016, attack_power=0.024 ± 0.000, hit=not significant (0.030 ± 0.019) per rating point (10 rating = 1%, 0.297 per %), crit=0.029 ± 0.003 per rating point (14 rating = 1%, 0.406 per %), expertise=not significant (0.835 ± 0.217)
-
-| Slot | Item | Source | Score (stamina points) | Verified | Alternatives |
-|---|---|---|---|---|---|
-| head | Frostreaver Crown (13127) | World drop [world_drop] | 19.5 stamina points (338.26 DPS) | yes | Guard's Chain Helm (250499, -44.31 DPS) [crafted]; Protector's Chain Helm (250500, -45.18 DPS) [crafted]; Brawler's Leather Helm (252512, -52.66 DPS) [crafted] |
-| neck | River Pride Choker (13087) | World drop [world_drop] | 9.2 stamina points (160.26 DPS) | yes | Senior Sergeant's Insignia (15200, -4.24 DPS) [vendor]; Darkspear Warding Pendant (272075, -21.58 DPS) [vendor]; Scout's Medallion (19537, -52.71 DPS) [rep] |
-| shoulder | Sparkleshell Mantle (13131) | World drop [world_drop] | 14.4 stamina points (249.24 DPS) | yes | Watchman Pauldrons (7727, -22.85 DPS) [dungeon]; Cloudy Skyforged Pauldrons (277041, -44.59 DPS) [crafted]; Azure Skyforged Pauldrons (277049, -44.59 DPS) [crafted] |
-| back | Sergeant's Cloak (18427) | PvP rank 3 · Sergeant · Horde [vendor] | sim-decided (no score - a real sim tournament chose this pick) | yes | Tigerstrike Mantle (13108, -14.20 DPS) [world_drop]; Enduring Cape (14763, -28.96 DPS) [world_drop]; Grimsteel Cape (4643, -30.67 DPS) [quest] |
-| chest | Protector's Silvered Chain Shirt (250520) | Blacksmithing [crafted] | sim-decided (no score - a real sim tournament chose this pick) | yes | Guard's Silvered Chain Shirt (250519, +0.00 DPS) [crafted]; Glimmering Mail Breastplate (4071, -12.77 DPS) [world_drop]; Raptor Hide Harness (4455, -23.15 DPS) [crafted] |
-| wrist | Mail Combat Armguards (6403) | World drop [world_drop] | 8.4 stamina points (146.22 DPS) | yes | Undead Knight's Bracers (251965, -0.41 DPS) [quest]; Cultist's Armguards (270032, -2.90 DPS) [quest]; Black Wolf Bracers (3230, -5.76 DPS) [dungeon] |
-| hands | Braced Handguards (6784) | Centaur Bounty [quest] | 9.6 stamina points (165.63 DPS) | yes | Green Iron Gauntlets (3485, -5.90 DPS) [crafted]; Enduring Gauntlets (14764, -9.63 DPS) [world_drop]; Brawler Gloves (720, -10.59 DPS) [world_drop] |
-| waist | Warder's Belt (250558) | Blacksmithing [crafted] | sim-decided (no score - a real sim tournament chose this pick) | yes | Sentinel's Belt (250557, +0.00 DPS) [crafted]; Warden's Leather Belt (252460, -53.80 DPS) [crafted]; Officer's Belt (250556, -56.18 DPS) [crafted] |
-| legs | Protector's Silvered Chain Leggings (250525) | Blacksmithing [crafted] | sim-decided (no score - a real sim tournament chose this pick) | yes | Guard's Silvered Chain Leggings (250524, +0.00 DPS) [crafted]; Guard's Chain Leggings (250494, -39.81 DPS) [crafted]; Protector's Chain Leggings (250495, -53.81 DPS) [crafted] |
-| feet | Scarlet Boots (10332) | Scarlet Monastery [dungeon] | 16.5 stamina points (286.52 DPS) | yes | Ravasaur Scale Boots (13124, -27.20 DPS) [world_drop]; Caverndeep Trudgers (9510, -46.32 DPS) [dungeon]; Gnomebot Operating Boots (9450, -47.60 DPS) [dungeon] |
-| finger1 | Insurgent's Band (272067) | Creeg Bothunk [vendor] | 8.2 stamina points (142.36 DPS) | yes | Plains Ring (2039, -3.68 DPS) [dungeon]; Darkspear Signet (272071, -3.68 DPS) [vendor]; Defias Renegade Ring (1076, -27.91 DPS) [dungeon] |
-| finger2 | Seal of Sylvanas (6414) | Arugal Must Die [quest] | 8.1 stamina points (141.13 DPS) | yes | Plains Ring (2039, -2.45 DPS) [dungeon]; Darkspear Signet (272071, -2.45 DPS) [vendor]; Defias Renegade Ring (1076, -26.68 DPS) [dungeon] |
-| trinket1 | Defiler's Talisman (21120) | The Defilers [rep] | sim-decided (no score - a real sim tournament chose this pick) | yes | - |
-| trinket2 | Rune of Duty (21568) | Warsong Outriders [rep] | sim-decided (no score - a real sim tournament chose this pick) | yes | Rune of Perfection (21566, +0.00 DPS) [rep] |
-| main_hand | Looming Gavel (13048) | World drop [world_drop] | 13.0 stamina points (225.01 DPS) | yes | Headsplitter (7786, -27.00 DPS) [dungeon]; The Butcher (8226, -30.30 DPS) [dungeon]; Hardened Iron Shortsword (3849, -43.03 DPS) [crafted] |
-| off_hand | Heart of Agamaggan (6694) | Razorfen Kraul: Charlga Razorflank [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Bonepile Gaze (273055, +0.00 DPS) [world]; Resplendent Guardian (7787, -17.91 DPS) [dungeon]; Arctic Buckler (7002, -29.41 DPS) [quest] |
-| ranged | - | - |  |  |  |
-
-**New at 30:** head: Frostreaver Crown; neck: River Pride Choker; shoulder: Sparkleshell Mantle; back: Sergeant's Cloak; chest: Protector's Silvered Chain Shirt; wrist: Mail Combat Armguards; hands: Braced Handguards; waist: Warder's Belt; legs: Protector's Silvered Chain Leggings; feet: Scarlet Boots; finger1: Insurgent's Band; finger2: Seal of Sylvanas; trinket1: Defiler's Talisman; trinket2: Rune of Duty; main_hand: Looming Gavel; off_hand: Heart of Agamaggan
-
-No-known-source sample (15 of 523, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3579 Ornate Copper Shoulders; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 5000 Coral Band; 5004 Mark of the Kirin Tor
-
-### Band 40 (undead, 00000000000000000-15302102513501011-00000000000000000)
-
-Set DPS (verified): 112.5. Weights run: 4.6s. Verify run: 10.9s. 757 eligible items had no known source.
-
-Race sweep: undead 264.7 ± 0.5 (threat_per_second); the guide race undead is best.
-
-Stat weights (normalized to stamina = 1.0, error under 25% of the weight to publish - see report.go's isWeightSignificant; a rating-family stat's weight is per RATING point, matching the item tooltip, not per 1% hit/crit/dodge/parry/block/defense): stamina=1.000 ± 0.024, armor=0.033 ± 0.001, defense=not significant (0.423 ± 0.122) per rating point (1 rating = 1%, 0.423 per %), dodge=0.299 ± 0.030 per rating point (12 rating = 1%, 3.592 per %), parry=0.242 ± 0.023 per rating point (15 rating = 1%, 3.630 per %), block=0.323 ± 0.056 per rating point (5 rating = 1%, 1.615 per %), block_value=0.683 ± 0.021, strength=0.067 ± 0.001, agility=0.277 ± 0.019, attack_power=0.020 ± 0.000, hit=not significant (0.059 ± 0.023) per rating point (10 rating = 1%, 0.594 per %), crit=0.041 ± 0.002 per rating point (14 rating = 1%, 0.574 per %), expertise=2.243 ± 0.272
-
-| Slot | Item | Source | Score (stamina points) | Verified | Alternatives |
-|---|---|---|---|---|---|
-| head | Horned Viking Helmet (9394) | Uldaman: Eric \"The Swift\" [dungeon] | 27.7 stamina points (1121.15 DPS) | yes | Symbolic Crown (14831, -62.46 DPS) [world_drop]; War Handler's Gaze (275002, -165.38 DPS) [dungeon]; Serpentbane Crown (274609, -191.21 DPS) [dungeon] |
-| neck | Dragon's Blood Necklace (10711) | Into The Scarlet Monastery [quest] | 17.5 stamina points (706.56 DPS) | yes | Shriveled Heart (9243, -149.46 DPS, sim-verified) [dungeon]; Gazlowe's Charm (13088, -250.71 DPS) [dungeon]; Darkspear Warding Pendant (272074, -261.60 DPS) [vendor] |
-| shoulder | Resistance Breaker Spaulder (274996) | Krol'dok Stronghold: Slavecrusher Grox [dungeon] | 24.4 stamina points (987.09 DPS) | yes | Tyrant's Epaulets (14841, -30.72 DPS) [world_drop]; Skeletal Shoulders (13132, -99.85 DPS) [world_drop]; Herod's Shoulder (7718, -110.29 DPS) [dungeon] |
-| back | Wing of the Whelpling (13121) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | Heraldic Cloak (8120, -37.80 DPS) [dungeon]; Silky Spider Cape (10776, -42.23 DPS) [dungeon]; Well Oiled Cloak (12254, -43.55 DPS) [vendor] |
-| chest | Icemail Jerkin (1981) | World drop [world_drop] | 31.9 stamina points (1290.33 DPS) | yes | Carapace of Tuten'kash (10775, -71.49 DPS) [dungeon]; Scarlet Chestpiece (10328, -168.15 DPS) [dungeon]; Blood-tinged Armor (4508, -354.05 DPS) [quest] |
-| wrist | Crushridge Bindings (13199) | World drop [world_drop] | 15.0 stamina points (608.56 DPS) | yes | Skullplate Bracers (9432, -14.54 DPS) [dungeon]; Chromite Bracers (8137, -18.40 DPS) [dungeon]; Scarlet Wristguards (10333, -25.55 DPS) [dungeon] |
-| hands | Plated Fist of Hakoo (13071) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | Crawler's Clackers (276200, -153.74 DPS, sim-verified) [vendor]; Sentinel's Gauntlet (250567, -182.20 DPS) [crafted]; Warder's Gauntlet (250568, -206.69 DPS) [crafted] |
-| waist | Chain of Binding (274997) | Krol'dok Stronghold: Slavecrusher Grox [dungeon] | 20.0 stamina points (808.52 DPS) | yes | Sentinel's Belt (250557, -92.60 DPS) [crafted]; Warder's Belt (250558, -108.93 DPS) [crafted]; Chromite Girdle (8140, -134.59 DPS) [dungeon] |
-| legs | Risen Sentry's Links (287002) | The Drowned City: Risen Sentry [dungeon] | 26.2 stamina points (1060.21 DPS) | yes | Legguards of the Vault (9396, -153.51 DPS) [dungeon]; Shadecaster's Leggings (274999, -177.13 DPS, sim-verified) [dungeon]; Guard's Silvered Chain Leggings (250524, -205.67 DPS) [crafted] |
-| feet | Boots of Avoidance (14549) | World drop [world_drop] | 28.6 stamina points (1157.11 DPS) | yes | Sentinel's Boots (250547, -20.05 DPS) [crafted]; Warder's Boots (250548, -39.10 DPS) [crafted]; Officer's Boots (250546, -241.11 DPS) [crafted] |
-| finger1 | Zarmok's Plated Signet (275000) | Krol'dok Stronghold: Twilight Commander Zarmok [dungeon] | 16.8 stamina points (680.16 DPS) | yes | Nogg's Gold Ring (9588, -224.27 DPS) [quest]; Insurgent's Band (272066, -225.32 DPS) [vendor]; Darkspear Signet (272070, -235.19 DPS) [vendor] |
-| finger2 | Underworld Band (1980) | World drop [world_drop] | 12.0 stamina points (485.41 DPS) | yes | Nogg's Gold Ring (9588, -29.53 DPS) [quest]; Insurgent's Band (272066, -30.58 DPS) [vendor]; Darkspear Signet (272070, -40.45 DPS) [vendor] |
-| trinket1 | Darkspear Voodoo Seal (272059) | Creeg Bothunk [vendor] | sim-decided (no score - a real sim tournament chose this pick) | yes | Arena Master (18706, +0.00 DPS) [world]; Defiler's Talisman (21116, +0.00 DPS) [rep]; Relentless Raider's Seal (272062, +0.00 DPS) [vendor] |
-| trinket2 | Rune of Duty (21567) | Warsong Outriders [rep] | sim-decided (no score - a real sim tournament chose this pick) | yes | Defiler's Talisman (21116, +0.00 DPS) [rep]; Rune of Perfection (21565, +0.00 DPS) [rep]; Arena Master (18706, -40.45 DPS) [world] |
-| main_hand | Slavecrusher Scepter (274995) | Krol'dok Stronghold: Slavecrusher Grox [dungeon] | 17.9 stamina points (723.80 DPS) | yes | Dreadfrost Saber (274603, -83.37 DPS) [dungeon]; Nordic Longshank (9401, -94.01 DPS) [dungeon]; Steelclaw Reaver (7761, -133.81 DPS, sim-verified) [dungeon] |
-| off_hand | Aegis of the Scarlet Commander (7726) | Scarlet Monastery: Scarlet Commander Mograine [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Thrash's Trash (276204, -97.93 DPS) [vendor]; Olaf's All Purpose Shield (9404, -244.13 DPS) [dungeon]; Tharg's Disk (9706, -324.40 DPS) [quest] |
-| ranged | - | - |  |  |  |
-
-**New at 40:** head: Horned Viking Helmet; neck: Dragon's Blood Necklace; shoulder: Resistance Breaker Spaulder; back: Wing of the Whelpling; chest: Icemail Jerkin; wrist: Crushridge Bindings; hands: Plated Fist of Hakoo; waist: Chain of Binding; legs: Risen Sentry's Links; feet: Boots of Avoidance; finger1: Zarmok's Plated Signet; finger2: Underworld Band; trinket1: Darkspear Voodoo Seal; trinket2: Rune of Duty; main_hand: Slavecrusher Scepter; off_hand: Aegis of the Scarlet Commander
-
-No-known-source sample (15 of 757, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3579 Ornate Copper Shoulders; 4081 Blackforge Leggings; 4116 Olmann Sewar; 4196 Feathered Mantle; 4642 Star of Xil'yeh
-
-### Band 50 (undead, 05003000000000000-15302102513501031-00000000000000000)
-
-Set DPS (verified): 150.8. Weights run: 4.7s. Verify run: 17.1s. 996 eligible items had no known source.
-
-Race sweep: undead 366.2 ± 0.7 (threat_per_second); the guide race undead is best.
-
-Stat weights (normalized to stamina = 1.0, error under 25% of the weight to publish - see report.go's isWeightSignificant; a rating-family stat's weight is per RATING point, matching the item tooltip, not per 1% hit/crit/dodge/parry/block/defense): stamina=1.000 ± 0.069, armor=0.027 ± 0.005, defense=not significant (0.657 ± 0.191) per rating point (1 rating = 1%, 0.657 per %), dodge=0.298 ± 0.043 per rating point (12 rating = 1%, 3.576 per %), parry=0.231 ± 0.033 per rating point (15 rating = 1%, 3.463 per %), block=not significant (0.188 ± 0.082) per rating point (5 rating = 1%, 0.938 per %), block_value=0.396 ± 0.069, strength=0.071 ± 0.003, agility=0.262 ± 0.026, attack_power=0.024 ± 0.000, hit=not significant (0.072 ± 0.037) per rating point (10 rating = 1%, 0.721 per %), crit=0.050 ± 0.003 per rating point (14 rating = 1%, 0.704 per %), expertise=2.704 ± 0.426
-
-| Slot | Item | Source | Score (stamina points) | Verified | Alternatives |
-|---|---|---|---|---|---|
-| head | Avenguard Helm (10749) | The God Hakkar [quest] | 39.9 stamina points (1670.67 DPS) | yes | Blood Guard's Plate Helm (220803, -410.32 DPS) [vendor]; Mugthol's Helm (13073, -480.69 DPS, sim-verified) [world_drop]; Foreman's Head Protector (22223, -505.97 DPS) [dungeon] |
-| neck | Dragon's Blood Necklace (10711) | Into The Scarlet Monastery [quest] | 15.2 stamina points (635.06 DPS) | yes | Lifeblood Amulet (9641, -48.83 DPS) [dungeon]; Senior Sergeant's Insignia (18428, -48.83 DPS) [vendor]; Chain of the Corruptor (275004, -88.66 DPS) [dungeon] |
-| shoulder | Stockade Pauldrons (14552) | World drop [world_drop] | 39.4 stamina points (1650.18 DPS) | yes | Warder's Pauldrons (250578, -403.58 DPS) [crafted]; Sentinel's Pauldrons (250577, -476.02 DPS, sim-verified) [crafted]; Wyrmslayer Spaulders (13066, -565.42 DPS) [world_drop] |
-| back | Graverot Cape (11677) | Blackrock Depths: Anub'shiah [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Nightfall Drape (12465, -43.01 DPS) [dungeon]; Sergeant's Cloak (16341, -45.29 DPS) [vendor]; Emberscale Cape (11311, -47.57 DPS) [dungeon] |
-| chest | Warrior's Embrace (10845) | Avatar of Hakkar [world] | 41.6 stamina points (1742.60 DPS) | yes | Carapace of Anub'shiah (11678, -10.97 DPS) [dungeon]; Hydralick Armor (13067, -133.13 DPS) [world_drop]; Warbear Harness (15064, -201.92 DPS) [crafted] |
-| wrist | Sentinel's Wristguards (250582) | Blacksmithing [crafted] | 23.0 stamina points (961.56 DPS) | yes | Warder's Wristguards (250583, -17.74 DPS) [crafted]; Rubicund Armguards (11679, -124.63 DPS) [dungeon]; Alabaster Plate Vambraces (8311, -175.42 DPS) [world_drop] |
-| hands | First Sergeant's Plate Gauntlets (220807) | PvP rank 5 · First Sergeant · Horde [vendor] | sim-decided (no score - a real sim tournament chose this pick) | yes | Warder's Gloves (250553, +0.00 DPS) [crafted]; Officer's Gloves (250551, -34.29 DPS) [crafted]; Sentinel's Gloves (250552, -341.37 DPS, sim-verified) [crafted] |
-| waist | Sentinel's Waistguard (250572) | Blacksmithing [crafted] | 30.3 stamina points (1268.82 DPS) | yes | Warder's Waistguard (250573, -38.43 DPS) [crafted]; Officer's Waistguard (250571, -204.29 DPS) [crafted]; Girdle of Extracted Answers (276742, -248.78 DPS) [dungeon] |
-| legs | Stone Guard's Plate Leggings (220798) | PvP rank 6 · Stone Guard · Horde [vendor] | 32.4 stamina points (1357.50 DPS) | yes | Silvershell Leggings (10633, -135.01 DPS) [dungeon]; Risen Sentry's Links (287002, -232.79 DPS) [dungeon]; Elemental Rockridge Leggings (17711, -751.96 DPS, sim-verified) [dungeon] |
-| feet | First Sergeant's Plate Greaves (220800) | PvP rank 5 · First Sergeant · Horde [vendor] | sim-decided (no score - a real sim tournament chose this pick) | yes | Warder's Sabatons (250563, -12.38 DPS) [crafted]; Sentinel's Boots (250547, -44.07 DPS) [crafted]; Sentinel's Sabatons (250562, -571.95 DPS, sim-verified) [crafted] |
-| finger1 | Ring of Saviors (1447) | World drop [world_drop] | 15.0 stamina points (628.10 DPS) | yes | Darkspear Signet (272069, -41.87 DPS) [vendor]; Zarmok's Plated Signet (275000, -53.85 DPS) [dungeon]; Underworld Band (1980, -125.62 DPS) [world_drop] |
-| finger2 | Insurgent's Band (272065) | Creeg Bothunk [vendor] | 14.4 stamina points (601.47 DPS) | yes | Darkspear Signet (272069, -15.24 DPS) [vendor]; Zarmok's Plated Signet (275000, -27.21 DPS) [dungeon]; Underworld Band (1980, -98.98 DPS) [world_drop] |
-| trinket1 | Relentless Raider's Seal (272060) | Creeg Bothunk [vendor] | sim-verified (+414.6 DPS vs the runner-up, not corroborated against the finished set) | yes | Darkspear Voodoo Seal (272061, +0.00 DPS) [vendor]; Guardian Talisman (1490, -41.87 DPS) [quest]; Rune of Perfection (21565, -83.75 DPS) [rep] |
-| trinket2 | Defiler's Talisman (21115) | The Defilers [rep] | sim-decided (no score - a real sim tournament chose this pick) | yes | Guardian Talisman (1490, -41.87 DPS) [quest]; Rune of Perfection (21565, -83.75 DPS) [rep]; Fingerbreaker Stamp (276743, -222.10 DPS, sim-verified) [dungeon] |
-| main_hand | Axe of Rin'ji (13014) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | Might of Hakkar (10838, -27.95 DPS) [world]; Viking Warhammer (1721, -28.27 DPS) [world_drop]; Grizzle's Skinner (11702, -154.00 DPS) [dungeon] |
-| off_hand | Wall of the Dead (1979) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | Aegis of Stormwind (1203, -94.50 DPS) [world_drop]; Stoneshell Guard (11631, -415.67 DPS) [dungeon]; Troll Protector (2040, -460.55 DPS) [dungeon] |
-| ranged | - | - |  |  |  |
-
-**New at 50:** head: Avenguard Helm; shoulder: Stockade Pauldrons; back: Graverot Cape; chest: Warrior's Embrace; wrist: Sentinel's Wristguards; hands: First Sergeant's Plate Gauntlets; waist: Sentinel's Waistguard; legs: Stone Guard's Plate Leggings; feet: First Sergeant's Plate Greaves; finger1: Ring of Saviors; finger2: Insurgent's Band; trinket1: Relentless Raider's Seal; trinket2: Defiler's Talisman; main_hand: Axe of Rin'ji; off_hand: Wall of the Dead
-
-No-known-source sample (15 of 996, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3579 Ornate Copper Shoulders; 4081 Blackforge Leggings; 4116 Olmann Sewar; 4196 Feathered Mantle; 4642 Star of Xil'yeh
-
 ### Band 60 (undead, 05005000000000000-15302102513501031-50030000000000000)
 
-Set DPS (verified): 195.0. Weights run: 13.0s. Verify run: 91.0s. 2621 eligible items had no known source.
+Set DPS (verified): 195.0. Weights run: 15.7s. Verify run: 105.6s. 2621 eligible items had no known source.
 
 Race sweep: undead 493.4 ± 0.7 (threat_per_second); the guide race undead is best.
 
@@ -356,13 +96,11 @@ Stat weights (normalized to stamina = 1.0, error under 25% of the weight to publ
 | off_hand | The Immovable Object (19321) | Frostwolf Clan [rep] | sim-decided (no score - a real sim tournament chose this pick) | yes | High Warlord's Shield Wall (234562, +0.00 DPS) [pvp]; High Warlord's Barricade (235474, +0.00 DPS) [vendor]; Draconian Deflector (12602, -183.87 DPS) [dungeon] |
 | ranged | - | - |  |  |  |
 
-**New at 60:** head: Enchanted Thorium Helm; neck: Senior Sergeant's Insignia; shoulder: Darkspear Spaulders; back: Bloodmoon Cloak; chest: Deathbone Chestplate; wrist: Vigorsteel Vambraces; hands: Deathbone Gauntlets; waist: Deathbone Girdle; legs: Deathbone Legguards; feet: Deathbone Sabatons; finger1: Ring of Awareness; finger2: Myrmidon's Signet; trinket1: Defender's Grip Stabilizer; trinket2: Defiler's Talisman; main_hand: Sageblade; off_hand: The Immovable Object
-
 No-known-source sample (15 of 2621, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3579 Ornate Copper Shoulders; 4081 Blackforge Leggings; 4116 Olmann Sewar; 4196 Feathered Mantle; 4642 Star of Xil'yeh
 
 ### Band 60, raid preset (undead, 05005000000000000-15302102513501031-50030000000000000)
 
-Set DPS (verified): 465.6. Weights run: 11.6s. Verify run: 81.6s. 2621 eligible items had no known source.
+Set DPS (verified): 465.6. Weights run: 14.0s. Verify run: 93.2s. 2621 eligible items had no known source.
 
 Race sweep: undead 1067.9 ± 1.0 (threat_per_second); the guide race undead is best.
 
@@ -387,8 +125,6 @@ Stat weights (normalized to stamina = 1.0, error under 25% of the weight to publ
 | main_hand | Hurley's Tankard (18044) | Blackrock Depths: Guzzler [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | High Warlord's Battle Mace (234551, +0.00 DPS) [vendor]; High Warlord's Quickblade (234553, +0.00 DPS) [pvp]; High Warlord's Hacker (235476, +0.00 DPS) [vendor] |
 | off_hand | The Immovable Object (19321) | Frostwolf Clan [rep] | sim-decided (no score - a real sim tournament chose this pick) | yes | High Warlord's Shield Wall (234562, +0.00 DPS) [pvp]; High Warlord's Barricade (235474, +0.00 DPS) [vendor]; Draconian Deflector (12602, -1226.22 DPS) [dungeon] |
 | ranged | - | - |  |  |  |
-
-**New at 60:** head: Enchanted Thorium Helm; neck: Talisman of Evasion; shoulder: Defiler's Plate Spaulders; back: Bloodmoon Cloak; chest: Breastplate of the Chromatic Flight; wrist: Vigorsteel Vambraces; hands: Stronghold Gauntlets; waist: Deathbone Girdle; legs: Legplates of Vigilance; feet: Ribsteel Footguards; finger1: Ring of Awareness; finger2: Myrmidon's Signet; trinket1: Frostwolf Insignia Rank 6; trinket2: Defiler's Talisman; main_hand: Hurley's Tankard; off_hand: The Immovable Object
 
 No-known-source sample (15 of 2621, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3579 Ornate Copper Shoulders; 4081 Blackforge Leggings; 4116 Olmann Sewar; 4196 Feathered Mantle; 4642 Star of Xil'yeh
 

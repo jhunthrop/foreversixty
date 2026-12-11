@@ -1,142 +1,14 @@
-# Leveling BiS: Holy
+# Raid BiS: Holy
 
-Prototype output of `sim/cmd/leveling-bis` (lane `bis-proto`). See the lane report for method, run times and gaps.
+Prototype output of `sim/cmd/raid-bis` (lane `bis-proto`). See the lane report for method, run times and gaps.
 
 Forever unifies melee, ranged and spell hit into one stat. An item's crit rating reaches every table too, one point higher on melee, ranged and spell crit at once, while Agility raises melee and ranged crit only and Intellect spell crit only (wowsims-forever's `proto/common.proto` StatHit/StatCrit, `data/pipeline/simdb/statmap.py`, `research/01-official-facts.md`). So a caster item carrying only Hit/Crit with no Intellect or Spell Power still raises that caster's own spell hit and crit chance, and is a correct pick, not a scoring bug.
 
 ## Alliance
 
-### Band 20 (human, 50320001000000000-00000000000000000-00000000000000000)
-
-Set DPS (verified): 48.6. Weights run: 4.8s. Verify run: 34.7s. 310 eligible items had no known source.
-
-Race sweep: human 48.6 ± 0.0, dwarf 46.8 ± 0.0 (heal_score); the guide race human is best.
-
-Stat weights (normalized to healing_power = 1.0, error under 25% of the weight to publish - see report.go's isWeightSignificant; a rating-family stat's weight is per RATING point, matching the item tooltip, not per 1% hit/crit/dodge/parry/block/defense): healing_power=1.000 ± 0.030, intellect=1.005 ± 0.006, spirit=0.883 ± 0.004, mp5=3.917 ± 0.010, crit=0.112 ± 0.005 per rating point (14 rating = 1%, 1.570 per %), spell_haste=5.956 ± 0.172
-
-| Slot | Item | Source | Score (healing_power points) | Verified | Alternatives |
-|---|---|---|---|---|---|
-| head | Acolyte's Silvered Chain Helm (250531) | Blacksmithing [crafted] | 21.0 healing_power points (2.82 DPS) | yes | Pristine Circlet (253949, -0.46 DPS, sim-verified) [crafted]; Wisdom's Leather Hood (252507, -0.54 DPS) [crafted]; Crusader's Silvered Chain Helm (250532, -1.34 DPS) [crafted] |
-| neck | Scholarly Pendant (277203) | Friend of the Library [quest] | 1.8 healing_power points (0.24 DPS) | yes | Tarnished Locket (279870, -0.27 DPS, sim-verified) [quest] |
-| shoulder | Magician's Mantle (12998) | World drop [world_drop] | 14.0 healing_power points (1.89 DPS) | yes | Reinforced Woolen Shoulders (4315, -0.68 DPS) [crafted]; Serpent's Shoulders (5404, -1.06 DPS) [dungeon]; Slime-encrusted Pads (6461, -1.43 DPS, sim-verified) [dungeon] |
-| back | Caretaker's Cape (20428) | Silverwing Sentinels [rep] | sim-decided (no score - a real sim tournament chose this pick) | yes | Heavy Woolen Cloak (4311, -0.75 DPS, sim-verified) [crafted]; Pearl-clasped Cloak (5542, -0.77 DPS) [crafted]; Sanguine Cape (14376, -0.91 DPS) [world_drop] |
-| chest | Wisdom's Leather Armor (252493) | Leatherworking [crafted] | 22.7 healing_power points (3.05 DPS) | yes | Acolyte's Chain Shirt (250491, -0.22 DPS) [crafted]; Filigreed Pristine Gown (253901, -0.27 DPS) [crafted]; Corsair's Overshirt (5202, -0.62 DPS) [dungeon] |
-| wrist | Mindthrust Bracers (1974) | Shadowfang Keep [dungeon] | 16.8 healing_power points (2.25 DPS) | yes | Owl Bracers (4796, -1.58 DPS) [vendor]; Bright Bracers (3647, -1.71 DPS) [world_drop]; Drakewing Bands (12999, -1.90 DPS, sim-verified) [world_drop] |
-| hands | Acolyte's Gloves (250511) | Blacksmithing [crafted] | 15.0 healing_power points (2.02 DPS) | yes | Pristine Gloves (253913, -0.14 DPS) [crafted]; Wisdom's Leather Gloves (252499, -0.14 DPS, sim-verified) [crafted]; Stormrider's Leather Gloves (252498, -0.81 DPS) [crafted] |
-| waist | Pristine Sash (253925) | Tailoring [crafted] | 15.0 healing_power points (2.02 DPS) | yes | Acolyte's Chain Belt (250516, -0.30 DPS, sim-verified) [crafted]; Wisdom's Leather Belt (252433, -0.40 DPS) [crafted]; Novice Ardent's Sash (253887, -0.45 DPS) [crafted] |
-| legs | Acolyte's Chain Leggings (250496) | Blacksmithing [crafted] | sim-verified (48.6 DPS) | yes | Wisdom's Leather Pants (252503, -0.04 DPS, sim-verified) [crafted]; Filigreed Pristine Leggings (253937, -0.06 DPS) [crafted]; Stormrider's Leather Pants (252502, -1.14 DPS) [crafted] |
-| feet | Acolyte's Boots (250506) (or Wisdom's Leather Boots (252444)) | Blacksmithing [crafted] | 16.0 healing_power points (2.15 DPS) | yes | Wisdom's Leather Boots (252444, +0.00 DPS) [crafted]; Glowing Copper Boots (250482, -0.40 DPS) [crafted]; Black Whelp Slippers (252424, -0.40 DPS) [crafted] |
-| finger1 | Lorekeeper's Ring (20431) | Silverwing Sentinels [rep] | 12.8 healing_power points (1.72 DPS) | yes | Lavishly Jeweled Ring (1156, -0.91 DPS) [dungeon]; Band of Purification (12996, -1.01 DPS) [world_drop]; Volcanic Rock Ring (12053, -1.32 DPS) [world_drop] |
-| finger2 | Minor Channeling Ring (1449) | WANTED: Chok'sul [quest] | 7.0 healing_power points (0.94 DPS) | yes | Band of Purification (12996, -0.23 DPS) [world_drop]; Lavishly Jeweled Ring (1156, -0.40 DPS, sim-verified) [dungeon]; Volcanic Rock Ring (12053, -0.54 DPS) [world_drop] |
-| trinket1 | - | - |  |  |  |
-| trinket2 | - | - |  |  |  |
-| main_hand | Taskmaster Axe (5194) | The Deadmines: Sneed [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Monastic Hammer (270005, -5.11 DPS) [quest]; Sword of the Fallen (286977, -5.78 DPS) [dungeon]; Verigan's Fist (6953, -6.73 DPS, sim-verified) [quest] |
-| off_hand | - | - |  |  |  |
-| ranged | - | - |  |  |  |
-
-**New at 20:** head: Acolyte's Silvered Chain Helm; neck: Scholarly Pendant; shoulder: Magician's Mantle; back: Caretaker's Cape; chest: Wisdom's Leather Armor; wrist: Mindthrust Bracers; hands: Acolyte's Gloves; waist: Pristine Sash; legs: Acolyte's Chain Leggings; feet: Acolyte's Boots; finger1: Lorekeeper's Ring; finger2: Minor Channeling Ring; main_hand: Taskmaster Axe
-
-No-known-source sample (15 of 310, see the JSON for more): 1189 Overseer's Ring; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2952 Fine Light Hide Jerkin; 3579 Ornate Copper Shoulders; 4642 Star of Xil'yeh; 4797 Fiery Cloak; 4798 Heavy Runed Cloak; 4799 Antiquated Cloak; 4800 Mighty Chain Pants; 4816 Legionnaire's Leggings; 4964 Goblin Smasher; 5255 Quilboar Tomahawk; 5821 Darkstalker Boots
-
-### Band 30 (human, 50320015000100000-40000000000000000-00000000000000000)
-
-Set DPS (verified): 106.6. Weights run: 5.6s. Verify run: 39.3s. 536 eligible items had no known source.
-
-Race sweep: human 106.6 ± 0.0, dwarf 103.9 ± 0.0 (heal_score); the guide race human is best.
-
-Stat weights (normalized to healing_power = 1.0, error under 25% of the weight to publish - see report.go's isWeightSignificant; a rating-family stat's weight is per RATING point, matching the item tooltip, not per 1% hit/crit/dodge/parry/block/defense): healing_power=1.000 ± 0.049, intellect=2.262 ± 0.011, spirit=1.555 ± 0.007, mp5=8.511 ± 0.016, crit=0.412 ± 0.011 per rating point (14 rating = 1%, 5.767 per %), spell_haste=-1.291 ± 0.137
-
-| Slot | Item | Source | Score (healing_power points) | Verified | Alternatives |
-|---|---|---|---|---|---|
-| head | Holy Shroud (2721) | World drop [world_drop] | sim-verified (+0.7 DPS vs the runner-up, not corroborated against the finished set) | yes | Enduring Cap (3020, -0.66 DPS, sim-verified) [world_drop]; Nightsky Cowl (4039, -1.02 DPS) [world_drop]; Dokebi Hat (14584, -1.33 DPS) [world_drop] |
-| neck | Kaleidoscope Chain (13084) | World drop [world_drop] | 15.3 healing_power points (2.09 DPS) | yes | Crystal Starfire Medallion (5003, -0.17 DPS, sim-verified) [world_drop]; Archmagister's Faceted Pendant (273049, -0.23 DPS) [world]; Seal of the Expedition (271920, -0.54 DPS) [rep] |
-| shoulder | Death Speaker Mantle (6685) | Razorfen Kraul: Death Speaker Jargba [dungeon] | 30.9 healing_power points (4.23 DPS) | yes | Bloodmage Mantle (7684, -0.21 DPS) [dungeon]; Mantle of Honor (3560, -0.57 DPS) [quest]; Nightsky Mantle (4718, -0.69 DPS) [world_drop] |
-| back | Expeditionary's Cape (271923) | Theramore Expeditionary Force [rep] | sim-decided (no score - a real sim tournament chose this pick) | yes | Repairman's Cape (9605, -0.29 DPS, sim-verified) [quest]; Glowing Thresher Cape (6901, -0.46 DPS) [dungeon]; Caretaker's Cape (19533, -0.49 DPS) [rep] |
-| chest | Death Speaker Robes (6682) | Razorfen Kraul: Death Speaker Jargba [dungeon] | sim-verified (+0.4 DPS vs the runner-up, not corroborated against the finished set) | yes | Pristine Gown (253961, -0.39 DPS) [crafted]; Beguiler Robes (7728, -0.42 DPS, sim-verified) [dungeon]; Wisdom's Leather Tunic (252511, -0.55 DPS) [crafted] |
-| wrist | Spidertank Oilrag (9448) | Gnomeregan: Electrocutioner 6000 [dungeon] | sim-verified (+0.1 DPS vs the runner-up, not corroborated against the finished set) | yes | Mindthrust Bracers (1974, -0.07 DPS, sim-verified) [dungeon]; Nightsky Wristbands (6407, -2.23 DPS) [world_drop]; Glowing Magical Bracelets (13106, -2.25 DPS) [world_drop] |
-| hands | Gloves of Old (9395) | World drop [world_drop] | 30.0 healing_power points (4.11 DPS) | yes | Hotshot Pilot's Gloves (9491, -0.17 DPS, sim-verified) [dungeon]; Truefaith Gloves (7049, -1.12 DPS) [crafted]; Acolyte's Gloves (250511, -1.19 DPS) [crafted] |
-| waist | Mender's Leather Belt (252523) | Leatherworking [crafted] | 41.9 healing_power points (5.74 DPS) | yes | Prefect's Belt (250559, -0.13 DPS, sim-verified) [crafted]; Skycaller's Leather Belt (252522, -1.66 DPS) [crafted]; Highlander's Lizardhide Girdle (20105, -2.02 DPS) [rep] |
-| legs | Wisdom's Leather Leggings (252519) | Leatherworking [crafted] | 47.7 healing_power points (6.54 DPS) | yes | Pristine Leggings (253987, -0.29 DPS) [crafted]; Acolyte's Silvered Chain Leggings (250526, -0.63 DPS) [crafted]; Leech Pants (6910, -0.89 DPS, sim-verified) [dungeon] |
-| feet | Gilded Slippers (254001) | Tailoring [crafted] | 42.1 healing_power points (5.76 DPS) | yes | Acidic Walkers (9454, -2.45 DPS, sim-verified) [dungeon]; Acolyte's Boots (250506, -2.70 DPS) [crafted]; Wisdom's Leather Boots (252444, -2.70 DPS) [crafted] |
-| finger1 | Runemender's Seal (273031) | Arcane Anomaly [world] | 31.9 healing_power points (4.37 DPS) | yes | Lorekeeper's Ring (19525, -1.08 DPS) [rep]; Electrocutioner Lagnut (9447, -1.65 DPS) [dungeon] |
-| finger2 | Ring of Power Regulation (273030) | Excavation Site: Wetlands: Relic Guardian [dungeon] | 31.5 healing_power points (4.32 DPS) | yes | Lorekeeper's Ring (19525, -0.66 DPS, sim-verified) [rep]; Electrocutioner Lagnut (9447, -1.60 DPS) [dungeon] |
-| trinket1 | - | - |  |  |  |
-| trinket2 | - | - |  |  |  |
-| main_hand | Death Speaker Scepter (2816) | Razorfen Kraul: Death Speaker Jargba [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Crested Scepter (3414, -4.31 DPS) [dungeon]; Verigan's Fist (6953, -5.33 DPS) [quest]; Taskmaster Axe (5194, -5.63 DPS, sim-verified) [dungeon] |
-| off_hand | Orb of Souls (249395) | Enchanting [crafted] | 22.3 healing_power points (3.06 DPS) | yes | Orb of Mystic Insight (249394, -0.29 DPS, sim-verified) [crafted]; Worn Turtle Shell Shield (6447, -0.73 DPS) [dungeon]; Satyr's Rod (15962, -0.77 DPS) [world_drop] |
-| ranged | - | - |  |  |  |
-
-**New at 30:** head: Holy Shroud; neck: Kaleidoscope Chain; shoulder: Death Speaker Mantle; back: Expeditionary's Cape; chest: Death Speaker Robes; wrist: Spidertank Oilrag; hands: Gloves of Old; waist: Mender's Leather Belt; legs: Wisdom's Leather Leggings; feet: Gilded Slippers; finger1: Runemender's Seal; finger2: Ring of Power Regulation; main_hand: Death Speaker Scepter; off_hand: Orb of Souls
-
-No-known-source sample (15 of 536, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3579 Ornate Copper Shoulders; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4797 Fiery Cloak; 4798 Heavy Runed Cloak; 4799 Antiquated Cloak
-
-### Band 40 (human, 50320115000100000-50000000000000000-05030000000000000)
-
-Set DPS (verified): 194.5. Weights run: 4.3s. Verify run: 26.2s. 773 eligible items had no known source.
-
-Race sweep: human 194.5 ± 0.0, dwarf 193.9 ± 0.0 (heal_score); the guide race human is best.
-
-Stat weights (normalized to healing_power = 1.0, error under 25% of the weight to publish - see report.go's isWeightSignificant; a rating-family stat's weight is per RATING point, matching the item tooltip, not per 1% hit/crit/dodge/parry/block/defense): healing_power=1.000 ± 0.051, intellect=1.313 ± 0.008, spirit=0.824 ± 0.005, mp5=4.373 ± 0.015, crit=0.217 ± 0.008 per rating point (14 rating = 1%, 3.040 per %), spell_haste=not significant (0.352 ± 0.122)
-
-| Slot | Item | Source | Score (healing_power points) | Verified | Alternatives |
-|---|---|---|---|---|---|
-| head | Papal Fez (9431) | Uldaman [dungeon] | 51.7 healing_power points (8.51 DPS) | yes | Whitemane's Chapeau (7720, -1.43 DPS) [dungeon]; Holy Shroud (2721, -2.27 DPS) [world_drop]; Miner's Hat of the Deep (9429, -2.87 DPS) [dungeon] |
-| neck | Glowing Eye of Mordresh (10769) | Razorfen Downs: Mordresh Fire Eye [dungeon] | sim-verified (194.5 DPS) | yes | Black Horn Necklace (279863, -1.40 DPS) [dungeon]; Necklace of Calisea (1714, -2.56 DPS) [dungeon]; Triune Amulet (7722, -2.75 DPS) [dungeon] |
-| shoulder | Inquisitor's Shawl (19507) | Scarlet Monastery: High Inquisitor Fairbanks [dungeon] | 39.1 healing_power points (6.43 DPS) | yes | Sheepshear Mantle (13115, -2.16 DPS) [world_drop]; Earthen Silk Shoulders (254033, -2.38 DPS) [crafted]; Green Silken Shoulders (7057, -2.74 DPS) [crafted] |
-| back | Priestess Cloak (274613) | The Drowned City: Var'Taka [dungeon] | sim-verified (194.5 DPS) | yes | Caretaker's Cape (19532, -2.99 DPS) [rep]; Expeditionary's Cape (271922, -3.71 DPS) [rep] |
-| chest | Stormcloth Vest (10020) | Tailoring [crafted] | 64.6 healing_power points (10.63 DPS) | yes | Deathchill Armor (10764, -3.36 DPS) [dungeon]; Dreamweave Vest (10021, -3.82 DPS) [crafted]; Death's Head Vestment (10581, -4.18 DPS) [dungeon] |
-| wrist | Spidertank Oilrag (9448) | Gnomeregan: Electrocutioner 6000 [dungeon] | 22.1 healing_power points (3.64 DPS) | yes | Mindthrust Bracers (1974, -0.40 DPS) [dungeon]; Earthen Silk Cuffs (254019, -1.32 DPS) [crafted]; Guardian Leather Bracers (4260, -1.36 DPS) [crafted] |
-| hands | Mender's Leather Gloves (252530) | Leatherworking [crafted] | sim-verified (194.5 DPS) | yes | Gilded Handwraps (254021, -0.27 DPS) [crafted]; Prefect's Gauntlet (250569, -0.43 DPS) [crafted]; Bonefingers (10765, -0.58 DPS) [dungeon] |
-| waist | Gilded Cord (254037) | Tailoring [crafted] | sim-verified (194.5 DPS) | yes | Big-Belly Belt (286429, -0.66 DPS) [dungeon]; Mender's Leather Belt (252523, -0.93 DPS) [crafted]; Prefect's Belt (250559, -1.03 DPS) [crafted] |
-| legs | Warchief Kilt (7760) | Scarlet Monastery [dungeon] | 43.4 healing_power points (7.14 DPS) | yes | Stoneweaver Leggings (9407, -0.50 DPS) [dungeon]; Wisdom's Leather Leggings (252519, -1.23 DPS) [crafted]; Acolyte's Silvered Chain Leggings (250526, -1.30 DPS) [crafted] |
-| feet | Prefect's Boots (250549) | Blacksmithing [crafted] | 39.8 healing_power points (6.55 DPS) | yes | Mender's Leather Shoes (252533, -0.14 DPS) [crafted]; Mender's Mail Boots (252565, -0.14 DPS) [crafted]; Gilded Slippers (254001, -1.21 DPS) [crafted] |
-| finger1 | Band of Bossman (286428) | Krol'dok Stronghold: Bossman Toof [dungeon] | 26.1 healing_power points (4.30 DPS) | yes | Runemender's Seal (273031, -0.71 DPS) [world]; Ring of Power Regulation (273030, -1.15 DPS) [dungeon]; Philanthropist's Ring (281635, -1.57 DPS) [quest] |
-| finger2 | Lorekeeper's Ring (19524) | Silverwing Sentinels [rep] | 22.1 healing_power points (3.64 DPS) | yes | Runemender's Seal (273031, -0.05 DPS) [world]; Ring of Power Regulation (273030, -0.49 DPS) [dungeon]; Philanthropist's Ring (281635, -0.91 DPS) [quest] |
-| trinket1 | Enriched Seal (271905) | Theramore Expeditionary Force [rep] | sim-verified (194.5 DPS) | yes | - |
-| trinket2 | Ankh of Life (1713) | World drop [world_drop] | sim-verified (194.5 DPS) | yes | - |
-| main_hand | Hand of Righteousness (7721) | Scarlet Monastery: High Inquisitor Whitemane [dungeon] | sim-verified (194.5 DPS) | yes | Death Speaker Scepter (2816, -5.36 DPS) [dungeon]; Taskmaster Axe (5194, -8.06 DPS) [dungeon]; Bookmaker's Scepter (4122, -10.32 DPS) [quest] |
-| off_hand | Orb of Lorica (11262) | In the Name of the Light [quest] | sim-verified (194.5 DPS) | yes | Beacon of Hope (9393, -0.96 DPS) [dungeon]; Battered Viking Shield (9403, -1.63 DPS) [dungeon]; Orb of Souls (249395, -2.17 DPS) [crafted] |
-| ranged | - | - |  |  |  |
-
-**New at 40:** head: Papal Fez; neck: Glowing Eye of Mordresh; shoulder: Inquisitor's Shawl; back: Priestess Cloak; chest: Stormcloth Vest; hands: Mender's Leather Gloves; waist: Gilded Cord; legs: Warchief Kilt; feet: Prefect's Boots; finger1: Band of Bossman; finger2: Lorekeeper's Ring; trinket1: Enriched Seal; trinket2: Ankh of Life; main_hand: Hand of Righteousness; off_hand: Orb of Lorica
-
-No-known-source sample (15 of 773, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3579 Ornate Copper Shoulders; 4081 Blackforge Leggings; 4116 Olmann Sewar; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4797 Fiery Cloak
-
-### Band 50 (human, 50320215012101230-50000000000000000-05030000000000000)
-
-Set DPS (verified): 209.6. Weights run: 10.2s. Verify run: 139.6s. 996 eligible items had no known source.
-
-Race sweep: human 209.7 ± 0.2, dwarf 204.3 ± 0.2 (heal_score); the guide race human is best.
-
-Stat weights (normalized to healing_power = 1.0, error under 25% of the weight to publish - see report.go's isWeightSignificant; a rating-family stat's weight is per RATING point, matching the item tooltip, not per 1% hit/crit/dodge/parry/block/defense): healing_power=1.000 ± 0.204, intellect=1.445 ± 0.024, spirit=0.872 ± 0.013, mp5=5.328 ± 0.026, crit=0.691 ± 0.031 per rating point (14 rating = 1%, 9.673 per %), spell_haste=not significant (1.088 ± 0.393)
-
-| Slot | Item | Source | Score (healing_power points) | Verified | Alternatives |
-|---|---|---|---|---|---|
-| head | Papal Fez (9431) | Uldaman [dungeon] | 54.4 healing_power points (12.83 DPS) | yes | Knight-Lieutenant's Imbued Helmet (220810, +0.00 DPS) [vendor]; Soulcatcher Halo (10630, -0.07 DPS) [dungeon]; Gemburst Circlet (10751, -0.27 DPS) [quest] |
-| neck | Glowing Eye of Mordresh (10769) | Razorfen Downs: Mordresh Fire Eye [dungeon] | 31.6 healing_power points (7.44 DPS) | yes | Gemshard Heart (17707, -0.83 DPS, sim-verified) [dungeon]; Horizon Choker (13085, -1.85 DPS) [world_drop]; Black Horn Necklace (279863, -2.25 DPS) [dungeon] |
-| shoulder | Mantle of Lost Hope (22234) | Blackrock Depths: Lord Roccor [dungeon] | 63.2 healing_power points (14.90 DPS) | yes | Knight-Lieutenant's Imbued Pauldrons (220808, -0.94 DPS) [vendor]; Ironfeather Shoulders (15067, -3.06 DPS, sim-verified) [crafted]; Prefect's Pauldrons (250579, -4.66 DPS) [crafted] |
-| back | Priestess Cloak (274613) | The Drowned City: Var'Taka [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Spritecaster Cape (11623, -3.79 DPS, sim-verified) [dungeon]; Caretaker's Cape (19531, -4.26 DPS) [rep]; Expeditionary's Cape (271921, -4.89 DPS) [rep] |
-| chest | Embrace of the Wind Serpent (12462) | Avatar of Hakkar [world] | 73.6 healing_power points (17.35 DPS) | yes | Knight's Imbued Armor (220813, -0.99 DPS, sim-verified) [vendor]; Ghostweave Vest (14141, -1.07 DPS) [crafted]; Robes of Insight (940, -1.40 DPS) [world_drop] |
-| wrist | Prefect's Wristguards (250584) | Blacksmithing [crafted] | 34.6 healing_power points (8.15 DPS) | yes | Nethergeld Cuffs (254061, -0.02 DPS) [crafted]; Mender's Leather Bracers (252543, -0.05 DPS) [crafted]; Mender's Mail Bracers (252573, -0.05 DPS) [crafted] |
-| hands | Mender's Leather Gauntlets (252551) | Leatherworking [crafted] | sim-decided (no score - a real sim tournament chose this pick) | yes | Mender's Mail Gauntlets (252587, +0.00 DPS) [crafted]; Prefect's Gloves (250554, -0.23 DPS) [crafted]; Gilded Gloves (254095, -0.34 DPS) [crafted] |
-| waist | Mender's Leather Waistguard (252477) (or Mender's Mail Belt (252591)) | Leatherworking [crafted] | 47.3 healing_power points (11.16 DPS) | yes | Mender's Mail Belt (252591, +0.00 DPS) [crafted]; Dawnspire Cord (12466, -0.44 DPS) [dungeon]; Prefect's Waistguard (250574, -0.68 DPS) [crafted] |
-| legs | Knight's Imbued Leggings (220809) | PvP rank 6 · Knight · Alliance [vendor] | 69.1 healing_power points (16.29 DPS) | yes | Senior Designer's Pantaloons (11841, -1.09 DPS, sim-verified) [dungeon]; Jinxed Hoodoo Kilt (9474, -3.32 DPS) [dungeon]; Kilt of the Atal'ai Prophet (10807, -4.33 DPS) [dungeon] |
-| feet | Gilded Sandals (254107) | Tailoring [crafted] | 44.0 healing_power points (10.37 DPS) | yes | Mender's Leather Boots (252472, -0.03 DPS) [crafted]; Mender's Mail Sabatons (252579, -0.03 DPS) [crafted]; Coldstone Slippers (18697, -0.58 DPS) [dungeon] |
-| finger1 | Lorekeeper's Ring (19523) | Silverwing Sentinels [rep] | 33.3 healing_power points (7.85 DPS) | yes | Chivalrous Signet (20505, -1.22 DPS) [quest]; Band of Bossman (286428, -1.64 DPS) [dungeon]; Runemender's Seal (273031, -2.45 DPS) [world] |
-| finger2 | Brainlash (6440) | Zul'Farrak [dungeon] | 29.8 healing_power points (7.03 DPS) | yes | Chivalrous Signet (20505, -0.40 DPS) [quest]; Band of Bossman (286428, -0.81 DPS) [dungeon]; Runemender's Seal (273031, -1.63 DPS) [world] |
-| trinket1 | Enriched Seal (271903) | Theramore Expeditionary Force [rep] | sim-verified (+6.4 DPS vs the runner-up, not corroborated against the finished set) | yes | Uther's Strength (11302, -2.04 DPS) [world_drop]; Sanctified Orb (20512, -2.74 DPS) [quest]; Zarla's Snack Pouch (276744, -3.69 DPS) [dungeon] |
-| trinket2 | Ankh of Life (1713) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | Sanctified Orb (20512, +0.00 DPS) [quest]; Zarla's Snack Pouch (276744, +0.00 DPS) [dungeon]; Uther's Strength (11302, -1.26 DPS, sim-verified) [world_drop] |
-| main_hand | Hand of Righteousness (7721) | Scarlet Monastery: High Inquisitor Whitemane [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Death Speaker Scepter (2816, -7.77 DPS) [dungeon]; Arbiter's Blade (11784, -7.96 DPS) [dungeon]; Inventor's Focal Sword (17719, -8.29 DPS, sim-verified) [dungeon] |
-| off_hand | Gizlock's Hypertech Buckler (17718) | Maraudon: Tinkerer Gizlock [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Orb of Lorica (11262, -3.49 DPS, sim-verified) [quest]; Twisting Essence Jar (249456, -5.37 DPS) [crafted]; Beacon of Hope (9393, -5.49 DPS) [dungeon] |
-| ranged | - | - |  |  |  |
-
-**New at 50:** shoulder: Mantle of Lost Hope; chest: Embrace of the Wind Serpent; wrist: Prefect's Wristguards; hands: Mender's Leather Gauntlets; waist: Mender's Leather Waistguard; legs: Knight's Imbued Leggings; feet: Gilded Sandals; finger1: Lorekeeper's Ring; finger2: Brainlash; trinket1: Enriched Seal; off_hand: Gizlock's Hypertech Buckler
-
-No-known-source sample (15 of 996, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3579 Ornate Copper Shoulders; 4081 Blackforge Leggings; 4116 Olmann Sewar; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4797 Fiery Cloak
-
 ### Band 60 (human, 50320215012101251-50322000000000000-05030000000000000)
 
-Set DPS (verified): 276.1. Weights run: 11.5s. Verify run: 575.1s. 2588 eligible items had no known source.
+Set DPS (verified): 276.1. Weights run: 13.9s. Verify run: 690.9s. 2588 eligible items had no known source.
 
 Race sweep: human 275.8 ± 0.3, dwarf 267.9 ± 0.3 (heal_score); the guide race human is best.
 
@@ -162,13 +34,11 @@ Stat weights (normalized to healing_power = 1.0, error under 25% of the weight t
 | off_hand | Lei of the Lifegiver (19312) | Stormpike Guard [rep] | sim-decided (no score - a real sim tournament chose this pick) | yes | Grand Marshal's Tome of Restoration (234590, +0.00 DPS) [pvp]; Grand Marshal's Barricade (235473, +0.00 DPS) [vendor]; Tome of Divine Right (22319, -0.44 DPS) [dungeon] |
 | ranged | - | - |  |  |  |
 
-**New at 60:** head: Living Crown; neck: Jeweled Amulet of Cainwyn; shoulder: Devout Mantle; back: Drape of Recovery; chest: Devout Robe; wrist: Devout Bracers; hands: Devout Gloves; waist: Devout Belt; legs: Martyr's Legplates; feet: Devout Sandals; finger1: Rosewine Circle; finger2: Band of Mending; trinket1: Burst of Knowledge; trinket2: Shard of the Splithooves; main_hand: The Hammer of Grace; off_hand: Lei of the Lifegiver
-
 No-known-source sample (15 of 2588, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3579 Ornate Copper Shoulders; 4081 Blackforge Leggings; 4116 Olmann Sewar; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4797 Fiery Cloak
 
 ### Band 60, raid preset (human, 50320215012101251-50322000000000000-05030000000000000)
 
-Set DPS (verified): 722.7. Weights run: 6.5s. Verify run: 308.3s. 2588 eligible items had no known source.
+Set DPS (verified): 722.7. Weights run: 7.7s. Verify run: 369.1s. 2588 eligible items had no known source.
 
 Race sweep: human 723.9 ± 0.7, dwarf 707.9 ± 0.7 (heal_score); the guide race human is best.
 
@@ -194,143 +64,13 @@ Stat weights (normalized to healing_power = 1.0, error under 25% of the weight t
 | off_hand | - | - |  |  |  |
 | ranged | - | - |  |  |  |
 
-**New at 60:** head: Living Crown; neck: Jeweled Amulet of Cainwyn; shoulder: Devout Mantle; back: Drape of Recovery; chest: Devout Robe; wrist: Devout Bracers; hands: Theramore Handwraps; waist: Devout Belt; legs: Martyr's Legplates; feet: Devout Sandals; finger1: Fordring's Seal; finger2: Band of Mending; trinket1: Burst of Knowledge; trinket2: Dormant Heart of the Mountain; main_hand: Hammer of the Grand Crusader
-
 No-known-source sample (15 of 2588, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3579 Ornate Copper Shoulders; 4081 Blackforge Leggings; 4116 Olmann Sewar; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4797 Fiery Cloak
 
 ## Horde
 
-### Band 20 (undead, 50320001000000000-00000000000000000-00000000000000000)
-
-Set DPS (verified): 47.9. Weights run: 4.8s. Verify run: 31.9s. 297 eligible items had no known source.
-
-Race sweep: undead 47.9 ± 0.0 (heal_score); the guide race undead is best.
-
-Stat weights (normalized to healing_power = 1.0, error under 25% of the weight to publish - see report.go's isWeightSignificant; a rating-family stat's weight is per RATING point, matching the item tooltip, not per 1% hit/crit/dodge/parry/block/defense): healing_power=1.000 ± 0.030, intellect=1.005 ± 0.006, spirit=0.883 ± 0.004, mp5=3.917 ± 0.010, crit=0.112 ± 0.005 per rating point (14 rating = 1%, 1.570 per %), spell_haste=5.956 ± 0.172
-
-| Slot | Item | Source | Score (healing_power points) | Verified | Alternatives |
-|---|---|---|---|---|---|
-| head | Acolyte's Silvered Chain Helm (250531) | Blacksmithing [crafted] | 21.0 healing_power points (2.82 DPS) | yes | Pristine Circlet (253949, -0.46 DPS, sim-verified) [crafted]; Wisdom's Leather Hood (252507, -0.54 DPS) [crafted]; Crusader's Silvered Chain Helm (250532, -1.34 DPS) [crafted] |
-| neck | Roadwatcher's Confidence (281265) | Watching the Roads [quest] | 2.6 healing_power points (0.36 DPS) | yes | Scholarly Pendant (277203, -0.25 DPS, sim-verified) [quest] |
-| shoulder | Magician's Mantle (12998) | World drop [world_drop] | 14.0 healing_power points (1.89 DPS) | yes | Reinforced Woolen Shoulders (4315, -0.68 DPS) [crafted]; Serpent's Shoulders (5404, -1.06 DPS) [dungeon]; Slime-encrusted Pads (6461, -1.47 DPS, sim-verified) [dungeon] |
-| back | Battle Healer's Cloak (20427) | Warsong Outriders [rep] | sim-verified (47.9 DPS) | yes | Heavy Woolen Cloak (4311, -0.76 DPS, sim-verified) [crafted]; Pearl-clasped Cloak (5542, -0.77 DPS) [crafted]; Sanguine Cape (14376, -0.91 DPS) [world_drop] |
-| chest | Wisdom's Leather Armor (252493) | Leatherworking [crafted] | 22.7 healing_power points (3.05 DPS) | yes | Acolyte's Chain Shirt (250491, -0.22 DPS) [crafted]; Filigreed Pristine Gown (253901, -0.27 DPS) [crafted]; Corsair's Overshirt (5202, -0.62 DPS) [dungeon] |
-| wrist | Mindthrust Bracers (1974) | Shadowfang Keep [dungeon] | 16.8 healing_power points (2.25 DPS) | yes | Owl Bracers (4796, -1.58 DPS) [vendor]; Bright Bracers (3647, -1.71 DPS) [world_drop]; Drakewing Bands (12999, -1.92 DPS, sim-verified) [world_drop] |
-| hands | Acolyte's Gloves (250511) | Blacksmithing [crafted] | 15.0 healing_power points (2.02 DPS) | yes | Pristine Gloves (253913, -0.14 DPS) [crafted]; Wisdom's Leather Gloves (252499, -0.20 DPS, sim-verified) [crafted]; Stormrider's Leather Gloves (252498, -0.81 DPS) [crafted] |
-| waist | Pristine Sash (253925) | Tailoring [crafted] | 15.0 healing_power points (2.02 DPS) | yes | Acolyte's Chain Belt (250516, -0.31 DPS, sim-verified) [crafted]; Wisdom's Leather Belt (252433, -0.40 DPS) [crafted]; Novice Ardent's Sash (253887, -0.45 DPS) [crafted] |
-| legs | Wisdom's Leather Pants (252503) | Leatherworking [crafted] | 29.6 healing_power points (3.97 DPS) | yes | Acolyte's Chain Leggings (250496, +0.00 DPS, sim-verified) [crafted]; Filigreed Pristine Leggings (253937, -0.27 DPS) [crafted]; Stormrider's Leather Pants (252502, -1.34 DPS) [crafted] |
-| feet | Acolyte's Boots (250506) (or Wisdom's Leather Boots (252444)) | Blacksmithing [crafted] | 16.0 healing_power points (2.15 DPS) | yes | Wisdom's Leather Boots (252444, +0.00 DPS) [crafted]; Glowing Copper Boots (250482, -0.40 DPS) [crafted]; Black Whelp Slippers (252424, -0.40 DPS) [crafted] |
-| finger1 | Advisor's Ring (20426) | Warsong Outriders [rep] | 12.8 healing_power points (1.72 DPS) | yes | Band of Purification (12996, -1.01 DPS) [world_drop]; Loop of Sacrifice (281673, -1.05 DPS) [quest]; Volcanic Rock Ring (12053, -1.32 DPS) [world_drop] |
-| finger2 | Lavishly Jeweled Ring (1156) | The Deadmines: Gilnid [dungeon] | 6.0 healing_power points (0.81 DPS) | yes | Loop of Sacrifice (281673, -0.14 DPS) [quest]; Volcanic Rock Ring (12053, -0.41 DPS) [world_drop]; Band of Purification (12996, -0.70 DPS, sim-verified) [world_drop] |
-| trinket1 | - | - |  |  |  |
-| trinket2 | - | - |  |  |  |
-| main_hand | Taskmaster Axe (5194) | The Deadmines: Sneed [dungeon] | 52.1 healing_power points (6.99 DPS) | yes | The Stitcher (279874, -2.59 DPS, sim-verified) [quest]; Pathfinder's Clearway (277288, -4.57 DPS) [quest]; Sword of the Fallen (286977, -5.78 DPS) [dungeon] |
-| off_hand | - | - |  |  |  |
-| ranged | - | - |  |  |  |
-
-**New at 20:** head: Acolyte's Silvered Chain Helm; neck: Roadwatcher's Confidence; shoulder: Magician's Mantle; back: Battle Healer's Cloak; chest: Wisdom's Leather Armor; wrist: Mindthrust Bracers; hands: Acolyte's Gloves; waist: Pristine Sash; legs: Wisdom's Leather Pants; feet: Acolyte's Boots; finger1: Advisor's Ring; finger2: Lavishly Jeweled Ring; main_hand: Taskmaster Axe
-
-No-known-source sample (15 of 297, see the JSON for more): 1189 Overseer's Ring; 1832 Lucky Trousers; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2952 Fine Light Hide Jerkin; 3579 Ornate Copper Shoulders; 4642 Star of Xil'yeh; 5255 Quilboar Tomahawk; 5821 Darkstalker Boots; 5822 Hedgeseed Gauntlets; 5968 Rugged Boots; 6189 Durable Chain Shoulders; 6360 Steelscale Crushfish; 6478 Rat Stompers
-
-### Band 30 (undead, 50320015000100000-40000000000000000-00000000000000000)
-
-Set DPS (verified): 104.7. Weights run: 5.6s. Verify run: 39.1s. 523 eligible items had no known source.
-
-Race sweep: undead 104.7 ± 0.0 (heal_score); the guide race undead is best.
-
-Stat weights (normalized to healing_power = 1.0, error under 25% of the weight to publish - see report.go's isWeightSignificant; a rating-family stat's weight is per RATING point, matching the item tooltip, not per 1% hit/crit/dodge/parry/block/defense): healing_power=1.000 ± 0.049, intellect=2.262 ± 0.011, spirit=1.555 ± 0.007, mp5=8.511 ± 0.016, crit=0.412 ± 0.011 per rating point (14 rating = 1%, 5.767 per %), spell_haste=-1.291 ± 0.137
-
-| Slot | Item | Source | Score (healing_power points) | Verified | Alternatives |
-|---|---|---|---|---|---|
-| head | Holy Shroud (2721) | World drop [world_drop] | sim-verified (+0.6 DPS vs the runner-up, not corroborated against the finished set) | yes | Enduring Cap (3020, -0.56 DPS, sim-verified) [world_drop]; Nightsky Cowl (4039, -1.02 DPS) [world_drop]; Dokebi Hat (14584, -1.33 DPS) [world_drop] |
-| neck | Kaleidoscope Chain (13084) | World drop [world_drop] | 15.3 healing_power points (2.09 DPS) | yes | Archmagister's Faceted Pendant (273049, -0.23 DPS) [world]; Crystal Starfire Medallion (5003, -0.31 DPS, sim-verified) [world_drop]; Darkspear Warding Pendant (272075, -0.54 DPS) [vendor] |
-| shoulder | Death Speaker Mantle (6685) | Razorfen Kraul: Death Speaker Jargba [dungeon] | 30.9 healing_power points (4.23 DPS) | yes | Bloodmage Mantle (7684, -0.11 DPS, sim-verified) [dungeon]; Nightsky Mantle (4718, -0.69 DPS) [world_drop]; Slime-encrusted Pads (6461, -0.73 DPS) [dungeon] |
-| back | Darkspear Raider's Cloak (272078) | Creeg Bothunk [vendor] | sim-decided (no score - a real sim tournament chose this pick) | yes | Battle Healer's Cloak (19529, -0.49 DPS) [rep]; Glowing Thresher Cape (6901, -0.65 DPS, sim-verified) [dungeon]; Resilient Cape (14400, -1.26 DPS) [world_drop] |
-| chest | Death Speaker Robes (6682) | Razorfen Kraul: Death Speaker Jargba [dungeon] | sim-verified (+0.4 DPS vs the runner-up, not corroborated against the finished set) | yes | Pristine Gown (253961, -0.39 DPS) [crafted]; Beguiler Robes (7728, -0.43 DPS, sim-verified) [dungeon]; Wisdom's Leather Tunic (252511, -0.55 DPS) [crafted] |
-| wrist | Mindthrust Bracers (1974) | Shadowfang Keep [dungeon] | 36.8 healing_power points (5.05 DPS) | yes | Spidertank Oilrag (9448, -0.12 DPS, sim-verified) [dungeon]; Nightsky Wristbands (6407, -2.55 DPS) [world_drop]; Glowing Magical Bracelets (13106, -2.57 DPS) [world_drop] |
-| hands | Gloves of Old (9395) | World drop [world_drop] | 30.0 healing_power points (4.11 DPS) | yes | Hotshot Pilot's Gloves (9491, -0.56 DPS) [dungeon]; Truefaith Gloves (7049, -1.12 DPS) [crafted]; Acolyte's Gloves (250511, -1.19 DPS) [crafted] |
-| waist | Mender's Leather Belt (252523) | Leatherworking [crafted] | 41.9 healing_power points (5.74 DPS) | yes | Prefect's Belt (250559, -0.56 DPS) [crafted]; Skycaller's Leather Belt (252522, -1.66 DPS) [crafted]; Defiler's Lizardhide Girdle (20172, -2.02 DPS) [rep] |
-| legs | Wisdom's Leather Leggings (252519) | Leatherworking [crafted] | 47.7 healing_power points (6.54 DPS) | yes | Pristine Leggings (253987, -0.29 DPS) [crafted]; Acolyte's Silvered Chain Leggings (250526, -0.63 DPS) [crafted]; Leech Pants (6910, -0.78 DPS, sim-verified) [dungeon] |
-| feet | Gilded Slippers (254001) | Tailoring [crafted] | 42.1 healing_power points (5.76 DPS) | yes | Acidic Walkers (9454, -2.47 DPS, sim-verified) [dungeon]; Acolyte's Boots (250506, -2.70 DPS) [crafted]; Wisdom's Leather Boots (252444, -2.70 DPS) [crafted] |
-| finger1 | Runemender's Seal (273031) | Arcane Anomaly [world] | 31.9 healing_power points (4.37 DPS) | yes | Advisor's Ring (19521, -1.08 DPS) [rep]; Electrocutioner Lagnut (9447, -1.65 DPS) [dungeon] |
-| finger2 | Ring of Power Regulation (273030) | Excavation Site: Wetlands: Relic Guardian [dungeon] | 31.5 healing_power points (4.32 DPS) | yes | Advisor's Ring (19521, -0.74 DPS, sim-verified) [rep]; Electrocutioner Lagnut (9447, -1.60 DPS) [dungeon] |
-| trinket1 | - | - |  |  |  |
-| trinket2 | - | - |  |  |  |
-| main_hand | Death Speaker Scepter (2816) | Razorfen Kraul: Death Speaker Jargba [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Crested Scepter (3414, -4.31 DPS) [dungeon]; The Stitcher (279874, -5.21 DPS) [quest]; Taskmaster Axe (5194, -5.72 DPS, sim-verified) [dungeon] |
-| off_hand | Orb of Souls (249395) | Enchanting [crafted] | 22.3 healing_power points (3.06 DPS) | yes | Orb of Mystic Insight (249394, -0.36 DPS, sim-verified) [crafted]; Witch's Finger (16887, -0.58 DPS) [quest]; Worn Turtle Shell Shield (6447, -0.73 DPS) [dungeon] |
-| ranged | - | - |  |  |  |
-
-**New at 30:** head: Holy Shroud; neck: Kaleidoscope Chain; shoulder: Death Speaker Mantle; back: Darkspear Raider's Cloak; chest: Death Speaker Robes; hands: Gloves of Old; waist: Mender's Leather Belt; legs: Wisdom's Leather Leggings; feet: Gilded Slippers; finger1: Runemender's Seal; finger2: Ring of Power Regulation; main_hand: Death Speaker Scepter; off_hand: Orb of Souls
-
-No-known-source sample (15 of 523, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3579 Ornate Copper Shoulders; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 5000 Coral Band; 5004 Mark of the Kirin Tor
-
-### Band 40 (undead, 50320115000100000-50000000000000000-05030000000000000)
-
-Set DPS (verified): 193.9. Weights run: 4.3s. Verify run: 25.1s. 757 eligible items had no known source.
-
-Race sweep: undead 193.9 ± 0.0 (heal_score); the guide race undead is best.
-
-Stat weights (normalized to healing_power = 1.0, error under 25% of the weight to publish - see report.go's isWeightSignificant; a rating-family stat's weight is per RATING point, matching the item tooltip, not per 1% hit/crit/dodge/parry/block/defense): healing_power=1.000 ± 0.051, intellect=1.313 ± 0.008, spirit=0.824 ± 0.005, mp5=4.373 ± 0.015, crit=0.217 ± 0.008 per rating point (14 rating = 1%, 3.040 per %), spell_haste=not significant (0.352 ± 0.122)
-
-| Slot | Item | Source | Score (healing_power points) | Verified | Alternatives |
-|---|---|---|---|---|---|
-| head | Papal Fez (9431) | Uldaman [dungeon] | 51.7 healing_power points (8.51 DPS) | yes | Whitemane's Chapeau (7720, -1.43 DPS) [dungeon]; Holy Shroud (2721, -2.27 DPS) [world_drop]; Miner's Hat of the Deep (9429, -2.87 DPS) [dungeon] |
-| neck | Glowing Eye of Mordresh (10769) | Razorfen Downs: Mordresh Fire Eye [dungeon] | sim-verified (193.9 DPS) | yes | Black Horn Necklace (279863, -1.40 DPS) [dungeon]; Necklace of Calisea (1714, -2.56 DPS) [dungeon]; Triune Amulet (7722, -2.75 DPS) [dungeon] |
-| shoulder | Inquisitor's Shawl (19507) | Scarlet Monastery: High Inquisitor Fairbanks [dungeon] | 39.1 healing_power points (6.43 DPS) | yes | Sheepshear Mantle (13115, -2.16 DPS) [world_drop]; Earthen Silk Shoulders (254033, -2.38 DPS) [crafted]; Green Silken Shoulders (7057, -2.74 DPS) [crafted] |
-| back | Priestess Cloak (274613) | The Drowned City: Var'Taka [dungeon] | sim-verified (193.8 DPS) | yes | Battle Healer's Cloak (19528, -2.99 DPS) [rep]; Darkspear Raider's Cloak (272077, -3.71 DPS) [vendor] |
-| chest | Stormcloth Vest (10020) | Tailoring [crafted] | 64.6 healing_power points (10.63 DPS) | yes | Deathchill Armor (10764, -3.36 DPS) [dungeon]; Dreamweave Vest (10021, -3.82 DPS) [crafted]; Death's Head Vestment (10581, -4.18 DPS) [dungeon] |
-| wrist | Spidertank Oilrag (9448) | Gnomeregan: Electrocutioner 6000 [dungeon] | 22.1 healing_power points (3.64 DPS) | yes | Mindthrust Bracers (1974, -0.40 DPS) [dungeon]; Radiant Silver Bracers (4545, -1.25 DPS) [quest]; Earthen Silk Cuffs (254019, -1.32 DPS) [crafted] |
-| hands | Mender's Leather Gloves (252530) | Leatherworking [crafted] | sim-verified (193.9 DPS) | yes | Gilded Handwraps (254021, -0.27 DPS) [crafted]; Prefect's Gauntlet (250569, -0.43 DPS) [crafted]; Bonefingers (10765, -0.58 DPS) [dungeon] |
-| waist | Gilded Cord (254037) | Tailoring [crafted] | sim-verified (193.9 DPS) | yes | Big-Belly Belt (286429, -0.66 DPS) [dungeon]; Mender's Leather Belt (252523, -0.93 DPS) [crafted]; Prefect's Belt (250559, -1.03 DPS) [crafted] |
-| legs | Warchief Kilt (7760) | Scarlet Monastery [dungeon] | 43.4 healing_power points (7.14 DPS) | yes | Stoneweaver Leggings (9407, -0.50 DPS) [dungeon]; Wisdom's Leather Leggings (252519, -1.23 DPS) [crafted]; Acolyte's Silvered Chain Leggings (250526, -1.30 DPS) [crafted] |
-| feet | Prefect's Boots (250549) | Blacksmithing [crafted] | 39.8 healing_power points (6.55 DPS) | yes | Mender's Leather Shoes (252533, -0.14 DPS) [crafted]; Mender's Mail Boots (252565, -0.14 DPS) [crafted]; Gilded Slippers (254001, -1.21 DPS) [crafted] |
-| finger1 | Band of Bossman (286428) | Krol'dok Stronghold: Bossman Toof [dungeon] | 26.1 healing_power points (4.30 DPS) | yes | Runemender's Seal (273031, -0.71 DPS) [world]; Ring of Power Regulation (273030, -1.15 DPS) [dungeon]; Philanthropist's Ring (281635, -1.57 DPS) [quest] |
-| finger2 | Advisor's Ring (19520) | Warsong Outriders [rep] | sim-verified (193.9 DPS) | yes | Runemender's Seal (273031, -0.05 DPS) [world]; Ring of Power Regulation (273030, -0.49 DPS) [dungeon]; Philanthropist's Ring (281635, -0.91 DPS) [quest] |
-| trinket1 | Darkspear Voodoo Seal (272059) | Creeg Bothunk [vendor] | sim-decided (no score - a real sim tournament chose this pick) | yes | - |
-| trinket2 | Ankh of Life (1713) | World drop [world_drop] | sim-verified (193.8 DPS) | yes | - |
-| main_hand | Hand of Righteousness (7721) | Scarlet Monastery: High Inquisitor Whitemane [dungeon] | sim-verified (193.8 DPS) | yes | Death Speaker Scepter (2816, -5.36 DPS) [dungeon]; Taskmaster Axe (5194, -8.06 DPS) [dungeon]; Skullbreaker (17039, -10.54 DPS) [quest] |
-| off_hand | Prophetic Cane (6803) | Into The Scarlet Monastery [quest] | sim-verified (193.9 DPS) | yes | Beacon of Hope (9393, -0.53 DPS) [dungeon]; Forcestone Buckler (17508, -0.64 DPS) [quest]; Omega Orb (7749, -1.05 DPS) [quest] |
-| ranged | - | - |  |  |  |
-
-**New at 40:** head: Papal Fez; neck: Glowing Eye of Mordresh; shoulder: Inquisitor's Shawl; back: Priestess Cloak; chest: Stormcloth Vest; wrist: Spidertank Oilrag; hands: Mender's Leather Gloves; waist: Gilded Cord; legs: Warchief Kilt; feet: Prefect's Boots; finger1: Band of Bossman; finger2: Advisor's Ring; trinket1: Darkspear Voodoo Seal; trinket2: Ankh of Life; main_hand: Hand of Righteousness; off_hand: Prophetic Cane
-
-No-known-source sample (15 of 757, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3579 Ornate Copper Shoulders; 4081 Blackforge Leggings; 4116 Olmann Sewar; 4196 Feathered Mantle; 4642 Star of Xil'yeh
-
-### Band 50 (undead, 50320215012101230-50000000000000000-05030000000000000)
-
-Set DPS (verified): 203.5. Weights run: 10.2s. Verify run: 136.0s. 996 eligible items had no known source.
-
-Race sweep: undead 203.5 ± 0.2 (heal_score); the guide race undead is best.
-
-Stat weights (normalized to healing_power = 1.0, error under 25% of the weight to publish - see report.go's isWeightSignificant; a rating-family stat's weight is per RATING point, matching the item tooltip, not per 1% hit/crit/dodge/parry/block/defense): healing_power=1.000 ± 0.204, intellect=1.445 ± 0.024, spirit=0.872 ± 0.013, mp5=5.328 ± 0.026, crit=0.691 ± 0.031 per rating point (14 rating = 1%, 9.673 per %), spell_haste=not significant (1.088 ± 0.393)
-
-| Slot | Item | Source | Score (healing_power points) | Verified | Alternatives |
-|---|---|---|---|---|---|
-| head | Papal Fez (9431) | Uldaman [dungeon] | 54.4 healing_power points (12.83 DPS) | yes | Soulcatcher Halo (10630, -0.07 DPS) [dungeon]; Gemburst Circlet (10751, -0.27 DPS) [quest]; Cassandra's Grace (13102, -0.60 DPS) [world_drop] |
-| neck | Glowing Eye of Mordresh (10769) | Razorfen Downs: Mordresh Fire Eye [dungeon] | 31.6 healing_power points (7.44 DPS) | yes | Gemshard Heart (17707, -0.97 DPS, sim-verified) [dungeon]; Horizon Choker (13085, -1.85 DPS) [world_drop]; Black Horn Necklace (279863, -2.25 DPS) [dungeon] |
-| shoulder | Mantle of Lost Hope (22234) | Blackrock Depths: Lord Roccor [dungeon] | 63.2 healing_power points (14.90 DPS) | yes | Ironfeather Shoulders (15067, -3.30 DPS, sim-verified) [crafted]; Prefect's Pauldrons (250579, -4.66 DPS) [crafted]; Mender's Leather Shoulders (252538, -4.74 DPS) [crafted] |
-| back | Priestess Cloak (274613) | The Drowned City: Var'Taka [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Battle Healer's Cloak (19527, -4.26 DPS) [rep]; Spritecaster Cape (11623, -4.29 DPS, sim-verified) [dungeon]; Deep Woodlands Cloak (19121, -4.79 DPS) [quest] |
-| chest | Embrace of the Wind Serpent (12462) | Avatar of Hakkar [world] | 73.6 healing_power points (17.35 DPS) | yes | Robes of Insight (940, -1.40 DPS) [world_drop]; Ghostweave Vest (14141, -1.59 DPS, sim-verified) [crafted]; Stormcloth Vest (10020, -2.04 DPS) [crafted] |
-| wrist | Prefect's Wristguards (250584) | Blacksmithing [crafted] | 34.6 healing_power points (8.15 DPS) | yes | Mender's Leather Bracers (252543, -0.05 DPS) [crafted]; Mender's Mail Bracers (252573, -0.05 DPS) [crafted]; Nethergeld Cuffs (254061, -0.31 DPS, sim-verified) [crafted] |
-| hands | Mender's Leather Gauntlets (252551) | Leatherworking [crafted] | sim-decided (no score - a real sim tournament chose this pick) | yes | Mender's Mail Gauntlets (252587, +0.00 DPS) [crafted]; Prefect's Gloves (250554, -0.23 DPS) [crafted]; Gilded Gloves (254095, -0.34 DPS) [crafted] |
-| waist | Mender's Leather Waistguard (252477) (or Mender's Mail Belt (252591)) | Leatherworking [crafted] | 47.3 healing_power points (11.16 DPS) | yes | Mender's Mail Belt (252591, +0.00 DPS) [crafted]; Dawnspire Cord (12466, -0.44 DPS) [dungeon]; Prefect's Waistguard (250574, -0.68 DPS) [crafted] |
-| legs | Senior Designer's Pantaloons (11841) | Blackrock Depths: General Angerforge [dungeon] | 62.8 healing_power points (14.81 DPS) | yes | Jinxed Hoodoo Kilt (9474, -2.27 DPS, sim-verified) [dungeon]; Kilt of the Atal'ai Prophet (10807, -2.85 DPS) [dungeon]; Warchief Kilt (7760, -4.23 DPS) [dungeon] |
-| feet | Gilded Sandals (254107) | Tailoring [crafted] | 44.0 healing_power points (10.37 DPS) | yes | Mender's Leather Boots (252472, -0.03 DPS) [crafted]; Mender's Mail Sabatons (252579, -0.03 DPS) [crafted]; Coldstone Slippers (18697, -0.58 DPS) [dungeon] |
-| finger1 | Advisor's Ring (19519) | Warsong Outriders [rep] | 33.3 healing_power points (7.85 DPS) | yes | Band of Bossman (286428, -1.64 DPS) [dungeon]; Runemender's Seal (273031, -2.45 DPS) [world]; Cyclopean Band (11824, -2.52 DPS) [dungeon] |
-| finger2 | Brainlash (6440) | Zul'Farrak [dungeon] | 29.8 healing_power points (7.03 DPS) | yes | Band of Bossman (286428, -0.60 DPS, sim-verified) [dungeon]; Runemender's Seal (273031, -1.63 DPS) [world]; Cyclopean Band (11824, -1.70 DPS) [dungeon] |
-| trinket1 | Darkspear Voodoo Seal (272061) | Creeg Bothunk [vendor] | sim-verified (+6.6 DPS vs the runner-up, not corroborated against the finished set) | yes | Uther's Strength (11302, -2.04 DPS) [world_drop]; Zarla's Snack Pouch (276744, -3.69 DPS) [dungeon]; Evonice's Landin' Pilla (18951, -4.22 DPS) [quest] |
-| trinket2 | Ankh of Life (1713) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | Zarla's Snack Pouch (276744, +0.00 DPS) [dungeon]; Evonice's Landin' Pilla (18951, -0.41 DPS) [quest]; Uther's Strength (11302, -1.24 DPS, sim-verified) [world_drop] |
-| main_hand | Hand of Righteousness (7721) | Scarlet Monastery: High Inquisitor Whitemane [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Death Speaker Scepter (2816, -7.77 DPS) [dungeon]; Arbiter's Blade (11784, -7.96 DPS) [dungeon]; Inventor's Focal Sword (17719, -8.39 DPS, sim-verified) [dungeon] |
-| off_hand | Gizlock's Hypertech Buckler (17718) | Maraudon: Tinkerer Gizlock [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Prophetic Cane (6803, -4.53 DPS, sim-verified) [quest]; Twisting Essence Jar (249456, -5.37 DPS) [crafted]; Beacon of Hope (9393, -5.49 DPS) [dungeon] |
-| ranged | - | - |  |  |  |
-
-**New at 50:** shoulder: Mantle of Lost Hope; chest: Embrace of the Wind Serpent; wrist: Prefect's Wristguards; hands: Mender's Leather Gauntlets; waist: Mender's Leather Waistguard; legs: Senior Designer's Pantaloons; feet: Gilded Sandals; finger1: Advisor's Ring; finger2: Brainlash; trinket1: Darkspear Voodoo Seal; off_hand: Gizlock's Hypertech Buckler
-
-No-known-source sample (15 of 996, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3579 Ornate Copper Shoulders; 4081 Blackforge Leggings; 4116 Olmann Sewar; 4196 Feathered Mantle; 4642 Star of Xil'yeh
-
 ### Band 60 (undead, 50320215012101251-50322000000000000-05030000000000000)
 
-Set DPS (verified): 267.9. Weights run: 11.5s. Verify run: 531.9s. 2621 eligible items had no known source.
+Set DPS (verified): 267.9. Weights run: 13.9s. Verify run: 640.8s. 2621 eligible items had no known source.
 
 Race sweep: undead 267.9 ± 0.3 (heal_score); the guide race undead is best.
 
@@ -356,13 +96,11 @@ Stat weights (normalized to healing_power = 1.0, error under 25% of the weight t
 | off_hand | - | - |  |  |  |
 | ranged | - | - |  |  |  |
 
-**New at 60:** head: Living Crown; neck: Jeweled Amulet of Cainwyn; shoulder: Devout Mantle; back: Gracious Cape; chest: Devout Robe; wrist: Devout Bracers; hands: Devout Gloves; waist: Devout Belt; legs: Martyr's Legplates; feet: Devout Sandals; finger1: Rosewine Circle; finger2: Band of Mending; trinket1: Burst of Knowledge; trinket2: Shard of the Splithooves; main_hand: Hammer of the Grand Crusader
-
 No-known-source sample (15 of 2621, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3579 Ornate Copper Shoulders; 4081 Blackforge Leggings; 4116 Olmann Sewar; 4196 Feathered Mantle; 4642 Star of Xil'yeh
 
 ### Band 60, raid preset (undead, 50320215012101251-50322000000000000-05030000000000000)
 
-Set DPS (verified): 706.7. Weights run: 6.5s. Verify run: 313.4s. 2621 eligible items had no known source.
+Set DPS (verified): 706.7. Weights run: 7.7s. Verify run: 376.1s. 2621 eligible items had no known source.
 
 Race sweep: undead 707.4 ± 0.7 (heal_score); the guide race undead is best.
 
@@ -387,8 +125,6 @@ Stat weights (normalized to healing_power = 1.0, error under 25% of the weight t
 | main_hand | Hammer of the Grand Crusader (18717) | Stratholme: Balnazzar [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Hammer of Divine Might (22333, -3.12 DPS) [dungeon]; Gravetoll Gavel (276069, -7.34 DPS) [dungeon]; High Warlord's Battle Mace (23464, -23.08 DPS) [vendor] |
 | off_hand | - | - |  |  |  |
 | ranged | - | - |  |  |  |
-
-**New at 60:** head: Living Crown; neck: Jeweled Amulet of Cainwyn; shoulder: Devout Mantle; back: Drape of Recovery; chest: Devout Robe; wrist: Devout Bracers; hands: Raider Handwraps; waist: Devout Belt; legs: Martyr's Legplates; feet: Devout Sandals; finger1: Fordring's Seal; finger2: Rosewine Circle; trinket1: Dormant Heart of the Mountain; trinket2: Burst of Knowledge; main_hand: Hammer of the Grand Crusader
 
 No-known-source sample (15 of 2621, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3579 Ornate Copper Shoulders; 4081 Blackforge Leggings; 4116 Olmann Sewar; 4196 Feathered Mantle; 4642 Star of Xil'yeh
 
