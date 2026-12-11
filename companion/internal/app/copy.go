@@ -292,4 +292,3 @@ func CopyInstallAddon(folder string) string {
 // CopyForInstall puts an install's name before its lines when the Addon row
 // speaks for more than one.
 func CopyForInstall(folder, line string) string { return folder + ": " + line }
-
