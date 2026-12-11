@@ -4884,7 +4884,6 @@ components:
         scale_reference_stat: { type: string }
         set_dps: { type: number }
         role: { type: string, enum: [dps, healer, tank], description: "The spec's role. A healer band's dps_delta and set_dps are healing per second; a tank band's are its tank score." }
-        new_at_band: { type: array, items: { type: string }, description: "\"slot: item name\" for each pick new at this band." }
         weights:
           type: array
           items:

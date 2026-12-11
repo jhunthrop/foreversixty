@@ -752,8 +752,6 @@ public struct BisBand: Codable, Sendable, Equatable {
     public let setDps: Double?
     /// The spec's role. A healer band's dps_delta and set_dps are healing per second; a tank band's are its tank score.
     public let role: String?
-    /// "slot: item name" for each pick new at this band.
-    public let newAtBand: [String]?
     public let weights: [BisWeight]
     public let slots: [BisSlot]
 
@@ -770,7 +768,6 @@ public struct BisBand: Codable, Sendable, Equatable {
         scaleReferenceStat: String? = nil,
         setDps: Double? = nil,
         role: String? = nil,
-        newAtBand: [String]? = nil,
         weights: [BisWeight] = [],
         slots: [BisSlot] = []
     ) {
@@ -786,7 +783,6 @@ public struct BisBand: Codable, Sendable, Equatable {
         self.scaleReferenceStat = scaleReferenceStat
         self.setDps = setDps
         self.role = role
-        self.newAtBand = newAtBand
         self.weights = weights
         self.slots = slots
     }
@@ -805,7 +801,6 @@ public struct BisBand: Codable, Sendable, Equatable {
         scaleReferenceStat = try c.decodeIfPresent(String.self, forKey: .scaleReferenceStat)
         setDps = try c.decodeIfPresent(Double.self, forKey: .setDps)
         role = try c.decodeIfPresent(String.self, forKey: .role)
-        newAtBand = try c.decodeIfPresent([String].self, forKey: .newAtBand)
         weights = try c.decodeIfPresent([BisWeight].self, forKey: .weights) ?? []
         slots = try c.decodeIfPresent([BisSlot].self, forKey: .slots) ?? []
     }

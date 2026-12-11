@@ -307,8 +307,6 @@ data class BisBand(
     @SerialName("set_dps") val setDps: Double? = null,
     /** The spec's role. A healer band's dps_delta and set_dps are healing per second; a tank band's are its tank score. */
     @SerialName("role") val role: String? = null,
-    /** "slot: item name" for each pick new at this band. */
-    @SerialName("new_at_band") val newAtBand: List<String>? = null,
     @SerialName("weights") val weights: List<BisWeight> = emptyList(),
     @SerialName("slots") val slots: List<BisSlot> = emptyList(),
 )
