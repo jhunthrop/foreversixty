@@ -119,6 +119,8 @@ jobs:
             !/design/reviews/
             !/design/mocks/
             /design/mocks/ws_lib.py
+            /design/mocks/addon/dark-ledger/addon.css
+            /design/mocks/addon/dark-ledger/vendor/
             !/docs/superpowers/reviews/
       - uses: ./.github/actions/data-builds
       - uses: actions/setup-node@v4
