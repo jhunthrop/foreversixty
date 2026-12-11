@@ -81,7 +81,6 @@ struct SimResultModel: Equatable, Sendable {
     static func kindLabel(_ kind: String) -> String {
         switch kind {
         case "gear": Copy.simsKindGear
-        case "talents": Copy.simsKindTalents
         case "drops": Copy.simsKindDrops
         case "weights": Copy.simsKindWeights
         default: Copy.simsKindRun

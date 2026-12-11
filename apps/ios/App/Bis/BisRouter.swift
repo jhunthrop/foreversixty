@@ -2,7 +2,7 @@ import Foundation
 import Observation
 import Routing
 
-/// A request for the BiS tab to show one list (a guide's Gear row, a `/app/bis` link).
+/// A request for the BiS tab to show one list (a tier row, a `/app/bis` link).
 struct BisRequest: Equatable, Sendable {
     let spec: String
     let range: BisRange
@@ -15,11 +15,17 @@ struct BisRequest: Equatable, Sendable {
 @Observable
 final class BisRouter {
     private(set) var request: BisRequest?
-    static let raidLinkBand = "p1"
+    /// A request for the Tiers segment (the menu's Tier list row, `/tiers`); new each time.
+    private(set) var tiersRequest: UUID?
 
-    /// A guide's Gear row: that spec at the band with the raid preset.
-    func openRaid(spec: String, band: Int) {
-        request = BisRequest(spec: spec, range: BisRange(band: band, preset: BisRange.raidPreset))
+    /// Gear's Tiers segment.
+    func openTiers() {
+        tiersRequest = UUID()
+    }
+
+    /// That spec's level 60 raid list (a tier row, a `/app/bis` link).
+    func openRaid(spec: String) {
+        request = BisRequest(spec: spec, range: .raid)
     }
 
     static func handles(_ link: DeepLink) -> Bool {
@@ -27,13 +33,9 @@ final class BisRouter {
         return false
     }
 
-    /// `/app/bis/{spec}/{band}`: `p1` is the Phase 1 raid list, a number its bare band.
+    /// `/app/bis/{spec}`: the spec's level 60 raid list.
     func open(_ link: DeepLink) {
-        guard case let .bis(spec, band) = link else { return }
-        if band == Self.raidLinkBand {
-            openRaid(spec: spec, band: BisRange.lastBand)
-        } else if let level = Int(band) {
-            request = BisRequest(spec: spec, range: BisRange(band: BisRange.forLevel(level).band, preset: BisRange.barePreset))
-        }
+        guard case let .bis(spec) = link else { return }
+        openRaid(spec: spec)
     }
 }

@@ -78,43 +78,15 @@ enum SystemStory {
         return [lightningbolltz] + me.characters
     }
 
-    /// Lightningbolltz with a talent export of `order` less its last `dropping` points.
-    static func exporter(dropping: Int, file: TalentsFile, order: [Int]) throws -> AccountCharacter {
-        let index = PlannerIndex(file)
-        let ranks = PlannerRules.treeRanks(index, ranks: PlannerRules.ranks(Array(order.dropLast(dropping))))
-        let me = try RaidFixture.load(Me.self, "me")
-        var json = try JSONSerialization.jsonObject(with: WireFormat.encoder().encode(try #require(me.characters.first))) as? [String: Any] ?? [:]
-        var build = json["build"] as? [String: Any] ?? [:]
-        let trees: [String] = ranks.map { tree in tree.map(String.init).joined() }
-        let points: [Int] = ranks.map { tree in tree.reduce(0, +) }
-        build["talents"] = ["trees": trees, "points": points]
-        json["build"] = build
-        json["key"] = key
-        json["name"] = "Lightningbolltz"
-        json["class"] = "shaman"
-        json["spec"] = "Elemental"
-        json["level"] = 60
-        return try WireFormat.decoder().decode(AccountCharacter.self, from: JSONSerialization.data(withJSONObject: json))
-    }
-
     /// The shared "saved on this phone" figures both platforms draw (lead ruling).
     static func offlineReport(savedAt: Date) -> OfflineReport {
         let build = "1.60.1.70707"
         return OfflineReport.build(files: [
-            SavedStaticFile(relativePath: "\(build)/guides/shaman-elemental.json", bytes: 1_300_000, savedAt: savedAt),
-            SavedStaticFile(relativePath: "\(build)/guides/warrior-fury.json", bytes: 1_100_000, savedAt: savedAt),
             SavedStaticFile(relativePath: "\(build)/bis/shaman-elemental.json", bytes: 3_100_000, savedAt: savedAt),
-            SavedStaticFile(relativePath: "\(build)/talents/shaman.json", bytes: 600_000, savedAt: savedAt),
+            SavedStaticFile(relativePath: "\(build)/tiers.json", bytes: 1_300_000, savedAt: savedAt),
+            SavedStaticFile(relativePath: "\(build)/changelog.json", bytes: 1_700_000, savedAt: savedAt),
             SavedStaticFile(relativePath: "\(build)/search.json", bytes: 400_000, savedAt: savedAt),
         ], iconBytes: 41_000_000, iconsUpdated: savedAt)
-    }
-
-    /// The compare's shared side (agreed with Android): builds.get.compare.json, `Fury raid`, 51 points.
-    static func sharedBuild() throws -> Build { try RaidFixture.load(Build.self, "builds.get.compare") }
-
-    /// The compare's your side: me.json's Gorvash and his talent export.
-    static func gorvash() throws -> AccountCharacter {
-        try #require(try RaidFixture.load(Me.self, "me").characters.first)
     }
 
     private struct Envelope<Value: Decodable>: Decodable { let data: Value }

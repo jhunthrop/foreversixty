@@ -97,11 +97,6 @@ struct CharacterLogicTests {
         #expect(rows[0].reportID == "onyx0001kill")
     }
 
-    @Test func builds() throws {
-        let rows = CharacterPage.builds(try RankingsTestData.voltaris(), clock: clock)
-        #expect(rows == [BuildLine(trees: "30 / 0 / 21", meta: "Elemental · first seen 10 Dec")])
-    }
-
     @Test func gap() throws {
         #expect(CharacterPage.gap(try RankingsTestData.voltaris().gearGapTotal) == "3.0 points")
         #expect(CharacterPage.gap(try RankingsTestData.lightningbolltz().gearGapTotal) == "36.0 points")

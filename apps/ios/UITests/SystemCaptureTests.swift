@@ -1,7 +1,7 @@
 import XCTest
 
 /// Lane F15 review captures from the real system surfaces: the Offline data screen with its
-/// switches and its remove alert, the share sheet with a guide's and a character's message, and
+/// switches and its remove alert, the share sheet with a character's message, and
 /// Spotlight. Siri cannot be driven from a UI test.
 /// Runs on the shared simulator only through `make -C apps/ios captures`; the PNGs land in
 /// design/reviews/2026-11-01-mobile-integration/build/ios.
@@ -43,18 +43,8 @@ final class SystemCaptureTests: XCTestCase {
         try save(name)
     }
 
-    func testGuideShareSheet() throws {
-        try share(launch(link: "https://foreversixty.gg/app/guides/shaman/elemental"), "f15-share-guide-system")
-    }
-
     func testCharacterShareSheet() throws {
         try share(launch(link: "https://foreversixty.gg/app/player/us/normal/voltaris"), "f15-share-character-system")
-    }
-
-    /// The Guides root bar (its character selector and search magnifier) went with the Guides tab:
-    /// Guides is now a menu tool pushed under a tab, its bar a pushed screen's.
-    func testGuidesRootBar() throws {
-        throw XCTSkip("the Guides tab and its root bar were cut by the flows spec (2026-11-08-app-flows.md appendix C, \"The BiS, Guides and Guild tabs\")")
     }
 
     /// Offline data, pushed from the profile menu's Account rows.

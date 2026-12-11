@@ -45,23 +45,15 @@ struct SpotlightCatalogTests {
             WatchedCharacter(key: "us/pvp/w\($0)", region: "us", ruleset: "pvp", name: "W\($0)", className: nil, level: nil, addedAt: SystemStory.now)
         } + [WatchedCharacter(key: "us/pvp/c0", region: "us", ruleset: "pvp", name: "C0", className: nil, level: nil, addedAt: SystemStory.now)]
         let raids = try (0..<8).map { try SystemStory.raid(id: Int64(10 + $0), startsAt: "2026-12-\(10 + $0)T02:00:00Z") }
-        let catalog = SpotlightCatalog.build(own: own, watched: watched, planned: raids, guildID: 2, guides: [], answers: answers, now: SystemStory.now)
+        let catalog = SpotlightCatalog.build(own: own, watched: watched, planned: raids, guildID: 2, answers: answers, now: SystemStory.now)
         #expect(catalog.characters.count == 59)
         #expect(catalog.raids.count == 5)
         #expect(catalog.raids.first == SpotlightRow(id: "2/10", title: "Onyxia's Lair · Wed 8 pm", subtitle: "Raid · Wed 9 Dec"))
     }
 
-    @Test("a saved guide, dated by the guide index as the Guides root dates it")
-    func guide() throws {
-        let spec = try #require(SpecCatalog.bundled().spec("shaman-elemental"))
-        let row = SpotlightCatalog.guideRow(.init(spec: spec, updated: "2026-11-01"))
-        #expect(row == SpotlightRow(id: "shaman-elemental", title: "Elemental Shaman guide", subtitle: "Guide · Updated 1 Nov"))
-    }
-
     @Test("the entities open what they name")
     func links() {
         #expect(RaidEntity(id: "2/7", title: "", subtitle: "").link == .raid(guild: 2, raid: 7))
-        #expect(GuideEntity(id: "shaman-elemental", title: "", subtitle: "").link == .guide(className: "shaman", spec: "elemental"))
     }
 }
 

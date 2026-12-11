@@ -26,7 +26,7 @@ enum AppTab: String, CaseIterable, Identifiable {
 /// Where a menu row goes (flows spec 3): the tools and the account chores, pushed under the tab
 /// the menu was opened on.
 enum MenuDestination: String, Hashable, Identifiable, CaseIterable {
-    case guides, tiers, patchNotes, sims, reports, planner, rankings
+    case tiers, patchNotes, sims, reports, rankings
     case notifications, devices, offlineData, settings
 
     var id: String { rawValue }
@@ -34,12 +34,10 @@ enum MenuDestination: String, Hashable, Identifiable, CaseIterable {
     /// The row's glyph in the drawer: the website's UI icon set (Brand.xcassets/Ledger/icon-*).
     var glyph: String {
         switch self {
-        case .guides: "icon-guides"
         case .tiers: "icon-tier-list"
         case .patchNotes: "icon-envelope"
         case .sims: "icon-sim"
         case .reports: "icon-upload"
-        case .planner: "icon-planner"
         case .rankings: "icon-rankings"
         case .notifications: "icon-bell"
         case .devices: "icon-character"
@@ -49,8 +47,8 @@ enum MenuDestination: String, Hashable, Identifiable, CaseIterable {
     }
 
     /// The tools a signed-out visitor can use.
-    static let signedOutTools: [MenuDestination] = [.guides, .tiers, .patchNotes, .planner, .rankings]
-    static let tools: [MenuDestination] = [.guides, .tiers, .patchNotes, .sims, .reports, .planner, .rankings]
+    static let signedOutTools: [MenuDestination] = [.tiers, .patchNotes, .rankings]
+    static let tools: [MenuDestination] = [.tiers, .patchNotes, .sims, .reports, .rankings]
     static let account: [MenuDestination] = [.notifications, .devices, .offlineData, .settings]
 }
 

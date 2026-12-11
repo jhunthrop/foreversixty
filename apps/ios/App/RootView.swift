@@ -32,20 +32,14 @@ struct RootView: View {
     @State var reportsRouter = ReportsRouter()
     /// Lane F11: Home's Rankings and character pages, which rankings and player links push onto.
     @State var rankingsRouter = RankingsRouter()
-    /// Lane F9: guide links, pushed under Home.
-    @State var guidesRouter = GuidesRouter()
-    /// Lane F9: lists a guide's Gear row and `/app/bis` links ask the Gear tab for.
+    /// Lists `/app/bis` links and the Tier list row ask the Gear tab for.
     @State var bisRouter = BisRouter()
-    /// Lane F9: keeps the guides of the player's classes saved.
-    @State private var guidesPrefetcher: GuidesPrefetcher?
     @Environment(\.scenePhase) private var scenePhase
     /// Lane F15: where an intent or a Spotlight tap asks the app to go.
     @State private var intentRouter = IntentRouter.shared
     /// Lane F16: the app's raid calendar, kept up to date from the Raid tab. It never asks for
     /// access until the player flips its switch.
     @State var calendarSync: CalendarSyncController
-    /// Lane F13: the planner's editor and link pages, behind `planner`.
-    @State var plannerRouter: PlannerRouter
     @Environment(\.openURL) var openURL
     /// Flows spec F8: Pick your main, then the guild member's notification ask.
     @State private var firstRun: FirstRunModel
@@ -73,9 +67,6 @@ struct RootView: View {
             adapter: EventKitCalendarAdapter(), store: UserDefaultsCalendarSyncStore(), now: AppClock.now, clock: RaidClock(),
             loadInput: { await loader.load() }
         ))
-        _plannerRouter = State(initialValue: PlannerRouter(dependencies: .live(environment)) {
-            environment.isAvailable(.planner)
-        })
     }
 
     var body: some View {
@@ -137,8 +128,6 @@ struct RootView: View {
         }
         .environment(reportsRouter)
         .environment(rankingsRouter)
-        .environment(plannerRouter)
-        .modifier(PlannerHost(router: plannerRouter, newBuild: plannerNewBuild))
         .task { await environment.session.refresh() }
         .task { await environment.session.watchForDeadTokens() }
         // Flows spec 5.1: the device token follows the account; the ask itself comes in context (E6).
@@ -160,7 +149,6 @@ struct RootView: View {
         }
         .onReceive(NotificationCenter.default.publisher(for: .raidSignupSaved)) { _ in raidSignupSaves += 1 }
         .modifier(FirstRunHost(session: environment.session, model: firstRun, isOn: signInAvailable))
-        .task(id: GuidesPrefetchTrigger(active: scenePhase == .active, classes: playerClasses)) { await prefetchGuides() }
         .onOpenURL { url in DeepLink(url: url).map(openLink) }
         // Lane F15: Siri, Shortcuts and Spotlight taps open what they name.
         .onChange(of: intentRouter.pending) { _, destination in
@@ -176,8 +164,7 @@ struct RootView: View {
             RaidNotificationCenter.shared.onOpen = openIntent
             #if DEBUG
                 // Review captures only: the launch arguments in Raids/Debug/RaidDebugLaunch.swift.
-                // Lane F13's captures open the planner the same way (UITests/PlannerCaptureTests),
-                // and lane F15's open guides and character pages (UITests/SystemCaptureTests).
+                // Lane F15's captures open character pages the same way (UITests/SystemCaptureTests).
                 if let link = RaidDebugLaunch.link { openLink(link) }
                 // `-FSMenu <row>` pushes a menu row on the launch tab (Settings, Notifications...),
                 // as a tap on the profile menu would, so a capture opens it without taps.
@@ -232,6 +219,7 @@ struct RootView: View {
         case .activity:
             ActivityScreen(
                 service: activityService,
+                changes: .live(environment, session: signInAvailable ? environment.session : nil),
                 session: signInAvailable ? environment.session : nil,
                 build: environment.appConfig.current?.activeBuild ?? BundledBuild.read() ?? "",
                 onUnread: { shell.badges[.activity] = $0 },
@@ -257,30 +245,9 @@ struct RootView: View {
     private func refreshSpotlight() async {
         guard scenePhase == .active else { return }
         let session = environment.session
-        await SpotlightRefresher.live(environment, session: signInAvailable ? session : nil).refresh(
+        await SpotlightRefresher.live(environment).refresh(
             me: session.phase.me, currentKey: session.currentCharacter?.key, enabled: environment.isAvailable(.system)
         )
-    }
-
-    /// Lane F9: on launch and on foreground (at most hourly), the guides of every class the
-    /// player has a character in are fetched, so they open offline.
-    private func prefetchGuides() async {
-        // Lane F15: `Keep my classes ready` drives it; `Download on Wi-Fi only` holds new guides.
-        let settings = OfflineSettings()
-        guard scenePhase == .active, environment.isAvailable(.guides), settings.keepClassesReady,
-              settings.mayDownload(on: PathConnectivity.shared) else { return }
-        let prefetcher = guidesPrefetcher ?? GuidesPrefetcher(
-            source: GuidesDependencies.live(environment, session: signInAvailable ? environment.session : nil).source,
-            now: { Date() }
-        )
-        guidesPrefetcher = prefetcher
-        await prefetcher.run(classes: playerClasses)
-    }
-
-    /// Lane F13: Your builds' `Plan a new build` row, for the current character.
-    func plannerNewBuild() -> PlannerNewBuild? {
-        let character = environment.session.currentCharacter
-        return PlannerNewBuild(className: character?.className, race: character?.race, level: character?.level)
     }
 
     /// Activity's calls, for the tab and its badge.
@@ -299,12 +266,6 @@ struct RootView: View {
     private var raidBadgeGuild: Int64? {
         guard signInAvailable, environment.isAvailable(.raids) else { return nil }
         return environment.session.currentCharacter?.guild?.id
-    }
-
-    /// The classes the signed-in player has characters in.
-    private var playerClasses: Set<String> {
-        guard signInAvailable else { return [] }
-        return Set(environment.session.phase.me?.characters.compactMap(\.className) ?? [])
     }
 }
 
@@ -328,12 +289,6 @@ private struct RaidBadgeTrigger: Equatable {
     let guild: Int64?
     let active: Bool
     let signupSaves: Int
-}
-
-/// Runs the guide prefetch again when the app comes forward or the player's classes change.
-private struct GuidesPrefetchTrigger: Equatable {
-    let active: Bool
-    let classes: Set<String>
 }
 
 struct PlaceholderScreen: View {

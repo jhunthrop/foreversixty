@@ -12,8 +12,6 @@ struct CharacterActions {
     var openReport: ((FightLine) -> Void)?
     var openHistory: () -> Void = {}
     var searchAgain: () -> Void = {}
-    /// Lane F15 (F11.4 follow-up): `Open in planner` under Builds seen; nil while `planner` is off.
-    var openPlanner: ((DeepLink) -> Void)?
 }
 
 /// F11.4 to F11.7 as drawn from the store: stateless, so snapshots drive every state. The bar
@@ -88,11 +86,6 @@ struct CharacterView: View {
                 ScoreCard(profile: profile, openHow: actions.openHow)
             } else if CharacterPage.showsScoreSection(profile) {
                 ReportStateCard(title: CharacterPage.noScoreTitle(profile), detail: Copy.charNoScore(name: profile.character.name), color: FSColor.ledgerInk1)
-            }
-            let builds = CharacterPage.builds(profile, clock: clock)
-            if !builds.isEmpty {
-                let planner = actions.openPlanner.flatMap { open in CharacterPage.plannerLink(profile).map { link in { open(link) } } }
-                section(Copy.charBuilds) { buildRows(builds, openPlanner: planner) }
             }
             if CharacterPage.isYours(profile.character, keys: Set(account.characterKeys)) {
                 linkRow(Copy.charParseHistory, action: actions.openHistory)
@@ -175,48 +168,6 @@ struct CharacterView: View {
                 }
             }
         }
-    }
-
-    /// The builds seen, and at the card's foot (lane F15) one `Open in planner` row: builds seen
-    /// carry no build code, so the planner opens on the class.
-    private func buildRows(_ builds: [BuildLine], openPlanner: (() -> Void)?) -> some View {
-        VStack(spacing: 0) {
-            ForEach(Array(builds.enumerated()), id: \.offset) { index, build in
-                if index > 0 { Divider().overlay(FSColor.lineSoft) }
-                HStack(spacing: 12) {
-                    Image(systemName: "point.3.connected.trianglepath.dotted").font(.system(size: 16))
-                        .foregroundStyle(FSColor.ledgerMetalGiltHi).frame(width: 36, height: 36)
-                        .background(GameColors.controlFill, in: .rect(cornerRadius: FSRadius.legacyControl))
-                        .accessibilityHidden(true)
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(build.trees).font(ScaledType.tabular.weight(.bold)).foregroundStyle(FSColor.ledgerInk1)
-                        Text(build.meta).font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                }
-                .padding(.horizontal, 16)
-                .padding(.vertical, 10)
-                .frame(minHeight: 60)
-                .accessibilityElement(children: .combine)
-            }
-            if let openPlanner {
-                Divider().overlay(FSColor.lineSoft)
-                Button(action: openPlanner) {
-                    HStack {
-                        Text(Copy.charOpenPlanner).font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerMetalGilt)
-                            .fixedSize(horizontal: false, vertical: true)
-                        Spacer()
-                        Image(systemName: "chevron.right").foregroundStyle(FSColor.ledgerInk2).accessibilityHidden(true)
-                    }
-                    .padding(.horizontal, 16)
-                    .frame(minHeight: 52)
-                    .contentShape(Rectangle())
-                }
-                .buttonStyle(RowPressStyle())
-            }
-        }
-        .quietCard()
     }
 
     private func linkRow(_ title: String, action: @escaping () -> Void) -> some View {

@@ -11,7 +11,7 @@ enum HomeFlowTestData {
     static let onyxia = "inv_misc_head_dragon_black"
 
     static let thandrel = HomeHeadContent(name: "Thandrel", className: "warrior", facts: ["Level 60 Fury Warrior", "Olympus XXVII"])
-    static let felsnap = HomeHeadContent(name: "Felsnap", className: "hunter", facts: ["Level 34 Beast Mastery Hunter", "6 levels to the 40 list"])
+    static let felsnap = HomeHeadContent(name: "Felsnap", className: "hunter", facts: ["Level 34 Beast Mastery Hunter"])
 
     static func item(_ slot: String, _ name: String, _ icon: String, quality: Int = 4, source: String, gain: String) -> HomeUpgradeItem {
         HomeUpgradeItem(
@@ -24,12 +24,6 @@ enum HomeFlowTestData {
         item("head", "Lionheart Helm", "inv_helmet_36", source: "Head · Blacksmithing · replaces Helm of Valor", gain: "+14.5"),
         item("finger", "Don Julio’s Band", "inv_jewelry_ring_35", source: "Finger · Stormpike Guard, needs revered", gain: "+6.8"),
         item("chest", "Timbermaw Tunic", "inv_chest_fur", source: "Chest · Leatherworking", gain: "+5.3"),
-    ]
-
-    static let levelerRows = [
-        item("main", "Felbough Arm", "inv_spear_08", quality: 3, source: "Main hand · Fel Ancient, Ashenvale", gain: "+1.3"),
-        item("hands", "Cartilage Shapers", "inv_gauntlets_18", quality: 3, source: "Hands · quest, Lyn the Ignored", gain: "+0.8"),
-        item("finger", "Ring of Precision", "inv_jewelry_ring_14", quality: 3, source: "Finger · Blackfathom Deeps", gain: "+0.6"),
     ]
 
     /// Under Next upgrades' head (round 2): the synced stamp.

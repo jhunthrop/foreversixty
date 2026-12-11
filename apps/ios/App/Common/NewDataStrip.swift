@@ -91,3 +91,21 @@ struct StatusStrip: View {
         }
     }
 }
+
+/// Whether the new-data strip shows over an open screen (spec §5.7).
+enum NewDataState: Equatable, Sendable {
+    case none
+    /// A newer build is ready; `Update` applies it.
+    case ready(String)
+    /// The update failed; `Update` tries again.
+    case failed(String)
+}
+
+enum NewDataCheck {
+    /// A newer build than the one on screen; nil (offline) never shows the strip.
+    static func state(shown: String, latest: String?) -> NewDataState {
+        guard let latest, latest != shown else { return .none }
+        return .ready(latest)
+    }
+}
+

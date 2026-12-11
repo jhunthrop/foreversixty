@@ -41,7 +41,7 @@ struct OfflineDataTests {
         #expect(words.footer(checkedAt: nil, now: now).hasPrefix("Not checked yet."))
     }
 
-    @Test("rows by kind with the saved classes; no build ids or file counts")
+    @Test("rows by kind with the saved classes; no build ids or file counts; old guide and talent files are not listed")
     func rows() {
         let saved = now.addingTimeInterval(-600)
         let files = [
@@ -50,20 +50,21 @@ struct OfflineDataTests {
             SavedStaticFile(relativePath: "\(build)/guides/index.json", bytes: 100_000, savedAt: saved),
             SavedStaticFile(relativePath: "\(build)/bis/shaman-elemental.json", bytes: 3_100_000, savedAt: saved),
             SavedStaticFile(relativePath: "\(build)/talents/shaman.json", bytes: 600_000, savedAt: saved),
+            SavedStaticFile(relativePath: "\(build)/tiers.json", bytes: 200_000, savedAt: saved),
+            SavedStaticFile(relativePath: "\(build)/changelog.json", bytes: 300_000, savedAt: saved),
             SavedStaticFile(relativePath: "\(build)/search.json", bytes: 400_000, savedAt: saved),
             SavedStaticFile(relativePath: "active-build.json", bytes: 100, savedAt: saved),
         ]
         let report = OfflineReport.build(files: files, iconBytes: 41_000_000, iconsUpdated: saved)
-        #expect(report.rows.map(\.category) == [.guides, .bis, .talents, .search, .icons])
+        #expect(report.rows.map(\.category) == [.bis, .tiersChanges, .search, .icons])
         let lines = report.rows.map { words.meta($0, now: now) }
         #expect(lines == [
-            "Shaman, Warrior · 2.3 MB · Updated today",
             "Shaman · 3.1 MB · Updated today",
-            "Shaman · 600 KB · Updated today",
             "500 KB · Updated today",
+            "400 KB · Updated today",
             "41 MB",
         ])
-        #expect(OfflineWords.size(report.totalBytes) == "48 MB")
+        #expect(OfflineWords.size(report.totalBytes) == "45 MB")
         #expect(lines.allSatisfy { !$0.contains(build) })
     }
 
@@ -72,11 +73,10 @@ struct OfflineDataTests {
         #expect(OfflineReport.build(files: [], iconBytes: 0, iconsUpdated: nil).isEmpty)
     }
 
-    @Test("the switches default on and persist")
+    @Test("the Wi-Fi switch defaults on and persists")
     func settings() throws {
         let defaults = try #require(UserDefaults(suiteName: "offline-\(UUID().uuidString)"))
         let settings = OfflineSettings(defaults: defaults)
-        #expect(settings.keepClassesReady)
         #expect(settings.wifiOnly)
         settings.wifiOnly = false
         #expect(!OfflineSettings(defaults: defaults).wifiOnly)
@@ -106,10 +106,10 @@ struct OfflineDataModelTests {
         let store = StaticDataStore(client: StaticDataClient(transport: CountingTransport()), directory: directory)
         defer { try? FileManager.default.removeItem(at: directory) }
         _ = try await store.file(.getSearchIndex(build: SearchTestData.build))
-        _ = try await store.files.load(.getGuide(build: SearchTestData.build, spec: "shaman-elemental"))
+        _ = try await store.files.load(.getTiers(build: SearchTestData.build))
         let model = try model(store, latest: SearchTestData.build)
         await model.load()
-        #expect(model.report.rows.map(\.category) == [.guides, .search])
+        #expect(model.report.rows.map(\.category) == [.tiersChanges, .search])
         await model.updateNow()
         #expect(model.update == .upToDate)
         #expect(model.checkedAt == SystemStory.now)

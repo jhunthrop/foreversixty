@@ -120,20 +120,6 @@ extension RecentSearch {
         self.init(target: .item(id: item.id), title: item.name, icon: item.icon, quality: item.quality, className: nil)
     }
 
-    init(guide: SearchGuideHit) {
-        self.init(
-            target: .guide(className: guide.guide.className, spec: guide.guide.spec), title: guide.title,
-            icon: guide.guide.icon, quality: nil, className: guide.guide.className
-        )
-    }
-
-    init(talent: SearchTalent) {
-        self.init(
-            target: .talent(id: talent.id, className: talent.className), title: talent.name,
-            icon: talent.icon, quality: nil, className: nil
-        )
-    }
-
     init(character: CharacterSearchRow) {
         self.init(target: .character(key: character.key), title: character.name, icon: nil, quality: nil, className: character.className)
     }

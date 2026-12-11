@@ -18,8 +18,7 @@ struct HomeCharacter: Equatable, Sendable {
     let faction: String?
     /// Worn item ids by slot from the last export, for the gear rows the answer does not name.
     let gear: [String: Int]
-    /// The last export's talent ranks and the build it was made on (lane F6 draws them).
-    let talents: BuildTalents?
+    /// The build the last export was made on.
     let dataBuild: String?
 
     init(_ character: AccountCharacter) {
@@ -28,14 +27,14 @@ struct HomeCharacter: Equatable, Sendable {
             race: character.race, className: character.className, specName: character.spec, level: character.level,
             guild: character.guild?.name, guildID: character.guild?.id, faction: character.faction,
             gear: character.build?.gear ?? [:],
-            talents: character.build?.talents, dataBuild: character.build?.dataBuild
+            dataBuild: character.build?.dataBuild
         )
     }
 
     init(
         key: String, region: String, ruleset: String, name: String, race: String?, className: String?,
         specName: String?, level: Int?, guild: String?, guildID: Int64? = nil, faction: String?, gear: [String: Int] = [:],
-        talents: BuildTalents? = nil, dataBuild: String? = nil
+        dataBuild: String? = nil
     ) {
         self.guildID = guildID
         self.key = key
@@ -49,7 +48,6 @@ struct HomeCharacter: Equatable, Sendable {
         self.guild = guild
         self.faction = faction
         self.gear = gear
-        self.talents = talents
         self.dataBuild = dataBuild
     }
 
@@ -69,11 +67,10 @@ enum HomePresenter {
     }
 
 
-    /// The list Home answers from: the character's level through the site's band rule
-    /// (`BisRange.forLevel`), the rule BiS opens the character's list with. The server's band
-    /// stands in only when the level is unknown, and goes through the same rule.
+    /// The list Home answers from: the spec's level 60 raid list, the list BiS opens every
+    /// character with (ruling 6). Nil below 60, where Home offers no upgrades.
     static func range(_ home: CharacterHome, character: HomeCharacter) -> BisRange? {
-        (character.level ?? home.band).map(BisRange.forLevel)
+        HomeFlowPresenter.offersUpgrades(character) ? .raid : nil
     }
 
 

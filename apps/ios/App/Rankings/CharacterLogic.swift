@@ -32,23 +32,9 @@ struct FightLine: Equatable, Sendable, Identifiable {
     let reportID: String
 }
 
-/// A Builds seen row.
-struct BuildLine: Equatable, Sendable {
-    let trees: String
-    let meta: String
-}
-
 /// The character page's words and figures (spec F11.4 to F11.7), from `CharacterProfile`.
 enum CharacterPage {
-    /// The planner on the character's class (`/app/planner/{class}`): the class only, since
-    /// rankings carry no build code or race. Nil when the class is not known.
-    static func plannerLink(_ profile: CharacterProfile) -> DeepLink? {
-        guard let slug = profile.character.className?.lowercased(), !slug.isEmpty else { return nil }
-        return .planner(className: slug)
-    }
-
     private static let separator = " · "
-    private static let treeSeparator = " / "
 
     /// The page's spec: the gear spec (`shaman-elemental`) by its catalog name, else the spec of
     /// the newest best or fight.
@@ -171,15 +157,6 @@ enum CharacterPage {
             value: ReportsCopy.figure(fight.value), unit: RankingsCopy.fightUnit(fight.metric),
             percentile: fight.percentile.map { Int($0.rounded()) }, kill: fight.kill != false, reportID: fight.reportId
         )
-    }
-
-    static func builds(_ profile: CharacterProfile, clock: ReportsClock) -> [BuildLine] {
-        profile.buildsSeen.map { build in
-            BuildLine(
-                trees: build.talentSplit.split(separator: "/").joined(separator: treeSeparator),
-                meta: Copy.charBuildMeta(spec: build.spec, date: clock.shortDate(build.firstSeen))
-            )
-        }
     }
 
     /// `22.7 points`; nil without a gear export.

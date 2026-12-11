@@ -56,7 +56,6 @@ struct HomeFlowPresenter {
     var calendar: Calendar = .current
 
     static let maxLevel = 60
-    static let bandStep = 10
 
     // MARK: Head
 
@@ -67,10 +66,7 @@ struct HomeFlowPresenter {
         if let level = character.level {
             let kind = [character.specName, character.className.map(HomePresenter.words)].compactMap(\.self).joined(separator: " ")
             facts.append(Copy.homeHeadLevel(n: level, who: kind))
-            if level < Self.maxLevel {
-                let band = min(Self.maxLevel, (level / Self.bandStep + 1) * Self.bandStep)
-                facts.append(Copy.homeHeadToBand(n: band - level, band: band))
-            } else if let guild = character.guild, !guildShown {
+            if level >= Self.maxLevel, let guild = character.guild, !guildShown {
                 facts.append(guild)
             }
         }
@@ -94,7 +90,9 @@ struct HomeFlowPresenter {
         return blocks.compactMap { block in
             switch block {
             case .head: nil
-            case let .upgrades(limit): inputs.home.map { .upgrades(upgrades($0, limit: limit, bestRun: bestRun ? inputs.bestRun : nil)) }
+            case let .upgrades(limit):
+                // Ruling 6: no upgrades below level 60.
+                Self.offersUpgrades(inputs.character) ? inputs.home.map { .upgrades(upgrades($0, limit: limit, bestRun: bestRun ? inputs.bestRun : nil)) } : nil
             case let .nextRaid(card): nextRaid(inputs).map { card ? .raidCard($0) : .raidLine($0) }
             case .raidLive: raidLive(inputs).map { .raidLive($0) }
             case .raidSummary: inputs.night.map { .lastNight(lastNight($0)) }
@@ -106,6 +104,11 @@ struct HomeFlowPresenter {
     }
 
     // MARK: Next upgrades
+
+    /// Upgrades are for level 60 only (ruling 6); an unknown level offers none.
+    static func offersUpgrades(_ character: HomeCharacter) -> Bool {
+        (character.level ?? 0) >= maxLevel
+    }
 
     func upgrades(_ home: CharacterHome, limit: Int, bestRun: BestRun?) -> HomeUpgradesContent {
         let unit = home.unitWord ?? ""
@@ -175,11 +178,9 @@ struct HomeFlowPresenter {
         switch home.state {
         case "no_gear": Copy.homeAnswerNoGear
         case "no_spec": Copy.homeAnswerPickSpec
-        case "under_20": Copy.homeAnswerUnder20
         default: Copy.homeAnswerAllMatch(band: home.bandLabel ?? "")
         }
     }
-
 
     // MARK: The next raid
 

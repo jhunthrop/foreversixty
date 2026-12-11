@@ -29,14 +29,6 @@ enum ShareText {
         return ShareItem(url: url("/character/\(key)"), text: text)
     }
 
-    /// `/guides/{class}/{spec}`, `Elemental Shaman guide`.
-    static func guide(_ guide: GuideFile) -> ShareItem {
-        ShareItem(
-            url: GuideCopy.shareURL(guide),
-            text: Copy.shareGuide(spec: guide.specName, className: guide.className)
-        )
-    }
-
     /// `/tiers`, `/tiers/tank`, `/tiers/healer`; `DPS tier list`.
     static func tiers(_ role: TierRole) -> ShareItem {
         let path = role == .dps ? "/tiers" : "/tiers/\(role.rawValue)"

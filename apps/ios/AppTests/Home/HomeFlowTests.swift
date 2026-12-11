@@ -70,12 +70,8 @@ struct HomeFlowParityTests {
 
     @Test("ios-home-34")
     func leveler() async throws {
-        let upgrades = HomeBlockContent.upgrades(HomeUpgradesContent(
-            rows: T.levelerRows,
-            bestRun: HomeBestRunRow(place: "Blackfathom Deeps", line: "Best run · Ring of Precision", icon: "inv_jewelry_ring_14", gain: HomeGain(figure: "+0.6", unit: "DPS")),
-            note: nil, meta: "6 upgrades · +3.1 DPS", stamp: T.stamp
-        ))
-        try await check(T.content([upgrades, T.newForYou("leveler", unread: 1)], head: T.felsnap), "home-34")
+        // Below 60 Home has no Next upgrades (raid first): the head, then New for you.
+        try await check(T.content([T.newForYou("leveler", unread: 1)], head: T.felsnap), "home-34")
     }
 
     @Test("ios-home-loading")
@@ -104,7 +100,6 @@ struct HomeFlowLogicTests {
     func emptyNotes() throws {
         #expect(HomeFlowPresenter.emptyNote(try HomeFixtures.home(state: "no_spec")) == Copy.homeAnswerPickSpec)
         #expect(HomeFlowPresenter.emptyNote(try HomeFixtures.home(state: "no_gear")) == Copy.homeAnswerNoGear)
-        #expect(HomeFlowPresenter.emptyNote(try HomeFixtures.home(state: "under_20")) == Copy.homeAnswerUnder20)
         #expect(HomeFlowPresenter.emptyNote(try HomeFixtures.home("character.home.yellfury")) == Copy.homeAnswerPickSpec)
     }
 
@@ -144,7 +139,7 @@ struct HomeFlowLogicTests {
         #expect(query.rows(rows).map(\.id) == [8, 5, 4])
     }
 
-    @Test("the head: level and spec, then the guild at 60 or the levels to the next band")
+    @Test("the head: level and spec, then the guild at 60; no levels-to-band fact below 60")
     func head() {
         let sixty = HomeCharacter(
             key: "us/normal/thandrel", region: "us", ruleset: "normal", name: "Thandrel", race: "human", className: "warrior",
@@ -156,7 +151,19 @@ struct HomeFlowLogicTests {
             key: "us/normal/felsnap", region: "us", ruleset: "normal", name: "Felsnap", race: "dwarf", className: "hunter",
             specName: "Beast Mastery", level: 34, guild: nil, faction: "alliance"
         )
-        #expect(presenter.head(leveler).facts == ["Level 34 Beast Mastery Hunter", "6 levels to the 40 list"])
+        #expect(presenter.head(leveler).facts == ["Level 34 Beast Mastery Hunter"])
+    }
+
+    @Test("level 45: no Next upgrades block, even when the server sends one")
+    func levelerHasNoUpgrades() throws {
+        let leveler = HomeCharacter(
+            key: "us/normal/felsnap", region: "us", ruleset: "normal", name: "Felsnap", race: "dwarf", className: "hunter",
+            specName: "Beast Mastery", level: 45, guild: nil, faction: "alliance"
+        )
+        #expect(!HomeFlowPresenter.offersUpgrades(leveler))
+        let blocks = presenter.blocks([.upgrades(limit: HomeBlock.defaultUpgrades)], HomeFlowInputs(character: leveler, home: try HomeFixtures.home()))
+        #expect(blocks.isEmpty)
+        #expect(presenter.head(leveler).facts == ["Level 45 Beast Mastery Hunter"])
     }
 
     @Test("the countdown: hours and minutes to the pull, none once it has started")

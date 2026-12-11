@@ -22,18 +22,16 @@ enum SearchRowTrailing {
 }
 
 /// Where a result goes. The one place that says which screens are still the website's:
-/// guides until F9, characters and rankings until F11. Drop a case from `website` as its lane lands.
+/// characters and rankings until F11. Drop a case from `website` as its lane lands.
 enum SearchDestination {
-    case item, character, guide, talent, rankings, bis
+    case item, character, rankings, bis
 
-    private static let website: Set<SearchDestination> = [.character, .guide, .rankings]
+    private static let website: Set<SearchDestination> = [.character, .rankings]
 
     init(_ target: SearchTarget) {
         switch target {
         case .item: self = .item
         case .character: self = .character
-        case .guide: self = .guide
-        case .talent: self = .talent
         }
     }
 
@@ -42,8 +40,8 @@ enum SearchDestination {
     var trailing: SearchRowTrailing {
         if opensWebsite { return .external }
         switch self {
-        case .guide, .character, .rankings, .bis: return .chevron
-        case .item, .talent: return .none
+        case .character, .rankings, .bis: return .chevron
+        case .item: return .none
         }
     }
 }
@@ -127,24 +125,6 @@ struct WordWrapText: View {
     }
 }
 
-/// A talent's square icon in the 1 pt icon line, as the talent tree draws it.
-struct SearchTalentIcon: View {
-    let icon: String
-    let name: String
-    let build: String
-    var size: CGFloat = SearchLayout.rowIcon
-
-    var body: some View {
-        let shape = RoundedRectangle(cornerRadius: FSRadius.legacyPill)
-        GameIconImage(icon: icon, build: build, fallback: String(name.prefix(2)))
-            .id("\(build)/\(icon)")
-            .frame(width: size, height: size)
-            .clipShape(shape)
-            .overlay(shape.stroke(GameColors.iconLine, lineWidth: 1))
-            .accessibilityHidden(true)
-    }
-}
-
 /// The rows of every group, one view per kind (spec F12.2 row shapes).
 @MainActor
 enum SearchRows {
@@ -153,25 +133,6 @@ enum SearchRows {
             ItemIconView(icon: item.icon, quality: item.quality, build: build, size: SearchLayout.itemIcon)
         } title: {
             SearchRowName(text: item.name, color: ItemQuality(value: item.quality).text)
-        }
-    }
-
-    static func guide(
-        _ hit: SearchGuideHit, build: String, trailing: SearchRowTrailing = SearchDestination.guide.trailing,
-        action: @escaping () -> Void
-    ) -> some View {
-        SearchRow(meta: SearchWords.guideMeta(hit.guide), trailing: trailing, action: action) {
-            SpecIcon(icon: hit.guide.icon, build: build, size: SearchLayout.rowIcon)
-        } title: {
-            SearchRowName(text: hit.title, color: ClassColor.of(hit.guide.className))
-        }
-    }
-
-    static func talent(_ talent: SearchTalent, build: String, action: @escaping () -> Void) -> some View {
-        SearchRow(meta: SearchWords.talentMeta(talent), action: action) {
-            SearchTalentIcon(icon: talent.icon, name: talent.name, build: build)
-        } title: {
-            SearchRowName(text: talent.name)
         }
     }
 
@@ -214,16 +175,13 @@ enum SearchRows {
         switch entry.target {
         case .item: ItemIconView(icon: entry.icon, quality: entry.quality, build: build, size: SearchLayout.rowIcon)
         case .character: ClassCrest(className: entry.className, size: SearchLayout.rowIcon)
-        case .guide: SpecIcon(icon: entry.icon ?? "", build: build, size: SearchLayout.rowIcon)
-        case .talent: SearchTalentIcon(icon: entry.icon ?? "", name: entry.title, build: build)
         }
     }
 
     private static func recentColor(_ entry: RecentSearch) -> Color {
         switch entry.target {
         case .item: ItemQuality(value: entry.quality).text
-        case .character, .guide: ClassColor.of(entry.className)
-        case .talent: FSColor.ledgerInk1
+        case .character: ClassColor.of(entry.className)
         }
     }
 

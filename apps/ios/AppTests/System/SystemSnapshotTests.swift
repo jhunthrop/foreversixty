@@ -98,10 +98,9 @@ struct SystemSnapshotTests {
     func spotlight() throws {
         let watched = try RankingsTestData.watching().rows
         let raids = try [SystemStory.raid(id: 7), SystemStory.raid(id: 8, startsAt: "2026-12-18T02:00:00Z")]
-        let spec = try #require(SpecCatalog.bundled().spec("shaman-elemental"))
         let catalog = SpotlightCatalog.build(
             own: try SystemStory.ownCharacters(), watched: watched, planned: raids, guildID: 2,
-            guides: [.init(spec: spec, updated: "2026-11-01")], answers: answers, now: SystemStory.now
+            answers: answers, now: SystemStory.now
         )
         both(SpotlightPreview(catalog: catalog), "f15-spotlight-entries")
     }
@@ -112,7 +111,7 @@ struct SystemSnapshotTests {
         PushedScreen(back: Copy.youTitle) {
             OfflineDataView(
                 report: report, update: update, online: online, checkedAt: now, words: OfflineWords(calendar: chicago), now: now,
-                keepClassesReady: .constant(true), wifiOnly: .constant(true), updateNow: {}, remove: {}
+                wifiOnly: .constant(true), updateNow: {}, remove: {}
             )
             .pushedBandBar(Copy.offlineDataTitle)
         }
@@ -155,91 +154,24 @@ struct SystemSnapshotTests {
     func strips() throws {
         both(try homeStrip(offline: "Thu 9:41 pm"), "f15-strip-offline")
         both(try homeStrip(stale: "9:41 pm"), "f15-strip-stale")
-        let guide = try GuidesTestData.elemental()
-        let reader = NavigationStack(path: .constant([1])) {
-            Color.clear.navigationTitle(Copy.guidesTitle).navigationDestination(for: Int.self) { _ in
-                GuideReaderView(
-                    phase: .loaded(GuideContent(guide: guide, build: GuidesTestData.build), offlineSince: nil),
-                    newData: .ready("1.60.1.70800"), now: GuidesTestData.now
-                )
-                .screenGround()
-                .guideBar(guide)
-            }
-        }
-        both(reader, "f15-strip-newdata")
     }
 
     // MARK: Search
 
-    @Test("Search with the Watching group, the Rankings link and the in-app guide")
+    @Test("Search with the Watching group and the Rankings link")
     func searchWatching() throws {
         let context = SearchTestData.context
         let watching = try RankingsTestData.watching().rows.map(SearchWords.row)
         let corpus = try SearchTestData.corpus()
-        let forCharacter = SearchForCharacter(context, specs: try BisTestData.catalog())
+        let forCharacter = SearchForCharacter(context)
         let view = SearchChromeHost {
             SearchContentView(
                 hasQuery: false, query: "", scope: .all, index: .ready(corpus), results: .empty,
                 characters: .idle, recent: [], forCharacter: forCharacter,
-                viewer: context.viewer, build: SearchTestData.build, watching: watching, nativeRankings: true, nativeGuides: true
+                viewer: context.viewer, build: SearchTestData.build, watching: watching, nativeRankings: true
             )
         }
         both(view, "f15-search-watching")
-    }
-
-    // MARK: Round 2: the planner follow-ups
-
-    @Test("F11.4 Open in planner under Builds seen")
-    func openInPlanner() throws {
-        let profile = try RankingsTestData.lightningbolltz()
-        let ref = try #require(CharacterRef(key: profile.character.key, name: profile.character.name))
-        let items = try RankingsTestData.items()
-        let page = NavigationStack {
-            ScrollView {
-                CharacterView(
-                    ref: ref, phase: .loaded(CharacterContent(profile: profile, offlineSince: nil)), items: items,
-                    account: RankingsTestData.account(), specs: RankingsTestData.specs, build: RankingsTestData.build,
-                    now: RankingsTestData.now, clock: RankingsTestData.clock, actions: CharacterActions(openPlanner: { _ in })
-                )
-            }
-            .screenGround()
-            .defaultScrollAnchor(.bottom)
-        }
-        both(page, "f15-char-open-planner")
-    }
-
-    /// builds.get.json on the warrior trees (the fixture pair agreed with Android).
-    private func sharedContent(_ file: TalentsFile) throws -> SharedBuildContent {
-        let build = try SystemStory.sharedBuild()
-        let summary = PlannerBuildSummary(
-            build: build, classSlug: "warrior", className: "Warrior", raceName: "Orc", raceSlug: "orc",
-            totals: PlannerRules.pointsPerTree(PlannerIndex(file), order: build.pointOrder)
-        )
-        return SharedBuildContent(summary: summary, file: file)
-    }
-
-    private func viewer(_ content: SharedBuildContent, compare: Bool) -> some View {
-        PushedScreen(back: Copy.planBuildsTitle) {
-            SharedBuildView(phase: .loaded(content), tree: .constant(0), timeZone: .gmt, compare: compare ? {} : nil)
-                .pushedBandBar(Copy.planSharedTitle)
-        }
-    }
-
-    @Test("F13.5 Compare with mine: shown with an export of the class, hidden without")
-    func compareButton() throws {
-        let content = try sharedContent(try TalentTestData.warrior())
-        both(viewer(content, compare: true), "f15-shared-build-compare-button")
-        snap(viewer(content, compare: false), "f15-shared-build-compare-button-noexport-ios")
-    }
-
-    @Test("F13.5 the compare with the shared-build wording")
-    func compareScreen() throws {
-        let file = try TalentTestData.warrior()
-        let content = try sharedContent(file)
-        let character = try SystemStory.gorvash()
-        let presenter = SharedBuildCompare.presenter(content: content, file: file, character: character)
-        let screen = NavigationStack { SharedBuildCompareScreen(presenter: presenter, characterName: character.name) }
-        both(screen, "f15-shared-build-compare")
     }
 }
 
@@ -257,7 +189,6 @@ private struct SpotlightPreview: View {
                 ForEach(catalog.characters.prefix(3), id: \.id) { entry in
                     row(entry) { ClassCrest(className: entry.classSlug, size: Self.icon) }
                 }
-                ForEach(catalog.guides, id: \.id) { entry in row(entry) { tile("book") } }
                 ForEach(catalog.raids, id: \.id) { entry in row(entry) { tile("calendar") } }
                 Text("Shortcuts").font(ScaledType.meta).foregroundStyle(FSColor.ledgerInk2).padding(.top, 8)
                 ForEach(["Sign me up for tonight's raid", "What's my next upgrade"], id: \.self) { phrase in

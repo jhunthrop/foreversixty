@@ -1,14 +1,13 @@
 import Foundation
 
-/// The five kinds of saved data You › Offline data lists (spec §5.7 F15.4), in its order.
+/// The four kinds of saved data You › Offline data lists (spec §5.7 F15.4), in its order.
 enum OfflineCategory: String, CaseIterable, Sendable {
-    case guides, bis, talents, search, icons
+    case bis, tiersChanges, search, icons
 
     var title: String {
         switch self {
-        case .guides: Copy.offlineDataGuides
         case .bis: Copy.offlineDataBis
-        case .talents: Copy.offlineDataTalents
+        case .tiersChanges: Copy.offlineDataTiersChanges
         case .search: Copy.offlineDataSearch
         case .icons: Copy.offlineDataIcons
         }
@@ -16,9 +15,8 @@ enum OfflineCategory: String, CaseIterable, Sendable {
 
     var systemImage: String {
         switch self {
-        case .guides: "book"
         case .bis: "shield"
-        case .talents: "point.3.connected.trianglepath.dotted"
+        case .tiersChanges: "list.number"
         case .search: "magnifyingglass"
         case .icons: "square.grid.2x2"
         }
@@ -30,34 +28,28 @@ enum OfflineCategory: String, CaseIterable, Sendable {
         let parts = relativePath.split(separator: "/").map(String.init)
         guard parts.count >= 2 else { return nil }
         switch parts[1] {
-        // The guide files alone, as the Guides root's `Saved on this phone` counts them; the index,
-        // tiers and changelog are shared files and join the search index's row.
-        case "guides" where parts.last != "index.json": return .guides
-        case "guides", "tiers.json", "changelog.json": return .search
         case "bis": return .bis
-        case "talents": return .talents
+        case "tiers.json", "changelog.json": return .tiersChanges
         case "search.json", "items", "item-uses", "sets.json", "loot.json", "classes.json": return .search
         default: return nil
         }
     }
 
-    /// The class a saved file is for: `shaman` from `guides/shaman-elemental.json` and
-    /// `talents/shaman.json`; nil for shared files (`guides/index.json`, `tiers.json`).
+    /// The class a saved list is for: `shaman` from `bis/shaman-elemental.json`; nil for shared files.
     static func classSlug(relativePath: String) -> String? {
         let parts = relativePath.split(separator: "/").map(String.init)
-        guard parts.count == 3, ["guides", "bis", "talents"].contains(parts[1]) else { return nil }
+        guard parts.count == 3, parts[1] == "bis" else { return nil }
         let stem = parts[2].replacingOccurrences(of: ".json", with: "")
-        guard stem != "index" else { return nil }
         return String(stem.prefix { $0 != "-" })
     }
 }
 
-/// One row of the screen: `Guides`, `Shaman, Warrior · 2.4 MB · Updated today`.
+/// One row of the screen: `Best in slot lists`, `Shaman, Warrior · 2.4 MB · Updated today`.
 struct OfflineRow: Equatable, Sendable, Identifiable {
     let category: OfflineCategory
     let bytes: Int
     let updated: Date?
-    /// The saved classes' names, for guides, lists and talents.
+    /// The saved classes' names, for the lists.
     let classes: [String]
 
     var id: String { category.rawValue }
@@ -78,7 +70,7 @@ struct OfflineReport: Equatable, Sendable {
             let classes = Set(mine.compactMap { OfflineCategory.classSlug(relativePath: $0.relativePath) })
             return OfflineRow(
                 category: category, bytes: mine.reduce(0) { $0 + $1.bytes }, updated: mine.map(\.savedAt).max(),
-                classes: category == .search ? [] : classes.map(SearchWords.className).sorted()
+                classes: classes.map(SearchWords.className).sorted()
             )
         }
         if iconBytes > 0 { rows.append(OfflineRow(category: .icons, bytes: iconBytes, updated: iconsUpdated, classes: [])) }
@@ -147,20 +139,14 @@ struct OfflineWords: Sendable {
     }
 }
 
-/// The two Updates switches (spec F15.4), both on by default, kept on this phone.
+/// The Updates switch (spec F15.4), on by default, kept on this phone.
 struct OfflineSettings: Sendable {
-    static let keepKey = "offlineData.keepClassesReady"
     static let wifiKey = "offlineData.wifiOnly"
     static let checkedKey = "offlineData.checkedAt"
 
     nonisolated(unsafe) let defaults: UserDefaults
 
     init(defaults: UserDefaults = .standard) { self.defaults = defaults }
-
-    var keepClassesReady: Bool {
-        get { defaults.object(forKey: Self.keepKey) as? Bool ?? true }
-        nonmutating set { defaults.set(newValue, forKey: Self.keepKey) }
-    }
 
     var wifiOnly: Bool {
         get { defaults.object(forKey: Self.wifiKey) as? Bool ?? true }
@@ -172,7 +158,7 @@ struct OfflineSettings: Sendable {
         nonmutating set { defaults.set(newValue, forKey: Self.checkedKey) }
     }
 
-    /// A download that waits for Wi-Fi (icons, new guides) may run on this connection now.
+    /// A download that waits for Wi-Fi (icons) may run on this connection now.
     func mayDownload(on connectivity: any Connectivity) -> Bool {
         !wifiOnly || !connectivity.isExpensive
     }

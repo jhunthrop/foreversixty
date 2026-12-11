@@ -1,5 +1,5 @@
 Best in slot for your class
-Pick a class, then a spec and a level range.
+Pick a class, then a spec.
 Classes
 Warrior
 Paladin

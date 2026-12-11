@@ -9,8 +9,6 @@ import Networking
 struct SpotlightRefresher: Sendable {
     let client: APIClient
     let calls: any IntentCalls
-    let guides: any GuidesSource
-    let specs: SpecCatalog
     let indexer: SpotlightIndexer
     let now: @Sendable () -> Date
 
@@ -26,21 +24,11 @@ struct SpotlightRefresher: Sendable {
         let planned = await guildID.asyncFlatMap { try? await calls.raids(guild: $0).planned } ?? []
         let catalog = SpotlightCatalog.build(
             own: me.characters, watched: watched, planned: planned, guildID: guildID,
-            guides: await savedGuides(), answers: IntentAnswers(clock: WidgetClock(zone: .current)), now: now()
+            answers: IntentAnswers(clock: WidgetClock(zone: .current)), now: now()
         )
         await indexer.index(catalog)
     }
 
-    /// The guides whose file is on the phone for the active build, dated by the guide index.
-    private func savedGuides() async -> [SpotlightCatalog.SavedGuide] {
-        let build = await guides.activeBuild()
-        let saved = guides.savedBytes(build: build, specs: specs.specs.map(\.spec))
-        let index = guides.cachedIndex(build: build)?.value.classes.flatMap(\.specs) ?? []
-        return specs.specs.compactMap { spec in
-            guard saved.isSaved(spec.spec), let entry = index.first(where: { $0.spec == spec.spec }) else { return nil }
-            return SpotlightCatalog.SavedGuide(spec: spec, updated: entry.updated)
-        }
-    }
 }
 
 extension Optional where Wrapped: Sendable {
@@ -52,11 +40,10 @@ extension Optional where Wrapped: Sendable {
 
 extension SpotlightRefresher {
     @MainActor
-    static func live(_ environment: AppEnvironment, session: SessionStore?) -> SpotlightRefresher {
-        let guides = GuidesDependencies.live(environment, session: session)
-        return SpotlightRefresher(
-            client: environment.client, calls: LiveIntentCalls(client: environment.client), guides: guides.source,
-            specs: guides.specs, indexer: SpotlightIndexer(), now: { Date() }
+    static func live(_ environment: AppEnvironment) -> SpotlightRefresher {
+        SpotlightRefresher(
+            client: environment.client, calls: LiveIntentCalls(client: environment.client), indexer: SpotlightIndexer(),
+            now: { Date() }
         )
     }
 }

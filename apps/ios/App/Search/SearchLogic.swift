@@ -3,13 +3,11 @@ import Models
 
 /// The scope chips (spec F12.1): `All` caps each group at five; a scope lifts the cap.
 enum SearchScope: String, CaseIterable, Sendable {
-    case all, items, characters, guides, talents
+    case all, items, characters
 
     /// The scope a group's `Show all {n}` opens.
     init(_ group: SearchGroupKind) {
         switch group {
-        case .guides: self = .guides
-        case .talents: self = .talents
         case .items: self = .items
         case .characters: self = .characters
         }
@@ -20,7 +18,7 @@ enum SearchScope: String, CaseIterable, Sendable {
 
 /// The result groups, in the order `All` draws them (spec F12.2).
 enum SearchGroupKind: CaseIterable, Sendable {
-    case guides, talents, items, characters
+    case items, characters
 }
 
 /// How a name matched, best first (spec F12.2: exact, prefix, word prefix, contains).
@@ -55,16 +53,14 @@ struct SearchViewer: Equatable, Sendable {
 
 /// What the results draw for one query and scope.
 struct SearchResults: Equatable, Sendable {
-    let guides: SearchGroup<SearchGuideHit>
-    let talents: SearchGroup<SearchTalent>
     let items: SearchGroup<SearchItem>
     let characters: SearchGroup<CharacterSearchRow>
 
     var isEmpty: Bool {
-        guides.rows.isEmpty && talents.rows.isEmpty && items.rows.isEmpty && characters.rows.isEmpty
+        items.rows.isEmpty && characters.rows.isEmpty
     }
 
-    static let empty = SearchResults(guides: .empty, talents: .empty, items: .empty, characters: .empty)
+    static let empty = SearchResults(items: .empty, characters: .empty)
 }
 
 /// The search rules (spec F12.2), pure: the corpus, the query and the viewer in, the rows out.
@@ -105,8 +101,6 @@ enum SearchLogic {
         let query = normalized(query)
         guard !query.isEmpty else { return .empty }
         return SearchResults(
-            guides: group(scope, .guides) { guides(corpus?.guides ?? [], query: query, viewer: viewer) },
-            talents: group(scope, .talents) { talents(corpus?.talents ?? [], query: query, viewer: viewer) },
             items: group(scope, .items) { items(corpus?.items ?? [], query: query, viewer: viewer) },
             characters: group(scope, .characters) { self.characters(characters, query: query, viewer: viewer) }
         )
@@ -129,16 +123,6 @@ enum SearchLogic {
         }
     }
 
-    /// Talents: match, then the viewer's class.
-    static func talents(_ entries: [SearchEntry<SearchTalent>], query: String, viewer: SearchViewer) -> [SearchTalent] {
-        ranked(entries, query: query) { lhs, rhs in classFirst(lhs.className, rhs.className, viewer: viewer) }
-    }
-
-    /// Guides: match, then the viewer's class.
-    static func guides(_ entries: [SearchEntry<SearchGuideHit>], query: String, viewer: SearchViewer) -> [SearchGuideHit] {
-        ranked(entries, query: query) { lhs, rhs in classFirst(lhs.guide.className, rhs.guide.className, viewer: viewer) }
-    }
-
     /// Characters as the API answered, the viewer's region and ruleset first, then by match; at most 8.
     static func characters(_ rows: [CharacterSearchRow], query: String, viewer: SearchViewer) -> [CharacterSearchRow] {
         let entries = rows.map { SearchEntry($0, name: $0.name) }
@@ -148,11 +132,6 @@ enum SearchLogic {
             return .orderedSame
         }
         return Array(sorted.prefix(characterLimit))
-    }
-
-    private static func classFirst(_ lhs: String, _ rhs: String, viewer: SearchViewer) -> ComparisonResult {
-        guard let mine = viewer.classSlug, (lhs == mine) != (rhs == mine) else { return .orderedSame }
-        return lhs == mine ? .orderedAscending : .orderedDescending
     }
 
     /// Matching entries by match quality, then `tiebreak`, then name. With `groupFirst` the
@@ -181,8 +160,6 @@ enum SearchTarget: Codable, Hashable, Sendable {
     case item(id: Int)
     /// `key` is the character's `{region}/{ruleset}/{slug}`, the web page's path.
     case character(key: String)
-    case guide(className: String, spec: String)
-    case talent(id: Int, className: String)
 }
 
 /// One opened result, as Recent draws it.
@@ -221,8 +198,12 @@ struct UserDefaultsRecentSearches: RecentSearchStorage {
         self.defaults = defaults
     }
 
+    /// Decodes entry by entry: a stored entry whose target no longer exists (a guide or a talent
+    /// saved before raid first) is dropped and the rest are kept.
     func load() -> [RecentSearch] {
-        defaults.data(forKey: Self.key).flatMap { try? JSONDecoder().decode([RecentSearch].self, from: $0) } ?? []
+        guard let data = defaults.data(forKey: Self.key),
+              let stored = try? JSONDecoder().decode([StoredRecent].self, from: data) else { return [] }
+        return stored.compactMap(\.entry)
     }
 
     func save(_ list: [RecentSearch]) {
@@ -231,5 +212,14 @@ struct UserDefaultsRecentSearches: RecentSearchStorage {
 
     func clear() {
         defaults.removeObject(forKey: Self.key)
+    }
+}
+
+/// One stored Recent entry that may no longer decode.
+private struct StoredRecent: Decodable {
+    let entry: RecentSearch?
+
+    init(from decoder: any Decoder) throws {
+        entry = try? RecentSearch(from: decoder)
     }
 }

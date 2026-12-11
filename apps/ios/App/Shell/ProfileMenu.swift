@@ -77,12 +77,10 @@ struct ProfileMenuSummary: Equatable {
     private static func tool(_ destination: MenuDestination) -> Row {
         // Tools are labels alone (owner, 2026-11-09).
         let title = switch destination {
-        case .guides: Copy.sharedNavGuides
         case .tiers: Copy.sharedNavTierList
         case .patchNotes: Copy.sharedNavChangelog
         case .sims: Copy.sharedNavSim
         case .reports: Copy.sharedNavReports
-        case .planner: Copy.sharedNavPlanner
         case .rankings: Copy.sharedNavRankings
         default: ""
         }
