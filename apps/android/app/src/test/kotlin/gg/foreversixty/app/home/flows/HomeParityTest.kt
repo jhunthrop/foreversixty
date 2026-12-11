@@ -101,7 +101,7 @@ object HomeFixtures {
     private val SYNCED = BoardDay.SYNCED
 
     val head = HomeHead(BoardDay.CHARACTER, "warrior", listOf("Level 60 Fury Warrior", "item level ${BoardDay.ITEM_LEVEL}"))
-    private val felsnap = HomeHead("Felsnap", "hunter", listOf("Level 34 Beast Mastery Hunter", "6 levels to the 40 list"))
+    private val felsnap = HomeHead("Felsnap", "hunter", listOf("Level 34 Beast Mastery Hunter"))
 
     private fun upgrade(name: String, quality: Int, icon: String, source: String, gain: String) =
         UpgradeLine(ItemLook(name.hashCode(), name, quality, icon), source, gain, "DPS", "head", null, source)
@@ -228,25 +228,15 @@ object HomeFixtures {
         BUILD,
     )
 
+    /** Ruling 6: below 60 Home has no upgrades and no to-band fact. */
     fun leveling() = HomeView.Blocks(
         felsnap,
         listOf(
-            HomeBlock.Upgrades(
-                listOf(
-                    upgrade("Felbough Arm", 3, "inv_spear_08", "Main hand · Fel Ancient, Ashenvale", "+1.3"),
-                    upgrade("Cartilage Shapers", 3, "inv_gauntlets_18", "Hands · quest, Lyn the Ignored", "+0.8"),
-                    upgrade("Ring of Precision", 3, "inv_jewelry_ring_14", "Finger · Blackfathom Deeps", "+0.6"),
-                ),
-                upgrade("Ring of Precision", 3, "inv_jewelry_ring_14", "Best run · Blackfathom Deeps", "+0.6"),
-                BUILD,
-                meta = "6 upgrades · +3.1 DPS",
-                synced = SYNCED,
-            ),
             newForYou(
                 listOf(
-                    act(5, "inv_misc_book_09", "Level 34: your 30 to 39 list", "Beast Mastery Hunter", true, "2 h ago"),
+                    act(5, "inv_misc_book_09", "Beast Mastery Hunter moved to A", "DPS tiers", true, "2 h ago"),
                     act(4, "inv_misc_pocketwatch_01", "Sim done: 58.4 DPS ±1", "+3.1 vs your last", false, "6:02 pm"),
-                    act(2, "inv_misc_book_09", "Beast Mastery Hunter moved to A", "Leveling tiers, 30 to 39", false, "Sun"),
+                    act(2, "inv_misc_book_09", "Beast Mastery Hunter BiS changed", "A new pick for Ranged", false, "Sun"),
                 ),
                 unread = 1,
             ),

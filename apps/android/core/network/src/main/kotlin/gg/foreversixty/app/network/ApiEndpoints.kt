@@ -14,10 +14,6 @@ import gg.foreversixty.app.model.AppExchangeRequest
 import gg.foreversixty.app.model.AppSession
 import gg.foreversixty.app.model.ApplicationInput
 import gg.foreversixty.app.model.BisFile
-import gg.foreversixty.app.model.Build
-import gg.foreversixty.app.model.BuildInput
-import gg.foreversixty.app.model.BuildList
-import gg.foreversixty.app.model.BuildSaved
 import gg.foreversixty.app.model.CalendarFeed
 import gg.foreversixty.app.model.Changelog
 import gg.foreversixty.app.model.CharacterHome
@@ -32,8 +28,6 @@ import gg.foreversixty.app.model.CoachReview
 import gg.foreversixty.app.model.Device
 import gg.foreversixty.app.model.FeedPage
 import gg.foreversixty.app.model.FightMeters
-import gg.foreversixty.app.model.GuideFile
-import gg.foreversixty.app.model.GuideIndex
 import gg.foreversixty.app.model.GuildApplication
 import gg.foreversixty.app.model.GuildApplicationDecision
 import gg.foreversixty.app.model.GuildApplications
@@ -108,22 +102,6 @@ object ApiEndpoints {
     /** GET /v1/home: The signed-in home's blocks for one of the caller's characters */
     fun getHome(character: String): Endpoint<HomeBlocks> =
         Endpoint(HttpMethod.Get, "/v1/home", HomeBlocks.serializer(), query = listOfNotNull("character" to character))
-
-    /** GET /v1/builds: The caller's own saved builds */
-    fun listMyBuilds(page: Int? = null): Endpoint<BuildList> =
-        Endpoint(HttpMethod.Get, "/v1/builds", BuildList.serializer(), query = listOfNotNull("mine" to "1", page?.let { "page" to it.toString() }))
-
-    /** POST /v1/builds: Save a build */
-    fun saveBuild(body: BuildInput): Endpoint<BuildSaved> =
-        Endpoint(HttpMethod.Post, "/v1/builds", BuildSaved.serializer(), body = ApiJson.encodeToString(BuildInput.serializer(), body))
-
-    /** GET /v1/builds/{id}: Fetch a build record */
-    fun getBuild(id: String): Endpoint<Build> =
-        Endpoint(HttpMethod.Get, "/v1/builds/${id.encodeURLPathPart()}", Build.serializer())
-
-    /** DELETE /v1/builds/{id}: Take a build off the caller's own list (W3-C9) */
-    fun removeBuild(id: String): Endpoint<Unit> =
-        Endpoint(HttpMethod.Delete, "/v1/builds/${id.encodeURLPathPart()}", Unit.serializer())
 
     /** GET /v1/me: The signed-in account, its characters and its guilds */
     fun getMe(): Endpoint<Me> =
@@ -416,15 +394,7 @@ object StaticEndpoints {
     fun getChangelog(): StaticResource<Changelog> =
         StaticResource("/data/changelog.json", Changelog.serializer())
 
-    /** /data/{build}/guides/index.json: Every spec guide of a build (W3-C1) */
-    fun getGuideIndex(build: String): StaticResource<GuideIndex> =
-        StaticResource("/data/${build.encodeURLPathPart()}/guides/index.json", GuideIndex.serializer())
-
-    /** /data/{build}/guides/{spec}.json: One spec guide (W3-C1) */
-    fun getGuide(build: String, spec: String): StaticResource<GuideFile> =
-        StaticResource("/data/${build.encodeURLPathPart()}/guides/${spec.encodeURLPathPart()}.json", GuideFile.serializer())
-
-    /** /data/{build}/tiers.json: The ranked tier lists (W3-C1; the apps show them only behind guide_tiers) */
+    /** /data/{build}/tiers.json: The ranked tier lists (W3-C1) */
     fun getTiers(build: String): StaticResource<TiersFile> =
         StaticResource("/data/${build.encodeURLPathPart()}/tiers.json", TiersFile.serializer())
 
@@ -474,9 +444,6 @@ object ContractRoutes {
     val api: List<FixtureRoute> = listOf(
         FixtureRoute(HttpMethod.Get, "/v1/feed", "feed", HttpStatusCode.fromValue(200)),
         FixtureRoute(HttpMethod.Get, "/v1/home", "home", HttpStatusCode.fromValue(200)),
-        FixtureRoute(HttpMethod.Get, "/v1/builds", "builds.list", HttpStatusCode.fromValue(200)),
-        FixtureRoute(HttpMethod.Get, "/v1/builds/{id}", "builds.get", HttpStatusCode.fromValue(200)),
-        FixtureRoute(HttpMethod.Delete, "/v1/builds/{id}", null, HttpStatusCode.fromValue(204)),
         FixtureRoute(HttpMethod.Get, "/v1/me", "me", HttpStatusCode.fromValue(200)),
         FixtureRoute(HttpMethod.Patch, "/v1/me", "me.patch", HttpStatusCode.fromValue(200)),
         FixtureRoute(HttpMethod.Delete, "/v1/me", "me.delete", HttpStatusCode.fromValue(200)),
@@ -550,8 +517,6 @@ object ContractRoutes {
         FixtureRoute(HttpMethod.Get, "/data/active-build.json", "cdn.active-build", HttpStatusCode.fromValue(200)),
         FixtureRoute(HttpMethod.Get, "/data/dates.json", "cdn.dates", HttpStatusCode.fromValue(200)),
         FixtureRoute(HttpMethod.Get, "/data/changelog.json", "cdn.changelog", HttpStatusCode.fromValue(200)),
-        FixtureRoute(HttpMethod.Get, "/data/{build}/guides/index.json", "cdn.guides.index", HttpStatusCode.fromValue(200)),
-        FixtureRoute(HttpMethod.Get, "/data/{build}/guides/{spec}.json", "cdn.guides.{spec}", HttpStatusCode.fromValue(200)),
         FixtureRoute(HttpMethod.Get, "/data/{build}/tiers.json", "cdn.tiers", HttpStatusCode.fromValue(200)),
         FixtureRoute(HttpMethod.Get, "/data/{build}/classes.json", "cdn.classes", HttpStatusCode.fromValue(200)),
         FixtureRoute(HttpMethod.Get, "/data/{build}/races.json", "cdn.races", HttpStatusCode.fromValue(200)),

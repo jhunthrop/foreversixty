@@ -6,11 +6,8 @@ import gg.foreversixty.app.model.CharacterSearchRow
 import gg.foreversixty.app.model.ItemUses
 import gg.foreversixty.app.model.ItemUsesShard
 import gg.foreversixty.app.model.ItemsFile
-import gg.foreversixty.app.model.SearchGuide
 import gg.foreversixty.app.model.SearchIndex
 import gg.foreversixty.app.model.SearchItem
-import gg.foreversixty.app.model.SearchTalent
-import gg.foreversixty.app.model.TalentsFile
 import gg.foreversixty.app.raids.RaidFixture
 import gg.foreversixty.app.search.logic.PreparedIndex
 import gg.foreversixty.app.items.ItemTooltipRequest
@@ -26,7 +23,7 @@ import kotlinx.serialization.builtins.serializer
 
 /**
  * F12's test data, the same as iOS's SearchTestData: the contract fixtures, plus a rich index made
- * from the active build's own files (items, talents, the spec catalogue) for the boards, and the
+ * from the active build's own item files for the boards, and the
  * site generator's item-uses rows for the three item states (`resources/search/item-uses-70707.json`,
  * written by `web/src/lib/search/item-uses.ts` over build 70707).
  */
@@ -45,7 +42,7 @@ object SearchTestData {
     val buildDir = File(repo, "data/builds/$BUILD")
 
     /** The real index, prepared once for the whole run. */
-    val realPrepared: PreparedIndex by lazy { realIndex().let { prepared(it.items, it.talents, it.guides) } }
+    val realPrepared: PreparedIndex by lazy { prepared(realIndex().items) }
 
     fun specs(): SpecCatalog = SpecCatalog.decode(File(repo, "web/src/data/specs.json").readText())
 
@@ -63,18 +60,12 @@ object SearchTestData {
     fun item(id: Int, name: String, quality: Int = 3, level: Int = 52, slot: String = "back", classes: List<String> = listOf("shaman")) =
         SearchItem(id, name, "inv_misc_cape_20", quality, slot, level, 47, classes)
 
-    fun talent(id: Int, name: String, className: String = "shaman", maxRank: Int = 5) =
-        SearchTalent(id, name, "spell_nature_wispsplode", className, "Elemental", "Elemental", maxRank)
-
-    fun guide(className: String, spec: String, specName: String) = SearchGuide(className, spec, specName, "dps", "spell_nature_lightning")
-
     fun character(name: String, className: String = "mage", region: String = "us", ruleset: String = "normal", level: Int? = 58) =
         CharacterSearchRow("$region-$ruleset-${name.lowercase()}", region, ruleset, name, className, level)
 
-    fun prepared(items: List<SearchItem> = emptyList(), talents: List<SearchTalent> = emptyList(), guides: List<SearchGuide> = emptyList()) =
-        PreparedIndex(BUILD, 64, items, talents, guides) { "${it.specName} ${it.className.replaceFirstChar(Char::uppercase)}" }
+    fun prepared(items: List<SearchItem> = emptyList()) = PreparedIndex(BUILD, 64, items)
 
-    /** Every item of the nine class files and every talent of build 70658, as the site's search.json carries them. */
+    /** Every item of the nine class files, as the site's search.json carries them. */
     fun realIndex(): SearchIndex {
         val classes = listOf("warrior", "paladin", "hunter", "rogue", "priest", "shaman", "mage", "warlock", "druid")
         val byId = linkedMapOf<Int, SearchItem>()
@@ -86,14 +77,7 @@ object SearchTestData {
                     ?: SearchItem(item.id, item.name, item.icon, item.quality, item.slot, item.itemLevel, item.requiredLevel, listOf(slug))
             }
         }
-        val talents = classes.flatMap { slug ->
-            val file = ApiJson.decodeFromString(TalentsFile.serializer(), File(buildDir, "talents/$slug.json").readText())
-            file.trees.flatMap { tree -> tree.talents.map { SearchTalent(it.id, it.name, it.icon, slug, tree.name, tree.name, it.maxRank) } }
-        }
-        val catalog = specs()
-        val guides = catalog.specs.filter { it.spec == "shaman-elemental" }
-            .map { SearchGuide(it.classSlug, it.spec.removePrefix("${it.classSlug}-"), it.name, it.role, it.icon) }
-        return SearchIndex(BUILD, 64, byId.values.toList(), talents, guides)
+        return SearchIndex(BUILD, 64, byId.values.toList())
     }
 }
 

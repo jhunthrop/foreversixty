@@ -4,7 +4,7 @@
 public enum Feature: String, CaseIterable, Sendable {
     /// F1: Battle.net sign-in, the account and the character switcher
     case signIn = "sign_in"
-    /// F2: The home answer: upgrades for your level range
+    /// F2: The home answer: your level 60 upgrades
     case characterHome = "character_home"
     /// F3: Best-in-slot lists
     case bis = "bis"
@@ -12,11 +12,9 @@ public enum Feature: String, CaseIterable, Sendable {
     case raids = "raids"
     /// F5: Your sims and server runs
     case sims = "sims"
-    /// F6: Talent builds on the trees
-    case talents = "talents"
     /// F7: Push notifications and their settings
     case notifications = "notifications"
-    /// F12: One search for items, characters, guides and talents, and the item page
+    /// F12: One search for items and characters, and the item page
     case search = "search"
     /// F14: Home-screen and lock-screen widgets, the raid and server-sim Live Activities, ongoing notifications
     case widgets = "widgets"
@@ -24,16 +22,10 @@ public enum Feature: String, CaseIterable, Sendable {
     case reports = "reports"
     /// F11: Rankings and character pages: your rank, the board and its filters, a character's Forever Score, bests and gear (the Paperdoll), watching
     case rankings = "rankings"
-    /// F9: The Guides tab: your guide, every class's guides saved for offline, and What changed
-    case guides = "guides"
-    /// F9: The Guides tab's Tier lists segment; on only after the accuracy reviewer verifies every DPS band (spec F9.4)
-    case guideTiers = "guide_tiers"
     /// F16: Guild roster with attendance, raid history, calendar sync and the calendar link
     case guildExtras = "guild_extras"
     /// F15: System integration: Siri and App Shortcuts, the Control, Spotlight, the Android shortcuts and Assistant features, and You › Offline data. Share actions, the stale strip and haptics follow their own screens' switches
     case system = "system"
-    /// F13: The talent planner: plan a build, share it, open a shared /b/ link, and Your builds
-    case planner = "planner"
 
     /// The value when the API has not said: what ships in the build.
     public var bundledDefault: Bool {
@@ -43,17 +35,13 @@ public enum Feature: String, CaseIterable, Sendable {
         case .bis: false
         case .raids: false
         case .sims: false
-        case .talents: false
         case .notifications: false
         case .search: false
         case .widgets: false
         case .reports: false
         case .rankings: false
-        case .guides: false
-        case .guideTiers: false
         case .guildExtras: false
         case .system: false
-        case .planner: false
         }
     }
 }

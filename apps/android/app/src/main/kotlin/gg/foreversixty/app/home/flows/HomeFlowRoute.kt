@@ -2,11 +2,8 @@ package gg.foreversixty.app.home.flows
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import gg.foreversixty.app.activity.Activity
@@ -161,7 +158,7 @@ private fun homeView(
     val guild = state.raidContent?.head?.name.orEmpty()
     val card = state.nextRaid?.let { words.card(it, guild, character.key, controller, badge, character.faction) }
     val live = state.liveRaid?.let { words.live(it, guild, character.key, words.ownAnswer(it, character.key)) }
-    val inputs = HomeInputs(state.sections, home, state.bestRun, card, live, state.rows, unread, firstRaids = null)
+    val inputs = HomeInputs(state.sections, home, state.bestRun, card, live, state.rows, unread, firstRaids = null, level = character.level)
     return HomeView.Blocks(head, composer.blocks(inputs), home?.dataBuild)
 }
 

@@ -3,7 +3,6 @@ package gg.foreversixty.app.search.ui
 import gg.foreversixty.app.designsystem.SectionTitle
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -24,7 +23,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
@@ -37,14 +35,11 @@ import gg.foreversixty.app.common.ClassCrest
 import gg.foreversixty.app.designsystem.FsColor
 import gg.foreversixty.app.designsystem.FsRadius
 import gg.foreversixty.app.designsystem.ScaledType
-import gg.foreversixty.app.designsystem.GameColors
 import gg.foreversixty.app.designsystem.Tag
 import gg.foreversixty.app.designsystem.classColor
 import gg.foreversixty.app.designsystem.quietCard
-import gg.foreversixty.app.items.GameIconImage
 import gg.foreversixty.app.items.ItemIcon
 import gg.foreversixty.app.items.ItemQuality
-import gg.foreversixty.app.items.SpecIcon
 import gg.foreversixty.app.search.logic.SearchTarget
 
 /** Row sizes (spec F12.2): item icon 40, the others 36; rows at least 64 tall, so every target is 48+. */
@@ -94,31 +89,18 @@ fun TappableRow(onClick: () -> Unit, minHeight: Dp = SearchLayout.rowMinHeight, 
     ) { content() }
 }
 
-/** The row's title colour: quality for an item, class for a character or guide. */
+/** The row's title colour: quality for an item, class for a character. */
 fun titleColor(target: SearchTarget): Color = when (target) {
     is SearchTarget.Item -> ItemQuality(target.item.quality).text
     is SearchTarget.Character -> classColor(target.character.className)
-    is SearchTarget.Guide -> classColor(target.guide.className)
-    is SearchTarget.Talent -> FsColor.ledgerInk1
 }
 
-/** The row's leading art: item icon 40, ringed crest 36, spec icon 36 or talent icon 36. */
+/** The row's leading art: item icon 40 or ringed crest 36. */
 @Composable
 fun TargetIcon(target: SearchTarget, build: String) {
     when (target) {
         is SearchTarget.Item -> ItemIcon(target.item.icon, target.item.quality, build, SearchLayout.itemIcon)
         is SearchTarget.Character -> ClassCrest(target.character.className, SearchLayout.icon)
-        is SearchTarget.Guide -> SpecIcon(target.guide.icon, build, SearchLayout.icon)
-        is SearchTarget.Talent -> TalentIcon(target.talent.icon, target.talent.name, build, SearchLayout.icon)
-    }
-}
-
-/** A talent's icon on its tile, with the name's first letters while the art loads. */
-@Composable
-fun TalentIcon(icon: String, name: String, build: String, size: Dp) {
-    val shape = RoundedCornerShape(FsRadius.legacyPill)
-    Box(Modifier.size(size).clip(shape).background(FsColor.ledgerSurfacePanel).border(1.dp, GameColors.iconLine, shape)) {
-        GameIconImage(icon, build, size, fallback = name.take(2))
     }
 }
 

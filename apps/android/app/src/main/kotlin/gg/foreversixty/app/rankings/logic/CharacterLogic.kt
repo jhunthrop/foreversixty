@@ -1,7 +1,6 @@
 package gg.foreversixty.app.rankings.logic
 
 import gg.foreversixty.app.designsystem.Codes
-import gg.foreversixty.app.navigation.DeepLink
 import android.content.res.Resources
 import androidx.annotation.StringRes
 import gg.foreversixty.app.R
@@ -99,13 +98,6 @@ object CharacterCard {
     /** The items file to read: the class slug. */
     fun classSlug(profile: CharacterProfile): String? = profile.character.className?.lowercase(Locale.ROOT)
 
-    /**
-     * Builds seen's `Open in planner` (lane F15, F13 follow-up): the planner on the character's class,
-     * with no code and no race (rankings carry no build code). Null with no class or no builds seen.
-     */
-    fun plannerLink(profile: CharacterProfile): DeepLink.Planner? =
-        classSlug(profile)?.takeIf { profile.buildsSeen.isNotEmpty() }?.let { DeepLink.Planner(it) }
-
     /** The web page a share and the share sheet open: `/character/{region}/{ruleset}/{name-slug}`. */
     fun shareUrl(route: CharacterRoute): String = "$SITE/character/${route.region}/${route.ruleset}/${route.slug}"
 
@@ -195,12 +187,6 @@ class CharacterCopy(private val res: Resources, private val zone: ZoneId = ZoneI
     /** `Kill · 3 d ago` or `Wipe · 3 d ago`. */
     fun fightMeta(fight: CharacterFight, now: Instant): String =
         res.getString(R.string.char_fightMeta, res.getString(if (fight.kill == false) R.string.char_wipe else R.string.char_kill), rankings.age(fight.foughtAt, now))
-
-    /** `Elemental · first seen 10 Dec`. */
-    fun buildMeta(spec: String, firstSeen: String): String {
-        val date = runCatching { Instant.parse(firstSeen) }.getOrNull()?.let(rankings::shortDate).orEmpty()
-        return res.getString(R.string.char_buildMeta, spec, date)
-    }
 
     companion object {
         private const val PERCENT = 100.0

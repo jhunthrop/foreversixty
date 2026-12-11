@@ -33,13 +33,11 @@ class HapticsTest {
         val view = RecordingView(ApplicationProvider.getApplicationContext())
         val haptics = ViewHaptics(view)
         haptics.selection()
-        haptics.impactMedium()
         haptics.success()
         haptics.error()
         assertEquals(
             listOf(
                 HapticFeedbackConstants.SEGMENT_TICK,
-                HapticFeedbackConstants.LONG_PRESS,
                 HapticFeedbackConstants.CONFIRM,
                 HapticFeedbackConstants.REJECT,
             ),

@@ -1,20 +1,16 @@
 package gg.foreversixty.app.search.logic
 
 import gg.foreversixty.app.model.CharacterSearchRow
-import gg.foreversixty.app.model.SearchGuide
 import gg.foreversixty.app.model.SearchItem
-import gg.foreversixty.app.model.SearchTalent
 import java.util.Locale
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 /** The scope chips (spec F12.1), in the chips' order. */
-enum class SearchScope { All, Items, Characters, Guides, Talents }
+enum class SearchScope { All, Items, Characters }
 
 /** The result groups, in the order `All` draws them (spec F12.2), each with the scope that lifts its cap. */
 enum class SearchGroup(val scope: SearchScope) {
-    Guides(SearchScope.Guides),
-    Talents(SearchScope.Talents),
     Items(SearchScope.Items),
     Characters(SearchScope.Characters),
 }
@@ -55,36 +51,18 @@ sealed interface SearchTarget {
     data class Character(val character: CharacterSearchRow) : SearchTarget {
         override val key: String get() = "character:${character.key}"
     }
-
-    @Serializable
-    @SerialName("guide")
-    data class Guide(val guide: SearchGuide) : SearchTarget {
-        override val key: String get() = "guide:${guide.className}-${guide.spec}"
-    }
-
-    @Serializable
-    @SerialName("talent")
-    data class Talent(val talent: SearchTalent) : SearchTarget {
-        override val key: String get() = "talent:${talent.id}"
-    }
 }
 
 /**
- * `search.json` prepared for typing: names lowercased with their word starts, built once off the
- * main thread. [guideTitle] names a guide as its row does (`Elemental Shaman`), so a query matches
- * what the player reads.
+ * `search.json` prepared for typing: item names lowercased with their word starts, built once off
+ * the main thread.
  */
 class PreparedIndex(
     val build: String,
     private val itemUsesShards: Int,
     items: List<SearchItem>,
-    talents: List<SearchTalent>,
-    guides: List<SearchGuide>,
-    guideTitle: (SearchGuide) -> String,
 ) {
     internal val items: List<Pair<SearchItem, SearchName>> = items.map { it to SearchName(it.name) }
-    internal val talents: List<Pair<SearchTalent, SearchName>> = talents.map { it to SearchName(it.name) }
-    internal val guides: List<Pair<SearchGuide, SearchName>> = guides.map { it to SearchName(guideTitle(it)) }
     private val byId: Map<Int, SearchItem> = items.associateBy { it.id }
 
     fun item(id: Int): SearchItem? = byId[id]
@@ -94,31 +72,21 @@ class PreparedIndex(
 }
 
 /**
- * What leaves the app for the website until its screen ships (UX S5): guides until F9, characters
- * and Rankings until F11. Drop an entry as its lane lands; the rows' external-link glyph follows.
+ * What leaves the app for the website until its screen ships (UX S5): characters and Rankings
+ * while F11 is off. The rows' external-link glyph follows.
  */
 object WebHandoff {
-    /**
-     * [rankingsInApp]: F11 is on, so characters (F11.4) and Rankings (F11.1) open in the app;
-     * [guidesInApp]: F9 is on, so a guide opens the native guide (lane F15).
-     */
-    fun opensWebsite(target: SearchTarget, rankingsInApp: Boolean = false, guidesInApp: Boolean = false): Boolean = when (target) {
-        is SearchTarget.Guide -> !guidesInApp
+    /** [rankingsInApp]: F11 is on, so characters (F11.4) and Rankings (F11.1) open in the app. */
+    fun opensWebsite(target: SearchTarget, rankingsInApp: Boolean = false): Boolean = when (target) {
         is SearchTarget.Character -> !rankingsInApp
-        is SearchTarget.Item, is SearchTarget.Talent -> false
+        is SearchTarget.Item -> false
     }
 
     fun rankingsOpenWebsite(rankingsInApp: Boolean): Boolean = !rankingsInApp
-
-    fun guidesOpenWebsite(guidesInApp: Boolean): Boolean = !guidesInApp
 }
 
-/** The phone-side matches for one query, each group in its final order and uncapped. */
-data class LocalResults(
-    val guides: List<SearchGuide> = emptyList(),
-    val talents: List<SearchTalent> = emptyList(),
-    val items: List<SearchItem> = emptyList(),
-)
+/** The phone-side matches for one query, in their final order and uncapped. */
+data class LocalResults(val items: List<SearchItem> = emptyList())
 
 /** One drawn group: its rows (capped under `All`) and how many matched in all. */
 data class SearchSection(val group: SearchGroup, val rows: List<SearchTarget>, val total: Int) {
@@ -143,16 +111,14 @@ object SearchLogic {
     /** Trimmed, lowercased, inner spaces collapsed. */
     fun normalize(raw: String): String = raw.trim().lowercase(Locale.ROOT).replace(WHITESPACE, " ")
 
-    /** Items, guides and talents matching [query] (normalised); [classSlug] is the current character's class. */
+    /** Items matching [query] (normalised); [classSlug] is the current character's class. */
     fun filter(index: PreparedIndex, query: String, classSlug: String?): LocalResults {
         if (query.isEmpty()) return LocalResults()
         val items = ranked(index.items, query, compareBy<SearchItem> { if (classSlug != null && classSlug in it.classes) 0 else 1 }
             .thenByDescending { it.quality }
             .thenByDescending { it.itemLevel }
             .thenBy { it.name })
-        val talents = ranked(index.talents, query, compareBy<SearchTalent> { if (it.className == classSlug) 0 else 1 }.thenBy { it.name })
-        val guides = ranked(index.guides, query, compareBy<SearchGuide> { if (it.className == classSlug) 0 else 1 }.thenBy { it.specName })
-        return LocalResults(guides, talents, items)
+        return LocalResults(items)
     }
 
     private fun <T> ranked(entries: List<Pair<T, SearchName>>, query: String, within: Comparator<T>): List<T> =
@@ -170,12 +136,10 @@ object SearchLogic {
 
     /**
      * The groups to draw: under `All` every group with a match, five rows each, in the order
-     * Guides, Talents, Items, Characters; under a scope only its group, uncapped.
+     * Items, Characters; under a scope only its group, uncapped.
      */
     fun sections(local: LocalResults, characters: List<CharacterSearchRow>, scope: SearchScope): List<SearchSection> {
         val all = listOf(
-            SearchGroup.Guides to local.guides.map { SearchTarget.Guide(it) },
-            SearchGroup.Talents to local.talents.map { SearchTarget.Talent(it) },
             SearchGroup.Items to local.items.map { SearchTarget.Item(it) },
             SearchGroup.Characters to characters.map { SearchTarget.Character(it) },
         )

@@ -55,8 +55,6 @@ import gg.foreversixty.app.designsystem.parityContent
 import gg.foreversixty.app.designsystem.parityItem
 import gg.foreversixty.app.designsystem.parityRegion
 import androidx.annotation.DrawableRes
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
@@ -352,12 +350,10 @@ private fun MenuRow(@StringRes title: Int, line: String?, @DrawableRes icon: Int
 /** Each destination's glyph from the ledger kit (design/mocks/_ledger/img/ui, tools/gen_ui_icons.py). */
 @DrawableRes
 private fun iconOf(destination: MenuDestination): Int = when (destination) {
-    MenuDestination.Guides -> DsR.drawable.ic_ledger_guides
     MenuDestination.Tiers -> DsR.drawable.ic_ledger_tier_list
     MenuDestination.PatchNotes -> DsR.drawable.ic_ledger_envelope
     MenuDestination.Sims -> DsR.drawable.ic_ledger_sim
     MenuDestination.Logs -> DsR.drawable.ic_ledger_upload
-    MenuDestination.Planner -> DsR.drawable.ic_ledger_planner
     MenuDestination.Rankings -> DsR.drawable.ic_ledger_rankings
     MenuDestination.Notifications -> DsR.drawable.ic_ledger_bell
     MenuDestination.Devices -> DsR.drawable.ic_ledger_character
@@ -422,12 +418,10 @@ private fun characterLine(character: AccountCharacter): String = listOfNotNull(
 
 @StringRes
 private fun labelOf(destination: MenuDestination): Int = when (destination) {
-    MenuDestination.Guides -> R.string.shared_nav_guides
     MenuDestination.Tiers -> R.string.shared_nav_tierList
     MenuDestination.PatchNotes -> R.string.shared_nav_changelog
     MenuDestination.Sims -> R.string.shared_nav_sim
     MenuDestination.Logs -> R.string.shared_nav_reports
-    MenuDestination.Planner -> R.string.shared_nav_planner
     MenuDestination.Rankings -> R.string.shared_nav_rankings
     MenuDestination.Notifications -> R.string.menu_notifications
     MenuDestination.Devices -> R.string.menu_devices

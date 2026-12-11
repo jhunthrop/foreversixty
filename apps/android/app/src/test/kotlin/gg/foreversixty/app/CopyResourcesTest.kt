@@ -28,7 +28,7 @@ class CopyResourcesTest {
     @Test
     fun `plurals pick their form from the count`() {
         val res = context.resources
-        assertEquals("1 point unspent.", res.getQuantityString(R.plurals.talents_unspent, 1, 1))
-        assertEquals("3 points unspent.", res.getQuantityString(R.plurals.talents_unspent, 3, 3))
+        assertEquals("1 tank", res.getQuantityString(R.plurals.raids_part_tanks, 1, 1))
+        assertEquals("3 tanks", res.getQuantityString(R.plurals.raids_part_tanks, 3, 3))
     }
 }

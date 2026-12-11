@@ -394,48 +394,6 @@ data class BnetImport(
 )
 
 @Serializable
-data class Build(
-    @SerialName("id") val id: String,
-    @SerialName("class_id") val classId: Int,
-    @SerialName("race_id") val raceId: Int,
-    @SerialName("tree_version") val treeVersion: String,
-    @SerialName("point_order") val pointOrder: List<Int> = emptyList(),
-    @SerialName("gear") val gear: Map<String, Int> = emptyMap(),
-    @SerialName("title") val title: String? = null,
-    @SerialName("created_at") val createdAt: String,
-    @SerialName("views") val views: Long,
-)
-
-@Serializable
-data class BuildInput(
-    /** Class id present in classes.json for tree_version */
-    @SerialName("class_id") val classId: Int,
-    /** Race id present in races.json for tree_version */
-    @SerialName("race_id") val raceId: Int,
-    /** Client build id the API has data for */
-    @SerialName("tree_version") val treeVersion: String,
-    /** Talent id per point spent, in the order the points were spent */
-    @SerialName("point_order") val pointOrder: List<Int> = emptyList(),
-    /** Item id per planner slot: head neck shoulder back chest wrist hands waist legs feet finger1 finger2 trinket1 trinket2 main_hand off_hand ranged */
-    @SerialName("gear") val gear: Map<String, Int>? = null,
-    @SerialName("title") val title: String? = null,
-)
-
-@Serializable
-data class BuildList(
-    @SerialName("rows") val rows: List<Build> = emptyList(),
-    @SerialName("total") val total: Int,
-    @SerialName("page") val page: Int,
-    @SerialName("per_page") val perPage: Int,
-)
-
-@Serializable
-data class BuildSaved(
-    @SerialName("id") val id: String,
-    @SerialName("url") val url: String,
-)
-
-@Serializable
 data class BuildSeen(
     @SerialName("talent_split") val talentSplit: String,
     @SerialName("spec") val spec: String,
@@ -605,7 +563,7 @@ data class CharacterGuild(
     @SerialName("attendance") val attendance: Attendance? = null,
 )
 
-/** GET /v1/characters/{region}/{ruleset}/{name}/home (lane A3): the home answer, computed in Go by api/internal/upgrades. Show the rows in the server's order; never re-rank them. Any state but ok has upgrades and already_best empty and total_gain null. */
+/** GET /v1/characters/{region}/{ruleset}/{name}/home (lane A3): the home answer, computed in Go by api/internal/upgrades. Show the rows in the server's order; never re-rank them. Any state but ok has upgrades and already_best empty and total_gain null. Upgrades are for level 60 only: below it the state is below_60 and band, band_label and preset are null. */
 @Serializable
 data class CharacterHome(
     /** The character key. */
@@ -626,7 +584,6 @@ data class CharacterHome(
     @SerialName("synced_from") val syncedFrom: String? = null,
     @SerialName("upgrades") val upgrades: List<HomeUpgrade> = emptyList(),
     @SerialName("already_best") val alreadyBest: List<HomeAlreadyBest> = emptyList(),
-    @SerialName("talents") val talents: HomeTalents,
 )
 
 @Serializable
@@ -1065,157 +1022,10 @@ data class GearSlot(
 )
 
 @Serializable
-data class GuideBuild(
-    /** The FS1 code the planner loads. */
-    @SerialName("code") val code: String,
-    /** Points per tree */
-    @SerialName("totals") val totals: List<Int> = emptyList(),
-    @SerialName("tree_names") val treeNames: List<String> = emptyList(),
-)
-
-/** /data/{build}/guides/{spec}.json. One spec guide, composed by the web guide page's own functions. */
-@Serializable
-data class GuideFile(
-    @SerialName("build") val build: String,
-    @SerialName("spec") val spec: String,
-    @SerialName("class") val classSlug: String,
-    @SerialName("spec_slug") val specSlug: String,
-    @SerialName("class_name") val className: String,
-    @SerialName("spec_name") val specName: String,
-    @SerialName("role") val role: String,
-    @SerialName("icon") val icon: String? = null,
-    @SerialName("title") val title: String,
-    /** The later of the guide's date and its BiS file's. */
-    @SerialName("updated") val updated: String,
-    @SerialName("summary") val summary: String,
-    /** The In a raid block's Role line. */
-    @SerialName("role_line") val roleLine: String? = null,
-    @SerialName("recommended_races") val recommendedRaces: List<GuideRace> = emptyList(),
-    /** The web's pill order: the sim's per-point order, else the guide's list. */
-    @SerialName("stat_priority") val statPriority: List<String> = emptyList(),
-    /** Hit cap: 10%. */
-    @SerialName("hit_cap") val hitCap: String? = null,
-    @SerialName("overview") val overview: GuideOverview,
-    @SerialName("talents") val talents: GuideTalents,
-    @SerialName("rotation") val rotation: GuideRotation? = null,
-    @SerialName("races") val races: List<GuideRaceRow> = emptyList(),
-    @SerialName("gear") val gear: GuideGear? = null,
-    @SerialName("sources") val sources: List<GuideSourceLink> = emptyList(),
-    /** The sections the guide has, in reading order; the strip draws exactly these. */
-    @SerialName("sections") val sections: List<String> = emptyList(),
-)
-
-@Serializable
-data class GuideGear(
-    @SerialName("spec") val spec: String,
-    @SerialName("band") val band: Int,
-    /** Raid-ready, Phase 1. */
-    @SerialName("preset_label") val presetLabel: String,
-)
-
-/** /data/{build}/guides/index.json. Classes in classes.json order, specs in tree order. */
-@Serializable
-data class GuideIndex(
-    @SerialName("build") val build: String,
-    @SerialName("classes") val classes: List<GuideIndexClass> = emptyList(),
-)
-
-@Serializable
-data class GuideIndexClass(
-    /** Class slug, shaman. */
-    @SerialName("class") val classSlug: String,
-    @SerialName("class_name") val className: String,
-    @SerialName("specs") val specs: List<GuideIndexSpec> = emptyList(),
-)
-
-@Serializable
-data class GuideIndexSpec(
-    /** shaman-elemental, the BiS file's spec id. */
-    @SerialName("spec") val spec: String,
-    @SerialName("spec_slug") val specSlug: String,
-    @SerialName("spec_name") val specName: String,
-    @SerialName("role") val role: String,
-    /** The spec's icon stem, /data/{build}/icons/{stem}.webp. */
-    @SerialName("icon") val icon: String? = null,
-    @SerialName("updated") val updated: String,
-    /** The guide's file, relative to /data/{build}/: guides/shaman-elemental.json. */
-    @SerialName("path") val path: String,
-)
-
-@Serializable
-data class GuideKeyTalent(
-    @SerialName("name") val name: String,
-    @SerialName("icon") val icon: String? = null,
-    /** Points the guide's build spends in it. */
-    @SerialName("rank") val rank: Int? = null,
-    @SerialName("max_rank") val maxRank: Int? = null,
-    /** The game's own text for the top rank. */
-    @SerialName("text") val text: String? = null,
-    /** The guide's line on why; null when it would repeat text. */
-    @SerialName("why") val why: String? = null,
-)
-
-@Serializable
-data class GuideOverview(
-    @SerialName("strengths") val strengths: List<String> = emptyList(),
-    @SerialName("weaknesses") val weaknesses: List<String> = emptyList(),
-    /** The In a raid lines other than Role. */
-    @SerialName("raid") val raid: List<String> = emptyList(),
-)
-
-@Serializable
-data class GuideRace(
-    @SerialName("slug") val slug: String,
-    @SerialName("name") val name: String,
-    @SerialName("faction") val faction: String,
-)
-
-@Serializable
-data class GuideRaceRow(
-    @SerialName("slug") val slug: String,
-    @SerialName("name") val name: String,
-    @SerialName("faction") val faction: String,
-    @SerialName("recommended") val recommended: Boolean,
-    @SerialName("racials") val racials: List<GuideRacial> = emptyList(),
-)
-
-@Serializable
-data class GuideRacial(
-    @SerialName("name") val name: String,
-    @SerialName("effect") val effect: String,
-)
-
-@Serializable
-data class GuideRotation(
-    @SerialName("opener") val opener: List<GuideSpell> = emptyList(),
-    @SerialName("priority") val priority: List<GuideSpell> = emptyList(),
-    @SerialName("cooldowns") val cooldowns: List<GuideSpell> = emptyList(),
-)
-
-@Serializable
 data class GuideSourceLink(
     @SerialName("label") val label: String,
     @SerialName("url") val url: String,
     @SerialName("kind") val kind: String,
-)
-
-@Serializable
-data class GuideSpell(
-    @SerialName("spell_id") val spellId: Int? = null,
-    @SerialName("name") val name: String,
-    /** The top rank learned by level 60. */
-    @SerialName("rank") val rank: Int? = null,
-    @SerialName("icon") val icon: String? = null,
-    /** One clause, sentence case, no final stop. */
-    @SerialName("clause") val clause: String,
-)
-
-@Serializable
-data class GuideTalents(
-    @SerialName("key") val key: List<GuideKeyTalent> = emptyList(),
-    @SerialName("leveling_build") val levelingBuild: GuideBuild? = null,
-    /** Null when the raid build is the leveling build. */
-    @SerialName("raid_build") val raidBuild: GuideBuild? = null,
 )
 
 /** addon_snapshot on GET /v1/guilds/{id}/home: the guild's newest addon roster snapshot, null when it has none. The newest snapshot wins even when it lists nobody (members is then 0 and every roster[].addon is null). */
@@ -1466,7 +1276,7 @@ data class GuildReportRow(
     @SerialName("duration_ms") val durationMs: Long,
 )
 
-/** A guild roster row's line from the guild's newest addon roster snapshot (roster[].addon and pending[].addon on GET /v1/guilds/{id}/home; the snapshot is the outbox's roster_snapshot of POST /v1/addon/exports, docs/contracts/addon-v2.md contract 4). Always present, null when the guild has no snapshot or the newest one does not carry the character. A snapshot line is matched to a row by character name, any case: the snapshot's names carry no realm (a Name-Realm line drops its realm half), so the guild's realm is the row's; the first line of a name wins. level, spec, gear_gap and build are null unless the row's member gave gear consent (the home withholds spec and gear for a roster-consent member); seen_at and snapshot_at stay. */
+/** A guild roster row's line from the guild's newest addon roster snapshot (roster[].addon and pending[].addon on GET /v1/guilds/{id}/home; the snapshot is the outbox's roster_snapshot of POST /v1/addon/exports, docs/contracts/addon-v2.md contract 4). Always present, null when the guild has no snapshot or the newest one does not carry the character. A snapshot line is matched to a row by character name, any case: the snapshot's names carry no realm (a Name-Realm line drops its realm half), so the guild's realm is the row's; the first line of a name wins. level, spec and gear_gap are null unless the row's member gave gear consent (the home withholds spec and gear for a roster-consent member); seen_at and snapshot_at stay. */
 @Serializable
 data class GuildRosterAddon(
     /** The level the member's addon announced; null without gear consent */
@@ -1475,8 +1285,6 @@ data class GuildRosterAddon(
     @SerialName("spec") val spec: String? = null,
     /** The gear gap the member's addon announced (contract 2's hello); may be negative; null without gear consent */
     @SerialName("gear_gap") val gearGap: Int? = null,
-    /** The build name the member's addon announced; null when it announced none or without gear consent */
-    @SerialName("build") val build: String? = null,
     /** The sender's local time, YYYY-MM-DD HH:MM, as stored */
     @SerialName("seen_at") val seenAt: String,
     /** When the site received the snapshot (addon_snapshot.received_at), RFC 3339 UTC */
@@ -1610,7 +1418,7 @@ data class HomeAlreadyBest(
     @SerialName("item") val item: HomeItem,
 )
 
-/** The signed-in home's own blocks; each is null when it has nothing true to say (the web home reads them). sections is the apps' Home, its blocks in order for this viewer and moment (design/specs/2026-11-08-app-flows.md section 4): raid live (a guild raid started under 4 h ago) head, raid_live, activity (the raids group); raid day (a guild raid later today in the guild's raid time zone) head, next_raid card, upgrades, activity; the day after a raid head, raid_summary, upgrades, activity; any other day in a guild head, upgrades, next_raid line, activity; under 60 head, upgrades, activity; no guild at 60 head, upgrades, activity, guild_cta. HOME_SECTIONS switches the rules (raid_moments, leveling, find_a_guild), turns blocks off, reorders them and adds a notice. The web keeps its own composition. */
+/** The signed-in home's own blocks; each is null when it has nothing true to say (the web home reads them). sections is the apps' Home, its blocks in order for this viewer and moment (design/specs/2026-11-08-app-flows.md section 4): raid live (a guild raid started under 4 h ago) head, raid_live, activity (the raids group); raid day (a guild raid later today in the guild's raid time zone) head, next_raid card, upgrades, activity; the day after a raid head, raid_summary, upgrades, activity; any other day in a guild head, upgrades, next_raid line, activity; no guild head, upgrades, activity, guild_cta. Every level reads the same moments. HOME_SECTIONS switches the rules (raid_moments, find_a_guild), turns blocks off, reorders them and adds a notice. The web keeps its own composition. */
 @Serializable
 data class HomeBlocks(
     @SerialName("sections") val sections: List<HomeSection> = emptyList(),
@@ -1734,13 +1542,6 @@ data class HomeSpecWeek(
     @SerialName("last_week_grade") val lastWeekGrade: String? = null,
     @SerialName("place") val place: Int,
     @SerialName("of") val of: Int,
-)
-
-@Serializable
-data class HomeTalents(
-    @SerialName("state") val state: String,
-    @SerialName("points_differ") val pointsDiffer: Int? = null,
-    @SerialName("band_points") val bandPoints: Int? = null,
 )
 
 @Serializable
@@ -3452,16 +3253,6 @@ data class ScorePoint(
     @SerialName("tier") val tier: String,
 )
 
-@Serializable
-data class SearchGuide(
-    @SerialName("class") val className: String,
-    /** The spec's slug inside its class, the guide's path segment. */
-    @SerialName("spec") val spec: String,
-    @SerialName("spec_name") val specName: String,
-    @SerialName("role") val role: String,
-    @SerialName("icon") val icon: String,
-)
-
 /** /data/{build}/search.json (W3-C8), the apps' offline search. */
 @Serializable
 data class SearchIndex(
@@ -3469,8 +3260,6 @@ data class SearchIndex(
     /** How many item-uses files; an item's shard is id % this. */
     @SerialName("item_uses_shards") val itemUsesShards: Int,
     @SerialName("items") val items: List<SearchItem> = emptyList(),
-    @SerialName("talents") val talents: List<SearchTalent> = emptyList(),
-    @SerialName("guides") val guides: List<SearchGuide> = emptyList(),
 )
 
 @Serializable
@@ -3484,19 +3273,6 @@ data class SearchItem(
     @SerialName("required_level") val requiredLevel: Int,
     /** Class slugs whose items file carries it. */
     @SerialName("classes") val classes: List<String> = emptyList(),
-)
-
-@Serializable
-data class SearchTalent(
-    @SerialName("id") val id: Int,
-    @SerialName("name") val name: String,
-    @SerialName("icon") val icon: String,
-    @SerialName("class") val className: String,
-    /** The talent tree's own name. */
-    @SerialName("tree") val tree: String,
-    /** The spec the tree is played as; the tree's name when none is written. */
-    @SerialName("spec_name") val specName: String,
-    @SerialName("max_rank") val maxRank: Int,
 )
 
 /** Omitted when the server has no sims store configured. */

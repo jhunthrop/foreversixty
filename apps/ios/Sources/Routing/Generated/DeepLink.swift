@@ -16,8 +16,8 @@ public enum DeepLink: Equatable, Sendable {
     case guild(guild: Int64)
     /// Raids tab for that guild, the applicant's sheet (guild.applicant). An application already decided opens the sheet's decided state. /app/guild/{guild}/applicants/{application}
     case guildApplicant(guild: Int64, application: Int64)
-    /// BiS on that list; band is 20 to 60 or p1. /app/bis/{spec}/{band}
-    case bis(spec: String, band: String)
+    /// Gear, that spec's level 60 raid list. /app/bis/{spec}
+    case bis(spec: String)
     /// Home, Sims, the result. /app/sim/{id}
     case sim(id: String)
     /// Home, Your reports, the report (read only when it is not yours). /app/report/{id}
@@ -26,22 +26,8 @@ public enum DeepLink: Equatable, Sendable {
     case rankings(encounter: String)
     /// Home, that character's page (F11.4); the current character does not change. /app/player/{region}/{ruleset}/{name}
     case player(region: String, ruleset: String, name: String)
-    /// Guides tab. /app/guides
-    case guides
-    /// Guides tab, that spec's guide (class and spec are slugs). /app/guides/{class}/{spec}
-    case guide(className: String, spec: String)
-    /// The talent planner for that class (a slug). code is an FS1 build code (a guide's build) loaded as one legal order; race is a race slug. With neither it reopens the class's draft. /app/planner/{class}
-    case planner(className: String, code: String? = nil, race: String? = nil)
-    /// Your builds. /app/builds
-    case builds
-    /// The shared build viewer (read only; Edit a copy opens the planner). A real site page, so a pasted link opens the app when it is installed and the web page when it is not. /b/{id}
-    case sharedBuild(id: String)
-    /// Gear, that spec's list (class and spec are slugs; ?band= when the page carries one). A real site page (spec 2026-11-08-app-flows F6): the link opens the app when it is installed and the web page when it is not. /bis/{class}/{spec}
+    /// Gear, that spec's level 60 raid list (class and spec are slugs). A real site page (spec 2026-11-08-app-flows F6): the link opens the app when it is installed and the web page when it is not. /bis/{class}/{spec}
     case bisPage(className: String, spec: String)
-    /// Guides, that class's specs (a slug), pushed under Home. A real site page (spec 2026-11-08-app-flows F6): the link opens the app when it is installed and the web page when it is not. /guides/{class}
-    case guidesClassPage(className: String)
-    /// That spec's guide (class and spec are slugs), pushed under Home. A real site page (spec 2026-11-08-app-flows F6): the link opens the app when it is installed and the web page when it is not. /guides/{class}/{spec}
-    case guidePage(className: String, spec: String)
     /// The sim result, pushed under Home. The sim tool pages (/sim/specs, gear, drops, talents, weights) stay on the site. A real site page (spec 2026-11-08-app-flows F6): the link opens the app when it is installed and the web page when it is not. /sim/{id}
     case simPage(id: String)
     /// The report, pushed under Home (read only when it is not yours); /reports/sample stays on the site. A real site page (spec 2026-11-08-app-flows F6): the link opens the app when it is installed and the web page when it is not. /reports/{id}
@@ -50,7 +36,7 @@ public enum DeepLink: Equatable, Sendable {
     case characterPage(region: String, ruleset: String, name: String)
     /// The raid page, pushed under Raid (the guild by its region, ruleset and name slug). A real site page (spec 2026-11-08-app-flows F6): the link opens the app when it is installed and the web page when it is not. /guild/{region}/{ruleset}/{guildName}/raids/{raid}
     case guildRaidPage(region: String, ruleset: String, guildName: String, raid: Int64)
-    /// Tiers, your spec marked, pushed under Home. A real site page (spec 2026-11-08-app-flows F6): the link opens the app when it is installed and the web page when it is not. /tiers
+    /// Gear, the Tiers segment, your spec marked. A real site page (spec 2026-11-08-app-flows F6): the link opens the app when it is installed and the web page when it is not. /tiers
     case tiersPage
     /// You, Notifications. /app/you/notifications
     case notifications
@@ -82,14 +68,7 @@ public enum DeepLink: Equatable, Sendable {
             Self.matchReport,
             Self.matchRankings,
             Self.matchPlayer,
-            Self.matchGuides,
-            Self.matchGuide,
-            Self.matchPlanner,
-            Self.matchBuilds,
-            Self.matchSharedBuild,
             Self.matchBisPage,
-            Self.matchGuidesClassPage,
-            Self.matchGuidePage,
             Self.matchSimPage,
             Self.matchReportPage,
             Self.matchCharacterPage,
@@ -116,14 +95,7 @@ public enum DeepLink: Equatable, Sendable {
         case .report: "report"
         case .rankings: "rankings"
         case .player: "player"
-        case .guides: "guides"
-        case .guide: "guide"
-        case .planner: "planner"
-        case .builds: "builds"
-        case .sharedBuild: "sharedBuild"
         case .bisPage: "bisPage"
-        case .guidesClassPage: "guidesClassPage"
-        case .guidePage: "guidePage"
         case .simPage: "simPage"
         case .reportPage: "reportPage"
         case .characterPage: "characterPage"
@@ -143,19 +115,12 @@ public enum DeepLink: Equatable, Sendable {
         case let .raidNight(guild, raid): Self.link("/app/raid/\(guild)/\(raid)/night", [])
         case let .guild(guild): Self.link("/app/guild/\(guild)", [])
         case let .guildApplicant(guild, application): Self.link("/app/guild/\(guild)/applicants/\(application)", [])
-        case let .bis(spec, band): Self.link("/app/bis/\(spec)/\(band)", [])
+        case let .bis(spec): Self.link("/app/bis/\(spec)", [])
         case let .sim(id): Self.link("/app/sim/\(id)", [])
         case let .report(id): Self.link("/app/report/\(id)", [])
         case let .rankings(encounter): Self.link("/app/rankings/\(encounter)", [])
         case let .player(region, ruleset, name): Self.link("/app/player/\(region)/\(ruleset)/\(name)", [])
-        case .guides: Self.link("/app/guides", [])
-        case let .guide(className, spec): Self.link("/app/guides/\(className)/\(spec)", [])
-        case let .planner(className, code, race): Self.link("/app/planner/\(className)", [("code", code), ("race", race)])
-        case .builds: Self.link("/app/builds", [])
-        case let .sharedBuild(id): Self.link("/b/\(id)", [])
         case let .bisPage(className, spec): Self.link("/bis/\(className)/\(spec)", [])
-        case let .guidesClassPage(className): Self.link("/guides/\(className)", [])
-        case let .guidePage(className, spec): Self.link("/guides/\(className)/\(spec)", [])
         case let .simPage(id): Self.link("/sim/\(id)", [])
         case let .reportPage(id): Self.link("/reports/\(id)", [])
         case let .characterPage(region, ruleset, name): Self.link("/character/\(region)/\(ruleset)/\(name)", [])
@@ -193,8 +158,8 @@ public enum DeepLink: Equatable, Sendable {
     }
 
     private static func matchBis(_ s: [String], _ q: [String: String]) -> DeepLink? {
-        guard s.count == 4, s[0] == "app", s[1] == "bis" else { return nil }
-        return .bis(spec: s[2], band: s[3])
+        guard s.count == 3, s[0] == "app", s[1] == "bis" else { return nil }
+        return .bis(spec: s[2])
     }
 
     private static func matchSim(_ s: [String], _ q: [String: String]) -> DeepLink? {
@@ -217,44 +182,9 @@ public enum DeepLink: Equatable, Sendable {
         return .player(region: s[2], ruleset: s[3], name: s[4])
     }
 
-    private static func matchGuides(_ s: [String], _ q: [String: String]) -> DeepLink? {
-        guard s.count == 2, s[0] == "app", s[1] == "guides" else { return nil }
-        return .guides
-    }
-
-    private static func matchGuide(_ s: [String], _ q: [String: String]) -> DeepLink? {
-        guard s.count == 4, s[0] == "app", s[1] == "guides" else { return nil }
-        return .guide(className: s[2], spec: s[3])
-    }
-
-    private static func matchPlanner(_ s: [String], _ q: [String: String]) -> DeepLink? {
-        guard s.count == 3, s[0] == "app", s[1] == "planner" else { return nil }
-        return .planner(className: s[2], code: q["code"], race: q["race"])
-    }
-
-    private static func matchBuilds(_ s: [String], _ q: [String: String]) -> DeepLink? {
-        guard s.count == 2, s[0] == "app", s[1] == "builds" else { return nil }
-        return .builds
-    }
-
-    private static func matchSharedBuild(_ s: [String], _ q: [String: String]) -> DeepLink? {
-        guard s.count == 2, s[0] == "b" else { return nil }
-        return .sharedBuild(id: s[1])
-    }
-
     private static func matchBisPage(_ s: [String], _ q: [String: String]) -> DeepLink? {
         guard s.count == 3, s[0] == "bis" else { return nil }
         return .bisPage(className: s[1], spec: s[2])
-    }
-
-    private static func matchGuidesClassPage(_ s: [String], _ q: [String: String]) -> DeepLink? {
-        guard s.count == 2, s[0] == "guides" else { return nil }
-        return .guidesClassPage(className: s[1])
-    }
-
-    private static func matchGuidePage(_ s: [String], _ q: [String: String]) -> DeepLink? {
-        guard s.count == 3, s[0] == "guides" else { return nil }
-        return .guidePage(className: s[1], spec: s[2])
     }
 
     private static func matchSimPage(_ s: [String], _ q: [String: String]) -> DeepLink? {

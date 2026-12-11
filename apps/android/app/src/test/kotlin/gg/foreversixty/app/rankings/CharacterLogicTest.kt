@@ -106,7 +106,6 @@ class CharacterLogicTest {
         assertEquals("Normal · 2 d ago", copy().bestMeta(p, best, now))
         assertEquals("Kill · 2 d ago", copy().fightMeta(p.history[0], now))
         assertEquals("Wipe · 2 d ago", copy().fightMeta(p.history[1], now))
-        assertEquals("Elemental · first seen 10 Dec", copy().buildMeta("Elemental", p.buildsSeen.first().firstSeen))
     }
 
     @Test fun `parse history only on your own character`() {

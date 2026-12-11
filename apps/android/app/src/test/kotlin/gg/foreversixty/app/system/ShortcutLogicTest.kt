@@ -166,7 +166,7 @@ class ShortcutLogicTest {
         assertEquals(AppShortcut.NextRaid, AppShortcut.ofFeature("next raid"))
         assertEquals(AppShortcut.Upgrades, AppShortcut.ofFeature("My upgrades"))
         assertEquals(AppShortcut.Bis, AppShortcut.ofFeature("best in slot"))
-        assertEquals(AppShortcut.Guides, AppShortcut.ofFeature("guides"))
+        assertNull(AppShortcut.ofFeature("guides"))
         assertEquals(AppShortcut.Search, AppShortcut.ofFeature("search"))
         assertNull(AppShortcut.ofFeature("sign me up"))
         assertEquals(ForeverTab.Guild, SystemNavigator.tabOf(AppShortcut.NextRaid))

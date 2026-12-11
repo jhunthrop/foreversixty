@@ -54,21 +54,41 @@ import gg.foreversixty.app.flows.FlowNote
 import gg.foreversixty.app.flows.FlowPanel
 import gg.foreversixty.app.flows.FlowSection
 import gg.foreversixty.app.model.ActivityRow
-import gg.foreversixty.app.phrase
+import androidx.activity.compose.BackHandler
+import gg.foreversixty.app.activity.changes.ChangeReader
+import gg.foreversixty.app.activity.changes.ChangesFeature
+import gg.foreversixty.app.activity.changes.WhatChangedActions
+import gg.foreversixty.app.activity.changes.WhatChangedContent
+import gg.foreversixty.app.activity.changes.WhatChangedState
+import gg.foreversixty.app.tiers.logic.valueOrNull
 import kotlinx.coroutines.launch
 import java.time.Instant
 import java.time.ZoneId
 
 /** The Activity tab bound to the session: signed out it asks to sign in, else the inbox. */
 @Composable
-fun ActivityTab(feature: ActivityFeature, account: AccountDeps?, onOpen: (ActivityLanding) -> Unit, bar: @Composable () -> Unit) {
+fun ActivityTab(
+    feature: ActivityFeature,
+    account: AccountDeps?,
+    onOpen: (ActivityLanding) -> Unit,
+    changes: ChangesFeature? = null,
+    bar: @Composable () -> Unit,
+) {
     val phase = account?.session?.phase?.collectAsStateWithLifecycle()?.value
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val signedIn = phase is SessionPhase.SignedIn
     LaunchedEffect(signedIn) { if (signedIn) feature.load() }
+    LaunchedEffect(changes) { changes?.load() }
+    val openChange = changes?.open
+    if (changes != null && openChange != null) {
+        BackHandler { changes.open = null }
+        ChangeReader(changes.changelog.valueOrNull?.entries?.firstOrNull { it.id == openChange }) { changes.open = null }
+        return
+    }
+    val whatChanged: @Composable () -> Unit = { changes?.let { WhatChangedSection(it) } }
     if (!signedIn) {
-        ActivitySignedOut(bar) { account?.let { it.session.beginSignIn(it.browser(context)) } }
+        ActivitySignedOut(bar, whatChanged) { account?.let { it.session.beginSignIn(it.browser(context)) } }
         return
     }
     val refresh = rememberFlowRefresh { feature.load() }
@@ -87,6 +107,18 @@ fun ActivityTab(feature: ActivityFeature, account: AccountDeps?, onOpen: (Activi
         ),
         bar = bar,
         page = FlowPageState(rememberScrollState(), refresh),
+        whatChanged = whatChanged,
+    )
+}
+
+/** What changed (ruling 11): the key dates and the changelog under the inbox; an entry opens its reader. */
+@Composable
+private fun WhatChangedSection(changes: ChangesFeature) {
+    val scope = rememberCoroutineScope()
+    WhatChangedContent(
+        WhatChangedState(changes.dates, changes.changelog, changes.today),
+        changes.now(),
+        WhatChangedActions(open = { changes.open = it }, retry = { scope.launch { changes.load() } }),
     )
 }
 
@@ -100,7 +132,7 @@ data class ActivityActions(
 
 /** Signed out (round 5): the band with the bar, then one panel: what arrives here and Sign in with Battle.net. */
 @Composable
-fun ActivitySignedOut(bar: @Composable () -> Unit, onSignIn: () -> Unit) {
+fun ActivitySignedOut(bar: @Composable () -> Unit, whatChanged: @Composable () -> Unit = {}, onSignIn: () -> Unit) {
     FlowBandPage(bar) {
         FlowBlock(ParityRegion.section(stringResource(R.string.activity_title)), top = 0.dp) {
             FlowPanel {
@@ -114,6 +146,7 @@ fun ActivitySignedOut(bar: @Composable () -> Unit, onSignIn: () -> Unit) {
                 )
             }
         }
+        whatChanged()
     }
 }
 
@@ -131,6 +164,7 @@ fun ActivityScreen(
     zone: ZoneId,
     actions: ActivityActions,
     page: FlowPageState = FlowPageState(rememberScrollState()),
+    whatChanged: @Composable () -> Unit = {},
     bar: @Composable () -> Unit,
 ) {
     // An empty inbox under All has nothing to filter; a filter's own empty page keeps the chips to go back.
@@ -144,6 +178,7 @@ fun ActivityScreen(
             }
             is ActivityState.Loaded -> Days(state, build, now, zone, actions)
         }
+        whatChanged()
     }
 }
 

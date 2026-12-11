@@ -20,7 +20,6 @@ enum class AppShortcut(val id: String) {
     Upgrades("upgrades"),
     Search("search"),
     Bis("bis"),
-    Guides("guides"),
     ;
 
     companion object {
@@ -34,7 +33,6 @@ enum class AppShortcut(val id: String) {
             "next raid" -> NextRaid
             "my upgrades", "upgrades" -> Upgrades
             "best in slot", "bis" -> Bis
-            "guides" -> Guides
             "search" -> Search
             else -> null
         }

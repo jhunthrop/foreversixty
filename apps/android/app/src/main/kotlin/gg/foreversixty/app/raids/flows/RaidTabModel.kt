@@ -69,7 +69,7 @@ class RaidTabPresenter(private val res: Resources, private val clock: RaidClock,
     /** `Alliance · Wed and Sat, 8:00 pm CST · needs damage`. */
     /** `Raids open at 60 · you're 36` under 60; null at 60 (coordinator ruling 2026-11-10: they sign up all the same). */
     private fun raidsOpen(level: Int?): String? =
-        level?.takeIf { it < BisRange.LAST_BAND }?.let { res.getString(R.string.guild_tab_raidsOpen, BisRange.LAST_BAND, it) }
+        level?.takeIf { it < BisRange.MAX_LEVEL }?.let { res.getString(R.string.guild_tab_raidsOpen, BisRange.MAX_LEVEL, it) }
 
     private fun recruiting(row: gg.foreversixty.app.model.RecruitingGuild, applied: Instant?): RecruitingGuild {
         val faction = res.getString(if (row.faction == HORDE) R.string.bis_faction_horde else R.string.bis_faction_alliance)

@@ -3,14 +3,15 @@ package gg.foreversixty.app.system.platform
 import android.content.Context
 import gg.foreversixty.app.BuildConfig
 import gg.foreversixty.app.system.logic.ShareText
+import gg.foreversixty.app.system.logic.TierRole
 import java.time.Instant
 import java.time.ZoneId
 
 /**
  * Debug builds only: opens the real system share chooser with the app's own share of the spec's one
- * story (Lightningbolltz, the Elemental Shaman guide, the Onyxia's Lair report), built by the same
+ * story (Lightningbolltz, the DPS tier list, the Onyxia's Lair report), built by the same
  * [ShareText] the screens use, for the review captures on the emulator. Started by
- * `adb shell am start ... --es fs.debug.share character|guide|report`.
+ * `adb shell am start ... --es fs.debug.share character|tiers|report`.
  */
 object DebugShare {
     const val EXTRA = "fs.debug.share"
@@ -24,7 +25,7 @@ object DebugShare {
             "character" -> ShareText.character(
                 res, "https://foreversixty.gg/character/us/normal/lightningbolltz", "Lightningbolltz", "Elemental", "Shaman", 60,
             )
-            "guide" -> ShareText.guide(res, "shaman", "elemental", "Elemental", "Shaman")
+            "tiers" -> ShareText.tiers(res, TierRole.Dps)
             "report" -> ShareText.report(res, REPORT_ID, "Onyxia's Lair", REPORT_AT, "public", ZoneId.of("America/Chicago"))
             else -> null
         } ?: return

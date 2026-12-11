@@ -338,8 +338,8 @@ const DiscordPanelReplacesNoLevel = "-# Replaces {worn name}"
 // DiscordPanelUpgradesTitle is discord.panel.upgradesTitle: **Top upgrades** · {band label}
 const DiscordPanelUpgradesTitle = "**Top upgrades** · {band label}"
 
-// DiscordPanelUpgradesByScore is discord.panel.upgradesByScore: -# By Forever Score gained, against the guide build.
-const DiscordPanelUpgradesByScore = "-# By Forever Score gained, against the guide build."
+// DiscordPanelUpgradesByScore is discord.panel.upgradesByScore: -# By Forever Score gained, against the level 60 raid best in slot.
+const DiscordPanelUpgradesByScore = "-# By Forever Score gained, against the level 60 raid best in slot."
 
 // DiscordPanelUpgradesByLevel is discord.panel.upgradesByLevel: -# By item level gained, against the BiS list. Healers and tanks never rank by DPS.
 const DiscordPanelUpgradesByLevel = "-# By item level gained, against the BiS list. Healers and tanks never rank by DPS."

@@ -9,17 +9,17 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 
-/** Gear with no list for the spec and band (round 2): the list line with Change and one row, never a blank page. */
+/** Gear with no list for the spec (round 2): the list line with Change and one row, never a blank page. */
 @RunWith(AndroidJUnit4::class)
 class GearNoticeTest {
     private val res = ApplicationProvider.getApplicationContext<android.content.Context>().resources
     private val composer = GearComposer(res)
 
-    private fun notice(phase: BisPhase) = composer.notice(phase, "Beast Mastery Hunter", "30 to 39", "horde")
+    private fun notice(phase: BisPhase) = composer.notice(phase, "Beast Mastery Hunter", "Pre-raid 60", "horde")
 
     @Test fun `no published list says so under the list line, with no retry`() {
         assertEquals(
-            GearNotice("Beast Mastery Hunter", "30 to 39 · Horde", "No best in slot list published yet for this spec and level range."),
+            GearNotice("Beast Mastery Hunter", "Pre-raid 60 · Horde", "No best in slot list published yet for this spec."),
             notice(BisPhase.NoList(offlineSinceMillis = null)),
         )
     }

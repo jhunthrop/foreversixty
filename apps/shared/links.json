@@ -38,10 +38,10 @@
       "example": "/app/guild/2/applicants/41"
     },
     {
-      "path": "/app/bis/{spec}/{band}",
+      "path": "/app/bis/{spec}",
       "screen": "bis",
-      "opens": "BiS on that list; band is 20 to 60 or p1.",
-      "example": "/app/bis/warrior-fury/p1"
+      "opens": "Gear, that spec's level 60 raid list.",
+      "example": "/app/bis/warrior-fury"
     },
     {
       "path": "/app/sim/{id}",
@@ -68,57 +68,11 @@
       "example": "/app/player/us/normal/voltaris"
     },
     {
-      "path": "/app/guides",
-      "screen": "guides",
-      "opens": "Guides tab.",
-      "example": "/app/guides"
-    },
-    {
-      "path": "/app/guides/{class}/{spec}",
-      "screen": "guide",
-      "opens": "Guides tab, that spec's guide (class and spec are slugs).",
-      "example": "/app/guides/shaman/elemental"
-    },
-    {
-      "path": "/app/planner/{class}",
-      "query": { "code": "string", "race": "string" },
-      "screen": "planner",
-      "opens": "The talent planner for that class (a slug). code is an FS1 build code (a guide's build) loaded as one legal order; race is a race slug. With neither it reopens the class's draft.",
-      "example": "/app/planner/shaman?code=FS1:1.60.1.70707:shaman:orc:5510331300001351/055/053002:"
-    },
-    {
-      "path": "/app/builds",
-      "screen": "builds",
-      "opens": "Your builds.",
-      "example": "/app/builds"
-    },
-    {
-      "path": "/b/{id}",
-      "site": true,
-      "screen": "sharedBuild",
-      "opens": "The shared build viewer (read only; Edit a copy opens the planner). A real site page, so a pasted link opens the app when it is installed and the web page when it is not.",
-      "example": "/b/k7q2m9xa"
-    },
-    {
       "path": "/bis/{class}/{spec}",
       "site": true,
       "screen": "bisPage",
-      "opens": "Gear, that spec's list (class and spec are slugs; ?band= when the page carries one). A real site page (spec 2026-11-08-app-flows F6): the link opens the app when it is installed and the web page when it is not.",
+      "opens": "Gear, that spec's level 60 raid list (class and spec are slugs). A real site page (spec 2026-11-08-app-flows F6): the link opens the app when it is installed and the web page when it is not.",
       "example": "/bis/warrior/fury"
-    },
-    {
-      "path": "/guides/{class}",
-      "site": true,
-      "screen": "guidesClassPage",
-      "opens": "Guides, that class's specs (a slug), pushed under Home. A real site page (spec 2026-11-08-app-flows F6): the link opens the app when it is installed and the web page when it is not.",
-      "example": "/guides/shaman"
-    },
-    {
-      "path": "/guides/{class}/{spec}",
-      "site": true,
-      "screen": "guidePage",
-      "opens": "That spec's guide (class and spec are slugs), pushed under Home. A real site page (spec 2026-11-08-app-flows F6): the link opens the app when it is installed and the web page when it is not.",
-      "example": "/guides/shaman/elemental"
     },
     {
       "path": "/sim/{id}",
@@ -155,7 +109,7 @@
       "path": "/tiers",
       "site": true,
       "screen": "tiersPage",
-      "opens": "Tiers, your spec marked, pushed under Home. A real site page (spec 2026-11-08-app-flows F6): the link opens the app when it is installed and the web page when it is not.",
+      "opens": "Gear, the Tiers segment, your spec marked. A real site page (spec 2026-11-08-app-flows F6): the link opens the app when it is installed and the web page when it is not.",
       "example": "/tiers"
     },
     {

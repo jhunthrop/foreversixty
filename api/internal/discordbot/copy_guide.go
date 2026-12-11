@@ -89,7 +89,7 @@ var guideCopy = guideStrings{
 	BisPlaceholderSpec:        copygen.WidgetChooseSpec,
 	BisPlaceholderRange:       copygen.DiscordGuideBisPlaceholderRange,
 	BisRangeDesc:              [2]string{copygen.DiscordGuideBisRangeDescRaid, copygen.DiscordGuideBisRangeDescPreRaid},
-	BisRole:                   [3]string{copygen.GuidesRoleDps, copygen.RaidRoleTank, copygen.RaidRoleHealer},
+	BisRole:                   [3]string{copygen.RaidRoleDps, copygen.RaidRoleTank, copygen.RaidRoleHealer},
 	BisShow:                   copygen.DiscordGuideBisShow,
 	BisUseMain:                copygen.DiscordGuideBisUseMain,
 	BisChange:                 copygen.DiscordGuideBisChange,

@@ -51,11 +51,9 @@ class SearchLogicTest {
 
     @Test fun `groups order by match tier before anything else`() {
         val index = data.prepared(
-            talents = listOf(
-                data.talent(1, "Improved Elements"), data.talent(2, "Elemental Fury"), data.talent(3, "Telemetry"), data.talent(4, "Ele"),
-            ),
+            items = listOf(data.item(1, "Improved Elements"), data.item(2, "Elemental Fury"), data.item(3, "Telemetry"), data.item(4, "Ele")),
         )
-        val names = SearchLogic.filter(index, "ele", "shaman").talents.map { it.name }
+        val names = SearchLogic.filter(index, "ele", "shaman").items.map { it.name }
         assertEquals(listOf("Ele", "Elemental Fury", "Improved Elements", "Telemetry"), names)
     }
 
@@ -72,22 +70,12 @@ class SearchLogicTest {
         assertEquals(listOf(4, 3, 2, 1), ids)
     }
 
-    @Test fun `guides match on their spec and class, as the row reads`() {
-        val index = data.prepared(guides = listOf(data.guide("shaman", "elemental", "Elemental"), data.guide("mage", "fire", "Fire")))
-        assertEquals(listOf("elemental"), SearchLogic.filter(index, "shaman", null).guides.map { it.spec })
-        assertEquals(listOf("fire"), SearchLogic.filter(index, "fire mage", null).guides.map { it.spec })
-    }
-
-    @Test fun `All caps each group at five in the order Guides, Talents, Items, Characters`() {
-        val index = data.prepared(
-            items = (1..7).map { data.item(it, "Ele Item $it") },
-            talents = (1..2).map { data.talent(it, "Ele Talent $it") },
-            guides = listOf(data.guide("shaman", "elemental", "Elemental")),
-        )
+    @Test fun `All caps each group at five in the order Items, Characters`() {
+        val index = data.prepared(items = (1..7).map { data.item(it, "Ele Item $it") })
         val local = SearchLogic.filter(index, "ele", "shaman")
         val characters = (1..3).map { data.character("Ele$it") }
         val sections = SearchLogic.sections(local, characters, SearchScope.All)
-        assertEquals(listOf(SearchGroup.Guides, SearchGroup.Talents, SearchGroup.Items, SearchGroup.Characters), sections.map { it.group })
+        assertEquals(listOf(SearchGroup.Items, SearchGroup.Characters), sections.map { it.group })
         val items = sections.first { it.group == SearchGroup.Items }
         assertEquals(5, items.rows.size)
         assertEquals(7, items.total)
@@ -95,8 +83,8 @@ class SearchLogicTest {
     }
 
     @Test fun `a scope shows only its group and lifts the cap`() {
-        val index = data.prepared(items = (1..7).map { data.item(it, "Ele Item $it") }, talents = listOf(data.talent(1, "Ele")))
-        val sections = SearchLogic.sections(SearchLogic.filter(index, "ele", null), emptyList(), SearchScope.Items)
+        val index = data.prepared(items = (1..7).map { data.item(it, "Ele Item $it") })
+        val sections = SearchLogic.sections(SearchLogic.filter(index, "ele", null), listOf(data.character("Ele")), SearchScope.Items)
         assertEquals(listOf(SearchGroup.Items), sections.map { it.group })
         assertEquals(7, sections.single().rows.size)
         assertTrue(!sections.single().showsAll)
@@ -172,18 +160,25 @@ class SearchLogicTest {
         assertTrue(RecentSearches(storage).entries.isEmpty())
     }
 
+    @Test fun `stored guide recents are dropped on decode`() {
+        val saved = """[
+            {"type":"guide","guide":{"class":"shaman","spec":"elemental","spec_name":"Elemental","role":"dps","icon":"x"}},
+            {"type":"item","item":{"id":7,"name":"Cape","icon":"inv_misc_cape_20","quality":3,"slot":"back","item_level":52,"required_level":47,"classes":["shaman"]}},
+            {"type":"talent","talent":{"id":1,"name":"Ele"}}
+        ]"""
+        val entries = RecentSearches(MemoryRecentStorage(saved)).entries
+        assertEquals(listOf("item:7"), entries.map { it.key })
+    }
+
     @Test fun `row words come from the copy catalog`() {
         val copy = SearchCopy(resources())
         assertEquals("Back · item level 52 · requires level 47", copy.itemMeta(data.item(1, "Cape")))
         assertEquals("Mage · Level 58 · US Normal", copy.characterMeta(data.character("Elementalx")))
-        assertEquals("Elemental Shaman · Elemental · 1 rank", copy.talentMeta(data.talent(1, "Elemental Focus", maxRank = 1)))
-        assertEquals("Elemental Shaman · Elemental · 3 ranks", copy.talentMeta(data.talent(1, "Elemental Fury", maxRank = 3)))
-        assertEquals("Guide · DPS", copy.guideMeta(data.guide("shaman", "elemental", "Elemental")))
     }
 
     private fun store(test: TestScope, search: suspend (String) -> ApiResult<CharacterSearch>): SearchStore {
         val fixture = data.fixtureIndex()
-        val index = data.prepared(fixture.items, fixture.talents, fixture.guides)
+        val index = data.prepared(fixture.items)
         return SearchStore(
             index = { index },
             characters = { search(it) },

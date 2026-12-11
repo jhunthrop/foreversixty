@@ -3,7 +3,6 @@ package gg.foreversixty.app.gear.flows
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import gg.foreversixty.app.model.CharacterHome
-import gg.foreversixty.app.model.HomeTalents
 import java.time.Instant
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -18,7 +17,7 @@ class GearHeaderTest {
     private val composer = GearComposer(res, now)
     private val home = CharacterHome(
         character = "us/normal/thandrel", state = "ok", dataBuild = "1.60.1.70790", upgradeCount = 13,
-        notSimCheckedCount = 0, notModelledCount = 0, talents = HomeTalents("optimized"),
+        notSimCheckedCount = 0, notModelledCount = 0,
     )
 
     @Test fun `the total, the count and when the gear synced`() {

@@ -16,7 +16,8 @@ import gg.foreversixty.app.auth.CustomTabsLauncher
 import gg.foreversixty.app.auth.TokenStore
 import gg.foreversixty.app.auth.session.FixtureBrowser
 import gg.foreversixty.app.auth.session.SessionManager
-import gg.foreversixty.app.guides.GuidesFeature
+import gg.foreversixty.app.activity.changes.ChangesFeature
+import gg.foreversixty.app.tiers.TiersFeature
 import gg.foreversixty.app.home.HomeDependencies
 import gg.foreversixty.app.network.ApiMode
 import kotlinx.coroutines.MainScope
@@ -33,8 +34,6 @@ import gg.foreversixty.app.network.AssetFixtureSource
 import gg.foreversixty.app.network.ClientIdentity
 import gg.foreversixty.app.network.Feature
 import gg.foreversixty.app.network.ForeverHttpClient
-import gg.foreversixty.app.talents.TalentsFeature
-import gg.foreversixty.app.planner.PlannerFeature
 import gg.foreversixty.app.network.StaticDataClient
 import gg.foreversixty.app.network.StaticDataStore
 import gg.foreversixty.app.network.UpdateGate
@@ -43,8 +42,6 @@ import gg.foreversixty.app.raids.logic.LiveRaidService
 import gg.foreversixty.app.auth.EncryptedSecretStore
 import gg.foreversixty.app.guild.GuildExtrasFeature
 import gg.foreversixty.app.widgets.WidgetsFeature
-import gg.foreversixty.app.auth.session.me
-import gg.foreversixty.app.auth.session.isSignedIn
 import gg.foreversixty.app.push.PushRegistrar
 import gg.foreversixty.app.activity.ActivityFeature
 import gg.foreversixty.app.activity.LiveActivityService
@@ -81,36 +78,11 @@ class AppGraph(context: Context, private val bootstrap: AppBootstrap) {
     fun isAvailable(feature: Feature): Boolean = bootstrap.isAvailable(feature)
 
     /**
-     * The one static data store (lanes F12 and F15): guides, BiS lists, talents, the tooltip's files,
+     * The one static data store (lanes F12 and F15): BiS lists, tiers, the tooltip's files,
      * the search index and the item pages, saved in one folder for offline use until a newer build
      * swaps them out; sized and removed by You › Offline data; cleared at sign-out.
      */
     val statics: StaticDataStore = staticDataStore(context, ForeverHttpClient.engineFor(config, AssetFixtureSource(context.assets)))
-
-    /**
-     * Lane F13: the talent planner (editor, shared builds, Your builds); null while `planner` is off.
-     * Its sign-in and character are read from [session] when asked, never at build time.
-     */
-    val planner: PlannerFeature? = if (isAvailable(Feature.Planner)) {
-        PlannerFeature.create(
-            context = context,
-            statics = statics,
-            appConfig = appConfig,
-            api = apiClient,
-            signedIn = { session.phase.value.isSignedIn },
-            character = { session.currentCharacter() },
-            characters = { session.phase.value.me?.characters.orEmpty() },
-        )
-    } else {
-        null
-    }
-
-    /** Lane F6: the Talents screen pushed from Home; null while its switch is off. */
-    private val talents: TalentsFeature? = if (isAvailable(Feature.Talents)) {
-        TalentsFeature.create(context, statics, appConfig, planner)
-    } else {
-        null
-    }
 
     /** Lane F2: the home answer, its static item data and its cache. */
     val home = HomeDependencies.create(
@@ -118,7 +90,6 @@ class AppGraph(context: Context, private val bootstrap: AppBootstrap) {
         config,
         accountApi,
         apiClient,
-        talents,
         statics,
         isSimsOn = { isAvailable(Feature.Sims) },
         isReportsOn = { isAvailable(Feature.Reports) },
@@ -160,8 +131,6 @@ class AppGraph(context: Context, private val bootstrap: AppBootstrap) {
     ) { isAvailable(Feature.Search) }.also { search ->
         // Lane F15: F11.7's `Search again` opens Search with the name in the field.
         home.rankings?.let { rankings ->
-            // Lane F15: Builds seen's `Open in planner` opens F13 on the character's class.
-            rankings.openPlanner = planner?.let { feature -> { link -> feature.open(link) } }
             rankings.searchAgain = { name ->
                 rankings.navigator.character = null
                 if (search.enabled) search.navigator.openSearch(name)
@@ -247,20 +216,11 @@ class AppGraph(context: Context, private val bootstrap: AppBootstrap) {
         offlineData = { system.offlineData().takeIf { system.enabled } },
     )
 
-    /**
-     * Lane F9: the Guides tab and its offline guides; null while the `guides` switch is off. Tier
-     * lists show only with `guide_tiers` on.
-     */
-    val guides: GuidesFeature? = if (isAvailable(Feature.Guides)) {
-        GuidesFeature.create(
-            context = context,
-            statics = statics,
-            tiersOn = { isAvailable(Feature.GuideTiers) },
-            characters = { session.phase.value.me?.characters.orEmpty() },
-        )
-    } else {
-        null
-    }
+    /** Gear's Tier lists segment (ruling 11): always on, read from [statics]. */
+    val tiers: TiersFeature = TiersFeature.create(statics)
+
+    /** Activity's What changed section (ruling 11): always on, read from [statics]. */
+    val changes: ChangesFeature = ChangesFeature.create(statics)
 
     /**
      * BiS (lane F3): the static files through their offline cache; null while the switch is off.
@@ -284,7 +244,6 @@ class AppGraph(context: Context, private val bootstrap: AppBootstrap) {
     val system: SystemFeature = SystemFeature(
         context = context,
         statics = statics,
-        guides = guides,
         raids = raids.service,
         watching = { (LiveRankingsService(apiClient).watching() as? ApiResult.Success)?.data?.rows.orEmpty() },
         nextRaid = { key -> (apiClient.send(ApiEndpoints.getWidget(key)) as? ApiResult.Success)?.data?.nextRaid },
@@ -294,7 +253,6 @@ class AppGraph(context: Context, private val bootstrap: AppBootstrap) {
         isOn = { isAvailable(Feature.System) },
     ).also { system ->
         ItemIconLoader.mayDownload = system::mayDownload
-        guides?.mayPrefetch = system::mayPrefetch
     }
 
     /**
@@ -307,9 +265,9 @@ class AppGraph(context: Context, private val bootstrap: AppBootstrap) {
         account = account.takeIf { isAvailable(Feature.SignIn) },
         raids = raids.takeIf { it.enabled },
         search = search.takeIf { it.enabled },
-        guides = guides,
+        tiers = tiers,
+        changes = changes,
         system = system.navigator,
-        planner = planner,
         activity = activity,
         openLink = openLink,
     )

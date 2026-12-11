@@ -113,7 +113,7 @@
     "discord.panel.replaces": "-# Replaces {worn name}, item level {n}",
     "discord.panel.replacesNoLevel": "-# Replaces {worn name}",
     "discord.panel.upgradesTitle": "**Top upgrades** · {band label}",
-    "discord.panel.upgradesByScore": "-# By Forever Score gained, against the guide build.",
+    "discord.panel.upgradesByScore": "-# By Forever Score gained, against the level 60 raid best in slot.",
     "discord.panel.upgradesByLevel": "-# By item level gained, against the BiS list. Healers and tanks never rank by DPS.",
     "discord.panel.levelGain": "+{n} item levels",
     "discord.panel.levelGainOne": "+1 item level",

@@ -24,8 +24,8 @@ import gg.foreversixty.app.designsystem.ForeverTheme
 import gg.foreversixty.app.navigation.DeepLink
 import gg.foreversixty.app.navigation.ForeverAppShell
 import gg.foreversixty.app.navigation.ForeverTab
-import gg.foreversixty.app.menu.MenuDestination
 import gg.foreversixty.app.bis.BisSelection
+import gg.foreversixty.app.tiers.GearSegment
 import gg.foreversixty.app.update.PLAY_STORE_URL
 import gg.foreversixty.app.update.UpdateRequiredScreen
 import gg.foreversixty.app.auth.session.isSignedIn
@@ -129,10 +129,8 @@ class MainActivity : ComponentActivity() {
         refreshOnForeground()
     }
 
-    /** What every foreground refreshes: guides, the widgets' snapshot, the Activity badge, the shortcuts. */
+    /** What every foreground refreshes: the widgets' snapshot, the Activity badge, the shortcuts. */
     private fun refreshOnForeground() {
-        // Lane F9: the active build and the player's classes' guides, at most hourly.
-        graph.guides?.let { guides -> lifecycleScope.launch { guides.sync() } }
         // Lane F14: every foreground rewrites the snapshot the widgets and the tile read.
         graph.widgets?.let { widgets -> lifecycleScope.launch { widgets.refresher.refresh() } }
         // The Activity badge: whatever arrived while the app was away.
@@ -199,27 +197,30 @@ class MainActivity : ComponentActivity() {
             is DeepLink.Report -> graph.home.reports?.navigator?.open(parsed)
             // Lane F11: a rankings link opens Home and Rankings; a player link opens Home and that character.
             is DeepLink.Rankings, is DeepLink.Player -> graph.home.rankings?.navigator?.open(parsed)
-            // Lane F9: a guides link opens the Guides tab and the guide.
-            is DeepLink.Guides, is DeepLink.Guide -> graph.guides?.navigator?.open(parsed)
-            // Lane F13: the planner, Your builds and a shared build; with `planner` off a /b/ link is the web page.
-            is DeepLink.Planner, DeepLink.Builds -> graph.planner?.open(parsed)
-            is DeepLink.SharedBuild -> if (graph.planner?.open(parsed) != true) openInBrowser(link)
+            // A BiS link opens Gear on that spec's level 60 raid list.
+            is DeepLink.Bis -> openBis(BisSelection.forSpecKey(parsed.spec, null))
             // The site's own pages (spec 2026-11-08 F6), each pushed under the tab it belongs to.
             is DeepLink.SimPage -> graph.home.sims?.navigator?.open(DeepLink.Sim(parsed.id))
             is DeepLink.ReportPage -> graph.home.reports?.navigator?.open(DeepLink.Report(parsed.id))
             is DeepLink.CharacterPage -> graph.home.rankings?.navigator?.open(DeepLink.Player(parsed.region, parsed.ruleset, parsed.name))
-            is DeepLink.GuidePage -> graph.guides?.navigator?.open(DeepLink.Guide(parsed.className, parsed.spec))
-            is DeepLink.GuidesClassPage -> graph.guides?.navigator?.openClass(parsed.className)
-            is DeepLink.BisPage -> {
-                graph.bisModel?.request(BisSelection.forGuide(parsed.className, parsed.spec, null))
+            is DeepLink.BisPage -> openBis(BisSelection.forSpec(parsed.className, parsed.spec, null))
+            // Ruling 11: /tiers opens Gear on its Tier lists segment.
+            DeepLink.TiersPage -> {
+                graph.tiers.segment = GearSegment.Tiers
                 graph.system.navigator.wantsTab = ForeverTab.Gear
             }
-            DeepLink.TiersPage -> graph.system.navigator.wantsMenu = MenuDestination.Tiers
             // The site names the guild, not its id: the Raid tab answers for the player's own guild.
             is DeepLink.GuildRaidPage -> graph.system.navigator.wantsTab = ForeverTab.Guild
             // Lane F4: raid, raid-night and guild links (and the raid notifications) open the Raids tab.
             else -> if (graph.raids.enabled) graph.raids.navigator.open(parsed)
         }
+    }
+
+    /** Gear on [selection], the list a link asked for. */
+    private fun openBis(selection: BisSelection) {
+        graph.tiers.segment = GearSegment.Bis
+        graph.bisModel?.request(selection)
+        graph.system.navigator.wantsTab = ForeverTab.Gear
     }
 }
 

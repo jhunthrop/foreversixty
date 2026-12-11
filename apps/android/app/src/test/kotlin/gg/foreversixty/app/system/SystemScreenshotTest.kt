@@ -1,26 +1,6 @@
 package gg.foreversixty.app.system
 
 import gg.foreversixty.app.designsystem.screenGround
-import gg.foreversixty.app.model.Me
-import gg.foreversixty.app.model.Build
-import gg.foreversixty.app.bis.BisTestData
-import gg.foreversixty.app.talents.TalentBuildKind
-import gg.foreversixty.app.talents.TalentsPhase
-import gg.foreversixty.app.talents.TalentsPage
-import gg.foreversixty.app.talents.TalentTestData
-import gg.foreversixty.app.planner.ui.SharedPageState
-import gg.foreversixty.app.planner.ui.SharedBuildPage
-import gg.foreversixty.app.planner.ui.SharedActions
-import gg.foreversixty.app.planner.logic.SharedCompare
-import gg.foreversixty.app.planner.logic.SharedBuildPhase
-import gg.foreversixty.app.planner.logic.SharedBuildView
-import gg.foreversixty.app.rankings.ui.CharacterScreenState
-import gg.foreversixty.app.rankings.ui.CharacterContent
-import gg.foreversixty.app.rankings.ui.CharacterActions
-import gg.foreversixty.app.rankings.logic.WatchState
-import gg.foreversixty.app.rankings.logic.CharacterRoute
-import gg.foreversixty.app.rankings.logic.CharacterPhase as CharacterPagePhase
-import gg.foreversixty.app.rankings.RankingsTestData
 import gg.foreversixty.app.model.CharacterSearchRow
 import gg.foreversixty.app.model.WatchingList
 import gg.foreversixty.app.raids.RaidFixture
@@ -40,19 +20,16 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
-import gg.foreversixty.app.menu.CharacterPortrait
 import gg.foreversixty.app.designsystem.ForeverTheme
 import gg.foreversixty.app.designsystem.FsColor
 import gg.foreversixty.app.designsystem.NewDataStrip
-import gg.foreversixty.app.guides.GuidesRootLayout
-import gg.foreversixty.app.guides.GuidesTestData
-import gg.foreversixty.app.guides.logic.Guides
-import gg.foreversixty.app.guides.logic.GuidesSegment
-import gg.foreversixty.app.guides.logic.Loadable
-import gg.foreversixty.app.guides.ui.GuidesHome
-import gg.foreversixty.app.guides.ui.GuidesHomeActions
-import gg.foreversixty.app.guides.ui.GuidesHomeState
+import gg.foreversixty.app.gear.tiers.TierListActions
+import gg.foreversixty.app.gear.tiers.TierListContent
+import gg.foreversixty.app.gear.tiers.TierListState
 import gg.foreversixty.app.home.HomeFixtures
+import gg.foreversixty.app.tiers.TiersTestData
+import gg.foreversixty.app.tiers.logic.Loadable
+import gg.foreversixty.app.tiers.logic.Tiers
 import gg.foreversixty.app.items.LocalItemIconPainter
 import gg.foreversixty.app.navigation.ForeverTab
 import gg.foreversixty.app.navigation.ForeverTabScaffold
@@ -61,7 +38,6 @@ import gg.foreversixty.app.search.logic.CharacterPhase
 import gg.foreversixty.app.search.logic.IndexPhase
 import gg.foreversixty.app.search.logic.SearchScope
 import gg.foreversixty.app.search.ui.ForCharacter
-import gg.foreversixty.app.search.ui.RootSearchBar
 import gg.foreversixty.app.search.ui.SearchActions
 import gg.foreversixty.app.search.ui.SearchScreen
 import gg.foreversixty.app.search.ui.SearchScreenState
@@ -83,8 +59,7 @@ import gg.foreversixty.app.testing.STRICT_SNAPSHOT
 
 /**
  * Lane F15's in-app surfaces on a Pixel 9 (412 x 915 dp) at the default size and font scale 2.0:
- * Offline data (F15.4), the three strip states (F15.5), the Guides root bar's search button and
- * Search with Watching and Rankings. Record: ./gradlew :app:recordRoborazziDebug.
+ * Offline data (F15.4), the new data strip (F15.5) and Search with Watching and Rankings. Record: ./gradlew :app:recordRoborazziDebug.
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -118,18 +93,15 @@ class SystemScreenshotTest {
         compose.onRoot().captureRoboImage(path, roborazziOptions = STRICT_SNAPSHOT)
     }
 
-    /** The guides Offline data counts: Elemental Shaman and Fury Warrior, 2.4 MB together. */
-    private val savedGuides = mapOf(GuidesTestData.ELEMENTAL to ELEMENTAL_BYTES, "warrior-fury" to FURY_BYTES)
-
     // F15.4 Offline data
 
     private val report: OfflineReport = OfflineData.report(
         listOf(
-            SavedStaticFile("/data/$build/guides/shaman-elemental.json", ELEMENTAL_BYTES, saved),
-            SavedStaticFile("/data/$build/guides/warrior-fury.json", FURY_BYTES, saved),
             SavedStaticFile("/data/$build/bis/shaman-elemental.json", 2_100_000, saved),
+            SavedStaticFile("/data/$build/bis/warrior-fury.json", FURY_BYTES, saved),
             SavedStaticFile("/data/$build/items/shaman.json", 1_000_000, saved),
-            SavedStaticFile("/data/$build/talents/shaman.json", 600_000, saved),
+            SavedStaticFile("/data/$build/tiers.json", TIERS_BYTES, saved),
+            SavedStaticFile("/data/changelog.json", CHANGELOG_BYTES, saved),
             SavedStaticFile("/data/$build/search.json", 400_000, saved),
         ),
         IconCacheSize(41_000_000, Instant.ofEpochMilli(saved)),
@@ -138,7 +110,7 @@ class SystemScreenshotTest {
     private fun offlineData(name: String, large: Boolean, report: OfflineReport, confirming: Boolean = false, online: Boolean = true) =
         capture(name, large) {
             OfflineDataScreen(
-                OfflineDataState(report, keepClassesReady = true, wifiOnly = true, online = online, updating = false, note = null, checkedAt = now, confirmingRemove = confirming),
+                OfflineDataState(report, wifiOnly = true, online = online, updating = false, note = null, checkedAt = now, confirmingRemove = confirming),
                 now,
                 OfflineDataActions(),
             )
@@ -159,14 +131,18 @@ class SystemScreenshotTest {
 
     @Test fun offlineDataNoConnection() = offlineData("f15-offline-data-offline", false, report, online = false)
 
-    // F15.5 the new data strip, on a guide
+    // F15.5 the new data strip, on Gear's tier lists
 
-    private fun newData(large: Boolean) = capture("f15-strip-newdata", large, ForeverTab.Home) {
-        val index = GuidesTestData.index()
+    private fun newData(large: Boolean) = capture("f15-strip-newdata", large, ForeverTab.Gear) {
+        val fury = TiersTestData.spec(FURY)
         Column {
             NewDataStrip("New game data is ready.", "Update", {})
-            GuidesRootLayout(GuidesSegment.visible(tiersOn = true), GuidesSegment.Guides, {}) {
-                GuidesHome(GuidesHomeState(Loadable.Loaded(index, null), savedGuides, Guides.yourGuide(index, GuidesTestData.lightningbolltz)), GuidesHomeActions())
+            Box(Modifier.padding(horizontal = 16.dp)) {
+                TierListContent(
+                    TierListState(Loadable.Loaded(TiersTestData.tiers(), null), Tiers.defaultChoice(fury, HORDE), fury.spec),
+                    TiersTestData.now,
+                    TierListActions(),
+                )
             }
         }
     }
@@ -174,21 +150,6 @@ class SystemScreenshotTest {
     @Test fun stripNewData() = newData(false)
 
     @Test fun stripNewDataLarge() = newData(true)
-
-    // §3.2 the Guides root bar's search button
-
-    private fun guidesBar(large: Boolean) = capture("f15-guides-search", large, ForeverTab.Home) {
-        val index = GuidesTestData.index()
-        GuidesRootLayout(GuidesSegment.visible(tiersOn = true), GuidesSegment.Guides, {}, selector = {
-            RootSearchBar({}) { Row(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) { CharacterPortrait(GuidesTestData.lightningbolltz.faction, 36.dp, className = GuidesTestData.lightningbolltz.className) } }
-        }) {
-            GuidesHome(GuidesHomeState(Loadable.Loaded(index, null), savedGuides, Guides.yourGuide(index, GuidesTestData.lightningbolltz)), GuidesHomeActions())
-        }
-    }
-
-    @Test fun guidesSearch() = guidesBar(false)
-
-    @Test fun guidesSearchLarge() = guidesBar(true)
 
     // Search: Watching and the Rankings link (follow-up of F11 and F12)
 
@@ -202,12 +163,11 @@ class SystemScreenshotTest {
                 sections = emptyList(),
                 characterPhase = CharacterPhase.Idle,
                 recents = emptyList(),
-                forCharacter = ForCharacter("Lightningbolltz", "Elemental Shaman guide"),
+                forCharacter = ForCharacter("Lightningbolltz"),
                 build = SearchTestData.BUILD,
                 watching = RaidFixture.load(WatchingList.serializer(), "watching.list").rows.map {
                     CharacterSearchRow(it.key, it.region, it.ruleset, it.name, it.className, it.level)
                 },
-                guidesInApp = true,
                 rankingsInApp = true,
             ),
             SearchActions(),
@@ -218,68 +178,15 @@ class SystemScreenshotTest {
     @Test fun searchWatching() = search(false)
 
     @Test fun searchWatchingLarge() = search(true)
-
-    // Round 2: F11.4 Builds seen's `Open in planner`
-
-    private fun openPlanner(large: Boolean) = capture("f15-char-open-planner", large, ForeverTab.Home) {
-        val state = CharacterScreenState(
-            CharacterRoute("us", "normal", "Lightningbolltz"),
-            CharacterPagePhase.Loaded(RankingsTestData.yours()),
-            WatchState(watching = true),
-            RankingsTestData.viewer(),
-            RankingsTestData.items().items.associateBy { it.id },
-            RankingsTestData.BUILD,
-            reportsOn = true,
-        )
-        val list = rememberScrollState(Int.MAX_VALUE)
-        Box(Modifier.fillMaxSize().verticalScroll(list)) {
-            CharacterContent(state, RankingsTestData.specs(), now, CharacterActions(openPlanner = {}))
-        }
-    }
-
-    @Test fun charOpenPlanner() = openPlanner(false)
-
-    @Test fun charOpenPlannerLarge() = openPlanner(true)
-
-    // Round 2: F13.5 `Compare with mine` and the compare it opens
-
-    private val sharedView = SharedBuildView(RaidFixture.load(Build.serializer(), "builds.get.compare"), TalentTestData.warrior(), "warrior", "Warrior", "Orc")
-    private val mine = RaidFixture.load(Me.serializer(), "me").characters.first { it.name == "Gorvash" }
-
-    private fun compareButton(name: String, large: Boolean, canCompare: Boolean) = capture(name, large, ForeverTab.Home) {
-        SharedBuildPage(SharedPageState(SharedBuildPhase.Loaded(sharedView), 0, canCompare = canCompare), SharedActions())
-    }
-
-    @Test fun compareButton() = compareButton("f15-shared-build-compare-button", false, canCompare = true)
-
-    @Test fun compareButtonLarge() = compareButton("f15-shared-build-compare-button", true, canCompare = true)
-
-    @Test fun compareButtonNoExport() = compareButton("f15-shared-build-compare-button-noexport", false, canCompare = false)
-
-    @Test fun compareButtonNoExportLarge() = compareButton("f15-shared-build-compare-button-noexport", true, canCompare = false)
-
-    private fun compare(large: Boolean) = capture("f15-shared-build-compare", large, ForeverTab.Home) {
-        val presenter = SharedCompare.presenter(sharedView, mine)
-        TalentsPage(
-            phase = TalentsPhase.Loaded(presenter, null),
-            build = BisTestData.BUILD,
-            offlineStamp = null,
-            shown = TalentBuildKind.Yours,
-            tree = presenter.openingTree,
-            title = "Compare with mine",
-        )
-    }
-
-    @Test fun sharedCompare() = compare(false)
-
-    @Test @Config(qualifiers = PIXEL_9_XL)
-    fun sharedCompareLarge() = compare(true)
 }
 
 private const val LARGE_SCALE = 2f
 private const val SAVED_AGO = 3_600L
-private const val ELEMENTAL_BYTES = 1_240_000L
 private const val FURY_BYTES = 1_160_000L
+private const val TIERS_BYTES = 260_000L
+private const val CHANGELOG_BYTES = 40_000L
+private const val FURY = "warrior-fury"
+private const val HORDE = "horde"
 
 
 /** Pixel 9: 412 x 915 dp at 420 dpi. */

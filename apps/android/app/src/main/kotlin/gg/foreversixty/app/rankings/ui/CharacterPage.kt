@@ -4,7 +4,6 @@ import gg.foreversixty.app.designsystem.surfaceBand
 import gg.foreversixty.app.designsystem.FsTopBar
 import gg.foreversixty.app.designsystem.Label12
 import gg.foreversixty.app.designsystem.SectionTitle
-import gg.foreversixty.app.navigation.DeepLink
 import gg.foreversixty.app.common.SavedAnswerStrip
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -119,8 +118,6 @@ data class CharacterActions(
     val openFight: (CharacterFight) -> Unit = {},
     val openHistory: () -> Unit = {},
     val searchAgain: () -> Unit = {},
-    /** Lane F15: Builds seen's `Open in planner`; null while `planner` is off. */
-    val openPlanner: ((DeepLink.Planner) -> Unit)? = null,
 )
 
 private object CharacterLayout {
@@ -188,31 +185,6 @@ private fun Profile(profile: CharacterProfile, state: CharacterScreenState, spec
         }
     }
     if (CharacterCard.showsScoreSection(profile)) ScoreCard(profile, copy, actions)
-    if (profile.buildsSeen.isNotEmpty()) {
-        Section(stringResource(R.string.char_builds)) {
-            profile.buildsSeen.forEachIndexed { i, b ->
-                Divided(i) {
-                    Column(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 16.dp, vertical = 10.dp)) {
-                        Text(b.talentSplit, style = ScaledType.tabular, color = FsColor.ledgerInk1)
-                        Text(copy.buildMeta(b.spec, b.firstSeen), style = ScaledType.meta, color = FsColor.ledgerInk2)
-                    }
-                }
-            }
-            val open = actions.openPlanner
-            val link = CharacterCard.plannerLink(profile)
-            if (open != null && link != null) {
-                Divided(profile.buildsSeen.size) {
-                    Row(
-                        Modifier.fillMaxWidth().clickable(role = Role.Button) { open(link) }.heightIn(min = 52.dp).padding(horizontal = 16.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Text(stringResource(R.string.char_openPlanner), style = ScaledType.bodyStrong, color = FsColor.ledgerMetalGilt, modifier = Modifier.weight(1f))
-                        Chevron(20.dp)
-                    }
-                }
-            }
-        }
-    }
     if (CharacterCard.showsParseHistory(profile, state.viewer)) {
         Row(
             Modifier.fillMaxWidth().quietCard().clickable(role = Role.Button, onClick = actions.openHistory).heightIn(min = 56.dp).padding(horizontal = 16.dp),

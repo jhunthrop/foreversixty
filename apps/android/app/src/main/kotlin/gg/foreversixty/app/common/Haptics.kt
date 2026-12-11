@@ -17,9 +17,6 @@ interface Haptics {
     /** A segment, chip, picker, tab section or character pick. */
     fun selection()
 
-    /** A long press that removes (the planner's minus). */
-    fun impactMedium()
-
     /** Saved: a sign-up, a share link ready, a watch. */
     fun success()
 
@@ -41,10 +38,6 @@ class ViewHaptics(private val view: View) : Haptics {
         view.performHapticFeedback(tick)
     }
 
-    override fun impactMedium() {
-        view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
-    }
-
     override fun success() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) view.performHapticFeedback(HapticFeedbackConstants.CONFIRM)
     }
@@ -57,7 +50,6 @@ class ViewHaptics(private val view: View) : Haptics {
 /** No haptics (previews and logic tests that do not look at them). */
 object NoHaptics : Haptics {
     override fun selection() = Unit
-    override fun impactMedium() = Unit
     override fun success() = Unit
     override fun error() = Unit
 }

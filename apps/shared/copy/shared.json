@@ -65,11 +65,6 @@
       "one": "1 upgrade",
       "other": "{n} upgrades"
     },
-    "shared.home.toBand": {
-      "text": "To band {band}",
-      "notPlural": true,
-      "args": { "band": "int" }
-    },
     "shared.home.levels": "levels",
     "shared.home.onBis": "On best in slot",
     "shared.home.ofSlots": {

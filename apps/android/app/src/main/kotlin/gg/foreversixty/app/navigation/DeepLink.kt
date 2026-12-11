@@ -52,11 +52,11 @@ sealed interface DeepLink {
         override fun url(): String = link("/app/guild/$guild/applicants/$application")
     }
 
-    /** BiS on that list; band is 20 to 60 or p1. /app/bis/{spec}/{band} */
-    data class Bis(val spec: String, val band: String) : DeepLink {
+    /** Gear, that spec's level 60 raid list. /app/bis/{spec} */
+    data class Bis(val spec: String) : DeepLink {
         override val screen: String get() = "bis"
 
-        override fun url(): String = link("/app/bis/${enc(spec)}/${enc(band)}")
+        override fun url(): String = link("/app/bis/${enc(spec)}")
     }
 
     /** Home, Sims, the result. /app/sim/{id} */
@@ -87,60 +87,11 @@ sealed interface DeepLink {
         override fun url(): String = link("/app/player/${enc(region)}/${enc(ruleset)}/${enc(name)}")
     }
 
-    /** Guides tab. /app/guides */
-    data object Guides : DeepLink {
-        override val screen: String get() = "guides"
-
-        override fun url(): String = link("/app/guides")
-    }
-
-    /** Guides tab, that spec's guide (class and spec are slugs). /app/guides/{class}/{spec} */
-    data class Guide(val className: String, val spec: String) : DeepLink {
-        override val screen: String get() = "guide"
-
-        override fun url(): String = link("/app/guides/${enc(className)}/${enc(spec)}")
-    }
-
-    /** The talent planner for that class (a slug). code is an FS1 build code (a guide's build) loaded as one legal order; race is a race slug. With neither it reopens the class's draft. /app/planner/{class} */
-    data class Planner(val className: String, val code: String? = null, val race: String? = null) : DeepLink {
-        override val screen: String get() = "planner"
-
-        override fun url(): String = link("/app/planner/${enc(className)}", "code" to code, "race" to race)
-    }
-
-    /** Your builds. /app/builds */
-    data object Builds : DeepLink {
-        override val screen: String get() = "builds"
-
-        override fun url(): String = link("/app/builds")
-    }
-
-    /** The shared build viewer (read only; Edit a copy opens the planner). A real site page, so a pasted link opens the app when it is installed and the web page when it is not. /b/{id} */
-    data class SharedBuild(val id: String) : DeepLink {
-        override val screen: String get() = "sharedBuild"
-
-        override fun url(): String = link("/b/${enc(id)}")
-    }
-
-    /** Gear, that spec's list (class and spec are slugs; ?band= when the page carries one). A real site page (spec 2026-11-08-app-flows F6): the link opens the app when it is installed and the web page when it is not. /bis/{class}/{spec} */
+    /** Gear, that spec's level 60 raid list (class and spec are slugs). A real site page (spec 2026-11-08-app-flows F6): the link opens the app when it is installed and the web page when it is not. /bis/{class}/{spec} */
     data class BisPage(val className: String, val spec: String) : DeepLink {
         override val screen: String get() = "bisPage"
 
         override fun url(): String = link("/bis/${enc(className)}/${enc(spec)}")
-    }
-
-    /** Guides, that class's specs (a slug), pushed under Home. A real site page (spec 2026-11-08-app-flows F6): the link opens the app when it is installed and the web page when it is not. /guides/{class} */
-    data class GuidesClassPage(val className: String) : DeepLink {
-        override val screen: String get() = "guidesClassPage"
-
-        override fun url(): String = link("/guides/${enc(className)}")
-    }
-
-    /** That spec's guide (class and spec are slugs), pushed under Home. A real site page (spec 2026-11-08-app-flows F6): the link opens the app when it is installed and the web page when it is not. /guides/{class}/{spec} */
-    data class GuidePage(val className: String, val spec: String) : DeepLink {
-        override val screen: String get() = "guidePage"
-
-        override fun url(): String = link("/guides/${enc(className)}/${enc(spec)}")
     }
 
     /** The sim result, pushed under Home. The sim tool pages (/sim/specs, gear, drops, talents, weights) stay on the site. A real site page (spec 2026-11-08-app-flows F6): the link opens the app when it is installed and the web page when it is not. /sim/{id} */
@@ -171,7 +122,7 @@ sealed interface DeepLink {
         override fun url(): String = link("/guild/${enc(region)}/${enc(ruleset)}/${enc(guildName)}/raids/$raid")
     }
 
-    /** Tiers, your spec marked, pushed under Home. A real site page (spec 2026-11-08-app-flows F6): the link opens the app when it is installed and the web page when it is not. /tiers */
+    /** Gear, the Tiers segment, your spec marked. A real site page (spec 2026-11-08-app-flows F6): the link opens the app when it is installed and the web page when it is not. /tiers */
     data object TiersPage : DeepLink {
         override val screen: String get() = "tiersPage"
 
@@ -222,14 +173,7 @@ sealed interface DeepLink {
                 ?: matchReport(s)
                 ?: matchRankings(s)
                 ?: matchPlayer(s)
-                ?: matchGuides(s)
-                ?: matchGuide(s)
-                ?: matchPlanner(s, q)
-                ?: matchBuilds(s)
-                ?: matchSharedBuild(s)
                 ?: matchBisPage(s)
-                ?: matchGuidesClassPage(s)
-                ?: matchGuidePage(s)
                 ?: matchSimPage(s)
                 ?: matchReportPage(s)
                 ?: matchCharacterPage(s)
@@ -273,8 +217,8 @@ sealed interface DeepLink {
         }
 
         private fun matchBis(s: List<String>): DeepLink? {
-            if (s.size != 4 || s[0] != "app" || s[1] != "bis") return null
-            return Bis(s[2], s[3])
+            if (s.size != 3 || s[0] != "app" || s[1] != "bis") return null
+            return Bis(s[2])
         }
 
         private fun matchSim(s: List<String>): DeepLink? {
@@ -297,44 +241,9 @@ sealed interface DeepLink {
             return Player(s[2], s[3], s[4])
         }
 
-        private fun matchGuides(s: List<String>): DeepLink? {
-            if (s.size != 2 || s[0] != "app" || s[1] != "guides") return null
-            return Guides
-        }
-
-        private fun matchGuide(s: List<String>): DeepLink? {
-            if (s.size != 4 || s[0] != "app" || s[1] != "guides") return null
-            return Guide(s[2], s[3])
-        }
-
-        private fun matchPlanner(s: List<String>, q: Map<String, String>): DeepLink? {
-            if (s.size != 3 || s[0] != "app" || s[1] != "planner") return null
-            return Planner(s[2], q["code"], q["race"])
-        }
-
-        private fun matchBuilds(s: List<String>): DeepLink? {
-            if (s.size != 2 || s[0] != "app" || s[1] != "builds") return null
-            return Builds
-        }
-
-        private fun matchSharedBuild(s: List<String>): DeepLink? {
-            if (s.size != 2 || s[0] != "b") return null
-            return SharedBuild(s[1])
-        }
-
         private fun matchBisPage(s: List<String>): DeepLink? {
             if (s.size != 3 || s[0] != "bis") return null
             return BisPage(s[1], s[2])
-        }
-
-        private fun matchGuidesClassPage(s: List<String>): DeepLink? {
-            if (s.size != 2 || s[0] != "guides") return null
-            return GuidesClassPage(s[1])
-        }
-
-        private fun matchGuidePage(s: List<String>): DeepLink? {
-            if (s.size != 3 || s[0] != "guides") return null
-            return GuidePage(s[1], s[2])
         }
 
         private fun matchSimPage(s: List<String>): DeepLink? {

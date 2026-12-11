@@ -23,7 +23,7 @@ var recruitCopy = struct {
 	Title, Level, ItemLevel, Availability, Footer, BestParse, Parse string
 }{
 	Title:        copygen.DiscordRecruitTitle,
-	Level:        copygen.PlanLevelSheet,
+	Level:        copygen.DiscordRadarLevel,
 	ItemLevel:    copygen.RaidApplicantItemLevel,
 	Availability: copygen.DiscordRecruitAvailability,
 	Footer:       copygen.DiscordCmdReportGuildFooter,

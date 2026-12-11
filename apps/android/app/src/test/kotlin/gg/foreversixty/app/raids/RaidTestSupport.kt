@@ -104,7 +104,6 @@ fun fail(error: ApiError): ApiResult<Nothing> = ApiResult.Failure(error)
 class RecordingHaptics : Haptics {
     val calls = mutableListOf<String>()
     override fun selection() { calls += "selection" }
-    override fun impactMedium() { calls += "impactMedium" }
     override fun success() { calls += "success" }
     override fun error() { calls += "error" }
 }

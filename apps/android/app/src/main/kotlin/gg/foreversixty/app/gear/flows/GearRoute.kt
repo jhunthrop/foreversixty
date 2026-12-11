@@ -38,6 +38,10 @@ import gg.foreversixty.app.network.ApiClient
 import gg.foreversixty.app.network.ApiEndpoints
 import gg.foreversixty.app.network.ApiResult
 import gg.foreversixty.app.search.ui.RootSearchBar
+import gg.foreversixty.app.gear.tiers.GearSegments
+import gg.foreversixty.app.gear.tiers.GearTiersScreen
+import gg.foreversixty.app.tiers.GearSegment
+import gg.foreversixty.app.tiers.TiersFeature
 import kotlinx.coroutines.launch
 
 /** What Gear reads beside the BiS model: Home's cached answer (the gains), the static files, the guild's needs. */
@@ -60,12 +64,35 @@ data class GearOwner(val characterKey: String? = null, val guildId: Long? = null
  * signed out, the classes, then the BiS list for the class picked.
  */
 @Composable
-fun GearRoute(model: BisModel, deps: GearDeps, owner: GearOwner, onSearch: (() -> Unit)?, selector: @Composable () -> Unit) {
-    if (owner.characterKey == null && !owner.waiting) {
-        SignedOutGear(model, deps, onSearch, selector)
+fun GearRoute(
+    model: BisModel,
+    deps: GearDeps,
+    owner: GearOwner,
+    onSearch: (() -> Unit)?,
+    tiers: TiersFeature? = null,
+    selector: @Composable () -> Unit,
+) {
+    val state by model.state.collectAsStateWithLifecycle()
+    val signedOut = owner.characterKey == null && !owner.waiting
+    // Signed out: whether a class's list is open (a class tap or a tier row), else the classes.
+    var browsing by rememberSaveable { mutableStateOf(false) }
+    val bar: @Composable () -> Unit = {
+        RootSearchBar(onSearch, selector)
+        tiers?.let { feature -> GearSegments(feature.segment) { feature.segment = it } }
+    }
+    if (tiers != null && tiers.segment == GearSegment.Tiers) {
+        val yours = model.catalog.spec(state.context.selection.spec).takeIf { !signedOut && state.context.isYours }
+        GearTiersScreen(tiers, yours, state.context.selection.faction.takeIf { yours != null }, openBis = { row ->
+            model.request(BisSelection.forSpec(row.classSlug, row.spec, model.currentFaction))
+            tiers.segment = GearSegment.Bis
+            if (signedOut) browsing = true
+        }, topBar = bar)
         return
     }
-    val state by model.state.collectAsStateWithLifecycle()
+    if (signedOut) {
+        SignedOutGear(model, deps, browsing, { browsing = true }, bar, onSearch, selector)
+        return
+    }
     LaunchedEffect(model, owner) { if (!owner.waiting) model.start() }
     val res = LocalResources.current
     val build = state.build.orEmpty()
@@ -93,7 +120,7 @@ fun GearRoute(model: BisModel, deps: GearDeps, owner: GearOwner, onSearch: (() -
         notice != null -> GearNoticeScreen(
             notice,
             GearActions(onChange = onChange, onRetry = { scope.launch { model.refresh() } }),
-            topBar = { RootSearchBar(onSearch, selector) },
+            topBar = bar,
         )
         gear != null -> GearFlowScreen(
             gear,
@@ -105,10 +132,10 @@ fun GearRoute(model: BisModel, deps: GearDeps, owner: GearOwner, onSearch: (() -
                 onSlot = { open = it },
             ),
             portrait = portrait,
-            topBar = { RootSearchBar(onSearch, selector) },
+            topBar = bar,
         )
         else -> Column(Modifier.fillMaxSize()) {
-            RootSearchBar(onSearch, selector)
+            bar()
             GearLoading()
         }
     }
@@ -162,8 +189,15 @@ private fun Picker(model: BisModel) {
 
 /** Signed out: the classes (mock `gear-out`); a class opens its list, the BiS screen with its picker. */
 @Composable
-private fun SignedOutGear(model: BisModel, deps: GearDeps, onSearch: (() -> Unit)?, selector: @Composable () -> Unit) {
-    var browsing by rememberSaveable { mutableStateOf(false) }
+private fun SignedOutGear(
+    model: BisModel,
+    deps: GearDeps,
+    browsing: Boolean,
+    browse: () -> Unit,
+    bar: @Composable () -> Unit,
+    onSearch: (() -> Unit)?,
+    selector: @Composable () -> Unit,
+) {
     val state by model.state.collectAsStateWithLifecycle()
     if (browsing) {
         BisRoute(model, deps.catalog, BisOwner(), onSearch, selector)
@@ -171,10 +205,10 @@ private fun SignedOutGear(model: BisModel, deps: GearDeps, onSearch: (() -> Unit
     }
     val classes = state.context.classes.map { it.slug to it.name }.ifEmpty { DEFAULT_CLASSES }
     Column(Modifier.fillMaxSize()) {
-        RootSearchBar(onSearch, selector)
+        bar()
         GearSignedOut(classes) { slug ->
             model.request(state.context.selection.withClass(slug, model.catalog))
-            browsing = true
+            browse()
         }
     }
 }

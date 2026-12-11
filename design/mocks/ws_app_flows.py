@@ -6,7 +6,7 @@ screens; the frame is ws_app_frame.py.
 One scenario runs through every screen: Thandrel, Fury Warrior 60 and the main, of Olympus XXVII (a member; the officer
 states say so); the guild's raid is Onyxia's Lair, Wed 6 Jan, 8:00 pm CST, four weeks after the first raids opened; 18 in and 3 late,
 2 of 2 tanks, 5 of 8 healers, 11 of 30 damage. Gear is the Fury Warrior 60 raid list and Onyxia's loot from data/builds
-1.60.1.70790; the leveler is Felsnap, Beast Mastery Hunter 34, on the Beast Mastery 30 list.
+1.60.1.70790; the leveler is Felsnap, Beast Mastery Hunter 34, with no upgrades until 60 (raid first, ruling 6).
 """
 from __future__ import annotations
 
@@ -261,10 +261,11 @@ LOW = [('Pockets', 'rogue', 'Rogue &middot; 6'), ('Bankalt', 'mage', 'Mage &midd
 YOU_LINE = 'Fury Warrior &middot; 60 &middot; Raider'
 ITEM_LEVEL = {'Lightvow': 61, 'Kaelor': 44, 'Felsnap': 31, 'Brewmist': 19, 'Ashmantle': 15, 'Pockets': 5}
 NEWEST_DEVICE = {'ios': 'iPhone 17', 'android': 'Pixel 9'}
-# The tools, in the order the owner ruled (2026-11-08); the ones a signed-out visitor can use carry True.
-TOOLS = [('Guides', 'Your spec&rsquo;s guide, then every class', True), ('Tier list', 'Every spec, this week', True),
+# The tools, in the order the owner ruled (2026-11-08, raid first 2026-12-10: no Guides, no Planner); the ones a
+# signed-out visitor can use carry True.
+TOOLS = [('Tier list', 'Every spec, this week', True),
          ('Patch notes', 'The game and the site', True), ('Sim', 'Your server runs and saved sims', False),
-         ('Your reports', 'Your reports and the coach', False), ('Planner', 'Your builds and the guide builds', True),
+         ('Your reports', 'Your reports and the coach', False),
          ('Rankings', 'Your spec and your guild', True)]
 # No Plan row: every feature is free since 2026-12-06 (guild boosts), and the ledger drawer has none.
 ACCOUNT = [('Notifications', 'Gear and sims, guild ladder, tiers off'), ('Devices', '3 signed in'),
@@ -336,8 +337,8 @@ def _menu_r5(state: str, platform: str) -> str:
 
     if state == 'out':
         you = ('<div class="you"><div data-region="head"><div data-region="head-title"><div class="yt" style="display:block">'
-               '<h2 style="color:#f3eee2">Forever Sixty</h2><span class="sub" data-region="head-meta">Sign in and your characters arrive with their gear, '
-               'talents and guild.</span></div></div><a class="btn wide" href="#">Sign in with Battle.net</a></div></div>')
+               '<h2 style="color:#f3eee2">Forever Sixty</h2><span class="sub" data-region="head-meta">Sign in and your characters arrive with their gear '
+               'and guild.</span></div></div><a class="btn wide" href="#">Sign in with Battle.net</a></div></div>')
         body = section('Tools', ''.join(row(n) for n, _, out in TOOLS if out))
     else:
         me = CHARACTERS[0]
@@ -376,7 +377,7 @@ def _head(leveler: bool = False) -> str:
     """One head on every Home state: the class crest, the name in the class colour and the fact line. The profile button
     above it is the portrait, a different image, so the character is never drawn twice the same way (owner, 2026-11-08)."""
     if leveler:
-        return PageHeader('Felsnap', HUNTER, crest_img('hunter', 56), ['Level 34 Beast Mastery Hunter', '6 levels to the 40 list'])
+        return PageHeader('Felsnap', HUNTER, crest_img('hunter', 56), ['Level 34 Beast Mastery Hunter'])
     return PageHeader('Thandrel', WARRIOR, crest_img('warrior', 56), ['Level 60 Fury Warrior', 'Olympus XXVII'])
 
 
@@ -391,11 +392,6 @@ UPGRADES = {
         ('Don Julio&rsquo;s Band', 'inv_jewelry_ring_35', 'Finger &middot; Frostwolf Clan', '+6.8'),
         ('Ironwood Blade', 'inv_sword_07', 'Main hand &middot; Blacksmithing', '+5.9')],
         ('Blackrock Spire', 'Blackcrow', 3, 'inv_weapon_crossbow_02', '8%', '+1.9')),
-    'leveler': ('6 upgrades &middot; +3.1 DPS', 3, [
-        ('Felbough Arm', 'inv_spear_08', 'Main hand &middot; Fel Ancient, Ashenvale', '+1.3'),
-        ('Cartilage Shapers', 'inv_gauntlets_18', 'Hands &middot; quest, Lyn the Ignored', '+0.8'),
-        ('Ring of Precision', 'inv_jewelry_ring_14', 'Finger &middot; Blackfathom Deeps', '+0.6')],
-        ('Blackfathom Deeps', 'Ring of Precision', 3, 'inv_jewelry_ring_14', '', '+0.6')),
     # iOS's Home fixture (AppTests/Home/HomeFlowTestData.swift) still names the worn item a row replaces and the reputation it needs
     'raid-ios': ('12 upgrades &middot; +47.5 DPS', 4, [
         ('Lionheart Helm', 'inv_helmet_36', 'Head &middot; Blacksmithing &middot; replaces Helm of Valor', '+14.5'),
@@ -414,10 +410,10 @@ def _best_run(platform: str, place: str, item: str, q: int, ic: str, chance: str
     return row.replace(f'color:{QCOL[1]}', 'color:var(--strong)', 1) if ios else row
 
 
-def _upgrades(platform: str, leveler: bool = False, tonight: bool = True) -> str:
+def _upgrades(platform: str, tonight: bool = True) -> str:
     """Next upgrades (F5): three, each with its gain and where it comes from; Best run as a row (left out on a raid day: the
     raid is tonight)."""
-    meta, quality, picks, run = UPGRADES['leveler' if leveler else ('raid-ios' if platform == 'ios' else 'raid')]
+    meta, quality, picks, run = UPGRADES['raid-ios' if platform == 'ios' else 'raid']
     rows = ''.join(ItemRow(n, quality, icon(i, 40, f'q{quality}'), src, gain=(g, 'DPS', '')) for n, i, src, g in picks)
     if tonight:
         rows += _best_run(platform, *run)
@@ -438,9 +434,9 @@ ACTIVITY_PREVIEW = {
     'live': [('inv_misc_head_dragon_black', 'Brightwen is Late, 15 min', 'Onyxia&rsquo;s Lair', '4 min ago', True),
              ('inv_misc_head_dragon_black', 'Selka is In', 'Restoration Druid', '20 min ago', True),
              ('inv_misc_head_dragon_black', 'Healers short for Onyxia tonight', '3 of 8 missing', '3 h ago', False)],
-    'leveler': [('inv_misc_book_09', 'Level 34: your 30 to 39 list', 'Beast Mastery Hunter', '2 h ago', True),
+    'leveler': [('inv_misc_book_09', 'Beast Mastery Hunter moved to A', 'DPS tiers', '2 h ago', True),
                 ('inv_misc_pocketwatch_01', 'Sim done: 58.4 DPS &plusmn;1', '+3.1 vs your last', '6:02 pm', False),
-                ('inv_misc_book_09', 'Beast Mastery Hunter moved to A', 'Leveling tiers, 30 to 39', 'Sun', False)],
+                ('inv_misc_book_09', 'Beast Mastery Hunter BiS changed', 'A new pick for Ranged', 'Sun', False)],
 }
 
 
@@ -534,7 +530,7 @@ HOME = {
     'home-60-noavatar': lambda: _home(lambda p: _head() + _normal_day(p) + _changed('day'), 'Home', MEMBER, avatar=None),
     'home-60-answered': lambda: _home(lambda p: _head() + _normal_day(p, 'In') + _changed('day'), 'Home', ANSWERED),
     'home-noguild': lambda: _home(lambda p: _head() + _upgrades(p) + _changed('day', 2) + _find_guild(), 'Home', {'activity': 2}),
-    'home-34': lambda: _home(lambda p: _head(leveler=True) + _upgrades(p, leveler=True) + _changed('leveler', 1), 'Home', {'activity': 1}, who='hunter'),
+    'home-34': lambda: _home(lambda p: _head(leveler=True) + _changed('leveler', 1), 'Home', {'activity': 1}, who='hunter'),
     # loading: the head and the blocks at their final size, no shift when they fill
     'home-loading': lambda: _home(_head() + _blk(''.join(f'<div style="margin-top:12px">{Skeleton(361, 56)}</div>' for _ in range(5)), 'section-loading'),
                                   'Home', {}),
@@ -988,7 +984,7 @@ def gear(state: str):
         if state == 'in':
             return app_page(platform, _gear_page_r5(platform), 'gear', title='Gear', badges=MEMBER)
         if state == 'out':
-            body = (PageHeader('Best in slot for your class', meta=['Pick a class, then a spec and a level range.'])
+            body = (PageHeader('Best in slot for your class', meta=['Pick a class, then a spec.'])
                     + Section('Classes', Rows([Row(c.capitalize(), '', crest_img(c, 40), title_color=CLASS_COLOR[c])
                                                for c in ('warrior', 'paladin', 'hunter', 'rogue', 'priest', 'shaman', 'mage', 'warlock', 'druid')], open_=True)))
             return app_page(platform, _page(body, 'Gear'), 'gear', who=None)

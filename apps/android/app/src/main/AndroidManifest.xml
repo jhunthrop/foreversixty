@@ -46,9 +46,7 @@
                 <data android:scheme="https" />
                 <data android:host="foreversixty.gg" />
                 <data android:pathPrefix="/app/" />
-                <data android:pathPrefix="/b/" />
                 <data android:pathPrefix="/bis/" />
-                <data android:pathPrefix="/guides/" />
                 <data android:pathPrefix="/sim/" />
                 <data android:pathPrefix="/reports/" />
                 <data android:pathPrefix="/character/" />

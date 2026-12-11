@@ -36,10 +36,7 @@ import gg.foreversixty.app.account.AccountPage
 import gg.foreversixty.app.account.AccountRoute
 import gg.foreversixty.app.auth.session.DeviceRow
 import gg.foreversixty.app.auth.session.SessionPhase
-import gg.foreversixty.app.bis.BisSelection
 import gg.foreversixty.app.designsystem.FsColor
-import gg.foreversixty.app.guides.GuidesRoute
-import gg.foreversixty.app.guides.logic.GuidesSegment
 import gg.foreversixty.app.navigation.ShellFeatures
 import gg.foreversixty.app.network.ApiResult
 import gg.foreversixty.app.rankings.RankingsReports
@@ -49,13 +46,6 @@ import gg.foreversixty.app.reports.ReportsRoute
 import gg.foreversixty.app.reports.logic.ReportsViewer
 import gg.foreversixty.app.sims.SimsRoute
 import gg.foreversixty.app.system.offline.OfflineData
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import gg.foreversixty.app.home.HomeCharacter
-import gg.foreversixty.app.talents.TalentsModel
-import gg.foreversixty.app.talents.TalentCharacter
-import gg.foreversixty.app.talents.TalentsRoute
-import gg.foreversixty.app.common.NewBuildStrip
 import kotlinx.coroutines.launch
 import java.time.Instant
 import java.time.Year
@@ -166,19 +156,8 @@ fun MenuScreen(features: ShellFeatures, destination: MenuDestination, onPickClas
     val reportsViewer = me?.let { ReportsViewer.of(it, current?.key) } ?: ReportsViewer.SignedOut
     val scope = rememberCoroutineScope()
     when (destination) {
-        MenuDestination.Guides, MenuDestination.Tiers, MenuDestination.PatchNotes -> features.guides?.let { guides ->
-            // The row's segment is saved before the root reads it on its first frame.
-            remember(destination) { segmentOf(destination)?.also { GuidesSegment.save(guides.segment, it) } }
-            GuidesRoute(
-                guides,
-                current,
-                openBis = { guide ->
-                    features.bis?.request(BisSelection.forGuide(guide.classSlug, guide.gear?.spec ?: guide.spec, current?.faction))
-                    onPickClass()
-                },
-                planner = features.planner,
-            ) { BackButton(onBack) }
-        }
+        // Ruling 11: the shell selects Gear and Activity for these rows; they never push.
+        MenuDestination.Tiers, MenuDestination.PatchNotes -> LaunchedEffect(Unit) { onBack() }
         MenuDestination.Sims -> features.home.sims?.let { SimsRoute(it, onBack) }
         MenuDestination.Logs -> features.home.reports?.let { ReportsRoute(it, reportsViewer, signIn, onBack) }
         MenuDestination.Rankings -> features.home.rankings?.let { rankings ->
@@ -193,21 +172,6 @@ fun MenuScreen(features: ShellFeatures, destination: MenuDestination, onPickClas
                 onBack()
             }
         }
-        // Owner ruling 2026-11-08: the Talents compare page lives under the Talent planner row.
-        MenuDestination.Planner -> {
-            val talents = features.home.talents
-            if (talents != null && current != null) {
-                val character = remember(current.key) { HomeCharacter.from(current) }
-                val model = remember(current.key) { TalentsModel(talents.source, TalentCharacter.from(character), talents.catalog) }
-                LaunchedEffect(model) { model.load() }
-                Column(Modifier.fillMaxSize()) {
-                    NewBuildStrip(model) { scope.launch { model.load() } }
-                    TalentsRoute(character, model, talents.planner, onBack)
-                }
-            } else {
-                LaunchedEffect(Unit) { onBack() }
-            }
-        }
         MenuDestination.Devices -> account?.let { AccountRoute(it, AccountPage.Devices, onPickClass, onBack) }
         MenuDestination.OfflineData -> account?.let { AccountRoute(it, AccountPage.OfflineData, onPickClass, onBack) }
         MenuDestination.Settings -> account?.let { AccountRoute(it, AccountPage.Settings, onPickClass, onBack) }
@@ -219,13 +183,6 @@ private fun BackButton(onBack: () -> Unit) {
     IconButton(onClick = onBack) {
         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.common_back), tint = FsColor.ledgerInk1)
     }
-}
-
-private fun segmentOf(destination: MenuDestination): GuidesSegment? = when (destination) {
-    MenuDestination.Guides -> GuidesSegment.Guides
-    MenuDestination.Tiers -> GuidesSegment.Tiers
-    MenuDestination.PatchNotes -> GuidesSegment.Changes
-    else -> null
 }
 
 private const val WIDTH = 0.85f

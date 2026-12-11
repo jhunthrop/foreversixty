@@ -91,7 +91,7 @@ object BoardDay {
 
     /** The list's set figure that Gear, Home and Activity all quote (`894`). */
     val SIM_DPS: String by lazy {
-        val band = requireNotNull(BisTestData.bis().band(BisRange.forLevel(character.level ?: BisRange.LAST_BAND), requireNotNull(character.faction)))
+        val band = requireNotNull(BisTestData.bis().band(BisRange.RAID_LIST, requireNotNull(character.faction)))
         "%,d".format(Locale.US, requireNotNull(band.setDps).roundToInt())
     }
 

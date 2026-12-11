@@ -2,20 +2,16 @@
   "note": "The app's feature switches. GET /v1/app/config answers features: {key: bool}; a key the answer leaves out takes its default here, which is bundled into both apps by web/scripts/gen-mobile-features.mjs. A feature lane ships dark (default false) and the API turns it on in both apps at once.",
   "features": {
     "sign_in": { "default": false, "lane": "F1", "about": "Battle.net sign-in, the account and the character switcher" },
-    "character_home": { "default": false, "lane": "F2", "about": "The home answer: upgrades for your level range" },
+    "character_home": { "default": false, "lane": "F2", "about": "The home answer: your level 60 upgrades" },
     "bis": { "default": false, "lane": "F3", "about": "Best-in-slot lists" },
     "raids": { "default": false, "lane": "F4", "about": "Guild raids and sign-up" },
     "sims": { "default": false, "lane": "F5", "about": "Your sims and server runs" },
-    "talents": { "default": false, "lane": "F6", "about": "Talent builds on the trees" },
     "notifications": { "default": false, "lane": "F7", "about": "Push notifications and their settings" },
-    "search": { "default": false, "lane": "F12", "about": "One search for items, characters, guides and talents, and the item page" },
+    "search": { "default": false, "lane": "F12", "about": "One search for items and characters, and the item page" },
     "widgets": { "default": false, "lane": "F14", "about": "Home-screen and lock-screen widgets, the raid and server-sim Live Activities, ongoing notifications" },
     "reports": { "default": false, "lane": "F10", "about": "Your reports: the list, a report with your parses, a fight's meters, and the coach card with log_coach" },
     "rankings": { "default": false, "lane": "F11", "about": "Rankings and character pages: your rank, the board and its filters, a character's Forever Score, bests and gear (the Paperdoll), watching" },
-    "guides": { "default": false, "lane": "F9", "about": "The Guides tab: your guide, every class's guides saved for offline, and What changed" },
-    "guide_tiers": { "default": false, "lane": "F9", "about": "The Guides tab's Tier lists segment; on only after the accuracy reviewer verifies every DPS band (spec F9.4)" },
     "guild_extras": { "default": false, "lane": "F16", "about": "Guild roster with attendance, raid history, calendar sync and the calendar link" },
-    "system": { "default": false, "lane": "F15", "about": "System integration: Siri and App Shortcuts, the Control, Spotlight, the Android shortcuts and Assistant features, and You › Offline data. Share actions, the stale strip and haptics follow their own screens' switches" },
-    "planner": { "default": false, "lane": "F13", "about": "The talent planner: plan a build, share it, open a shared /b/ link, and Your builds" }
+    "system": { "default": false, "lane": "F15", "about": "System integration: Siri and App Shortcuts, the Control, Spotlight, the Android shortcuts and Assistant features, and You › Offline data. Share actions, the stale strip and haptics follow their own screens' switches" }
   }
 }

@@ -58,7 +58,6 @@ class SimsCopy(private val res: Resources, private val zone: ZoneId = ZoneId.sys
     fun kindLabel(kind: String?): String = res.getString(
         when (kind) {
             "gear" -> R.string.sims_kind_gear
-            "talents" -> R.string.sims_kind_talents
             "drops" -> R.string.sims_kind_drops
             "weights" -> R.string.sims_kind_weights
             else -> R.string.sims_kind_run

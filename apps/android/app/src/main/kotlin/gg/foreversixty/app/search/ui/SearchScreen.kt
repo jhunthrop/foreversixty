@@ -62,11 +62,8 @@ import gg.foreversixty.app.search.logic.SearchScope
 import gg.foreversixty.app.search.logic.SearchSection
 import gg.foreversixty.app.search.logic.SearchTarget
 
-/**
- * The For card's three links (spec F12.1): the character's list, their spec's guide (null when
- * the spec is unknown) and Rankings.
- */
-data class ForCharacter(val name: String, val guideLabel: String?)
+/** The For card's two links (spec F12.1): the character's list and Rankings. */
+data class ForCharacter(val name: String)
 
 /** Everything F12.1 to F12.3 and F12.6 draw, pure so the screenshot tests set it directly. */
 data class SearchScreenState(
@@ -84,10 +81,8 @@ data class SearchScreenState(
     val watching: List<CharacterSearchRow> = emptyList(),
     /** Lane F15: F11 is on, so characters and Rankings open in the app. */
     val rankingsInApp: Boolean = false,
-    /** Lane F15: F9 is on, so guides open in the app (no external-link arrow). */
-    val guidesInApp: Boolean = false,
 ) {
-    fun opensWebsite(target: SearchTarget): Boolean = WebHandoff.opensWebsite(target, rankingsInApp, guidesInApp)
+    fun opensWebsite(target: SearchTarget): Boolean = WebHandoff.opensWebsite(target, rankingsInApp)
 }
 
 /** What the screen's controls do; the route wires them. */
@@ -99,7 +94,6 @@ data class SearchActions(
     val onClearRecent: () -> Unit = {},
     val onRetryIndex: () -> Unit = {},
     val onOpenBis: () -> Unit = {},
-    val onOpenGuide: () -> Unit = {},
     val onOpenRankings: () -> Unit = {},
 )
 
@@ -204,7 +198,7 @@ fun ScopeChip(label: String, selected: Boolean, onClick: () -> Unit) {
 
 private const val SELECTED_WASH = 0.10f
 
-/** Sized so the five scope chips fit whole at 412 dp (S8); narrower phones and large text scroll. */
+/** Sized so the scope chips fit whole at 412 dp (S8); narrower phones and large text scroll. */
 private val CHIP_PADDING = 12.dp
 private val CHIP_GAP = 6.dp
 private val CHIP_TEXT = 15.sp
@@ -216,7 +210,6 @@ private fun LazyListScope.emptyState(state: SearchScreenState, copy: SearchCopy,
             SectionLabel(stringResource(R.string.search_group_forCharacter, mine.name))
             val links = buildList {
                 add(QuickLink(R.drawable.ic_shield, stringResource(R.string.search_forCharacter_bis, mine.name), RowTrailing.Chevron, actions.onOpenBis))
-                mine.guideLabel?.let { add(QuickLink(R.drawable.ic_guide, it, RowTrailing.of(WebHandoff.guidesOpenWebsite(state.guidesInApp), RowTrailing.Chevron), actions.onOpenGuide)) }
                 add(
                     QuickLink(
                         R.drawable.ic_trophy, stringResource(R.string.search_forCharacter_rankings),

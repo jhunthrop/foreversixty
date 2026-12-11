@@ -9,7 +9,6 @@ import android.content.Context
 import android.content.Intent
 import androidx.annotation.StringRes
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -35,16 +34,12 @@ import gg.foreversixty.app.bis.BisRange
 import gg.foreversixty.app.bis.BisSelection
 import gg.foreversixty.app.bis.SpecCatalog
 import gg.foreversixty.app.bis.bundledSpecCatalog
-import gg.foreversixty.app.designsystem.FsColor
 import gg.foreversixty.app.items.ItemCatalog
 import gg.foreversixty.app.items.ItemLook
 import gg.foreversixty.app.model.AccountCharacter
-import gg.foreversixty.app.model.SearchTalent
 import gg.foreversixty.app.network.ApiClient
 import gg.foreversixty.app.network.StaticDataClient
 import gg.foreversixty.app.network.StaticDataStore
-import gg.foreversixty.app.network.StaticEndpoints
-import gg.foreversixty.app.network.dataOrNull
 import gg.foreversixty.app.search.logic.ItemPageOwner
 import gg.foreversixty.app.search.logic.ItemPageStore
 import gg.foreversixty.app.search.logic.ItemSpecLine
@@ -52,7 +47,6 @@ import gg.foreversixty.app.search.logic.LiveCharacterSearch
 import gg.foreversixty.app.search.logic.LiveItemPageSource
 import gg.foreversixty.app.search.logic.RecentSearches
 import gg.foreversixty.app.search.logic.SearchContext
-import gg.foreversixty.app.search.logic.SearchCopy
 import gg.foreversixty.app.search.logic.SearchIndexReader
 import gg.foreversixty.app.search.logic.SearchStore
 import gg.foreversixty.app.search.logic.SearchTarget
@@ -63,9 +57,6 @@ import gg.foreversixty.app.search.ui.ItemPageActions
 import gg.foreversixty.app.search.ui.SearchActions
 import gg.foreversixty.app.search.ui.SearchScreen
 import gg.foreversixty.app.search.ui.SearchScreenState
-import gg.foreversixty.app.search.ui.TalentSearchSheet
-import gg.foreversixty.app.talents.TalentCellState
-import gg.foreversixty.app.talents.TalentSheetModel
 import java.net.URLEncoder
 import kotlinx.coroutines.launch
 
@@ -112,10 +103,8 @@ class SearchNavigator {
 object SearchLinks {
     private val site = StaticDataClient.SITE_URL
 
-    fun guide(classSlug: String, spec: String) = "$site/guides/${enc(classSlug)}/${enc(spec)}"
     fun character(region: String, ruleset: String, name: String) = "$site/character/${enc(region)}/${enc(ruleset)}/${enc(name)}"
     const val RANKINGS = "${StaticDataClient.SITE_URL}/rankings"
-    const val PLANNER = "${StaticDataClient.SITE_URL}/planner"
 
     private fun enc(value: String) = URLEncoder.encode(value, "UTF-8").replace("+", "%20")
 }
@@ -160,22 +149,6 @@ class SearchFeature(
 
     suspend fun build(): String = activeBuild()
 
-    /** A talent's rank sheet from `talents/{class}.json`: rank 1 and the next rank's text. */
-    suspend fun talentSheet(talent: SearchTalent): TalentSheetModel? {
-        val file = statics.get(StaticEndpoints.getTalents(build(), talent.className)).dataOrNull() ?: return null
-        val found = file.trees.flatMap { it.talents }.firstOrNull { it.id == talent.id } ?: return null
-        return TalentSheetModel(
-            talent = found,
-            rank = 1,
-            state = TalentCellState.Open,
-            current = found.ranks.firstOrNull()?.description,
-            next = found.ranks.getOrNull(1)?.description,
-            requirements = emptyList(),
-            guideLine = null,
-            isOver = false,
-        )
-    }
-
     /** Sign-out: Recent leaves the phone with the account (spec F12.2). */
     fun clear() = recents.clear()
 
@@ -188,14 +161,13 @@ class SearchFeature(
             activeBuild: suspend () -> String,
             isAvailable: () -> Boolean,
         ): SearchFeature {
-            val copy = SearchCopy(context.resources)
             return SearchFeature(
                 statics = statics,
                 catalog = catalog,
                 specs = bundledSpecCatalog(context),
                 characters = LiveCharacterSearch(apiClient),
                 recents = RecentSearches(SharedRecentStorage(context.getSharedPreferences(SharedRecentStorage.FILE, Context.MODE_PRIVATE))),
-                reader = SearchIndexReader(statics, activeBuild, copy::guideTitle),
+                reader = SearchIndexReader(statics, activeBuild),
                 activeBuild = activeBuild,
                 isAvailable = isAvailable,
             )
@@ -213,8 +185,6 @@ fun SearchOverlay(
     owner: SearchOwner,
     exits: SearchExits,
     rankings: SearchRankings? = null,
-    /** Lane F15: opens a guide in the Guides tab while `guides` is on; null opens the web page. */
-    openGuide: ((DeepLink.Guide) -> Unit)? = null,
 ) {
     val navigator = feature.navigator
     val top = navigator.stack.lastOrNull() ?: return
@@ -236,7 +206,7 @@ fun SearchOverlay(
             .windowInsetsPadding(WindowInsets.safeDrawing),
     ) {
         when (top) {
-            SearchDestination.Search -> SearchRoute(feature, store, owner, selection, build, exits, rankings, openGuide)
+            SearchDestination.Search -> SearchRoute(feature, store, owner, selection, build, exits, rankings)
             is SearchDestination.Item -> ItemPageRoute(feature, top, ItemPageOwner(owner.character?.className, selection), build, exits)
         }
     }
@@ -251,7 +221,6 @@ private fun SearchRoute(
     build: String,
     exits: SearchExits,
     rankings: SearchRankings?,
-    openGuide: ((DeepLink.Guide) -> Unit)?,
 ) {
     val context = LocalContext.current
     val res = LocalResources.current
@@ -259,12 +228,7 @@ private fun SearchRoute(
     val watching by produceState(emptyList<CharacterSearchRow>(), rankings, owner.ownKeys) {
         value = if (owner.ownKeys.isEmpty()) emptyList() else rankings?.watching?.invoke().orEmpty()
     }
-    var talent by remember { mutableStateOf<TalentSheetModel?>(null) }
-    val character = owner.character
-    val spec = selection?.let { feature.specs.spec(it.spec) }
-    val forCharacter = character?.let {
-        ForCharacter(it.name, spec?.let { s -> res.getString(R.string.search_forCharacter_guide, s.name, SearchCopy(res).className(s.classSlug)) })
-    }
+    val forCharacter = owner.character?.let { ForCharacter(it.name) }
     val open: (SearchTarget) -> Unit = { target ->
         feature.recents.add(target)
         when (target) {
@@ -275,8 +239,6 @@ private fun SearchRoute(
             } else {
                 context.openInBrowser(SearchLinks.character(target.character.region, target.character.ruleset, target.character.name))
             }
-            is SearchTarget.Guide -> openGuideIn(feature, openGuide, context, target.guide.className, target.guide.spec)
-            is SearchTarget.Talent -> scope.launch { talent = feature.talentSheet(target.talent) }
         }
     }
     SearchScreen(
@@ -292,7 +254,6 @@ private fun SearchRoute(
             ownKeys = owner.ownKeys,
             watching = watching,
             rankingsInApp = rankings != null,
-            guidesInApp = openGuide != null,
         ),
         SearchActions(
             onQuery = store::type,
@@ -305,7 +266,6 @@ private fun SearchRoute(
                 feature.navigator.close()
                 exits.openBis(selection)
             },
-            onOpenGuide = { spec?.let { openGuideIn(feature, openGuide, context, it.classSlug, it.spec.removePrefix("${it.classSlug}-")) } },
             onOpenRankings = {
                 if (rankings != null) {
                     feature.navigator.close()
@@ -316,9 +276,6 @@ private fun SearchRoute(
             },
         ),
     )
-    talent?.let { model ->
-        TalentSearchSheet(model, build, onPlanner = { context.openInBrowser(SearchLinks.PLANNER) }) { talent = null }
-    }
 }
 
 @Composable
@@ -356,16 +313,6 @@ private fun ItemPageBody(store: ItemPageStore, build: String, page: SearchDestin
 private fun openSpec(feature: SearchFeature, line: ItemSpecLine, exits: SearchExits) {
     feature.navigator.close()
     exits.openBis(BisSelection(line.classSlug, line.spec, BisRange(line.band, line.preset), line.faction.orEmpty()))
-}
-
-/** A guide: the native F9.2 in the Guides tab while `guides` is on (lane F15), else its web page. */
-private fun openGuideIn(feature: SearchFeature, openGuide: ((DeepLink.Guide) -> Unit)?, context: Context, classSlug: String, specSlug: String) {
-    if (openGuide == null) {
-        context.openInBrowser(SearchLinks.guide(classSlug, specSlug))
-        return
-    }
-    feature.navigator.close()
-    openGuide(DeepLink.Guide(classSlug, specSlug))
 }
 
 private fun Context.openInBrowser(url: String) {

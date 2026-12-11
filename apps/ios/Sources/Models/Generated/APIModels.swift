@@ -1006,133 +1006,6 @@ public struct BnetImport: Codable, Sendable, Equatable {
     }
 }
 
-public struct Build: Codable, Sendable, Equatable {
-    public let id: String
-    public let classId: Int
-    public let raceId: Int
-    public let treeVersion: String
-    public let pointOrder: [Int]
-    public let gear: [String: Int]
-    public let title: String?
-    public let createdAt: Date
-    public let views: Int64
-
-    public init(
-        id: String,
-        classId: Int,
-        raceId: Int,
-        treeVersion: String,
-        pointOrder: [Int] = [],
-        gear: [String: Int] = [:],
-        title: String? = nil,
-        createdAt: Date,
-        views: Int64
-    ) {
-        self.id = id
-        self.classId = classId
-        self.raceId = raceId
-        self.treeVersion = treeVersion
-        self.pointOrder = pointOrder
-        self.gear = gear
-        self.title = title
-        self.createdAt = createdAt
-        self.views = views
-    }
-
-    public init(from decoder: any Decoder) throws {
-        let c = try decoder.container(keyedBy: CodingKeys.self)
-        id = try c.decode(String.self, forKey: .id)
-        classId = try c.decode(Int.self, forKey: .classId)
-        raceId = try c.decode(Int.self, forKey: .raceId)
-        treeVersion = try c.decode(String.self, forKey: .treeVersion)
-        pointOrder = try c.decodeIfPresent([Int].self, forKey: .pointOrder) ?? []
-        gear = try c.decodeIfPresent([String: Int].self, forKey: .gear) ?? [:]
-        title = try c.decodeIfPresent(String.self, forKey: .title)
-        createdAt = try c.decode(Date.self, forKey: .createdAt)
-        views = try c.decode(Int64.self, forKey: .views)
-    }
-}
-
-public struct BuildInput: Codable, Sendable, Equatable {
-    /// Class id present in classes.json for tree_version
-    public let classId: Int
-    /// Race id present in races.json for tree_version
-    public let raceId: Int
-    /// Client build id the API has data for
-    public let treeVersion: String
-    /// Talent id per point spent, in the order the points were spent
-    public let pointOrder: [Int]
-    /// Item id per planner slot: head neck shoulder back chest wrist hands waist legs feet finger1 finger2 trinket1 trinket2 main_hand off_hand ranged
-    public let gear: [String: Int]?
-    public let title: String?
-
-    public init(
-        classId: Int,
-        raceId: Int,
-        treeVersion: String,
-        pointOrder: [Int] = [],
-        gear: [String: Int]? = nil,
-        title: String? = nil
-    ) {
-        self.classId = classId
-        self.raceId = raceId
-        self.treeVersion = treeVersion
-        self.pointOrder = pointOrder
-        self.gear = gear
-        self.title = title
-    }
-
-    public init(from decoder: any Decoder) throws {
-        let c = try decoder.container(keyedBy: CodingKeys.self)
-        classId = try c.decode(Int.self, forKey: .classId)
-        raceId = try c.decode(Int.self, forKey: .raceId)
-        treeVersion = try c.decode(String.self, forKey: .treeVersion)
-        pointOrder = try c.decodeIfPresent([Int].self, forKey: .pointOrder) ?? []
-        gear = try c.decodeIfPresent([String: Int].self, forKey: .gear)
-        title = try c.decodeIfPresent(String.self, forKey: .title)
-    }
-}
-
-public struct BuildList: Codable, Sendable, Equatable {
-    public let rows: [Build]
-    public let total: Int
-    public let page: Int
-    public let perPage: Int
-
-    public init(
-        rows: [Build] = [],
-        total: Int,
-        page: Int,
-        perPage: Int
-    ) {
-        self.rows = rows
-        self.total = total
-        self.page = page
-        self.perPage = perPage
-    }
-
-    public init(from decoder: any Decoder) throws {
-        let c = try decoder.container(keyedBy: CodingKeys.self)
-        rows = try c.decodeIfPresent([Build].self, forKey: .rows) ?? []
-        total = try c.decode(Int.self, forKey: .total)
-        page = try c.decode(Int.self, forKey: .page)
-        perPage = try c.decode(Int.self, forKey: .perPage)
-    }
-}
-
-public struct BuildSaved: Codable, Sendable, Equatable {
-    public let id: String
-    public let url: String
-
-    public init(
-        id: String,
-        url: String
-    ) {
-        self.id = id
-        self.url = url
-    }
-}
-
 public struct BuildSeen: Codable, Sendable, Equatable {
     public let talentSplit: String
     public let spec: String
@@ -1518,7 +1391,7 @@ public struct CharacterGuild: Codable, Sendable, Equatable {
     }
 }
 
-/// GET /v1/characters/{region}/{ruleset}/{name}/home (lane A3): the home answer, computed in Go by api/internal/upgrades. Show the rows in the server's order; never re-rank them. Any state but ok has upgrades and already_best empty and total_gain null.
+/// GET /v1/characters/{region}/{ruleset}/{name}/home (lane A3): the home answer, computed in Go by api/internal/upgrades. Show the rows in the server's order; never re-rank them. Any state but ok has upgrades and already_best empty and total_gain null. Upgrades are for level 60 only: below it the state is below_60 and band, band_label and preset are null.
 public struct CharacterHome: Codable, Sendable, Equatable {
     /// The character key.
     public let character: String
@@ -1538,7 +1411,6 @@ public struct CharacterHome: Codable, Sendable, Equatable {
     public let syncedFrom: String?
     public let upgrades: [HomeUpgrade]
     public let alreadyBest: [HomeAlreadyBest]
-    public let talents: HomeTalents
 
     public init(
         character: String,
@@ -1557,8 +1429,7 @@ public struct CharacterHome: Codable, Sendable, Equatable {
         syncedAt: Date? = nil,
         syncedFrom: String? = nil,
         upgrades: [HomeUpgrade] = [],
-        alreadyBest: [HomeAlreadyBest] = [],
-        talents: HomeTalents
+        alreadyBest: [HomeAlreadyBest] = []
     ) {
         self.character = character
         self.state = state
@@ -1577,7 +1448,6 @@ public struct CharacterHome: Codable, Sendable, Equatable {
         self.syncedFrom = syncedFrom
         self.upgrades = upgrades
         self.alreadyBest = alreadyBest
-        self.talents = talents
     }
 
     public init(from decoder: any Decoder) throws {
@@ -1599,7 +1469,6 @@ public struct CharacterHome: Codable, Sendable, Equatable {
         syncedFrom = try c.decodeIfPresent(String.self, forKey: .syncedFrom)
         upgrades = try c.decodeIfPresent([HomeUpgrade].self, forKey: .upgrades) ?? []
         alreadyBest = try c.decodeIfPresent([HomeAlreadyBest].self, forKey: .alreadyBest) ?? []
-        talents = try c.decode(HomeTalents.self, forKey: .talents)
     }
 }
 
@@ -2775,394 +2644,6 @@ public struct GearSlot: Codable, Sendable, Equatable {
     }
 }
 
-public struct GuideBuild: Codable, Sendable, Equatable {
-    /// The FS1 code the planner loads.
-    public let code: String
-    /// Points per tree
-    public let totals: [Int]
-    public let treeNames: [String]
-
-    public init(
-        code: String,
-        totals: [Int] = [],
-        treeNames: [String] = []
-    ) {
-        self.code = code
-        self.totals = totals
-        self.treeNames = treeNames
-    }
-
-    public init(from decoder: any Decoder) throws {
-        let c = try decoder.container(keyedBy: CodingKeys.self)
-        code = try c.decode(String.self, forKey: .code)
-        totals = try c.decodeIfPresent([Int].self, forKey: .totals) ?? []
-        treeNames = try c.decodeIfPresent([String].self, forKey: .treeNames) ?? []
-    }
-}
-
-/// /data/{build}/guides/{spec}.json. One spec guide, composed by the web guide page's own functions.
-public struct GuideFile: Codable, Sendable, Equatable {
-    public let build: String
-    public let spec: String
-    public let classSlug: String
-    public let specSlug: String
-    public let className: String
-    public let specName: String
-    public let role: String
-    public let icon: String?
-    public let title: String
-    /// The later of the guide's date and its BiS file's.
-    public let updated: String
-    public let summary: String
-    /// The In a raid block's Role line.
-    public let roleLine: String?
-    public let recommendedRaces: [GuideRace]
-    /// The web's pill order: the sim's per-point order, else the guide's list.
-    public let statPriority: [String]
-    /// Hit cap: 10%.
-    public let hitCap: String?
-    public let overview: GuideOverview
-    public let talents: GuideTalents
-    public let rotation: GuideRotation?
-    public let races: [GuideRaceRow]
-    public let gear: GuideGear?
-    public let sources: [GuideSourceLink]
-    /// The sections the guide has, in reading order; the strip draws exactly these.
-    public let sections: [String]
-
-    public init(
-        build: String,
-        spec: String,
-        classSlug: String,
-        specSlug: String,
-        className: String,
-        specName: String,
-        role: String,
-        icon: String? = nil,
-        title: String,
-        updated: String,
-        summary: String,
-        roleLine: String? = nil,
-        recommendedRaces: [GuideRace] = [],
-        statPriority: [String] = [],
-        hitCap: String? = nil,
-        overview: GuideOverview,
-        talents: GuideTalents,
-        rotation: GuideRotation? = nil,
-        races: [GuideRaceRow] = [],
-        gear: GuideGear? = nil,
-        sources: [GuideSourceLink] = [],
-        sections: [String] = []
-    ) {
-        self.build = build
-        self.spec = spec
-        self.classSlug = classSlug
-        self.specSlug = specSlug
-        self.className = className
-        self.specName = specName
-        self.role = role
-        self.icon = icon
-        self.title = title
-        self.updated = updated
-        self.summary = summary
-        self.roleLine = roleLine
-        self.recommendedRaces = recommendedRaces
-        self.statPriority = statPriority
-        self.hitCap = hitCap
-        self.overview = overview
-        self.talents = talents
-        self.rotation = rotation
-        self.races = races
-        self.gear = gear
-        self.sources = sources
-        self.sections = sections
-    }
-
-    enum CodingKeys: String, CodingKey {
-        case build
-        case spec
-        case classSlug = "class"
-        case specSlug
-        case className
-        case specName
-        case role
-        case icon
-        case title
-        case updated
-        case summary
-        case roleLine
-        case recommendedRaces
-        case statPriority
-        case hitCap
-        case overview
-        case talents
-        case rotation
-        case races
-        case gear
-        case sources
-        case sections
-    }
-
-    public init(from decoder: any Decoder) throws {
-        let c = try decoder.container(keyedBy: CodingKeys.self)
-        build = try c.decode(String.self, forKey: .build)
-        spec = try c.decode(String.self, forKey: .spec)
-        classSlug = try c.decode(String.self, forKey: .classSlug)
-        specSlug = try c.decode(String.self, forKey: .specSlug)
-        className = try c.decode(String.self, forKey: .className)
-        specName = try c.decode(String.self, forKey: .specName)
-        role = try c.decode(String.self, forKey: .role)
-        icon = try c.decodeIfPresent(String.self, forKey: .icon)
-        title = try c.decode(String.self, forKey: .title)
-        updated = try c.decode(String.self, forKey: .updated)
-        summary = try c.decode(String.self, forKey: .summary)
-        roleLine = try c.decodeIfPresent(String.self, forKey: .roleLine)
-        recommendedRaces = try c.decodeIfPresent([GuideRace].self, forKey: .recommendedRaces) ?? []
-        statPriority = try c.decodeIfPresent([String].self, forKey: .statPriority) ?? []
-        hitCap = try c.decodeIfPresent(String.self, forKey: .hitCap)
-        overview = try c.decode(GuideOverview.self, forKey: .overview)
-        talents = try c.decode(GuideTalents.self, forKey: .talents)
-        rotation = try c.decodeIfPresent(GuideRotation.self, forKey: .rotation)
-        races = try c.decodeIfPresent([GuideRaceRow].self, forKey: .races) ?? []
-        gear = try c.decodeIfPresent(GuideGear.self, forKey: .gear)
-        sources = try c.decodeIfPresent([GuideSourceLink].self, forKey: .sources) ?? []
-        sections = try c.decodeIfPresent([String].self, forKey: .sections) ?? []
-    }
-}
-
-public struct GuideGear: Codable, Sendable, Equatable {
-    public let spec: String
-    public let band: Int
-    /// Raid-ready, Phase 1.
-    public let presetLabel: String
-
-    public init(
-        spec: String,
-        band: Int,
-        presetLabel: String
-    ) {
-        self.spec = spec
-        self.band = band
-        self.presetLabel = presetLabel
-    }
-}
-
-/// /data/{build}/guides/index.json. Classes in classes.json order, specs in tree order.
-public struct GuideIndex: Codable, Sendable, Equatable {
-    public let build: String
-    public let classes: [GuideIndexClass]
-
-    public init(
-        build: String,
-        classes: [GuideIndexClass] = []
-    ) {
-        self.build = build
-        self.classes = classes
-    }
-
-    public init(from decoder: any Decoder) throws {
-        let c = try decoder.container(keyedBy: CodingKeys.self)
-        build = try c.decode(String.self, forKey: .build)
-        classes = try c.decodeIfPresent([GuideIndexClass].self, forKey: .classes) ?? []
-    }
-}
-
-public struct GuideIndexClass: Codable, Sendable, Equatable {
-    /// Class slug, shaman.
-    public let classSlug: String
-    public let className: String
-    public let specs: [GuideIndexSpec]
-
-    public init(
-        classSlug: String,
-        className: String,
-        specs: [GuideIndexSpec] = []
-    ) {
-        self.classSlug = classSlug
-        self.className = className
-        self.specs = specs
-    }
-
-    enum CodingKeys: String, CodingKey {
-        case classSlug = "class"
-        case className
-        case specs
-    }
-
-    public init(from decoder: any Decoder) throws {
-        let c = try decoder.container(keyedBy: CodingKeys.self)
-        classSlug = try c.decode(String.self, forKey: .classSlug)
-        className = try c.decode(String.self, forKey: .className)
-        specs = try c.decodeIfPresent([GuideIndexSpec].self, forKey: .specs) ?? []
-    }
-}
-
-public struct GuideIndexSpec: Codable, Sendable, Equatable {
-    /// shaman-elemental, the BiS file's spec id.
-    public let spec: String
-    public let specSlug: String
-    public let specName: String
-    public let role: String
-    /// The spec's icon stem, /data/{build}/icons/{stem}.webp.
-    public let icon: String?
-    public let updated: String
-    /// The guide's file, relative to /data/{build}/: guides/shaman-elemental.json.
-    public let path: String
-
-    public init(
-        spec: String,
-        specSlug: String,
-        specName: String,
-        role: String,
-        icon: String? = nil,
-        updated: String,
-        path: String
-    ) {
-        self.spec = spec
-        self.specSlug = specSlug
-        self.specName = specName
-        self.role = role
-        self.icon = icon
-        self.updated = updated
-        self.path = path
-    }
-}
-
-public struct GuideKeyTalent: Codable, Sendable, Equatable {
-    public let name: String
-    public let icon: String?
-    /// Points the guide's build spends in it.
-    public let rank: Int?
-    public let maxRank: Int?
-    /// The game's own text for the top rank.
-    public let text: String?
-    /// The guide's line on why; null when it would repeat text.
-    public let why: String?
-
-    public init(
-        name: String,
-        icon: String? = nil,
-        rank: Int? = nil,
-        maxRank: Int? = nil,
-        text: String? = nil,
-        why: String? = nil
-    ) {
-        self.name = name
-        self.icon = icon
-        self.rank = rank
-        self.maxRank = maxRank
-        self.text = text
-        self.why = why
-    }
-}
-
-public struct GuideOverview: Codable, Sendable, Equatable {
-    public let strengths: [String]
-    public let weaknesses: [String]
-    /// The In a raid lines other than Role.
-    public let raid: [String]
-
-    public init(
-        strengths: [String] = [],
-        weaknesses: [String] = [],
-        raid: [String] = []
-    ) {
-        self.strengths = strengths
-        self.weaknesses = weaknesses
-        self.raid = raid
-    }
-
-    public init(from decoder: any Decoder) throws {
-        let c = try decoder.container(keyedBy: CodingKeys.self)
-        strengths = try c.decodeIfPresent([String].self, forKey: .strengths) ?? []
-        weaknesses = try c.decodeIfPresent([String].self, forKey: .weaknesses) ?? []
-        raid = try c.decodeIfPresent([String].self, forKey: .raid) ?? []
-    }
-}
-
-public struct GuideRace: Codable, Sendable, Equatable {
-    public let slug: String
-    public let name: String
-    public let faction: String
-
-    public init(
-        slug: String,
-        name: String,
-        faction: String
-    ) {
-        self.slug = slug
-        self.name = name
-        self.faction = faction
-    }
-}
-
-public struct GuideRaceRow: Codable, Sendable, Equatable {
-    public let slug: String
-    public let name: String
-    public let faction: String
-    public let recommended: Bool
-    public let racials: [GuideRacial]
-
-    public init(
-        slug: String,
-        name: String,
-        faction: String,
-        recommended: Bool,
-        racials: [GuideRacial] = []
-    ) {
-        self.slug = slug
-        self.name = name
-        self.faction = faction
-        self.recommended = recommended
-        self.racials = racials
-    }
-
-    public init(from decoder: any Decoder) throws {
-        let c = try decoder.container(keyedBy: CodingKeys.self)
-        slug = try c.decode(String.self, forKey: .slug)
-        name = try c.decode(String.self, forKey: .name)
-        faction = try c.decode(String.self, forKey: .faction)
-        recommended = try c.decode(Bool.self, forKey: .recommended)
-        racials = try c.decodeIfPresent([GuideRacial].self, forKey: .racials) ?? []
-    }
-}
-
-public struct GuideRacial: Codable, Sendable, Equatable {
-    public let name: String
-    public let effect: String
-
-    public init(
-        name: String,
-        effect: String
-    ) {
-        self.name = name
-        self.effect = effect
-    }
-}
-
-public struct GuideRotation: Codable, Sendable, Equatable {
-    public let opener: [GuideSpell]
-    public let priority: [GuideSpell]
-    public let cooldowns: [GuideSpell]
-
-    public init(
-        opener: [GuideSpell] = [],
-        priority: [GuideSpell] = [],
-        cooldowns: [GuideSpell] = []
-    ) {
-        self.opener = opener
-        self.priority = priority
-        self.cooldowns = cooldowns
-    }
-
-    public init(from decoder: any Decoder) throws {
-        let c = try decoder.container(keyedBy: CodingKeys.self)
-        opener = try c.decodeIfPresent([GuideSpell].self, forKey: .opener) ?? []
-        priority = try c.decodeIfPresent([GuideSpell].self, forKey: .priority) ?? []
-        cooldowns = try c.decodeIfPresent([GuideSpell].self, forKey: .cooldowns) ?? []
-    }
-}
-
 public struct GuideSourceLink: Codable, Sendable, Equatable {
     public let label: String
     public let url: String
@@ -3176,54 +2657,6 @@ public struct GuideSourceLink: Codable, Sendable, Equatable {
         self.label = label
         self.url = url
         self.kind = kind
-    }
-}
-
-public struct GuideSpell: Codable, Sendable, Equatable {
-    public let spellId: Int?
-    public let name: String
-    /// The top rank learned by level 60.
-    public let rank: Int?
-    public let icon: String?
-    /// One clause, sentence case, no final stop.
-    public let clause: String
-
-    public init(
-        spellId: Int? = nil,
-        name: String,
-        rank: Int? = nil,
-        icon: String? = nil,
-        clause: String
-    ) {
-        self.spellId = spellId
-        self.name = name
-        self.rank = rank
-        self.icon = icon
-        self.clause = clause
-    }
-}
-
-public struct GuideTalents: Codable, Sendable, Equatable {
-    public let key: [GuideKeyTalent]
-    public let levelingBuild: GuideBuild?
-    /// Null when the raid build is the leveling build.
-    public let raidBuild: GuideBuild?
-
-    public init(
-        key: [GuideKeyTalent] = [],
-        levelingBuild: GuideBuild? = nil,
-        raidBuild: GuideBuild? = nil
-    ) {
-        self.key = key
-        self.levelingBuild = levelingBuild
-        self.raidBuild = raidBuild
-    }
-
-    public init(from decoder: any Decoder) throws {
-        let c = try decoder.container(keyedBy: CodingKeys.self)
-        key = try c.decodeIfPresent([GuideKeyTalent].self, forKey: .key) ?? []
-        levelingBuild = try c.decodeIfPresent(GuideBuild.self, forKey: .levelingBuild)
-        raidBuild = try c.decodeIfPresent(GuideBuild.self, forKey: .raidBuild)
     }
 }
 
@@ -3862,7 +3295,7 @@ public struct GuildReportRow: Codable, Sendable, Equatable {
     }
 }
 
-/// A guild roster row's line from the guild's newest addon roster snapshot (roster[].addon and pending[].addon on GET /v1/guilds/{id}/home; the snapshot is the outbox's roster_snapshot of POST /v1/addon/exports, docs/contracts/addon-v2.md contract 4). Always present, null when the guild has no snapshot or the newest one does not carry the character. A snapshot line is matched to a row by character name, any case: the snapshot's names carry no realm (a Name-Realm line drops its realm half), so the guild's realm is the row's; the first line of a name wins. level, spec, gear_gap and build are null unless the row's member gave gear consent (the home withholds spec and gear for a roster-consent member); seen_at and snapshot_at stay.
+/// A guild roster row's line from the guild's newest addon roster snapshot (roster[].addon and pending[].addon on GET /v1/guilds/{id}/home; the snapshot is the outbox's roster_snapshot of POST /v1/addon/exports, docs/contracts/addon-v2.md contract 4). Always present, null when the guild has no snapshot or the newest one does not carry the character. A snapshot line is matched to a row by character name, any case: the snapshot's names carry no realm (a Name-Realm line drops its realm half), so the guild's realm is the row's; the first line of a name wins. level, spec and gear_gap are null unless the row's member gave gear consent (the home withholds spec and gear for a roster-consent member); seen_at and snapshot_at stay.
 public struct GuildRosterAddon: Codable, Sendable, Equatable {
     /// The level the member's addon announced; null without gear consent
     public let level: Int?
@@ -3870,8 +3303,6 @@ public struct GuildRosterAddon: Codable, Sendable, Equatable {
     public let spec: String?
     /// The gear gap the member's addon announced (contract 2's hello); may be negative; null without gear consent
     public let gearGap: Int?
-    /// The build name the member's addon announced; null when it announced none or without gear consent
-    public let build: String?
     /// The sender's local time, YYYY-MM-DD HH:MM, as stored
     public let seenAt: String
     /// When the site received the snapshot (addon_snapshot.received_at), RFC 3339 UTC
@@ -3881,14 +3312,12 @@ public struct GuildRosterAddon: Codable, Sendable, Equatable {
         level: Int? = nil,
         spec: String? = nil,
         gearGap: Int? = nil,
-        build: String? = nil,
         seenAt: String,
         snapshotAt: Date
     ) {
         self.level = level
         self.spec = spec
         self.gearGap = gearGap
-        self.build = build
         self.seenAt = seenAt
         self.snapshotAt = snapshotAt
     }
@@ -4245,7 +3674,7 @@ public struct HomeAlreadyBest: Codable, Sendable, Equatable {
     }
 }
 
-/// The signed-in home's own blocks; each is null when it has nothing true to say (the web home reads them). sections is the apps' Home, its blocks in order for this viewer and moment (design/specs/2026-11-08-app-flows.md section 4): raid live (a guild raid started under 4 h ago) head, raid_live, activity (the raids group); raid day (a guild raid later today in the guild's raid time zone) head, next_raid card, upgrades, activity; the day after a raid head, raid_summary, upgrades, activity; any other day in a guild head, upgrades, next_raid line, activity; under 60 head, upgrades, activity; no guild at 60 head, upgrades, activity, guild_cta. HOME_SECTIONS switches the rules (raid_moments, leveling, find_a_guild), turns blocks off, reorders them and adds a notice. The web keeps its own composition.
+/// The signed-in home's own blocks; each is null when it has nothing true to say (the web home reads them). sections is the apps' Home, its blocks in order for this viewer and moment (design/specs/2026-11-08-app-flows.md section 4): raid live (a guild raid started under 4 h ago) head, raid_live, activity (the raids group); raid day (a guild raid later today in the guild's raid time zone) head, next_raid card, upgrades, activity; the day after a raid head, raid_summary, upgrades, activity; any other day in a guild head, upgrades, next_raid line, activity; no guild head, upgrades, activity, guild_cta. Every level reads the same moments. HOME_SECTIONS switches the rules (raid_moments, find_a_guild), turns blocks off, reorders them and adds a notice. The web keeps its own composition.
 public struct HomeBlocks: Codable, Sendable, Equatable {
     public let sections: [HomeSection]
     public let importSim: HomeImportSim?
@@ -4578,22 +4007,6 @@ public struct HomeSpecWeek: Codable, Sendable, Equatable {
         self.lastWeekGrade = lastWeekGrade
         self.place = place
         self.of = of
-    }
-}
-
-public struct HomeTalents: Codable, Sendable, Equatable {
-    public let state: String
-    public let pointsDiffer: Int?
-    public let bandPoints: Int?
-
-    public init(
-        state: String,
-        pointsDiffer: Int? = nil,
-        bandPoints: Int? = nil
-    ) {
-        self.state = state
-        self.pointsDiffer = pointsDiffer
-        self.bandPoints = bandPoints
     }
 }
 
@@ -9244,58 +8657,21 @@ public struct ScorePoint: Codable, Sendable, Equatable {
     }
 }
 
-public struct SearchGuide: Codable, Sendable, Equatable {
-    public let className: String
-    /// The spec's slug inside its class, the guide's path segment.
-    public let spec: String
-    public let specName: String
-    public let role: String
-    public let icon: String
-
-    public init(
-        className: String,
-        spec: String,
-        specName: String,
-        role: String,
-        icon: String
-    ) {
-        self.className = className
-        self.spec = spec
-        self.specName = specName
-        self.role = role
-        self.icon = icon
-    }
-
-    enum CodingKeys: String, CodingKey {
-        case className = "class"
-        case spec
-        case specName
-        case role
-        case icon
-    }
-}
-
 /// /data/{build}/search.json (W3-C8), the apps' offline search.
 public struct SearchIndex: Codable, Sendable, Equatable {
     public let build: String
     /// How many item-uses files; an item's shard is id % this.
     public let itemUsesShards: Int
     public let items: [SearchItem]
-    public let talents: [SearchTalent]
-    public let guides: [SearchGuide]
 
     public init(
         build: String,
         itemUsesShards: Int,
-        items: [SearchItem] = [],
-        talents: [SearchTalent] = [],
-        guides: [SearchGuide] = []
+        items: [SearchItem] = []
     ) {
         self.build = build
         self.itemUsesShards = itemUsesShards
         self.items = items
-        self.talents = talents
-        self.guides = guides
     }
 
     public init(from decoder: any Decoder) throws {
@@ -9303,8 +8679,6 @@ public struct SearchIndex: Codable, Sendable, Equatable {
         build = try c.decode(String.self, forKey: .build)
         itemUsesShards = try c.decode(Int.self, forKey: .itemUsesShards)
         items = try c.decodeIfPresent([SearchItem].self, forKey: .items) ?? []
-        talents = try c.decodeIfPresent([SearchTalent].self, forKey: .talents) ?? []
-        guides = try c.decodeIfPresent([SearchGuide].self, forKey: .guides) ?? []
     }
 }
 
@@ -9349,46 +8723,6 @@ public struct SearchItem: Codable, Sendable, Equatable {
         itemLevel = try c.decode(Int.self, forKey: .itemLevel)
         requiredLevel = try c.decode(Int.self, forKey: .requiredLevel)
         classes = try c.decodeIfPresent([String].self, forKey: .classes) ?? []
-    }
-}
-
-public struct SearchTalent: Codable, Sendable, Equatable {
-    public let id: Int
-    public let name: String
-    public let icon: String
-    public let className: String
-    /// The talent tree's own name.
-    public let tree: String
-    /// The spec the tree is played as; the tree's name when none is written.
-    public let specName: String
-    public let maxRank: Int
-
-    public init(
-        id: Int,
-        name: String,
-        icon: String,
-        className: String,
-        tree: String,
-        specName: String,
-        maxRank: Int
-    ) {
-        self.id = id
-        self.name = name
-        self.icon = icon
-        self.className = className
-        self.tree = tree
-        self.specName = specName
-        self.maxRank = maxRank
-    }
-
-    enum CodingKeys: String, CodingKey {
-        case id
-        case name
-        case icon
-        case className = "class"
-        case tree
-        case specName
-        case maxRank
     }
 }
 
