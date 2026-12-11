@@ -139,20 +139,14 @@ struct OfflineWords: Sendable {
     }
 }
 
-/// The two Updates switches (spec F15.4), both on by default, kept on this phone.
+/// The Updates switch (spec F15.4), on by default, kept on this phone.
 struct OfflineSettings: Sendable {
-    static let keepKey = "offlineData.keepClassesReady"
     static let wifiKey = "offlineData.wifiOnly"
     static let checkedKey = "offlineData.checkedAt"
 
     nonisolated(unsafe) let defaults: UserDefaults
 
     init(defaults: UserDefaults = .standard) { self.defaults = defaults }
-
-    var keepClassesReady: Bool {
-        get { defaults.object(forKey: Self.keepKey) as? Bool ?? true }
-        nonmutating set { defaults.set(newValue, forKey: Self.keepKey) }
-    }
 
     var wifiOnly: Bool {
         get { defaults.object(forKey: Self.wifiKey) as? Bool ?? true }

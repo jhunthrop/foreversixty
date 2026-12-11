@@ -10,7 +10,6 @@ struct OfflineDataView: View {
     let checkedAt: Date?
     let words: OfflineWords
     let now: Date
-    @Binding var keepClassesReady: Bool
     @Binding var wifiOnly: Bool
     let updateNow: () -> Void
     let remove: () -> Void
@@ -70,8 +69,6 @@ struct OfflineDataView: View {
 
     private var switches: some View {
         VStack(spacing: 0) {
-            OfflineToggle(title: Copy.offlineDataKeep, note: Copy.offlineDataKeepNote, isOn: $keepClassesReady)
-            Divider().overlay(FSColor.lineSoft)
             OfflineToggle(title: Copy.offlineDataWifi, note: Copy.offlineDataWifiNote, isOn: $wifiOnly)
         }
         .quietCard()
@@ -180,7 +177,7 @@ struct OfflineDataScreen: View {
         OfflineDataView(
             report: model.report, update: model.update, online: model.isOnline, checkedAt: model.checkedAt,
             words: OfflineWords(calendar: .current), now: now(),
-            keepClassesReady: $model.keepClassesReady, wifiOnly: $model.wifiOnly,
+            wifiOnly: $model.wifiOnly,
             updateNow: { Task { await model.updateNow() } },
             remove: { Task { await model.removeAll() } }
         )

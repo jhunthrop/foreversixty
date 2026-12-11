@@ -19,10 +19,22 @@ struct BisListTests {
     @Test("level 60 only: the Phase 1 raid list, then pre-raid; no leveling band is offered")
     func rangesAreSixtyOnly() {
         #expect(BisRange.all == [BisRange(band: 60, preset: "raid"), BisRange(band: 60, preset: "bare")])
-        #expect(BisRange.all.map { BisLabels.range($0) } == ["60 · Phase 1 raid", "60"])
+        #expect(BisRange.all.map { BisLabels.range($0) } == ["60 · Phase 1 raid", "Pre-raid 60"])
         #expect(BisRange.raid.isOffered && BisRange.preRaid.isOffered)
         #expect(!BisRange(band: 50, preset: "bare").isOffered)
         #expect(!BisRange(band: 20, preset: "bare").isOffered)
+    }
+
+    @Test("a saved leveling list is dropped when read; a saved 60 list is kept")
+    func savedLevelingChoiceDropped() throws {
+        let defaults = try #require(UserDefaults(suiteName: "bis-\(UUID().uuidString)"))
+        let preferences = UserDefaultsBisPreferences(defaults: defaults)
+        let leveling = BisSelection(classSlug: "hunter", spec: "hunter-beast-mastery", range: BisRange(band: 40, preset: "bare"), faction: "horde")
+        preferences.lastSelection = leveling
+        #expect(preferences.lastSelection == nil)
+        let preRaid = leveling.withRange(.preRaid)
+        preferences.lastSelection = preRaid
+        #expect(preferences.lastSelection == preRaid)
     }
 
     @Test("a band is the file's own entry for range, faction and preset, else the bare list")

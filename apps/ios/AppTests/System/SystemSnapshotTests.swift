@@ -111,7 +111,7 @@ struct SystemSnapshotTests {
         PushedScreen(back: Copy.youTitle) {
             OfflineDataView(
                 report: report, update: update, online: online, checkedAt: now, words: OfflineWords(calendar: chicago), now: now,
-                keepClassesReady: .constant(true), wifiOnly: .constant(true), updateNow: {}, remove: {}
+                wifiOnly: .constant(true), updateNow: {}, remove: {}
             )
             .pushedBandBar(Copy.offlineDataTitle)
         }

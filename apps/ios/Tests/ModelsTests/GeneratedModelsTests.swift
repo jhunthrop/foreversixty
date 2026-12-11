@@ -57,13 +57,10 @@ struct GeneratedModelsTests {
         _ = try data(GuildLoot.self, "guild.loot")
     }
 
-    @Test func reportsAndBuilds() throws {
+    @Test func reports() throws {
         _ = try data(ReportList.self, "reports.list")
         _ = try data(ReportList.self, "reports.list.empty")
         _ = try data(Report.self, "reports.get")
-        _ = try data(BuildList.self, "builds.list")
-        _ = try data(Build.self, "builds.get")
-        _ = try data(BuildSaved.self, "builds.save")
     }
 
     @Test func app() throws {

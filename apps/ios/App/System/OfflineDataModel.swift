@@ -31,7 +31,6 @@ final class OfflineDataModel {
     private(set) var report = OfflineReport(rows: [])
     private(set) var update: OfflineUpdateState = .idle
     private(set) var checkedAt: Date?
-    var keepClassesReady: Bool { didSet { settings.keepClassesReady = keepClassesReady } }
     var wifiOnly: Bool { didSet { settings.wifiOnly = wifiOnly } }
 
     private let store: StaticDataStore
@@ -51,7 +50,6 @@ final class OfflineDataModel {
         self.settings = settings
         self.connectivity = connectivity
         self.now = now
-        keepClassesReady = settings.keepClassesReady
         wifiOnly = settings.wifiOnly
         checkedAt = settings.checkedAt
     }

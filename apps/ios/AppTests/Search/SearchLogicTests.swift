@@ -56,11 +56,12 @@ struct SearchLogicTests {
         #expect(SearchLogic.results(corpus: corpus, query: "  ", scope: .all, viewer: .anonymous, characters: []) == .empty)
     }
 
-    @Test("guides and talents in search.json are not searched: the scopes are All, Items and Characters")
-    func noGuidesOrTalents() {
-        let guides = [SearchGuide(className: "shaman", spec: "elemental", specName: "Elemental", role: "dps", icon: "x")]
-        let talents = [SearchTalent(id: 1, name: "Convection", icon: "x", className: "shaman", tree: "Elemental", specName: "Elemental", maxRank: 5)]
-        let corpus = SearchCorpus(SearchIndex(build: "b", itemUsesShards: 64, items: [], talents: talents, guides: guides))
+    @Test("an older search.json with guides and talents still decodes and finds neither; the scopes are All, Items and Characters")
+    func noGuidesOrTalents() throws {
+        let json = #"{"build":"b","item_uses_shards":64,"items":[],"#
+            + #""talents":[{"id":1,"name":"Convection","icon":"x","class_name":"shaman","tree":"Elemental","spec_name":"Elemental","max_rank":5}],"#
+            + #""guides":[{"class_name":"shaman","spec":"elemental","spec_name":"Elemental","role":"dps","icon":"x"}]}"#
+        let corpus = SearchCorpus(try WireFormat.decoder().decode(SearchIndex.self, from: Data(json.utf8)))
         for query in ["elemental", "convection"] {
             #expect(SearchLogic.results(corpus: corpus, query: query, scope: .all, viewer: .anonymous, characters: []).isEmpty)
         }

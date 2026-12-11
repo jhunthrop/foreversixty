@@ -73,11 +73,10 @@ struct OfflineDataTests {
         #expect(OfflineReport.build(files: [], iconBytes: 0, iconsUpdated: nil).isEmpty)
     }
 
-    @Test("the switches default on and persist")
+    @Test("the Wi-Fi switch defaults on and persists")
     func settings() throws {
         let defaults = try #require(UserDefaults(suiteName: "offline-\(UUID().uuidString)"))
         let settings = OfflineSettings(defaults: defaults)
-        #expect(settings.keepClassesReady)
         #expect(settings.wifiOnly)
         settings.wifiOnly = false
         #expect(!OfflineSettings(defaults: defaults).wifiOnly)

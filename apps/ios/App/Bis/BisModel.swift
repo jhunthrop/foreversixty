@@ -268,7 +268,7 @@ enum BisLabels {
             if let opening, opening.isUpcoming(at: now) { return Copy.bisRangeP1Opens(date: opening.label) }
             return Copy.bisRangeP1
         }
-        return band(range)
+        return Copy.bisRangePreRaid(n: range.band)
     }
 
     /// The band's own words, whatever the preset: `60`.

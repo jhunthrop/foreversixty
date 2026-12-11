@@ -4,9 +4,8 @@ import Models
 import Networking
 
 /// F12's test data, from the repo's active build 70707: every class's items
-/// file folded into a search index as the site's generator does, the talents files, the spec
-/// catalogue's guides (both still in search.json, neither searched since raid first), and the
-/// contract fixtures for the item-uses shard and the characters.
+/// file folded into a search index as the site's generator does, and the contract fixtures
+/// for the item-uses shard and the characters.
 enum SearchTestData {
     static let build = "1.60.1.70707"
     static let classes = ["druid", "hunter", "mage", "paladin", "priest", "rogue", "shaman", "warlock", "warrior"]
@@ -34,10 +33,6 @@ enum SearchTestData {
         try WireFormat.decoder().decode(ItemsFile.self, from: Data(contentsOf: buildDir.appending(path: "items/\(classSlug).json")))
     }
 
-    static func talentsFile(_ classSlug: String) throws -> TalentsFile {
-        try WireFormat.decoder().decode(TalentsFile.self, from: Data(contentsOf: buildDir.appending(path: "talents/\(classSlug).json")))
-    }
-
     static func index() throws -> SearchIndex {
         var items: [Int: (item: Item, classes: [String])] = [:]
         var order: [Int] = []
@@ -53,21 +48,7 @@ enum SearchTestData {
                 itemLevel: $0.item.itemLevel, requiredLevel: $0.item.requiredLevel, classes: $0.classes
             ) }
         }
-        let talents = try classes.flatMap { classSlug in
-            try talentsFile(classSlug).trees.flatMap { tree in
-                tree.talents.map { SearchTalent(
-                    id: $0.id, name: $0.name, icon: $0.icon, className: classSlug, tree: tree.name,
-                    specName: tree.name, maxRank: $0.maxRank
-                ) }
-            }
-        }
-        let guides = try BisTestData.catalog().specs.map { spec in
-            SearchGuide(
-                className: spec.classSlug, spec: String(spec.spec.dropFirst(spec.classSlug.count + 1)),
-                specName: spec.name, role: spec.role, icon: spec.icon
-            )
-        }
-        return SearchIndex(build: build, itemUsesShards: 64, items: searchItems, talents: talents, guides: guides)
+        return SearchIndex(build: build, itemUsesShards: 64, items: searchItems)
     }
 
     nonisolated(unsafe) private static var cachedCorpus: SearchCorpus?
