@@ -1,8 +1,8 @@
 {
   "spec": "warrior-arms",
   "build": "1.60.1.71346",
-  "engine_version": "a656e5428",
-  "generated_at": "2026-12-10T20:38:10Z",
+  "engine_version": "78d1f00bf",
+  "generated_at": "2026-12-11T00:02:32Z",
   "bands": [
     {
       "spec": "warrior-arms",
@@ -1146,8 +1146,8 @@
         "main_hand: Smite's Mighty Hammer",
         "ranged: Cracked Blacksmith Hammer"
       ],
-      "weights_run_seconds": 5.291932459,
-      "verify_run_seconds": 15.430563103,
+      "weights_run_seconds": 4.52192116,
+      "verify_run_seconds": 12.601353976999999,
       "coverage": {
         "back": {
           "eligible": 104,
@@ -2400,8 +2400,8 @@
         "main_hand: Forsaken Greataxe",
         "ranged: Cracked Blacksmith Hammer"
       ],
-      "weights_run_seconds": 5.291932459,
-      "verify_run_seconds": 18.090453387,
+      "weights_run_seconds": 4.52192116,
+      "verify_run_seconds": 14.690244109999998,
       "coverage": {
         "back": {
           "eligible": 105,
@@ -3721,8 +3721,8 @@
         "main_hand: Manual Crowd Pummeler",
         "ranged: Double-barreled Shotgun"
       ],
-      "weights_run_seconds": 6.228968244,
-      "verify_run_seconds": 27.407965621000002,
+      "weights_run_seconds": 5.322645653,
+      "verify_run_seconds": 23.203814477,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -5046,8 +5046,8 @@
         "main_hand: Manual Crowd Pummeler",
         "ranged: Double-barreled Shotgun"
       ],
-      "weights_run_seconds": 6.228968244,
-      "verify_run_seconds": 26.268199156,
+      "weights_run_seconds": 5.322645653,
+      "verify_run_seconds": 22.110091961000002,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -6425,8 +6425,8 @@
         "main_hand: Fiery War Axe",
         "ranged: Monolithic Bow"
       ],
-      "weights_run_seconds": 6.247174888,
-      "verify_run_seconds": 19.348283234,
+      "weights_run_seconds": 5.288410994,
+      "verify_run_seconds": 15.839635072,
       "coverage": {
         "back": {
           "eligible": 257,
@@ -7791,8 +7791,8 @@
         "main_hand: Fiery War Axe",
         "ranged: Monolithic Bow"
       ],
-      "weights_run_seconds": 6.247174888,
-      "verify_run_seconds": 18.758950611,
+      "weights_run_seconds": 5.288410994,
+      "verify_run_seconds": 15.296024029,
       "coverage": {
         "back": {
           "eligible": 259,
@@ -9396,8 +9396,8 @@
         "main_hand: Thorium Greatmace",
         "ranged: Precisely Calibrated Boomstick"
       ],
-      "weights_run_seconds": 6.548089636,
-      "verify_run_seconds": 33.463311298,
+      "weights_run_seconds": 5.594661489,
+      "verify_run_seconds": 27.309608836000002,
       "coverage": {
         "back": {
           "eligible": 331,
@@ -11036,8 +11036,8 @@
         "main_hand: Thorium Greatmace",
         "ranged: Precisely Calibrated Boomstick"
       ],
-      "weights_run_seconds": 6.548089636,
-      "verify_run_seconds": 32.095345428,
+      "weights_run_seconds": 5.594661489,
+      "verify_run_seconds": 25.683453238,
       "coverage": {
         "back": {
           "eligible": 336,
@@ -12669,7 +12669,7 @@
           "changed_slots": 0
         }
       },
-      "no_source_count": 2872,
+      "no_source_count": 2876,
       "no_source_sample": [
         "913 Huge Ogre Sword",
         "1189 Overseer's Ring",
@@ -12704,8 +12704,8 @@
         "main_hand: The Unstoppable Force",
         "ranged: Blackcrow"
       ],
-      "weights_run_seconds": 6.047419059,
-      "verify_run_seconds": 118.572381977,
+      "weights_run_seconds": 5.111886564,
+      "verify_run_seconds": 96.88523490499999,
       "coverage": {
         "back": {
           "eligible": 477,
@@ -12743,7 +12743,7 @@
           "rare_spawn_skipped": 10
         },
         "legs": {
-          "eligible": 733,
+          "eligible": 734,
           "sourced": 529,
           "rare_spawn_skipped": 11
         },
@@ -12768,7 +12768,7 @@
           "rare_spawn_skipped": 6
         },
         "shoulder": {
-          "eligible": 560,
+          "eligible": 561,
           "sourced": 404,
           "rare_spawn_skipped": 5
         },
@@ -12788,7 +12788,7 @@
           "rare_spawn_skipped": 16
         },
         "wrist": {
-          "eligible": 586,
+          "eligible": 588,
           "sourced": 409,
           "rare_spawn_skipped": 9
         }
@@ -14317,7 +14317,7 @@
           "waist"
         ]
       },
-      "no_source_count": 2862,
+      "no_source_count": 2866,
       "no_source_sample": [
         "913 Huge Ogre Sword",
         "1189 Overseer's Ring",
@@ -14351,8 +14351,8 @@
         "trinket2: Hand of Justice",
         "main_hand: Blackblade of Shahram"
       ],
-      "weights_run_seconds": 6.047419059,
-      "verify_run_seconds": 116.02466334399999,
+      "weights_run_seconds": 5.111886564,
+      "verify_run_seconds": 94.29465845,
       "coverage": {
         "back": {
           "eligible": 483,
@@ -14390,7 +14390,7 @@
           "rare_spawn_skipped": 10
         },
         "legs": {
-          "eligible": 727,
+          "eligible": 728,
           "sourced": 519,
           "rare_spawn_skipped": 11
         },
@@ -14415,7 +14415,7 @@
           "rare_spawn_skipped": 6
         },
         "shoulder": {
-          "eligible": 559,
+          "eligible": 560,
           "sourced": 405,
           "rare_spawn_skipped": 5
         },
@@ -14435,7 +14435,7 @@
           "rare_spawn_skipped": 16
         },
         "wrist": {
-          "eligible": 590,
+          "eligible": 592,
           "sourced": 422,
           "rare_spawn_skipped": 9
         }
@@ -15954,7 +15954,7 @@
           "wrist"
         ]
       },
-      "no_source_count": 2872,
+      "no_source_count": 2876,
       "no_source_sample": [
         "913 Huge Ogre Sword",
         "1189 Overseer's Ring",
@@ -15989,8 +15989,8 @@
         "main_hand: Blackblade of Shahram",
         "ranged: Blackcrow"
       ],
-      "weights_run_seconds": 5.168590557,
-      "verify_run_seconds": 114.57437729099999,
+      "weights_run_seconds": 4.479741932,
+      "verify_run_seconds": 95.288489982,
       "coverage": {
         "back": {
           "eligible": 477,
@@ -16028,7 +16028,7 @@
           "rare_spawn_skipped": 10
         },
         "legs": {
-          "eligible": 733,
+          "eligible": 734,
           "sourced": 529,
           "rare_spawn_skipped": 11
         },
@@ -16053,7 +16053,7 @@
           "rare_spawn_skipped": 6
         },
         "shoulder": {
-          "eligible": 560,
+          "eligible": 561,
           "sourced": 404,
           "rare_spawn_skipped": 5
         },
@@ -16073,7 +16073,7 @@
           "rare_spawn_skipped": 16
         },
         "wrist": {
-          "eligible": 586,
+          "eligible": 588,
           "sourced": 409,
           "rare_spawn_skipped": 9
         }
@@ -17577,7 +17577,7 @@
           "wrist"
         ]
       },
-      "no_source_count": 2862,
+      "no_source_count": 2866,
       "no_source_sample": [
         "913 Huge Ogre Sword",
         "1189 Overseer's Ring",
@@ -17612,8 +17612,8 @@
         "trinket2: Blackhand's Breadth",
         "main_hand: Blackblade of Shahram"
       ],
-      "weights_run_seconds": 5.168590557,
-      "verify_run_seconds": 107.57698301299999,
+      "weights_run_seconds": 4.479741932,
+      "verify_run_seconds": 90.092589984,
       "coverage": {
         "back": {
           "eligible": 483,
@@ -17651,7 +17651,7 @@
           "rare_spawn_skipped": 10
         },
         "legs": {
-          "eligible": 727,
+          "eligible": 728,
           "sourced": 519,
           "rare_spawn_skipped": 11
         },
@@ -17676,7 +17676,7 @@
           "rare_spawn_skipped": 6
         },
         "shoulder": {
-          "eligible": 559,
+          "eligible": 560,
           "sourced": 405,
           "rare_spawn_skipped": 5
         },
@@ -17696,7 +17696,7 @@
           "rare_spawn_skipped": 16
         },
         "wrist": {
-          "eligible": 590,
+          "eligible": 592,
           "sourced": 422,
           "rare_spawn_skipped": 9
         }

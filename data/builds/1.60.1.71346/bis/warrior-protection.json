@@ -1,8 +1,8 @@
 {
   "spec": "warrior-protection",
   "build": "1.60.1.71346",
-  "engine_version": "a656e5428",
-  "generated_at": "2026-12-10T20:56:04Z",
+  "engine_version": "78d1f00bf",
+  "generated_at": "2026-12-11T00:17:52Z",
   "bands": [
     {
       "spec": "warrior-protection",
@@ -1418,8 +1418,8 @@
         "off_hand: Redbeard Crest",
         "ranged: Calibrated Blunderbuss"
       ],
-      "weights_run_seconds": 5.935203402,
-      "verify_run_seconds": 12.673904779999999,
+      "weights_run_seconds": 5.400342647,
+      "verify_run_seconds": 10.382731133,
       "coverage": {
         "back": {
           "eligible": 104,
@@ -2919,8 +2919,8 @@
         "off_hand: Redbeard Crest",
         "ranged: Satchel of Copper Bombs"
       ],
-      "weights_run_seconds": 5.935203402,
-      "verify_run_seconds": 12.090215740000001,
+      "weights_run_seconds": 5.400342647,
+      "verify_run_seconds": 9.958451763,
       "coverage": {
         "back": {
           "eligible": 105,
@@ -4545,8 +4545,8 @@
         "off_hand: Bonepile Gaze",
         "ranged: Chesterfall Musket"
       ],
-      "weights_run_seconds": 5.432409481,
-      "verify_run_seconds": 10.148086395,
+      "weights_run_seconds": 5.046154701,
+      "verify_run_seconds": 8.29470027,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -6143,8 +6143,8 @@
         "off_hand: Bonepile Gaze",
         "ranged: Chesterfall Musket"
       ],
-      "weights_run_seconds": 5.432409481,
-      "verify_run_seconds": 10.076223985,
+      "weights_run_seconds": 5.046154701,
+      "verify_run_seconds": 8.568960379,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -7893,8 +7893,8 @@
         "main_hand: Slavecrusher Scepter",
         "off_hand: Aegis of the Scarlet Commander"
       ],
-      "weights_run_seconds": 5.421606114,
-      "verify_run_seconds": 14.395851462,
+      "weights_run_seconds": 5.01061483,
+      "verify_run_seconds": 11.508455646,
       "coverage": {
         "back": {
           "eligible": 257,
@@ -9644,8 +9644,8 @@
         "main_hand: Slavecrusher Scepter",
         "off_hand: Aegis of the Scarlet Commander"
       ],
-      "weights_run_seconds": 5.421606114,
-      "verify_run_seconds": 13.783917301,
+      "weights_run_seconds": 5.01061483,
+      "verify_run_seconds": 11.318325089,
       "coverage": {
         "back": {
           "eligible": 259,
@@ -11496,8 +11496,8 @@
         "off_hand: Wall of the Dead",
         "ranged: Gryphonwing Long Bow"
       ],
-      "weights_run_seconds": 5.400490293,
-      "verify_run_seconds": 14.083515649999999,
+      "weights_run_seconds": 5.012179675,
+      "verify_run_seconds": 12.110192627,
       "coverage": {
         "back": {
           "eligible": 331,
@@ -13351,8 +13351,8 @@
         "off_hand: Wall of the Dead",
         "ranged: Gryphonwing Long Bow"
       ],
-      "weights_run_seconds": 5.400490293,
-      "verify_run_seconds": 15.585947609000002,
+      "weights_run_seconds": 5.012179675,
+      "verify_run_seconds": 13.176936612,
       "coverage": {
         "back": {
           "eligible": 336,
@@ -15126,7 +15126,7 @@
           "trinket2"
         ]
       },
-      "no_source_count": 2872,
+      "no_source_count": 2876,
       "no_source_sample": [
         "913 Huge Ogre Sword",
         "1189 Overseer's Ring",
@@ -15163,8 +15163,8 @@
         "off_hand: The Immovable Object",
         "ranged: Outrunner's Bow"
       ],
-      "weights_run_seconds": 11.374426199,
-      "verify_run_seconds": 98.418807941,
+      "weights_run_seconds": 10.414433878,
+      "verify_run_seconds": 84.51368801,
       "coverage": {
         "back": {
           "eligible": 477,
@@ -15202,7 +15202,7 @@
           "rare_spawn_skipped": 10
         },
         "legs": {
-          "eligible": 733,
+          "eligible": 734,
           "sourced": 529,
           "rare_spawn_skipped": 11
         },
@@ -15227,7 +15227,7 @@
           "rare_spawn_skipped": 6
         },
         "shoulder": {
-          "eligible": 560,
+          "eligible": 561,
           "sourced": 404,
           "rare_spawn_skipped": 5
         },
@@ -15247,7 +15247,7 @@
           "rare_spawn_skipped": 16
         },
         "wrist": {
-          "eligible": 586,
+          "eligible": 588,
           "sourced": 409,
           "rare_spawn_skipped": 9
         }
@@ -17023,7 +17023,7 @@
           "changed_slots": 0
         }
       },
-      "no_source_count": 2862,
+      "no_source_count": 2866,
       "no_source_sample": [
         "913 Huge Ogre Sword",
         "1189 Overseer's Ring",
@@ -17060,8 +17060,8 @@
         "off_hand: The Immovable Object",
         "ranged: Outrider's Bow"
       ],
-      "weights_run_seconds": 11.374426199,
-      "verify_run_seconds": 100.15396257799999,
+      "weights_run_seconds": 10.414433878,
+      "verify_run_seconds": 85.035693329,
       "coverage": {
         "back": {
           "eligible": 483,
@@ -17099,7 +17099,7 @@
           "rare_spawn_skipped": 10
         },
         "legs": {
-          "eligible": 727,
+          "eligible": 728,
           "sourced": 519,
           "rare_spawn_skipped": 11
         },
@@ -17124,7 +17124,7 @@
           "rare_spawn_skipped": 6
         },
         "shoulder": {
-          "eligible": 559,
+          "eligible": 560,
           "sourced": 405,
           "rare_spawn_skipped": 5
         },
@@ -17144,7 +17144,7 @@
           "rare_spawn_skipped": 16
         },
         "wrist": {
-          "eligible": 590,
+          "eligible": 592,
           "sourced": 422,
           "rare_spawn_skipped": 9
         }
@@ -18924,7 +18924,7 @@
           "changed_slots": 0
         }
       },
-      "no_source_count": 2872,
+      "no_source_count": 2876,
       "no_source_sample": [
         "913 Huge Ogre Sword",
         "1189 Overseer's Ring",
@@ -18961,8 +18961,8 @@
         "off_hand: The Immovable Object",
         "ranged: Outrunner's Bow"
       ],
-      "weights_run_seconds": 12.288641421,
-      "verify_run_seconds": 107.35982905499999,
+      "weights_run_seconds": 11.097901229,
+      "verify_run_seconds": 90.25179835600001,
       "coverage": {
         "back": {
           "eligible": 477,
@@ -19000,7 +19000,7 @@
           "rare_spawn_skipped": 10
         },
         "legs": {
-          "eligible": 733,
+          "eligible": 734,
           "sourced": 529,
           "rare_spawn_skipped": 11
         },
@@ -19025,7 +19025,7 @@
           "rare_spawn_skipped": 6
         },
         "shoulder": {
-          "eligible": 560,
+          "eligible": 561,
           "sourced": 404,
           "rare_spawn_skipped": 5
         },
@@ -19045,7 +19045,7 @@
           "rare_spawn_skipped": 16
         },
         "wrist": {
-          "eligible": 586,
+          "eligible": 588,
           "sourced": 409,
           "rare_spawn_skipped": 9
         }
@@ -20737,7 +20737,7 @@
           "changed_slots": 0
         }
       },
-      "no_source_count": 2862,
+      "no_source_count": 2866,
       "no_source_sample": [
         "913 Huge Ogre Sword",
         "1189 Overseer's Ring",
@@ -20774,8 +20774,8 @@
         "off_hand: The Immovable Object",
         "ranged: Outrider's Bow"
       ],
-      "weights_run_seconds": 12.288641421,
-      "verify_run_seconds": 106.945531873,
+      "weights_run_seconds": 11.097901229,
+      "verify_run_seconds": 89.60312404599999,
       "coverage": {
         "back": {
           "eligible": 483,
@@ -20813,7 +20813,7 @@
           "rare_spawn_skipped": 10
         },
         "legs": {
-          "eligible": 727,
+          "eligible": 728,
           "sourced": 519,
           "rare_spawn_skipped": 11
         },
@@ -20838,7 +20838,7 @@
           "rare_spawn_skipped": 6
         },
         "shoulder": {
-          "eligible": 559,
+          "eligible": 560,
           "sourced": 405,
           "rare_spawn_skipped": 5
         },
@@ -20858,7 +20858,7 @@
           "rare_spawn_skipped": 16
         },
         "wrist": {
-          "eligible": 590,
+          "eligible": 592,
           "sourced": 422,
           "rare_spawn_skipped": 9
         }
