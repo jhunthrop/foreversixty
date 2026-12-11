@@ -276,6 +276,18 @@ components:
           properties:
             key: { type: string, description: "region/ruleset/slug, e.g. us/pvp/bow-jackzon" }
             name: { type: string }
+        source:
+          title: ReportSource
+          type: [object, "null"]
+          description: >-
+            Where an imported report came from; null on an uploaded report. kind is wcl for a
+            report imported from Warcraft Logs, code its report code there and url its page on
+            forever.warcraftlogs.com. An imported report has no owner.
+          required: [kind, code, url]
+          properties:
+            kind: { type: string, enum: [wcl] }
+            code: { type: string }
+            url: { type: string }
         data_base_url:
           type: string
           description: >-
@@ -592,6 +604,7 @@ components:
         fight_index: { type: integer }
         state: { type: string, enum: [ok, at_risk, removed] }
         execution_score: { $ref: '#/components/schemas/ExecutionScore' }
+        source: { type: string, enum: [wcl], description: "wcl when the kill comes from a report imported from Warcraft Logs; absent on an uploaded report" }
     GearSlotName:
       type: string
       enum: [head, neck, shoulder, back, chest, wrist, hands, waist, legs, feet,

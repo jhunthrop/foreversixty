@@ -1,0 +1,159 @@
+{
+ "end": 1796931408853,
+ "enemies": [
+  {
+   "fights": [
+    {
+     "id": 3
+    }
+   ],
+   "guid": 10184,
+   "icon": "custom-icon-spell_fire_flamebolt.jpg",
+   "id": 40,
+   "name": "Onyxia",
+   "type": "Boss"
+  }
+ ],
+ "enemyPets": [],
+ "fights": [
+  {
+   "boss": 251084,
+   "bossPercentage": 1,
+   "difficulty": 3,
+   "end_time": 1859100,
+   "fightPercentage": 1,
+   "id": 3,
+   "inProgress": false,
+   "kill": true,
+   "lastPhaseAsAbsoluteIndex": 0,
+   "lastPhaseForPercentageDisplay": 0,
+   "maps": [],
+   "name": "Onyxia",
+   "partial": 3,
+   "size": 40,
+   "start_time": 1235559,
+   "zoneDifficulty": 3,
+   "zoneID": 249,
+   "zoneName": "Onyxia's Lair"
+  }
+ ],
+ "friendlies": [
+  {
+   "fights": [
+    {
+     "id": 3
+    }
+   ],
+   "guid": 1002,
+   "icon": "Hunter",
+   "id": 38,
+   "name": "Anon One",
+   "region": "EU",
+   "server": "PvP",
+   "type": "Hunter"
+  },
+  {
+   "fights": [
+    {
+     "id": 3
+    }
+   ],
+   "guid": 1003,
+   "icon": "Priest-Shadow",
+   "id": 11,
+   "name": "Anon Two",
+   "region": "EU",
+   "server": "PvP",
+   "type": "Priest"
+  },
+  {
+   "fights": [
+    {
+     "id": 3
+    }
+   ],
+   "guid": 1005,
+   "icon": "Warrior",
+   "id": 17,
+   "name": "Anon Three",
+   "region": "EU",
+   "server": "PvP",
+   "type": "Warrior"
+  },
+  {
+   "fights": [
+    {
+     "id": 3
+    }
+   ],
+   "guid": 1006,
+   "icon": "Mage",
+   "id": 21,
+   "name": "Anon Four",
+   "region": "EU",
+   "server": "PvP",
+   "type": "Mage"
+  },
+  {
+   "fights": [
+    {
+     "id": 3,
+     "instances": 58
+    }
+   ],
+   "guid": 1004,
+   "icon": "abilities/ability_hunter_animalhandler.jpg",
+   "id": 129,
+   "name": "Anon Pet",
+   "petOwner": 38,
+   "type": "Pet"
+  },
+  {
+   "fights": [
+    {
+     "id": 3,
+     "instances": 1
+    }
+   ],
+   "guid": 1001,
+   "icon": "abilities/ability_hunter_beastcall.jpg",
+   "id": 126,
+   "name": "Anon Pet",
+   "petOwner": 38,
+   "type": "Pet"
+  }
+ ],
+ "friendlyPets": [
+  {
+   "fights": [
+    {
+     "id": 3,
+     "instances": 58
+    }
+   ],
+   "guid": 1004,
+   "icon": "abilities/ability_hunter_animalhandler.jpg",
+   "id": 129,
+   "name": "Anon Pet",
+   "petOwner": 38,
+   "type": "Pet"
+  },
+  {
+   "fights": [
+    {
+     "id": 3,
+     "instances": 1
+    }
+   ],
+   "guid": 1001,
+   "icon": "abilities/ability_hunter_beastcall.jpg",
+   "id": 126,
+   "name": "Anon Pet",
+   "petOwner": 38,
+   "type": "Pet"
+  }
+ ],
+ "start": 1796929549753,
+ "title": "fixture",
+ "zone": 3001
+}

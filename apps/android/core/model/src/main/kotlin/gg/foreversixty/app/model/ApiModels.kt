@@ -2953,6 +2953,8 @@ data class RankingRow(
     @SerialName("fight_index") val fightIndex: Int,
     @SerialName("state") val state: String,
     @SerialName("execution_score") val executionScore: Double? = null,
+    /** wcl when the kill comes from a report imported from Warcraft Logs; absent on an uploaded report */
+    @SerialName("source") val source: String? = null,
 )
 
 @Serializable
@@ -3082,6 +3084,8 @@ data class Report(
     @SerialName("heartbeat_at") val heartbeatAt: String? = null,
     /** The character whose client wrote the log; null when the report names none. name is the characters table's when the key resolves, else the key's last segment title-cased. */
     @SerialName("logging_character") val loggingCharacter: ReportLoggingCharacter? = null,
+    /** Where an imported report came from; null on an uploaded report. kind is wcl for a report imported from Warcraft Logs, code its report code there and url its page on forever.warcraftlogs.com. An imported report has no owner. */
+    @SerialName("source") val source: ReportSource? = null,
     /** Where the island reads report.json and the per-fight files. Public and unlisted reports are served off the bucket by the site Worker; everything else points at /v1/reports/{id}/files, which redirects each object to a signed URL valid ten minutes. */
     @SerialName("data_base_url") val dataBaseUrl: String,
     /** Only with ?fold=trash. Each zone's trash pulls as one entry, zone by zone in the order the night reached them, the web's fights.ts fightRows rule. Trash with no zone is never grouped and keeps its own rows. Empty when report.json cannot be read. */
@@ -3176,6 +3180,14 @@ data class ReportRow(
     @SerialName("heartbeat_at") val heartbeatAt: String? = null,
     /** The log's first fight */
     @SerialName("started_at") val startedAt: String? = null,
+)
+
+/** Where an imported report came from; null on an uploaded report. kind is wcl for a report imported from Warcraft Logs, code its report code there and url its page on forever.warcraftlogs.com. An imported report has no owner. */
+@Serializable
+data class ReportSource(
+    @SerialName("kind") val kind: String,
+    @SerialName("code") val code: String,
+    @SerialName("url") val url: String,
 )
 
 @Serializable

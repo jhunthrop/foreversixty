@@ -23,6 +23,7 @@
     lineTail = '',
     sample,
     credit,
+    imported = null,
     live,
     figure,
     simHref = null,
@@ -36,6 +37,8 @@
     lineTail?: string;
     sample: boolean;
     credit: Credit;
+    /** The mark and source link of a report imported from Warcraft Logs; null on an upload. */
+    imported?: { label: string; href: string } | null;
     /** The fight on screen is still being logged: 'live', or 'quiet' once the companion went quiet. */
     live: 'live' | 'quiet' | null;
     figure: ReportFigure | null;
@@ -65,6 +68,13 @@
   {#if sample}
     <!-- The why sits on the Sample report tag's title, so the band stays one line; read aloud here. -->
     <span class="sr-only" data-testid="report-sample-note">{reportCopy.sampleNote}</span>
+  {:else if imported !== null}
+    <!-- An imported night: the real names, no owner, and the source report one click away. -->
+    <span data-testid="report-imported"
+      >{#if imported.href !== ''}<a class={LINK} href={imported.href} target="_blank" rel="noopener noreferrer"
+          >{imported.label}</a
+        >{:else}{imported.label}{/if}</span
+    >
   {:else if credit.credited}
     <span class="max-md:hidden" data-testid="report-credit"
       >Logged by {#if credit.href}<a class={LINK} href={credit.href}>{credit.name}</a

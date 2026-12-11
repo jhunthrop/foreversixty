@@ -351,7 +351,7 @@ func (s *Service) view(ctx context.Context, rep Report) (View, error) {
 	v := View{
 		ID: rep.ID, Title: rep.Title, Visibility: rep.Visibility, Zone: rep.DisplayZone(),
 		Status: rep.Status, EngineVersion: rep.EngineVersion, Fights: fights, Players: players,
-		CreatedAt: rep.CreatedAt, DataBaseURL: s.dataBaseURL(rep),
+		CreatedAt: rep.CreatedAt, DataBaseURL: s.dataBaseURL(rep), Source: SourceOf(rep.Source, rep.SourceCode),
 	}
 	last, err := s.Store.LastUpload(ctx, rep.ID)
 	if err != nil {

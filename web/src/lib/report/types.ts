@@ -33,6 +33,8 @@ export interface Ability {
 }
 
 /** summary.Pair — one source's or target's share of a row. */
+import type { ReportSource } from './imported';
+
 export interface Pair {
   guid: string;
   name: string;
@@ -505,6 +507,8 @@ export interface ReportMeta {
   zone: string;
   /** The character the upload was logged by: `{ key, name }` as GET /v1/reports/{id} answers, null when none was set (an older "region/ruleset/slug" string still reads); absent when none was set. */
   logging_character?: string | { key?: string; name?: string } | null;
+  /** Where an imported report came from; null or absent on an uploaded one. */
+  source?: ReportSource | null;
   status: ReportStatus;
   engine_version: string;
   fights: FightEntry[];

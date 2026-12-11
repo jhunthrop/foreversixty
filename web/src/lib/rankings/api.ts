@@ -20,6 +20,7 @@ import type { CharacterPath } from '../characters';
 import { normaliseReportRatings } from '../rating/normalise';
 import type { CharacterRating, ReportRatings } from '../rating/types';
 import type { CharacterGear } from '../gear/types';
+import type { ReportSourceKind } from '../report/imported';
 import type { ForeverScore, ScorePoint } from '../score/score';
 
 export const RANKINGS_FAILED = 'Rankings did not load.';
@@ -62,6 +63,8 @@ export interface RankingRow {
   /** actual / simulated, clamped to [0, 2]. Null when the spec is not validated or the
    *  fight predates scoring. */
   execution_score: number | null;
+  /** "wcl" when the kill comes from a report imported from Warcraft Logs; absent on an upload. */
+  source?: ReportSourceKind;
 }
 
 export interface RankingsPage {

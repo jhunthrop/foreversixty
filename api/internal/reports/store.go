@@ -27,13 +27,14 @@ var ErrOverlap = errors.New("reports: the offset overlaps a different stored ran
 type Store struct{ Pool *pgxpool.Pool }
 
 const reportColumns = `id, owner_id, guild_id, title, visibility, zone, status, engine_version,
-	upload_id, logging_character, health, flagged, created_at, completed_at, coalesce(log_zone, '')`
+	upload_id, logging_character, health, flagged, created_at, completed_at, coalesce(log_zone, ''),
+	coalesce(source, ''), coalesce(source_code, '')`
 
 func scanReport(row pgx.Row) (Report, error) {
 	var r Report
 	err := row.Scan(&r.ID, &r.OwnerID, &r.GuildID, &r.Title, &r.Visibility, &r.Zone, &r.Status,
 		&r.EngineVersion, &r.UploadID, &r.LoggingCharacter, &r.Health, &r.Flagged, &r.CreatedAt, &r.CompletedAt,
-		&r.LogZone)
+		&r.LogZone, &r.Source, &r.SourceCode)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return Report{}, ErrNotFound
 	}
@@ -46,13 +47,34 @@ func scanReport(row pgx.Row) (Report, error) {
 // Create inserts a report.
 func (s *Store) Create(ctx context.Context, r Report) (Report, error) {
 	created, err := scanReport(s.Pool.QueryRow(ctx,
-		`insert into reports (id, owner_id, guild_id, title, visibility, zone, status, upload_id, logging_character)
-		 values ($1, $2, $3, $4, $5, $6, $7, $8, $9) returning `+reportColumns,
-		r.ID, r.OwnerID, r.GuildID, r.Title, r.Visibility, r.Zone, r.Status, r.UploadID, r.LoggingCharacter))
+		`insert into reports (id, owner_id, guild_id, title, visibility, zone, status, upload_id, logging_character,
+		   source, source_code)
+		 values ($1, $2, $3, $4, $5, $6, $7, $8, $9, nullif($10, ''), nullif($11, '')) returning `+reportColumns,
+		r.ID, r.OwnerID, r.GuildID, r.Title, r.Visibility, r.Zone, r.Status, r.UploadID, r.LoggingCharacter,
+		r.Source, r.SourceCode))
 	if err != nil {
 		return Report{}, fmt.Errorf("reports: create %s: %w", r.ID, err)
 	}
 	return created, nil
+}
+
+// ImportedCodes is every source code already imported from source, so an import never
+// takes the same report twice.
+func (s *Store) ImportedCodes(ctx context.Context, source string) (map[string]bool, error) {
+	rows, err := s.Pool.Query(ctx, `select source_code from reports where source = $1`, source)
+	if err != nil {
+		return nil, fmt.Errorf("reports: imported codes from %s: %w", source, err)
+	}
+	defer rows.Close()
+	out := map[string]bool{}
+	for rows.Next() {
+		var code string
+		if err := rows.Scan(&code); err != nil {
+			return nil, fmt.Errorf("reports: imported codes from %s: %w", source, err)
+		}
+		out[code] = true
+	}
+	return out, rows.Err()
 }
 
 // Get reads one report.
@@ -175,7 +197,7 @@ func (s *Store) Recent(ctx context.Context, before *recentCursor, limit int) ([]
 		           and f.encounter_id is not null),
 		        (select count(distinct f.encounter_id) from fights f where f.report_id = r.id and f.kill
 		           and f.encounter_id is not null),
-		        coalesce(g.name, '')
+		        coalesce(g.name, ''), coalesce(r.source, ''), coalesce(r.source_code, '')
 		 from reports r
 		 left join guilds g on g.id = `+reportguild.Of("r")+`
 		 where r.visibility = $1 and `+presence.EvidenceReport("r")+` and r.status = $2
@@ -190,10 +212,12 @@ func (s *Store) Recent(ctx context.Context, before *recentCursor, limit int) ([]
 	out := []RecentSummary{}
 	for rows.Next() {
 		var row RecentSummary
+		var source, code string
 		if err := rows.Scan(&row.ID, &row.Title, &row.CreatedAt, &row.FightCount,
-			&row.KillCount, &row.BossCount, &row.GuildName); err != nil {
+			&row.KillCount, &row.BossCount, &row.GuildName, &source, &code); err != nil {
 			return nil, fmt.Errorf("reports: recent: %w", err)
 		}
+		row.Source = SourceOf(source, code)
 		out = append(out, row)
 	}
 	return out, rows.Err()

@@ -9,6 +9,7 @@
   import { reportCopy } from '../lib/report/copy';
   import { RECENT_REPORTS_LOADING_MIN_H } from '../lib/reports/layout';
   import { fetchRecentReports, isPublicListable, type RecentReport } from '../lib/reports/recent';
+  import { importedLabel } from '../lib/report/imported';
   import { publicReportRow } from '../lib/logs/report-summary';
   import { SAMPLE_FALLBACK_ROW, SAMPLE_REPORT_ID, loadSampleRow } from '../lib/logs/sample-row';
   import ReportRow from './ReportRow.svelte';
@@ -85,6 +86,7 @@
         title={row.title}
         createdAt={report.created_at}
         summary={row.summary}
+        tag={importedLabel(report.source?.kind)}
         open
       />
     {/each}

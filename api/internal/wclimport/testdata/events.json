@@ -1,0 +1,3665 @@
+{
+ "events": [
+  {
+   "agility": 148,
+   "armor": 2676,
+   "auras": [
+    {
+     "ability": 1326159,
+     "icon": "spell_warlock_demonsoul.jpg",
+     "name": null,
+     "source": 11,
+     "stacks": 1
+    },
+    {
+     "ability": 1249520,
+     "icon": "inv_misc_food_01.jpg",
+     "name": null,
+     "source": 11,
+     "stacks": 1
+    },
+    {
+     "ability": 1243969,
+     "icon": "xp_icon.jpg",
+     "name": null,
+     "source": 11,
+     "stacks": 1
+    }
+   ],
+   "avoidance": 0,
+   "block": 0,
+   "critMelee": 21,
+   "critRanged": 21,
+   "critSpell": 21,
+   "customPowerSet": [],
+   "dodge": 0,
+   "expansion": "forever",
+   "faction": 0,
+   "fight": 3,
+   "gear": [
+    {
+     "icon": "inv_helmet_62.jpg",
+     "id": 22267,
+     "itemLevel": 63,
+     "quality": 3
+    },
+    {
+     "icon": "inv_jewelry_necklace_10.jpg",
+     "id": 22403,
+     "itemLevel": 61,
+     "quality": 3
+    },
+    {
+     "icon": "inv_shoulder_02.jpg",
+     "id": 226955,
+     "itemLevel": 65,
+     "quality": 3
+    },
+    {
+     "icon": "inv_shirt_01.jpg",
+     "id": 53,
+     "itemLevel": 1,
+     "quality": 2
+    },
+    {
+     "icon": "inv_chest_cloth_11.jpg",
+     "id": 226960,
+     "itemLevel": 60,
+     "permanentEnchant": 1891,
+     "quality": 4
+    },
+    {
+     "icon": "inv_belt_10.jpg",
+     "id": 226954,
+     "itemLevel": 65,
+     "quality": 3
+    },
+    {
+     "icon": "inv_pants_09.jpg",
+     "id": 22342,
+     "itemLevel": 63,
+     "quality": 3
+    },
+    {
+     "icon": "inv_boots_05.jpg",
+     "id": 226959,
+     "itemLevel": 60,
+     "permanentEnchant": 8737,
+     "quality": 4
+    },
+    {
+     "icon": "inv_bracer_13.jpg",
+     "id": 254067,
+     "itemLevel": 50,
+     "permanentEnchant": 7665,
+     "quality": 3
+    },
+    {
+     "icon": "inv_gauntlets_14.jpg",
+     "id": 226958,
+     "itemLevel": 55,
+     "permanentEnchant": 8492,
+     "quality": 4
+    },
+    {
+     "icon": "inv_jewelry_ring_05.jpg",
+     "id": 12545,
+     "itemLevel": 60,
+     "quality": 3
+    },
+    {
+     "icon": "inv_jewelry_ring_16.jpg",
+     "id": 22433,
+     "itemLevel": 63,
+     "quality": 3
+    },
+    {
+     "icon": "inv_jewelry_talisman_09.jpg",
+     "id": 22268,
+     "itemLevel": 63,
+     "quality": 3
+    },
+    {
+     "icon": "inv_misc_blizzcon09_graphicscard.jpg",
+     "id": 272438,
+     "itemLevel": 65,
+     "quality": 3
+    },
+    {
+     "icon": "inv_misc_cape_05.jpg",
+     "id": 272411,
+     "itemLevel": 65,
+     "quality": 3
+    },
+    {
+     "icon": "inv_mace_07.jpg",
+     "id": 13349,
+     "itemLevel": 63,
+     "permanentEnchant": 8217,
+     "quality": 3,
+     "temporaryEnchant": 2627
+    },
+    {
+     "icon": "inv_misc_orb_04.jpg",
+     "id": 18316,
+     "itemLevel": 58,
+     "quality": 3
+    },
+    {
+     "icon": "inv_misc_bone_taurenskull_01.jpg",
+     "id": 13938,
+     "itemLevel": 62,
+     "quality": 3
+    },
+    {
+     "icon": "inv_axe_02.jpg",
+     "id": 0,
+     "itemLevel": 0,
+     "quality": 1
+    }
+   ],
+   "hasteMelee": 0,
+   "hasteRanged": 0,
+   "hasteSpell": 0,
+   "intellect": 345,
+   "leech": 0,
+   "mastery": 0,
+   "parry": 0,
+   "pvpTalents": [
+    {
+     "icon": "inv_axe_02.jpg",
+     "id": 0
+    },
+    {
+     "icon": "inv_axe_02.jpg",
+     "id": 0
+    },
+    {
+     "icon": "inv_axe_02.jpg",
+     "id": 0
+    },
+    {
+     "icon": "inv_axe_02.jpg",
+     "id": 0
+    }
+   ],
+   "secondaryCustomPowerSet": [],
+   "sourceID": 11,
+   "specID": 1487,
+   "speed": 0,
+   "spirit": 288,
+   "stamina": 270,
+   "strength": 59,
+   "talentTree": [
+    {
+     "id": 130578,
+     "nodeID": 105849,
+     "rank": 5
+    },
+    {
+     "id": 130549,
+     "nodeID": 105820,
+     "rank": 1
+    },
+    {
+     "id": 130546,
+     "nodeID": 105817,
+     "rank": 1
+    },
+    {
+     "id": 130547,
+     "nodeID": 105818,
+     "rank": 5
+    },
+    {
+     "id": 130548,
+     "nodeID": 105819,
+     "rank": 2
+    },
+    {
+     "id": 130550,
+     "nodeID": 105821,
+     "rank": 3
+    },
+    {
+     "id": 130552,
+     "nodeID": 105823,
+     "rank": 5
+    },
+    {
+     "id": 130553,
+     "nodeID": 105824,
+     "rank": 1
+    },
+    {
+     "id": 130554,
+     "nodeID": 105825,
+     "rank": 2
+    },
+    {
+     "id": 130555,
+     "nodeID": 105826,
+     "rank": 1
+    },
+    {
+     "id": 130558,
+     "nodeID": 105829,
+     "rank": 2
+    },
+    {
+     "id": 130559,
+     "nodeID": 105830,
+     "rank": 2
+    },
+    {
+     "id": 130562,
+     "nodeID": 105833,
+     "rank": 5
+    },
+    {
+     "id": 137843,
+     "nodeID": 110851,
+     "rank": 5
+    },
+    {
+     "id": 130577,
+     "nodeID": 105848,
+     "rank": 3
+    },
+    {
+     "id": 130566,
+     "nodeID": 105837,
+     "rank": 2
+    },
+    {
+     "id": 130572,
+     "nodeID": 105843,
+     "rank": 3
+    },
+    {
+     "id": 130596,
+     "nodeID": 105867,
+     "rank": 3
+    }
+   ],
+   "talents": [],
+   "tertiaryCustomPowerSet": [],
+   "timestamp": 1235559,
+   "type": "combatantinfo",
+   "versatilityDamageDone": 0,
+   "versatilityDamageReduction": 0,
+   "versatilityHealingDone": 0
+  },
+  {
+   "agility": 275,
+   "armor": 3512,
+   "auras": [
+    {
+     "ability": 2458,
+     "icon": "ability_racial_avatar.jpg",
+     "name": "Berserker Stance",
+     "source": 17,
+     "stacks": 1
+    },
+    {
+     "ability": 11405,
+     "icon": "inv_potion_61.jpg",
+     "name": "Greater Strength",
+     "source": 17,
+     "stacks": 1
+    },
+    {
+     "ability": 17538,
+     "icon": "inv_potion_32.jpg",
+     "name": "Elixir of the Mongoose",
+     "source": 17,
+     "stacks": 1
+    }
+   ],
+   "avoidance": 0,
+   "block": 0,
+   "critMelee": 119,
+   "critRanged": 119,
+   "critSpell": 119,
+   "customPowerSet": [],
+   "dodge": 0,
+   "expansion": "forever",
+   "faction": 0,
+   "fight": 3,
+   "gear": [
+    {
+     "icon": "inv_helmet_36.jpg",
+     "id": 12640,
+     "itemLevel": 61,
+     "permanentEnchant": 2543,
+     "quality": 4
+    },
+    {
+     "icon": "inv_jewelry_talisman_07.jpg",
+     "id": 15411,
+     "itemLevel": 63,
+     "permanentEnchant": 856,
+     "quality": 3
+    },
+    {
+     "bonusIDs": [
+      13899
+     ],
+     "icon": "inv_shoulder_11.jpg",
+     "id": 272637,
+     "itemLevel": 60,
+     "quality": 3
+    },
+    {
+     "icon": "inv_shirt_05.jpg",
+     "id": 270334,
+     "itemLevel": 1,
+     "quality": 1
+    },
+    {
+     "icon": "inv_chest_fur.jpg",
+     "id": 252484,
+     "itemLevel": 61,
+     "permanentEnchant": 928,
+     "quality": 4
+    },
+    {
+     "icon": "inv_belt_13.jpg",
+     "id": 13959,
+     "itemLevel": 60,
+     "quality": 3
+    },
+    {
+     "icon": "inv_pants_wolf.jpg",
+     "id": 15062,
+     "itemLevel": 60,
+     "permanentEnchant": 2543,
+     "quality": 3,
+     "setID": 143
+    },
+    {
+     "bonusIDs": [
+      13899
+     ],
+     "icon": "inv_boots_plate_09.jpg",
+     "id": 272477,
+     "itemLevel": 60,
+     "permanentEnchant": 8737,
+     "quality": 3,
+     "setID": 281
+    },
+    {
+     "icon": "inv_bracer_08.jpg",
+     "id": 280061,
+     "itemLevel": 60,
+     "permanentEnchant": 1885,
+     "quality": 3
+    },
+    {
+     "icon": "inv_gauntlets_26.jpg",
+     "id": 15063,
+     "itemLevel": 58,
+     "permanentEnchant": 8207,
+     "quality": 3,
+     "setID": 143
+    },
+    {
+     "icon": "inv_jewelry_ring_35.jpg",
+     "id": 19325,
+     "itemLevel": 60,
+     "quality": 4
+    },
+    {
+     "icon": "inv_jewelry_ring_01.jpg",
+     "id": 272408,
+     "itemLevel": 65,
+     "quality": 3
+    },
+    {
+     "icon": "inv_misc_armorkit_09.jpg",
+     "id": 13965,
+     "itemLevel": 63,
+     "quality": 3
+    },
+    {
+     "icon": "inv_misc_rune_07.jpg",
+     "id": 19120,
+     "itemLevel": 51,
+     "quality": 2
+    },
+    {
+     "icon": "inv_misc_cape_10.jpg",
+     "id": 272414,
+     "itemLevel": 65,
+     "permanentEnchant": 7667,
+     "quality": 3
+    },
+    {
+     "icon": "inv_axe_22.jpg",
+     "id": 19103,
+     "itemLevel": 65,
+     "permanentEnchant": 1900,
+     "quality": 3,
+     "temporaryEnchant": 1643
+    },
+    {
+     "icon": "inv_sword_35.jpg",
+     "id": 280012,
+     "itemLevel": 63,
+     "permanentEnchant": 1900,
+     "quality": 3,
+     "temporaryEnchant": 1643
+    },
+    {
+     "icon": "inv_weapon_crossbow_07.jpg",
+     "id": 19107,
+     "itemLevel": 63,
+     "quality": 3
+    },
+    {
+     "icon": "inv_shirt_guildtabard_01.jpg",
+     "id": 5976,
+     "itemLevel": 1,
+     "quality": 2
+    }
+   ],
+   "hasteMelee": 0,
+   "hasteRanged": 0,
+   "hasteSpell": 0,
+   "intellect": 84,
+   "leech": 0,
+   "mastery": 0,
+   "parry": 0,
+   "pvpTalents": [
+    {
+     "icon": "inv_axe_02.jpg",
+     "id": 0
+    },
+    {
+     "icon": "inv_axe_02.jpg",
+     "id": 0
+    },
+    {
+     "icon": "inv_axe_02.jpg",
+     "id": 0
+    },
+    {
+     "icon": "inv_axe_02.jpg",
+     "id": 0
+    }
+   ],
+   "secondaryCustomPowerSet": [],
+   "sourceID": 17,
+   "specID": 1491,
+   "speed": 0,
+   "spirit": 117,
+   "stamina": 342,
+   "strength": 352,
+   "talentTree": [
+    {
+     "id": 130684,
+     "nodeID": 105954,
+     "rank": 3
+    },
+    {
+     "id": 130657,
+     "nodeID": 105927,
+     "rank": 1
+    },
+    {
+     "id": 130658,
+     "nodeID": 105928,
+     "rank": 3
+    },
+    {
+     "id": 130660,
+     "nodeID": 105930,
+     "rank": 1
+    },
+    {
+     "id": 130661,
+     "nodeID": 105931,
+     "rank": 4
+    },
+    {
+     "id": 130662,
+     "nodeID": 105932,
+     "rank": 2
+    },
+    {
+     "id": 130663,
+     "nodeID": 105933,
+     "rank": 5
+    },
+    {
+     "id": 130667,
+     "nodeID": 105937,
+     "rank": 5
+    },
+    {
+     "id": 130669,
+     "nodeID": 105939,
+     "rank": 5
+    },
+    {
+     "id": 130677,
+     "nodeID": 105947,
+     "rank": 2
+    },
+    {
+     "id": 130680,
+     "nodeID": 105950,
+     "rank": 3
+    },
+    {
+     "id": 130681,
+     "nodeID": 105951,
+     "rank": 1
+    },
+    {
+     "id": 130682,
+     "nodeID": 105952,
+     "rank": 2
+    },
+    {
+     "id": 130683,
+     "nodeID": 105953,
+     "rank": 3
+    },
+    {
+     "id": 130686,
+     "nodeID": 105956,
+     "rank": 3
+    },
+    {
+     "id": 130688,
+     "nodeID": 105958,
+     "rank": 3
+    },
+    {
+     "id": 130707,
+     "nodeID": 105977,
+     "rank": 2
+    },
+    {
+     "id": 130708,
+     "nodeID": 105978,
+     "rank": 2
+    },
+    {
+     "id": 141298,
+     "nodeID": 113636,
+     "rank": 1
+    }
+   ],
+   "talents": [],
+   "tertiaryCustomPowerSet": [],
+   "timestamp": 1235559,
+   "type": "combatantinfo",
+   "versatilityDamageDone": 0,
+   "versatilityDamageReduction": 0,
+   "versatilityHealingDone": 0
+  },
+  {
+   "agility": 170,
+   "armor": 1370,
+   "auras": [
+    {
+     "ability": 400624,
+     "icon": "spell_fire_firebolt.jpg",
+     "name": null,
+     "source": 21,
+     "stacks": 1
+    },
+    {
+     "ability": 400588,
+     "icon": "ability_mage_missilebarrage.jpg",
+     "name": null,
+     "source": 21,
+     "stacks": 1
+    },
+    {
+     "ability": 22790,
+     "icon": "inv_drink_05.jpg",
+     "name": "Kreeg's Stout Beatdown",
+     "source": 21,
+     "stacks": 1
+    }
+   ],
+   "avoidance": 0,
+   "block": 0,
+   "critMelee": 28,
+   "critRanged": 28,
+   "critSpell": 28,
+   "customPowerSet": [],
+   "dodge": 0,
+   "expansion": "forever",
+   "faction": 0,
+   "fight": 3,
+   "gear": [
+    {
+     "icon": "inv_crown_02.jpg",
+     "id": 226935,
+     "itemLevel": 60,
+     "permanentEnchant": 2544,
+     "quality": 4
+    },
+    {
+     "icon": "inv_jewelry_necklace_10.jpg",
+     "id": 22403,
+     "itemLevel": 61,
+     "permanentEnchant": 8218,
+     "quality": 3
+    },
+    {
+     "icon": "inv_shoulder_23.jpg",
+     "id": 226936,
+     "itemLevel": 65,
+     "quality": 3
+    },
+    {
+     "icon": "inv_shirt_01.jpg",
+     "id": 6096,
+     "itemLevel": 1,
+     "quality": 2
+    },
+    {
+     "icon": "inv_chest_cloth_25.jpg",
+     "id": 226932,
+     "itemLevel": 60,
+     "permanentEnchant": 8492,
+     "quality": 4
+    },
+    {
+     "icon": "inv_belt_29.jpg",
+     "id": 11662,
+     "itemLevel": 54,
+     "quality": 3
+    },
+    {
+     "icon": "inv_pants_06.jpg",
+     "id": 226933,
+     "itemLevel": 66,
+     "permanentEnchant": 2544,
+     "quality": 3
+    },
+    {
+     "icon": "inv_boots_02.jpg",
+     "id": 226931,
+     "itemLevel": 60,
+     "permanentEnchant": 8737,
+     "quality": 4
+    },
+    {
+     "icon": "inv_jewelry_ring_23.jpg",
+     "id": 226929,
+     "itemLevel": 65,
+     "permanentEnchant": 7665,
+     "quality": 3
+    },
+    {
+     "icon": "inv_gauntlets_17.jpg",
+     "id": 226930,
+     "itemLevel": 55,
+     "permanentEnchant": 8492,
+     "quality": 4
+    },
+    {
+     "icon": "inv_jewelry_ring_24.jpg",
+     "id": 272406,
+     "itemLevel": 65,
+     "quality": 3
+    },
+    {
+     "icon": "inv_jewelry_ring_05.jpg",
+     "id": 12545,
+     "itemLevel": 60,
+     "quality": 3
+    },
+    {
+     "icon": "inv_jewelry_talisman_08.jpg",
+     "id": 13968,
+     "itemLevel": 63,
+     "quality": 3
+    },
+    {
+     "icon": "inv_jewelry_talisman_09.jpg",
+     "id": 22268,
+     "itemLevel": 63,
+     "quality": 3
+    },
+    {
+     "icon": "inv_misc_cape_05.jpg",
+     "id": 272411,
+     "itemLevel": 65,
+     "quality": 3
+    },
+    {
+     "icon": "inv_weapon_shortblade_25.jpg",
+     "id": 13964,
+     "itemLevel": 62,
+     "permanentEnchant": 8217,
+     "quality": 3,
+     "temporaryEnchant": 2627
+    },
+    {
+     "icon": "inv_misc_book_06.jpg",
+     "id": 22253,
+     "itemLevel": 63,
+     "quality": 3
+    },
+    {
+     "icon": "inv_wand_07.jpg",
+     "id": 22408,
+     "itemLevel": 63,
+     "quality": 3
+    },
+    {
+     "icon": "inv_axe_02.jpg",
+     "id": 0,
+     "itemLevel": 0,
+     "quality": 1
+    }
+   ],
+   "hasteMelee": 0,
+   "hasteRanged": 0,
+   "hasteSpell": 0,
+   "intellect": 419,
+   "leech": 0,
+   "mastery": 0,
+   "parry": 0,
+   "pvpTalents": [
+    {
+     "icon": "inv_axe_02.jpg",
+     "id": 0
+    },
+    {
+     "icon": "inv_axe_02.jpg",
+     "id": 0
+    },
+    {
+     "icon": "inv_axe_02.jpg",
+     "id": 0
+    },
+    {
+     "icon": "inv_axe_02.jpg",
+     "id": 0
+    }
+   ],
+   "secondaryCustomPowerSet": [],
+   "sourceID": 21,
+   "specID": 1482,
+   "speed": 0,
+   "spirit": 268,
+   "stamina": 267,
+   "strength": 51,
+   "talentTree": [
+    {
+     "id": 130542,
+     "nodeID": 105813,
+     "rank": 5
+    },
+    {
+     "id": 130507,
+     "nodeID": 105778,
+     "rank": 3
+    },
+    {
+     "id": 130515,
+     "nodeID": 105786,
+     "rank": 1
+    },
+    {
+     "id": 130519,
+     "nodeID": 105790,
+     "rank": 1
+    },
+    {
+     "id": 130523,
+     "nodeID": 105794,
+     "rank": 5
+    },
+    {
+     "id": 130524,
+     "nodeID": 105795,
+     "rank": 2
+    },
+    {
+     "id": 130525,
+     "nodeID": 105796,
+     "rank": 5
+    },
+    {
+     "id": 130526,
+     "nodeID": 105797,
+     "rank": 2
+    },
+    {
+     "id": 130527,
+     "nodeID": 105798,
+     "rank": 1
+    },
+    {
+     "id": 130528,
+     "nodeID": 105799,
+     "rank": 3
+    },
+    {
+     "id": 130529,
+     "nodeID": 105800,
+     "rank": 5
+    },
+    {
+     "id": 130530,
+     "nodeID": 105801,
+     "rank": 1
+    },
+    {
+     "id": 130532,
+     "nodeID": 105803,
+     "rank": 3
+    },
+    {
+     "id": 130535,
+     "nodeID": 105806,
+     "rank": 1
+    },
+    {
+     "id": 130536,
+     "nodeID": 105807,
+     "rank": 3
+    },
+    {
+     "id": 130538,
+     "nodeID": 105809,
+     "rank": 2
+    },
+    {
+     "id": 130539,
+     "nodeID": 105810,
+     "rank": 5
+    },
+    {
+     "id": 130541,
+     "nodeID": 105812,
+     "rank": 2
+    },
+    {
+     "id": 141289,
+     "nodeID": 113627,
+     "rank": 1
+    }
+   ],
+   "talents": [],
+   "tertiaryCustomPowerSet": [],
+   "timestamp": 1235559,
+   "type": "combatantinfo",
+   "versatilityDamageDone": 0,
+   "versatilityDamageReduction": 0,
+   "versatilityHealingDone": 0
+  },
+  {
+   "ability": {
+    "abilityIcon": "spell_shadow_shadowwordpain.jpg",
+    "guid": 10894,
+    "name": "Shadow Word: Pain",
+    "type": 32
+   },
+   "absorb": 0,
+   "armor": 2676,
+   "attackPower": 548,
+   "avoidance": 0,
+   "classResources": [
+    {
+     "amount": 6271,
+     "cost": 470,
+     "max": 6271,
+     "type": 0
+    }
+   ],
+   "facing": -171,
+   "fight": 3,
+   "hitPoints": 5167,
+   "itemLevel": 61,
+   "mapID": 0,
+   "maxHitPoints": 5167,
+   "resourceActor": 1,
+   "sourceID": 11,
+   "sourceIsFriendly": true,
+   "spellPower": 587,
+   "targetID": 40,
+   "targetIsFriendly": false,
+   "timestamp": 1238893,
+   "type": "cast",
+   "versatility": 0,
+   "x": 21285,
+   "y": -8445
+  },
+  {
+   "ability": {
+    "abilityIcon": "spell_shadow_shadowwordpain.jpg",
+    "guid": 10894,
+    "name": "Shadow Word: Pain",
+    "type": 32
+   },
+   "fight": 3,
+   "sourceID": 11,
+   "sourceIsFriendly": true,
+   "targetID": 40,
+   "targetIsFriendly": false,
+   "timestamp": 1238893,
+   "type": "applydebuff"
+  },
+  {
+   "ability": {
+    "abilityIcon": "spell_shadow_blackplague.jpg",
+    "guid": 15258,
+    "name": "Shadow Weaving",
+    "type": 32
+   },
+   "fight": 3,
+   "sourceID": 11,
+   "sourceIsFriendly": true,
+   "targetID": 40,
+   "targetIsFriendly": false,
+   "timestamp": 1238925,
+   "type": "applydebuff"
+  },
+  {
+   "ability": {
+    "abilityIcon": "spell_nature_manaregentotem.jpg",
+    "guid": 10494,
+    "name": "Mana Spring",
+    "type": 8
+   },
+   "absorb": 0,
+   "armor": 2676,
+   "attackPower": 548,
+   "avoidance": 0,
+   "classResources": [
+    {
+     "amount": 6063,
+     "max": 6271,
+     "type": 0
+    }
+   ],
+   "facing": -174,
+   "fight": 3,
+   "hitPoints": 5167,
+   "itemLevel": 61,
+   "mapID": 0,
+   "maxHitPoints": 5167,
+   "maxResourceAmount": 6271,
+   "otherResourceChange": 0,
+   "resourceActor": 2,
+   "resourceChange": 12,
+   "resourceChangeType": 0,
+   "source": {
+    "guid": 7416,
+    "icon": "abilities/spell_nature_manaregentotem.jpg",
+    "id": 65,
+    "name": "Mana Spring Totem IV",
+    "type": "Pet"
+   },
+   "sourceInstance": 1,
+   "sourceIsFriendly": true,
+   "spellPower": 587,
+   "targetID": 11,
+   "targetIsFriendly": true,
+   "timestamp": 1240162,
+   "type": "resourcechange",
+   "versatility": 0,
+   "waste": 0,
+   "x": 21140,
+   "y": -7506
+  },
+  {
+   "ability": {
+    "abilityIcon": "ability_racial_bloodrage.jpg",
+    "guid": 2687,
+    "name": "Bloodrage",
+    "type": 1
+   },
+   "absorb": 0,
+   "armor": 3342,
+   "attackPower": 2075,
+   "avoidance": 0,
+   "classResources": [
+    {
+     "amount": 114,
+     "max": 1000,
+     "type": 1
+    }
+   ],
+   "facing": -186,
+   "fight": 3,
+   "hitPoints": 6739,
+   "itemLevel": 60,
+   "mapID": 0,
+   "maxHitPoints": 6739,
+   "maxResourceAmount": 1000,
+   "otherResourceChange": 0,
+   "resourceActor": 1,
+   "resourceChange": 10,
+   "resourceChangeType": 1,
+   "sourceID": 17,
+   "sourceIsFriendly": true,
+   "spellPower": 0,
+   "targetID": 17,
+   "targetIsFriendly": true,
+   "timestamp": 1240229,
+   "type": "resourcechange",
+   "versatility": 0,
+   "waste": 0,
+   "x": 19999,
+   "y": -6101
+  },
+  {
+   "ability": {
+    "abilityIcon": "ability_racial_bloodrage.jpg",
+    "guid": 29131,
+    "name": "Bloodrage",
+    "type": 1
+   },
+   "fight": 3,
+   "sourceID": 17,
+   "sourceIsFriendly": true,
+   "targetID": 17,
+   "targetIsFriendly": true,
+   "timestamp": 1240229,
+   "type": "applybuff"
+  },
+  {
+   "ability": {
+    "abilityIcon": "ability_racial_bloodrage.jpg",
+    "guid": 2687,
+    "name": "Bloodrage",
+    "type": 1
+   },
+   "absorb": 0,
+   "armor": 3342,
+   "attackPower": 2075,
+   "avoidance": 0,
+   "classResources": [
+    {
+     "amount": 6739,
+     "cost": 338,
+     "max": 6739,
+     "type": -2
+    }
+   ],
+   "facing": -186,
+   "fight": 3,
+   "hitPoints": 6739,
+   "itemLevel": 60,
+   "mapID": 0,
+   "maxHitPoints": 6739,
+   "resourceActor": 1,
+   "sourceID": 17,
+   "sourceIsFriendly": true,
+   "spellPower": 0,
+   "target": {
+    "guid": 0,
+    "icon": "NPC",
+    "id": -1,
+    "name": "Environment",
+    "type": "NPC"
+   },
+   "targetIsFriendly": false,
+   "timestamp": 1240229,
+   "type": "cast",
+   "versatility": 0,
+   "x": 19999,
+   "y": -6101
+  },
+  {
+   "ability": {
+    "abilityIcon": "spell_shadow_devouringplague.jpg",
+    "guid": 19280,
+    "name": "Devouring Plague",
+    "type": 32
+   },
+   "absorb": 0,
+   "armor": 2676,
+   "attackPower": 548,
+   "avoidance": 0,
+   "classResources": [
+    {
+     "amount": 6082,
+     "cost": 985,
+     "max": 6271,
+     "type": 0
+    }
+   ],
+   "facing": -174,
+   "fight": 3,
+   "hitPoints": 5167,
+   "itemLevel": 61,
+   "mapID": 0,
+   "maxHitPoints": 5167,
+   "resourceActor": 1,
+   "sourceID": 11,
+   "sourceIsFriendly": true,
+   "spellPower": 587,
+   "targetID": 40,
+   "targetIsFriendly": false,
+   "timestamp": 1240396,
+   "type": "cast",
+   "versatility": 0,
+   "x": 21111,
+   "y": -7337
+  },
+  {
+   "ability": {
+    "abilityIcon": "spell_shadow_devouringplague.jpg",
+    "guid": 19280,
+    "name": "Devouring Plague",
+    "type": 32
+   },
+   "fight": 3,
+   "sourceID": 11,
+   "sourceIsFriendly": true,
+   "targetID": 40,
+   "targetIsFriendly": false,
+   "timestamp": 1240396,
+   "type": "applydebuff"
+  },
+  {
+   "ability": {
+    "abilityIcon": "spell_shadow_blackplague.jpg",
+    "guid": 15258,
+    "name": "Shadow Weaving",
+    "type": 32
+   },
+   "fight": 3,
+   "sourceID": 11,
+   "sourceIsFriendly": true,
+   "stack": 2,
+   "targetID": 40,
+   "targetIsFriendly": false,
+   "timestamp": 1240416,
+   "type": "applydebuffstack"
+  },
+  {
+   "ability": {
+    "abilityIcon": "ability_racial_bloodrage.jpg",
+    "guid": 29131,
+    "name": "Bloodrage",
+    "type": 1
+   },
+   "absorb": 0,
+   "armor": 3342,
+   "attackPower": 2075,
+   "avoidance": 0,
+   "classResources": [
+    {
+     "amount": 26,
+     "max": 1000,
+     "type": 1
+    }
+   ],
+   "facing": -773,
+   "fight": 3,
+   "hitPoints": 6401,
+   "itemLevel": 60,
+   "mapID": 0,
+   "maxHitPoints": 6739,
+   "maxResourceAmount": 1000,
+   "otherResourceChange": 0,
+   "resourceActor": 1,
+   "resourceChange": 1,
+   "resourceChangeType": 1,
+   "sourceID": 17,
+   "sourceIsFriendly": true,
+   "spellPower": 0,
+   "targetID": 17,
+   "targetIsFriendly": true,
+   "timestamp": 1241210,
+   "type": "resourcechange",
+   "versatility": 0,
+   "waste": 0,
+   "x": 19807,
+   "y": -5397
+  },
+  {
+   "ability": {
+    "abilityIcon": "spell_fire_fireball.jpg",
+    "guid": 10199,
+    "name": "Fire Blast",
+    "type": 4
+   },
+   "absorb": 0,
+   "amount": 839,
+   "armor": 2776,
+   "attackPower": 246,
+   "avoidance": 0,
+   "classResources": [
+    {
+     "amount": 0,
+     "max": 0,
+     "type": 1
+    }
+   ],
+   "facing": -467,
+   "fight": 3,
+   "hitPoints": 6039969,
+   "hitType": 1,
+   "isAoE": false,
+   "itemLevel": 63,
+   "mapID": 0,
+   "maxHitPoints": 6044247,
+   "resourceActor": 2,
+   "sourceID": 21,
+   "sourceIsFriendly": true,
+   "spellPower": 0,
+   "targetID": 40,
+   "targetIsFriendly": false,
+   "timestamp": 1241332,
+   "type": "damage",
+   "unmitigatedAmount": 763,
+   "versatility": 0,
+   "x": 21554,
+   "y": -3704
+  },
+  {
+   "ability": {
+    "abilityIcon": "spell_fire_firebolt.jpg",
+    "guid": 400625,
+    "name": "Heating Up",
+    "type": 4
+   },
+   "fight": 3,
+   "sourceID": 21,
+   "sourceIsFriendly": true,
+   "targetID": 21,
+   "targetIsFriendly": true,
+   "timestamp": 1241332,
+   "type": "applybuff"
+  },
+  {
+   "ability": {
+    "abilityIcon": "inv_axe_02.jpg",
+    "guid": 1,
+    "name": "Melee",
+    "type": 1
+   },
+   "absorb": 0,
+   "armor": 5156,
+   "attackPower": 463,
+   "avoidance": 0,
+   "classResources": [
+    {
+     "amount": 62,
+     "max": 100,
+     "type": 2
+    }
+   ],
+   "facing": -778,
+   "fight": 3,
+   "hitPoints": 4843,
+   "itemLevel": 61,
+   "mapID": 0,
+   "maxHitPoints": 5356,
+   "melee": true,
+   "resourceActor": 1,
+   "sourceID": 126,
+   "sourceIsFriendly": true,
+   "spellPower": 0,
+   "targetID": 40,
+   "targetIsFriendly": false,
+   "timestamp": 1241597,
+   "type": "cast",
+   "versatility": 0,
+   "x": 20443,
+   "y": -5263
+  },
+  {
+   "ability": {
+    "abilityIcon": "ability_druid_rake.jpg",
+    "guid": 3009,
+    "name": "Claw",
+    "type": 1
+   },
+   "amount": 0,
+   "fight": 3,
+   "hitType": 7,
+   "isAoE": false,
+   "sourceID": 126,
+   "sourceIsFriendly": true,
+   "targetID": 40,
+   "targetIsFriendly": false,
+   "timestamp": 1241597,
+   "type": "damage"
+  },
+  {
+   "ability": {
+    "abilityIcon": "inv_axe_02.jpg",
+    "guid": 1,
+    "name": "Melee",
+    "type": 1
+   },
+   "absorb": 0,
+   "amount": 242,
+   "armor": 2776,
+   "attackPower": 246,
+   "avoidance": 0,
+   "classResources": [
+    {
+     "amount": 0,
+     "max": 0,
+     "type": 1
+    }
+   ],
+   "facing": -467,
+   "fight": 3,
+   "hitPoints": 6039142,
+   "hitType": 2,
+   "isAoE": false,
+   "itemLevel": 63,
+   "mapID": 0,
+   "maxHitPoints": 6044247,
+   "resourceActor": 2,
+   "sourceID": 126,
+   "sourceIsFriendly": true,
+   "spellPower": 0,
+   "targetID": 40,
+   "targetIsFriendly": false,
+   "timestamp": 1241625,
+   "type": "damage",
+   "unmitigatedAmount": 173,
+   "versatility": 0,
+   "x": 21554,
+   "y": -3704
+  },
+  {
+   "ability": {
+    "abilityIcon": "inv_misc_monsterclaw_03.jpg",
+    "guid": 19615,
+    "name": "Frenzy",
+    "type": 1
+   },
+   "fight": 3,
+   "sourceID": 126,
+   "sourceIsFriendly": true,
+   "targetID": 126,
+   "targetIsFriendly": true,
+   "timestamp": 1241626,
+   "type": "applybuff"
+  },
+  {
+   "ability": {
+    "abilityIcon": "inv_axe_02.jpg",
+    "guid": 1,
+    "name": "Melee",
+    "type": 1
+   },
+   "absorb": 0,
+   "armor": 3342,
+   "attackPower": 2075,
+   "avoidance": 0,
+   "classResources": [
+    {
+     "amount": 121,
+     "max": 1000,
+     "type": 1
+    }
+   ],
+   "facing": -751,
+   "fight": 3,
+   "hitPoints": 6425,
+   "itemLevel": 60,
+   "mapID": 0,
+   "maxHitPoints": 6739,
+   "melee": true,
+   "resourceActor": 1,
+   "sourceID": 17,
+   "sourceIsFriendly": true,
+   "spellPower": 0,
+   "targetID": 40,
+   "targetIsFriendly": false,
+   "timestamp": 1241848,
+   "type": "cast",
+   "versatility": 0,
+   "x": 19706,
+   "y": -4915
+  },
+  {
+   "ability": {
+    "abilityIcon": "inv_axe_02.jpg",
+    "guid": 1,
+    "name": "Melee",
+    "type": 1
+   },
+   "absorb": 0,
+   "amount": 260,
+   "armor": 2776,
+   "attackPower": 246,
+   "avoidance": 0,
+   "classResources": [
+    {
+     "amount": 0,
+     "max": 0,
+     "type": 1
+    }
+   ],
+   "facing": -467,
+   "fight": 3,
+   "hitPoints": 6037310,
+   "hitType": 1,
+   "isAoE": false,
+   "itemLevel": 63,
+   "mapID": 0,
+   "maxHitPoints": 6044247,
+   "mitigated": 124,
+   "resourceActor": 2,
+   "sourceID": 17,
+   "sourceIsFriendly": true,
+   "spellPower": 0,
+   "targetID": 40,
+   "targetIsFriendly": false,
+   "timestamp": 1241849,
+   "type": "damage",
+   "unmitigatedAmount": 384,
+   "versatility": 0,
+   "x": 21554,
+   "y": -3704
+  },
+  {
+   "ability": {
+    "abilityIcon": "spell_shadow_unholyfrenzy.jpg",
+    "guid": 10947,
+    "name": "Mind Blast",
+    "type": 32
+   },
+   "fight": 3,
+   "sourceID": 11,
+   "sourceIsFriendly": true,
+   "target": {
+    "guid": 0,
+    "icon": "NPC",
+    "id": -1,
+    "name": "Environment",
+    "type": "NPC"
+   },
+   "targetIsFriendly": false,
+   "timestamp": 1241898,
+   "type": "begincast"
+  },
+  {
+   "ability": {
+    "abilityIcon": "spell_shadow_shadowwordpain.jpg",
+    "guid": 10894,
+    "name": "Shadow Word: Pain",
+    "type": 32
+   },
+   "absorb": 0,
+   "amount": 724,
+   "armor": 2776,
+   "attackPower": 246,
+   "avoidance": 0,
+   "classResources": [
+    {
+     "amount": 0,
+     "max": 0,
+     "type": 1
+    }
+   ],
+   "facing": -467,
+   "fight": 3,
+   "hitPoints": 6036586,
+   "hitType": 2,
+   "isAoE": false,
+   "itemLevel": 63,
+   "mapID": 0,
+   "maxHitPoints": 6044247,
+   "resourceActor": 2,
+   "sourceID": 11,
+   "sourceIsFriendly": true,
+   "spellPower": 0,
+   "targetID": 40,
+   "targetIsFriendly": false,
+   "tick": true,
+   "timestamp": 1241898,
+   "type": "damage",
+   "unmitigatedAmount": 310,
+   "versatility": 0,
+   "x": 21554,
+   "y": -3704
+  },
+  {
+   "ability": {
+    "abilityIcon": "inv_axe_02.jpg",
+    "guid": 1,
+    "name": "Melee",
+    "type": 1
+   },
+   "absorb": 0,
+   "armor": 3342,
+   "attackPower": 2075,
+   "avoidance": 0,
+   "classResources": [
+    {
+     "amount": 204,
+     "max": 1000,
+     "type": 1
+    }
+   ],
+   "facing": -705,
+   "fight": 3,
+   "hitPoints": 6425,
+   "itemLevel": 60,
+   "mapID": 0,
+   "maxHitPoints": 6739,
+   "melee": true,
+   "resourceActor": 1,
+   "sourceID": 17,
+   "sourceIsFriendly": true,
+   "spellPower": 0,
+   "targetID": 40,
+   "targetIsFriendly": false,
+   "timestamp": 1242233,
+   "type": "cast",
+   "versatility": 0,
+   "x": 19691,
+   "y": -4629
+  },
+  {
+   "ability": {
+    "abilityIcon": "inv_axe_02.jpg",
+    "guid": 1,
+    "name": "Melee",
+    "type": 1
+   },
+   "absorb": 0,
+   "amount": 227,
+   "armor": 2776,
+   "attackPower": 246,
+   "avoidance": 0,
+   "classResources": [
+    {
+     "amount": 0,
+     "max": 0,
+     "type": 1
+    }
+   ],
+   "facing": -467,
+   "fight": 3,
+   "hitPoints": 6033819,
+   "hitType": 2,
+   "isAoE": false,
+   "itemLevel": 63,
+   "mapID": 0,
+   "maxHitPoints": 6044247,
+   "resourceActor": 2,
+   "sourceID": 17,
+   "sourceIsFriendly": true,
+   "spellPower": 0,
+   "targetID": 40,
+   "targetIsFriendly": false,
+   "timestamp": 1242233,
+   "type": "damage",
+   "unmitigatedAmount": 162,
+   "versatility": 0,
+   "x": 21554,
+   "y": -3704
+  },
+  {
+   "ability": {
+    "abilityIcon": "inv_axe_02.jpg",
+    "guid": 1,
+    "name": "Melee",
+    "type": 1
+   },
+   "absorb": 0,
+   "amount": 75,
+   "armor": 2326,
+   "attackPower": 246,
+   "avoidance": 0,
+   "classResources": [
+    {
+     "amount": 0,
+     "max": 0,
+     "type": 1
+    }
+   ],
+   "facing": -467,
+   "fight": 3,
+   "hitPoints": 6032059,
+   "hitType": 6,
+   "isAoE": false,
+   "itemLevel": 63,
+   "mapID": 0,
+   "maxHitPoints": 6044247,
+   "mitigated": 69,
+   "resourceActor": 2,
+   "sourceID": 126,
+   "sourceIsFriendly": true,
+   "spellPower": 0,
+   "targetID": 40,
+   "targetIsFriendly": false,
+   "timestamp": 1242681,
+   "type": "damage",
+   "unmitigatedAmount": 144,
+   "versatility": 0,
+   "x": 21554,
+   "y": -3704
+  },
+  {
+   "ability": {
+    "abilityIcon": "ability_druid_rake.jpg",
+    "guid": 3009,
+    "name": "Claw",
+    "type": 1
+   },
+   "absorb": 0,
+   "amount": 146,
+   "armor": 2326,
+   "attackPower": 246,
+   "avoidance": 0,
+   "classResources": [
+    {
+     "amount": 0,
+     "max": 0,
+     "type": 1
+    }
+   ],
+   "facing": -165,
+   "fight": 3,
+   "hitPoints": 6027188,
+   "hitType": 2,
+   "isAoE": false,
+   "itemLevel": 63,
+   "mapID": 0,
+   "maxHitPoints": 6044247,
+   "resourceActor": 2,
+   "sourceID": 126,
+   "sourceIsFriendly": true,
+   "spellPower": 0,
+   "targetID": 40,
+   "targetIsFriendly": false,
+   "timestamp": 1243229,
+   "type": "damage",
+   "unmitigatedAmount": 95,
+   "versatility": 0,
+   "x": 21530,
+   "y": -3553
+  },
+  {
+   "ability": {
+    "abilityIcon": "spell_shadow_devouringplague.jpg",
+    "guid": 19280,
+    "name": "Devouring Plague",
+    "type": 32
+   },
+   "absorb": 0,
+   "amount": 488,
+   "armor": 2326,
+   "attackPower": 246,
+   "avoidance": 0,
+   "classResources": [
+    {
+     "amount": 0,
+     "max": 0,
+     "type": 1
+    }
+   ],
+   "facing": -165,
+   "fight": 3,
+   "hitPoints": 6026395,
+   "hitType": 2,
+   "isAoE": false,
+   "itemLevel": 63,
+   "mapID": 0,
+   "maxHitPoints": 6044247,
+   "resourceActor": 2,
+   "sourceID": 11,
+   "sourceIsFriendly": true,
+   "spellPower": 0,
+   "targetID": 40,
+   "targetIsFriendly": false,
+   "tick": true,
+   "timestamp": 1243417,
+   "type": "damage",
+   "unmitigatedAmount": 209,
+   "versatility": 0,
+   "x": 21530,
+   "y": -3553
+  },
+  {
+   "ability": {
+    "abilityIcon": "spell_shadow_unholyfrenzy.jpg",
+    "guid": 10947,
+    "name": "Mind Blast",
+    "type": 32
+   },
+   "absorb": 0,
+   "amount": 1047,
+   "armor": 2326,
+   "attackPower": 246,
+   "avoidance": 0,
+   "classResources": [
+    {
+     "amount": 0,
+     "max": 0,
+     "type": 1
+    }
+   ],
+   "facing": -165,
+   "fight": 3,
+   "hitPoints": 6025348,
+   "hitType": 1,
+   "isAoE": false,
+   "itemLevel": 63,
+   "mapID": 0,
+   "maxHitPoints": 6044247,
+   "resourceActor": 2,
+   "sourceID": 11,
+   "sourceIsFriendly": true,
+   "spellPower": 0,
+   "targetID": 40,
+   "targetIsFriendly": false,
+   "timestamp": 1243417,
+   "type": "damage",
+   "unmitigatedAmount": 897,
+   "versatility": 0,
+   "x": 21530,
+   "y": -3553
+  },
+  {
+   "ability": {
+    "abilityIcon": "spell_shadow_demonicfortitude.jpg",
+    "guid": 1309636,
+    "name": "Shadow Word: Death",
+    "type": 32
+   },
+   "absorb": 0,
+   "amount": 1053,
+   "armor": 2326,
+   "attackPower": 246,
+   "avoidance": 0,
+   "classResources": [
+    {
+     "amount": 0,
+     "max": 0,
+     "type": 1
+    }
+   ],
+   "facing": -165,
+   "fight": 3,
+   "hitPoints": 6024295,
+   "hitType": 1,
+   "isAoE": false,
+   "itemLevel": 63,
+   "mapID": 0,
+   "maxHitPoints": 6044247,
+   "resourceActor": 2,
+   "sourceID": 11,
+   "sourceIsFriendly": true,
+   "spellPower": 0,
+   "targetID": 40,
+   "targetIsFriendly": false,
+   "timestamp": 1243417,
+   "type": "damage",
+   "unmitigatedAmount": 902,
+   "versatility": 0,
+   "x": 21530,
+   "y": -3553
+  },
+  {
+   "ability": {
+    "abilityIcon": "spell_shadow_devouringplague.jpg",
+    "guid": 19280,
+    "name": "Devouring Plague",
+    "type": 32
+   },
+   "absorb": 0,
+   "amount": 0,
+   "armor": 2506,
+   "attackPower": 548,
+   "avoidance": 0,
+   "classResources": [
+    {
+     "amount": 5595,
+     "max": 6271,
+     "type": 0
+    }
+   ],
+   "facing": -783,
+   "fight": 3,
+   "hitPoints": 5167,
+   "hitType": 1,
+   "itemLevel": 61,
+   "mapID": 0,
+   "maxHitPoints": 5167,
+   "overheal": 447,
+   "resourceActor": 1,
+   "sourceID": 11,
+   "sourceIsFriendly": true,
+   "spellPower": 587,
+   "targetID": 11,
+   "targetIsFriendly": true,
+   "timestamp": 1243417,
+   "type": "heal",
+   "versatility": 0,
+   "x": 20626,
+   "y": -6606
+  },
+  {
+   "ability": {
+    "abilityIcon": "spell_shadow_blackplague.jpg",
+    "guid": 15258,
+    "name": "Shadow Weaving",
+    "type": 32
+   },
+   "fight": 3,
+   "sourceID": 11,
+   "sourceIsFriendly": true,
+   "stack": 3,
+   "targetID": 40,
+   "targetIsFriendly": false,
+   "timestamp": 1243435,
+   "type": "applydebuffstack"
+  },
+  {
+   "ability": {
+    "abilityIcon": "spell_shadow_blackplague.jpg",
+    "guid": 15258,
+    "name": "Shadow Weaving",
+    "type": 32
+   },
+   "fight": 3,
+   "sourceID": 11,
+   "sourceIsFriendly": true,
+   "targetID": 40,
+   "targetIsFriendly": false,
+   "timestamp": 1243435,
+   "type": "refreshdebuff"
+  },
+  {
+   "ability": {
+    "abilityIcon": "spell_shadow_blackplague.jpg",
+    "guid": 15258,
+    "name": "Shadow Weaving",
+    "type": 32
+   },
+   "fight": 3,
+   "sourceID": 11,
+   "sourceIsFriendly": true,
+   "stack": 4,
+   "targetID": 40,
+   "targetIsFriendly": false,
+   "timestamp": 1243435,
+   "type": "applydebuffstack"
+  },
+  {
+   "ability": {
+    "abilityIcon": "spell_shadow_blackplague.jpg",
+    "guid": 15258,
+    "name": "Shadow Weaving",
+    "type": 32
+   },
+   "fight": 3,
+   "sourceID": 11,
+   "sourceIsFriendly": true,
+   "targetID": 40,
+   "targetIsFriendly": false,
+   "timestamp": 1243435,
+   "type": "refreshdebuff"
+  },
+  {
+   "ability": {
+    "abilityIcon": "ability_mage_netherwindpresence.jpg",
+    "guid": 1326082,
+    "name": "Arcane Wrath",
+    "type": 64
+   },
+   "fight": 3,
+   "sourceID": 21,
+   "sourceIsFriendly": true,
+   "target": {
+    "guid": 0,
+    "icon": "NPC",
+    "id": -1,
+    "name": "Environment",
+    "type": "NPC"
+   },
+   "targetIsFriendly": false,
+   "timestamp": 1243486,
+   "type": "begincast"
+  },
+  {
+   "ability": {
+    "abilityIcon": "spell_nature_enchantarmor.jpg",
+    "guid": 12043,
+    "name": "Presence of Mind",
+    "type": 1
+   },
+   "fight": 3,
+   "sourceID": 21,
+   "sourceIsFriendly": true,
+   "targetID": 21,
+   "targetIsFriendly": true,
+   "timestamp": 1243486,
+   "type": "removebuff"
+  },
+  {
+   "ability": {
+    "abilityIcon": "inv_axe_02.jpg",
+    "guid": 1,
+    "name": "Melee",
+    "type": 1
+   },
+   "amount": 0,
+   "fight": 3,
+   "hitType": 8,
+   "isAoE": false,
+   "sourceID": 17,
+   "sourceIsFriendly": true,
+   "targetID": 40,
+   "targetIsFriendly": false,
+   "timestamp": 1243586,
+   "type": "damage"
+  },
+  {
+   "ability": {
+    "abilityIcon": "ability_ghoulfrenzy.jpg",
+    "guid": 12966,
+    "name": "Flurry",
+    "type": 1
+   },
+   "fight": 3,
+   "sourceID": 17,
+   "sourceIsFriendly": true,
+   "stack": 2,
+   "targetID": 17,
+   "targetIsFriendly": true,
+   "timestamp": 1243605,
+   "type": "removebuffstack"
+  },
+  {
+   "ability": {
+    "abilityIcon": "inv_axe_02.jpg",
+    "guid": 1,
+    "name": "Melee",
+    "type": 1
+   },
+   "absorb": 0,
+   "amount": 76,
+   "armor": 2326,
+   "attackPower": 246,
+   "avoidance": 0,
+   "classResources": [
+    {
+     "amount": 0,
+     "max": 0,
+     "type": 1
+    }
+   ],
+   "facing": -181,
+   "fight": 3,
+   "hitPoints": 6022340,
+   "hitType": 6,
+   "isAoE": false,
+   "itemLevel": 63,
+   "mapID": 0,
+   "maxHitPoints": 6044247,
+   "mitigated": 91,
+   "resourceActor": 2,
+   "sourceID": 126,
+   "sourceIsFriendly": true,
+   "spellPower": 0,
+   "targetID": 40,
+   "targetIsFriendly": false,
+   "timestamp": 1243757,
+   "type": "damage",
+   "unmitigatedAmount": 167,
+   "versatility": 0,
+   "x": 21503,
+   "y": -3440
+  },
+  {
+   "ability": {
+    "abilityIcon": "inv_axe_02.jpg",
+    "guid": 1,
+    "name": "Melee",
+    "type": 1
+   },
+   "absorb": 0,
+   "amount": 167,
+   "armor": 2326,
+   "attackPower": 246,
+   "avoidance": 0,
+   "classResources": [
+    {
+     "amount": 0,
+     "max": 0,
+     "type": 1
+    }
+   ],
+   "facing": -172,
+   "fight": 3,
+   "hitPoints": 6020843,
+   "hitType": 6,
+   "isAoE": false,
+   "itemLevel": 63,
+   "mapID": 0,
+   "maxHitPoints": 6044247,
+   "mitigated": 226,
+   "resourceActor": 2,
+   "sourceID": 17,
+   "sourceIsFriendly": true,
+   "spellPower": 0,
+   "targetID": 40,
+   "targetIsFriendly": false,
+   "timestamp": 1243992,
+   "type": "damage",
+   "unmitigatedAmount": 393,
+   "versatility": 0,
+   "x": 21456,
+   "y": -3240
+  },
+  {
+   "ability": {
+    "abilityIcon": "ability_ghoulfrenzy.jpg",
+    "guid": 12966,
+    "name": "Flurry",
+    "type": 1
+   },
+   "fight": 3,
+   "sourceID": 17,
+   "sourceIsFriendly": true,
+   "stack": 1,
+   "targetID": 17,
+   "targetIsFriendly": true,
+   "timestamp": 1244009,
+   "type": "removebuffstack"
+  },
+  {
+   "ability": {
+    "abilityIcon": "spell_shadow_demonicfortitude.jpg",
+    "guid": 1309598,
+    "name": "Shadow Word: Death",
+    "type": 32
+   },
+   "absorb": 0,
+   "amount": 620,
+   "armor": 2506,
+   "attackPower": 548,
+   "avoidance": 0,
+   "classResources": [
+    {
+     "amount": 5621,
+     "max": 6271,
+     "type": 0
+    }
+   ],
+   "facing": -783,
+   "fight": 3,
+   "hitPoints": 4547,
+   "hitType": 16,
+   "isAoE": false,
+   "itemLevel": 61,
+   "mapID": 0,
+   "maxHitPoints": 5167,
+   "mitigated": 930,
+   "resisted": 930,
+   "resourceActor": 2,
+   "source": {
+    "guid": 0,
+    "icon": "NPC",
+    "id": -1,
+    "name": "Environment",
+    "type": "NPC"
+   },
+   "sourceIsFriendly": false,
+   "spellPower": 587,
+   "targetID": 11,
+   "targetIsFriendly": true,
+   "timestamp": 1244395,
+   "type": "damage",
+   "unmitigatedAmount": 1550,
+   "versatility": 0,
+   "x": 20348,
+   "y": -6309
+  },
+  {
+   "ability": {
+    "abilityIcon": "ability_druid_rake.jpg",
+    "guid": 3009,
+    "name": "Claw",
+    "type": 1
+   },
+   "absorb": 0,
+   "amount": 138,
+   "armor": 1876,
+   "attackPower": 246,
+   "avoidance": 0,
+   "classResources": [
+    {
+     "amount": 0,
+     "max": 0,
+     "type": 1
+    }
+   ],
+   "facing": -169,
+   "fight": 3,
+   "hitPoints": 6014741,
+   "hitType": 2,
+   "isAoE": false,
+   "itemLevel": 63,
+   "mapID": 0,
+   "maxHitPoints": 6044247,
+   "resourceActor": 2,
+   "sourceID": 126,
+   "sourceIsFriendly": true,
+   "spellPower": 0,
+   "targetID": 40,
+   "targetIsFriendly": false,
+   "timestamp": 1244832,
+   "type": "damage",
+   "unmitigatedAmount": 84,
+   "versatility": 0,
+   "x": 21346,
+   "y": -2567
+  },
+  {
+   "ability": {
+    "abilityIcon": "inv_misc_monsterclaw_03.jpg",
+    "guid": 19615,
+    "name": "Frenzy",
+    "type": 1
+   },
+   "fight": 3,
+   "sourceID": 126,
+   "sourceIsFriendly": true,
+   "targetID": 126,
+   "targetIsFriendly": true,
+   "timestamp": 1244848,
+   "type": "refreshbuff"
+  },
+  {
+   "ability": {
+    "abilityIcon": "spell_shadow_shadowwordpain.jpg",
+    "guid": 10894,
+    "name": "Shadow Word: Pain",
+    "type": 32
+   },
+   "absorb": 0,
+   "amount": 383,
+   "armor": 1876,
+   "attackPower": 246,
+   "avoidance": 0,
+   "classResources": [
+    {
+     "amount": 0,
+     "max": 0,
+     "type": 1
+    }
+   ],
+   "facing": -169,
+   "fight": 3,
+   "hitPoints": 6013707,
+   "hitType": 1,
+   "isAoE": false,
+   "itemLevel": 63,
+   "mapID": 0,
+   "maxHitPoints": 6044247,
+   "resourceActor": 2,
+   "sourceID": 11,
+   "sourceIsFriendly": true,
+   "spellPower": 0,
+   "targetID": 40,
+   "targetIsFriendly": false,
+   "tick": true,
+   "timestamp": 1244898,
+   "type": "damage",
+   "unmitigatedAmount": 310,
+   "versatility": 0,
+   "x": 21340,
+   "y": -2515
+  },
+  {
+   "ability": {
+    "abilityIcon": "spell_shadow_unsummonbuilding.jpg",
+    "guid": 15290,
+    "name": "Vampiric Embrace",
+    "type": 32
+   },
+   "absorb": 0,
+   "amount": 77,
+   "armor": 2506,
+   "attackPower": 548,
+   "avoidance": 0,
+   "classResources": [
+    {
+     "amount": 5614,
+     "max": 6271,
+     "type": 0
+    }
+   ],
+   "facing": -181,
+   "fight": 3,
+   "hitPoints": 4624,
+   "hitType": 1,
+   "itemLevel": 61,
+   "mapID": 0,
+   "maxHitPoints": 5167,
+   "resourceActor": 1,
+   "sourceID": 11,
+   "sourceIsFriendly": true,
+   "spellPower": 587,
+   "targetID": 11,
+   "targetIsFriendly": true,
+   "timestamp": 1244916,
+   "type": "heal",
+   "versatility": 0,
+   "x": 20088,
+   "y": -6016
+  },
+  {
+   "ability": {
+    "abilityIcon": "ability_ghoulfrenzy.jpg",
+    "guid": 12966,
+    "name": "Flurry",
+    "type": 1
+   },
+   "fight": 3,
+   "sourceID": 17,
+   "sourceIsFriendly": true,
+   "targetID": 17,
+   "targetIsFriendly": true,
+   "timestamp": 1244985,
+   "type": "removebuff"
+  },
+  {
+   "ability": {
+    "abilityIcon": "spell_shadow_devouringplague.jpg",
+    "guid": 19280,
+    "name": "Devouring Plague",
+    "type": 32
+   },
+   "absorb": 0,
+   "amount": 258,
+   "armor": 1426,
+   "attackPower": 246,
+   "avoidance": 0,
+   "classResources": [
+    {
+     "amount": 0,
+     "max": 0,
+     "type": 1
+    }
+   ],
+   "facing": -177,
+   "fight": 3,
+   "hitPoints": 6000216,
+   "hitType": 1,
+   "isAoE": false,
+   "itemLevel": 63,
+   "mapID": 0,
+   "maxHitPoints": 6044247,
+   "resourceActor": 2,
+   "sourceID": 11,
+   "sourceIsFriendly": true,
+   "spellPower": 0,
+   "targetID": 40,
+   "targetIsFriendly": false,
+   "tick": true,
+   "timestamp": 1246419,
+   "type": "damage",
+   "unmitigatedAmount": 209,
+   "versatility": 0,
+   "x": 21276,
+   "y": -1524
+  },
+  {
+   "ability": {
+    "abilityIcon": "spell_shadow_devouringplague.jpg",
+    "guid": 19280,
+    "name": "Devouring Plague",
+    "type": 32
+   },
+   "absorb": 0,
+   "amount": 236,
+   "armor": 2506,
+   "attackPower": 548,
+   "avoidance": 0,
+   "classResources": [
+    {
+     "amount": 5632,
+     "max": 6271,
+     "type": 0
+    }
+   ],
+   "facing": -771,
+   "fight": 3,
+   "hitPoints": 4860,
+   "hitType": 1,
+   "itemLevel": 61,
+   "mapID": 0,
+   "maxHitPoints": 5167,
+   "resourceActor": 1,
+   "sourceID": 11,
+   "sourceIsFriendly": true,
+   "spellPower": 587,
+   "targetID": 11,
+   "targetIsFriendly": true,
+   "timestamp": 1246419,
+   "type": "heal",
+   "versatility": 0,
+   "x": 19789,
+   "y": -4926
+  },
+  {
+   "ability": {
+    "abilityIcon": "inv_axe_02.jpg",
+    "guid": 1,
+    "name": "Melee",
+    "type": 1
+   },
+   "amount": 0,
+   "fight": 3,
+   "hitType": 8,
+   "isAoE": false,
+   "sourceID": 17,
+   "sourceIsFriendly": true,
+   "targetID": 40,
+   "targetIsFriendly": false,
+   "timestamp": 1246702,
+   "type": "damage"
+  },
+  {
+   "ability": {
+    "abilityIcon": "inv_axe_02.jpg",
+    "guid": 1,
+    "name": "Melee",
+    "type": 1
+   },
+   "absorb": 0,
+   "amount": 282,
+   "armor": 1426,
+   "attackPower": 246,
+   "avoidance": 0,
+   "classResources": [
+    {
+     "amount": 0,
+     "max": 0,
+     "type": 1
+    }
+   ],
+   "facing": -182,
+   "fight": 3,
+   "hitPoints": 5992381,
+   "hitType": 2,
+   "isAoE": false,
+   "itemLevel": 63,
+   "mapID": 0,
+   "maxHitPoints": 6044247,
+   "resourceActor": 2,
+   "sourceID": 126,
+   "sourceIsFriendly": true,
+   "spellPower": 0,
+   "targetID": 40,
+   "targetIsFriendly": false,
+   "timestamp": 1247006,
+   "type": "damage",
+   "unmitigatedAmount": 169,
+   "versatility": 0,
+   "x": 21237,
+   "y": -1392
+  },
+  {
+   "ability": {
+    "abilityIcon": "inv_misc_monsterclaw_03.jpg",
+    "guid": 19615,
+    "name": "Frenzy",
+    "type": 1
+   },
+   "fight": 3,
+   "sourceID": 126,
+   "sourceIsFriendly": true,
+   "targetID": 126,
+   "targetIsFriendly": true,
+   "timestamp": 1247022,
+   "type": "refreshbuff"
+  },
+  {
+   "ability": {
+    "abilityIcon": "spell_shadow_shadowwordpain.jpg",
+    "guid": 10894,
+    "name": "Shadow Word: Pain",
+    "type": 32
+   },
+   "absorb": 0,
+   "amount": 382,
+   "armor": 1426,
+   "attackPower": 246,
+   "avoidance": 0,
+   "classResources": [
+    {
+     "amount": 0,
+     "max": 0,
+     "type": 1
+    }
+   ],
+   "facing": -193,
+   "fight": 3,
+   "hitPoints": 5986619,
+   "hitType": 1,
+   "isAoE": false,
+   "itemLevel": 63,
+   "mapID": 0,
+   "maxHitPoints": 6044247,
+   "resourceActor": 2,
+   "sourceID": 11,
+   "sourceIsFriendly": true,
+   "spellPower": 0,
+   "targetID": 40,
+   "targetIsFriendly": false,
+   "tick": true,
+   "timestamp": 1247900,
+   "type": "damage",
+   "unmitigatedAmount": 310,
+   "versatility": 0,
+   "x": 21164,
+   "y": -1193
+  },
+  {
+   "ability": {
+    "abilityIcon": "spell_shadow_manaburn.jpg",
+    "guid": 12536,
+    "name": "Clearcasting",
+    "type": 64
+   },
+   "fight": 3,
+   "sourceID": 21,
+   "sourceIsFriendly": true,
+   "targetID": 21,
+   "targetIsFriendly": true,
+   "timestamp": 1247985,
+   "type": "removebuff"
+  },
+  {
+   "ability": {
+    "abilityIcon": "spell_fire_firebolt.jpg",
+    "guid": 400625,
+    "name": "Heating Up",
+    "type": 4
+   },
+   "fight": 3,
+   "sourceID": 21,
+   "sourceIsFriendly": true,
+   "stack": 2,
+   "targetID": 21,
+   "targetIsFriendly": true,
+   "timestamp": 1248015,
+   "type": "applybuffstack"
+  },
+  {
+   "ability": {
+    "abilityIcon": "inv_axe_02.jpg",
+    "guid": 1,
+    "name": "Melee",
+    "type": 1
+   },
+   "absorb": 0,
+   "amount": 137,
+   "armor": 1426,
+   "attackPower": 246,
+   "avoidance": 0,
+   "classResources": [
+    {
+     "amount": 0,
+     "max": 0,
+     "type": 1
+    }
+   ],
+   "facing": -205,
+   "fight": 3,
+   "hitPoints": 5980161,
+   "hitType": 1,
+   "isAoE": false,
+   "itemLevel": 63,
+   "mapID": 0,
+   "maxHitPoints": 6044247,
+   "mitigated": 27,
+   "resourceActor": 2,
+   "sourceID": 17,
+   "sourceIsFriendly": true,
+   "spellPower": 0,
+   "targetID": 40,
+   "targetIsFriendly": false,
+   "timestamp": 1248470,
+   "type": "damage",
+   "unmitigatedAmount": 164,
+   "versatility": 0,
+   "x": 20941,
+   "y": -777
+  },
+  {
+   "ability": {
+    "abilityIcon": "ability_warrior_bloodfrenzy.jpg",
+    "guid": 1329555,
+    "name": "Reckless Swings",
+    "type": 1
+   },
+   "fight": 3,
+   "sourceID": 17,
+   "sourceIsFriendly": true,
+   "stack": 3,
+   "targetID": 17,
+   "targetIsFriendly": true,
+   "timestamp": 1248487,
+   "type": "removedebuffstack"
+  },
+  {
+   "ability": {
+    "abilityIcon": "ability_warrior_bloodfrenzy.jpg",
+    "guid": 1329555,
+    "name": "Reckless Swings",
+    "type": 1
+   },
+   "fight": 3,
+   "sourceID": 17,
+   "sourceIsFriendly": true,
+   "stack": 2,
+   "targetID": 17,
+   "targetIsFriendly": true,
+   "timestamp": 1248998,
+   "type": "removedebuffstack"
+  },
+  {
+   "ability": {
+    "abilityIcon": "ability_whirlwind.jpg",
+    "guid": 75,
+    "name": "Auto Shot",
+    "type": 1
+   },
+   "fight": 3,
+   "sourceID": 38,
+   "sourceIsFriendly": true,
+   "target": {
+    "guid": 0,
+    "icon": "NPC",
+    "id": -1,
+    "name": "Environment",
+    "type": "NPC"
+   },
+   "targetIsFriendly": false,
+   "timestamp": 1249138,
+   "type": "begincast"
+  },
+  {
+   "ability": {
+    "abilityIcon": "inv_axe_02.jpg",
+    "guid": 1,
+    "name": "Melee",
+    "type": 1
+   },
+   "amount": 0,
+   "fight": 3,
+   "hitType": 7,
+   "isAoE": false,
+   "sourceID": 17,
+   "sourceIsFriendly": true,
+   "targetID": 40,
+   "targetIsFriendly": false,
+   "timestamp": 1250237,
+   "type": "damage"
+  },
+  {
+   "ability": {
+    "abilityIcon": "ability_whirlwind.jpg",
+    "guid": 462891,
+    "name": "Whirlwind",
+    "type": 1
+   },
+   "absorb": 0,
+   "amount": 501,
+   "armor": 976,
+   "attackPower": 246,
+   "avoidance": 0,
+   "classResources": [
+    {
+     "amount": 0,
+     "max": 0,
+     "type": 1
+    }
+   ],
+   "facing": -194,
+   "fight": 3,
+   "hitPoints": 5959875,
+   "hitType": 2,
+   "isAoE": false,
+   "itemLevel": 63,
+   "mapID": 0,
+   "maxHitPoints": 6044247,
+   "resourceActor": 2,
+   "sourceID": 17,
+   "sourceIsFriendly": true,
+   "spellPower": 0,
+   "targetID": 40,
+   "targetIsFriendly": false,
+   "timestamp": 1250628,
+   "type": "damage",
+   "unmitigatedAmount": 260,
+   "versatility": 0,
+   "x": 20256,
+   "y": 889
+  },
+  {
+   "ability": {
+    "abilityIcon": "ability_ghoulfrenzy.jpg",
+    "guid": 12966,
+    "name": "Flurry",
+    "type": 1
+   },
+   "fight": 3,
+   "sourceID": 17,
+   "sourceIsFriendly": true,
+   "targetID": 17,
+   "targetIsFriendly": true,
+   "timestamp": 1250662,
+   "type": "refreshbuff"
+  },
+  {
+   "ability": {
+    "abilityIcon": "ability_warrior_bloodfrenzy.jpg",
+    "guid": 1329555,
+    "name": "Reckless Swings",
+    "type": 1
+   },
+   "fight": 3,
+   "sourceID": 17,
+   "sourceIsFriendly": true,
+   "stack": 1,
+   "targetID": 17,
+   "targetIsFriendly": true,
+   "timestamp": 1250683,
+   "type": "removedebuffstack"
+  },
+  {
+   "ability": {
+    "abilityIcon": "inv_axe_02.jpg",
+    "guid": 1,
+    "name": "Melee",
+    "type": 1
+   },
+   "absorb": 0,
+   "amount": 131,
+   "armor": 976,
+   "attackPower": 246,
+   "avoidance": 0,
+   "classResources": [
+    {
+     "amount": 0,
+     "max": 0,
+     "type": 1
+    }
+   ],
+   "facing": -192,
+   "fight": 3,
+   "hitPoints": 5945091,
+   "hitType": 1,
+   "isAoE": false,
+   "itemLevel": 63,
+   "mapID": 0,
+   "maxHitPoints": 6044247,
+   "mitigated": 16,
+   "resourceActor": 2,
+   "sourceID": 126,
+   "sourceIsFriendly": true,
+   "spellPower": 0,
+   "targetID": 40,
+   "targetIsFriendly": false,
+   "timestamp": 1251297,
+   "type": "damage",
+   "unmitigatedAmount": 147,
+   "versatility": 0,
+   "x": 20097,
+   "y": 1309
+  },
+  {
+   "ability": {
+    "abilityIcon": "ability_ghoulfrenzy.jpg",
+    "guid": 12966,
+    "name": "Flurry",
+    "type": 1
+   },
+   "fight": 3,
+   "sourceID": 17,
+   "sourceIsFriendly": true,
+   "stack": 2,
+   "targetID": 17,
+   "targetIsFriendly": true,
+   "timestamp": 1251443,
+   "type": "removebuffstack"
+  },
+  {
+   "ability": {
+    "abilityIcon": "ability_warrior_bloodfrenzy.jpg",
+    "guid": 1329555,
+    "name": "Reckless Swings",
+    "type": 1
+   },
+   "fight": 3,
+   "sourceID": 17,
+   "sourceIsFriendly": true,
+   "targetID": 17,
+   "targetIsFriendly": true,
+   "timestamp": 1251443,
+   "type": "removedebuff"
+  },
+  {
+   "ability": {
+    "abilityIcon": "ability_ghoulfrenzy.jpg",
+    "guid": 12966,
+    "name": "Flurry",
+    "type": 1
+   },
+   "fight": 3,
+   "sourceID": 17,
+   "sourceIsFriendly": true,
+   "stack": 3,
+   "targetID": 17,
+   "targetIsFriendly": true,
+   "timestamp": 1251468,
+   "type": "applybuffstack"
+  },
+  {
+   "ability": {
+    "abilityIcon": "ability_hunter_quickshot.jpg",
+    "guid": 13555,
+    "name": "Serpent Sting",
+    "type": 8
+   },
+   "absorb": 0,
+   "amount": 556,
+   "armor": 976,
+   "attackPower": 246,
+   "avoidance": 0,
+   "classResources": [
+    {
+     "amount": 0,
+     "max": 0,
+     "type": 1
+    }
+   ],
+   "facing": -194,
+   "fight": 3,
+   "hitPoints": 5933036,
+   "hitType": 2,
+   "isAoE": false,
+   "itemLevel": 63,
+   "mapID": 0,
+   "maxHitPoints": 6044247,
+   "resourceActor": 2,
+   "sourceID": 38,
+   "sourceIsFriendly": true,
+   "spellPower": 0,
+   "targetID": 40,
+   "targetIsFriendly": false,
+   "tick": true,
+   "timestamp": 1251999,
+   "type": "damage",
+   "unmitigatedAmount": 225,
+   "versatility": 0,
+   "x": 20050,
+   "y": 1440
+  },
+  {
+   "ability": {
+    "abilityIcon": "ability_ghoulfrenzy.jpg",
+    "guid": 12966,
+    "name": "Flurry",
+    "type": 1
+   },
+   "fight": 3,
+   "sourceID": 17,
+   "sourceIsFriendly": true,
+   "stack": 3,
+   "targetID": 17,
+   "targetIsFriendly": true,
+   "timestamp": 1252185,
+   "type": "applybuffstack"
+  },
+  {
+   "ability": {
+    "abilityIcon": "spell_shadow_blackplague.jpg",
+    "guid": 15258,
+    "name": "Shadow Weaving",
+    "type": 32
+   },
+   "fight": 3,
+   "sourceID": 11,
+   "sourceIsFriendly": true,
+   "targetID": 40,
+   "targetIsFriendly": false,
+   "timestamp": 1253087,
+   "type": "refreshdebuff"
+  },
+  {
+   "ability": {
+    "abilityIcon": "inv_axe_02.jpg",
+    "guid": 1,
+    "name": "Melee",
+    "type": 1
+   },
+   "amount": 0,
+   "fight": 3,
+   "hitType": 7,
+   "isAoE": false,
+   "sourceID": 17,
+   "sourceIsFriendly": true,
+   "targetID": 40,
+   "targetIsFriendly": false,
+   "timestamp": 1254421,
+   "type": "damage"
+  },
+  {
+   "ability": {
+    "abilityIcon": "spell_shadow_siphonmana.jpg",
+    "guid": 18807,
+    "name": "Mind Flay",
+    "type": 32
+   },
+   "fight": 3,
+   "sourceID": 11,
+   "sourceIsFriendly": true,
+   "targetID": 40,
+   "targetIsFriendly": false,
+   "timestamp": 1255193,
+   "type": "removedebuff"
+  },
+  {
+   "ability": {
+    "abilityIcon": "inv_axe_02.jpg",
+    "guid": 1,
+    "name": "Melee",
+    "type": 1
+   },
+   "amount": 0,
+   "fight": 3,
+   "hitType": 0,
+   "isAoE": false,
+   "sourceID": 126,
+   "sourceIsFriendly": true,
+   "targetID": 40,
+   "targetIsFriendly": false,
+   "timestamp": 1257788,
+   "type": "damage"
+  },
+  {
+   "ability": {
+    "abilityIcon": "spell_hunter_icetrap.jpg",
+    "guid": 13809,
+    "name": "Frost Trap",
+    "type": 16
+   },
+   "fight": 3,
+   "sourceID": 38,
+   "sourceIsFriendly": true,
+   "target": {
+    "guid": 164639,
+    "icon": "abilities/spell_hunter_icetrap.jpg",
+    "id": 127,
+    "name": "Frost Trap",
+    "type": "Pet"
+   },
+   "targetInstance": 1,
+   "targetIsFriendly": false,
+   "timestamp": 1258612,
+   "type": "create"
+  },
+  {
+   "ability": {
+    "abilityIcon": "spell_fire_incinerate.jpg",
+    "guid": 412538,
+    "name": "Ignite",
+    "type": 4
+   },
+   "fight": 3,
+   "sourceID": 21,
+   "sourceIsFriendly": true,
+   "targetID": 40,
+   "targetIsFriendly": false,
+   "timestamp": 1259095,
+   "type": "removedebuff"
+  },
+  {
+   "ability": {
+    "abilityIcon": "spell_nature_starfall.jpg",
+    "guid": 10274,
+    "name": "Arcane Missiles",
+    "type": 64
+   },
+   "amount": 0,
+   "fight": 3,
+   "hitType": 0,
+   "isAoE": false,
+   "sourceID": 21,
+   "sourceIsFriendly": true,
+   "targetID": 40,
+   "targetIsFriendly": false,
+   "timestamp": 1261594,
+   "type": "damage"
+  },
+  {
+   "ability": {
+    "abilityIcon": "inv_axe_02.jpg",
+    "guid": 1,
+    "name": "Melee",
+    "type": 1
+   },
+   "amount": 0,
+   "fight": 3,
+   "hitType": 7,
+   "isAoE": false,
+   "sourceID": 17,
+   "sourceIsFriendly": true,
+   "targetID": 40,
+   "targetIsFriendly": false,
+   "timestamp": 1264773,
+   "type": "damage"
+  },
+  {
+   "ability": {
+    "abilityIcon": "ability_whirlwind.jpg",
+    "guid": 462891,
+    "name": "Whirlwind",
+    "type": 1
+   },
+   "amount": 0,
+   "fight": 3,
+   "hitType": 7,
+   "isAoE": false,
+   "sourceID": 17,
+   "sourceIsFriendly": true,
+   "targetID": 40,
+   "targetIsFriendly": false,
+   "timestamp": 1266636,
+   "type": "damage"
+  },
+  {
+   "ability": {
+    "abilityIcon": "spell_holy_blessingofstrength.jpg",
+    "guid": 20007,
+    "name": "Holy Strength",
+    "type": 2
+   },
+   "absorb": 0,
+   "amount": 0,
+   "armor": 3512,
+   "attackPower": 2626,
+   "avoidance": 0,
+   "classResources": [
+    {
+     "amount": 421,
+     "max": 1000,
+     "type": 1
+    }
+   ],
+   "facing": -658,
+   "fight": 3,
+   "hitPoints": 6739,
+   "hitType": 2,
+   "itemLevel": 60,
+   "mapID": 0,
+   "maxHitPoints": 6739,
+   "overheal": 159,
+   "resourceActor": 1,
+   "sourceID": 17,
+   "sourceIsFriendly": true,
+   "spellPower": 0,
+   "targetID": 17,
+   "targetIsFriendly": true,
+   "timestamp": 1266896,
+   "type": "heal",
+   "versatility": 0,
+   "x": 18689,
+   "y": 871
+  },
+  {
+   "ability": {
+    "abilityIcon": "spell_fire_selfdestruct.jpg",
+    "guid": 23063,
+    "name": "Dense Dynamite",
+    "type": 4
+   },
+   "amount": 0,
+   "fight": 3,
+   "hitType": 0,
+   "isAoE": false,
+   "sourceID": 17,
+   "sourceIsFriendly": true,
+   "targetID": 40,
+   "targetIsFriendly": false,
+   "timestamp": 1279576,
+   "type": "damage"
+  },
+  {
+   "ability": {
+    "abilityIcon": "ability_druid_rake.jpg",
+    "guid": 3009,
+    "name": "Claw",
+    "type": 1
+   },
+   "amount": 0,
+   "fight": 3,
+   "hitType": 7,
+   "isAoE": false,
+   "sourceID": 126,
+   "sourceIsFriendly": true,
+   "targetID": 40,
+   "targetIsFriendly": false,
+   "timestamp": 1284088,
+   "type": "damage"
+  },
+  {
+   "ability": {
+    "abilityIcon": "ability_hunter_animalhandler.jpg",
+    "guid": 1293248,
+    "name": "Summon Hawk",
+    "type": 1
+   },
+   "fight": 3,
+   "sourceID": 38,
+   "sourceIsFriendly": true,
+   "targetID": 129,
+   "targetInstance": 1,
+   "targetIsFriendly": true,
+   "timestamp": 1286381,
+   "type": "summon"
+  },
+  {
+   "ability": {
+    "abilityIcon": "ability_hunter_animalhandler.jpg",
+    "guid": 1312637,
+    "name": "Summon Hawk",
+    "type": 1
+   },
+   "fight": 3,
+   "sourceID": 38,
+   "sourceIsFriendly": true,
+   "targetID": 129,
+   "targetInstance": 2,
+   "targetIsFriendly": true,
+   "timestamp": 1295858,
+   "type": "summon"
+  },
+  {
+   "ability": {
+    "abilityIcon": "inv_axe_02.jpg",
+    "guid": 1,
+    "name": "Melee",
+    "type": 1
+   },
+   "amount": 0,
+   "fight": 3,
+   "hitType": 8,
+   "isAoE": false,
+   "sourceID": 129,
+   "sourceInstance": 2,
+   "sourceIsFriendly": true,
+   "targetID": 40,
+   "targetIsFriendly": false,
+   "timestamp": 1295860,
+   "type": "damage"
+  },
+  {
+   "ability": {
+    "abilityIcon": "spell_shadow_demonicfortitude.jpg",
+    "guid": 1309598,
+    "name": "Shadow Word: Death",
+    "type": 32
+   },
+   "absorb": 0,
+   "amount": 465,
+   "armor": 2676,
+   "attackPower": 594,
+   "avoidance": 0,
+   "classResources": [
+    {
+     "amount": 4622,
+     "max": 6271,
+     "type": 0
+    }
+   ],
+   "facing": -679,
+   "fight": 3,
+   "hitPoints": 4702,
+   "hitType": 16,
+   "isAoE": false,
+   "itemLevel": 61,
+   "mapID": 0,
+   "maxHitPoints": 5167,
+   "mitigated": 1085,
+   "resisted": 1085,
+   "resourceActor": 2,
+   "source": {
+    "guid": 0,
+    "icon": "NPC",
+    "id": -1,
+    "name": "Environment",
+    "type": "NPC"
+   },
+   "sourceIsFriendly": false,
+   "spellPower": 587,
+   "targetID": 11,
+   "targetIsFriendly": true,
+   "timestamp": 1300890,
+   "type": "damage",
+   "unmitigatedAmount": 1550,
+   "versatility": 0,
+   "x": 18143,
+   "y": 557
+  },
+  {
+   "ability": {
+    "abilityIcon": "spell_shadow_lifedrain02.jpg",
+    "guid": 1260198,
+    "name": "Touch of the Grave",
+    "type": 32
+   },
+   "amount": 0,
+   "fight": 3,
+   "hitType": 0,
+   "isAoE": false,
+   "sourceID": 11,
+   "sourceIsFriendly": true,
+   "targetID": 40,
+   "targetIsFriendly": false,
+   "timestamp": 1304612,
+   "type": "damage"
+  },
+  {
+   "ability": {
+    "abilityIcon": "ability_hunter_animalhandler.jpg",
+    "guid": 1293248,
+    "name": "Summon Hawk",
+    "type": 1
+   },
+   "fight": 3,
+   "sourceID": 38,
+   "sourceIsFriendly": true,
+   "targetID": 129,
+   "targetInstance": 3,
+   "targetIsFriendly": true,
+   "timestamp": 1308545,
+   "type": "summon"
+  },
+  {
+   "ability": {
+    "abilityIcon": "inv_axe_02.jpg",
+    "guid": 1,
+    "name": "Melee",
+    "type": 1
+   },
+   "amount": 0,
+   "fight": 3,
+   "hitType": 0,
+   "isAoE": false,
+   "sourceID": 129,
+   "sourceInstance": 2,
+   "sourceIsFriendly": true,
+   "targetID": 40,
+   "targetIsFriendly": false,
+   "timestamp": 1309030,
+   "type": "damage"
+  },
+  {
+   "ability": {
+    "abilityIcon": "spell_shadow_demonicfortitude.jpg",
+    "guid": 1309598,
+    "name": "Shadow Word: Death",
+    "type": 32
+   },
+   "absorb": 0,
+   "amount": 775,
+   "armor": 2676,
+   "attackPower": 594,
+   "avoidance": 0,
+   "classResources": [
+    {
+     "amount": 4222,
+     "max": 6271,
+     "type": 0
+    }
+   ],
+   "facing": -669,
+   "fight": 3,
+   "hitPoints": 4392,
+   "hitType": 16,
+   "isAoE": false,
+   "itemLevel": 61,
+   "mapID": 0,
+   "maxHitPoints": 5167,
+   "mitigated": 775,
+   "resisted": 775,
+   "resourceActor": 2,
+   "source": {
+    "guid": 0,
+    "icon": "NPC",
+    "id": -1,
+    "name": "Environment",
+    "type": "NPC"
+   },
+   "sourceIsFriendly": false,
+   "spellPower": 587,
+   "targetID": 11,
+   "targetIsFriendly": true,
+   "timestamp": 1320692,
+   "type": "damage",
+   "unmitigatedAmount": 1550,
+   "versatility": 0,
+   "x": 18159,
+   "y": 819
+  },
+  {
+   "ability": {
+    "abilityIcon": "inv_axe_02.jpg",
+    "guid": 1,
+    "name": "Melee",
+    "type": 1
+   },
+   "amount": 0,
+   "fight": 3,
+   "hitType": 0,
+   "isAoE": false,
+   "sourceID": 17,
+   "sourceIsFriendly": true,
+   "targetID": 40,
+   "targetIsFriendly": false,
+   "timestamp": 1321227,
+   "type": "damage"
+  },
+  {
+   "ability": {
+    "abilityIcon": "spell_holy_blessingofstrength.jpg",
+    "guid": 20007,
+    "name": "Holy Strength",
+    "type": 2
+   },
+   "absorb": 0,
+   "amount": 170,
+   "armor": 3512,
+   "attackPower": 2387,
+   "avoidance": 0,
+   "classResources": [
+    {
+     "amount": 55,
+     "max": 1000,
+     "type": 1
+    }
+   ],
+   "facing": -665,
+   "fight": 3,
+   "hitPoints": 6514,
+   "hitType": 2,
+   "itemLevel": 60,
+   "mapID": 0,
+   "maxHitPoints": 6739,
+   "resourceActor": 1,
+   "sourceID": 17,
+   "sourceIsFriendly": true,
+   "spellPower": 0,
+   "targetID": 17,
+   "targetIsFriendly": true,
+   "timestamp": 1336420,
+   "type": "heal",
+   "versatility": 0,
+   "x": 18737,
+   "y": 873
+  },
+  {
+   "ability": {
+    "abilityIcon": "spell_holy_blessingofstrength.jpg",
+    "guid": 20007,
+    "name": "Holy Strength",
+    "type": 2
+   },
+   "absorb": 0,
+   "amount": 91,
+   "armor": 3512,
+   "attackPower": 2272,
+   "avoidance": 0,
+   "classResources": [
+    {
+     "amount": 457,
+     "max": 1000,
+     "type": 1
+    }
+   ],
+   "facing": -534,
+   "fight": 3,
+   "hitPoints": 6739,
+   "hitType": 2,
+   "itemLevel": 60,
+   "mapID": 0,
+   "maxHitPoints": 6739,
+   "overheal": 80,
+   "resourceActor": 1,
+   "sourceID": 17,
+   "sourceIsFriendly": true,
+   "spellPower": 0,
+   "targetID": 17,
+   "targetIsFriendly": true,
+   "timestamp": 1384453,
+   "type": "heal",
+   "versatility": 0,
+   "x": 20228,
+   "y": -3431
+  },
+  {
+   "ability": {
+    "abilityIcon": "inv_axe_02.jpg",
+    "guid": 0,
+    "name": "Unknown Ability",
+    "type": 0
+   },
+   "fight": 3,
+   "killerID": 40,
+   "killingAbility": {
+    "abilityIcon": "spell_fire_flamebolt.jpg",
+    "guid": 18392,
+    "name": "Fireball",
+    "type": 4
+   },
+   "source": {
+    "guid": 0,
+    "icon": "NPC",
+    "id": -1,
+    "name": "Environment",
+    "type": "NPC"
+   },
+   "sourceIsFriendly": false,
+   "targetID": 17,
+   "targetIsFriendly": true,
+   "timestamp": 1437085,
+   "type": "death"
+  },
+  {
+   "ability": {
+    "abilityIcon": "inv_axe_02.jpg",
+    "guid": 1,
+    "name": "Melee",
+    "type": 1
+   },
+   "absorb": 0,
+   "amount": 46,
+   "armor": 3226,
+   "attackPower": 450,
+   "avoidance": 0,
+   "blocked": 1,
+   "classResources": [
+    {
+     "amount": 0,
+     "max": 0,
+     "type": 1
+    }
+   ],
+   "facing": -268,
+   "fight": 3,
+   "hitPoints": 3287869,
+   "hitType": 4,
+   "isAoE": false,
+   "itemLevel": 63,
+   "mapID": 0,
+   "maxHitPoints": 6044247,
+   "mitigated": 20,
+   "resourceActor": 2,
+   "sourceID": 129,
+   "sourceInstance": 16,
+   "sourceIsFriendly": true,
+   "spellPower": 0,
+   "targetID": 40,
+   "targetIsFriendly": false,
+   "timestamp": 1455865,
+   "type": "damage",
+   "unmitigatedAmount": 66,
+   "versatility": 0,
+   "x": 24059,
+   "y": 1336
+  },
+  {
+   "ability": {
+    "abilityIcon": "spell_fire_firearmor.jpg",
+    "guid": 10225,
+    "name": "Fire Ward",
+    "type": 4
+   },
+   "amount": 953,
+   "attackerID": 40,
+   "attackerIsFriendly": false,
+   "extraAbility": {
+    "abilityIcon": "spell_fire_flamebolt.jpg",
+    "guid": 18392,
+    "name": "Fireball",
+    "type": 4
+   },
+   "fight": 3,
+   "sourceID": 21,
+   "sourceIsFriendly": true,
+   "targetID": 21,
+   "targetIsFriendly": true,
+   "timestamp": 1463678,
+   "type": "absorbed"
+  },
+  {
+   "ability": {
+    "abilityIcon": "inv_axe_02.jpg",
+    "guid": 0,
+    "name": "Unknown Ability",
+    "type": 0
+   },
+   "feign": true,
+   "fight": 3,
+   "source": {
+    "guid": 0,
+    "icon": "NPC",
+    "id": -1,
+    "name": "Environment",
+    "type": "NPC"
+   },
+   "sourceIsFriendly": false,
+   "targetID": 38,
+   "targetIsFriendly": true,
+   "timestamp": 1524211,
+   "type": "death"
+  },
+  {
+   "ability": {
+    "abilityIcon": "spell_fire_firearmor.jpg",
+    "guid": 10225,
+    "name": "Fire Ward",
+    "type": 4
+   },
+   "amount": 953,
+   "attackerID": 40,
+   "attackerIsFriendly": false,
+   "extraAbility": {
+    "abilityIcon": "spell_fire_flamebolt.jpg",
+    "guid": 18392,
+    "name": "Fireball",
+    "type": 4
+   },
+   "fight": 3,
+   "sourceID": 21,
+   "sourceIsFriendly": true,
+   "targetID": 21,
+   "targetIsFriendly": true,
+   "timestamp": 1574990,
+   "type": "absorbed"
+  },
+  {
+   "ability": {
+    "abilityIcon": "spell_fire_flamebolt.jpg",
+    "guid": 18392,
+    "name": "Fireball",
+    "type": 4
+   },
+   "amount": 0,
+   "fight": 3,
+   "hitType": 14,
+   "isAoE": false,
+   "sourceID": 40,
+   "sourceIsFriendly": false,
+   "targetID": 11,
+   "targetIsFriendly": true,
+   "timestamp": 1577870,
+   "type": "damage"
+  },
+  {
+   "ability": {
+    "abilityIcon": "spell_fire_flamebolt.jpg",
+    "guid": 18392,
+    "name": "Fireball",
+    "type": 4
+   },
+   "amount": 0,
+   "fight": 3,
+   "hitType": 14,
+   "isAoE": false,
+   "sourceID": 40,
+   "sourceIsFriendly": false,
+   "targetID": 38,
+   "targetIsFriendly": true,
+   "timestamp": 1595324,
+   "type": "damage"
+  },
+  {
+   "ability": {
+    "abilityIcon": "spell_fire_flamebolt.jpg",
+    "guid": 18392,
+    "name": "Fireball",
+    "type": 4
+   },
+   "amount": 0,
+   "fight": 3,
+   "hitType": 14,
+   "isAoE": false,
+   "sourceID": 40,
+   "sourceIsFriendly": false,
+   "targetID": 11,
+   "targetIsFriendly": true,
+   "timestamp": 1601455,
+   "type": "damage"
+  },
+  {
+   "ability": {
+    "abilityIcon": "spell_shadow_charm.jpg",
+    "guid": 22686,
+    "name": "Bellowing Roar",
+    "type": 1
+   },
+   "amount": 0,
+   "fight": 3,
+   "hitType": 10,
+   "isAoE": false,
+   "sourceID": 40,
+   "sourceIsFriendly": false,
+   "targetID": 126,
+   "targetIsFriendly": true,
+   "timestamp": 1655014,
+   "type": "damage"
+  },
+  {
+   "ability": {
+    "abilityIcon": "spell_hunter_icetrap.jpg",
+    "guid": 13809,
+    "name": "Frost Trap",
+    "type": 16
+   },
+   "fight": 3,
+   "sourceID": 38,
+   "sourceIsFriendly": true,
+   "target": {
+    "guid": 164639,
+    "icon": "abilities/spell_hunter_icetrap.jpg",
+    "id": 127,
+    "name": "Frost Trap",
+    "type": "Pet"
+   },
+   "targetInstance": 2,
+   "targetIsFriendly": false,
+   "timestamp": 1672650,
+   "type": "create"
+  },
+  {
+   "ability": {
+    "abilityIcon": "spell_shadow_charm.jpg",
+    "guid": 22686,
+    "name": "Bellowing Roar",
+    "type": 1
+   },
+   "amount": 0,
+   "fight": 3,
+   "hitType": 10,
+   "isAoE": false,
+   "sourceID": 40,
+   "sourceIsFriendly": false,
+   "targetID": 126,
+   "targetIsFriendly": true,
+   "timestamp": 1779232,
+   "type": "damage"
+  },
+  {
+   "ability": {
+    "abilityIcon": "inv_misc_monsterscales_05.jpg",
+    "guid": 15847,
+    "name": "Tail Sweep",
+    "type": 1
+   },
+   "amount": 0,
+   "fight": 3,
+   "hitType": 10,
+   "isAoE": false,
+   "sourceID": 40,
+   "sourceIsFriendly": false,
+   "targetID": 126,
+   "targetIsFriendly": true,
+   "timestamp": 1785018,
+   "type": "damage"
+  },
+  {
+   "ability": {
+    "abilityIcon": "spell_hunter_icetrap.jpg",
+    "guid": 13809,
+    "name": "Frost Trap",
+    "type": 16
+   },
+   "fight": 3,
+   "sourceID": 38,
+   "sourceIsFriendly": true,
+   "target": {
+    "guid": 164639,
+    "icon": "abilities/spell_hunter_icetrap.jpg",
+    "id": 127,
+    "name": "Frost Trap",
+    "type": "Pet"
+   },
+   "targetInstance": 3,
+   "targetIsFriendly": false,
+   "timestamp": 1794785,
+   "type": "create"
+  },
+  {
+   "ability": {
+    "abilityIcon": "ability_druid_rake.jpg",
+    "guid": 3009,
+    "name": "Claw",
+    "type": 1
+   },
+   "amount": 0,
+   "fight": 3,
+   "hitType": 8,
+   "isAoE": false,
+   "sourceID": 126,
+   "sourceIsFriendly": true,
+   "targetID": 40,
+   "targetIsFriendly": false,
+   "timestamp": 1859099,
+   "type": "damage"
+  }
+ ]
+}

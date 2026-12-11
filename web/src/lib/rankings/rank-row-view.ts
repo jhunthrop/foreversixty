@@ -13,6 +13,7 @@ import type { RankingRow } from './api';
 import { rankingsCopy } from './copy';
 import { moderationLine, rankColor, rankPercentile, rankingDate } from './row-view';
 import { parseText } from '../report/format';
+import { importedLabel } from '../report/imported';
 import { clockSeconds } from '../format/duration';
 
 const MS_PER_SECOND = 1000;
@@ -121,8 +122,14 @@ export function rankRowView(row: RankingRow, board: RankBoardView): RankRowView 
         testid: 'ranking-report',
       },
     ],
-    ...(moderation === null ? {} : { note: { text: moderation } }),
+    ...rowNote(moderation, importedLabel(row.source)),
   };
+}
+
+/** The line under the name: a moderation state first, else the Warcraft Logs mark of an imported kill. */
+function rowNote(moderation: string | null, imported: string): { note?: RankNote } {
+  if (moderation !== null) return { note: { text: moderation } };
+  return imported === '' ? {} : { note: { text: imported } };
 }
 
 /** The kill in its report (the report alone when the row names no fight). */

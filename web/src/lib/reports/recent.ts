@@ -9,6 +9,7 @@
 import { AccountError, requestEnvelope } from '../account/api';
 import { query } from '../data/query';
 import { API_BASE_URL } from '../config';
+import type { ReportSource } from '../report/imported';
 
 export const RECENT_REPORTS_FAILED = 'Recent reports did not load';
 
@@ -40,6 +41,8 @@ export interface RecentReport {
   zone?: string;
   /** The credited character, as the single-report meta has it; null or absent when none. */
   logging_character?: string | { key?: string; name?: string } | null;
+  /** Where an imported report came from; absent on an uploaded one. */
+  source?: ReportSource;
 }
 
 /**

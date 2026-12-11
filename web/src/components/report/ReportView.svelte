@@ -115,6 +115,7 @@
   import { isSampleReport } from '../../lib/report/sample';
   import { pageTitle } from '../../lib/seo';
   import { reportCredit } from '../../lib/report/credit';
+  import { reportImport } from '../../lib/report/imported';
   import { homeRealmOf, setHomeRealm, unitLabel } from '../../lib/report/names.svelte';
   import { unitClassMap } from '../../lib/report/roster-class';
   import SummaryTab from './SummaryTab.svelte';
@@ -883,6 +884,8 @@
       scope, and Mechanics draws the whole raid however the scope is set. */
   const unitClasses = $derived(unitClassMap(file?.units ?? []));
   const credit = $derived(reportCredit(meta));
+  /** An imported night carries the Warcraft Logs mark where the credit would sit. */
+  const imported = $derived(reportImport(meta?.source));
   /** The heading: leads with the logging character when the report is credited. */
   const heading = $derived(
     meta === null ? '' : reportHeading(meta, credit.credited ? credit.name : undefined),
@@ -1976,6 +1979,7 @@
           pullActions={fight !== null && !nightMode}
           sample={isSampleReport(reportId)}
           {credit}
+          {imported}
           {live}
           {figure}
         >

@@ -50,6 +50,13 @@ describe('rankRowView', () => {
     expect(rankRowView({ ...ROW, state: 'removed' }, BOARD).note?.text).toBe('Removed by a moderator');
   });
 
+  it('marks a kill imported from Warcraft Logs; a moderation state still wins the line', () => {
+    expect(rankRowView({ ...ROW, source: 'wcl' }, BOARD).note?.text).toBe('Imported from Warcraft Logs');
+    expect(rankRowView({ ...ROW, source: 'wcl', state: 'removed' }, BOARD).note?.text).toBe(
+      'Removed by a moderator',
+    );
+  });
+
   it('names the spec under the guild on a board of several classes (the crest says the class)', () => {
     const view = rankRowView(ROW, { ...BOARD, multiClass: true });
     expect(view.sub).toBe('Olympus XXVII · Fury');

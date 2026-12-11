@@ -30,6 +30,8 @@ type RecentSummary struct {
 	BossCount  int       `json:"boss_count"`
 	// GuildName is empty when the report has no guild.
 	GuildName string `json:"guild_name,omitempty"`
+	// Source is where an imported report came from; absent on an uploaded report.
+	Source *SourceRef `json:"source,omitempty"`
 }
 
 // RecentPage is the body of GET /v1/reports/recent.

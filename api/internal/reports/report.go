@@ -61,6 +61,32 @@ type Report struct {
 	CompletedAt      *time.Time
 	// LogZone is the zone the engine read from the log, recorded at completion.
 	LogZone string
+	// Source and SourceCode name the site an imported report came from and its code there
+	// (SourceWCL); both are empty on an uploaded report.
+	Source     string
+	SourceCode string
+}
+
+// SourceWCL is the source of a report imported from Warcraft Logs (api/internal/wclimport).
+const SourceWCL = "wcl"
+
+// WCLHost is the Forever host on Warcraft Logs: the import reads its API, and an imported
+// report links back to its page there.
+const WCLHost = "https://forever.warcraftlogs.com"
+
+// SourceRef is where an imported report came from, as the API sends it.
+type SourceRef struct {
+	Kind string `json:"kind"`
+	Code string `json:"code"`
+	URL  string `json:"url"`
+}
+
+// SourceOf is the report's source as the API sends it, nil for an uploaded report.
+func SourceOf(source, code string) *SourceRef {
+	if source != SourceWCL || code == "" {
+		return nil
+	}
+	return &SourceRef{Kind: source, Code: code, URL: WCLHost + "/reports/" + code}
 }
 
 // DisplayZone is the zone a report is shown under: the uploader's own, else the one the
@@ -154,6 +180,9 @@ type View struct {
 	// LoggingCharacter is the character whose client wrote the log; null when the report names
 	// none.
 	LoggingCharacter *LoggingCharacter `json:"logging_character"`
+	// Source is where an imported report came from (Warcraft Logs, with a link to its page
+	// there); null on an uploaded report.
+	Source *SourceRef `json:"source"`
 	// TrashGroups is each zone's trash as one entry, only when the caller asks (?fold=trash):
 	// the apps draw these rows; the web folds report.json itself.
 	TrashGroups []TrashGroup `json:"trash_groups,omitempty"`

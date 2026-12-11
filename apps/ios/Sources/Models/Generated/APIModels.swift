@@ -7801,6 +7801,8 @@ public struct RankingRow: Codable, Sendable, Equatable {
     public let fightIndex: Int
     public let state: String
     public let executionScore: Double?
+    /// wcl when the kill comes from a report imported from Warcraft Logs; absent on an uploaded report
+    public let source: String?
 
     public init(
         rank: Int,
@@ -7817,7 +7819,8 @@ public struct RankingRow: Codable, Sendable, Equatable {
         reportId: String,
         fightIndex: Int,
         state: String,
-        executionScore: Double? = nil
+        executionScore: Double? = nil,
+        source: String? = nil
     ) {
         self.rank = rank
         self.player = player
@@ -7834,6 +7837,7 @@ public struct RankingRow: Codable, Sendable, Equatable {
         self.fightIndex = fightIndex
         self.state = state
         self.executionScore = executionScore
+        self.source = source
     }
 }
 
@@ -8183,6 +8187,8 @@ public struct Report: Codable, Sendable, Equatable {
     public let heartbeatAt: Date?
     /// The character whose client wrote the log; null when the report names none. name is the characters table's when the key resolves, else the key's last segment title-cased.
     public let loggingCharacter: ReportLoggingCharacter?
+    /// Where an imported report came from; null on an uploaded report. kind is wcl for a report imported from Warcraft Logs, code its report code there and url its page on forever.warcraftlogs.com. An imported report has no owner.
+    public let source: ReportSource?
     /// Where the island reads report.json and the per-fight files. Public and unlisted reports are served off the bucket by the site Worker; everything else points at /v1/reports/{id}/files, which redirects each object to a signed URL valid ten minutes.
     public let dataBaseUrl: String
     /// Only with ?fold=trash. Each zone's trash pulls as one entry, zone by zone in the order the night reached them, the web's fights.ts fightRows rule. Trash with no zone is never grouped and keeps its own rows. Empty when report.json cannot be read.
@@ -8204,6 +8210,7 @@ public struct Report: Codable, Sendable, Equatable {
         lastUploadAt: Date? = nil,
         heartbeatAt: Date? = nil,
         loggingCharacter: ReportLoggingCharacter? = nil,
+        source: ReportSource? = nil,
         dataBaseUrl: String,
         trashGroups: [TrashGroup]? = nil
     ) {
@@ -8222,6 +8229,7 @@ public struct Report: Codable, Sendable, Equatable {
         self.lastUploadAt = lastUploadAt
         self.heartbeatAt = heartbeatAt
         self.loggingCharacter = loggingCharacter
+        self.source = source
         self.dataBaseUrl = dataBaseUrl
         self.trashGroups = trashGroups
     }
@@ -8243,6 +8251,7 @@ public struct Report: Codable, Sendable, Equatable {
         lastUploadAt = try c.decodeIfPresent(Date.self, forKey: .lastUploadAt)
         heartbeatAt = try c.decodeIfPresent(Date.self, forKey: .heartbeatAt)
         loggingCharacter = try c.decodeIfPresent(ReportLoggingCharacter.self, forKey: .loggingCharacter)
+        source = try c.decodeIfPresent(ReportSource.self, forKey: .source)
         dataBaseUrl = try c.decode(String.self, forKey: .dataBaseUrl)
         trashGroups = try c.decodeIfPresent([TrashGroup].self, forKey: .trashGroups)
     }
@@ -8484,6 +8493,23 @@ public struct ReportRow: Codable, Sendable, Equatable {
         self.lastUploadAt = lastUploadAt
         self.heartbeatAt = heartbeatAt
         self.startedAt = startedAt
+    }
+}
+
+/// Where an imported report came from; null on an uploaded report. kind is wcl for a report imported from Warcraft Logs, code its report code there and url its page on forever.warcraftlogs.com. An imported report has no owner.
+public struct ReportSource: Codable, Sendable, Equatable {
+    public let kind: String
+    public let code: String
+    public let url: String
+
+    public init(
+        kind: String,
+        code: String,
+        url: String
+    ) {
+        self.kind = kind
+        self.code = code
+        self.url = url
     }
 }
 

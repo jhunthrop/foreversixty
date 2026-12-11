@@ -7,6 +7,7 @@ import (
 	"slices"
 
 	"github.com/jhunthrop/foreversixty/api/internal/rating"
+	"github.com/jhunthrop/foreversixty/api/internal/wclimport"
 )
 
 // jobCommand is one Cloud Run job the image runs: the first container argument names it.
@@ -19,6 +20,7 @@ type jobCommand struct {
 // budget): a new command is a row here, never another case.
 var extraJobs = slices.Concat([]jobCommand{
 	{rating.RebuildPreparationJobCommand, runRebuildPreparation},
+	{wclimport.JobCommand, runWCLImport},
 }, coachJobs, directoryJobs, supportJobs, lfgJobs)
 
 // setupCommands are run by hand from a checkout, never as Cloud Run jobs, so the deploy does

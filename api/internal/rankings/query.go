@@ -49,6 +49,9 @@ type Row struct {
 	// do that they actually did. Null means the spec is not validated
 	// or the fight predates scoring.
 	ExecutionScore *float64 `json:"execution_score"`
+	// Source is "wcl" when the kill comes from a report imported from Warcraft Logs; absent
+	// on an uploaded one.
+	Source string `json:"source,omitempty"`
 }
 
 // Page is a leaderboard page.
@@ -182,7 +185,7 @@ func rankedCTE(q Query, where, column string) string {
 		 )
 		 select c.rk, c.player_key, c.player_name, c.class, c.spec, c.val, c.ilvl, c.size, c.fought_at,
 		        c.duration_ms, c.talent_split, c.trinkets, c.buff_count, c.report_id, c.fight_index,
-		        c.state, c.execution_score, g.name, g.region, g.ruleset
+		        c.state, c.execution_score, g.name, g.region, g.ruleset, coalesce(r.source, '')
 		 from ranked c
 		 left join reports r on r.id = c.report_id
 		 left join guilds g on g.id = r.guild_id
@@ -201,7 +204,7 @@ func scanRanked(rows pgx.Rows) ([]Row, error) {
 		if err := rows.Scan(&r.Rank, &r.Player.Key, &r.Player.Name, &r.Player.Class, &r.Player.Spec,
 			&value, &r.Ilvl, &r.Size, &r.FoughtAt, &r.DurationMS, &r.TalentSplit, &r.Trinkets,
 			&r.BuffCount, &r.ReportID, &r.FightIndex, &r.State, &r.ExecutionScore,
-			&guildName, &region, &ruleset); err != nil {
+			&guildName, &region, &ruleset, &r.Source); err != nil {
 			return nil, fmt.Errorf("rankings: scan: %w", err)
 		}
 		if value != nil {
