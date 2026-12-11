@@ -13,7 +13,7 @@
       "passive": false,
       "cooldown_ms": 4000,
       "range_yd": 40.0,
-      "description": "Draws on the soul of the party member to shield them, absorbing 48 damage.  Lasts 30 sec.  While the shield holds, spellcasting will not be interrupted by damage.  Once shielded, the target cannot be shielded again for 15 sec.",
+      "description": "Draws on the soul of the party member to shield them, absorbing 62 damage.  Lasts 30 sec.  While the shield holds, spellcasting will not be interrupted by damage.  Once shielded, the target cannot be shielded again for 15 sec.",
       "icon": "spell_holy_powerwordshield"
     },
     "139": {
@@ -167,7 +167,7 @@
       "passive": false,
       "cooldown_ms": 4000,
       "range_yd": 40.0,
-      "description": "Draws on the soul of the party member to shield them, absorbing 92 damage.  Lasts 30 sec.  While the shield holds, spellcasting will not be interrupted by damage.  Once shielded, the target cannot be shielded again for 15 sec.",
+      "description": "Draws on the soul of the party member to shield them, absorbing 120 damage.  Lasts 30 sec.  While the shield holds, spellcasting will not be interrupted by damage.  Once shielded, the target cannot be shielded again for 15 sec.",
       "icon": "spell_holy_powerwordshield"
     },
     "594": {
@@ -223,7 +223,7 @@
       "passive": false,
       "cooldown_ms": 4000,
       "range_yd": 40.0,
-      "description": "Draws on the soul of the party member to shield them, absorbing 162 damage.  Lasts 30 sec.  While the shield holds, spellcasting will not be interrupted by damage.  Once shielded, the target cannot be shielded again for 15 sec.",
+      "description": "Draws on the soul of the party member to shield them, absorbing 210 damage.  Lasts 30 sec.  While the shield holds, spellcasting will not be interrupted by damage.  Once shielded, the target cannot be shielded again for 15 sec.",
       "icon": "spell_holy_powerwordshield"
     },
     "602": {
@@ -657,7 +657,7 @@
       "passive": false,
       "cooldown_ms": 4000,
       "range_yd": 40.0,
-      "description": "Draws on the soul of the party member to shield them, absorbing 236 damage.  Lasts 30 sec.  While the shield holds, spellcasting will not be interrupted by damage.  Once shielded, the target cannot be shielded again for 15 sec.",
+      "description": "Draws on the soul of the party member to shield them, absorbing 307 damage.  Lasts 30 sec.  While the shield holds, spellcasting will not be interrupted by damage.  Once shielded, the target cannot be shielded again for 15 sec.",
       "icon": "spell_holy_powerwordshield"
     },
     "6060": {
@@ -713,7 +713,7 @@
       "passive": false,
       "cooldown_ms": 4000,
       "range_yd": 40.0,
-      "description": "Draws on the soul of the party member to shield them, absorbing 302 damage.  Lasts 30 sec.  While the shield holds, spellcasting will not be interrupted by damage.  Once shielded, the target cannot be shielded again for 15 sec.",
+      "description": "Draws on the soul of the party member to shield them, absorbing 393 damage.  Lasts 30 sec.  While the shield holds, spellcasting will not be interrupted by damage.  Once shielded, the target cannot be shielded again for 15 sec.",
       "icon": "spell_holy_powerwordshield"
     },
     "6066": {
@@ -727,7 +727,7 @@
       "passive": false,
       "cooldown_ms": 4000,
       "range_yd": 40.0,
-      "description": "Draws on the soul of the party member to shield them, absorbing 381 damage.  Lasts 30 sec.  While the shield holds, spellcasting will not be interrupted by damage.  Once shielded, the target cannot be shielded again for 15 sec.",
+      "description": "Draws on the soul of the party member to shield them, absorbing 495 damage.  Lasts 30 sec.  While the shield holds, spellcasting will not be interrupted by damage.  Once shielded, the target cannot be shielded again for 15 sec.",
       "icon": "spell_holy_powerwordshield"
     },
     "6074": {
@@ -1301,7 +1301,7 @@
       "passive": false,
       "cooldown_ms": 4000,
       "range_yd": 40.0,
-      "description": "Draws on the soul of the party member to shield them, absorbing 485 damage.  Lasts 30 sec.  While the shield holds, spellcasting will not be interrupted by damage.  Once shielded, the target cannot be shielded again for 15 sec.",
+      "description": "Draws on the soul of the party member to shield them, absorbing 582 damage.  Lasts 30 sec.  While the shield holds, spellcasting will not be interrupted by damage.  Once shielded, the target cannot be shielded again for 15 sec.",
       "icon": "spell_holy_powerwordshield"
     },
     "10899": {
@@ -1315,7 +1315,7 @@
       "passive": false,
       "cooldown_ms": 4000,
       "range_yd": 40.0,
-      "description": "Draws on the soul of the party member to shield them, absorbing 608 damage.  Lasts 30 sec.  While the shield holds, spellcasting will not be interrupted by damage.  Once shielded, the target cannot be shielded again for 15 sec.",
+      "description": "Draws on the soul of the party member to shield them, absorbing 700 damage.  Lasts 30 sec.  While the shield holds, spellcasting will not be interrupted by damage.  Once shielded, the target cannot be shielded again for 15 sec.",
       "icon": "spell_holy_powerwordshield"
     },
     "10900": {
@@ -1329,7 +1329,7 @@
       "passive": false,
       "cooldown_ms": 4000,
       "range_yd": 40.0,
-      "description": "Draws on the soul of the party member to shield them, absorbing 769 damage.  Lasts 30 sec.  While the shield holds, spellcasting will not be interrupted by damage.  Once shielded, the target cannot be shielded again for 15 sec.",
+      "description": "Draws on the soul of the party member to shield them, absorbing 822 damage.  Lasts 30 sec.  While the shield holds, spellcasting will not be interrupted by damage.  Once shielded, the target cannot be shielded again for 15 sec.",
       "icon": "spell_holy_powerwordshield"
     },
     "10901": {

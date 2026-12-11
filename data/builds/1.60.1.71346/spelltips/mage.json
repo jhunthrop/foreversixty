@@ -195,7 +195,7 @@
       "passive": false,
       "cooldown_ms": 30000,
       "range_yd": 0.0,
-      "description": "Absorbs 162 Fire damage.  Lasts 30 sec.",
+      "description": "Absorbs 211 Fire damage.  Lasts 30 sec.",
       "icon": "spell_fire_firearmor"
     },
     "587": {
@@ -419,7 +419,7 @@
       "passive": false,
       "cooldown_ms": 0,
       "range_yd": 0.0,
-      "description": "Absorbs 120 physical damage, draining mana instead.  Drains 2 mana per damage absorbed.  Lasts 1 min.",
+      "description": "Absorbs 144 physical damage, draining mana instead.  Drains 2 mana per damage absorbed.  Lasts 1 min.",
       "icon": "spell_shadow_detectlesserinvisibility"
     },
     "1953": {
@@ -811,7 +811,7 @@
       "passive": false,
       "cooldown_ms": 30000,
       "range_yd": 0.0,
-      "description": "Absorbs (162 + Frost spell power * 0.1) Frost damage.  Lasts 30 sec.",
+      "description": "Absorbs (211 + Frost spell power * 0.1) Frost damage.  Lasts 30 sec.",
       "icon": "spell_frost_frostward"
     },
     "7300": {
@@ -1203,7 +1203,7 @@
       "passive": false,
       "cooldown_ms": 30000,
       "range_yd": 0.0,
-      "description": "Absorbs 285 Fire damage.  Lasts 30 sec.",
+      "description": "Absorbs 369 Fire damage.  Lasts 30 sec.",
       "icon": "spell_fire_firearmor"
     },
     "8458": {
@@ -1217,7 +1217,7 @@
       "passive": false,
       "cooldown_ms": 30000,
       "range_yd": 0.0,
-      "description": "Absorbs 463 Fire damage.  Lasts 30 sec.",
+      "description": "Absorbs 602 Fire damage.  Lasts 30 sec.",
       "icon": "spell_fire_firearmor"
     },
     "8461": {
@@ -1231,7 +1231,7 @@
       "passive": false,
       "cooldown_ms": 30000,
       "range_yd": 0.0,
-      "description": "Absorbs (284 + Frost spell power * 0.1) Frost damage.  Lasts 30 sec.",
+      "description": "Absorbs (369 + Frost spell power * 0.1) Frost damage.  Lasts 30 sec.",
       "icon": "spell_frost_frostward"
     },
     "8462": {
@@ -1245,7 +1245,7 @@
       "passive": false,
       "cooldown_ms": 30000,
       "range_yd": 0.0,
-      "description": "Absorbs (463 + Frost spell power * 0.1) Frost damage.  Lasts 30 sec.",
+      "description": "Absorbs (602 + Frost spell power * 0.1) Frost damage.  Lasts 30 sec.",
       "icon": "spell_frost_frostward"
     },
     "8492": {
@@ -1273,7 +1273,7 @@
       "passive": false,
       "cooldown_ms": 0,
       "range_yd": 0.0,
-      "description": "Absorbs 210 physical damage, draining mana instead.  Drains 2 mana per damage absorbed.  Lasts 1 min.",
+      "description": "Absorbs 252 physical damage, draining mana instead.  Drains 2 mana per damage absorbed.  Lasts 1 min.",
       "icon": "spell_shadow_detectlesserinvisibility"
     },
     "8495": {
@@ -1287,7 +1287,7 @@
       "passive": false,
       "cooldown_ms": 0,
       "range_yd": 0.0,
-      "description": "Absorbs 300 physical damage, draining mana instead.  Drains 2 mana per damage absorbed.  Lasts 1 min.",
+      "description": "Absorbs 360 physical damage, draining mana instead.  Drains 2 mana per damage absorbed.  Lasts 1 min.",
       "icon": "spell_shadow_detectlesserinvisibility"
     },
     "10053": {
@@ -1623,7 +1623,7 @@
       "passive": false,
       "cooldown_ms": 30000,
       "range_yd": 0.0,
-      "description": "Absorbs (668 + Frost spell power * 0.1) Frost damage.  Lasts 30 sec.",
+      "description": "Absorbs (768 + Frost spell power * 0.1) Frost damage.  Lasts 30 sec.",
       "icon": "spell_frost_frostward"
     },
     "10179": {
@@ -1721,7 +1721,7 @@
       "passive": false,
       "cooldown_ms": 0,
       "range_yd": 0.0,
-      "description": "Absorbs 390 physical damage, draining mana instead.  Drains 2 mana per damage absorbed.  Lasts 1 min.",
+      "description": "Absorbs 468 physical damage, draining mana instead.  Drains 2 mana per damage absorbed.  Lasts 1 min.",
       "icon": "spell_shadow_detectlesserinvisibility"
     },
     "10192": {
@@ -1735,7 +1735,7 @@
       "passive": false,
       "cooldown_ms": 0,
       "range_yd": 0.0,
-      "description": "Absorbs 480 physical damage, draining mana instead.  Drains 2 mana per damage absorbed.  Lasts 1 min.",
+      "description": "Absorbs 518 physical damage, draining mana instead.  Drains 2 mana per damage absorbed.  Lasts 1 min.",
       "icon": "spell_shadow_detectlesserinvisibility"
     },
     "10193": {
@@ -1945,7 +1945,7 @@
       "passive": false,
       "cooldown_ms": 30000,
       "range_yd": 0.0,
-      "description": "Absorbs 668 Fire damage.  Lasts 30 sec.",
+      "description": "Absorbs 768 Fire damage.  Lasts 30 sec.",
       "icon": "spell_fire_firearmor"
     },
     "10225": {
@@ -2533,7 +2533,7 @@
       "passive": false,
       "cooldown_ms": 30000,
       "range_yd": 0.0,
-      "description": "Shield yourself, absorbing (447.8 + Frost spell power * 0.1) damage and increasing your Frost damage by 15% for 1 min. While shielded, your Frost damage is increased by an additional 5% and you do not lose casting time when you take damage.",
+      "description": "Shield yourself, absorbing (537.4 + Frost spell power * 0.1) damage and increasing your Frost damage by 15% for 1 min. While shielded, your Frost damage is increased by an additional 5% and you do not lose casting time when you take damage.",
       "icon": "spell_ice_lament"
     },
     "11958": {
@@ -2869,7 +2869,7 @@
       "passive": false,
       "cooldown_ms": 30000,
       "range_yd": 0.0,
-      "description": "Shield yourself, absorbing (561.2 + Frost spell power * 0.1) damage and increasing your Frost damage by 15% for 1 min. While shielded, your Frost damage is increased by an additional 5% and you do not lose casting time when you take damage.",
+      "description": "Shield yourself, absorbing (672.8 + Frost spell power * 0.1) damage and increasing your Frost damage by 15% for 1 min. While shielded, your Frost damage is increased by an additional 5% and you do not lose casting time when you take damage.",
       "icon": "spell_ice_lament"
     },
     "13032": {
@@ -2883,7 +2883,7 @@
       "passive": false,
       "cooldown_ms": 30000,
       "range_yd": 0.0,
-      "description": "Shield yourself, absorbing (692.6 + Frost spell power * 0.1) damage and increasing your Frost damage by 15% for 1 min. While shielded, your Frost damage is increased by an additional 5% and you do not lose casting time when you take damage.",
+      "description": "Shield yourself, absorbing (762 + Frost spell power * 0.1) damage and increasing your Frost damage by 15% for 1 min. While shielded, your Frost damage is increased by an additional 5% and you do not lose casting time when you take damage.",
       "icon": "spell_ice_lament"
     },
     "13033": {

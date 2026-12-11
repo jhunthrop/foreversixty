@@ -38,7 +38,7 @@
   "SpellCooldowns": 103,
   "SpellDescriptionVariables": 3,
   "SpellDuration": 4,
-  "SpellEffect": 1777,
+  "SpellEffect": 1807,
   "SpellEquippedItems": 126,
   "SpellItemEnchantment": 10,
   "SpellLevels": 120,
@@ -326,9 +326,9 @@
   },
   "SpellEffect": {
    "added": 144,
-   "changed": 138,
+   "changed": 168,
    "removed": 1,
-   "sha256": "ef409d3119b556fe6de4dd267f0f9e175892ca48d1d5f6167a01aaf12521c4ca",
+   "sha256": "fae79e81d27bf155ad12088a66e842553f2f79bb0bf43cb6fc2c0a380d74822f",
    "withheld": 15
   },
   "SpellEquippedItems": {

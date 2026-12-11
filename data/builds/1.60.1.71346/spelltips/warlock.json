@@ -125,7 +125,7 @@
       "passive": false,
       "cooldown_ms": 0,
       "range_yd": 20.0,
-      "description": "Transfers 10 health every 1 second from the target to the caster. Lasts 5 sec.",
+      "description": "Transfers 12 health every 1 second from the target to the caster. Lasts 5 sec.",
       "icon": "spell_shadow_lifedrain02"
     },
     "691": {
@@ -223,7 +223,7 @@
       "passive": false,
       "cooldown_ms": 0,
       "range_yd": 20.0,
-      "description": "Transfers 14 health every 1 second from the target to the caster. Lasts 5 sec.",
+      "description": "Transfers 17 health every 1 second from the target to the caster. Lasts 5 sec.",
       "icon": "spell_shadow_lifedrain02"
     },
     "702": {
@@ -307,7 +307,7 @@
       "passive": false,
       "cooldown_ms": 0,
       "range_yd": 20.0,
-      "description": "Transfers 22 health every 1 second from the target to the caster. Lasts 5 sec.",
+      "description": "Transfers 26 health every 1 second from the target to the caster. Lasts 5 sec.",
       "icon": "spell_shadow_lifedrain02"
     },
     "710": {
@@ -1021,7 +1021,7 @@
       "passive": false,
       "cooldown_ms": 0,
       "range_yd": 20.0,
-      "description": "Transfers 28 health every 1 second from the target to the caster. Lasts 5 sec.",
+      "description": "Transfers 34 health every 1 second from the target to the caster. Lasts 5 sec.",
       "icon": "spell_shadow_lifedrain02"
     },
     "7658": {
@@ -1357,7 +1357,7 @@
       "passive": false,
       "cooldown_ms": 0,
       "range_yd": 20.0,
-      "description": "Transfers 39 health every 1 second from the target to the caster. Lasts 5 sec.",
+      "description": "Transfers 43 health every 1 second from the target to the caster. Lasts 5 sec.",
       "icon": "spell_shadow_lifedrain02"
     },
     "11700": {
