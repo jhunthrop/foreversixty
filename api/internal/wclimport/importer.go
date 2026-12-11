@@ -138,31 +138,65 @@ func encounterRaids(ctx context.Context, src Source) (map[int64]Raid, error) {
 	return out, nil
 }
 
-// rankedCodes is every report code on the tier's rankings, each once, in the order found.
+// rankedCodes is every report code on the tier's rankings, each once, taken from the bosses'
+// boards in turn so a capped run reaches every boss (Onyxia's id sorts after Hyjal's thirteen).
 // A budget that runs out mid-walk returns what was found with ErrBudget.
 func rankedCodes(ctx context.Context, src Source, raids map[int64]Raid, pages int) ([]string, error) {
-	seen := map[string]bool{}
-	var out []string
+	var boards [][]string
+	var walkErr error
 	for _, encounter := range sortedKeys(raids) {
-		for _, metric := range Metrics {
-			for page := 1; page <= max(pages, 1); page++ {
-				r, err := src.Rankings(ctx, encounter, metric, page)
-				if err != nil {
-					return out, err
+		codes, err := encounterCodes(ctx, src, encounter, pages)
+		boards = append(boards, codes)
+		if err != nil {
+			walkErr = err
+			break
+		}
+	}
+	return roundRobin(boards), walkErr
+}
+
+// encounterCodes is the report codes on one boss's boards, in board order.
+func encounterCodes(ctx context.Context, src Source, encounter int64, pages int) ([]string, error) {
+	var out []string
+	for _, metric := range Metrics {
+		for page := 1; page <= max(pages, 1); page++ {
+			r, err := src.Rankings(ctx, encounter, metric, page)
+			if err != nil {
+				return out, err
+			}
+			for _, row := range r.Rankings {
+				if row.ReportID != "" {
+					out = append(out, row.ReportID)
 				}
-				for _, row := range r.Rankings {
-					if row.ReportID != "" && !seen[row.ReportID] {
-						seen[row.ReportID] = true
-						out = append(out, row.ReportID)
-					}
-				}
-				if !r.HasMorePages {
-					break
-				}
+			}
+			if !r.HasMorePages {
+				break
 			}
 		}
 	}
 	return out, nil
+}
+
+// roundRobin takes one code from each list in turn, each code once.
+func roundRobin(lists [][]string) []string {
+	seen := map[string]bool{}
+	var out []string
+	for i := 0; ; i++ {
+		more := false
+		for _, list := range lists {
+			if i >= len(list) {
+				continue
+			}
+			more = true
+			if code := list[i]; !seen[code] {
+				seen[code] = true
+				out = append(out, code)
+			}
+		}
+		if !more {
+			return out
+		}
+	}
 }
 
 // importReport converts one WCL report's boss pulls to a log, stores it as an upload, makes

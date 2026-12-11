@@ -139,6 +139,13 @@ func TestRunImportsEachNewReportOnce(t *testing.T) {
 	}
 }
 
+func TestRoundRobinReachesEveryBoss(t *testing.T) {
+	got := strings.Join(roundRobin([][]string{{"A", "B", "C"}, {"B", "D"}, {}, {"E"}}), ",")
+	if got != "A,B,E,D,C" {
+		t.Fatalf("order = %s", got)
+	}
+}
+
 func TestRunStopsAtMaxReports(t *testing.T) {
 	src := &fakeSource{t: t, rankings: map[string][]string{"dps": {"A", "B", "C"}}}
 	st := &fakeStore{imported: map[string]bool{}, finished: map[string]string{}}
