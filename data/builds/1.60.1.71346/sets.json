@@ -5695,11 +5695,11 @@
       },
       {
         "pieces": 6,
-        "description": "+40 Attack Power."
+        "description": "Increases damage and healing done by magical spells and effects by up to 23."
       },
       {
         "pieces": 6,
-        "description": "Increases damage and healing done by magical spells and effects by up to 23."
+        "description": "+40 Attack Power."
       }
     ]
   },

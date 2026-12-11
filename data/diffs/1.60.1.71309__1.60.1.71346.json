@@ -132,6 +132,54 @@
           "superseded_by": null
         },
         {
+          "id": 266151,
+          "name": "Twisted Bough of the World Tree",
+          "quality": 4,
+          "item_level": 62,
+          "required_level": 60,
+          "class_id": 2,
+          "subclass_id": 10,
+          "inventory_type": 17,
+          "suffixes": [],
+          "faction_restriction": "",
+          "required_level_source": "wowhead",
+          "stats_source": "wowhead",
+          "client_unconfirmed": false,
+          "superseded_by": null
+        },
+        {
+          "id": 266152,
+          "name": "Bough of the World Tree",
+          "quality": 4,
+          "item_level": 65,
+          "required_level": 60,
+          "class_id": 2,
+          "subclass_id": 10,
+          "inventory_type": 17,
+          "suffixes": [],
+          "faction_restriction": "",
+          "required_level_source": "wowhead",
+          "stats_source": "wowhead",
+          "client_unconfirmed": false,
+          "superseded_by": null
+        },
+        {
+          "id": 266153,
+          "name": "Taldramir, the Whispering Wood",
+          "quality": 5,
+          "item_level": 65,
+          "required_level": 60,
+          "class_id": 2,
+          "subclass_id": 10,
+          "inventory_type": 17,
+          "suffixes": [],
+          "faction_restriction": "",
+          "required_level_source": "wowhead",
+          "stats_source": "wowhead",
+          "client_unconfirmed": false,
+          "superseded_by": null
+        },
+        {
           "id": 278202,
           "name": "Dreampiercer",
           "quality": 4,
@@ -2692,6 +2740,22 @@
           "superseded_by": null
         },
         {
+          "id": 278488,
+          "name": "Thaloruun, Crown of the Wild King",
+          "quality": 4,
+          "item_level": 75,
+          "required_level": 60,
+          "class_id": 4,
+          "subclass_id": 2,
+          "inventory_type": 1,
+          "suffixes": [],
+          "faction_restriction": "",
+          "required_level_source": null,
+          "stats_source": null,
+          "client_unconfirmed": false,
+          "superseded_by": null
+        },
+        {
           "id": 278495,
           "name": "King's Covenant",
           "quality": 4,
@@ -4468,6 +4532,22 @@
           "superseded_by": null
         },
         {
+          "id": 280205,
+          "name": "Cloak of Wild Majesty",
+          "quality": 4,
+          "item_level": 65,
+          "required_level": 60,
+          "class_id": 4,
+          "subclass_id": 1,
+          "inventory_type": 16,
+          "suffixes": [],
+          "faction_restriction": "",
+          "required_level_source": null,
+          "stats_source": null,
+          "client_unconfirmed": false,
+          "superseded_by": null
+        },
+        {
           "id": 280206,
           "name": "Abysswalker Greathammer",
           "quality": 4,
@@ -4476,6 +4556,22 @@
           "class_id": 2,
           "subclass_id": 5,
           "inventory_type": 17,
+          "suffixes": [],
+          "faction_restriction": "",
+          "required_level_source": null,
+          "stats_source": null,
+          "client_unconfirmed": false,
+          "superseded_by": null
+        },
+        {
+          "id": 280207,
+          "name": "Amalgamation Splitter",
+          "quality": 4,
+          "item_level": 65,
+          "required_level": 60,
+          "class_id": 2,
+          "subclass_id": 0,
+          "inventory_type": 13,
           "suffixes": [],
           "faction_restriction": "",
           "required_level_source": null,
@@ -13004,6 +13100,10 @@
           "name": "Poison Charge"
         },
         {
+          "id": 1300599,
+          "name": "Execute"
+        },
+        {
           "id": 1301181,
           "name": "Crushing Waters"
         },
@@ -13325,6 +13425,156 @@
       "added": [],
       "removed": [],
       "changed": [
+        {
+          "id": 1667,
+          "before": {
+            "id": 1667,
+            "name": "Feralheart Raiment",
+            "item_ids": [
+              226772,
+              226773,
+              226774,
+              226775,
+              226776,
+              226777,
+              226778,
+              226779,
+              226780,
+              226781,
+              226782,
+              226783,
+              226784,
+              226785,
+              226786,
+              226787,
+              226788,
+              226789,
+              226790,
+              226791,
+              226792,
+              226793,
+              226794,
+              226795,
+              226796,
+              226797,
+              226798,
+              226799,
+              226801,
+              226802,
+              226803,
+              226804,
+              226815,
+              226816,
+              226817,
+              226818,
+              226819,
+              226820,
+              226821,
+              226822
+            ],
+            "bonuses": [
+              {
+                "pieces": 2,
+                "description": "+8 All Resistances."
+              },
+              {
+                "pieces": 3,
+                "description": "Restores 8 mana per 5 sec."
+              },
+              {
+                "pieces": 4,
+                "description": "Chance on spellcast to restore 200 Mana, on melee attack to regenerate 20 Energy over 5 sec, and when struck by a melee attack to generate 10 Rage."
+              },
+              {
+                "pieces": 5,
+                "description": "When struck in combat, has a 5% chance to increase your movement speed by 10% for 8 sec. Can only occur once every 60 sec."
+              },
+              {
+                "pieces": 6,
+                "description": "+40 Attack Power."
+              },
+              {
+                "pieces": 6,
+                "description": "Increases damage and healing done by magical spells and effects by up to 23."
+              }
+            ]
+          },
+          "after": {
+            "id": 1667,
+            "name": "Feralheart Raiment",
+            "item_ids": [
+              226772,
+              226773,
+              226774,
+              226775,
+              226776,
+              226777,
+              226778,
+              226779,
+              226780,
+              226781,
+              226782,
+              226783,
+              226784,
+              226785,
+              226786,
+              226787,
+              226788,
+              226789,
+              226790,
+              226791,
+              226792,
+              226793,
+              226794,
+              226795,
+              226796,
+              226797,
+              226798,
+              226799,
+              226801,
+              226802,
+              226803,
+              226804,
+              226815,
+              226816,
+              226817,
+              226818,
+              226819,
+              226820,
+              226821,
+              226822
+            ],
+            "bonuses": [
+              {
+                "pieces": 2,
+                "description": "+8 All Resistances."
+              },
+              {
+                "pieces": 3,
+                "description": "Restores 8 mana per 5 sec."
+              },
+              {
+                "pieces": 4,
+                "description": "Chance on spellcast to restore 200 Mana, on melee attack to regenerate 20 Energy over 5 sec, and when struck by a melee attack to generate 10 Rage."
+              },
+              {
+                "pieces": 5,
+                "description": "When struck in combat, has a 5% chance to increase your movement speed by 10% for 8 sec. Can only occur once every 60 sec."
+              },
+              {
+                "pieces": 6,
+                "description": "Increases damage and healing done by magical spells and effects by up to 23."
+              },
+              {
+                "pieces": 6,
+                "description": "+40 Attack Power."
+              }
+            ]
+          },
+          "fields": [
+            "bonuses"
+          ]
+        },
         {
           "id": 2098,
           "before": {

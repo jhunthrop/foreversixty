@@ -226,6 +226,16 @@
               "inventory_type": 8
             },
             {
+              "item_id": 278920,
+              "name": "Talusguard Legplates",
+              "quality": 4,
+              "item_level": 65,
+              "required_level": 60,
+              "class_id": 4,
+              "subclass_id": 4,
+              "inventory_type": 7
+            },
+            {
               "item_id": 278921,
               "name": "Ring of Violet Diamonds",
               "quality": 4,
@@ -301,6 +311,16 @@
               "class_id": 4,
               "subclass_id": 2,
               "inventory_type": 7
+            },
+            {
+              "item_id": 278959,
+              "name": "Skyhowl Spaulder",
+              "quality": 4,
+              "item_level": 65,
+              "required_level": 60,
+              "class_id": 4,
+              "subclass_id": 3,
+              "inventory_type": 3
             },
             {
               "item_id": 278960,
@@ -868,6 +888,16 @@
               "inventory_type": 1
             },
             {
+              "item_id": 278274,
+              "name": "Summitrider Footpads",
+              "quality": 4,
+              "item_level": 65,
+              "required_level": 60,
+              "class_id": 4,
+              "subclass_id": 2,
+              "inventory_type": 8
+            },
+            {
               "item_id": 278275,
               "name": "Cuirass of the Broken Oath",
               "quality": 4,
@@ -936,6 +966,36 @@
               "class_id": 4,
               "subclass_id": 4,
               "inventory_type": 5
+            },
+            {
+              "item_id": 278297,
+              "name": "Thundercrest Pauldrons",
+              "quality": 4,
+              "item_level": 65,
+              "required_level": 60,
+              "class_id": 4,
+              "subclass_id": 4,
+              "inventory_type": 3
+            },
+            {
+              "item_id": 278298,
+              "name": "Skywarden Pendant",
+              "quality": 4,
+              "item_level": 65,
+              "required_level": 60,
+              "class_id": 4,
+              "subclass_id": 0,
+              "inventory_type": 2
+            },
+            {
+              "item_id": 278537,
+              "name": "Great-Horn Gauntlets",
+              "quality": 4,
+              "item_level": 65,
+              "required_level": 60,
+              "class_id": 4,
+              "subclass_id": 4,
+              "inventory_type": 10
             },
             {
               "item_id": 278546,
@@ -1113,6 +1173,16 @@
               "class_id": 4,
               "subclass_id": 3,
               "inventory_type": 1
+            },
+            {
+              "item_id": 278538,
+              "name": "Oath of Elune",
+              "quality": 4,
+              "item_level": 65,
+              "required_level": 60,
+              "class_id": 4,
+              "subclass_id": 0,
+              "inventory_type": 2
             }
           ],
           "dropped_items": []
@@ -1166,6 +1236,16 @@
               "class_id": 4,
               "subclass_id": 2,
               "inventory_type": 10
+            },
+            {
+              "item_id": 278410,
+              "name": "Spaulders of the King's Hunt",
+              "quality": 4,
+              "item_level": 65,
+              "required_level": 60,
+              "class_id": 4,
+              "subclass_id": 3,
+              "inventory_type": 3
             },
             {
               "item_id": 278412,
@@ -1335,6 +1415,16 @@
               "inventory_type": 2
             },
             {
+              "item_id": 278497,
+              "name": "Cord of Ancient Burden",
+              "quality": 4,
+              "item_level": 75,
+              "required_level": 60,
+              "class_id": 4,
+              "subclass_id": 2,
+              "inventory_type": 6
+            },
+            {
               "item_id": 278511,
               "name": "Kaldorei Resistance Leggings",
               "quality": 4,
@@ -1412,6 +1502,16 @@
               "inventory_type": 6
             },
             {
+              "item_id": 278430,
+              "name": "Rothide Handguards",
+              "quality": 4,
+              "item_level": 65,
+              "required_level": 60,
+              "class_id": 4,
+              "subclass_id": 2,
+              "inventory_type": 10
+            },
+            {
               "item_id": 278431,
               "name": "Pauldrons of the Hollow God",
               "quality": 4,
@@ -1430,6 +1530,16 @@
               "class_id": 4,
               "subclass_id": 4,
               "inventory_type": 1
+            },
+            {
+              "item_id": 278433,
+              "name": "Loop of Lingering Echoes",
+              "quality": 4,
+              "item_level": 65,
+              "required_level": 60,
+              "class_id": 4,
+              "subclass_id": 0,
+              "inventory_type": 11
             },
             {
               "item_id": 278434,
@@ -1462,6 +1572,16 @@
               "inventory_type": 7
             },
             {
+              "item_id": 278438,
+              "name": "Soulwake Gauntlets",
+              "quality": 4,
+              "item_level": 65,
+              "required_level": 60,
+              "class_id": 4,
+              "subclass_id": 3,
+              "inventory_type": 10
+            },
+            {
               "item_id": 278439,
               "name": "Monolith Sabatons",
               "quality": 4,
@@ -1470,6 +1590,16 @@
               "class_id": 4,
               "subclass_id": 4,
               "inventory_type": 8
+            },
+            {
+              "item_id": 278440,
+              "name": "Totem of The Undergrove",
+              "quality": 4,
+              "item_level": 65,
+              "required_level": 60,
+              "class_id": 4,
+              "subclass_id": 9,
+              "inventory_type": 28
             },
             {
               "item_id": 278442,
@@ -1607,6 +1737,16 @@
               "class_id": 4,
               "subclass_id": 4,
               "inventory_type": 7
+            },
+            {
+              "item_id": 278505,
+              "name": "Shackles of Lost Sisters",
+              "quality": 4,
+              "item_level": 75,
+              "required_level": 60,
+              "class_id": 4,
+              "subclass_id": 1,
+              "inventory_type": 9
             }
           ],
           "dropped_items": []

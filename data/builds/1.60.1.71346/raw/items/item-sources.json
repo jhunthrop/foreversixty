@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T03:05:39.933744+00:00",
+ "generated_at": "2026-12-11T15:03:50.631985+00:00",
  "source": {
   "wowhead": {
    "note": "scraped per item id, ONLY for ids the fork database names no source for at all; see pipeline.wowhead_item_sources for the URL pattern, the four listviews read, and the politeness rules. An item no page covers yet may instead carry the drop rows wowhead's gear-planner payload states for it (pipeline.planner_sources)."
@@ -810644,6 +810644,29 @@
    "source": "wowhead",
    "fetched_at": "2026-12-10T15:35:08.304192+00:00"
   },
+  "278222": {
+   "dropped_by": [
+    {
+     "npc_id": 253861,
+     "name": "Elder Minderel",
+     "zone_ids": [
+      16597
+     ],
+     "min_level": null,
+     "max_level": null,
+     "chance": null,
+     "cost_money": 0,
+     "cost_item_ids": []
+    }
+   ],
+   "sold_by": [],
+   "crafted_by": [],
+   "quest_rewards": [],
+   "required_faction_id": null,
+   "required_standing_raw": null,
+   "source": "wowhead",
+   "fetched_at": "2026-12-11T15:03:49.799965+00:00"
+  },
   "278226": {
    "dropped_by": [
     {
@@ -810966,6 +810989,29 @@
    "source": "wowhead",
    "fetched_at": "2026-12-10T15:35:08.304192+00:00"
   },
+  "278255": {
+   "dropped_by": [
+    {
+     "npc_id": 250081,
+     "name": "Vaelorian",
+     "zone_ids": [
+      16597
+     ],
+     "min_level": null,
+     "max_level": null,
+     "chance": null,
+     "cost_money": 0,
+     "cost_item_ids": []
+    }
+   ],
+   "sold_by": [],
+   "crafted_by": [],
+   "quest_rewards": [],
+   "required_faction_id": null,
+   "required_standing_raw": null,
+   "source": "wowhead",
+   "fetched_at": "2026-12-11T15:03:49.799965+00:00"
+  },
   "278256": {
    "dropped_by": [
     {
@@ -811012,6 +811058,29 @@
    "source": "wowhead",
    "fetched_at": "2026-12-10T15:35:08.304192+00:00"
   },
+  "278258": {
+   "dropped_by": [
+    {
+     "npc_id": 250081,
+     "name": "Vaelorian",
+     "zone_ids": [
+      16597
+     ],
+     "min_level": null,
+     "max_level": null,
+     "chance": null,
+     "cost_money": 0,
+     "cost_item_ids": []
+    }
+   ],
+   "sold_by": [],
+   "crafted_by": [],
+   "quest_rewards": [],
+   "required_faction_id": null,
+   "required_standing_raw": null,
+   "source": "wowhead",
+   "fetched_at": "2026-12-11T15:03:49.799965+00:00"
+  },
   "278259": {
    "dropped_by": [
     {
@@ -811057,6 +811126,29 @@
    "required_standing_raw": null,
    "source": "wowhead",
    "fetched_at": "2026-12-10T15:35:08.304192+00:00"
+  },
+  "278263": {
+   "dropped_by": [
+    {
+     "npc_id": 250081,
+     "name": "Vaelorian",
+     "zone_ids": [
+      16597
+     ],
+     "min_level": null,
+     "max_level": null,
+     "chance": null,
+     "cost_money": 0,
+     "cost_item_ids": []
+    }
+   ],
+   "sold_by": [],
+   "crafted_by": [],
+   "quest_rewards": [],
+   "required_faction_id": null,
+   "required_standing_raw": null,
+   "source": "wowhead",
+   "fetched_at": "2026-12-11T15:03:49.799965+00:00"
   },
   "278264": {
    "dropped_by": [
@@ -811219,6 +811311,29 @@
    "source": "wowhead",
    "fetched_at": "2026-12-10T15:35:08.304192+00:00"
   },
+  "278274": {
+   "dropped_by": [
+    {
+     "npc_id": 257638,
+     "name": "Sylvestris Dusksong",
+     "zone_ids": [
+      16597
+     ],
+     "min_level": null,
+     "max_level": null,
+     "chance": null,
+     "cost_money": 0,
+     "cost_item_ids": []
+    }
+   ],
+   "sold_by": [],
+   "crafted_by": [],
+   "quest_rewards": [],
+   "required_faction_id": null,
+   "required_standing_raw": null,
+   "source": "wowhead",
+   "fetched_at": "2026-12-11T15:03:49.799965+00:00"
+  },
   "278275": {
    "dropped_by": [
     {
@@ -811379,6 +811494,52 @@
    "required_standing_raw": null,
    "source": "wowhead",
    "fetched_at": "2026-12-10T22:45:18.445589+00:00"
+  },
+  "278297": {
+   "dropped_by": [
+    {
+     "npc_id": 257638,
+     "name": "Sylvestris Dusksong",
+     "zone_ids": [
+      16597
+     ],
+     "min_level": null,
+     "max_level": null,
+     "chance": null,
+     "cost_money": 0,
+     "cost_item_ids": []
+    }
+   ],
+   "sold_by": [],
+   "crafted_by": [],
+   "quest_rewards": [],
+   "required_faction_id": null,
+   "required_standing_raw": null,
+   "source": "wowhead",
+   "fetched_at": "2026-12-11T15:03:49.799965+00:00"
+  },
+  "278298": {
+   "dropped_by": [
+    {
+     "npc_id": 257638,
+     "name": "Sylvestris Dusksong",
+     "zone_ids": [
+      16597
+     ],
+     "min_level": null,
+     "max_level": null,
+     "chance": null,
+     "cost_money": 0,
+     "cost_item_ids": []
+    }
+   ],
+   "sold_by": [],
+   "crafted_by": [],
+   "quest_rewards": [],
+   "required_faction_id": null,
+   "required_standing_raw": null,
+   "source": "wowhead",
+   "fetched_at": "2026-12-11T15:03:49.799965+00:00"
   },
   "278299": {
    "dropped_by": [
@@ -811794,6 +811955,29 @@
    "source": "wowhead",
    "fetched_at": "2026-12-10T15:35:08.304192+00:00"
   },
+  "278322": {
+   "dropped_by": [
+    {
+     "npc_id": 253861,
+     "name": "Elder Minderel",
+     "zone_ids": [
+      16597
+     ],
+     "min_level": null,
+     "max_level": null,
+     "chance": null,
+     "cost_money": 0,
+     "cost_item_ids": []
+    }
+   ],
+   "sold_by": [],
+   "crafted_by": [],
+   "quest_rewards": [],
+   "required_faction_id": null,
+   "required_standing_raw": null,
+   "source": "wowhead",
+   "fetched_at": "2026-12-11T15:03:49.799965+00:00"
+  },
   "278389": {
    "dropped_by": [
     {
@@ -811885,6 +812069,52 @@
    "required_standing_raw": null,
    "source": "wowhead",
    "fetched_at": "2026-12-10T15:35:08.304192+00:00"
+  },
+  "278407": {
+   "dropped_by": [
+    {
+     "npc_id": 250085,
+     "name": "Mave Whisperwind",
+     "zone_ids": [
+      16597
+     ],
+     "min_level": null,
+     "max_level": null,
+     "chance": null,
+     "cost_money": 0,
+     "cost_item_ids": []
+    }
+   ],
+   "sold_by": [],
+   "crafted_by": [],
+   "quest_rewards": [],
+   "required_faction_id": null,
+   "required_standing_raw": null,
+   "source": "wowhead",
+   "fetched_at": "2026-12-11T15:03:49.799965+00:00"
+  },
+  "278410": {
+   "dropped_by": [
+    {
+     "npc_id": 250074,
+     "name": "Tracker Stillwind",
+     "zone_ids": [
+      16597
+     ],
+     "min_level": null,
+     "max_level": null,
+     "chance": null,
+     "cost_money": 0,
+     "cost_item_ids": []
+    }
+   ],
+   "sold_by": [],
+   "crafted_by": [],
+   "quest_rewards": [],
+   "required_faction_id": null,
+   "required_standing_raw": null,
+   "source": "wowhead",
+   "fetched_at": "2026-12-11T15:03:49.799965+00:00"
   },
   "278412": {
    "dropped_by": [
@@ -812231,6 +812461,29 @@
    "source": "wowhead",
    "fetched_at": "2026-12-10T15:35:08.304192+00:00"
   },
+  "278430": {
+   "dropped_by": [
+    {
+     "npc_id": 250075,
+     "name": "Gharalis the Abyssal",
+     "zone_ids": [
+      16597
+     ],
+     "min_level": null,
+     "max_level": null,
+     "chance": null,
+     "cost_money": 0,
+     "cost_item_ids": []
+    }
+   ],
+   "sold_by": [],
+   "crafted_by": [],
+   "quest_rewards": [],
+   "required_faction_id": null,
+   "required_standing_raw": null,
+   "source": "wowhead",
+   "fetched_at": "2026-12-11T15:03:49.799965+00:00"
+  },
   "278431": {
    "dropped_by": [
     {
@@ -812276,6 +812529,29 @@
    "required_standing_raw": null,
    "source": "wowhead",
    "fetched_at": "2026-12-10T15:35:08.304192+00:00"
+  },
+  "278433": {
+   "dropped_by": [
+    {
+     "npc_id": 250075,
+     "name": "Gharalis the Abyssal",
+     "zone_ids": [
+      16597
+     ],
+     "min_level": null,
+     "max_level": null,
+     "chance": null,
+     "cost_money": 0,
+     "cost_item_ids": []
+    }
+   ],
+   "sold_by": [],
+   "crafted_by": [],
+   "quest_rewards": [],
+   "required_faction_id": null,
+   "required_standing_raw": null,
+   "source": "wowhead",
+   "fetched_at": "2026-12-11T15:03:49.799965+00:00"
   },
   "278434": {
    "dropped_by": [
@@ -812346,6 +812622,29 @@
    "source": "wowhead",
    "fetched_at": "2026-12-10T15:35:08.304192+00:00"
   },
+  "278438": {
+   "dropped_by": [
+    {
+     "npc_id": 250075,
+     "name": "Gharalis the Abyssal",
+     "zone_ids": [
+      16597
+     ],
+     "min_level": null,
+     "max_level": null,
+     "chance": null,
+     "cost_money": 0,
+     "cost_item_ids": []
+    }
+   ],
+   "sold_by": [],
+   "crafted_by": [],
+   "quest_rewards": [],
+   "required_faction_id": null,
+   "required_standing_raw": null,
+   "source": "wowhead",
+   "fetched_at": "2026-12-11T15:03:49.799965+00:00"
+  },
   "278439": {
    "dropped_by": [
     {
@@ -812368,6 +812667,29 @@
    "required_standing_raw": null,
    "source": "wowhead",
    "fetched_at": "2026-12-10T15:35:08.304192+00:00"
+  },
+  "278440": {
+   "dropped_by": [
+    {
+     "npc_id": 250075,
+     "name": "Gharalis the Abyssal",
+     "zone_ids": [
+      16597
+     ],
+     "min_level": null,
+     "max_level": null,
+     "chance": null,
+     "cost_money": 0,
+     "cost_item_ids": []
+    }
+   ],
+   "sold_by": [],
+   "crafted_by": [],
+   "quest_rewards": [],
+   "required_faction_id": null,
+   "required_standing_raw": null,
+   "source": "wowhead",
+   "fetched_at": "2026-12-11T15:03:49.799965+00:00"
   },
   "278442": {
    "dropped_by": [
@@ -812711,6 +813033,52 @@
    "source": "wowhead",
    "fetched_at": "2026-12-10T15:35:08.304192+00:00"
   },
+  "278497": {
+   "dropped_by": [
+    {
+     "npc_id": 250076,
+     "name": "Ancient of Decay",
+     "zone_ids": [
+      16597
+     ],
+     "min_level": null,
+     "max_level": null,
+     "chance": null,
+     "cost_money": 0,
+     "cost_item_ids": []
+    }
+   ],
+   "sold_by": [],
+   "crafted_by": [],
+   "quest_rewards": [],
+   "required_faction_id": null,
+   "required_standing_raw": null,
+   "source": "wowhead",
+   "fetched_at": "2026-12-11T15:03:49.799965+00:00"
+  },
+  "278501": {
+   "dropped_by": [
+    {
+     "npc_id": 253861,
+     "name": "Elder Minderel",
+     "zone_ids": [
+      16597
+     ],
+     "min_level": null,
+     "max_level": null,
+     "chance": null,
+     "cost_money": 0,
+     "cost_item_ids": []
+    }
+   ],
+   "sold_by": [],
+   "crafted_by": [],
+   "quest_rewards": [],
+   "required_faction_id": null,
+   "required_standing_raw": null,
+   "source": "wowhead",
+   "fetched_at": "2026-12-11T15:03:49.799965+00:00"
+  },
   "278503": {
    "dropped_by": [
     {
@@ -812756,6 +813124,29 @@
    "required_standing_raw": null,
    "source": "wowhead",
    "fetched_at": "2026-12-10T15:35:08.304192+00:00"
+  },
+  "278505": {
+   "dropped_by": [
+    {
+     "npc_id": 250077,
+     "name": "Kathris",
+     "zone_ids": [
+      16597
+     ],
+     "min_level": null,
+     "max_level": null,
+     "chance": null,
+     "cost_money": 0,
+     "cost_item_ids": []
+    }
+   ],
+   "sold_by": [],
+   "crafted_by": [],
+   "quest_rewards": [],
+   "required_faction_id": null,
+   "required_standing_raw": null,
+   "source": "wowhead",
+   "fetched_at": "2026-12-11T15:03:49.799965+00:00"
   },
   "278508": {
    "dropped_by": [
@@ -812963,6 +813354,52 @@
    "required_standing_raw": null,
    "source": "wowhead",
    "fetched_at": "2026-12-10T15:35:08.304192+00:00"
+  },
+  "278537": {
+   "dropped_by": [
+    {
+     "npc_id": 257638,
+     "name": "Sylvestris Dusksong",
+     "zone_ids": [
+      16597
+     ],
+     "min_level": null,
+     "max_level": null,
+     "chance": null,
+     "cost_money": 0,
+     "cost_item_ids": []
+    }
+   ],
+   "sold_by": [],
+   "crafted_by": [],
+   "quest_rewards": [],
+   "required_faction_id": null,
+   "required_standing_raw": null,
+   "source": "wowhead",
+   "fetched_at": "2026-12-11T15:03:49.799965+00:00"
+  },
+  "278538": {
+   "dropped_by": [
+    {
+     "npc_id": 249787,
+     "name": "Anara Chillwind",
+     "zone_ids": [
+      16597
+     ],
+     "min_level": null,
+     "max_level": null,
+     "chance": null,
+     "cost_money": 0,
+     "cost_item_ids": []
+    }
+   ],
+   "sold_by": [],
+   "crafted_by": [],
+   "quest_rewards": [],
+   "required_faction_id": null,
+   "required_standing_raw": null,
+   "source": "wowhead",
+   "fetched_at": "2026-12-11T15:03:49.799965+00:00"
   },
   "278539": {
    "dropped_by": [
@@ -813480,6 +813917,29 @@
    "source": "wowhead",
    "fetched_at": "2026-12-10T15:35:08.304192+00:00"
   },
+  "278667": {
+   "dropped_by": [
+    {
+     "npc_id": 259866,
+     "name": "Well of Sorrow",
+     "zone_ids": [
+      16871
+     ],
+     "min_level": null,
+     "max_level": null,
+     "chance": null,
+     "cost_money": 0,
+     "cost_item_ids": []
+    }
+   ],
+   "sold_by": [],
+   "crafted_by": [],
+   "quest_rewards": [],
+   "required_faction_id": null,
+   "required_standing_raw": null,
+   "source": "wowhead",
+   "fetched_at": "2026-12-11T15:03:49.799965+00:00"
+  },
   "278668": {
    "dropped_by": [
     {
@@ -813595,6 +814055,29 @@
    "source": "wowhead",
    "fetched_at": "2026-12-10T15:35:08.304192+00:00"
   },
+  "278920": {
+   "dropped_by": [
+    {
+     "npc_id": 259907,
+     "name": "Amethrax",
+     "zone_ids": [
+      16871
+     ],
+     "min_level": null,
+     "max_level": null,
+     "chance": null,
+     "cost_money": 0,
+     "cost_item_ids": []
+    }
+   ],
+   "sold_by": [],
+   "crafted_by": [],
+   "quest_rewards": [],
+   "required_faction_id": null,
+   "required_standing_raw": null,
+   "source": "wowhead",
+   "fetched_at": "2026-12-11T15:03:49.799965+00:00"
+  },
   "278921": {
    "dropped_by": [
     {
@@ -813641,6 +814124,75 @@
    "source": "wowhead",
    "fetched_at": "2026-12-10T22:45:18.445589+00:00"
   },
+  "278928": {
+   "dropped_by": [
+    {
+     "npc_id": 259866,
+     "name": "Well of Sorrow",
+     "zone_ids": [
+      16871
+     ],
+     "min_level": null,
+     "max_level": null,
+     "chance": null,
+     "cost_money": 0,
+     "cost_item_ids": []
+    }
+   ],
+   "sold_by": [],
+   "crafted_by": [],
+   "quest_rewards": [],
+   "required_faction_id": null,
+   "required_standing_raw": null,
+   "source": "wowhead",
+   "fetched_at": "2026-12-11T15:03:49.799965+00:00"
+  },
+  "278929": {
+   "dropped_by": [
+    {
+     "npc_id": 259866,
+     "name": "Well of Sorrow",
+     "zone_ids": [
+      16871
+     ],
+     "min_level": null,
+     "max_level": null,
+     "chance": null,
+     "cost_money": 0,
+     "cost_item_ids": []
+    }
+   ],
+   "sold_by": [],
+   "crafted_by": [],
+   "quest_rewards": [],
+   "required_faction_id": null,
+   "required_standing_raw": null,
+   "source": "wowhead",
+   "fetched_at": "2026-12-11T15:03:49.799965+00:00"
+  },
+  "278930": {
+   "dropped_by": [
+    {
+     "npc_id": 259866,
+     "name": "Well of Sorrow",
+     "zone_ids": [
+      16871
+     ],
+     "min_level": null,
+     "max_level": null,
+     "chance": null,
+     "cost_money": 0,
+     "cost_item_ids": []
+    }
+   ],
+   "sold_by": [],
+   "crafted_by": [],
+   "quest_rewards": [],
+   "required_faction_id": null,
+   "required_standing_raw": null,
+   "source": "wowhead",
+   "fetched_at": "2026-12-11T15:03:49.799965+00:00"
+  },
   "278931": {
    "dropped_by": [
     {
@@ -813663,6 +814215,29 @@
    "required_standing_raw": null,
    "source": "wowhead",
    "fetched_at": "2026-12-10T15:35:08.304192+00:00"
+  },
+  "278932": {
+   "dropped_by": [
+    {
+     "npc_id": 259866,
+     "name": "Well of Sorrow",
+     "zone_ids": [
+      16871
+     ],
+     "min_level": null,
+     "max_level": null,
+     "chance": null,
+     "cost_money": 0,
+     "cost_item_ids": []
+    }
+   ],
+   "sold_by": [],
+   "crafted_by": [],
+   "quest_rewards": [],
+   "required_faction_id": null,
+   "required_standing_raw": null,
+   "source": "wowhead",
+   "fetched_at": "2026-12-11T15:03:49.799965+00:00"
   },
   "278933": {
    "dropped_by": [
@@ -813732,6 +814307,29 @@
    "required_standing_raw": null,
    "source": "wowhead",
    "fetched_at": "2026-12-10T15:35:08.304192+00:00"
+  },
+  "278936": {
+   "dropped_by": [
+    {
+     "npc_id": 259902,
+     "name": "Khalith the Dreadspinner",
+     "zone_ids": [
+      16871
+     ],
+     "min_level": null,
+     "max_level": null,
+     "chance": null,
+     "cost_money": 0,
+     "cost_item_ids": []
+    }
+   ],
+   "sold_by": [],
+   "crafted_by": [],
+   "quest_rewards": [],
+   "required_faction_id": null,
+   "required_standing_raw": null,
+   "source": "wowhead",
+   "fetched_at": "2026-12-11T15:03:49.799965+00:00"
   },
   "278938": {
    "dropped_by": [
@@ -813847,6 +814445,29 @@
    "required_standing_raw": null,
    "source": "wowhead",
    "fetched_at": "2026-12-10T15:35:08.304192+00:00"
+  },
+  "278959": {
+   "dropped_by": [
+    {
+     "npc_id": 259904,
+     "name": "Elder Tangleclaw",
+     "zone_ids": [
+      16871
+     ],
+     "min_level": null,
+     "max_level": null,
+     "chance": null,
+     "cost_money": 0,
+     "cost_item_ids": []
+    }
+   ],
+   "sold_by": [],
+   "crafted_by": [],
+   "quest_rewards": [],
+   "required_faction_id": null,
+   "required_standing_raw": null,
+   "source": "wowhead",
+   "fetched_at": "2026-12-11T15:03:49.799965+00:00"
   },
   "278960": {
    "dropped_by": [
@@ -814549,6 +815170,29 @@
    "required_standing_raw": null,
    "source": "wowhead",
    "fetched_at": "2026-12-10T22:45:18.445589+00:00"
+  },
+  "279495": {
+   "dropped_by": [
+    {
+     "npc_id": 259866,
+     "name": "Well of Sorrow",
+     "zone_ids": [
+      16871
+     ],
+     "min_level": null,
+     "max_level": null,
+     "chance": null,
+     "cost_money": 0,
+     "cost_item_ids": []
+    }
+   ],
+   "sold_by": [],
+   "crafted_by": [],
+   "quest_rewards": [],
+   "required_faction_id": null,
+   "required_standing_raw": null,
+   "source": "wowhead",
+   "fetched_at": "2026-12-11T15:03:49.799965+00:00"
   },
   "279496": {
    "dropped_by": [

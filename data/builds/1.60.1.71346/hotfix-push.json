@@ -18,7 +18,7 @@
   "ItemDamageWand": 0,
   "ItemEffect": 72,
   "ItemSet": 9,
-  "ItemSetSpell": 54,
+  "ItemSetSpell": 60,
   "ItemXItemEffect": 44,
   "JournalEncounter": 0,
   "JournalEncounterItem": 0,
@@ -31,25 +31,25 @@
   "SkillLineAbility": 90,
   "SkillLineXTraitTree": 0,
   "SkillRaceClassInfo": 1,
-  "Spell": 1983,
+  "Spell": 1984,
   "SpellAuraOptions": 241,
   "SpellCastTimes": 0,
   "SpellClassOptions": 119,
   "SpellCooldowns": 103,
   "SpellDescriptionVariables": 3,
   "SpellDuration": 4,
-  "SpellEffect": 1765,
+  "SpellEffect": 1777,
   "SpellEquippedItems": 126,
   "SpellItemEnchantment": 10,
-  "SpellLevels": 119,
-  "SpellMisc": 2297,
-  "SpellName": 1983,
-  "SpellPower": 124,
+  "SpellLevels": 120,
+  "SpellMisc": 2299,
+  "SpellName": 1984,
+  "SpellPower": 125,
   "SpellRadius": 1,
   "SpellRange": 0,
   "SpellReagents": 201,
   "SpellShapeshift": 39,
-  "SpellTargetRestrictions": 294,
+  "SpellTargetRestrictions": 295,
   "SpellXDescriptionVariables": 12,
   "Talent": 0,
   "TalentTab": 0,
@@ -185,10 +185,10 @@
    "withheld": 0
   },
   "ItemSetSpell": {
-   "added": 12,
+   "added": 15,
    "changed": 0,
-   "removed": 1,
-   "sha256": "4fed4e2a572bf4d7be94d44735c9d84f59d83aa9d204cd26b6097a0815630c12",
+   "removed": 4,
+   "sha256": "712d6d2ae1c20ee1f6235bb07c5c473d372aabe05f86ece6533a9e02bea1f8ff",
    "withheld": 0
   },
   "ItemXItemEffect": {
@@ -237,7 +237,7 @@
    "added": 0,
    "changed": 1,
    "removed": 0,
-   "sha256": "0b399d4ba71899d11c9bb1f7cab1716926d037a270689c5b18b210bb970b664b",
+   "sha256": "daef82022e5cba806e9b9e0abc1dc4d6fa1f3be7462c5e16bca391be91cc730c",
    "withheld": 0
   },
   "RandPropPoints": {
@@ -276,10 +276,10 @@
    "withheld": 0
   },
   "Spell": {
-   "added": 65,
+   "added": 66,
    "changed": 20,
    "removed": 0,
-   "sha256": "930d36c27f4373a4b78ea15f95b87ee3c95e8a7048e2e73023120ad7267b5ab8",
+   "sha256": "b6aac934851be1f8b3a890dc0830d487acc5e33f525f407cba93acca612d0d71",
    "withheld": 31
   },
   "SpellAuraOptions": {
@@ -325,10 +325,10 @@
    "withheld": 0
   },
   "SpellEffect": {
-   "added": 136,
-   "changed": 127,
+   "added": 144,
+   "changed": 138,
    "removed": 1,
-   "sha256": "c37c58929af6e5a7de5e0efb5045e2baceb30ffb4fd2a05b83b38fbd286907d2",
+   "sha256": "ef409d3119b556fe6de4dd267f0f9e175892ca48d1d5f6167a01aaf12521c4ca",
    "withheld": 15
   },
   "SpellEquippedItems": {
@@ -346,24 +346,24 @@
    "withheld": 0
   },
   "SpellLevels": {
-   "added": 11,
+   "added": 12,
    "changed": 3,
    "removed": 0,
-   "sha256": "c0475f77a98148929343423ec1f58f03541f26049d267c7255f98be975b4b1fe",
+   "sha256": "b068781ccfd400c406f2e128b1ff3063782247f17450fc827b67ac64b0812769",
    "withheld": 2
   },
   "SpellMisc": {
-   "added": 88,
-   "changed": 35,
+   "added": 89,
+   "changed": 39,
    "removed": 0,
-   "sha256": "40227d1f601da7b1ec1c9fc70b2d636f96d7c3809c5441d703471e271e031186",
+   "sha256": "03f10e26dff0a2c78da6ab663bd37a27540d0bd428cbb3fac1ef16959cff8baf",
    "withheld": 12
   },
   "SpellName": {
-   "added": 65,
+   "added": 66,
    "changed": 3,
    "removed": 0,
-   "sha256": "c70fc0eec1adfbbe31cc4e994e66ed2d96bc23d85275c12c785a35dd0cb31263",
+   "sha256": "10949e7f96bd194360de5f2f01428d92b374546b7799c194bc1de348f97f8dc5",
    "withheld": 31
   },
   "SpellPower": {
@@ -403,9 +403,9 @@
   },
   "SpellTargetRestrictions": {
    "added": 9,
-   "changed": 2,
+   "changed": 3,
    "removed": 3,
-   "sha256": "58ed01a4ed78a25e6009dce251b2f3961d11d6bdbc06d8cfa633e4e627ef24ef",
+   "sha256": "3dc913a71c85bb81643ad651d7c829ed4abae68c90bb3e28c70a3f97242ef5ea",
    "withheld": 7
   },
   "SpellXDescriptionVariables": {
