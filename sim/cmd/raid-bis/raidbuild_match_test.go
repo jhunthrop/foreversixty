@@ -3,7 +3,6 @@ package main
 import (
 	"os"
 	"path/filepath"
-	"slices"
 	"strings"
 	"testing"
 
@@ -57,14 +56,6 @@ func TestRaidBuildDivergencesNameAStaleRaceAndStaleTalents(t *testing.T) {
 	}
 }
 
-// rankedBeforeRaidFirst reports a committed file the leveling ranker wrote:
-// it still carries bands below 60, and its pre-raid band wore the guide's
-// leveling build. The cutover's forced bis run (raid-first plan, Task C6
-// step 4) rewrites every such file; until then they cannot match.
-func rankedBeforeRaidFirst(bands []publishedBand) bool {
-	return slices.ContainsFunc(bands, func(b publishedBand) bool { return b.Band != bisBand })
-}
-
 // TestPublishedBISMatchesRaidBuilds: the active build's committed bis files
 // wear the races and talents raid-builds.json names. A raid-builds.json edit
 // that moves a race or build must come with a re-rank (bis.yml, force), or
@@ -91,9 +82,6 @@ func TestPublishedBISMatchesRaidBuilds(t *testing.T) {
 			t.Fatal(err)
 		}
 		t.Run(f.Spec, func(t *testing.T) {
-			if rankedBeforeRaidFirst(f.Bands) {
-				t.Skip("ranked before raid first (bands below 60); the cutover's forced bis run replaces it")
-			}
 			g, err := loadRaidBuildExpectation(publishedRepoRoot, buildDir, activeBuild, f.Spec)
 			if err != nil {
 				t.Fatal(err)
