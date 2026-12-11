@@ -87,28 +87,24 @@ data class SpecCatalog(val specs: List<SpecInfo>) {
     }
 }
 
-/** A level range of the picker: a band of the BiS file and its preset (spec F3.2). */
+/** A list of the picker: the level 60 band of the BiS file and its preset (spec F3.2). */
 @Serializable
 data class BisRange(val band: Int, val preset: String) {
     companion object {
         const val BARE = "bare"
         const val RAID = "raid"
-        const val FIRST_BAND = 20
-        const val LAST_BAND = 60
-        const val BAND_STEP = 10
 
-        /** `20 to 29` through `60`, then `60 · Phase 1 raid`. */
-        val all: List<BisRange> =
-            (FIRST_BAND..LAST_BAND step BAND_STEP).map { BisRange(it, BARE) } + BisRange(LAST_BAND, RAID)
+        /** The one level the lists are for. */
+        const val MAX_LEVEL = 60
 
-        /**
-         * The site's band rule (`bandForLevel`): rounded down to the step and clamped to 20 to 60.
-         * A level-60 character reads the raid list, the site's headline preset.
-         */
-        fun forLevel(level: Int): BisRange {
-            val band = level.coerceIn(FIRST_BAND, LAST_BAND) / BAND_STEP * BAND_STEP
-            return BisRange(band, if (band == LAST_BAND) RAID else BARE)
-        }
+        /** `60 · Phase 1 raid`, the headline list every link opens on. */
+        val RAID_LIST = BisRange(MAX_LEVEL, RAID)
+
+        /** `Pre-raid 60`: the list before raid drops. */
+        val PRE_RAID = BisRange(MAX_LEVEL, BARE)
+
+        /** The picker's lists, raid first. */
+        val all: List<BisRange> = listOf(RAID_LIST, PRE_RAID)
     }
 }
 
@@ -126,13 +122,16 @@ data class BisSelection(val classSlug: String, val spec: String, val range: BisR
         fun signedOutDefault(catalog: SpecCatalog): BisSelection = BisSelection(
             classSlug = WARRIOR,
             spec = catalog.specsOf(WARRIOR).firstOrNull()?.spec ?: "$WARRIOR-arms",
-            range = BisRange.all.last(),
+            range = BisRange.RAID_LIST,
             faction = factions.first(),
         )
 
-        /** A guide's Gear row (spec F9.2): that spec at 60 with the raid preset, in the player's faction. */
-        fun forGuide(classSlug: String, spec: String, faction: String?): BisSelection =
-            BisSelection(classSlug, spec, BisRange.all.last(), faction?.takeIf { it in factions } ?: factions.last())
+        /** A spec's level 60 raid list (a tier row, a `/app/bis/{spec}` link), in the player's faction. */
+        fun forSpec(classSlug: String, spec: String, faction: String?): BisSelection =
+            BisSelection(classSlug, spec, BisRange.RAID_LIST, faction?.takeIf { it in factions } ?: factions.last())
+
+        /** A `/app/bis/{spec}` link's list: the spec key names its class (`warrior-fury`). */
+        fun forSpecKey(spec: String, faction: String?): BisSelection = forSpec(spec.substringBefore('-'), spec, faction)
 
         /** The character's own list, when the catalogue knows its class (its spec, else the class's first). */
         fun forCharacter(character: AccountCharacter, catalog: SpecCatalog): BisSelection? {
@@ -140,9 +139,8 @@ data class BisSelection(val classSlug: String, val spec: String, val range: BisR
             // A character whose spec Battle.net has not reported yet opens on its class's first list,
             // never on the previous character's (the switcher must move Gear with it).
             val spec = character.spec?.let { catalog.spec(classSlug, it) } ?: catalog.specsOf(classSlug).firstOrNull() ?: return null
-            val level = character.level ?: return null
             val faction = character.faction?.takeIf { it in factions } ?: return null
-            return BisSelection(classSlug, spec.spec, BisRange.forLevel(level), faction)
+            return BisSelection(classSlug, spec.spec, BisRange.RAID_LIST, faction)
         }
     }
 }

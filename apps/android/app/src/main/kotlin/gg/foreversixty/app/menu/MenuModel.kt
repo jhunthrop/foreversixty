@@ -50,14 +50,15 @@ enum class MenuRefresh {
     }
 }
 
-/** The menu's rows that push a screen, under the tab the menu was opened on. */
+/**
+ * The menu's rows: most push a screen under the tab the menu was opened on; Tiers selects Gear on
+ * its Tier lists segment and Patch notes selects Activity (ruling 11).
+ */
 enum class MenuDestination {
-    Guides,
     Tiers,
     PatchNotes,
     Sims,
     Logs,
-    Planner,
     Rankings,
     Notifications,
     Devices,
@@ -67,8 +68,8 @@ enum class MenuDestination {
 
     companion object {
         /** The Tools rows a signed-out player sees (the menu-out mock). */
-        val signedOutTools = listOf(Guides, Tiers, PatchNotes, Planner, Rankings)
-        val tools = listOf(Guides, Tiers, PatchNotes, Sims, Logs, Planner, Rankings)
+        val signedOutTools = listOf(Tiers, PatchNotes, Rankings)
+        val tools = listOf(Tiers, PatchNotes, Sims, Logs, Rankings)
         val account = listOf(Notifications, Devices, OfflineData, Settings)
     }
 }

@@ -60,7 +60,6 @@
     <string name="home_answer_allMatch">Every slot matches the %1$s list.</string>
     <string name="home_answer_failed">Your upgrades did not load.</string>
     <string name="home_answer_loading">Loading your upgrades…</string>
-    <string name="home_answer_below60">Upgrades start at level 60.</string>
     <string name="home_upgrades_title">Your upgrades</string>
     <string name="home_upgrades_replaces">Replaces %1$s, ilvl %2$d</string>
     <string name="home_upgrades_empty">Empty slot</string>
@@ -224,8 +223,8 @@
     <string name="bis_unit_hps">HPS</string>
     <string name="bis_unit_score">score</string>
     <string name="bis_specChip">%1$s %2$s</string>
-    <string name="bis_range_span" tools:ignore="PluralsCandidate">%1$d to %2$d</string>
     <string name="bis_range_top" tools:ignore="PluralsCandidate">%1$d</string>
+    <string name="bis_range_preRaid" tools:ignore="PluralsCandidate">Pre-raid %1$d</string>
     <string name="bis_role_dps">DPS</string>
     <string name="bis_role_healer">Healer</string>
     <string name="bis_role_tank">Tank</string>
@@ -1197,6 +1196,7 @@
     <string name="changes_dates">Key dates</string>
     <string name="changes_list">What changed</string>
     <string name="changes_error">What changed did not load.</string>
+    <string name="changes_sources">Sources</string>
     <string name="changes_tag_site">Site</string>
     <string name="changes_tag_game">Game</string>
     <string name="offline_newData">New game data is ready.</string>
@@ -1338,8 +1338,6 @@
     <string name="offlineData_empty">Nothing is saved on this phone yet.</string>
     <string name="offlineData_emptySub">Lists save here the first time you open them.</string>
     <string name="offlineData_updates">Updates</string>
-    <string name="offlineData_keep">Keep my classes ready</string>
-    <string name="offlineData_keepNote">Saves the lists for every class you have a character in.</string>
     <string name="offlineData_wifi">Download on Wi-Fi only</string>
     <string name="offlineData_wifiNote">Icons wait for Wi-Fi.</string>
     <string name="offlineData_updateNow">Update now</string>

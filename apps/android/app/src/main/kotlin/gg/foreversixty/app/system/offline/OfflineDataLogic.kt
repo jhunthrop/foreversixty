@@ -8,8 +8,8 @@ import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
 import java.util.Locale
 
-/** The rows of You › Offline data (spec F15.4), in the board's order. Item icons come from the image cache. */
-enum class OfflineCategory { Guides, Bis, Talents, Search, Icons }
+/** The rows of You › Offline data (spec F15.4). Item icons come from the image cache. */
+enum class OfflineCategory { Bis, TiersChanges, Search, Icons }
 
 /** One row: the category, the classes it holds (class slugs, sorted), its bytes and its newest save. */
 data class OfflineRow(val category: OfflineCategory, val classes: List<String>, val bytes: Long, val updated: Instant?)
@@ -36,32 +36,26 @@ object OfflineData {
         val parts = rest.split('/')
         if (parts.size == 1) {
             return when (parts.single()) {
-                "changelog.json", "dates.json" -> OfflineCategory.Guides
+                "changelog.json", "dates.json" -> OfflineCategory.TiersChanges
                 else -> null
             }
         }
         val inBuild = parts.drop(1)
         return when (inBuild.first()) {
-            "guides", "tiers.json" -> OfflineCategory.Guides
-            "talents" -> OfflineCategory.Talents
+            "tiers.json" -> OfflineCategory.TiersChanges
             "search.json" -> OfflineCategory.Search
             "bis", "items", "item-uses", "loot.json", "sets.json", "classes.json" -> OfflineCategory.Bis
             else -> null
         }
     }
 
-    /**
-     * The class a file is for: `guides/shaman-elemental.json` and `bis/shaman-elemental.json` name a
-     * spec (class first), `talents/shaman.json` a class. Indexes, item files and the rest name none.
-     */
+    /** The class a file is for: `bis/shaman-elemental.json` names a spec (class first); the rest name none. */
     fun classOf(path: String): String? {
         val parts = path.removePrefix(StaticDataClient.DATA_PREFIX).split('/')
         if (parts.size != 3) return null
         val stem = parts[2].removeSuffix(".json")
         return when (parts[1]) {
-            "guides" -> stem.takeUnless { it == "index" }?.substringBefore('-')
             "bis" -> stem.substringBefore('-')
-            "talents" -> stem
             else -> null
         }
     }

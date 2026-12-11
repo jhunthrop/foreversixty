@@ -6,7 +6,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import gg.foreversixty.app.common.Connectivity
-import gg.foreversixty.app.guides.GuidesFeature
 import gg.foreversixty.app.items.ItemIconLoader
 import gg.foreversixty.app.model.AccountCharacter
 import gg.foreversixty.app.model.WatchedCharacter
@@ -29,13 +28,12 @@ import gg.foreversixty.app.system.platform.DynamicShortcutPublisher
 class SystemNavigator {
     var wantsTab: ForeverTab? by mutableStateOf(null)
 
-    /** A menu screen a shortcut opens (Guides), pushed under the current tab. */
+    /** A menu screen an Activity row opens, pushed under the current tab. */
     var wantsMenu: MenuDestination? by mutableStateOf(null)
 
     /** The tab a shortcut opens; Search covers the current tab instead (its own navigator opens it). */
     fun open(shortcut: AppShortcut) {
         wantsTab = tabOf(shortcut)
-        wantsMenu = menuOf(shortcut)
     }
 
     companion object {
@@ -43,10 +41,8 @@ class SystemNavigator {
             AppShortcut.NextRaid, AppShortcut.SignupIn -> ForeverTab.Guild
             AppShortcut.Upgrades -> ForeverTab.Home
             AppShortcut.Bis -> ForeverTab.Gear
-            AppShortcut.Guides, AppShortcut.Search -> null
+            AppShortcut.Search -> null
         }
-
-        fun menuOf(shortcut: AppShortcut): MenuDestination? = if (shortcut == AppShortcut.Guides) MenuDestination.Guides else null
     }
 }
 
@@ -58,7 +54,6 @@ class SystemNavigator {
 class SystemFeature(
     context: Context,
     private val statics: StaticDataStore,
-    private val guides: GuidesFeature?,
     private val raids: RaidService,
     private val watching: suspend () -> List<WatchedCharacter>,
     /** `GET /v1/me/widget`'s next raid for a character (W3-C12). */
@@ -78,11 +73,8 @@ class SystemFeature(
 
     val signup = ShortcutSignup(raids, signedIn, { currentCharacter()?.key }, isOn)
 
-    /** Icons and new guides wait for an unmetered network while `Download on Wi-Fi only` is on. */
+    /** Icons wait for an unmetered network while `Download on Wi-Fi only` is on. */
     fun mayDownload(): Boolean = !isOn() || !offlineSettings.wifiOnly || unmetered()
-
-    /** The guides of the player's classes are kept ready while the switch is on and the network allows. */
-    fun mayPrefetch(): Boolean = !isOn() || (offlineSettings.keepClassesReady && mayDownload())
 
     fun offlineData(): OfflineDataModel = OfflineDataModel(
         statics = statics,
@@ -92,16 +84,12 @@ class SystemFeature(
         update = ::updateNow,
     )
 
-    /** `Update now`: the active build, its swap, the open guides' update and the player's classes saved again. */
+    /** `Update now`: the active build and its swap. */
     private suspend fun updateNow(): UpdateOutcome {
         val before = statics.cached(StaticEndpoints.getActiveBuild())?.value?.build
         val answer = statics.load(StaticEndpoints.getActiveBuild())
         val fresh = (answer as? ApiResult.Success)?.data?.takeUnless { it.isFromCache } ?: return UpdateOutcome.Failed
         val build = fresh.value.build
-        guides?.let { feature ->
-            feature.sync(force = true)
-            if (feature.store.hasNewData) feature.store.applyUpdate()
-        }
         offlineSettings.checkedAt = java.time.Instant.now()
         if (before == null || before == build) return UpdateOutcome.UpToDate
         statics.swap(build)

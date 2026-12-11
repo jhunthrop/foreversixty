@@ -14,8 +14,8 @@ import gg.foreversixty.app.designsystem.NewDataStrip
 import kotlinx.coroutines.launch
 
 /**
- * The new-data rule for a screen showing build data (W3 §5.7, extended by lane F15 from Guides to
- * BiS, Talents and the item page): remember the build the screen opened on; a newer active build
+ * The new-data rule for a screen showing build data (W3 §5.7: BiS, the tier lists and the item
+ * page): remember the build the screen opened on; a newer active build
  * found later waits behind the strip, and nothing on screen moves until `Update` ([accept]).
  */
 class BuildWatch(private val latestBuild: suspend () -> String?) {

@@ -45,7 +45,6 @@ private val KEPT_ITEMS = listOf(
     R.string.shared_account_delete_kept_billing,
     R.string.shared_account_delete_kept_reports,
     R.string.shared_account_delete_kept_characters,
-    R.string.shared_account_delete_kept_builds,
 )
 
 /**

@@ -12,7 +12,6 @@ import gg.foreversixty.app.model.BisSlot
 import gg.foreversixty.app.model.CharacterHome
 import gg.foreversixty.app.model.HomePick
 import gg.foreversixty.app.model.HomeSection
-import gg.foreversixty.app.model.HomeTalents
 import gg.foreversixty.app.model.HomeUpgrade
 import gg.foreversixty.app.model.LootBoss
 import gg.foreversixty.app.model.LootFile
@@ -38,22 +37,27 @@ class HomeComposerTest {
 
     private val home = CharacterHome(
         character = "us/normal/thandrel", state = "ok", spec = "warrior-fury", band = 60, preset = "raid", unitWord = "DPS",
-        dataBuild = "1.60.1.70790", upgradeCount = 4, notSimCheckedCount = 0, notModelledCount = 1, talents = HomeTalents("optimized"),
+        dataBuild = "1.60.1.70790", upgradeCount = 4, notSimCheckedCount = 0, notModelledCount = 1,
         upgrades = listOf(upgrade("finger1", 3, "Band", 6.8), upgrade("head", 1, "Lionheart Helm", 14.5), upgrade("trinket1", 9, "Odd", null), upgrade("off_hand", 2, "Greenhammer", 9.7)),
     )
 
     private fun row(id: Long, kind: String, at: String, group: String = "gear") =
         ActivityRow(id = id, kind = kind, group = group, title = "t$id", body = "b$id", link = "", occurredAt = at, read = id % 2 == 0L, icon = "i")
 
-    private fun inputs(sections: List<HomeSection>, card: RaidCardModel? = null, rows: List<ActivityRow> = emptyList(), home: CharacterHome = this.home) =
-        HomeInputs(sections, home, RunPick("back", 7, "Blackcrow", 1.94, ItemSource(WhereToGo.DUNGEON, "Blackrock Spire", 8.0)), card, null, rows, 3, null)
+    private fun inputs(sections: List<HomeSection>, card: RaidCardModel? = null, rows: List<ActivityRow> = emptyList(), home: CharacterHome = this.home, level: Int? = 60) =
+        HomeInputs(sections, home, RunPick("back", 7, "Blackcrow", 1.94, ItemSource(WhereToGo.DUNGEON, "Blackrock Spire", 8.0)), card, null, rows, 3, null, level)
 
-    @Test fun `the head names level, spec and class, then the guild or the levels to the next band`() {
+    @Test fun `the head names level, spec and class, then the guild`() {
         val warrior = HomeCharacter("k", "us", "normal", "Thandrel", null, "warrior", "Fury", 60, "Olympus XXVII", "alliance")
         assertEquals(listOf("Level 60 Fury Warrior", "Olympus XXVII"), composer.head(warrior).facts)
-        val hunter = warrior.copy(name = "Felsnap", className = "hunter", specName = "Beast Mastery", level = 34)
-        assertEquals(listOf("Level 34 Beast Mastery Hunter", "6 levels to the 40 list"), composer.head(hunter).facts)
-        assertEquals("1 level to the 40 list", composer.head(hunter.copy(level = 39)).facts[1])
+    }
+
+    @Test fun `level 45 home has no upgrades and no to-band fact`() {
+        val hunter = HomeCharacter("k", "us", "normal", "Felsnap", null, "hunter", "Beast Mastery", 45, null, "horde")
+        assertEquals(listOf("Level 45 Beast Mastery Hunter"), composer.head(hunter).facts)
+        val blocks = composer.blocks(inputs(listOf(HomeSection("upgrades", limit = 3), HomeSection("guild_cta")), level = 45))
+        assertTrue(blocks.none { it is HomeBlock.Upgrades })
+        assertTrue(blocks.single() is HomeBlock.FindGuild)
     }
 
     @Test fun `blocks follow the sections, upgrades largest first with the Best run line`() {

@@ -96,7 +96,7 @@ class SearchScreenshotTest {
             sections = SearchLogic.sections(local, rows, scope),
             characterPhase = characters,
             recents = recents,
-            forCharacter = ForCharacter(LIGHTNINGBOLLTZ, "Elemental Shaman guide"),
+            forCharacter = ForCharacter(LIGHTNINGBOLLTZ),
             build = build,
             ownKeys = setOf(CURRENT.key),
         )
@@ -118,7 +118,7 @@ class SearchScreenshotTest {
 
     @Test fun empty() = search(
         "f12-1-empty-and",
-        state("", recents = listOf(SearchTarget.Item(cape()), SearchTarget.Guide(data.realIndex().guides.first()))),
+        state("", recents = listOf(SearchTarget.Item(cape()), SearchTarget.Character(CURRENT))),
     )
 
     // F12.2 All results

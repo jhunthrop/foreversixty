@@ -58,7 +58,9 @@ import gg.foreversixty.app.designsystem.TornEdge
 import gg.foreversixty.app.designsystem.TornEdgeDepth
 import gg.foreversixty.app.designsystem.enamelPill
 import gg.foreversixty.app.designsystem.tornLeather
-import gg.foreversixty.app.guides.GuidesFeature
+import gg.foreversixty.app.activity.changes.ChangesFeature
+import gg.foreversixty.app.tiers.GearSegment
+import gg.foreversixty.app.tiers.TiersFeature
 import gg.foreversixty.app.home.HomeDependencies
 import gg.foreversixty.app.home.HomeFlows
 import gg.foreversixty.app.home.flows.HomeExits
@@ -72,9 +74,6 @@ import gg.foreversixty.app.menu.ProfileMenuDrawer
 import gg.foreversixty.app.menu.MenuScreen
 import gg.foreversixty.app.menu.ProfileBar
 import gg.foreversixty.app.model.AppConfig
-import gg.foreversixty.app.planner.PlannerFeature
-import gg.foreversixty.app.planner.PlannerScreenHost
-import gg.foreversixty.app.planner.logic.PlannerScreen
 import gg.foreversixty.app.raids.RaidsFeature
 import gg.foreversixty.app.raids.RaidsReports
 import gg.foreversixty.app.raids.RaidsRoute
@@ -101,10 +100,12 @@ data class ShellFeatures(
     val account: AccountDeps? = null,
     val raids: RaidsFeature? = null,
     val search: SearchFeature? = null,
-    val guides: GuidesFeature? = null,
+    /** Gear's Tier lists segment (ruling 11). */
+    val tiers: TiersFeature? = null,
+    /** Activity's What changed section (ruling 11). */
+    val changes: ChangesFeature? = null,
     /** Lane F15: where a launcher shortcut or the Assistant asked to go. */
     val system: SystemNavigator? = null,
-    val planner: PlannerFeature? = null,
     val activity: ActivityFeature? = null,
     /** Opens an app link the way MainActivity routes one (a notification, an Activity row). */
     val openLink: (String) -> Unit = {},
@@ -135,29 +136,26 @@ fun ForeverAppScaffold(features: ShellFeatures) {
     val select = { tab: ForeverTab ->
         selected = tab
         pushed = null
-        // Your builds and a shared build sit over the tab like a menu screen; a tab tap leaves them.
-        features.planner?.navigator?.close()
-        Unit
     }
     FollowRequests(features, select) { pushed = it }
-    // Lane F13: the planner's editor covers the shell; the tabs' saved state outlives it.
-    val plannerTop = features.planner?.navigator?.top
-    if (features.planner != null && plannerTop is PlannerScreen.Editor) {
-        // The editor is a full-screen task with no tab bar (spec F13.1).
-        PlannerScreenHost(features.planner, plannerTop)
-        return
-    }
     BackHandler(enabled = pushed != null) { pushed = null }
     val openMenu = { scope.launch { drawer.open() }; Unit }
     val onOpen = { destination: MenuDestination ->
-        if (destination == MenuDestination.Planner) features.planner?.open(DeepLink.Builds) else pushed = destination
-        Unit
+        when (destination) {
+            // Ruling 11: Tiers lives in Gear and What changed in Activity; the menu rows go there.
+            MenuDestination.Tiers -> {
+                features.tiers?.segment = GearSegment.Tiers
+                select(ForeverTab.Gear)
+            }
+            MenuDestination.PatchNotes -> select(ForeverTab.Activity)
+            else -> pushed = destination
+        }
     }
-    ProfileMenuDrawer(features, drawer, gesturesEnabled = pushed == null && plannerTop == null, onOpen = onOpen) {
+    ProfileMenuDrawer(features, drawer, gesturesEnabled = pushed == null, onOpen = onOpen) {
         ShellBody(features, selected, select, pushed, openMenu) { pushed = null }
         val search = features.search
         if (search != null) {
-            SearchOverlay(search, searchOwner(features.account), searchExits(features, select), features.home.rankings?.searchLink(), features.guides?.let { g -> { link -> g.navigator.open(link) } })
+            SearchOverlay(search, searchOwner(features.account), searchExits(features, select), features.home.rankings?.searchLink())
         }
     }
 }
@@ -177,15 +175,12 @@ private fun ShellBody(
     val openItemPage = search?.let { feature -> { look: ItemLook -> feature.navigator.openItem(look, selected.label) } }
     val searchOpen = search?.navigator?.stack?.isNotEmpty() == true
     val badges = TabBadges(guild = features.raids?.badge?.count ?: 0, activity = features.activity?.unread ?: 0)
-    val plannerTop = features.planner?.navigator?.top
     val shell = rememberSaveableStateHolder()
     CompositionLocalProvider(LocalItemPageOpener provides openItemPage) {
         // While Search covers the app, the tabs under it are hidden from TalkBack.
         Box(if (searchOpen) Modifier.fillMaxSize().clearAndSetSemantics {} else Modifier.fillMaxSize()) {
             ForeverTabScaffold(selected = selected, onSelect = select, badges = badges) {
                 when {
-                    // Lane F13: a shared build and Your builds are pushed over the current tab.
-                    features.planner != null && plannerTop != null -> PlannerScreenHost(features.planner, plannerTop)
                     pushed != null -> MenuScreen(features, pushed, onPickClass = { select(ForeverTab.Gear) }, onBack = closePushed)
                     else -> shell.SaveableStateProvider(selected.name) {
                         CompositionLocalProvider(LocalOpenMenu provides openMenu) { TabRoot(features, selected, select, onSearch) }
@@ -226,10 +221,10 @@ private fun TabRoot(features: ShellFeatures, tab: ForeverTab, select: (ForeverTa
             val title = stringResource(R.string.tab_guild)
             RaidTab(raids, account, features.home.reports) { RootSearchBar(onSearch) { ProfileBar(session, title) } }
         } ?: Unavailable(tab)
-        ForeverTab.Gear -> features.bis?.let { GearTab(it, features.home, account, onSearch) } ?: Unavailable(tab)
+        ForeverTab.Gear -> features.bis?.let { GearTab(it, features.home, account, onSearch, features.tiers) } ?: Unavailable(tab)
         ForeverTab.Activity -> features.activity?.let { activity ->
             val title = stringResource(R.string.tab_activity)
-            ActivityTab(activity, account, onOpen = { landing -> openLanding(features, landing, select) }) { ProfileBar(session, title) }
+            ActivityTab(activity, account, onOpen = { landing -> openLanding(features, landing, select) }, changes = features.changes) { ProfileBar(session, title) }
         } ?: Unavailable(tab)
     }
 }
@@ -240,7 +235,7 @@ private fun openLanding(features: ShellFeatures, landing: ActivityLanding, selec
     is ActivityLanding.Menu -> features.system?.wantsMenu = landing.destination
 }
 
-/** Shortcut, link and notification requests: the tab they name, or the menu screen (Guides). */
+/** Shortcut, link and notification requests: the tab they name, or the menu screen. */
 @Composable
 private fun FollowRequests(features: ShellFeatures, select: (ForeverTab) -> Unit, push: (MenuDestination) -> Unit) {
     val system = features.system
@@ -251,15 +246,6 @@ private fun FollowRequests(features: ShellFeatures, select: (ForeverTab) -> Unit
         wantsMenu?.let(push)
         system?.wantsTab = null
         system?.wantsMenu = null
-    }
-    // Lane F9: a guide link pushes Guides, where the guide is on top.
-    val guides = features.guides
-    val wantsGuides = guides?.navigator?.wantsTab == true
-    LaunchedEffect(wantsGuides) {
-        if (wantsGuides) {
-            push(MenuDestination.Guides)
-            guides.navigator.wantsTab = false
-        }
     }
     // Lane F4: a raid link or notification selects the Raid tab.
     val raids = features.raids
@@ -295,7 +281,7 @@ private fun searchExits(features: ShellFeatures, select: (ForeverTab) -> Unit): 
 
 /** Gear (spec 2026-11-08 4.3) for the session's current character. */
 @Composable
-private fun GearTab(bis: BisModel, home: HomeDependencies, account: AccountDeps?, onSearch: (() -> Unit)?) {
+private fun GearTab(bis: BisModel, home: HomeDependencies, account: AccountDeps?, onSearch: (() -> Unit)?, tiers: TiersFeature?) {
     val session = account?.session
     val phase = session?.phase?.collectAsStateWithLifecycle()?.value
     val picked = session?.pickedKey?.collectAsStateWithLifecycle()?.value
@@ -303,7 +289,7 @@ private fun GearTab(bis: BisModel, home: HomeDependencies, account: AccountDeps?
     val waiting = phase == SessionPhase.Importing || (phase is SessionPhase.SignedIn && phase.me == null)
     val deps = remember(home) { GearDeps(home.catalog, home.cache, home.client) }
     val title = stringResource(R.string.tab_gear)
-    GearRoute(bis, deps, GearOwner(character?.key, character?.guild?.id, waiting), onSearch) { ProfileBar(session, title) }
+    GearRoute(bis, deps, GearOwner(character?.key, character?.guild?.id, waiting), onSearch, tiers) { ProfileBar(session, title) }
 }
 
 /** Raid (lane F4) for the session's current character's guild. */

@@ -14,18 +14,13 @@ import java.io.File
 import java.time.Instant
 import java.time.ZoneId
 
-/** The two Updates switches (both on by default) and when the data was last checked, kept on the phone. */
+/** The Updates switch (on by default) and when the data was last checked, kept on the phone. */
 interface OfflineSettings {
-    var keepClassesReady: Boolean
     var wifiOnly: Boolean
     var checkedAt: Instant?
 }
 
 class PrefsOfflineSettings(private val prefs: SharedPreferences) : OfflineSettings {
-    override var keepClassesReady: Boolean
-        get() = prefs.getBoolean(KEEP, true)
-        set(value) = prefs.edit { putBoolean(KEEP, value) }
-
     override var wifiOnly: Boolean
         get() = prefs.getBoolean(WIFI, true)
         set(value) = prefs.edit { putBoolean(WIFI, value) }
@@ -36,14 +31,12 @@ class PrefsOfflineSettings(private val prefs: SharedPreferences) : OfflineSettin
 
     companion object {
         const val FILE = "forever_offline"
-        private const val KEEP = "offline.keepClassesReady"
         private const val WIFI = "offline.wifiOnly"
         private const val CHECKED = "offline.checkedAt"
     }
 }
 
 class MemoryOfflineSettings(
-    override var keepClassesReady: Boolean = true,
     override var wifiOnly: Boolean = true,
     override var checkedAt: Instant? = null,
 ) : OfflineSettings
@@ -73,9 +66,9 @@ enum class UpdateOutcome { Updated, UpToDate, Failed }
 enum class UpdateNote { UpToDate, Failed }
 
 /**
- * You › Offline data (spec F15.4): the report, the two switches, `Update now` and `Remove
+ * You › Offline data (spec F15.4): the report, the Wi-Fi switch, `Update now` and `Remove
  * downloaded data`. [update] refreshes the active build and the saved files (the app graph wires the
- * guides' sync and the store's swap).
+ * store's swap).
  */
 class OfflineDataModel(
     private val statics: StaticDataStore,
@@ -91,8 +84,6 @@ class OfflineDataModel(
         private set
     var note: UpdateNote? by mutableStateOf(null)
         private set
-    var keepClassesReady: Boolean by mutableStateOf(settings.keepClassesReady)
-        private set
     var wifiOnly: Boolean by mutableStateOf(settings.wifiOnly)
         private set
     var checkedAt: Instant? by mutableStateOf(settings.checkedAt)
@@ -104,11 +95,6 @@ class OfflineDataModel(
     suspend fun load() {
         report = OfflineData.report(statics.files(), icons.size())
         checkedAt = settings.checkedAt
-    }
-
-    fun keepClassesReady(on: Boolean) {
-        settings.keepClassesReady = on
-        keepClassesReady = on
     }
 
     fun wifiOnly(on: Boolean) {
@@ -145,9 +131,8 @@ class OfflineDataModel(
 class OfflineDataCopy(private val res: Resources, private val zone: ZoneId = ZoneId.systemDefault()) {
     fun title(category: OfflineCategory): String = res.getString(
         when (category) {
-            OfflineCategory.Guides -> R.string.offlineData_guides
             OfflineCategory.Bis -> R.string.offlineData_bis
-            OfflineCategory.Talents -> R.string.offlineData_talents
+            OfflineCategory.TiersChanges -> R.string.offlineData_tiersChanges
             OfflineCategory.Search -> R.string.offlineData_search
             OfflineCategory.Icons -> R.string.offlineData_icons
         },

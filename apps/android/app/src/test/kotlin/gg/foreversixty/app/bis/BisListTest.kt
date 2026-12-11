@@ -39,19 +39,9 @@ class BisListTest {
     }
 
     @Test
-    fun `the level range follows the site's band rule and 60 reads the raid list`() {
-        assertEquals(BisRange(50, "bare"), BisRange.forLevel(58))
-        assertEquals(BisRange(60, "raid"), BisRange.forLevel(60))
-        assertEquals(BisRange(20, "bare"), BisRange.forLevel(12))
-        assertEquals(BisRange(20, "bare"), BisRange.forLevel(29))
-        assertEquals(BisRange(40, "bare"), BisRange.forLevel(49))
-        assertEquals(BisRange(50, "bare"), BisRange.forLevel(50))
-        assertEquals(BisRange(50, "bare"), BisRange.forLevel(59))
-        assertEquals(BisRange(60, "raid"), BisRange.forLevel(61))
-        assertEquals(
-            listOf("20 to 29", "30 to 39", "40 to 49", "50 to 59", "60", "60 · Phase 1 raid"),
-            BisRange.all.map { BisLabels.range(res, it) },
-        )
+    fun `range is 60 raid and pre-raid only`() {
+        assertEquals(listOf(BisRange(60, "raid"), BisRange(60, "bare")), BisRange.all)
+        assertEquals(listOf("60 · Phase 1 raid", "Pre-raid 60"), BisRange.all.map { BisLabels.range(res, it) })
     }
 
     @Test
@@ -156,7 +146,7 @@ class BisListTest {
         val catalog = BisTestData.catalog()
         val hunter = requireNotNull(BisTestData.me().mainCharacter).copy(className = "hunter", spec = null, level = 31)
         val first = catalog.specsOf("hunter").first().spec
-        assertEquals(BisSelection("hunter", first, BisRange.forLevel(31), "horde"), BisSelection.forCharacter(hunter, catalog))
+        assertEquals(BisSelection("hunter", first, BisRange.RAID_LIST, "horde"), BisSelection.forCharacter(hunter, catalog))
     }
 
     @Test
@@ -208,7 +198,6 @@ class BisListTest {
     @Test
     fun `the tooltip footer names the slot, spec and band, never a preset id`() {
         val fury = BisTestData.bis()
-        assertEquals("Best in slot for Head · Fury Warrior 50 to 59", model(fury, request(fury, 50, "bare", 0)).pickFooter)
         assertEquals("Best in slot for Finger 1 · Fury Warrior 60 · Phase 1 raid", model(fury, request(fury, 60, "raid", 10)).pickFooter)
     }
 
@@ -253,7 +242,7 @@ class BisListTest {
         val raid = BisRange(60, "raid")
         assertEquals("60 · Phase 1 raid · opens Dec 9", BisLabels.range(res, raid, opening, BisTestData.NOW))
         assertEquals("60 · Phase 1 raid", BisLabels.range(res, raid, opening, opening.startsMillis))
-        assertEquals("60", BisLabels.range(res, BisRange(60, "bare"), opening, BisTestData.NOW))
+        assertEquals("Pre-raid 60", BisLabels.range(res, BisRange.PRE_RAID, opening, BisTestData.NOW))
         assertNull(RaidsOpening.from(emptyList()))
     }
 

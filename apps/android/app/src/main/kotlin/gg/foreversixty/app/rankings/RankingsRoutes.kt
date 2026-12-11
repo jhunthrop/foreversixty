@@ -5,7 +5,6 @@ import gg.foreversixty.app.raids.logic.GameClass
 import gg.foreversixty.app.system.logic.ShareText
 import gg.foreversixty.app.common.rememberHaptics
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -40,7 +39,6 @@ import gg.foreversixty.app.bis.BisLabels
 import gg.foreversixty.app.bis.BisRange
 import gg.foreversixty.app.bis.BisSelection
 import gg.foreversixty.app.bis.ClassSpecSections
-import gg.foreversixty.app.designsystem.FsColor
 import gg.foreversixty.app.designsystem.GameColors
 import gg.foreversixty.app.items.ItemTooltipRequest
 import gg.foreversixty.app.items.ItemTooltipSheet
@@ -151,7 +149,7 @@ private fun SpecPicker(feature: RankingsFeature, store: RankingsStore, cohort: C
     val build by produceState<String?>(null, feature) { value = feature.iconBuild() }
     val specs = feature.specs
     val start = cohort?.let { c -> specs.spec(c.classSlug, c.specName) } ?: specs.specs.firstOrNull() ?: return
-    val selection = BisSelection(start.classSlug, start.spec, BisRange.all.last(), BisSelection.factions.first())
+    val selection = BisSelection(start.classSlug, start.spec, BisRange.RAID_LIST, BisSelection.factions.first())
     ModalBottomSheet(
         onDismissRequest = close,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
@@ -219,7 +217,6 @@ fun CharacterRouteScreen(
         openFight = { fight -> openReport(fight.reportId) },
         openHistory = { AccountLinks.open(context, CharacterCard.historyUrl(route)) },
         searchAgain = { feature.searchAgain?.invoke(route.name) ?: back() },
-        openPlanner = feature.openPlanner,
     )
     val state = CharacterScreenState(route, store.phase, store.watch, viewer, items, build, reports != null)
     PullToRefreshBox(
@@ -237,10 +234,10 @@ fun CharacterRouteScreen(
 /** The F2.6 sheet for a socket: the worn item in the character's class items, spec and level band. */
 private fun tooltipRequest(slot: PaperdollSlot, profile: CharacterProfile, build: String, feature: RankingsFeature, res: android.content.res.Resources): ItemTooltipRequest? {
     val item = slot.item ?: return null
-    val range = profile.character.level?.let(BisRange::forLevel)
+    val range = BisRange.RAID_LIST
     return ItemTooltipRequest(
         itemId = item.id, fallback = item, build = build, classSlug = CharacterCard.classSlug(profile).orEmpty(),
-        spec = profile.gearSpec, specName = CharacterCard.specName(profile, feature.specs), band = range?.band,
-        bandLabel = range?.let { BisLabels.head(res, it) }, preset = range?.preset, faction = null, wornId = item.id,
+        spec = profile.gearSpec, specName = CharacterCard.specName(profile, feature.specs), band = range.band,
+        bandLabel = BisLabels.head(res, range), preset = range.preset, faction = null, wornId = item.id,
     )
 }

@@ -10,7 +10,7 @@ import java.time.Instant
 /**
  * How long a saved answer counts as fresh (W3 §5.7 Offline mode and stale data). Past its limit a
  * failed refresh shows the stale strip; inside it the saved answer simply stays. Build data
- * (guides, tiers, BiS, talents, the search index) has no age limit: it is good until the active
+ * (tiers, BiS, the search index) has no age limit: it is good until the active
  * build changes, so it never shows stale by age.
  */
 object CacheLimits {

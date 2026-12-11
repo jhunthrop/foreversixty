@@ -2,14 +2,10 @@ package gg.foreversixty.app.home
 
 import gg.foreversixty.app.designsystem.screenGround
 import android.content.Context
-import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.CircularProgressIndicator
@@ -21,7 +17,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -47,10 +42,8 @@ import gg.foreversixty.app.designsystem.FsColor
 import gg.foreversixty.app.designsystem.ScaledType
 import gg.foreversixty.app.items.ItemCatalog
 import gg.foreversixty.app.items.ItemLook
-import gg.foreversixty.app.items.ItemTooltipModel
 import gg.foreversixty.app.items.ItemTooltipRequest
 import gg.foreversixty.app.items.ItemTooltipSheet
-import gg.foreversixty.app.items.ItemTooltipSources
 import gg.foreversixty.app.model.CharacterHome
 import gg.foreversixty.app.model.Me
 import gg.foreversixty.app.model.mainCharacter
@@ -72,16 +65,8 @@ import gg.foreversixty.app.reports.ReportsRoute
 import gg.foreversixty.app.reports.logic.ReportsViewer
 import gg.foreversixty.app.sims.SimsFeature
 import gg.foreversixty.app.sims.SimsRoute
-import gg.foreversixty.app.talents.TalentsFeature
-import gg.foreversixty.app.talents.TalentCharacter
-import gg.foreversixty.app.talents.TalentsModel
 import java.io.File
 import kotlinx.coroutines.launch
-
-/** The site pages Home opens in the browser. */
-object HomeLinks {
-    const val PLANNER = "https://foreversixty.gg/planner"
-}
 
 /** What Home needs from the app: the API, the static data, the cache and the feature switch. */
 class HomeDependencies(
@@ -89,8 +74,6 @@ class HomeDependencies(
     val client: ApiClient,
     val catalog: ItemCatalog,
     val cache: HomeCache,
-    /** Lane F6: the Talents screen's files; null while its feature switch is off. */
-    val talents: TalentsFeature? = null,
     private val isOn: () -> Boolean,
     /** Lane F5: Sims, pushed from Home; null while its feature switch is off. */
     private val simsFeature: SimsFeature? = null,
@@ -115,7 +98,6 @@ class HomeDependencies(
             config: ApiConfig,
             accountApi: AccountApi,
             client: ApiClient,
-            talents: TalentsFeature?,
             statics: StaticDataStore,
             isSimsOn: () -> Boolean = { false },
             isReportsOn: () -> Boolean = { false },
@@ -131,7 +113,6 @@ class HomeDependencies(
                 client = client,
                 catalog = catalog,
                 cache = FileHomeCache(File(context.noBackupFilesDir, "home-answers")),
-                talents = talents,
                 isOn = isOn,
                 simsFeature = sims,
                 reportsFeature = ReportsFeature.create(context, client, StaticDataClient(engine), sims.specs, isReportsOn, connectivity),

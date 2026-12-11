@@ -8,6 +8,8 @@ import androidx.core.content.edit
 import gg.foreversixty.app.model.ApiJson
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonElement
 
 /** Where Recent is kept: one JSON string on this phone. */
 interface RecentStorage {
@@ -49,22 +51,30 @@ class RecentSearches(private val storage: RecentStorage) {
 
     private fun save(next: List<SearchTarget>) {
         entries = next
-        storage.write(if (next.isEmpty()) null else ApiJson.encodeToString(SERIALIZER, next))
+        storage.write(if (next.isEmpty()) null else ApiJson.encodeToString(ListSerializer(SERIALIZER), next))
     }
 
+    /** The saved list; an entry of a kind Search no longer has (a guide, a talent) is dropped alone. */
     private fun load(): List<SearchTarget> {
         val json = storage.read() ?: return emptyList()
-        return try {
-            ApiJson.decodeFromString(SERIALIZER, json).take(CAP)
+        val array = try {
+            ApiJson.parseToJsonElement(json) as? JsonArray
         } catch (e: SerializationException) {
-            emptyList()
-        } catch (e: IllegalArgumentException) {
-            emptyList()
-        }
+            null
+        } ?: return emptyList()
+        return array.mapNotNull(::decode).take(CAP)
+    }
+
+    private fun decode(element: JsonElement): SearchTarget? = try {
+        ApiJson.decodeFromJsonElement(SERIALIZER, element)
+    } catch (e: SerializationException) {
+        null
+    } catch (e: IllegalArgumentException) {
+        null
     }
 
     companion object {
         const val CAP = 20
-        private val SERIALIZER = ListSerializer(SearchTarget.serializer())
+        private val SERIALIZER = SearchTarget.serializer()
     }
 }

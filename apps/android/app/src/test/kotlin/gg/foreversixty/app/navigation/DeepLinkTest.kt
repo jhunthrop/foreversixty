@@ -37,7 +37,7 @@ class DeepLinkTest {
         )
         assertEquals(DeepLink.RaidNight(2, 41), DeepLink.parse("https://foreversixty.gg/app/raid/2/41/night"))
         assertEquals(DeepLink.Guild(7), DeepLink.parse("https://foreversixty.gg/app/guild/7"))
-        assertEquals(DeepLink.Bis("warrior-fury", "40"), DeepLink.parse("https://foreversixty.gg/app/bis/warrior-fury/40"))
+        assertEquals(DeepLink.Bis("warrior-fury"), DeepLink.parse("https://foreversixty.gg/app/bis/warrior-fury"))
         assertEquals(DeepLink.Sim("abc"), DeepLink.parse("https://foreversixty.gg/app/sim/abc"))
         assertEquals(DeepLink.Notifications, DeepLink.parse("https://foreversixty.gg/app/you/notifications"))
         assertEquals(DeepLink.Plan, DeepLink.parse("https://foreversixty.gg/app/you/plan"))

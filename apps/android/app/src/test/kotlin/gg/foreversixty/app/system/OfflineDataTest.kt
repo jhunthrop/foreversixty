@@ -40,31 +40,29 @@ class OfflineDataTest {
     private fun file(path: String, bytes: Long, at: Long = earlier) = SavedStaticFile(path, bytes, at)
 
     private val files = listOf(
-        file("/data/$build/guides/index.json", 40_000),
-        file("/data/$build/guides/shaman-elemental.json", 1_200_000),
-        file("/data/$build/guides/warrior-fury.json", 1_160_000),
+        file("/data/$build/tiers.json", 260_000),
+        file("/data/changelog.json", 40_000),
         file("/data/$build/bis/shaman-elemental.json", 2_100_000),
+        file("/data/$build/bis/warrior-fury.json", 900_000),
         file("/data/$build/items/shaman.json", 1_000_000),
-        file("/data/$build/talents/shaman.json", 600_000),
         file("/data/$build/search.json", 400_000),
         file("/data/active-build.json", 100),
     )
 
     @Test fun `each file lands in its row and the pointer in none`() {
-        assertEquals(OfflineCategory.Guides, OfflineData.category("/data/$build/guides/index.json"))
-        assertEquals(OfflineCategory.Guides, OfflineData.category("/data/$build/tiers.json"))
-        assertEquals(OfflineCategory.Guides, OfflineData.category("/data/changelog.json"))
+        assertEquals(OfflineCategory.TiersChanges, OfflineData.category("/data/$build/tiers.json"))
+        assertEquals(OfflineCategory.TiersChanges, OfflineData.category("/data/changelog.json"))
+        assertEquals(OfflineCategory.TiersChanges, OfflineData.category("/data/dates.json"))
         assertEquals(OfflineCategory.Bis, OfflineData.category("/data/$build/item-uses/3.json"))
-        assertEquals(OfflineCategory.Talents, OfflineData.category("/data/$build/talents/mage.json"))
+        assertNull(OfflineData.category("/data/$build/guides/index.json"))
+        assertNull(OfflineData.category("/data/$build/talents/mage.json"))
         assertEquals(OfflineCategory.Search, OfflineData.category("/data/$build/search.json"))
         assertNull(OfflineData.category("/data/active-build.json"))
     }
 
-    @Test fun `the classes come from the spec and class files`() {
-        assertEquals("shaman", OfflineData.classOf("/data/$build/guides/shaman-elemental.json"))
+    @Test fun `the classes come from the spec files`() {
         assertEquals("warrior", OfflineData.classOf("/data/$build/bis/warrior-fury.json"))
-        assertEquals("mage", OfflineData.classOf("/data/$build/talents/mage.json"))
-        assertNull(OfflineData.classOf("/data/$build/guides/index.json"))
+        assertNull(OfflineData.classOf("/data/$build/tiers.json"))
         assertNull(OfflineData.classOf("/data/$build/items/mage.json"))
     }
 
@@ -80,17 +78,16 @@ class OfflineDataTest {
     @Test fun `the report rows match the board's words`() {
         val report = OfflineData.report(files, IconCacheSize(41_000_000, Instant.ofEpochMilli(earlier)))
         assertEquals(
-            listOf(OfflineCategory.Guides, OfflineCategory.Bis, OfflineCategory.Talents, OfflineCategory.Search, OfflineCategory.Icons),
+            listOf(OfflineCategory.Bis, OfflineCategory.TiersChanges, OfflineCategory.Search, OfflineCategory.Icons),
             report.rows.map { it.category },
         )
         val copy = OfflineDataCopy(resources(), zone)
         val metas = report.rows.map { copy.meta(it, now) }
-        assertEquals("Shaman, Warrior · 2.4 MB · Updated today", metas[0])
-        assertEquals("Shaman · 3.1 MB · Updated today", metas[1])
-        assertEquals("Shaman · 600 KB · Updated today", metas[2])
-        assertEquals("400 KB · Updated today", metas[3])
-        assertEquals("41 MB", metas[4])
-        assertEquals("On this phone, 48 MB", copy.section(report))
+        assertEquals("Shaman, Warrior · 4.0 MB · Updated today", metas[0])
+        assertEquals("300 KB · Updated today", metas[1])
+        assertEquals("400 KB · Updated today", metas[2])
+        assertEquals("41 MB", metas[3])
+        assertEquals("On this phone, 46 MB", copy.section(report))
     }
 
     @Test fun `updated reads today, yesterday, a weekday, then a date`() {
@@ -159,9 +156,9 @@ class OfflineDataTest {
         assertNull(model.checkedAt)
     }
 
-    @Test fun `the switches persist and default on`() {
+    @Test fun `the Wi-Fi switch persists and defaults on`() {
         val (model, _) = model()
-        assertTrue(model.keepClassesReady && model.wifiOnly)
+        assertTrue(model.wifiOnly)
         model.wifiOnly(false)
         assertFalse(model.settings.wifiOnly)
         assertFalse(model.wifiOnly)

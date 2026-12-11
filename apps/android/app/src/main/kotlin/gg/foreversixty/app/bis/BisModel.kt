@@ -79,6 +79,7 @@ interface BisPreferences {
 }
 
 class SharedBisPreferences(private val prefs: SharedPreferences) : BisPreferences {
+    /** A saved list the picker no longer has (a leveling band) is forgotten. */
     override var lastSelection: BisSelection?
         get() = prefs.getString(SELECTION, null)?.let {
             try {
@@ -88,7 +89,7 @@ class SharedBisPreferences(private val prefs: SharedPreferences) : BisPreference
             } catch (e: IllegalArgumentException) {
                 null
             }
-        }
+        }?.takeIf { it.range in BisRange.all }
         set(value) {
             prefs.edit { putString(SELECTION, value?.let { ApiJson.encodeToString(BisSelection.serializer(), it) }) }
         }
@@ -176,7 +177,7 @@ class BisModel(
     private var requested: BisSelection? = null
 
     /**
-     * Another tab's link (a guide's Gear row, Search's `Best in slot for` rows and For card): the
+     * Another tab's link (a tier row, Search's `Best in slot for` rows and For card): the
      * next [start] opens on this list, not the character's.
      */
     fun request(selection: BisSelection) {
@@ -307,16 +308,11 @@ object BisLabels {
         range.preset == BisRange.RAID && opening != null && opening.isUpcoming(nowMillis) ->
             res.getString(R.string.bis_range_p1Opens, opening.label)
         range.preset == BisRange.RAID -> res.getString(R.string.bis_range_p1)
-        else -> band(res, range)
+        else -> res.getString(R.string.bis_range_preRaid, range.band)
     }
 
-    /** The band's own words, whatever the preset: `50 to 59`, or `60` for the last band. */
-    fun band(res: Resources, range: BisRange): String =
-        if (range.band == BisRange.LAST_BAND) {
-            res.getString(R.string.bis_range_top, range.band)
-        } else {
-            res.getString(R.string.bis_range_span, range.band, range.band + BisRange.BAND_STEP - 1)
-        }
+    /** The band's own words, whatever the preset: `60`. */
+    fun band(res: Resources, range: BisRange): String = res.getString(R.string.bis_range_top, range.band)
 
     /** Home's band head: `60 · raid` for the raid list, the band's words otherwise. */
     fun head(res: Resources, range: BisRange): String =

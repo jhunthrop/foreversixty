@@ -33,6 +33,8 @@ data class HomeInputs(
     val unread: Int,
     /** The first raids' date for Find a guild (`9 Dec`), until it passes. */
     val firstRaids: String?,
+    /** The character's level: upgrades are for level 60 only (ruling 6). */
+    val level: Int? = null,
 )
 
 /**
@@ -43,14 +45,10 @@ class HomeComposer(private val res: Resources, private val now: Instant, private
     fun head(character: HomeCharacter): HomeHead {
         val who = listOfNotNull(character.specName, character.className).joinToString(" ") { HomePresenter.words(it) }
         val level = character.level
-        val second = when {
-            level != null && level < BisRange.LAST_BAND -> toBand(level)
-            else -> character.guild
-        }
         return HomeHead(
             character.name,
             character.className,
-            listOfNotNull(level?.let { res.getString(R.string.home_head_level, it, who) } ?: who.ifEmpty { null }, second),
+            listOfNotNull(level?.let { res.getString(R.string.home_head_level, it, who) } ?: who.ifEmpty { null }, character.guild),
         )
     }
 
@@ -81,6 +79,8 @@ class HomeComposer(private val res: Resources, private val now: Instant, private
     }
 
     private fun upgrades(inputs: HomeInputs, limit: Int, bestRun: Boolean): HomeBlock? {
+        // Ruling 6: below level 60 there are no upgrades to show.
+        if (inputs.level?.let { it < BisRange.MAX_LEVEL } == true) return null
         val home = inputs.upgrades ?: return null
         val unit = home.unitWord.orEmpty()
         val rows = HomePresenter.presentationOrder(home.upgrades).take(limit).map { upgradeLine(it, unit) }
@@ -166,12 +166,6 @@ class HomeComposer(private val res: Resources, private val now: Instant, private
 
     /** The when on its own meta line, Activity's buckets (row 3): `3 h ago`, `6:02 pm`, `Sat`, `3 Nov`. */
     fun age(at: Instant, kind: String? = null): String = ActivityTime.label(res, at, now, zone, kind)
-
-    private fun toBand(level: Int): String {
-        val next = (level / BisRange.BAND_STEP + 1) * BisRange.BAND_STEP
-        val left = next - level
-        return if (left == 1) res.getString(R.string.home_head_toBandOne, next) else res.getString(R.string.home_head_toBand, left, next)
-    }
 
     companion object {
         private const val SEPARATOR = " · "

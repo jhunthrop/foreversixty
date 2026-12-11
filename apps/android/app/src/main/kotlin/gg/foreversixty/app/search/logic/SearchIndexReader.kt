@@ -1,6 +1,5 @@
 package gg.foreversixty.app.search.logic
 
-import gg.foreversixty.app.model.SearchGuide
 import gg.foreversixty.app.network.StaticDataStore
 import gg.foreversixty.app.network.StaticEndpoints
 import gg.foreversixty.app.network.dataOrNull
@@ -19,7 +18,6 @@ import kotlinx.coroutines.withContext
 class SearchIndexReader(
     private val store: StaticDataStore,
     private val activeBuild: suspend () -> String,
-    private val guideTitle: (SearchGuide) -> String,
     private val compute: CoroutineContext = Dispatchers.Default,
 ) : SearchIndexSource {
     private val lock = Mutex()
@@ -31,7 +29,7 @@ class SearchIndexReader(
         val file = store.get(StaticEndpoints.getSearchIndex(build)).dataOrNull() ?: return@withLock null
         store.swap(build)
         withContext(compute) {
-            PreparedIndex(build, file.itemUsesShards, file.items, file.talents, file.guides, guideTitle)
+            PreparedIndex(build, file.itemUsesShards, file.items)
         }.also { prepared = it }
     }
 }

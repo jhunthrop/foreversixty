@@ -50,23 +50,9 @@ class HomePresenterTest {
     }
 
     @Test
-    fun `Home's band is the site rule over the character's level, the list BiS opens on`() {
-        val home = HomeFixtures.home()
-        val cases = listOf(Triple(49, 40, "40 to 49"), Triple(50, 50, "50 to 59"), Triple(59, 50, "50 to 59"), Triple(60, 60, "60 · raid"))
-        for ((level, band, head) in cases) {
-            val character = HomeFixtures.velaren.copy(level = level)
-            val range = HomePresenter.range(home, character)
-            assertEquals("level $level", BisRange.forLevel(level), range)
-            assertEquals("level $level", band, range?.band)
-            assertEquals("level $level", head, HomePresenter.bandHead(home, character, res))
-            val tooltip = HomePresenter.tooltipRequest(ItemLook(1), home, character, res)
-            assertEquals("level $level", Triple(range?.band, range?.preset, head), Triple(tooltip.band, tooltip.preset, tooltip.bandLabel))
-        }
-    }
-
-    @Test
-    fun `with no level known, the server's band goes through the same rule`() {
-        assertEquals(BisRange.forLevel(60), HomePresenter.range(HomeFixtures.home(), HomeFixtures.velaren.copy(level = null)))
+    fun `Home's tooltip reads the level 60 raid list`() {
+        val tooltip = HomePresenter.tooltipRequest(ItemLook(1), HomeFixtures.home(), HomeFixtures.velaren, res)
+        assertEquals(Triple(60, "raid", "60 · raid"), Triple(tooltip.band, tooltip.preset, tooltip.bandLabel))
     }
 
     @Test

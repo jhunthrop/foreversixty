@@ -49,6 +49,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import gg.foreversixty.app.R
+import gg.foreversixty.app.designsystem.R as DsR
 import gg.foreversixty.app.designsystem.BrandButton
 import gg.foreversixty.app.designsystem.BrandButtonKind
 import gg.foreversixty.app.designsystem.FsColor
@@ -63,7 +64,6 @@ import kotlinx.coroutines.launch
 /** Everything the screen draws, so the screenshot tests draw every state without a model. */
 data class OfflineDataState(
     val report: OfflineReport?,
-    val keepClassesReady: Boolean,
     val wifiOnly: Boolean,
     val online: Boolean,
     val updating: Boolean,
@@ -74,7 +74,6 @@ data class OfflineDataState(
 
 class OfflineDataActions(
     val back: () -> Unit = {},
-    val keep: (Boolean) -> Unit = {},
     val wifi: (Boolean) -> Unit = {},
     val updateNow: () -> Unit = {},
     val askRemove: () -> Unit = {},
@@ -90,14 +89,13 @@ fun OfflineDataRoute(model: OfflineDataModel, back: () -> Unit) {
     BackHandler(onBack = back)
     LaunchedEffect(model) { model.load() }
     val state = OfflineDataState(
-        model.report, model.keepClassesReady, model.wifiOnly, model.online, model.updating, model.note, model.checkedAt, confirming,
+        model.report, model.wifiOnly, model.online, model.updating, model.note, model.checkedAt, confirming,
     )
     OfflineDataScreen(
         state,
         Instant.now(),
         OfflineDataActions(
             back = back,
-            keep = { model.keepClassesReady(it) },
             wifi = { model.wifiOnly(it) },
             updateNow = { scope.launch { model.updateNow() } },
             askRemove = { confirming = true },
@@ -203,8 +201,6 @@ private fun Updates(state: OfflineDataState, actions: OfflineDataActions) {
     Column(verticalArrangement = Arrangement.spacedBy(FsSpace.space2)) {
         SectionTitle(stringResource(R.string.offlineData_updates))
         Card {
-            SwitchRow(stringResource(R.string.offlineData_keep), stringResource(R.string.offlineData_keepNote), state.keepClassesReady, actions.keep)
-            HorizontalDivider(color = FsColor.lineSoft)
             SwitchRow(stringResource(R.string.offlineData_wifi), stringResource(R.string.offlineData_wifiNote), state.wifiOnly, actions.wifi)
         }
     }
@@ -277,9 +273,8 @@ private fun SwitchRow(title: String, note: String, checked: Boolean, onChange: (
 
 @DrawableRes
 private fun iconOf(category: OfflineCategory): Int = when (category) {
-    OfflineCategory.Guides -> R.drawable.ic_guide
     OfflineCategory.Bis -> R.drawable.ic_shield
-    OfflineCategory.Talents -> R.drawable.ic_talents
+    OfflineCategory.TiersChanges -> DsR.drawable.ic_ledger_tier_list
     OfflineCategory.Search -> R.drawable.ic_search
     OfflineCategory.Icons -> R.drawable.ic_grid
 }

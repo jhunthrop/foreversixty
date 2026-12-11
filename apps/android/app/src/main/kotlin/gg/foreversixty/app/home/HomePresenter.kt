@@ -6,7 +6,6 @@ import gg.foreversixty.app.bis.BisRange
 import gg.foreversixty.app.items.ItemLook
 import gg.foreversixty.app.items.ItemTooltipRequest
 import gg.foreversixty.app.model.AccountCharacter
-import gg.foreversixty.app.model.BuildTalents
 import gg.foreversixty.app.model.CharacterHome
 import gg.foreversixty.app.model.HomeUpgrade
 
@@ -25,9 +24,6 @@ data class HomeCharacter(
     val faction: String?,
     /** Worn item ids by slot from the last export, for the gear rows the answer does not name. */
     val gear: Map<String, Int> = emptyMap(),
-    /** The last export's talent ranks and the build it was made on (lane F6 draws them). */
-    val talents: BuildTalents? = null,
-    val dataBuild: String? = null,
 ) {
     /** The path segment of the character routes (`velaren` in `us/normal/velaren`). */
     val slug: String get() = key.substringAfterLast('/')
@@ -37,7 +33,6 @@ data class HomeCharacter(
             key = character.key, region = character.region, ruleset = character.ruleset, name = character.name,
             race = character.race, className = character.className, specName = character.spec, level = character.level,
             guild = character.guild?.name, faction = character.faction, gear = character.build?.gear.orEmpty(),
-            talents = character.build?.talents, dataBuild = character.build?.dataBuild,
         )
     }
 }
@@ -48,18 +43,6 @@ data class HomeCharacter(
  * server's (plan guard rail "one behaviour, one place").
  */
 object HomePresenter {
-    /**
-     * The list Home answers from: the character's level through the site's band rule
-     * ([BisRange.forLevel]), the rule BiS opens the character's list with. The server's band
-     * stands in only when the level is unknown, and goes through the same rule.
-     */
-    fun range(home: CharacterHome, character: HomeCharacter): BisRange? =
-        (character.level ?: home.band)?.let(BisRange::forLevel)
-
-    /** `60 · raid` for the raid list, the band's words (`50 to 59`) otherwise. */
-    fun bandHead(home: CharacterHome, character: HomeCharacter, res: Resources): String? =
-        range(home, character)?.let { BisLabels.head(res, it) }
-
     /**
      * The rows in the coordinator's order (F2 fix round, 2026-10-31), for presentation only:
      * measured gains largest first, then gains not modelled yet, then empty slots. The gains
@@ -87,11 +70,11 @@ object HomePresenter {
         sourceLine: String? = null,
         wornId: Int? = null,
     ): ItemTooltipRequest {
-        val range = range(home, character)
+        val range = BisRange.RAID_LIST
         return ItemTooltipRequest(
             itemId = look.id, fallback = look, build = home.dataBuild, classSlug = classSlug(home, character),
-            spec = home.spec, specName = character.specName, band = range?.band, bandLabel = bandHead(home, character, res),
-            preset = range?.preset, faction = character.faction, sourceLine = sourceLine, wornId = wornId,
+            spec = home.spec, specName = character.specName, band = range.band, bandLabel = BisLabels.head(res, range),
+            preset = range.preset, faction = character.faction, sourceLine = sourceLine, wornId = wornId,
         )
     }
 

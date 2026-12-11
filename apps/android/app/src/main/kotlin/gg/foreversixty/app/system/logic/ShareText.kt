@@ -18,13 +18,13 @@ data class ShareMessage(val text: String, val url: String) {
 
 /** The tier lists a share can name (`/tiers`, `/tiers/tank`, `/tiers/healer`). */
 enum class TierRole(val wire: String, val path: String, val word: Int) {
-    Dps("dps", "", R.string.guides_role_dps),
-    Tank("tank", "/tank", R.string.guides_role_tank),
-    Healer("healer", "/healer", R.string.guides_role_healer),
+    Dps("dps", "", R.string.tiers_role_dps),
+    Tank("tank", "/tank", R.string.tiers_role_tank),
+    Healer("healer", "/healer", R.string.tiers_role_healer),
     ;
 
     companion object {
-        /** The tier list role of the Guides tab's chip (`dps`, `tank`, `healer`); DPS for anything else. */
+        /** The tier list role of Gear's Tier lists chip (`dps`, `tank`, `healer`); DPS for anything else. */
         fun of(role: String): TierRole = entries.firstOrNull { it.wire == role } ?: Dps
     }
 }
@@ -46,12 +46,6 @@ object ShareText {
         }
         return ShareMessage(text, url)
     }
-
-    /** `Elemental Shaman guide` and `/guides/{class}/{spec}`. */
-    fun guide(res: Resources, classSlug: String, specSlug: String, specName: String, className: String) = ShareMessage(
-        res.getString(R.string.share_guide, specName, className),
-        "$SITE/guides/${seg(classSlug)}/${seg(specSlug)}",
-    )
 
     /** `DPS tier list` and `/tiers`, `/tiers/tank` or `/tiers/healer`. */
     fun tiers(res: Resources, role: TierRole) = ShareMessage(
