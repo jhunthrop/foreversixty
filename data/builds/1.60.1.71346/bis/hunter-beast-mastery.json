@@ -1,8 +1,8 @@
 {
   "spec": "hunter-beast-mastery",
   "build": "1.60.1.71346",
-  "engine_version": "a656e5428",
-  "generated_at": "2026-12-10T20:35:53Z",
+  "engine_version": "78d1f00bf",
+  "generated_at": "2026-12-11T00:00:32Z",
   "bands": [
     {
       "spec": "hunter-beast-mastery",
@@ -1144,8 +1144,8 @@
         "main_hand: Impaling Harpoon",
         "ranged: Ranger Bow"
       ],
-      "weights_run_seconds": 5.505830596,
-      "verify_run_seconds": 7.991179247,
+      "weights_run_seconds": 5.602112179,
+      "verify_run_seconds": 8.487620076999999,
       "coverage": {
         "back": {
           "eligible": 104,
@@ -2393,8 +2393,8 @@
         "main_hand: Impaling Harpoon",
         "ranged: Ranger Bow"
       ],
-      "weights_run_seconds": 5.505830596,
-      "verify_run_seconds": 8.008350364,
+      "weights_run_seconds": 5.602112179,
+      "verify_run_seconds": 8.135103935,
       "coverage": {
         "back": {
           "eligible": 105,
@@ -3811,8 +3811,8 @@
         "off_hand: Sentinel's Blade",
         "ranged: Golemsight Long Gun"
       ],
-      "weights_run_seconds": 5.477548803,
-      "verify_run_seconds": 12.71594788,
+      "weights_run_seconds": 5.531669068,
+      "verify_run_seconds": 12.430479699000001,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -5232,8 +5232,8 @@
         "off_hand: Jade Serpentblade",
         "ranged: Golemsight Long Gun"
       ],
-      "weights_run_seconds": 5.477548803,
-      "verify_run_seconds": 12.488284327,
+      "weights_run_seconds": 5.531669068,
+      "verify_run_seconds": 12.735735247000001,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -6637,8 +6637,8 @@
         "main_hand: Staff of Jordan",
         "ranged: Bow of Searing Arrows"
       ],
-      "weights_run_seconds": 5.738300959,
-      "verify_run_seconds": 20.915228696,
+      "weights_run_seconds": 5.619107927,
+      "verify_run_seconds": 20.276546899000003,
       "coverage": {
         "back": {
           "eligible": 257,
@@ -8038,8 +8038,8 @@
         "main_hand: Staff of Jordan",
         "ranged: Bow of Searing Arrows"
       ],
-      "weights_run_seconds": 5.738300959,
-      "verify_run_seconds": 20.098227751,
+      "weights_run_seconds": 5.619107927,
+      "verify_run_seconds": 19.938058472999998,
       "coverage": {
         "back": {
           "eligible": 259,
@@ -9638,8 +9638,8 @@
         "main_hand: Eyegouger",
         "ranged: Precisely Calibrated Boomstick"
       ],
-      "weights_run_seconds": 5.425459892,
-      "verify_run_seconds": 24.994584804,
+      "weights_run_seconds": 5.550282832,
+      "verify_run_seconds": 24.089877644999998,
       "coverage": {
         "back": {
           "eligible": 331,
@@ -11254,8 +11254,8 @@
         "main_hand: Eyegouger",
         "ranged: Precisely Calibrated Boomstick"
       ],
-      "weights_run_seconds": 5.425459892,
-      "verify_run_seconds": 25.044806244,
+      "weights_run_seconds": 5.550282832,
+      "verify_run_seconds": 24.725294739,
       "coverage": {
         "back": {
           "eligible": 336,
@@ -12916,7 +12916,7 @@
           "changed_slots": 0
         }
       },
-      "no_source_count": 2429,
+      "no_source_count": 2431,
       "no_source_sample": [
         "913 Huge Ogre Sword",
         "1189 Overseer's Ring",
@@ -12952,8 +12952,8 @@
         "main_hand: Legionite Glaive",
         "ranged: Eaglehorn Long Bow"
       ],
-      "weights_run_seconds": 5.767190398,
-      "verify_run_seconds": 67.833984497,
+      "weights_run_seconds": 5.625853564,
+      "verify_run_seconds": 68.711298284,
       "coverage": {
         "back": {
           "eligible": 477,
@@ -13016,7 +13016,7 @@
           "rare_spawn_skipped": 6
         },
         "shoulder": {
-          "eligible": 470,
+          "eligible": 471,
           "sourced": 344,
           "rare_spawn_skipped": 5
         },
@@ -13036,7 +13036,7 @@
           "rare_spawn_skipped": 14
         },
         "wrist": {
-          "eligible": 495,
+          "eligible": 496,
           "sourced": 351,
           "rare_spawn_skipped": 9
         }
@@ -14618,7 +14618,7 @@
           "changed_slots": 0
         }
       },
-      "no_source_count": 2428,
+      "no_source_count": 2430,
       "no_source_sample": [
         "913 Huge Ogre Sword",
         "1189 Overseer's Ring",
@@ -14654,8 +14654,8 @@
         "main_hand: Legionite Glaive",
         "ranged: Eaglehorn Long Bow"
       ],
-      "weights_run_seconds": 5.767190398,
-      "verify_run_seconds": 67.05227746,
+      "weights_run_seconds": 5.625853564,
+      "verify_run_seconds": 68.687879531,
       "coverage": {
         "back": {
           "eligible": 483,
@@ -14718,7 +14718,7 @@
           "rare_spawn_skipped": 6
         },
         "shoulder": {
-          "eligible": 470,
+          "eligible": 471,
           "sourced": 344,
           "rare_spawn_skipped": 5
         },
@@ -14738,7 +14738,7 @@
           "rare_spawn_skipped": 14
         },
         "wrist": {
-          "eligible": 499,
+          "eligible": 500,
           "sourced": 364,
           "rare_spawn_skipped": 9
         }
@@ -16282,7 +16282,7 @@
           "changed_slots": 0
         }
       },
-      "no_source_count": 2429,
+      "no_source_count": 2431,
       "no_source_sample": [
         "913 Huge Ogre Sword",
         "1189 Overseer's Ring",
@@ -16318,8 +16318,8 @@
         "main_hand: Legionite Glaive",
         "ranged: Eaglehorn Long Bow"
       ],
-      "weights_run_seconds": 5.920327121,
-      "verify_run_seconds": 65.937741129,
+      "weights_run_seconds": 6.031433126,
+      "verify_run_seconds": 65.591996696,
       "coverage": {
         "back": {
           "eligible": 477,
@@ -16382,7 +16382,7 @@
           "rare_spawn_skipped": 6
         },
         "shoulder": {
-          "eligible": 470,
+          "eligible": 471,
           "sourced": 344,
           "rare_spawn_skipped": 5
         },
@@ -16402,7 +16402,7 @@
           "rare_spawn_skipped": 14
         },
         "wrist": {
-          "eligible": 495,
+          "eligible": 496,
           "sourced": 351,
           "rare_spawn_skipped": 9
         }
@@ -17964,7 +17964,7 @@
           "changed_slots": 0
         }
       },
-      "no_source_count": 2428,
+      "no_source_count": 2430,
       "no_source_sample": [
         "913 Huge Ogre Sword",
         "1189 Overseer's Ring",
@@ -18000,8 +18000,8 @@
         "main_hand: Legionite Glaive",
         "ranged: Eaglehorn Long Bow"
       ],
-      "weights_run_seconds": 5.920327121,
-      "verify_run_seconds": 66.92818126499999,
+      "weights_run_seconds": 6.031433126,
+      "verify_run_seconds": 65.198980751,
       "coverage": {
         "back": {
           "eligible": 483,
@@ -18064,7 +18064,7 @@
           "rare_spawn_skipped": 6
         },
         "shoulder": {
-          "eligible": 470,
+          "eligible": 471,
           "sourced": 344,
           "rare_spawn_skipped": 5
         },
@@ -18084,7 +18084,7 @@
           "rare_spawn_skipped": 14
         },
         "wrist": {
-          "eligible": 499,
+          "eligible": 500,
           "sourced": 364,
           "rare_spawn_skipped": 9
         }

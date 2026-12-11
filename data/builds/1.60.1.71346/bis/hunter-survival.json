@@ -1,8 +1,8 @@
 {
   "spec": "hunter-survival",
   "build": "1.60.1.71346",
-  "engine_version": "a656e5428",
-  "generated_at": "2026-12-10T20:46:41Z",
+  "engine_version": "78d1f00bf",
+  "generated_at": "2026-12-11T00:12:00Z",
   "bands": [
     {
       "spec": "hunter-survival",
@@ -1228,8 +1228,8 @@
         "off_hand: Cruel Barb",
         "ranged: Lil Timmy's Peashooter"
       ],
-      "weights_run_seconds": 5.558880019,
-      "verify_run_seconds": 9.385344786000001,
+      "weights_run_seconds": 6.028060815,
+      "verify_run_seconds": 10.091534797,
       "coverage": {
         "back": {
           "eligible": 104,
@@ -2557,8 +2557,8 @@
         "off_hand: Assassin's Blade",
         "ranged: Lil Timmy's Peashooter"
       ],
-      "weights_run_seconds": 5.558880019,
-      "verify_run_seconds": 11.363425216,
+      "weights_run_seconds": 6.028060815,
+      "verify_run_seconds": 12.085817538,
       "coverage": {
         "back": {
           "eligible": 105,
@@ -3979,8 +3979,8 @@
         "off_hand: Bloody Brass Knuckles",
         "ranged: Golemsight Long Gun"
       ],
-      "weights_run_seconds": 6.076194063,
-      "verify_run_seconds": 20.449383131999998,
+      "weights_run_seconds": 6.388387534,
+      "verify_run_seconds": 21.683802739999997,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -5394,8 +5394,8 @@
         "off_hand: Bloody Brass Knuckles",
         "ranged: Golemsight Long Gun"
       ],
-      "weights_run_seconds": 6.076194063,
-      "verify_run_seconds": 18.937059005000002,
+      "weights_run_seconds": 6.388387534,
+      "verify_run_seconds": 19.943446366,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -6809,8 +6809,8 @@
         "main_hand: Fiery War Axe",
         "ranged: Swiftwind"
       ],
-      "weights_run_seconds": 6.175733536,
-      "verify_run_seconds": 17.642506066,
+      "weights_run_seconds": 6.485480491,
+      "verify_run_seconds": 18.871315561,
       "coverage": {
         "back": {
           "eligible": 257,
@@ -8207,8 +8207,8 @@
         "main_hand: Fiery War Axe",
         "ranged: Swiftwind"
       ],
-      "weights_run_seconds": 6.175733536,
-      "verify_run_seconds": 17.065915831999998,
+      "weights_run_seconds": 6.485480491,
+      "verify_run_seconds": 18.319708707,
       "coverage": {
         "back": {
           "eligible": 259,
@@ -9877,8 +9877,8 @@
         "off_hand: Dawn's Edge",
         "ranged: Precisely Calibrated Boomstick"
       ],
-      "weights_run_seconds": 6.221621981,
-      "verify_run_seconds": 30.521049775,
+      "weights_run_seconds": 6.883155783,
+      "verify_run_seconds": 32.263182604,
       "coverage": {
         "back": {
           "eligible": 331,
@@ -11455,8 +11455,8 @@
         "off_hand: Dawn's Edge",
         "ranged: Precisely Calibrated Boomstick"
       ],
-      "weights_run_seconds": 6.221621981,
-      "verify_run_seconds": 29.048475998,
+      "weights_run_seconds": 6.883155783,
+      "verify_run_seconds": 31.263453894,
       "coverage": {
         "back": {
           "eligible": 336,
@@ -13196,7 +13196,7 @@
           "changed_slots": 0
         }
       },
-      "no_source_count": 2429,
+      "no_source_count": 2431,
       "no_source_sample": [
         "913 Huge Ogre Sword",
         "1189 Overseer's Ring",
@@ -13232,8 +13232,8 @@
         "main_hand: Teebu's Blazing Longsword",
         "off_hand: Felstriker"
       ],
-      "weights_run_seconds": 4.662448518,
-      "verify_run_seconds": 55.441637981,
+      "weights_run_seconds": 4.897188512,
+      "verify_run_seconds": 60.668033382,
       "coverage": {
         "back": {
           "eligible": 477,
@@ -13296,7 +13296,7 @@
           "rare_spawn_skipped": 6
         },
         "shoulder": {
-          "eligible": 470,
+          "eligible": 471,
           "sourced": 344,
           "rare_spawn_skipped": 5
         },
@@ -13316,7 +13316,7 @@
           "rare_spawn_skipped": 14
         },
         "wrist": {
-          "eligible": 495,
+          "eligible": 496,
           "sourced": 351,
           "rare_spawn_skipped": 9
         }
@@ -14982,7 +14982,7 @@
           "changed_slots": 0
         }
       },
-      "no_source_count": 2428,
+      "no_source_count": 2430,
       "no_source_sample": [
         "913 Huge Ogre Sword",
         "1189 Overseer's Ring",
@@ -15018,8 +15018,8 @@
         "main_hand: Teebu's Blazing Longsword",
         "off_hand: Felstriker"
       ],
-      "weights_run_seconds": 4.662448518,
-      "verify_run_seconds": 54.524040389,
+      "weights_run_seconds": 4.897188512,
+      "verify_run_seconds": 60.622067482999995,
       "coverage": {
         "back": {
           "eligible": 483,
@@ -15082,7 +15082,7 @@
           "rare_spawn_skipped": 6
         },
         "shoulder": {
-          "eligible": 470,
+          "eligible": 471,
           "sourced": 344,
           "rare_spawn_skipped": 5
         },
@@ -15102,7 +15102,7 @@
           "rare_spawn_skipped": 14
         },
         "wrist": {
-          "eligible": 499,
+          "eligible": 500,
           "sourced": 364,
           "rare_spawn_skipped": 9
         }
@@ -16692,7 +16692,7 @@
           "waist"
         ]
       },
-      "no_source_count": 2429,
+      "no_source_count": 2431,
       "no_source_sample": [
         "913 Huge Ogre Sword",
         "1189 Overseer's Ring",
@@ -16729,8 +16729,8 @@
         "off_hand: Felstriker",
         "ranged: Blackcrow"
       ],
-      "weights_run_seconds": 3.770602066,
-      "verify_run_seconds": 51.205056045999996,
+      "weights_run_seconds": 4.294772105,
+      "verify_run_seconds": 56.083764975,
       "coverage": {
         "back": {
           "eligible": 477,
@@ -16793,7 +16793,7 @@
           "rare_spawn_skipped": 6
         },
         "shoulder": {
-          "eligible": 470,
+          "eligible": 471,
           "sourced": 344,
           "rare_spawn_skipped": 5
         },
@@ -16813,7 +16813,7 @@
           "rare_spawn_skipped": 14
         },
         "wrist": {
-          "eligible": 495,
+          "eligible": 496,
           "sourced": 351,
           "rare_spawn_skipped": 9
         }
@@ -18453,7 +18453,7 @@
           "waist"
         ]
       },
-      "no_source_count": 2428,
+      "no_source_count": 2430,
       "no_source_sample": [
         "913 Huge Ogre Sword",
         "1189 Overseer's Ring",
@@ -18490,8 +18490,8 @@
         "off_hand: Felstriker",
         "ranged: Blackcrow"
       ],
-      "weights_run_seconds": 3.770602066,
-      "verify_run_seconds": 51.981320898999996,
+      "weights_run_seconds": 4.294772105,
+      "verify_run_seconds": 55.592364956,
       "coverage": {
         "back": {
           "eligible": 483,
@@ -18554,7 +18554,7 @@
           "rare_spawn_skipped": 6
         },
         "shoulder": {
-          "eligible": 470,
+          "eligible": 471,
           "sourced": 344,
           "rare_spawn_skipped": 5
         },
@@ -18574,7 +18574,7 @@
           "rare_spawn_skipped": 14
         },
         "wrist": {
-          "eligible": 499,
+          "eligible": 500,
           "sourced": 364,
           "rare_spawn_skipped": 9
         }

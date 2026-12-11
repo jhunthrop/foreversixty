@@ -8,7 +8,7 @@ Forever unifies melee, ranged and spell hit into one stat. An item's crit rating
 
 ### Band 20 (night-elf, 5320000100000000-0000000000000000-000000000000000000)
 
-Set DPS (verified): 87.8. Weights run: 5.5s. Verify run: 8.0s. 298 eligible items had no known source.
+Set DPS (verified): 87.8. Weights run: 5.6s. Verify run: 8.5s. 298 eligible items had no known source.
 
 Race sweep: night-elf 87.8 ± 0.1, high-order-skyborne 86.6 ± 0.1, human 86.1 ± 0.1, dwarf 84.0 ± 0.1 (dps); the guide race night-elf is best.
 
@@ -40,7 +40,7 @@ No-known-source sample (15 of 298, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 30 (night-elf, 5320000505000100-0000000000000000-000000000000000000)
 
-Set DPS (verified): 135.7. Weights run: 5.5s. Verify run: 12.7s. 493 eligible items had no known source.
+Set DPS (verified): 135.7. Weights run: 5.5s. Verify run: 12.4s. 493 eligible items had no known source.
 
 Race sweep: night-elf 135.7 ± 0.1, human 134.6 ± 0.1, high-order-skyborne 134.3 ± 0.1, dwarf 131.2 ± 0.1 (dps); the guide race night-elf is best.
 
@@ -72,7 +72,7 @@ No-known-source sample (15 of 493, see the JSON for more): 913 Huge Ogre Sword; 
 
 ### Band 40 (night-elf, 5420001505001251-0000000000000000-000000000000000000)
 
-Set DPS (verified): 218.3. Weights run: 5.7s. Verify run: 20.9s. 793 eligible items had no known source.
+Set DPS (verified): 218.3. Weights run: 5.6s. Verify run: 20.3s. 793 eligible items had no known source.
 
 Race sweep: night-elf 218.3 ± 0.1, human 217.4 ± 0.1, high-order-skyborne 216.6 ± 0.1, dwarf 214.1 ± 0.1 (dps); the guide race night-elf is best.
 
@@ -104,7 +104,7 @@ No-known-source sample (15 of 793, see the JSON for more): 913 Huge Ogre Sword; 
 
 ### Band 50 (night-elf, 5420001505001251-0050500000000000-000000000000000000)
 
-Set DPS (verified): 303.1. Weights run: 5.4s. Verify run: 25.0s. 1010 eligible items had no known source.
+Set DPS (verified): 303.1. Weights run: 5.6s. Verify run: 24.1s. 1010 eligible items had no known source.
 
 Race sweep: night-elf 303.1 ± 0.2, human 301.3 ± 0.2, high-order-skyborne 301.1 ± 0.2, dwarf 298.5 ± 0.2 (dps); the guide race night-elf is best.
 
@@ -136,7 +136,7 @@ No-known-source sample (15 of 1010, see the JSON for more): 913 Huge Ogre Sword;
 
 ### Band 60 (night-elf, 5420001505001251-0050550001000000-400000000000000000)
 
-Set DPS (verified): 467.3. Weights run: 5.8s. Verify run: 67.8s. 2429 eligible items had no known source.
+Set DPS (verified): 467.3. Weights run: 5.6s. Verify run: 68.7s. 2431 eligible items had no known source.
 
 Race sweep: night-elf 467.3 ± 0.2, high-order-skyborne 466.1 ± 0.3, human 465.2 ± 0.2, dwarf 462.9 ± 0.2 (dps); the guide race night-elf is best.
 
@@ -164,11 +164,11 @@ Stat weights (normalized to ranged_attack_power = 1.0, error under 25% of the we
 
 **New at 60:** head: Black Dragonscale Helm; neck: Pendant of Celerity; shoulder: Theramore Pauldrons; back: Cape of the Black Baron; chest: Dawn Armor; wrist: Beastmaster's Bindings; hands: Theramore Gloves; waist: Ranger's Belt; legs: Sentinel's Chain Leggings; feet: Windreaver Greaves; finger1: Cutthroat's Signet; finger2: Don Julio's Band; trinket1: Burst of Knowledge; trinket2: Blackhand's Breadth; main_hand: Legionite Glaive; ranged: Eaglehorn Long Bow
 
-No-known-source sample (15 of 2429, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3038 Archer's Longbow; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings
+No-known-source sample (15 of 2431, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3038 Archer's Longbow; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings
 
 ### Band 60, raid preset (night-elf, 5420001505001251-0052350001400000-000000000000000000)
 
-Set DPS (verified): 955.5. Weights run: 5.9s. Verify run: 65.9s. 2429 eligible items had no known source.
+Set DPS (verified): 955.5. Weights run: 6.0s. Verify run: 65.6s. 2431 eligible items had no known source.
 
 Race sweep: night-elf 955.5 ± 0.5, high-order-skyborne 953.5 ± 0.5, human 950.4 ± 0.5, dwarf 938.4 ± 0.5 (dps); the guide race night-elf is best.
 
@@ -196,13 +196,13 @@ Stat weights (normalized to ranged_attack_power = 1.0, error under 25% of the we
 
 **New at 60:** head: Black Dragonscale Helm; neck: Pendant of Celerity; shoulder: Theramore Pauldrons; back: Cape of the Black Baron; chest: Dawn Armor; wrist: Slashclaw Bracers; hands: Gloves of Holy Might; waist: Marksman's Girdle; legs: Sentinel's Chain Leggings; feet: Windreaver Greaves; finger1: Don Julio's Band; finger2: Cutthroat's Signet; trinket1: Blackhand's Breadth; trinket2: Behemoth Bones; main_hand: Legionite Glaive; ranged: Eaglehorn Long Bow
 
-No-known-source sample (15 of 2429, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3038 Archer's Longbow; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings
+No-known-source sample (15 of 2431, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3038 Archer's Longbow; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings
 
 ## Horde
 
 ### Band 20 (orc, 5320000100000000-0000000000000000-000000000000000000)
 
-Set DPS (verified): 85.2. Weights run: 5.5s. Verify run: 8.0s. 294 eligible items had no known source.
+Set DPS (verified): 85.2. Weights run: 5.6s. Verify run: 8.1s. 294 eligible items had no known source.
 
 Race sweep: windshaper-skyborne 86.2 ± 0.1, orc 85.2 ± 0.1, troll 85.0 ± 0.1, tauren 82.8 ± 0.0 (dps); windshaper-skyborne beats the guide race orc by 1.0 (1.12%) ± 0.1, beyond error.
 
@@ -234,7 +234,7 @@ No-known-source sample (15 of 294, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 30 (orc, 5320000505000100-0000000000000000-000000000000000000)
 
-Set DPS (verified): 133.8. Weights run: 5.5s. Verify run: 12.5s. 492 eligible items had no known source.
+Set DPS (verified): 133.8. Weights run: 5.5s. Verify run: 12.7s. 492 eligible items had no known source.
 
 Race sweep: windshaper-skyborne 134.0 ± 0.1, orc 133.8 ± 0.1, troll 133.2 ± 0.1, tauren 130.1 ± 0.1 (dps); windshaper-skyborne beats the guide race orc by 0.3 (0.19%) ± 0.1, beyond error.
 
@@ -266,7 +266,7 @@ No-known-source sample (15 of 492, see the JSON for more): 913 Huge Ogre Sword; 
 
 ### Band 40 (orc, 5420001505001251-0000000000000000-000000000000000000)
 
-Set DPS (verified): 215.2. Weights run: 5.7s. Verify run: 20.1s. 783 eligible items had no known source.
+Set DPS (verified): 215.2. Weights run: 5.6s. Verify run: 19.9s. 783 eligible items had no known source.
 
 Race sweep: orc 215.2 ± 0.1, windshaper-skyborne 215.1 ± 0.1, troll 213.5 ± 0.1, tauren 209.6 ± 0.1 (dps); the guide race orc is best.
 
@@ -298,7 +298,7 @@ No-known-source sample (15 of 783, see the JSON for more): 913 Huge Ogre Sword; 
 
 ### Band 50 (orc, 5420001505001251-0050500000000000-000000000000000000)
 
-Set DPS (verified): 303.6. Weights run: 5.4s. Verify run: 25.0s. 1001 eligible items had no known source.
+Set DPS (verified): 303.6. Weights run: 5.6s. Verify run: 24.7s. 1001 eligible items had no known source.
 
 Race sweep: orc 303.6 ± 0.2, windshaper-skyborne 302.5 ± 0.2, troll 300.3 ± 0.2, tauren 296.0 ± 0.2 (dps); the guide race orc is best.
 
@@ -330,7 +330,7 @@ No-known-source sample (15 of 1001, see the JSON for more): 913 Huge Ogre Sword;
 
 ### Band 60 (orc, 5420001505001251-0050550001000000-400000000000000000)
 
-Set DPS (verified): 464.1. Weights run: 5.8s. Verify run: 67.1s. 2428 eligible items had no known source.
+Set DPS (verified): 464.1. Weights run: 5.6s. Verify run: 68.7s. 2430 eligible items had no known source.
 
 Race sweep: orc 464.1 ± 0.3, windshaper-skyborne 461.6 ± 0.3, troll 459.2 ± 0.2, tauren 452.8 ± 0.2 (dps); the guide race orc is best.
 
@@ -358,11 +358,11 @@ Stat weights (normalized to ranged_attack_power = 1.0, error under 25% of the we
 
 **New at 60:** head: Black Dragonscale Helm; neck: Pendant of Celerity; shoulder: Darkspear Pauldrons; back: Cape of the Black Baron; chest: Dawn Armor; wrist: Beastmaster's Bindings; hands: Raider Gloves; waist: Ranger's Belt; legs: Outrider's Chain Leggings; feet: Windreaver Greaves; finger1: Cutthroat's Signet; finger2: Don Julio's Band; trinket1: Burst of Knowledge; trinket2: Blackhand's Breadth; main_hand: Legionite Glaive; ranged: Eaglehorn Long Bow
 
-No-known-source sample (15 of 2428, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3038 Archer's Longbow; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod
+No-known-source sample (15 of 2430, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3038 Archer's Longbow; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod
 
 ### Band 60, raid preset (orc, 5420001505001251-0052350001400000-000000000000000000)
 
-Set DPS (verified): 948.6. Weights run: 5.9s. Verify run: 66.9s. 2428 eligible items had no known source.
+Set DPS (verified): 948.6. Weights run: 6.0s. Verify run: 65.2s. 2430 eligible items had no known source.
 
 Race sweep: orc 948.6 ± 0.5, windshaper-skyborne 944.7 ± 0.5, troll 941.2 ± 0.5, tauren 928.7 ± 0.5 (dps); the guide race orc is best.
 
@@ -390,5 +390,5 @@ Stat weights (normalized to ranged_attack_power = 1.0, error under 25% of the we
 
 **New at 60:** head: Black Dragonscale Helm; neck: Pendant of Celerity; shoulder: Darkspear Pauldrons; back: Cape of the Black Baron; chest: Dawn Armor; wrist: Beastmaster's Bindings; hands: Gloves of Holy Might; waist: Marksman's Girdle; legs: Outrider's Chain Leggings; feet: Windreaver Greaves; finger1: Don Julio's Band; finger2: Cutthroat's Signet; trinket1: Blackhand's Breadth; trinket2: Behemoth Bones; main_hand: Legionite Glaive; ranged: Eaglehorn Long Bow
 
-No-known-source sample (15 of 2428, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3038 Archer's Longbow; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod
+No-known-source sample (15 of 2430, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3038 Archer's Longbow; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod
 
