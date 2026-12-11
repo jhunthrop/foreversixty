@@ -262,9 +262,10 @@ YOU_LINE = 'Fury Warrior &middot; 60 &middot; Raider'
 ITEM_LEVEL = {'Lightvow': 61, 'Kaelor': 44, 'Felsnap': 31, 'Brewmist': 19, 'Ashmantle': 15, 'Pockets': 5}
 NEWEST_DEVICE = {'ios': 'iPhone 17', 'android': 'Pixel 9'}
 # The tools, in the order the owner ruled (2026-11-08); the ones a signed-out visitor can use carry True.
-TOOLS = [('Guides', 'Your spec&rsquo;s guide, then every class', True), ('Tier list', 'Every spec, this week', True),
+# Raid first (2026-12-10): Guides and Planner are gone.
+TOOLS = [('Tier list', 'Every spec, this week', True),
          ('Patch notes', 'The game and the site', True), ('Sim', 'Your server runs and saved sims', False),
-         ('Your reports', 'Your reports and the coach', False), ('Planner', 'Your builds and the guide builds', True),
+         ('Your reports', 'Your reports and the coach', False),
          ('Rankings', 'Your spec and your guild', True)]
 # No Plan row: every feature is free since 2026-12-06 (guild boosts), and the ledger drawer has none.
 ACCOUNT = [('Notifications', 'Gear and sims, guild ladder, tiers off'), ('Devices', '3 signed in'),
@@ -376,7 +377,7 @@ def _head(leveler: bool = False) -> str:
     """One head on every Home state: the class crest, the name in the class colour and the fact line. The profile button
     above it is the portrait, a different image, so the character is never drawn twice the same way (owner, 2026-11-08)."""
     if leveler:
-        return PageHeader('Felsnap', HUNTER, crest_img('hunter', 56), ['Level 34 Beast Mastery Hunter', '6 levels to the 40 list'])
+        return PageHeader('Felsnap', HUNTER, crest_img('hunter', 56), ['Level 34 Beast Mastery Hunter'])
     return PageHeader('Thandrel', WARRIOR, crest_img('warrior', 56), ['Level 60 Fury Warrior', 'Olympus XXVII'])
 
 
@@ -391,11 +392,6 @@ UPGRADES = {
         ('Don Julio&rsquo;s Band', 'inv_jewelry_ring_35', 'Finger &middot; Frostwolf Clan', '+6.8'),
         ('Ironwood Blade', 'inv_sword_07', 'Main hand &middot; Blacksmithing', '+5.9')],
         ('Blackrock Spire', 'Blackcrow', 3, 'inv_weapon_crossbow_02', '8%', '+1.9')),
-    'leveler': ('6 upgrades &middot; +3.1 DPS', 3, [
-        ('Felbough Arm', 'inv_spear_08', 'Main hand &middot; Fel Ancient, Ashenvale', '+1.3'),
-        ('Cartilage Shapers', 'inv_gauntlets_18', 'Hands &middot; quest, Lyn the Ignored', '+0.8'),
-        ('Ring of Precision', 'inv_jewelry_ring_14', 'Finger &middot; Blackfathom Deeps', '+0.6')],
-        ('Blackfathom Deeps', 'Ring of Precision', 3, 'inv_jewelry_ring_14', '', '+0.6')),
     # iOS's Home fixture (AppTests/Home/HomeFlowTestData.swift) still names the worn item a row replaces and the reputation it needs
     'raid-ios': ('12 upgrades &middot; +47.5 DPS', 4, [
         ('Lionheart Helm', 'inv_helmet_36', 'Head &middot; Blacksmithing &middot; replaces Helm of Valor', '+14.5'),
@@ -414,10 +410,10 @@ def _best_run(platform: str, place: str, item: str, q: int, ic: str, chance: str
     return row.replace(f'color:{QCOL[1]}', 'color:var(--strong)', 1) if ios else row
 
 
-def _upgrades(platform: str, leveler: bool = False, tonight: bool = True) -> str:
+def _upgrades(platform: str, tonight: bool = True) -> str:
     """Next upgrades (F5): three, each with its gain and where it comes from; Best run as a row (left out on a raid day: the
     raid is tonight)."""
-    meta, quality, picks, run = UPGRADES['leveler' if leveler else ('raid-ios' if platform == 'ios' else 'raid')]
+    meta, quality, picks, run = UPGRADES['raid-ios' if platform == 'ios' else 'raid']
     rows = ''.join(ItemRow(n, quality, icon(i, 40, f'q{quality}'), src, gain=(g, 'DPS', '')) for n, i, src, g in picks)
     if tonight:
         rows += _best_run(platform, *run)
@@ -534,7 +530,8 @@ HOME = {
     'home-60-noavatar': lambda: _home(lambda p: _head() + _normal_day(p) + _changed('day'), 'Home', MEMBER, avatar=None),
     'home-60-answered': lambda: _home(lambda p: _head() + _normal_day(p, 'In') + _changed('day'), 'Home', ANSWERED),
     'home-noguild': lambda: _home(lambda p: _head() + _upgrades(p) + _changed('day', 2) + _find_guild(), 'Home', {'activity': 2}),
-    'home-34': lambda: _home(lambda p: _head(leveler=True) + _upgrades(p, leveler=True) + _changed('leveler', 1), 'Home', {'activity': 1}, who='hunter'),
+    # raid first (2026-12-10): no Next upgrades below 60
+    'home-34': lambda: _home(lambda p: _head(leveler=True) + _changed('leveler', 1), 'Home', {'activity': 1}, who='hunter'),
     # loading: the head and the blocks at their final size, no shift when they fill
     'home-loading': lambda: _home(_head() + _blk(''.join(f'<div style="margin-top:12px">{Skeleton(361, 56)}</div>' for _ in range(5)), 'section-loading'),
                                   'Home', {}),

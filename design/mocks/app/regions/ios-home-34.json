@@ -9,7 +9,7 @@
     16,
     6,
     361,
-    76
+    56
    ],
    "inventory": {
     "image": 1
@@ -20,7 +20,7 @@
     16,
     6,
     361,
-    76
+    56
    ],
    "inventory": {
     "image": 1
@@ -29,28 +29,16 @@
   "head-meta": {
    "box": [
     84,
-    40,
+    41,
     293,
-    42
+    21
    ],
    "inventory": {}
-  },
-  "section-next-upgrades": {
-   "box": [
-    14,
-    116,
-    365,
-    335
-   ],
-   "inventory": {
-    "row": 4,
-    "image": 4
-   }
   },
   "section-new-for-you": {
    "box": [
     14,
-    471,
+    96,
     365,
     301
    ],

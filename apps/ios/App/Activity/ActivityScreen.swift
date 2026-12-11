@@ -109,6 +109,8 @@ struct ActivityChanges: Equatable {
 }
 
 /// What changed under the feed: the key dates, then the changelog; each fails on its own.
+/// No parity region: the app mocks have no What changed section yet, so its goldens
+/// (`activity-changes-*`) and the persona gate cover it.
 struct ActivityChangesSection: View {
     let changes: ActivityChanges
     var open: (ChangelogEntry) -> Void = { _ in }
@@ -116,7 +118,6 @@ struct ActivityChangesSection: View {
 
     var body: some View {
         ChangesView(dates: changes.dates, changelog: changes.changelog, open: open, retry: retry)
-            .parityRegion(ParityRegionName("section-what-changed"))
     }
 }
 
