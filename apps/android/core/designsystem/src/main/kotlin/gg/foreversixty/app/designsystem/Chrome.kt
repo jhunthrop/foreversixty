@@ -55,7 +55,7 @@ fun FsTopBar(
     backLabel: String,
     back: () -> Unit,
     titleColor: Color = FsColor.ledgerInk1,
-    /** False when the page's head continues the band under the bar (the guide's crest and name, as on the web). */
+    /** False when the page's head continues the band under the bar (a crest and name, as on the web). */
     bottomLine: Boolean = true,
     actions: @Composable RowScope.() -> Unit = {},
 ) {
