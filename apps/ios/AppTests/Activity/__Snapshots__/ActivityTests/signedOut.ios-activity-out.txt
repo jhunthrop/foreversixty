@@ -1,3 +1,17 @@
 What changed for your characters: loot, sims, reports, raids.
 Sign in with Battle.net
 leather-tile
+Key dates
+Oct 27, Name reservation, Name reservation open through Nov 3
+leather-tile
+Dec 9, First raids, Barrow Deeps · Hyjal Summit · Onyxia
+What changed
+28 Oct, The log coach is here., Site
+27 Oct, Premium, Guild and Raid guild: the launch plans and founder prices., Site
+27 Oct, Guilds can now plan raids and members sign up in one tap., Site
+27 Oct, Raid pages now show who came and how the night went., Site
+27 Oct, The Forever Sixty Discord bot is here., Site
+26 Oct, Officer tools are now part of the guild plan., Site
+25 Oct, Premium members can now get a Discord message when a server sim or a log upload finishes., Site
+leather-tile
+25 Oct, Premium members can now see their score and parses over time on their character page., Site
