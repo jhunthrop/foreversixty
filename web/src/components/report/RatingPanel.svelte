@@ -77,7 +77,7 @@
             >
             <Meter value={Math.min(1, sample.ranked / minSample)} tone={sample.parsed ? 'kill' : 'accent'} />
             <span class="text-muted tabular-nums"
-              >{sample.parsed ? 'parsed' : `${sample.ranked} of ${minSample} kills`}</span
+              >{sample.parsed ? 'has parses' : `${sample.ranked} of ${minSample} kills`}</span
             >
           </li>
         {/each}

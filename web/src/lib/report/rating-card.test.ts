@@ -99,7 +99,7 @@ describe('a fight nobody could be rated on', () => {
 
   it('says why in one line, with what a rating needs', () => {
     expect(fightNotRatedLine([kill, kill], 'Old Gloomlurker', 20)).toBe(
-      'Not rated: Old Gloomlurker has too few logged kills of each spec (20 needed) and no mechanics table yet.',
+      'Not rated: Old Gloomlurker has too few logged kills of each spec at this kill speed (20 needed) and no mechanics table yet.',
     );
     expect(fightNotRatedLine([wipe], 'Ancient of Decay', 20)).toBe(
       'Not rated: a wipe has no output score, and Ancient of Decay has no mechanics table yet.',

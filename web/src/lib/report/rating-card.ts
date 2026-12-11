@@ -96,7 +96,7 @@ export function fightNotRatedLine(
   );
   const lacks = [
     reasons.has(SAMPLE_SHORT)
-      ? `too few logged kills of each spec${minSample ? ` (${minSample} needed)` : ''}`
+      ? `too few logged kills of each spec at this kill speed${minSample ? ` (${minSample} needed)` : ''}`
       : '',
     reasons.has(NO_TABLE) ? 'no mechanics table yet' : '',
   ].filter((part) => part !== '');
