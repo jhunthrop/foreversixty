@@ -39,7 +39,7 @@ struct ItemPageLogicTests {
             scoreUnit: "dps", referenceDpsPerPoint: 1, role: "dps", slots: [BisSlot(slot: "back", verified: true, itemId: SearchTestData.cape)]
         )
         let card = ItemPageLogic.yourPick(itemID: SearchTestData.cape, band: band, selection: bare, specName: "Elemental", className: "shaman")
-        #expect(card?.meta == "Elemental · 50 to 59 · Horde")
+        #expect(card?.meta == "Elemental · 50 · Horde")
     }
 
     @Test("not on the list, or no list: no card")

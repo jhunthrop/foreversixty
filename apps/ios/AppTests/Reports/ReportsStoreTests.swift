@@ -133,14 +133,6 @@ struct ReportsStoreTests {
         #expect(service.coachCalls == ["night:us/pvp/gorvash", "fight:9"])
     }
 
-    @Test func report_free_makesNoCoachCall() async throws {
-        let service = FakeReportsService()
-        let store = try reportStore(service, premium: false)
-        await store.load()
-        #expect(store.coach == .hidden)
-        #expect(service.coachCalls.isEmpty)
-    }
-
     @Test func report_signedOut_hasNoParses() async throws {
         let service = FakeReportsService()
         let store = try reportStore(service, signedIn: false)

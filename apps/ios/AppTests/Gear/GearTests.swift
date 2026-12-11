@@ -306,7 +306,7 @@ struct GearLogicTests {
         let presenter = GearPresenter(context: BisContext(selection: selection, characterSelection: selection))
         let title = "Beast Mastery Hunter"
         #expect(presenter.notice(phase: .noList(offlineSince: nil), title: title) == GearNotice(
-            title: title, facts: "30 to 39 · Horde", row: "No best in slot list published yet for this spec and level range."
+            title: title, facts: "Pre-raid 30 · Horde", row: "No best in slot list published yet for this spec."
         ))
         let failed = presenter.notice(phase: .failed, title: title)
         #expect(failed?.row == "We could not load this list")
@@ -387,10 +387,10 @@ struct GearLogicTests {
         #expect(Copy.gearOnList(n: 0, total: 17) == "0 of 17 slots match the list")
     }
 
-    @Test("the summary names the band: 60 · Phase 1 raid, or the band's range")
+    @Test("the summary names the band: 60 · Phase 1 raid, or Pre-raid and the band")
     func band() {
         #expect(GearPresenter.band(BisRange(band: 60, preset: "raid")) == "60 · Phase 1 raid")
-        #expect(GearPresenter.band(BisRange(band: 30, preset: "bare")) == "30 to 39")
+        #expect(GearPresenter.band(BisRange(band: 60, preset: "bare")) == "Pre-raid 60")
     }
 
     @Test("who in the guild: needs (pick, then runner-up), then has, crests by class")

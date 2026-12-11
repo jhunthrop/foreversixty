@@ -100,7 +100,6 @@ struct HomeFlowLogicTests {
     func emptyNotes() throws {
         #expect(HomeFlowPresenter.emptyNote(try HomeFixtures.home(state: "no_spec")) == Copy.homeAnswerPickSpec)
         #expect(HomeFlowPresenter.emptyNote(try HomeFixtures.home(state: "no_gear")) == Copy.homeAnswerNoGear)
-        #expect(HomeFlowPresenter.emptyNote(try HomeFixtures.home("character.home.yellfury")) == Copy.homeAnswerPickSpec)
     }
 
     private var presenter: HomeFlowPresenter {

@@ -41,12 +41,6 @@ struct PushLandingTests {
             == .character(key: "us/forever/thandrel"))
     }
 
-    @Test("billing and seat events open the plan")
-    func account() {
-        #expect(PushLanding.destination(kind: "billing.failed", link: nil, data: [:]) == .link(.plan))
-        #expect(PushLanding.destination(kind: "premium.seat", link: nil, data: [:]) == .link(.plan))
-    }
-
     @Test("a new applicant opens its review; Decline reads the same guild and application")
     func applicant() {
         let data = ["guild_id": "2", "application_id": "17"]

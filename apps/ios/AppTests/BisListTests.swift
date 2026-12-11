@@ -235,7 +235,7 @@ struct BisTooltipTests {
     func footer() throws {
         let fury = try BisTestData.bis()
         let bare = ItemTooltipModel.build(try request(fury, band: 50, preset: "bare", slotIndex: 0), sources: ItemTooltipSources(items: try furyItems(), sets: [], bis: fury))
-        #expect(bare.pickFooter == "Best in slot for Head · Fury Warrior 50 to 59")
+        #expect(bare.pickFooter == "Best in slot for Head · Fury Warrior Pre-raid 50")
         let raid = ItemTooltipModel.build(try request(fury, band: 60, preset: "raid", slotIndex: 10), sources: ItemTooltipSources(items: try furyItems(), sets: [], bis: fury))
         #expect(raid.pickFooter == "Best in slot for Finger 1 · Fury Warrior 60 · Phase 1 raid")
     }
@@ -282,7 +282,7 @@ struct BisTooltipTests {
         let raid = BisRange(band: 60, preset: "raid")
         #expect(BisLabels.range(raid, opening: opening, now: BisTestData.now) == "60 · Phase 1 raid · opens Dec 9")
         #expect(BisLabels.range(raid, opening: opening, now: opening.starts) == "60 · Phase 1 raid")
-        #expect(BisLabels.range(BisRange(band: 60, preset: "bare"), opening: opening, now: BisTestData.now) == "60")
+        #expect(BisLabels.range(BisRange(band: 60, preset: "bare"), opening: opening, now: BisTestData.now) == "Pre-raid 60")
         #expect(RaidsOpening([]) == nil)
     }
 }
