@@ -698,24 +698,6 @@
         }
       ],
       "set_dps": 278.5839968233016,
-      "new_at_band": [
-        "head: Black Dragonscale Helm",
-        "neck: Skibi's Pendant",
-        "shoulder: Shadowcraft Spaulders",
-        "back: Cape of the Black Baron",
-        "chest: Dawn Armor",
-        "wrist: Beaststalker's Bindings",
-        "hands: Beaststalker's Gloves",
-        "waist: Beaststalker's Belt",
-        "legs: Beaststalker's Pants",
-        "feet: Beaststalker's Boots",
-        "finger1: Masons Fraternity Ring",
-        "finger2: Ring of the Underwood",
-        "trinket1: Frozen Heart of the Mountain",
-        "trinket2: Molten Heart of the Mountain",
-        "main_hand: Legionite Glaive",
-        "ranged: Hyper Deluxe Sniper Rifle Mk XVII"
-      ],
       "reference_dps_per_point": 0.06812604163405009,
       "score_unit": "reference_stat_points",
       "scale_reference_stat": "agility"
@@ -1413,24 +1395,6 @@
         }
       ],
       "set_dps": 287.9824677732639,
-      "new_at_band": [
-        "head: Black Dragonscale Helm",
-        "neck: Skibi's Pendant",
-        "shoulder: Shadowcraft Spaulders",
-        "back: Cape of the Black Baron",
-        "chest: Dawn Armor",
-        "wrist: Beaststalker's Bindings",
-        "hands: Beaststalker's Gloves",
-        "waist: Beaststalker's Belt",
-        "legs: Beaststalker's Pants",
-        "feet: Beaststalker's Boots",
-        "finger1: Masons Fraternity Ring",
-        "finger2: Ring of the Underwood",
-        "trinket1: Rune of the Guard Captain",
-        "trinket2: Frozen Heart of the Mountain",
-        "main_hand: Legionite Glaive",
-        "ranged: Hyper Deluxe Sniper Rifle Mk XVII"
-      ],
       "reference_dps_per_point": 0.06812604163405009,
       "score_unit": "reference_stat_points",
       "scale_reference_stat": "agility"
@@ -2129,24 +2093,6 @@
         }
       ],
       "set_dps": 714.0517958259672,
-      "new_at_band": [
-        "head: Black Dragonscale Helm",
-        "neck: Skibi's Pendant",
-        "shoulder: Shadowcraft Spaulders",
-        "back: Cape of the Black Baron",
-        "chest: Dawn Armor",
-        "wrist: Beaststalker's Bindings",
-        "hands: Beaststalker's Gloves",
-        "waist: Beaststalker's Belt",
-        "legs: Beaststalker's Pants",
-        "feet: Beaststalker's Boots",
-        "finger1: Masons Fraternity Ring",
-        "finger2: Ring of the Underwood",
-        "trinket1: Frozen Heart of the Mountain",
-        "trinket2: Molten Heart of the Mountain",
-        "main_hand: Legionite Glaive",
-        "ranged: Hyper Deluxe Sniper Rifle Mk XVII"
-      ],
       "reference_dps_per_point": 0.1410451747884831,
       "score_unit": "reference_stat_points",
       "scale_reference_stat": "agility"
@@ -2844,24 +2790,6 @@
         }
       ],
       "set_dps": 734.0190137886943,
-      "new_at_band": [
-        "head: Black Dragonscale Helm",
-        "neck: Skibi's Pendant",
-        "shoulder: Shadowcraft Spaulders",
-        "back: Cape of the Black Baron",
-        "chest: Dawn Armor",
-        "wrist: Beaststalker's Bindings",
-        "hands: Beaststalker's Gloves",
-        "waist: Beaststalker's Belt",
-        "legs: Beaststalker's Pants",
-        "feet: Beaststalker's Boots",
-        "finger1: Masons Fraternity Ring",
-        "finger2: Ring of the Underwood",
-        "trinket1: Rune of the Guard Captain",
-        "trinket2: Frozen Heart of the Mountain",
-        "main_hand: Legionite Glaive",
-        "ranged: Hyper Deluxe Sniper Rifle Mk XVII"
-      ],
       "reference_dps_per_point": 0.1410451747884831,
       "score_unit": "reference_stat_points",
       "scale_reference_stat": "agility"

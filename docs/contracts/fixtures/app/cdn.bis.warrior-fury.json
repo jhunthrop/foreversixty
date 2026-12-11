@@ -16,10 +16,6 @@
       "reference_dps_per_point": 0.09853727131401038,
       "scale_reference_stat": "strength",
       "set_dps": 182.01417188490765,
-      "new_at_band": [
-        "head: Ornate Mithril Helm",
-        "neck: Skibi's Pendant"
-      ],
       "weights": [
         {
           "stat": "attack_power",
@@ -579,10 +575,6 @@
       "reference_dps_per_point": 0.21128707660155732,
       "scale_reference_stat": "strength",
       "set_dps": 894.0603618581058,
-      "new_at_band": [
-        "head: Lionheart Helm",
-        "neck: Beads of Ogre Might"
-      ],
       "weights": [
         {
           "stat": "attack_power",

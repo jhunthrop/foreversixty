@@ -69,9 +69,6 @@ export const bisCopy = {
   levelLabel: (band: number): string => `Level ${band}`,
   bandPillGroupLabel: 'Level range',
   bandHeading: (band: number): string => `Best gear at level ${band}`,
-  newAtBand: (band: number): string => `New at ${band}`,
-  newAtBandEmpty: 'Nothing changed from the previous level range.',
-  newAtBandFirst: 'The first level range: everything here is new.',
   noKnownSourceForSlot: 'No sourced item at this level yet',
   slotHeading: 'Slot',
   itemHeading: 'Item',
@@ -160,7 +157,6 @@ export const bisCopy = {
   // --- header (step 3) ----------------------------------------------------------------------
   // --- list-first redesign (bis-ux, 2026-09-29 -- owner: "still looks like shit") ----------
   levelScaleGroupLabel: 'Jump to level',
-  newAtBandCount: (count: number): string => `${count} new`,
   newPillLabel: 'New',
   newPillTitle: (replaced: string | undefined): string =>
     replaced === undefined ? 'New this level range.' : `Replaces ${replaced}.`,
