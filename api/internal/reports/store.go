@@ -270,6 +270,20 @@ func (s *Store) SetStatus(ctx context.Context, id, status, engineVersion string,
 	return nil
 }
 
+// SetEngineVersion records the engine that last wrote a report's files and nothing else: a
+// refresh rewrites fights under a newer engine, and the page keys every summary's url by
+// this version, so leaving it would serve the old bytes from cache.
+func (s *Store) SetEngineVersion(ctx context.Context, id, engineVersion string) error {
+	tag, err := s.Pool.Exec(ctx, `update reports set engine_version = $2 where id = $1`, id, engineVersion)
+	if err != nil {
+		return fmt.Errorf("reports: set engine version %s: %w", id, err)
+	}
+	if tag.RowsAffected() == 0 {
+		return ErrNotFound
+	}
+	return nil
+}
+
 // Flag marks a report as suspect, or clears the flag with an empty
 // reason. A flagged report keeps its files; its rankings rows are
 // removed by the caller.

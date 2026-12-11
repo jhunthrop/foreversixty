@@ -120,6 +120,10 @@ func Backfill(ctx context.Context, d Deps, reportID string, o BackfillOptions) (
 	case !o.Apply:
 		return res, nil
 	case len(o.Refresh) > 0:
+		if err := d.Reports.SetEngineVersion(ctx, rep.ID, engine.Version); err != nil {
+			return res, err
+		}
+		rep.EngineVersion = engine.Version
 		_, err := d.writeReport(ctx, pub, rep, s)
 		return res, err
 	default:
