@@ -41057,7 +41057,31 @@
       "reference": "attack_power",
       "dps": 0.3026,
       "healing": false,
-      "weapon_dps": 3.4253
+      "weapon_dps": 3.4253,
+      "hands": {
+        "two_hand": 1.4357,
+        "main_hand": 1.4976,
+        "off_hand": 0.5602,
+        "gap": -66.115,
+        "refs": {
+          "two_hand": {
+            "weapon_dps": 53.91,
+            "stats": {
+              "agility": 16.0,
+              "attack_power": 54.0,
+              "hit": 10.0
+            }
+          },
+          "main_hand": {
+            "weapon_dps": 47.24,
+            "stats": {}
+          },
+          "off_hand": {
+            "weapon_dps": 45.59,
+            "stats": {}
+          }
+        }
+      }
     },
     "mage-arcane": {
       "reference": "spell_power",
@@ -41165,13 +41189,67 @@
       "reference": "attack_power",
       "dps": 0.2736,
       "healing": false,
-      "weapon_dps": 4.8359
+      "weapon_dps": 4.8359,
+      "hands": {
+        "two_hand": 2.3156,
+        "main_hand": 1.8165,
+        "off_hand": 0.3433,
+        "gap": 24.7852,
+        "refs": {
+          "two_hand": {
+            "weapon_dps": 56.53,
+            "stats": {
+              "crit": 28.0,
+              "stamina": 17.0,
+              "strength": 18.0
+            }
+          },
+          "main_hand": {
+            "weapon_dps": 45.71,
+            "stats": {
+              "crit": 14.0,
+              "hit": 10.0
+            }
+          },
+          "off_hand": {
+            "weapon_dps": 45.59,
+            "stats": {}
+          }
+        }
+      }
     },
     "warrior-fury": {
       "reference": "attack_power",
       "dps": 0.3054,
       "healing": false,
-      "weapon_dps": 3.1808
+      "weapon_dps": 3.1808,
+      "hands": {
+        "two_hand": 1.5472,
+        "main_hand": 1.3931,
+        "off_hand": 0.7034,
+        "gap": -73.2455,
+        "refs": {
+          "two_hand": {
+            "weapon_dps": 56.53,
+            "stats": {
+              "crit": 28.0,
+              "stamina": 17.0,
+              "strength": 18.0
+            }
+          },
+          "main_hand": {
+            "weapon_dps": 45.71,
+            "stats": {
+              "crit": 14.0,
+              "hit": 10.0
+            }
+          },
+          "off_hand": {
+            "weapon_dps": 45.59,
+            "stats": {}
+          }
+        }
+      }
     }
   },
   "encounter_needs": {
