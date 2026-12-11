@@ -11,6 +11,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -19,7 +20,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
-import java.util.Locale
 
 /** The drawer's section head type (ledger.css `.nav-section`): 12 sp, 600, tracked .16em. */
 private val NAV_SECTION = TextStyle(fontFamily = FsFont.body, fontWeight = FontWeight.SemiBold, fontSize = 12.sp, lineHeight = 16.sp, letterSpacing = 0.16.em)
@@ -34,7 +34,7 @@ private val NAV_SECTION = TextStyle(fontFamily = FsFont.body, fontWeight = FontW
 fun NavSectionHead(text: String, modifier: Modifier = Modifier) {
     Row(modifier, verticalAlignment = Alignment.CenterVertically) {
         Text(
-            text.uppercase(Locale.getDefault()),
+            text.uppercase(LocalConfiguration.current.locales[0]),
             style = NAV_SECTION,
             color = FsColor.ledgerInk3,
             modifier = Modifier.semantics {

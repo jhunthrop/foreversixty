@@ -186,7 +186,7 @@ private fun Marks() {
     Column(verticalArrangement = Arrangement.spacedBy(FsSpace.space3)) {
         Row(horizontalArrangement = Arrangement.spacedBy(FsSpace.space3), verticalAlignment = Alignment.CenterVertically) {
             listOf(0, 1, 2, 3).forEach { WaxSeal(it, 40.dp) }
-            Tier.entries.forEach { TierPlate(it, 40.dp) }
+            Tier.entries.forEach { TierPlate(it, size = 40.dp) }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(FsSpace.space3), verticalAlignment = Alignment.CenterVertically) {
             Text("Healers", style = ScaledType.body, color = FsColor.ledgerInk1)

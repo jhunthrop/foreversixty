@@ -120,7 +120,7 @@ enum class Tier(val letter: String, val face: List<Pair<Float, Color>>, val well
 
 /** The tier plate's emblem (ledger.css `.boss`): the raised metal boss (a star for S), its sunk well and the letter. */
 @Composable
-fun TierPlate(tier: Tier, size: Dp = TIER_SIZE, modifier: Modifier = Modifier) {
+fun TierPlate(tier: Tier, modifier: Modifier = Modifier, size: Dp = TIER_SIZE) {
     Box(modifier.size(size).drawBehind { drawBoss(tier) }, contentAlignment = Alignment.Center) {
         Text(tier.letter, style = TextStyle(fontFamily = FsFont.title, fontSize = (size.value * TIER_LETTER).sp, color = TIER_INK))
     }
