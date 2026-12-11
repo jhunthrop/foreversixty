@@ -863,8 +863,6 @@ export const bulkCopy = {
   searchAdded: 'Added',
 
   // --- talents and sets ---
-  /** The published set's own talents at the character's band (talent-loadouts.ts guideLoadout). */
-  talentsGuide: (band: number, split: string): string => `Guide build, level ${band} · ${split}`,
   talentsAddCustom: 'Add a build',
   talentsSavedUnavailable: 'No saved builds',
   setsTitle: 'Whole sets',

@@ -58,16 +58,6 @@ export const poolQualityCopy = {
     `${count} of the rows above show the exact same number: none of what changes between them affects this spec's damage.`,
 
   /**
-   * TalentCandidates.svelte, dps D31/E2: signed out, `fetchMyBuilds` 401s and the page used
-   * to read "Your saved builds could not be read; the rest of the page still works." --
-   * worded like a bug report for an expected, permanent state, and silent about the one
-   * thing that actually gets a signed-out player unblocked: pasting a build with ADD A
-   * BUILD needs no account at all, and the ranked table below runs on whatever is ticked,
-   * saved builds or not (`bulk-store.svelte.ts`'s `addLoadout` has no sign-in gate).
-   */
-  talentsSavedSignedOut: 'Sign in to see your saved builds.',
-
-  /**
    * TalentCandidates.svelte, newcomer round 4 (review.md:83-110): the outer toggle that
    * opens the build editor and the inner button that actually commits the pasted build
    * into the comparison both read "Add a build" -- a newcomer who clicks only the first,
