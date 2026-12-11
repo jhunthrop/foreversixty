@@ -52,7 +52,7 @@ struct TiersLogicTests {
         let list = TiersLogic.list(try StaticTestData.tiers(), choice: TierChoice(role: .dps, faction: .horde))
         let callout = try #require(TiersLogic.callout(list, yourSpec: "warrior-fury"))
         #expect(callout.row.title == "Fury Warrior is 1st of 20 DPS specs.")
-        #expect(callout.row.detail == "Level with the top spec.")
+        #expect(callout.row.detail == "Tops the list.")
         #expect(callout.note == list.notes.last)
         #expect(TiersLogic.callout(list, yourSpec: nil) == nil)
         #expect(TiersLogic.callout(list, yourSpec: "priest-holy") == nil)

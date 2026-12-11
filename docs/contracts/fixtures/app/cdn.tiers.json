@@ -7,7 +7,7 @@
       "dps": {
         "notes": [
           "Damage per second from our own sim. What it counts and what it leaves out is in the box below. S is within 5% of the top, A within 10%, B within 20%, C within 30%, D beyond; a ≈ tie across a line is a tie.",
-          "This is full Raid-ready, Phase 1 gear. At a fresh 60 the order differs: see the leveling bands.",
+          "This is full Raid-ready, Phase 1 gear.",
           "Each spec is simmed as its best Alliance race, named under it. ≈ tie marks a spec within 1% of the one above."
         ],
         "rows": [
@@ -29,7 +29,7 @@
             "tier": "S",
             "low_confidence": false,
             "title": "Fury Warrior is 1st of 20 DPS specs.",
-            "detail": "Level with the top spec."
+            "detail": "Tops the list."
           },
           {
             "rank": 2,
@@ -417,7 +417,7 @@
         "notes": [
           "Sorted by damage taken per second, lower is better: it is the sim's outcome against the boss, where effective health is only the hit-point pool going in. The best of each column is green.",
           "The boss is a stand-in level 63 target with one melee swing every 2 seconds, not a named boss.",
-          "This is full Raid-ready, Phase 1 gear. At a fresh 60 the order differs: see the leveling bands. Each spec is simmed as its best Alliance race, named under it."
+          "This is full Raid-ready, Phase 1 gear. Each spec is simmed as its best Alliance race, named under it."
         ],
         "rows": [
           {
@@ -485,7 +485,7 @@
       "healer": {
         "notes": [
           "Effective healing per second over 300 seconds against a stand-in Phase 1 fight: tank hits and raid-wide pulses, not a named boss. Overhealing is not counted. Mana and raid utility are not ranked here.",
-          "This is full Raid-ready, Phase 1 gear. At a fresh 60 the order differs: see the leveling bands.",
+          "This is full Raid-ready, Phase 1 gear.",
           "Each spec is simmed as its best Alliance race, named under it. Gap to the top is less healing in this fight, not a verdict on the class."
         ],
         "rows": [
@@ -507,7 +507,7 @@
             "tier": null,
             "low_confidence": false,
             "title": "Holy Priest is 1st of 5 Healer specs.",
-            "detail": "Level with the top spec."
+            "detail": "Tops the list."
           },
           {
             "rank": 2,
@@ -596,7 +596,7 @@
       "dps": {
         "notes": [
           "Damage per second from our own sim. What it counts and what it leaves out is in the box below. S is within 5% of the top, A within 10%, B within 20%, C within 30%, D beyond; a ≈ tie across a line is a tie.",
-          "This is full Raid-ready, Phase 1 gear. At a fresh 60 the order differs: see the leveling bands.",
+          "This is full Raid-ready, Phase 1 gear.",
           "Each spec is simmed as its best Horde race, named under it. ≈ tie marks a spec within 1% of the one above."
         ],
         "rows": [
@@ -618,7 +618,7 @@
             "tier": "S",
             "low_confidence": false,
             "title": "Fury Warrior is 1st of 20 DPS specs.",
-            "detail": "Level with the top spec."
+            "detail": "Tops the list."
           },
           {
             "rank": 2,
@@ -1006,7 +1006,7 @@
         "notes": [
           "Sorted by damage taken per second, lower is better: it is the sim's outcome against the boss, where effective health is only the hit-point pool going in. The best of each column is green.",
           "The boss is a stand-in level 63 target with one melee swing every 2 seconds, not a named boss.",
-          "This is full Raid-ready, Phase 1 gear. At a fresh 60 the order differs: see the leveling bands. Each spec is simmed as its best Horde race, named under it."
+          "This is full Raid-ready, Phase 1 gear. Each spec is simmed as its best Horde race, named under it."
         ],
         "rows": [
           {
@@ -1074,7 +1074,7 @@
       "healer": {
         "notes": [
           "Effective healing per second over 300 seconds against a stand-in Phase 1 fight: tank hits and raid-wide pulses, not a named boss. Overhealing is not counted. Mana and raid utility are not ranked here.",
-          "This is full Raid-ready, Phase 1 gear. At a fresh 60 the order differs: see the leveling bands.",
+          "This is full Raid-ready, Phase 1 gear.",
           "Each spec is simmed as its best Horde race, named under it. Gap to the top is less healing in this fight, not a verdict on the class."
         ],
         "rows": [
@@ -1096,7 +1096,7 @@
             "tier": null,
             "low_confidence": false,
             "title": "Holy Priest is 1st of 5 Healer specs.",
-            "detail": "Level with the top spec."
+            "detail": "Tops the list."
           },
           {
             "rank": 2,
