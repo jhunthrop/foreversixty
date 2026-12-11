@@ -10,8 +10,14 @@ import { signedFigure } from '../ui/primitives';
 import { gearCopy } from '../gear/copy';
 import type { BisBandModel, BisCandidate, BisItem, BisRowModel, BisSourceInfo, GainUnit } from './page-model';
 import { bisCopy } from './copy';
-import { filterKindOfSource, filteredBand, pickKinds, type FilteredPick } from './source-filter';
-import type { BisByKindEntry, SourceFilterKind } from './types';
+import {
+  SOURCE_FILTER_KINDS,
+  filterKindOfSource,
+  filteredBand,
+  pickKinds,
+  type FilteredPick,
+} from './source-filter';
+import type { SourceFilterKind } from './types';
 
 /** The paperdoll cell words the site and the apps share (apps/shared/copy/shared.json). */
 const DOLL = gearCopy.paperdoll;
@@ -120,8 +126,6 @@ export interface DollCharacter {
 export interface SourceChoice {
   /** The kinds that are on. */
   on: readonly SourceFilterKind[];
-  /** Below 60 an unchecked Reputation still allows standings up to Friendly (§5.11). */
-  repCap?: 'friendly';
 }
 
 export interface DollViewDeps {
@@ -366,69 +370,13 @@ export function dollCellFor(
   return repickedCell(row, pick, choiceLabel, deps);
 }
 
-const STANDING_RANK: Readonly<Record<string, number>> = {
-  neutral: 0,
-  friendly: 1,
-  honored: 2,
-  revered: 3,
-  exalted: 4,
-};
-
-function aboveCap(standing: string | undefined, cap: 'friendly'): boolean {
-  // An unknown standing reads as above the cap: never offered as reachable when the data is silent.
-  return (STANDING_RANK[standing ?? ''] ?? Number.POSITIVE_INFINITY) > STANDING_RANK[cap]!;
-}
-
-/** The first of an entry and its next that the cap allows. A rep entry with no standing reads
- *  as above the cap; any other kind's entry is capped only by a standing it names. */
-function cappedEntry(
-  entry: BisByKindEntry | undefined,
-  cap: 'friendly',
-  rep: boolean,
-): BisByKindEntry | undefined {
-  for (let node = entry; node !== undefined; node = node.next) {
-    if (rep ? !aboveCap(node.standing, cap) : node.standing === undefined || !aboveCap(node.standing, cap)) {
-      return node;
-    }
-  }
-  return undefined;
-}
-
-/** A slot's filter fields with reputation above the cap taken out (the leveling default). */
-function cappedSlot(row: BisRowModel, cap: 'friendly'): BisRowModel['filter'] {
-  const filter = row.filter;
-  const kinds = pickKinds(filter);
-  // Every own kind a standing above the cap gates leaves: a rep item its quartermaster also
-  // sells is Honored through its vendor kind too (P2 review, 2026-11-09). A file without
-  // kind_standings knows only the rep kind's standing.
-  const capped = (kind: SourceFilterKind): boolean => {
-    const standing = filter.kind_standings?.[kind] ?? (kind === 'rep' ? filter.standing : undefined);
-    return kind === 'rep' ? aboveCap(standing, cap) : standing !== undefined && aboveCap(standing, cap);
-  };
-  const pickCapped = kinds.some(capped);
-  const rest = kinds.filter((kind) => !capped(kind));
-  const byKind = { ...filter.by_kind };
-  for (const kind of Object.keys(byKind) as SourceFilterKind[]) {
-    const kept = cappedEntry(byKind[kind], cap, kind === 'rep');
-    if (kept === undefined) delete byKind[kind];
-    else byKind[kind] = kept;
-  }
-  if (!pickCapped) return { ...filter, by_kind: byKind };
-  return rest.length > 0
-    ? { ...filter, kinds: rest, by_kind: byKind }
-    : { ...filter, item_id: 0, by_kind: byKind };
-}
-
 /** Every row's answer under a source choice; empty when every kind is on (the published set). */
 export function filteredPicks(model: BisBandModel, choice: SourceChoice): Map<string, FilteredPick | null> {
-  const allOn = choice.on.length === 8 && choice.repCap === undefined;
-  if (allOn) return new Map();
-  const allowed = new Set<SourceFilterKind>(choice.on);
-  if (choice.repCap !== undefined) allowed.add('rep');
-  const slots = model.rows.map((row) =>
-    choice.repCap === undefined ? row.filter : cappedSlot(row, choice.repCap),
+  if (choice.on.length === SOURCE_FILTER_KINDS.length) return new Map();
+  return filteredBand(
+    model.rows.map((row) => row.filter),
+    new Set<SourceFilterKind>(choice.on),
   );
-  return filteredBand(slots, allowed);
 }
 
 /** Every row of a band, as cells, under a source choice. */

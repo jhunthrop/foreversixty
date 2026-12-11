@@ -30,12 +30,12 @@ test('a code from another format is refused by name, not silently dropped', asyn
 });
 
 // The in-game window's own card retired (U9): the surfaces section is the evidence, with real
-// client captures; How the addon works keeps its two flows.
-test('How the addon works keeps two flows and never says the addon ships no screenshot', async ({ page }) => {
+// client captures; How the addon works keeps its one flow out of the game.
+test('How the addon works keeps its flow and never says the addon ships no screenshot', async ({ page }) => {
   await page.goto('/setup');
   const flows = page.getByTestId('setup-flows');
   await expect(flows.getByText(addonCopy.flowOutTitle)).toBeVisible();
-  await expect(flows.getByText(addonCopy.flowInTitle)).toBeVisible();
+  await expect(flows.getByText('Into the game')).toHaveCount(0);
   await expect(page.getByText('no screenshot', { exact: false })).toHaveCount(0);
 });
 

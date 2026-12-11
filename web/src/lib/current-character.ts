@@ -1,6 +1,6 @@
 // web/src/lib/current-character.ts
 // The site's one "current character" pointer: written on every successful character load
-// (sources.ts), read by CurrentCharacterChip.svelte and by a bare /sim or /planner load to
+// (sources.ts), read by CurrentCharacterChip.svelte and by a bare /sim load to
 // restore it. A convenience, never the source of truth -- every read and write is wrapped in
 // try/catch and this module never touches `window`/`localStorage` at import time, only
 // inside the functions below, so importing it is safe during SSR/prerender (Global

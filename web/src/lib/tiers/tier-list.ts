@@ -6,7 +6,6 @@
 import type { BisBand, BisHealMetrics, BisRole, SpecCatalogEntry, TankMetrics } from '../bis/types';
 import { isTankMetrics } from '../bis/tank-view';
 import { bisBandPath } from '../bis/band-path';
-import { MAX_BAND, MIN_BAND } from '../bis/band-levels';
 import { HEALER_ERROR_Z, TIE_MARGIN_PERCENT, TIER_BANDS, type TierBand, type TierLetter } from './tier-rules';
 
 /** The roles, in the order of the page's tabs. */
@@ -67,8 +66,6 @@ export interface TierRow {
   /** S to D from the gap to the top. `null` on tank and healer lists, which carry no letters. */
   tier: TierLetter | null;
   lowConfidence: boolean;
-  /** The planner link's talent string. */
-  talents: string;
   /** The ranking sim behind the number (`TierInput.simHref`); absent on tank and healer rows. */
   simHref?: string;
   /** Healer only: the fight `metric` was measured on. */
@@ -348,7 +345,6 @@ export function rankRole(
       tiedWith: matesOf(index),
       tier: tiers[index] ?? null,
       lowConfidence: band.weights_low_confidence === true,
-      talents: band.talents,
       ...(input.simHref === undefined ? {} : { simHref: input.simHref }),
       ...(role === 'healer' ? { healerBasis: basis } : {}),
     };
@@ -386,22 +382,17 @@ export function roleHasTiers(role: BisRole): boolean {
 
 export interface TierRowHrefs {
   bis: string;
-  guide: string;
-  planner: string;
   /** `undefined` where the row's number cannot be rerun on /sim. */
   sim: string | undefined;
 }
 
-/** Where a row's next steps go: its BiS page, its guide, its level 60 build in the planner and,
- *  on a DPS row, the ranking sim behind its number. */
+/** Where a row's next steps go: its BiS page and, on a DPS row, the ranking sim behind its
+ *  number. */
 export function hrefsFor(
-  row: Pick<TierRow, 'classSlug' | 'specSlug' | 'spec' | 'talents' | 'simHref'>,
+  row: Pick<TierRow, 'classSlug' | 'specSlug' | 'simHref'>,
 ): TierRowHrefs {
-  const path = `${row.classSlug}/${row.specSlug}`;
   return {
-    bis: bisBandPath(row.classSlug, row.specSlug, MAX_BAND, MIN_BAND),
-    guide: `/guides/${path}`,
-    planner: `/planner?spec=${row.spec}&talents=${encodeURIComponent(row.talents)}`,
+    bis: bisBandPath(row.classSlug, row.specSlug),
     sim: row.simHref,
   };
 }

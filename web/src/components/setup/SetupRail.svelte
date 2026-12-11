@@ -17,10 +17,7 @@
     label: description,
     code: command,
   }));
-  const flows = [
-    { title: addonCopy.flowOutTitle, body: addonCopy.flowOutBody },
-    { title: addonCopy.flowInTitle, body: addonCopy.flowInBody },
-  ];
+  const flows = [{ title: addonCopy.flowOutTitle, body: addonCopy.flowOutBody }];
 </script>
 
 <Section title={addonCopy.setupTryExport} anchor="paste" testid="setup-try-export" panel>

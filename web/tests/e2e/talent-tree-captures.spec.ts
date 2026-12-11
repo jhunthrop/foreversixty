@@ -1,14 +1,13 @@
 // web/tests/e2e/talent-tree-captures.spec.ts
 // The talent-tree lane's review captures (design/reviews/2026-11-10-talent-tree): every page that
 // draws a talent tree at 1440, 390 and 2000, and its interactions (hover, keyboard focus, a tap on
-// a touch screen; add and remove in the planner). Not a gate: it runs only with TREE_CAPTURE_DIR
+// a touch screen). Not a gate: it runs only with TREE_CAPTURE_DIR
 // set, e.g. `TREE_CAPTURE_DIR=../design/reviews/2026-11-10-talent-tree/after npx playwright test
 // talent-tree-captures --project=desktop --workers=1`.
 import path from 'node:path';
 import type { Locator, Page } from '@playwright/test';
-import { expect, test } from './support/test';
-import { ACTIVE_BUILD } from './support/active-build';
-import { openSimState, openToolState, serveMockData, TOOL_CHARACTER } from './support/sim-parity';
+import { test } from './support/test';
+import { openSimState } from './support/sim-parity';
 
 const OUT = process.env.TREE_CAPTURE_DIR;
 const WIDTHS = [1440, 390, 2000] as const;
@@ -19,39 +18,9 @@ interface TreePage {
   open: (page: Page) => Promise<void>;
   /** The region that holds the trees. */
   region: string;
-  editable?: boolean;
 }
 
 const PAGES: readonly TreePage[] = [
-  {
-    name: 'planner',
-    open: async (page) => {
-      await serveMockData(page);
-      await page.goto(`/planner?code=${encodeURIComponent(TOOL_CHARACTER(ACTIVE_BUILD))}`);
-      await expect(page.getByTestId('planner-trees')).toBeVisible({ timeout: 20_000 });
-    },
-    region: 'planner-trees',
-    editable: true,
-  },
-  {
-    name: 'guide-glance',
-    open: async (page) => {
-      await serveMockData(page);
-      await page.goto('/guides/warrior/fury');
-      await expect(page.getByTestId('guide-glance-trees')).toBeVisible();
-    },
-    region: 'guide-glance-trees',
-  },
-  {
-    name: 'guide-leveling',
-    open: async (page) => {
-      await serveMockData(page);
-      await page.goto('/guides/warrior/fury');
-      await page.getByTestId('guide-leveling-tree').scrollIntoViewIfNeeded();
-      await expect(page.getByTestId('guide-leveling-tree')).toBeVisible();
-    },
-    region: 'guide-leveling-tree',
-  },
   {
     name: 'sim-landing',
     open: (page) => openSimState(page, 'landing-in'),
@@ -61,11 +30,6 @@ const PAGES: readonly TreePage[] = [
     name: 'sim-result',
     open: (page) => openSimState(page, 'result'),
     region: 'sim-talents-card',
-  },
-  {
-    name: 'sim-talents',
-    open: (page) => openToolState(page, 'talents'),
-    region: 'sim-talent-candidates',
   },
 ];
 
@@ -109,15 +73,6 @@ test.describe('talent tree captures', () => {
         await page.keyboard.press('ArrowRight');
         await page.waitForTimeout(500);
         await page.screenshot({ path: file(`${tree.name}-focus`) });
-        if (tree.editable) {
-          await page.keyboard.press('Escape');
-          await cell.click();
-          await page.waitForTimeout(300);
-          await region.screenshot({ path: file(`${tree.name}-add`) });
-          await cell.click({ button: 'right' });
-          await page.waitForTimeout(300);
-          await region.screenshot({ path: file(`${tree.name}-remove`) });
-        }
       });
     }
 

@@ -79,7 +79,7 @@ function showButtons(slot: HTMLElement, shown: readonly CardButton[]): void {
 
 function showSpec(slot: HTMLElement, view: TierSpecView, hero: HeroView, config: ClientConfig): void {
   if (view.role === config.role) {
-    fillHero(slot, hero, { bis: view.bisHref, guide: view.guideHref });
+    fillHero(slot, hero, { bis: view.bisHref });
     showButtons(slot, []);
     return;
   }

@@ -86,16 +86,16 @@ test('a new link is saved and joins the table', async ({ page }) => {
       await route.fulfill(fulfil({ ...(posted as object), created_at: '2026-11-02T01:00:00Z' }, 201));
       return;
     }
-    const extra = posted === null ? [] : [link('reddit-tbc', '/guides', 'Reddit: TBC post', [0, 0, 0, 0, 0])];
+    const extra = posted === null ? [] : [link('reddit-tbc', '/bis', 'Reddit: TBC post', [0, 0, 0, 0, 0])];
     await route.fulfill(fulfil({ links: [...LINKS, ...extra] }));
   });
   await page.goto('/admin/links');
   await page.getByTestId('links-slug').fill('reddit-tbc');
-  await page.getByTestId('links-target').fill('/guides');
+  await page.getByTestId('links-target').fill('/bis');
   await page.getByTestId('links-label').fill('Reddit: TBC post');
   await page.getByTestId('links-create').click();
   await expect(page.getByTestId('links-created')).toHaveText('foreversixty.gg/go/reddit-tbc is live.');
-  expect(posted).toEqual({ slug: 'reddit-tbc', target: '/guides', label: 'Reddit: TBC post' });
+  expect(posted).toEqual({ slug: 'reddit-tbc', target: '/bis', label: 'Reddit: TBC post' });
   await expect(linkRow(page, 'reddit-tbc')).toBeVisible();
   await expect(page.getByTestId('links-slug')).toHaveValue('');
 });
@@ -104,7 +104,7 @@ test('a refused field says why beside the field', async ({ page }) => {
   await asOwner(page);
   await page.route('**/v1/admin/golinks', async (route) => {
     if (route.request().method() === 'POST') {
-      await route.fulfill(fulfil(null, 400, { target: 'a path on this site, like /guides' }));
+      await route.fulfill(fulfil(null, 400, { target: 'a path on this site, like /bis' }));
       return;
     }
     await route.fulfill(fulfil({ links: LINKS }));
@@ -114,7 +114,7 @@ test('a refused field says why beside the field', async ({ page }) => {
   await page.getByTestId('links-target').fill('https://elsewhere.example');
   await page.getByTestId('links-label').fill('X');
   await page.getByTestId('links-create').click();
-  await expect(page.locator('#link-target-error')).toHaveText('a path on this site, like /guides');
+  await expect(page.locator('#link-target-error')).toHaveText('a path on this site, like /bis');
   await expect(page.getByTestId('links-target')).toHaveAttribute('aria-invalid', 'true');
 });
 
@@ -149,15 +149,15 @@ test('a /go/ landing keeps the slug, cleans the address bar and sends it once si
   page,
 }) => {
   await page.route('**/v1/me', (route) => route.fulfill(fulfil(null, 401)));
-  await page.goto('/guides?golink=reddit-guides');
-  await expect(page).toHaveURL(/\/guides$/);
+  await page.goto('/bis?golink=reddit-bis');
+  await expect(page).toHaveURL(/\/bis$/);
   // The click is kept after first paint (lib/golinks/later.ts), so the read waits for it.
   await expect
     .poll(async () => {
       const kept = await page.evaluate(() => localStorage.getItem('fs.arrival.next'));
       return (JSON.parse(kept ?? '{}') as { slug?: string }).slug;
     })
-    .toBe('reddit-guides');
+    .toBe('reddit-bis');
 
   let sent: unknown = null;
   await page.context().addCookies([{ name: 'fs_csrf', value: 'tok', domain: 'localhost', path: '/' }]);
@@ -165,8 +165,8 @@ test('a /go/ landing keeps the slug, cleans the address bar and sends it once si
     sent = { body: route.request().postDataJSON(), csrf: route.request().headers()['x-csrf-token'] };
     await route.fulfill(fulfil({ recorded: true }));
   });
-  await page.goto('/guides');
-  await expect.poll(() => sent).toMatchObject({ body: { slug: 'reddit-guides' }, csrf: 'tok' });
+  await page.goto('/bis');
+  await expect.poll(() => sent).toMatchObject({ body: { slug: 'reddit-bis' }, csrf: 'tok' });
   await expect.poll(() => page.evaluate(() => localStorage.getItem('fs.arrival'))).toBeNull();
 });
 

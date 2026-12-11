@@ -2,7 +2,7 @@
 // The dark-ledger pass captures (spec design/specs/2026-12-08-dark-ledger-components.md): the tier
 // list signed in as a Horde Fury Warrior at the reference's 2576 px
 // (design/mocks/web/dark-ledger/reference-tiers-2576.png) and at 1440, 1024 and 360; then the
-// same-scale side-by-side with the reference; and the legibility sweep at 1440 (Home, BiS, a guide,
+// same-scale side-by-side with the reference; and the legibility sweep at 1440 (Home, BiS,
 // a guild page and the account page), since the shell and the primitives change every page at once.
 // The boost seals (owner 2026-12-09) at 2x: the top bar pill and the nav card at levels 0 and II, and
 // the directory's guild cards at levels I to III.
@@ -33,7 +33,7 @@ const TIER_VIEWPORTS = [
   { width: 360, height: 800 },
 ];
 /** The pages the shell change reaches, checked for legibility at 1440 (frame-pages.ts openers). */
-const SWEEP = ['home', 'bis', 'guides-spec', 'guild', 'account'] as const;
+const SWEEP = ['home', 'bis', 'guild', 'account'] as const;
 
 const HORDE_FURY: FixtureCharacter = {
   name: 'Thandrel',

@@ -1,5 +1,5 @@
 // web/src/lib/bis/types.ts
-// The leveling BiS data contract, as design doc 2026-09-28-leveling-bis-design.md and this
+// The BiS data contract, as design doc 2026-09-28 (the BiS design) and this
 // lane's own brief state it: one file per written spec, published once per class/spec/band
 // rather than per character. Lane `bis-all` writes the real files (data/builds/<build>/bis/
 // <spec>.json); this lane's fixture (src/data/fixtures/bis/) matches the same shape so the
@@ -189,7 +189,7 @@ export interface BisRankingEntry {
 }
 
 /** The `filtered_set_dps` keys the ranker publishes (sim/cmd/raid-bis/filtered_sets.go). */
-export type BisFilteredSetKey = 'all' | 'dungeon' | 'leveling_default' | 'pre_raid';
+export type BisFilteredSetKey = 'all' | 'dungeon' | 'pre_raid';
 
 /** One `BisBand.filtered_set_dps` entry. */
 export interface BisFilteredSetDps {
@@ -507,8 +507,8 @@ export interface BisBand {
   set_dps_error?: number;
   /** The level of the target this band fought. Absent on older files. */
   target_level?: number;
-  /** The set's DPS under the default filters: keys `all`, `dungeon`, `leveling_default`
-   *  (below 60; no rep above Friendly; crafts not skill-gated). Absent: not measured. */
+  /** The set's DPS under the default filters: keys `all`, `dungeon` and `pre_raid` (an older
+   *  file's leveling key is ignored). Absent: not measured. */
   filtered_set_dps?: Partial<Record<BisFilteredSetKey, BisFilteredSetDps>>;
   no_source_count: number;
   /** Slots where a confirmed-stats item kept the pick over one whose stats the client has not confirmed (within sim error). Absent means none. */

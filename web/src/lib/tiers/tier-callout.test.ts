@@ -33,13 +33,12 @@ describe('tierSpecViews', () => {
     ]);
   });
 
-  it('says the top DPS spec is level with itself', () => {
+  it('says the top DPS spec tops the list', () => {
     expect(views['warrior/fury']).toMatchObject({
       title: 'Fury Warrior is 1st of 3 DPS specs.',
       standing: 'Tier S · #1 · 100.0 DPS',
-      detail: 'Level with the top spec.',
-      bisHref: '/bis/warrior/fury/60',
-      guideHref: '/guides/warrior/fury',
+      detail: 'Tops the list.',
+      bisHref: '/bis/warrior/fury',
       rolePath: '/tiers',
     });
   });

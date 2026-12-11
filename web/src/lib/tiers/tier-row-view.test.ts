@@ -106,7 +106,7 @@ describe('rankRowProps', () => {
     expect(arms).toMatchObject({
       rank: '2',
       name: 'Arms Warrior',
-      href: '/bis/warrior/arms/60',
+      href: '/bis/warrior/arms',
       key: 'warrior/arms',
       testid: 'tier-row-warrior-arms',
       gap: { text: '−0.8%', label: 'Gap to the top', leader: false },
@@ -122,7 +122,7 @@ describe('rankRowProps', () => {
 
   it("links a DPS row's figure to the ranking sim run behind it, keeping the name on BiS", () => {
     const fire = rankRowProps(dps[2]!, dps);
-    expect(fire.href).toBe('/bis/mage/fire/60');
+    expect(fire.href).toBe('/bis/mage/fire');
     expect(fire.figures[0]).toEqual({
       value: '800.0',
       label: 'Damage per second',

@@ -6,7 +6,7 @@
 // is one row; the name in the class colour (28/32 on Home, 24/28 under a page
 // title); the tier plate, "#2 of 20" and the faction label; three stats (the figure, the gap to #1
 // as the primary figure, the #1 spec with its crest) and the boundary to the next tier; "Best in
-// slot" and "Guide". `background="art"` lays the existing hero painting under the veil after
+// slot". `background="art"` lays the existing hero painting under the veil after
 // first paint (lib/ui/hero-art.ts); `pad` is the plain lit pad. Without a `view` it renders its
 // skeleton at final size and a page script fills it (lib/tiers/hero-fill.ts). Extra actions (the
 // tier page's "On the Tanks list", "Choose a character") go in the default slot; the `foot` slot is
@@ -26,11 +26,10 @@ interface Props {
   background: 'art' | 'pad';
   nameSize: 'home' | 'page';
   bisHref: string;
-  guideHref: string;
   testid?: string;
 }
 
-const { view, background, nameSize, bisHref, guideHref, testid = 'spec-hero' } = Astro.props;
+const { view, background, nameSize, bisHref, testid = 'spec-hero' } = Astro.props;
 const state: HeroState = view === undefined ? 'loading' : 'spec';
 const faction = view?.faction ?? 'alliance';
 const copy = tiersCopy.card;
@@ -165,15 +164,6 @@ const classColour = (slug: string | undefined) => (slug ? `color: var(--color-cl
           data-testid="tier-answer-bis"
         >
           {copy.bis}
-        </a>
-        <a
-          class={button('secondary')}
-          href={guideHref}
-          data-hero-field="guide"
-          data-hero-only
-          data-testid="tier-answer-guide"
-        >
-          {copy.guide}
         </a>
         <slot />
       </div>

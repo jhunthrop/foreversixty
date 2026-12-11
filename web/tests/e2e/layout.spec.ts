@@ -7,7 +7,7 @@ import { offCentre, pageColumn } from './support/shell';
 // Crawlers read the served HTML, not the hydrated page: the character header's reserved box must
 // not leak text ("Placeholder") or a second h1 into it.
 test.describe('served HTML of the pages that mount the character header', () => {
-  for (const path of ['/', '/bis', '/rankings', '/logs', '/planner', '/bis/warrior/fury']) {
+  for (const path of ['/', '/bis', '/rankings', '/logs', '/bis/warrior/fury']) {
     test(`${path} has no reserved-box text and exactly one h1`, async ({ request }) => {
       const html = await (await request.get(path)).text();
       // Case-sensitive: the word survives lowercase in CSS ::placeholder and input attributes.
@@ -20,7 +20,7 @@ test.describe('served HTML of the pages that mount the character header', () => 
 test.describe('phone layout', () => {
   test.use({ viewport: { width: 360, height: 800 } });
 
-  for (const path of ['/', '/planner', '/guides', '/changelog']) {
+  for (const path of ['/', '/bis', '/bis/warrior/fury', '/changelog']) {
     test(`${path} fits the viewport without scrolling sideways`, async ({ page }) => {
       await page.goto(path);
       const { scrollWidth, clientWidth } = await page.evaluate(() => ({
@@ -33,11 +33,11 @@ test.describe('phone layout', () => {
 });
 
 test('a content page carries the same character selector as every other page', async ({ page }) => {
-  // Owner 2026-10-04: /guides used to render a static "Sign in" while every tool page showed
-  // the signed-in chip. The layout now mounts the character selector everywhere; signed out,
+  // Owner 2026-10-04: content pages used to render a static "Sign in" while every tool page
+  // showed the signed-in chip. The layout now mounts the character selector everywhere; signed out,
   // it resolves to the Sign in slot, whose panel carries the sign-in route.
   await signedOut(page);
-  await page.goto('/guides');
+  await page.goto('/changelog');
   await expect(page.locator('astro-island[component-url*="CharacterSelector"]')).toHaveCount(1);
   await page.locator('[data-top-bar]').getByRole('button', { name: 'Sign in or choose a character' }).click();
   await expect(page.getByTestId('selector-sign-in-bnet')).toHaveAttribute('href', /battlenet/);
@@ -58,7 +58,6 @@ test.describe('one centred column at 2000px', () => {
     { path: '/tiers', content: '[data-testid="tier-body"]' },
     { path: '/tiers/tank', content: '[data-testid="tier-body"]' },
     { path: '/tiers/healer', content: '[data-testid="tier-body"]' },
-    { path: '/guides', content: '[data-testid="guides-class-picker"]' },
     { path: '/changelog', content: 'main' },
   ];
 

@@ -197,7 +197,7 @@
   const model = $derived(styleModel ?? (styleMissing ? numberlessModel(baseModel) : baseModel));
   const items = $derived(styleModel && styleData ? { ...data.items, ...styleData.items } : data.items);
   const marked = $derived(styleModel !== undefined && showsMarker(styles, shownStyle));
-  const choice = $derived(sourceChoiceFor(state.sources, state.band));
+  const choice = $derived(sourceChoiceFor(state.sources));
   const picks = $derived(filteredPicks(model, choice));
   const changed = $derived(changedCount(model, picks));
   const deps = $derived({ items, unit: model.unit, character });

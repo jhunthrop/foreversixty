@@ -1,7 +1,7 @@
 // web/tests/e2e/character-identity.spec.ts
 // Who the character is, in the page head (design/specs/2026-11-06-character.md C3): the crest,
-// the name, then the fact line "Level 60 Night Elf", "Discipline Priest", the talent split as a
-// planner link, the guild as a link to its page, the realm and the "Hardcore US" chip; the
+// the name, then the fact line "Level 60 Night Elf", "Discipline Priest", the talent split, the
+// guild as a link to its page, the realm and the "Hardcore US" chip; the
 // owner alone gets the sync line, which re-reads its age each minute. A null field is left out,
 // never a placeholder. The API is stubbed from the shared fixture (support/character-fixture.ts);
 // the rating read is answered 404 so only the head is in play.
@@ -64,7 +64,8 @@ test('the head says who the character is: level and race, spec, split, guild, re
   await expect(fact(page, 'level')).toHaveText('Level 60 Night Elf');
   await expect(fact(page, 'spec')).toHaveText('Discipline Priest');
   await expect(fact(page, 'split')).toHaveText('31/20/0');
-  await expect(fact(page, 'split')).toHaveAttribute('href', '/planner');
+  // The talent planner is gone: the split is plain text, no link.
+  await expect(fact(page, 'split')).not.toHaveAttribute('href');
   await expect(fact(page, 'guild')).toHaveText('<Cx66 Olympus>');
   await expect(fact(page, 'guild')).toHaveAttribute('href', '/guild/us/hardcore/cx66-olympus');
   await expect(fact(page, 'realm')).toHaveText('Doomhowl');
@@ -91,7 +92,7 @@ test('a character nobody knows the identity of: no guild, realm, level or split,
   await expect(page.getByTestId('character')).not.toContainText(/null|undefined|Unknown/);
 });
 
-test('the owner’s head carries the sync line after the facts, the split to their own planner', async ({
+test('the owner’s head carries the sync line after the facts, the split as plain text', async ({
   page,
 }) => {
   await page.route('**/v1/me', (route) => route.fulfill(ok(ownerMe())));
@@ -102,10 +103,7 @@ test('the owner’s head carries the sync line after the facts, the split to the
   // The fixture's build was captured minutes before the worker loaded it.
   await expect(sync).toHaveText(/^Synced \d+ minutes ago$/);
   await expect(page.getByTestId('character-head').getByTestId('character-sync')).toBeVisible();
-  await expect(fact(page, 'split')).toHaveAttribute(
-    'href',
-    /^\/planner\?character=us%2Fhardcore%2Felyra-duskvale$/,
-  );
+  await expect(fact(page, 'split')).not.toHaveAttribute('href');
   await expect(page.getByTestId('character')).not.toContainText('Last seen in game');
 });
 
@@ -180,14 +178,14 @@ test.describe('a 40-character guild with no realm at 320px', () => {
 test.describe('with JavaScript off', () => {
   test.use({ javaScriptEnabled: false });
 
-  test('one line says why, with the Planner link', async ({ page }) => {
+  test('one line says why, with the Best in slot link', async ({ page }) => {
     await page.goto(CHARACTER_PATH);
     const line = page.getByTestId('character-noscript');
     await expect(line).toBeVisible();
     await expect(line).toHaveText(
-      'Forever Sixty needs JavaScript to show this character. Turn it on and reload, or open the Planner.',
+      'Forever Sixty needs JavaScript to show this character. Turn it on and reload, or open Best in slot.',
     );
-    await expect(line.getByRole('link', { name: 'Planner' })).toHaveAttribute('href', '/planner');
+    await expect(line.getByRole('link', { name: 'Best in slot' })).toHaveAttribute('href', '/bis');
   });
 
   // CharacterNoScript.astro hides the skeleton with !important: the skeleton is a ui/Page, whose

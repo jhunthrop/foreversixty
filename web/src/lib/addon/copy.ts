@@ -58,9 +58,7 @@ export const addonCopy = {
   /** The addon's copy mode (L8.5 ruling 5): `/fs copy` opens it with the box selected, and
    *  Ctrl+C is the action; there is no button, and the old export command is gone. */
   flowOutBody:
-    'In game, type /fs copy, press Ctrl+C, then paste it into the planner’s Import from addon box.',
-  flowInTitle: 'Into the game',
-  flowInBody: 'Save a build here, press Copy for the game, then type /fs in game and paste it.',
+    'In game, type /fs copy, press Ctrl+C, then paste it into the sim.',
 
   // --- /setup page's three steps (spec 2026-09-25 §3.4; the companion second, owner 2026-11-10) ---
   setupSignInTitle: 'Sign in',

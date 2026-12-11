@@ -22,7 +22,7 @@ const OUT = path.join(REPO_ROOT, 'design/reviews/2026-11-11-lane-d', SET);
 const WIDTHS = [1440, 390] as const;
 const HEIGHT = 1000;
 const QUALITY = 72;
-const FRAME_IDS = ['rankings', 'tiers', 'guides', 'character', '404'];
+const FRAME_IDS = ['rankings', 'tiers', 'character', '404'];
 const SIXTY = { me: 'me-60.json', feed: 'feed-60.json', home: 'home-60.json', guild: 'guild-home-60.json' };
 
 const PAGES: readonly FramePage[] = [

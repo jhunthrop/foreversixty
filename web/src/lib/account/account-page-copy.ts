@@ -12,7 +12,6 @@ import {
   sharedAccountDeleteDone,
   sharedAccountDeleteIntro,
   sharedAccountDeleteKeptBilling,
-  sharedAccountDeleteKeptBuilds,
   sharedAccountDeleteKeptCharacters,
   sharedAccountDeleteKeptReports,
   sharedAccountDeleteKeptTitle,
@@ -84,7 +83,6 @@ export const accountPageCopy = {
       { text: sharedAccountDeleteKeptBilling },
       { text: sharedAccountDeleteKeptReports },
       { text: sharedAccountDeleteKeptCharacters },
-      { text: sharedAccountDeleteKeptBuilds },
     ],
     /** The field's label: the account's BattleTag, or the word for an account with none. */
     confirmLabel: (word: string): string => fillShared(sharedAccountDeleteConfirmLabel, { word }),

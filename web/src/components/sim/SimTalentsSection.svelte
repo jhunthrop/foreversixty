@@ -1,7 +1,7 @@
 <!-- web/src/components/sim/SimTalentsSection.svelte -->
 <!-- The character's talents (sim spec 2026-11-06 §4.5 item 4; spec 2026-11-04-sim-results 4.7): an
-     open Section with Open in planner as its action, holding the site's read-only trees (TalentTrees
-     view, talent-tree lane 2026-11-10): the planner's cells, arrows, art and tooltip, the tree tabs
+     open Section holding the site's read-only trees (TalentTrees view, talent-tree lane
+     2026-11-10): the cells, arrows, art and tooltip, the tree tabs
      below 768. It reads the request only, so the landing shows it before a run. A string that does
      not fit today's trees keeps its split and says why nothing is drawn. -->
 <script lang="ts">

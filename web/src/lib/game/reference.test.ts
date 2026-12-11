@@ -1,6 +1,6 @@
 // web/src/lib/game/reference.test.ts
 import { describe, expect, it } from 'vitest';
-import { classRows, comboFor, comboRows, plannerHref, raceRows, racesForClass } from './reference';
+import { classRows, comboFor, comboRows, raceRows, racesForClass } from './reference';
 
 describe('generated reference data', () => {
   it('loads the classes and races the sync wrote', () => {
@@ -37,12 +37,5 @@ describe('racesForClass', () => {
     const expected = raceRows.filter((race) => raceIDs.has(race.id)).map((r) => r.slug);
     expect(expected.length).toBeGreaterThan(0);
     expect(racesForClass(shaman.id).map((r) => r.slug)).toEqual(expected);
-  });
-});
-
-describe('plannerHref', () => {
-  it('deep links to a class, and to a class and race together', () => {
-    expect(plannerHref('paladin')).toBe('/planner?class=paladin');
-    expect(plannerHref('paladin', 'undead')).toBe('/planner?class=paladin&race=undead');
   });
 });

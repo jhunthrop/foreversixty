@@ -57,10 +57,10 @@ describe('lineParts', () => {
 });
 
 describe('the dialog copy', () => {
-  it('lists four deleted and four kept lines, with no em dash', () => {
+  it('lists four deleted and three kept lines (no shared builds), with no em dash', () => {
     const d = accountPageCopy.deleteDialog;
     expect(d.deleted).toHaveLength(4);
-    expect(d.kept).toHaveLength(4);
+    expect(d.kept).toHaveLength(3);
     expect(d.confirmLabel('Felsnap#1234')).toBe('Type Felsnap#1234 to confirm');
     expect(d.mismatch('delete')).toBe('Type delete to confirm.');
     const all = JSON.stringify(accountPageCopy);

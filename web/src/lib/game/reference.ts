@@ -20,7 +20,3 @@ export function comboFor(raceId: number, classId: number): Combo | null {
 export function racesForClass(classId: number): RaceRow[] {
   return raceRows.filter((race) => comboFor(race.id, classId) !== null);
 }
-
-export function plannerHref(classSlug: string, raceSlug?: string): string {
-  return raceSlug ? `/planner?class=${classSlug}&race=${raceSlug}` : `/planner?class=${classSlug}`;
-}

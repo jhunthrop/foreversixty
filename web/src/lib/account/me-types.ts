@@ -100,7 +100,7 @@ export interface MeCharacter {
      *  already uses. */
     gear?: Record<string, number>;
     /** Three per-tree rank strings in tree order (`"503200000"`, one digit per talent
-     *  cell, the identical convention a leveling-BiS band's own `talents` string uses per
+     *  cell, the identical convention a BiS band's own `talents` string uses per
      *  segment) and the point sum
      *  per tree. */
     talents?: { trees: string[]; points: number[] };

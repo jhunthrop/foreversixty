@@ -91,7 +91,7 @@ test.describe('in the side nav', () => {
         await signInWith(page, [character]);
         await storePointer(page, armoryPointer(character));
         await page.setViewportSize({ width, height: 900 });
-        await page.goto('/guides');
+        await page.goto('/bis');
         await ready(page);
         await expect(selector(page)).toHaveAttribute('title', name);
         const nameBox = page.getByTestId('selector-name');
@@ -116,7 +116,7 @@ test.describe('the list', () => {
       (keys) => window.localStorage.setItem('fs.characterOrder', JSON.stringify(keys)),
       [keyOf(FROSTBYTE), keyOf(SHADOWMEND)],
     );
-    await page.goto('/guides');
+    await page.goto('/bis');
     await ready(page);
     await selector(page).click();
     await expect(panel(page)).toBeVisible();
@@ -142,7 +142,7 @@ test.describe('the list', () => {
   }) => {
     await signInWith(page, [TREEWALKER, OAKHEART, SHADOWMEND, OBNOXIOUS]);
     await storePointer(page, armoryPointer(OBNOXIOUS));
-    await page.goto('/guides');
+    await page.goto('/bis');
     await ready(page);
     await selector(page).click();
     const stale = panel(page).getByTestId(`selector-row-${keyOf(TREEWALKER)}`);
@@ -160,7 +160,7 @@ test.describe('the list', () => {
   }) => {
     await signInWith(page, [TREEWALKER, OBNOXIOUS]);
     await storePointer(page, armoryPointer(TREEWALKER));
-    await page.goto('/guides');
+    await page.goto('/bis');
     await ready(page);
     await expect(page.getByTestId('selector-mark')).toHaveAttribute('data-mark', 'stale');
     await expect(selector(page)).toHaveAttribute(
@@ -174,7 +174,7 @@ test.describe('the list', () => {
   test('shows the Get the addon row only without an addon character', async ({ page }) => {
     await signInWith(page, [FROSTBYTE]);
     await storePointer(page, armoryPointer(FROSTBYTE));
-    await page.goto('/guides');
+    await page.goto('/bis');
     await ready(page);
     await selector(page).click();
     await expect(panel(page).getByTestId('selector-addon')).toBeVisible();
@@ -197,7 +197,7 @@ test.describe('the list', () => {
     }));
     await signInWith(page, many);
     await storePointer(page, armoryPointer(many[0]));
-    await page.goto('/guides');
+    await page.goto('/bis');
     await ready(page);
     await selector(page).click();
     await expect(panel(page).getByTestId('selector-fade')).toBeVisible();
@@ -210,7 +210,7 @@ test.describe('the list', () => {
   test('closes on Escape, on an outside click, and when focus leaves', async ({ page }) => {
     await signInWith(page, [OBNOXIOUS, FROSTBYTE]);
     await storePointer(page, armoryPointer(OBNOXIOUS));
-    await page.goto('/guides');
+    await page.goto('/bis');
     await ready(page);
     await selector(page).click();
     await expect(panel(page)).toBeVisible();
@@ -265,21 +265,6 @@ test.describe('choosing a character', () => {
     await expect(page.getByTestId('selector-name')).toHaveText('Frostbyte');
   });
 
-  test('on /planner, points the URL at the chosen character and opens its class', async ({ page }) => {
-    await signInWith(page, [OBNOXIOUS, FROSTBYTE]);
-    await storePointer(page, armoryPointer(OBNOXIOUS));
-    await page.goto('/planner');
-    await ready(page);
-    await selector(page).click();
-    await panel(page)
-      .getByTestId(`selector-row-${keyOf(FROSTBYTE)}`)
-      .getByRole('button')
-      .first()
-      .click();
-    await expect(page).toHaveURL(/\/planner\?character=us%2Fnormal%2Ffrostbyte/);
-    await expect(page.getByTestId('selector-name')).toHaveText('Frostbyte');
-  });
-
   async function choose(page: Page, character: FixtureCharacter): Promise<void> {
     await page.evaluate(() => {
       (window as unknown as { __kept: boolean }).__kept = true;
@@ -318,51 +303,35 @@ test.describe('choosing a character', () => {
     expect(await pageWasNotReloaded(page)).toBe(true);
   });
 
-  test('on /bis, a character of another class moves the page to that character’s own spec page, band and faction', async ({
+  test('on /bis, a character of another class moves the page to that character’s own spec page and faction', async ({
     page,
   }) => {
     await signInWith(page, [OBNOXIOUS, FROSTBYTE]);
     await storePointer(page, armoryPointer(OBNOXIOUS));
-    await page.goto('/bis/warrior/fury#band-alliance-20');
+    await page.goto('/bis/warrior/fury');
     await ready(page);
     await expect(page.getByTestId('selector-name')).toHaveText(OBNOXIOUS.name);
     await choose(page, FROSTBYTE);
-    await expect(page).toHaveURL(/\/bis\/mage\/frost\?faction=horde#levels-40-49$/);
+    await expect(page).toHaveURL(/\/bis\/mage\/frost\?faction=horde$/);
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Frost');
-    await expect(page.getByTestId('bis-band-horde-40')).toBeVisible();
+    await expect(page.getByTestId('bis-band-horde-60')).toBeVisible();
     // The header selector is the one way to switch: the BiS page carries no character card of its own.
     await expect(page.getByTestId('selector-name')).toHaveText(FROSTBYTE.name);
     await expect(page.getByTestId('bis-page')).not.toContainText(OBNOXIOUS.name);
   });
 
-  test('on /bis, a same-spec character updates band and faction in place, with no reload', async ({
+  test('on /bis, a same-spec character updates the faction in place, with no reload', async ({
     page,
   }) => {
     await signInWith(page, [OBNOXIOUS, HORDE_FURY]);
     await storePointer(page, armoryPointer(OBNOXIOUS));
-    await page.goto('/bis/warrior/fury#band-alliance-60');
+    await page.goto('/bis/warrior/fury');
     await ready(page);
     await choose(page, HORDE_FURY);
-    await expect(page).toHaveURL(/\/bis\/warrior\/fury\?faction=horde#levels-30-39$/);
+    await expect(page).toHaveURL(/\/bis\/warrior\/fury\?faction=horde$/);
     await expect(page.getByTestId('bis-page')).toHaveAttribute('data-bis-faction', 'horde');
-    await expect(page.getByTestId('bis-band-horde-30')).toBeVisible();
+    await expect(page.getByTestId('bis-band-horde-60')).toBeVisible();
     await expect(page.getByTestId('selector-name')).toHaveText(HORDE_FURY.name);
-    expect(await pageWasNotReloaded(page)).toBe(true);
-  });
-
-  test('on /planner, the open planner switches to the new character in place', async ({ page }) => {
-    await signInWith(page, [OBNOXIOUS, FROSTBYTE]);
-    await storePointer(page, armoryPointer(OBNOXIOUS));
-    await page.goto('/planner');
-    await ready(page);
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Warrior');
-    await choose(page, FROSTBYTE);
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Mage');
-    await expect(page).toHaveURL(/\/planner\?character=us%2Fnormal%2Ffrostbyte/);
-    // The planner's own character card is retired (spec 2026-11-08 4.1); the head's meta line
-    // carries the selected character's level (Frostbyte is 42). The fixture has no mage talents,
-    // so the rail (and its send, which names the character) is not drawn here.
-    await expect(page.getByTestId('planner-meta')).toContainText('Level 42');
     expect(await pageWasNotReloaded(page)).toBe(true);
   });
 
@@ -412,7 +381,7 @@ test.describe('choosing a character', () => {
   test('a faction shows as its real emblem with its name, never an abstract mark', async ({ page }) => {
     await signInWith(page, [OBNOXIOUS, FROSTBYTE]);
     await storePointer(page, armoryPointer(OBNOXIOUS));
-    await page.goto('/guides');
+    await page.goto('/bis');
     await ready(page);
     await selector(page).click();
     const alliance = panel(page)
@@ -430,7 +399,7 @@ test.describe('choosing a character', () => {
   test('walks the list with the keyboard: open, arrow, choose, focus returns', async ({ page }) => {
     await signInWith(page, [OBNOXIOUS, FROSTBYTE, SHADOWMEND]);
     await storePointer(page, armoryPointer(OBNOXIOUS));
-    await page.goto('/guides');
+    await page.goto('/bis');
     await ready(page);
     await selector(page).focus();
     await page.keyboard.press('ArrowDown');
@@ -459,7 +428,7 @@ test.describe('paste an export', () => {
   test('rejects a string that is not an export and keeps the box', async ({ page }) => {
     await signInWith(page, [OBNOXIOUS]);
     await storePointer(page, armoryPointer(OBNOXIOUS));
-    await page.goto('/guides');
+    await page.goto('/bis');
     await ready(page);
     await selector(page).click();
     await panel(page).getByTestId('selector-paste').click();
@@ -477,7 +446,7 @@ test.describe('paste an export', () => {
   test('a valid export becomes the current character as a Pasted export row', async ({ page }) => {
     await signInWith(page, [OBNOXIOUS]);
     await storePointer(page, armoryPointer(OBNOXIOUS));
-    await page.goto('/guides');
+    await page.goto('/bis');
     await ready(page);
     await selector(page).click();
     await panel(page).getByTestId('selector-paste').click();
@@ -503,7 +472,7 @@ test.describe('signed out and expired', () => {
     page,
   }) => {
     await signedOut(page);
-    await page.goto('/guides');
+    await page.goto('/bis');
     await expect(selector(page)).toHaveAttribute('aria-label', 'Sign in or choose a character');
     await expect(selector(page)).toContainText('Sign in');
     await expect(selector(page)).toContainText('to see your characters');
@@ -531,7 +500,7 @@ test.describe('signed out and expired', () => {
       label: 'Obnoxious Yell · Fury Warrior',
       classSlug: 'warrior',
     });
-    await page.goto('/guides');
+    await page.goto('/bis');
     await ready(page);
     await expect(page.getByTestId('selector-name')).toHaveText(OBNOXIOUS.name);
     await selector(page).click();
@@ -545,7 +514,7 @@ test.describe('signed out and expired', () => {
   }) => {
     await signedOut(page);
     await storePointer(page, armoryPointer(OBNOXIOUS));
-    await page.goto('/guides');
+    await page.goto('/bis');
     await ready(page);
     await expect(page.getByTestId('selector-mark')).toHaveAttribute('data-mark', 'session');
     await expect(selector(page)).toHaveAttribute('aria-label', /Signed out\. Your characters and account$/);
@@ -557,7 +526,7 @@ test.describe('signed out and expired', () => {
   test('a list that did not load says so and offers Try again and Paste', async ({ page }) => {
     await page.context().addCookies([{ name: 'fs_csrf', value: 'token', domain: 'localhost', path: '/' }]);
     await page.route('**/v1/me', (route) => route.abort());
-    await page.goto('/guides');
+    await page.goto('/bis');
     await expect(selector(page)).toBeVisible();
     await selector(page).click();
     await expect(panel(page).getByTestId('selector-load-error')).toContainText(
@@ -571,7 +540,7 @@ test.describe('signed out and expired', () => {
     page,
   }) => {
     await signInWith(page, []);
-    await page.goto('/guides');
+    await page.goto('/bis');
     await expect(selector(page)).toContainText('Fixture#1');
     await expect(selector(page)).not.toContainText('Sign in');
     await selector(page).click();
@@ -593,7 +562,7 @@ test.describe('before the island hydrates', () => {
     await storePointer(page, armoryPointer(OBNOXIOUS));
     await page.route('**/_astro/**/*.js', (route) => route.abort());
     await page.route('**/_astro/*.js', (route) => route.abort());
-    await page.goto('/guides');
+    await page.goto('/bis');
     const link = page.getByTestId('character-selector-pre');
     await expect(link).toBeVisible();
     await expect(link.locator('.csel-pre-char .csel-name')).toHaveText('Obnoxious Yell');

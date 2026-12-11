@@ -6,7 +6,6 @@
 import { classSlugFromName } from '../report/format';
 import type { BisRole, Faction } from '../bis/types';
 import { bisBandPath } from '../bis/band-path';
-import { MAX_BAND, MIN_BAND } from '../bis/band-levels';
 import { ROLE_LABELS, ROLE_PATHS, formatMetric, specFullName, tiersCopy } from './tier-copy';
 import { roleHasTiers, type TierRow } from './tier-list';
 import { TIER_BANDS } from './tier-rules';
@@ -27,7 +26,6 @@ export interface TierSpecView {
   /** "Tier A · 8.2% behind Marksmanship Hunter" */
   detail: string;
   bisHref: string;
-  guideHref: string;
   /** The role's path, where an answer on another role's page points. */
   rolePath: string;
 }
@@ -49,7 +47,7 @@ export function specViewKeyForCharacter(character: { class?: string; spec?: stri
 function detailFor(row: TierRow, top: TierRow): string {
   if (!row.ranked) return 'Ranks appear once the next ranking publishes the measured error.';
   if (row.role === 'healer' && row.tie !== null) return 'Tied';
-  if (row.rank === 1) return row.role === 'tank' ? 'Takes the least damage.' : 'Level with the top spec.';
+  if (row.rank === 1) return row.role === 'tank' ? 'Takes the least damage.' : 'Tops the list.';
   const gap =
     row.role === 'tank'
       ? tiersCopy.tankGapTitle(row.gapPercent, specFullName(top))
@@ -82,7 +80,6 @@ export function tierSpecViews(lists: Record<BisRole, readonly TierRow[]>): TierS
     const top = rows[0];
     if (top === undefined) continue;
     for (const row of rows) {
-      const path = `${row.classSlug}/${row.specSlug}`;
       const fullName = specFullName(row);
       views[specViewKey(row.classSlug, row.specSlug)] = {
         role,
@@ -91,8 +88,7 @@ export function tierSpecViews(lists: Record<BisRole, readonly TierRow[]>): TierS
         title: placeTitle(row, fullName, rows.length),
         standing: standingOf(row),
         detail: detailFor(row, top),
-        bisHref: bisBandPath(row.classSlug, row.specSlug, MAX_BAND, MIN_BAND),
-        guideHref: `/guides/${path}`,
+        bisHref: bisBandPath(row.classSlug, row.specSlug),
         rolePath: ROLE_PATHS[role],
       };
     }

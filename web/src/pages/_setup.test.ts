@@ -37,8 +37,6 @@ const STRING_COPY_KEYS = [
   'installDataRelease',
   'flowOutTitle',
   'flowOutBody',
-  'flowInTitle',
-  'flowInBody',
   'setupAddonTitle',
   'setupCompanionTitle',
   'setupCompanionNote',
@@ -443,11 +441,11 @@ describe('/setup: what it does in the game (L8.3)', () => {
     }
   });
 
-  it('keeps two flows in How the addon works (U9)', () => {
+  it('keeps one flow in How the addon works: out of the game (raid first: no builds go in)', () => {
     const flows = section('setup-flows');
     expect(flows).toContain(addonCopy.flowOutTitle);
-    expect(flows).toContain(addonCopy.flowInTitle);
-    expect(flows.match(/class="ui-row/g)).toHaveLength(2);
+    expect(flows).not.toContain('Into the game');
+    expect(flows.match(/class="ui-row/g)).toHaveLength(1);
   });
 });
 

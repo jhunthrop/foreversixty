@@ -1,7 +1,6 @@
 <!-- web/src/components/sim/CharacterStrip.svelte -->
-<!-- Who is being simulated. Read-only by design: gear is changed in the planner, which the
-     "Open in planner" link goes to, and a second editor here would be a second set of rules
-     to keep in step with lib/game/rules.ts.
+<!-- Who is being simulated. Read-only by design: gear changes in game and arrives with the next
+     sync, and an editor here would be a second set of rules to keep in step with lib/game/rules.ts.
      An open section headed "Character" with "Change source": the identity line (crest, name,
      descriptor, item level, source), then the worn set as the shared paperdoll's list form in
      `worn` mode (web layout spec 2026-11-05 §4.2; inputs only, no gains), then the race

@@ -1,6 +1,6 @@
 // web/src/pages/_sim.test.ts
 // The Svelte renderer has to be handed to the container explicitly, exactly as
-// _planner.test.ts and _logs.test.ts do: sim.astro mounts the Account island through
+// _logs.test.ts does: sim.astro mounts the Account island through
 // Base's `session` prop, and Astro's integrations are not loaded in a unit test, so
 // without this the container throws NoMatchingRenderer rather than rendering an empty
 // shell. sim/specs.astro takes no `session` prop and would pass either way; it shares the
@@ -48,10 +48,10 @@ describe('the sim shell', () => {
     expect(html).not.toContain('src="/sim-island.js"');
   });
 
-  it('says what the page needs and offers the planner when there is no JavaScript', async () => {
+  it('says what the page needs and offers best in slot when there is no JavaScript', async () => {
     const html = await container.renderToString(Sim);
     expect(html).toContain('runs in your browser and needs JavaScript');
-    expect(html).toContain('href="/planner"');
+    expect(html).toContain('href="/bis"');
   });
 
   it('ships no Astro island for the simulator itself, so nothing competes with the standalone bundle', async () => {

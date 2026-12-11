@@ -542,14 +542,9 @@ describe('tierOf at the exact cut-offs', () => {
 });
 
 describe('hrefsFor', () => {
-  it('links the BiS page, the guide and the level 60 build in the planner', () => {
+  it('links the BiS page only: no guide or planner (raid first)', () => {
     const [row] = rankRole([dpsInput('warrior', 'fury', 'Fury', 100)], 'dps');
-    expect(hrefsFor({ ...row!, talents: '1-2-3' })).toEqual({
-      bis: '/bis/warrior/fury/60',
-      guide: '/guides/warrior/fury',
-      planner: '/planner?spec=warrior-fury&talents=1-2-3',
-      sim: undefined,
-    });
+    expect(hrefsFor(row!)).toEqual({ bis: '/bis/warrior/fury', sim: undefined });
   });
 
   it("carries the input's ranking sim link onto its row, and none where the input has none", () => {

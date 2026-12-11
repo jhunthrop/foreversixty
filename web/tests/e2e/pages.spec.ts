@@ -92,24 +92,24 @@ test.describe('the 404', () => {
     await expect(page.locator('[data-region="plate"]:visible')).toHaveCount(1);
     await expect(page.getByTestId('nf-answer')).toBeHidden();
     const hunter = page.getByTestId('not-found-class-hunter');
-    await expect(hunter.getByRole('link', { name: 'Hunter' })).toHaveAttribute('href', '/guides/hunter');
+    await expect(hunter.getByRole('link', { name: 'Hunter' })).toHaveAttribute('href', '/bis/hunter');
     await expect(hunter.getByRole('link', { name: 'Beast Mastery' })).toHaveAttribute(
       'href',
-      '/guides/hunter/beast-mastery',
+      '/bis/hunter/beast-mastery',
     );
     const picker = (await page.getByTestId('not-found-classes').boundingBox())!;
     const lookup = (await page.getByTestId('home-character-search').boundingBox())!;
     expect(lookup.y).toBeGreaterThan(picker.y);
   });
 
-  test('a mistyped guide address suggests the guide', async ({ page }) => {
-    await openPagesState(page, '/guides/hunter/beastmastery', 'out');
+  test('a mistyped BiS address suggests the BiS page', async ({ page }) => {
+    await openPagesState(page, '/bis/hunter/beastmastery', 'out');
     const suggestion = page.getByTestId('nf-suggest');
     await expect(suggestion).toBeVisible();
     await expect(suggestion).toContainText('Did you mean');
-    await expect(suggestion.getByRole('link', { name: 'Beast Mastery Hunter guide ›' })).toHaveAttribute(
+    await expect(suggestion.getByRole('link', { name: 'Beast Mastery Hunter best in slot ›' })).toHaveAttribute(
       'href',
-      '/guides/hunter/beast-mastery',
+      '/bis/hunter/beast-mastery',
     );
   });
 
