@@ -26,15 +26,22 @@ export const MUST_NOT_EXIST = [
   'pricing.html',
   // /roadmap folded into the changelog (pages spec 2026-11-08 ruling Q7): an edge 301 to /changelog.
   'roadmap.html',
+  // Raid first (spec 2026-12-10): guides, the talent planner, shared builds and the talents
+  // sim tool are gone; each answers an edge 301 (public/_redirects).
+  'guides.html',
+  'planner.html',
+  'b-unavailable.html',
+  'sim/talents.html',
 ];
 
 /** Dynamic sections that build one file per entry under their own directory. */
-export const MUST_NOT_EXIST_DIRS = ['zones', 'dungeons'];
+export const MUST_NOT_EXIST_DIRS = ['zones', 'dungeons', 'guides', 'b'];
 
-/** The BiS mid-level band pages folded into the spec page on 2026-11-15
- *  (src/lib/bis/band-path.ts): edge 301s to /bis/<class>/<spec>#levels-<slug> (public/_redirects),
- *  so dist/bis/<class>/<spec>/<slug>.html must never ship. */
-export const FOLDED_BIS_BAND_SLUGS = ['30-39', '40-49', '50-59'];
+/** The BiS band pages: the mid-level bands folded into the spec page on 2026-11-15, and raid
+ *  first (2026-12-10) made the spec page the level 60 list with pre-raid at
+ *  /bis/<class>/<spec>/pre-raid. Each is an edge 301 (public/_redirects), so
+ *  dist/bis/<class>/<spec>/<slug>.html must never ship. */
+export const FOLDED_BIS_BAND_SLUGS = ['20-29', '30-39', '40-49', '50-59', '60', '60/pre-raid'];
 
 /** Every folded BiS band page under dist/bis, as dist-relative paths. */
 function foldedBisBandPages(dist) {

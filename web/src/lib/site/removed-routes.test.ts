@@ -65,13 +65,35 @@ describe('removedRouteFailures', () => {
     ]);
   });
 
-  it('names a folded BiS band page that is still built, and keeps the level 60 page', () => {
+  it('names a folded BiS band page that is still built, and keeps the spec and pre-raid pages', () => {
     writeFileSync(path.join(dist, 'setup.html'), '');
     const spec = path.join(dist, 'bis', 'warrior', 'fury');
-    mkdirSync(spec, { recursive: true });
+    mkdirSync(path.join(spec, '60'), { recursive: true });
     writeFileSync(path.join(dist, 'bis', 'warrior', 'fury.html'), '');
-    writeFileSync(path.join(spec, '60.html'), '');
+    writeFileSync(path.join(spec, 'pre-raid.html'), '');
+    writeFileSync(path.join(spec, '20-29.html'), '');
     writeFileSync(path.join(spec, '40-49.html'), '');
-    expect(removedRouteFailures(dist)).toEqual(['dist/bis/warrior/fury/40-49.html still exists']);
+    writeFileSync(path.join(spec, '60.html'), '');
+    writeFileSync(path.join(spec, '60', 'pre-raid.html'), '');
+    expect(removedRouteFailures(dist)).toEqual([
+      'dist/bis/warrior/fury/20-29.html still exists',
+      'dist/bis/warrior/fury/40-49.html still exists',
+      'dist/bis/warrior/fury/60.html still exists',
+      'dist/bis/warrior/fury/60/pre-raid.html still exists',
+    ]);
+  });
+
+  it('names a raid-first removed page that is still built', () => {
+    writeFileSync(path.join(dist, 'setup.html'), '');
+    writeFileSync(path.join(dist, 'planner.html'), '');
+    mkdirSync(path.join(dist, 'sim'));
+    writeFileSync(path.join(dist, 'sim', 'talents.html'), '');
+    mkdirSync(path.join(dist, 'guides'));
+    writeFileSync(path.join(dist, 'guides', 'warrior.html'), '');
+    expect(removedRouteFailures(dist)).toEqual([
+      'dist/planner.html still exists',
+      'dist/sim/talents.html still exists',
+      'dist/guides/ still has files: warrior.html',
+    ]);
   });
 });
