@@ -124,10 +124,19 @@ def test_a_melee_spec_that_casts_keeps_its_spell_cap_too(tmp_path):
     assert (hit.hit, hit.spell) == ((5.0, 9.0), (12.0, 16.0))
 
 
+def test_weapon_skill_lowers_a_weapon_cap_and_the_addon_prints_the_lower_cap(tmp_path):
+    """A feral druid with weapon skill from raid gear caps specials at 8.6, not 9."""
+    feral = {"baseline": 5, "specials": 3.6, "spell": 11}
+    _write(tmp_path, "druid-feral", [_band(60, "alliance", "bare", 111, feral)])
+    hit = build_bis_tables(tmp_path, BUILD).bare["druid-feral"][0].hit_to_cap["alliance"]
+    assert (hit.hit, hit.spell) == ((3.6, 8.6), (11.0, 16.0))
+
+
 @pytest.mark.parametrize(
     "raw",
     [
         {"specials": 2},
+        {"baseline": 1, "specials": 5},
         {"kind": "spell", "baseline": 1},
         {"kind": "melee", "baseline": 1, "specials": 8},
         {"baseline": 1},

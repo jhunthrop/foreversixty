@@ -81,6 +81,10 @@ CONDITIONS_SEPARATOR = ", "
 SPECIAL_HIT_CAP = 9.0
 WHITE_HIT_CAP = 28.0
 SPELL_HIT_CAP = 16.0
+#: How far weapon skill can pull a weapon cap below its base: each skill point
+#: past 300 takes 0.1 off the miss chance, and gear plus racials reach at most
+#: about 315 skill at 60. A spell cap never moves.
+MAX_SKILL_CAP_DROP = 1.5
 #: How far baseline plus distance may sit from the cap before the generator refuses (engine sums
 #: carry float noise such as 6.1000000000000005).
 HIT_CAP_TOLERANCE = 0.05
@@ -219,16 +223,22 @@ def _percent(value: float) -> float:
 
 
 def _to_cap(
-    path: Path, where: str, have: float, distance: float, cap: float
+    path: Path, where: str, have: float, distance: float, cap: float, skill_lowers: bool = False
 ) -> tuple[float, float]:
     """(percent still to gain, the cap it counts toward). A distance short of the cap must
     land on it from `have` (the hit already counted), or the engine's caps moved and this
-    generator's constants with them: refuse rather than print a wrong cap."""
-    if distance > 0 and abs(have + distance - cap) > HIT_CAP_TOLERANCE:
+    generator's constants with them: refuse rather than print a wrong cap. A weapon cap
+    (`skill_lowers`) may sit below its base by what weapon skill takes off; the cap printed
+    is then the one the distance reaches."""
+    if distance <= 0:
+        return _percent(distance), cap
+    reached = have + distance
+    low = cap - (MAX_SKILL_CAP_DROP if skill_lowers else 0)
+    if not low - HIT_CAP_TOLERANCE <= reached <= cap + HIT_CAP_TOLERANCE:
         raise AddonBisError(
-            f"{path}: hit_to_cap at {where} reaches {have + distance:g}%, not the {cap:g}% cap"
+            f"{path}: hit_to_cap at {where} reaches {reached:g}%, not the {cap:g}% cap"
         )
-    return _percent(distance), cap
+    return _percent(distance), _percent(min(reached, cap))
 
 
 def _hit_to_cap(path: Path, where: str, raw: dict | None) -> AddonHitToCap | None:
@@ -257,8 +267,8 @@ def _hit_to_cap(path: Path, where: str, raw: dict | None) -> AddonHitToCap | Non
             f"{path}: hit_to_cap at {where} is neither a spell nor a weapon profile"
         )
     return AddonHitToCap(
-        hit=_to_cap(path, where, baseline, raw["specials"], SPECIAL_HIT_CAP),
-        white=_to_cap(path, where, baseline, raw["white"], WHITE_HIT_CAP)
+        hit=_to_cap(path, where, baseline, raw["specials"], SPECIAL_HIT_CAP, skill_lowers=True),
+        white=_to_cap(path, where, baseline, raw["white"], WHITE_HIT_CAP, skill_lowers=True)
         if "white" in raw
         else None,
         spell=_to_cap(path, where, baseline, raw["spell"], SPELL_HIT_CAP)

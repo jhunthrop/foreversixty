@@ -156,7 +156,9 @@ main() {
 
 	local tree n attempts=${LAND_ATTEMPTS:-5}
 	tree=$(mktemp -d)/land
-	trap 'git worktree remove --force "$tree" 2>/dev/null || true' EXIT
+	# Expanded now: tree is local to main, gone by the time the EXIT trap runs.
+	# shellcheck disable=SC2064
+	trap "git worktree remove --force '$tree' 2>/dev/null || true" EXIT
 	for ((n = 1; n <= attempts; n++)); do
 		attempt "$n" "$tree"
 		if [[ -n $LANDED ]]; then
