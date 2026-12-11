@@ -12,6 +12,7 @@ import (
 	"github.com/jhunthrop/foreversixty/api/internal/parse"
 	"github.com/jhunthrop/foreversixty/api/internal/rankings"
 	"github.com/jhunthrop/foreversixty/api/internal/reports"
+	"github.com/jhunthrop/foreversixty/api/internal/sims"
 	"github.com/jhunthrop/foreversixty/api/internal/trees"
 )
 
@@ -39,6 +40,9 @@ func newBackfillDeps(cfg config.Config, pool *pgxpool.Pool, client parse.Objects
 // caller chose.
 func parseDeps(cfg config.Config, pool *pgxpool.Pool, client parse.Objects, treeData *trees.Data,
 	guildHook reports.Completed, log *slog.Logger) parse.Deps {
+	// The rating's gear part reads the item tables (sims.BandPicks); without them every
+	// fight a parse, a backfill or a rerank rated logged "no gear data is loaded".
+	sims.SetGearData(treeData, cfg.TreeDataDir)
 	return parse.Deps{
 		Reports: &reports.Store{Pool: pool}, Objects: client, Log: log,
 		Rank: &rankings.Store{Pool: pool, Specs: inferrer(treeData)},
