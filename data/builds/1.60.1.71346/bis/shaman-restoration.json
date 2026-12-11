@@ -1,8 +1,8 @@
 {
   "spec": "shaman-restoration",
   "build": "1.60.1.71346",
-  "engine_version": "a656e5428",
-  "generated_at": "2026-12-10T21:07:05Z",
+  "engine_version": "78d1f00bf",
+  "generated_at": "2026-12-11T00:30:37Z",
   "bands": [
     {
       "spec": "shaman-restoration",
@@ -1092,8 +1092,8 @@
         "finger2: Minor Channeling Ring",
         "main_hand: Staff of Westfall"
       ],
-      "weights_run_seconds": 5.713067469,
-      "verify_run_seconds": 32.842726069,
+      "weights_run_seconds": 5.189996605,
+      "verify_run_seconds": 28.657403074999998,
       "coverage": {
         "back": {
           "eligible": 104,
@@ -2312,8 +2312,8 @@
         "finger2: Furlfeather Ring",
         "main_hand: Taskmaster Axe"
       ],
-      "weights_run_seconds": 5.713067469,
-      "verify_run_seconds": 35.587223564,
+      "weights_run_seconds": 5.189996605,
+      "verify_run_seconds": 31.052349253000003,
       "coverage": {
         "back": {
           "eligible": 105,
@@ -3666,8 +3666,8 @@
         "main_hand: Death Speaker Scepter",
         "off_hand: Orb of Souls"
       ],
-      "weights_run_seconds": 6.092955128,
-      "verify_run_seconds": 35.558946703,
+      "weights_run_seconds": 5.295190827,
+      "verify_run_seconds": 32.623783253999996,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -5023,8 +5023,8 @@
         "main_hand: Death Speaker Scepter",
         "off_hand: Orb of Souls"
       ],
-      "weights_run_seconds": 6.092955128,
-      "verify_run_seconds": 36.86979513,
+      "weights_run_seconds": 5.295190827,
+      "verify_run_seconds": 33.835223422,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -6441,8 +6441,8 @@
         "main_hand: Hand of Righteousness",
         "off_hand: Orb of Lorica"
       ],
-      "weights_run_seconds": 11.729992257,
-      "verify_run_seconds": 128.300397396,
+      "weights_run_seconds": 10.999985525,
+      "verify_run_seconds": 120.697662814,
       "coverage": {
         "back": {
           "eligible": 257,
@@ -7854,8 +7854,8 @@
         "main_hand: Hand of Righteousness",
         "off_hand: Prophetic Cane"
       ],
-      "weights_run_seconds": 11.729992257,
-      "verify_run_seconds": 129.531651457,
+      "weights_run_seconds": 10.999985525,
+      "verify_run_seconds": 121.543197564,
       "coverage": {
         "back": {
           "eligible": 259,
@@ -9482,8 +9482,8 @@
         "trinket2: Ankh of Life",
         "main_hand: Glowing Brightwood Staff"
       ],
-      "weights_run_seconds": 12.951224058,
-      "verify_run_seconds": 169.50455470600002,
+      "weights_run_seconds": 12.351190813,
+      "verify_run_seconds": 161.8165169,
       "coverage": {
         "back": {
           "eligible": 331,
@@ -11110,8 +11110,8 @@
         "trinket2: Ankh of Life",
         "main_hand: Glowing Brightwood Staff"
       ],
-      "weights_run_seconds": 12.951224058,
-      "verify_run_seconds": 177.417944132,
+      "weights_run_seconds": 12.351190813,
+      "verify_run_seconds": 170.923299039,
       "coverage": {
         "back": {
           "eligible": 336,
@@ -12798,7 +12798,7 @@
           "changed_slots": 0
         }
       },
-      "no_source_count": 2491,
+      "no_source_count": 2493,
       "no_source_sample": [
         "1189 Overseer's Ring",
         "1216 Frost Bracers",
@@ -12833,8 +12833,8 @@
         "trinket2: Burst of Knowledge",
         "ranged: Tidal Totem"
       ],
-      "weights_run_seconds": 15.169777956,
-      "verify_run_seconds": 543.642911598,
+      "weights_run_seconds": 14.38237901,
+      "verify_run_seconds": 520.164878216,
       "coverage": {
         "back": {
           "eligible": 477,
@@ -12896,7 +12896,7 @@
           "sourced": 15
         },
         "shoulder": {
-          "eligible": 482,
+          "eligible": 483,
           "sourced": 338,
           "rare_spawn_skipped": 5
         },
@@ -12916,7 +12916,7 @@
           "rare_spawn_skipped": 14
         },
         "wrist": {
-          "eligible": 500,
+          "eligible": 501,
           "sourced": 346,
           "rare_spawn_skipped": 9
         }
@@ -14531,7 +14531,7 @@
           "changed_slots": 0
         }
       },
-      "no_source_count": 2442,
+      "no_source_count": 2444,
       "no_source_sample": [
         "1189 Overseer's Ring",
         "1216 Frost Bracers",
@@ -14566,8 +14566,8 @@
         "trinket2: Burst of Knowledge",
         "ranged: Tidal Totem"
       ],
-      "weights_run_seconds": 15.169777956,
-      "verify_run_seconds": 532.3367966469999,
+      "weights_run_seconds": 14.38237901,
+      "verify_run_seconds": 510.34702680099997,
       "coverage": {
         "back": {
           "eligible": 484,
@@ -14629,7 +14629,7 @@
           "sourced": 15
         },
         "shoulder": {
-          "eligible": 484,
+          "eligible": 485,
           "sourced": 348,
           "rare_spawn_skipped": 5
         },
@@ -14649,7 +14649,7 @@
           "rare_spawn_skipped": 14
         },
         "wrist": {
-          "eligible": 506,
+          "eligible": 507,
           "sourced": 363,
           "rare_spawn_skipped": 9
         }
@@ -16221,7 +16221,7 @@
           "trinket2"
         ]
       },
-      "no_source_count": 2491,
+      "no_source_count": 2493,
       "no_source_sample": [
         "1189 Overseer's Ring",
         "1216 Frost Bracers",
@@ -16255,8 +16255,8 @@
         "trinket2: Dormant Heart of the Mountain",
         "ranged: Tidal Totem"
       ],
-      "weights_run_seconds": 9.581047118,
-      "verify_run_seconds": 331.908379213,
+      "weights_run_seconds": 8.952098222,
+      "verify_run_seconds": 312.412388893,
       "coverage": {
         "back": {
           "eligible": 477,
@@ -16318,7 +16318,7 @@
           "sourced": 15
         },
         "shoulder": {
-          "eligible": 482,
+          "eligible": 483,
           "sourced": 338,
           "rare_spawn_skipped": 5
         },
@@ -16338,7 +16338,7 @@
           "rare_spawn_skipped": 14
         },
         "wrist": {
-          "eligible": 500,
+          "eligible": 501,
           "sourced": 346,
           "rare_spawn_skipped": 9
         }
@@ -17871,7 +17871,7 @@
           "trinket2"
         ]
       },
-      "no_source_count": 2442,
+      "no_source_count": 2444,
       "no_source_sample": [
         "1189 Overseer's Ring",
         "1216 Frost Bracers",
@@ -17904,8 +17904,8 @@
         "trinket2: Serenity Field",
         "ranged: Tidal Totem"
       ],
-      "weights_run_seconds": 9.581047118,
-      "verify_run_seconds": 350.114066136,
+      "weights_run_seconds": 8.952098222,
+      "verify_run_seconds": 328.63591224,
       "coverage": {
         "back": {
           "eligible": 484,
@@ -17967,7 +17967,7 @@
           "sourced": 15
         },
         "shoulder": {
-          "eligible": 484,
+          "eligible": 485,
           "sourced": 348,
           "rare_spawn_skipped": 5
         },
@@ -17987,7 +17987,7 @@
           "rare_spawn_skipped": 14
         },
         "wrist": {
-          "eligible": 506,
+          "eligible": 507,
           "sourced": 363,
           "rare_spawn_skipped": 9
         }

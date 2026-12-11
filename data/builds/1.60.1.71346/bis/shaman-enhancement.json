@@ -1,8 +1,8 @@
 {
   "spec": "shaman-enhancement",
   "build": "1.60.1.71346",
-  "engine_version": "a656e5428",
-  "generated_at": "2026-12-10T20:39:27Z",
+  "engine_version": "78d1f00bf",
+  "generated_at": "2026-12-11T00:04:29Z",
   "bands": [
     {
       "spec": "shaman-enhancement",
@@ -1160,8 +1160,8 @@
         "finger2: Protector's Band",
         "main_hand: Twisted Chanter's Staff"
       ],
-      "weights_run_seconds": 5.236117132,
-      "verify_run_seconds": 10.843666337999998,
+      "weights_run_seconds": 4.923576045,
+      "verify_run_seconds": 10.433390503999998,
       "coverage": {
         "back": {
           "eligible": 104,
@@ -2421,8 +2421,8 @@
         "finger2: Lavishly Jeweled Ring",
         "main_hand: Twisted Chanter's Staff"
       ],
-      "weights_run_seconds": 5.236117132,
-      "verify_run_seconds": 11.363446563,
+      "weights_run_seconds": 4.923576045,
+      "verify_run_seconds": 10.759719672,
       "coverage": {
         "back": {
           "eligible": 105,
@@ -3719,8 +3719,8 @@
         "finger2: Seal of Wrynn",
         "main_hand: Viscous Hammer"
       ],
-      "weights_run_seconds": 5.274850556,
-      "verify_run_seconds": 14.651026729,
+      "weights_run_seconds": 4.892428303,
+      "verify_run_seconds": 14.050699021,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -5053,8 +5053,8 @@
         "finger2: Legionnaire's Band",
         "main_hand: Viscous Hammer"
       ],
-      "weights_run_seconds": 5.274850556,
-      "verify_run_seconds": 16.209957592,
+      "weights_run_seconds": 4.892428303,
+      "verify_run_seconds": 15.971427601,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -6404,8 +6404,8 @@
         "trinket2: Ankh of Life",
         "main_hand: Fiery War Axe"
       ],
-      "weights_run_seconds": 5.287758927,
-      "verify_run_seconds": 20.024849920999998,
+      "weights_run_seconds": 5.304369099,
+      "verify_run_seconds": 18.911948878,
       "coverage": {
         "back": {
           "eligible": 257,
@@ -7773,8 +7773,8 @@
         "trinket2: Ankh of Life",
         "main_hand: Fiery War Axe"
       ],
-      "weights_run_seconds": 5.287758927,
-      "verify_run_seconds": 20.682679036,
+      "weights_run_seconds": 5.304369099,
+      "verify_run_seconds": 20.003064345,
       "coverage": {
         "back": {
           "eligible": 259,
@@ -9279,8 +9279,8 @@
         "trinket2: Thunderbrew's Boot Flask",
         "main_hand: Soulkeeper"
       ],
-      "weights_run_seconds": 5.4451095,
-      "verify_run_seconds": 14.892296626,
+      "weights_run_seconds": 5.186729158,
+      "verify_run_seconds": 13.417363045,
       "coverage": {
         "back": {
           "eligible": 331,
@@ -10864,8 +10864,8 @@
         "trinket2: Rune of the Guard Captain",
         "main_hand: Soulkeeper"
       ],
-      "weights_run_seconds": 5.4451095,
-      "verify_run_seconds": 18.952748353999997,
+      "weights_run_seconds": 5.186729158,
+      "verify_run_seconds": 17.458934616,
       "coverage": {
         "back": {
           "eligible": 336,
@@ -12466,7 +12466,7 @@
           "trinket2"
         ]
       },
-      "no_source_count": 2491,
+      "no_source_count": 2493,
       "no_source_sample": [
         "1189 Overseer's Ring",
         "1216 Frost Bracers",
@@ -12502,8 +12502,8 @@
         "main_hand: The Unstoppable Force",
         "ranged: Totem of Rage"
       ],
-      "weights_run_seconds": 5.148411581,
-      "verify_run_seconds": 60.575890178,
+      "weights_run_seconds": 4.734454616,
+      "verify_run_seconds": 61.225234718,
       "coverage": {
         "back": {
           "eligible": 477,
@@ -12565,7 +12565,7 @@
           "sourced": 15
         },
         "shoulder": {
-          "eligible": 482,
+          "eligible": 483,
           "sourced": 338,
           "rare_spawn_skipped": 5
         },
@@ -12585,7 +12585,7 @@
           "rare_spawn_skipped": 14
         },
         "wrist": {
-          "eligible": 500,
+          "eligible": 501,
           "sourced": 346,
           "rare_spawn_skipped": 9
         }
@@ -14149,7 +14149,7 @@
           "changed_slots": 0
         }
       },
-      "no_source_count": 2442,
+      "no_source_count": 2444,
       "no_source_sample": [
         "1189 Overseer's Ring",
         "1216 Frost Bracers",
@@ -14185,8 +14185,8 @@
         "main_hand: The Unstoppable Force",
         "ranged: Totem of Rage"
       ],
-      "weights_run_seconds": 5.148411581,
-      "verify_run_seconds": 62.958289012,
+      "weights_run_seconds": 4.734454616,
+      "verify_run_seconds": 62.531324407999996,
       "coverage": {
         "back": {
           "eligible": 484,
@@ -14248,7 +14248,7 @@
           "sourced": 15
         },
         "shoulder": {
-          "eligible": 484,
+          "eligible": 485,
           "sourced": 348,
           "rare_spawn_skipped": 5
         },
@@ -14268,7 +14268,7 @@
           "rare_spawn_skipped": 14
         },
         "wrist": {
-          "eligible": 506,
+          "eligible": 507,
           "sourced": 363,
           "rare_spawn_skipped": 9
         }
@@ -15752,7 +15752,7 @@
           "waist"
         ]
       },
-      "no_source_count": 2491,
+      "no_source_count": 2493,
       "no_source_sample": [
         "1189 Overseer's Ring",
         "1216 Frost Bracers",
@@ -15788,8 +15788,8 @@
         "main_hand: The Unstoppable Force",
         "ranged: Totem of Rage"
       ],
-      "weights_run_seconds": 5.125590958,
-      "verify_run_seconds": 64.140003884,
+      "weights_run_seconds": 4.890063004,
+      "verify_run_seconds": 63.240488605,
       "coverage": {
         "back": {
           "eligible": 477,
@@ -15851,7 +15851,7 @@
           "sourced": 15
         },
         "shoulder": {
-          "eligible": 482,
+          "eligible": 483,
           "sourced": 338,
           "rare_spawn_skipped": 5
         },
@@ -15871,7 +15871,7 @@
           "rare_spawn_skipped": 14
         },
         "wrist": {
-          "eligible": 500,
+          "eligible": 501,
           "sourced": 346,
           "rare_spawn_skipped": 9
         }
@@ -17360,7 +17360,7 @@
           "wrist"
         ]
       },
-      "no_source_count": 2442,
+      "no_source_count": 2444,
       "no_source_sample": [
         "1189 Overseer's Ring",
         "1216 Frost Bracers",
@@ -17396,8 +17396,8 @@
         "main_hand: The Unstoppable Force",
         "ranged: Totem of Rage"
       ],
-      "weights_run_seconds": 5.125590958,
-      "verify_run_seconds": 67.991962453,
+      "weights_run_seconds": 4.890063004,
+      "verify_run_seconds": 65.57405354800001,
       "coverage": {
         "back": {
           "eligible": 484,
@@ -17459,7 +17459,7 @@
           "sourced": 15
         },
         "shoulder": {
-          "eligible": 484,
+          "eligible": 485,
           "sourced": 348,
           "rare_spawn_skipped": 5
         },
@@ -17479,7 +17479,7 @@
           "rare_spawn_skipped": 14
         },
         "wrist": {
-          "eligible": 506,
+          "eligible": 507,
           "sourced": 363,
           "rare_spawn_skipped": 9
         }

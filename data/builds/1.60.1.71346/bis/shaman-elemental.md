@@ -8,7 +8,7 @@ Forever unifies melee, ranged and spell hit into one stat. An item's crit rating
 
 ### Band 20 (dwarf, 5300300000000000-000000000000000000-0000000000000000)
 
-Set DPS (verified): 31.5. Weights run: 4.8s. Verify run: 8.4s. 285 eligible items had no known source.
+Set DPS (verified): 31.5. Weights run: 4.6s. Verify run: 8.9s. 285 eligible items had no known source.
 
 Race sweep: dwarf 31.5 ± 0.0 (dps); the guide race dwarf is best.
 
@@ -72,7 +72,7 @@ No-known-source sample (15 of 475, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 40 (dwarf, 5500331220001351-000000000000000000-0000000000000000)
 
-Set DPS (verified): 108.8. Weights run: 5.6s. Verify run: 13.4s. 770 eligible items had no known source.
+Set DPS (verified): 108.8. Weights run: 5.3s. Verify run: 13.3s. 770 eligible items had no known source.
 
 Race sweep: dwarf 108.8 ± 0.2 (dps); the guide race dwarf is best.
 
@@ -104,7 +104,7 @@ No-known-source sample (15 of 770, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 50 (dwarf, 5500331220001351-030000000000000000-0520000000000000)
 
-Set DPS (verified): 187.5. Weights run: 5.2s. Verify run: 16.3s. 1000 eligible items had no known source.
+Set DPS (verified): 187.5. Weights run: 5.2s. Verify run: 17.0s. 1000 eligible items had no known source.
 
 Race sweep: dwarf 187.5 ± 0.3 (dps); the guide race dwarf is best.
 
@@ -136,7 +136,7 @@ No-known-source sample (15 of 1000, see the JSON for more): 1189 Overseer's Ring
 
 ### Band 60 (dwarf, 5500331220001351-055000010000000000-0520020000000000)
 
-Set DPS (verified): 312.5. Weights run: 5.4s. Verify run: 52.0s. 2491 eligible items had no known source.
+Set DPS (verified): 312.5. Weights run: 5.0s. Verify run: 52.0s. 2493 eligible items had no known source.
 
 Race sweep: dwarf 312.5 ± 0.6 (dps); the guide race dwarf is best.
 
@@ -164,11 +164,11 @@ Stat weights (normalized to spell_power = 1.0, error under 25% of the weight to 
 
 **New at 60:** head: The Postmaster's Band; neck: Lady Maye's Pendant; shoulder: Theramore Shoulderguards; back: Arcanoweave Cloak; chest: The Postmaster's Tunic; wrist: Dryad's Wrist Bindings; hands: Theramore Handguards; waist: Stormseeker's Girdle; legs: Ironfeather Leggings; feet: The Postmaster's Treads; finger1: Channeler's Ring; finger2: Seal of Rivendare; trinket1: Burst of Knowledge; trinket2: Second Wind; off_hand: Rhombeard Protector; ranged: Totem of the Storm
 
-No-known-source sample (15 of 2491, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings; 4196 Feathered Mantle; 4642 Star of Xil'yeh
+No-known-source sample (15 of 2493, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings; 4196 Feathered Mantle; 4642 Star of Xil'yeh
 
 ### Band 60, raid preset (dwarf, 5500331220001351-055000000000000000-0530020000000000)
 
-Set DPS (verified): 786.7. Weights run: 4.0s. Verify run: 42.9s. 2491 eligible items had no known source.
+Set DPS (verified): 786.7. Weights run: 3.6s. Verify run: 44.4s. 2493 eligible items had no known source.
 
 Race sweep: dwarf 786.7 ± 0.6 (dps); the guide race dwarf is best.
 
@@ -196,13 +196,13 @@ Stat weights (normalized to spell_power = 1.0, error under 25% of the weight to 
 
 **New at 60:** head: Blue Dragonscale Helm; neck: Nacreous Shell Necklace; shoulder: Mantle of the Timbermaw; back: Arcanoweave Cloak; chest: Robes of Dark Summons; wrist: Dryad's Wrist Bindings; hands: Trueaim Gauntlets; waist: Sash of the Windreaver; legs: Sentinel's Silk Leggings; feet: Omnicast Boots; finger1: Rune Band of Wizardry; finger2: Channeler's Ring; trinket1: Weakness Analyzer; main_hand: Ironbark Staff; ranged: Totem of the Storm
 
-No-known-source sample (15 of 2491, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings; 4196 Feathered Mantle; 4642 Star of Xil'yeh
+No-known-source sample (15 of 2493, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings; 4196 Feathered Mantle; 4642 Star of Xil'yeh
 
 ## Horde
 
 ### Band 20 (orc, 5300300000000000-000000000000000000-0000000000000000)
 
-Set DPS (verified): 30.9. Weights run: 4.8s. Verify run: 9.5s. 274 eligible items had no known source.
+Set DPS (verified): 30.9. Weights run: 4.6s. Verify run: 9.7s. 274 eligible items had no known source.
 
 Race sweep: orc 30.9 ± 0.0, troll 30.4 ± 0.0, tauren 29.9 ± 0.0, windshaper-skyborne 28.7 ± 0.0 (dps); the guide race orc is best.
 
@@ -234,7 +234,7 @@ No-known-source sample (15 of 274, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 30 (orc, 5500331210001000-000000000000000000-0000000000000000)
 
-Set DPS (verified): 62.1. Weights run: 4.4s. Verify run: 10.0s. 469 eligible items had no known source.
+Set DPS (verified): 62.1. Weights run: 4.4s. Verify run: 9.9s. 469 eligible items had no known source.
 
 Race sweep: orc 62.1 ± 0.1, troll 61.3 ± 0.1, tauren 61.2 ± 0.1, windshaper-skyborne 59.7 ± 0.1 (dps); the guide race orc is best.
 
@@ -266,7 +266,7 @@ No-known-source sample (15 of 469, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 40 (orc, 5500331220001351-000000000000000000-0000000000000000)
 
-Set DPS (verified): 107.8. Weights run: 5.6s. Verify run: 14.3s. 753 eligible items had no known source.
+Set DPS (verified): 107.8. Weights run: 5.3s. Verify run: 14.1s. 753 eligible items had no known source.
 
 Race sweep: orc 107.8 ± 0.2, troll 107.2 ± 0.2, tauren 106.5 ± 0.2, windshaper-skyborne 103.5 ± 0.2 (dps); the guide race orc is best.
 
@@ -298,7 +298,7 @@ No-known-source sample (15 of 753, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 50 (orc, 5500331220001351-030000000000000000-0520000000000000)
 
-Set DPS (verified): 187.8. Weights run: 5.2s. Verify run: 17.6s. 968 eligible items had no known source.
+Set DPS (verified): 187.8. Weights run: 5.2s. Verify run: 18.4s. 968 eligible items had no known source.
 
 Race sweep: orc 187.8 ± 0.3, troll 185.6 ± 0.3, tauren 185.5 ± 0.3, windshaper-skyborne 185.1 ± 0.3 (dps); the guide race orc is best.
 
@@ -330,7 +330,7 @@ No-known-source sample (15 of 968, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 60 (orc, 5500331220001351-055000010000000000-0520020000000000)
 
-Set DPS (verified): 317.0. Weights run: 5.4s. Verify run: 54.4s. 2442 eligible items had no known source.
+Set DPS (verified): 317.0. Weights run: 5.0s. Verify run: 53.6s. 2444 eligible items had no known source.
 
 Race sweep: windshaper-skyborne 318.1 ± 0.5, orc 317.0 ± 0.5, troll 313.8 ± 0.5, tauren 313.6 ± 0.5 (dps); windshaper-skyborne beats the guide race orc by 1.2 (0.37%) ± 0.8, beyond error.
 
@@ -358,11 +358,11 @@ Stat weights (normalized to spell_power = 1.0, error under 25% of the weight to 
 
 **New at 60:** head: Coif of The Five Thunders; neck: Lady Maye's Pendant; back: Arcanoweave Cloak; chest: Ironfeather Breastplate; wrist: Dryad's Wrist Bindings; hands: Gauntlets of The Five Thunders; waist: Cord of The Five Thunders; legs: Ironfeather Leggings; feet: Dragonrider Boots; finger1: Channeler's Ring; finger2: Band of the Damned; trinket1: Burst of Knowledge; trinket2: Second Wind; off_hand: Rhombeard Protector; ranged: Totem of the Storm
 
-No-known-source sample (15 of 2442, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings; 4196 Feathered Mantle
+No-known-source sample (15 of 2444, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings; 4196 Feathered Mantle
 
 ### Band 60, raid preset (orc, 5500331220001351-055000000000000000-0530020000000000)
 
-Set DPS (verified): 785.9. Weights run: 4.0s. Verify run: 44.2s. 2442 eligible items had no known source.
+Set DPS (verified): 785.9. Weights run: 3.6s. Verify run: 46.0s. 2444 eligible items had no known source.
 
 Race sweep: windshaper-skyborne 787.6 ± 0.6, orc 785.9 ± 0.6, troll 782.1 ± 0.6, tauren 777.3 ± 0.6 (dps); windshaper-skyborne beats the guide race orc by 1.6 (0.21%) ± 0.9, beyond error.
 
@@ -390,5 +390,5 @@ Stat weights (normalized to spell_power = 1.0, error under 25% of the weight to 
 
 **New at 60:** head: Spellweaver's Turban; neck: Nacreous Shell Necklace; shoulder: Mantle of the Timbermaw; back: Arcanoweave Cloak; chest: Stone Guard's Pulsing Breastplate; wrist: Dryad's Wrist Bindings; hands: Trueaim Gauntlets; waist: Sash of the Windreaver; legs: Ironfeather Leggings; finger1: Rune Band of Wizardry; finger2: Channeler's Ring; trinket1: Smolderweb's Eye; trinket2: Weakness Analyzer; main_hand: Ironbark Staff; ranged: Totem of the Storm
 
-No-known-source sample (15 of 2442, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings; 4196 Feathered Mantle
+No-known-source sample (15 of 2444, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings; 4196 Feathered Mantle
 

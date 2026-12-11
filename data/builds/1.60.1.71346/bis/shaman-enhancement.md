@@ -8,7 +8,7 @@ Forever unifies melee, ranged and spell hit into one stat. An item's crit rating
 
 ### Band 20 (dwarf, 0000000000000000-053030000000000000-0000000000000000)
 
-Set DPS (verified): 39.0. Weights run: 5.2s. Verify run: 10.8s. 285 eligible items had no known source.
+Set DPS (verified): 39.0. Weights run: 4.9s. Verify run: 10.4s. 285 eligible items had no known source.
 
 Race sweep: dwarf 39.0 ± 0.0 (dps); the guide race dwarf is best.
 
@@ -40,7 +40,7 @@ No-known-source sample (15 of 285, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 30 (dwarf, 0000000000000000-055030310031000000-0000000000000000)
 
-Set DPS (verified): 85.8. Weights run: 5.3s. Verify run: 14.7s. 475 eligible items had no known source.
+Set DPS (verified): 85.8. Weights run: 4.9s. Verify run: 14.1s. 475 eligible items had no known source.
 
 Race sweep: dwarf 85.8 ± 0.1 (dps); the guide race dwarf is best.
 
@@ -72,7 +72,7 @@ No-known-source sample (15 of 475, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 40 (dwarf, 0000000000000000-055030310051002051-0000000000000000)
 
-Set DPS (verified): 148.4. Weights run: 5.3s. Verify run: 20.0s. 770 eligible items had no known source.
+Set DPS (verified): 148.4. Weights run: 5.3s. Verify run: 18.9s. 770 eligible items had no known source.
 
 Race sweep: dwarf 148.4 ± 0.2 (dps); the guide race dwarf is best.
 
@@ -104,7 +104,7 @@ No-known-source sample (15 of 770, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 50 (dwarf, 1000000000000000-055030310051202251-0500000000000000)
 
-Set DPS (verified): 226.2. Weights run: 5.4s. Verify run: 14.9s. 1000 eligible items had no known source.
+Set DPS (verified): 226.2. Weights run: 5.2s. Verify run: 13.4s. 1000 eligible items had no known source.
 
 Race sweep: dwarf 226.2 ± 0.3 (dps); the guide race dwarf is best.
 
@@ -136,7 +136,7 @@ No-known-source sample (15 of 1000, see the JSON for more): 1189 Overseer's Ring
 
 ### Band 60 (dwarf, 5030000000000000-055030310051202251-0530000000000000)
 
-Set DPS (verified): 342.0. Weights run: 5.1s. Verify run: 60.6s. 2491 eligible items had no known source.
+Set DPS (verified): 342.0. Weights run: 4.7s. Verify run: 61.2s. 2493 eligible items had no known source.
 
 Race sweep: dwarf 342.0 ± 0.4 (dps); the guide race dwarf is best.
 
@@ -164,11 +164,11 @@ Stat weights (normalized to attack_power = 1.0, error under 25% of the weight to
 
 **New at 60:** head: Black Dragonscale Helm; neck: Lady Maye's Pendant; shoulder: Theramore Shoulderguards; back: Arcanoweave Cloak; chest: Timbermaw Tunic; wrist: Windtalker's Wristguards; hands: Theramore Handwraps; waist: Stormseeker's Girdle; legs: Sentinel's Lizardhide Pants; feet: Kayser's Boots of Precision; finger1: Channeler's Ring; finger2: Don Julio's Band; trinket1: Burst of Knowledge; trinket2: Blackhand's Breadth; main_hand: The Unstoppable Force; ranged: Totem of Rage
 
-No-known-source sample (15 of 2491, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings; 4196 Feathered Mantle; 4642 Star of Xil'yeh
+No-known-source sample (15 of 2493, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings; 4196 Feathered Mantle; 4642 Star of Xil'yeh
 
 ### Band 60, raid preset (dwarf, 0535001000000000-054030310051202051-0500000000000000)
 
-Set DPS (verified): 910.4. Weights run: 5.1s. Verify run: 64.1s. 2491 eligible items had no known source.
+Set DPS (verified): 910.4. Weights run: 4.9s. Verify run: 63.2s. 2493 eligible items had no known source.
 
 Race sweep: dwarf 910.4 ± 1.3 (dps); the guide race dwarf is best.
 
@@ -196,13 +196,13 @@ Stat weights (normalized to attack_power = 1.0, error under 25% of the weight to
 
 **New at 60:** head: Black Dragonscale Helm; neck: Mark of Fordring; shoulder: Theramore Pauldrons; back: Sergeant Major's Cape; chest: Timbermaw Tunic; wrist: Windtalker's Wristguards; hands: Bloodmail Gauntlets; waist: Windseeker's Belt; legs: Sentinel's Chain Leggings; feet: Bloodmail Boots; finger1: Magni's Will; finger2: Don Julio's Band; trinket1: Hand of Justice; trinket2: Blackhand's Breadth; main_hand: The Unstoppable Force; ranged: Totem of Rage
 
-No-known-source sample (15 of 2491, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings; 4196 Feathered Mantle; 4642 Star of Xil'yeh
+No-known-source sample (15 of 2493, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings; 4196 Feathered Mantle; 4642 Star of Xil'yeh
 
 ## Horde
 
 ### Band 20 (orc, 0000000000000000-053030000000000000-0000000000000000)
 
-Set DPS (verified): 39.4. Weights run: 5.2s. Verify run: 11.4s. 274 eligible items had no known source.
+Set DPS (verified): 39.4. Weights run: 4.9s. Verify run: 10.8s. 274 eligible items had no known source.
 
 Race sweep: windshaper-skyborne 39.7 ± 0.0, troll 39.4 ± 0.0, orc 39.4 ± 0.0, tauren 39.0 ± 0.0 (dps); windshaper-skyborne beats the guide race orc by 0.3 (0.89%) ± 0.1, beyond error.
 
@@ -234,7 +234,7 @@ No-known-source sample (15 of 274, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 30 (orc, 0000000000000000-055030310031000000-0000000000000000)
 
-Set DPS (verified): 85.9. Weights run: 5.3s. Verify run: 16.2s. 469 eligible items had no known source.
+Set DPS (verified): 85.9. Weights run: 4.9s. Verify run: 16.0s. 469 eligible items had no known source.
 
 Race sweep: windshaper-skyborne 86.9 ± 0.1, troll 86.0 ± 0.1, orc 85.9 ± 0.1, tauren 85.2 ± 0.1 (dps); windshaper-skyborne beats the guide race orc by 1.0 (1.12%) ± 0.2, beyond error.
 
@@ -266,7 +266,7 @@ No-known-source sample (15 of 469, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 40 (orc, 0000000000000000-055030310051002051-0000000000000000)
 
-Set DPS (verified): 148.4. Weights run: 5.3s. Verify run: 20.7s. 753 eligible items had no known source.
+Set DPS (verified): 148.4. Weights run: 5.3s. Verify run: 20.0s. 753 eligible items had no known source.
 
 Race sweep: windshaper-skyborne 149.8 ± 0.2, troll 148.7 ± 0.2, orc 148.4 ± 0.2, tauren 147.0 ± 0.2 (dps); windshaper-skyborne beats the guide race orc by 1.5 (0.98%) ± 0.3, beyond error.
 
@@ -298,7 +298,7 @@ No-known-source sample (15 of 753, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 50 (orc, 1000000000000000-055030310051202251-0500000000000000)
 
-Set DPS (verified): 225.5. Weights run: 5.4s. Verify run: 19.0s. 968 eligible items had no known source.
+Set DPS (verified): 225.5. Weights run: 5.2s. Verify run: 17.5s. 968 eligible items had no known source.
 
 Race sweep: windshaper-skyborne 226.7 ± 0.3, orc 225.5 ± 0.3, troll 225.4 ± 0.3, tauren 223.7 ± 0.3 (dps); windshaper-skyborne beats the guide race orc by 1.1 (0.50%) ± 0.4, beyond error.
 
@@ -330,7 +330,7 @@ No-known-source sample (15 of 968, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 60 (orc, 5030000000000000-055030310051202251-0530000000000000)
 
-Set DPS (verified): 342.6. Weights run: 5.1s. Verify run: 63.0s. 2442 eligible items had no known source.
+Set DPS (verified): 342.6. Weights run: 4.7s. Verify run: 62.5s. 2444 eligible items had no known source.
 
 Race sweep: windshaper-skyborne 343.4 ± 0.4, orc 342.6 ± 0.4, troll 342.5 ± 0.4, tauren 340.3 ± 0.4 (dps); windshaper-skyborne beats the guide race orc by 0.7 (0.22%) ± 0.6, beyond error.
 
@@ -358,11 +358,11 @@ Stat weights (normalized to attack_power = 1.0, error under 25% of the weight to
 
 **New at 60:** head: Black Dragonscale Helm; neck: Lady Maye's Pendant; shoulder: Darkspear Shoulderguards; back: Arcanoweave Cloak; chest: Timbermaw Tunic; wrist: Windtalker's Wristguards; hands: Gloves of Holy Might; waist: Stormseeker's Girdle; legs: Outrider's Lizardhide Pants; feet: Kayser's Boots of Precision; finger1: Channeler's Ring; finger2: Don Julio's Band; trinket1: Burst of Knowledge; trinket2: Second Wind; main_hand: The Unstoppable Force; ranged: Totem of Rage
 
-No-known-source sample (15 of 2442, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings; 4196 Feathered Mantle
+No-known-source sample (15 of 2444, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings; 4196 Feathered Mantle
 
 ### Band 60, raid preset (orc, 0535001000000000-054030310051202051-0500000000000000)
 
-Set DPS (verified): 898.3. Weights run: 5.1s. Verify run: 68.0s. 2442 eligible items had no known source.
+Set DPS (verified): 898.3. Weights run: 4.9s. Verify run: 65.6s. 2444 eligible items had no known source.
 
 Race sweep: windshaper-skyborne 901.5 ± 1.3, troll 898.6 ± 1.3, orc 898.3 ± 1.3, tauren 889.1 ± 1.3 (dps); windshaper-skyborne beats the guide race orc by 3.1 (0.35%) ± 1.8, beyond error.
 
@@ -390,5 +390,5 @@ Stat weights (normalized to attack_power = 1.0, error under 25% of the weight to
 
 **New at 60:** head: Black Dragonscale Helm; neck: Mark of Fordring; shoulder: Darkspear Pauldrons; back: Cape of the Black Baron; chest: Timbermaw Tunic; wrist: Forest Stalker's Bracers; hands: Devilsaur Gauntlets; waist: Defiler's Chain Girdle; legs: Devilsaur Leggings; feet: Bloodmail Boots; finger1: Don Julio's Band; finger2: Painweaver Band; trinket1: Rune of the Guard Captain; trinket2: Blackhand's Breadth; main_hand: The Unstoppable Force; ranged: Totem of Rage
 
-No-known-source sample (15 of 2442, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings; 4196 Feathered Mantle
+No-known-source sample (15 of 2444, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings; 4196 Feathered Mantle
 

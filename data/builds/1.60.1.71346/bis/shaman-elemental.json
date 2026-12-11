@@ -1,8 +1,8 @@
 {
   "spec": "shaman-elemental",
   "build": "1.60.1.71346",
-  "engine_version": "a656e5428",
-  "generated_at": "2026-12-10T20:33:53Z",
+  "engine_version": "78d1f00bf",
+  "generated_at": "2026-12-10T23:59:09Z",
   "bands": [
     {
       "spec": "shaman-elemental",
@@ -1149,8 +1149,8 @@
         "main_hand: Evocator's Blade",
         "off_hand: Seedcloud Buckler"
       ],
-      "weights_run_seconds": 4.813569202,
-      "verify_run_seconds": 8.439697936,
+      "weights_run_seconds": 4.628648522,
+      "verify_run_seconds": 8.895950481,
       "coverage": {
         "back": {
           "eligible": 104,
@@ -2395,8 +2395,8 @@
         "main_hand: Evocator's Blade",
         "off_hand: Seedcloud Buckler"
       ],
-      "weights_run_seconds": 4.813569202,
-      "verify_run_seconds": 9.495358178,
+      "weights_run_seconds": 4.628648522,
+      "verify_run_seconds": 9.685604777,
       "coverage": {
         "back": {
           "eligible": 105,
@@ -3711,8 +3711,8 @@
         "main_hand: Swinetusk Shank",
         "off_hand: Orb of Mystic Insight"
       ],
-      "weights_run_seconds": 4.368281923,
-      "verify_run_seconds": 8.474742645,
+      "weights_run_seconds": 4.441434947,
+      "verify_run_seconds": 8.526005333999999,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -5070,8 +5070,8 @@
         "main_hand: Swinetusk Shank",
         "off_hand: Orb of Mystic Insight"
       ],
-      "weights_run_seconds": 4.368281923,
-      "verify_run_seconds": 9.9612471,
+      "weights_run_seconds": 4.441434947,
+      "verify_run_seconds": 9.923021295,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -6456,8 +6456,8 @@
         "trinket1: Ankh of Life",
         "main_hand: Staff of Jordan"
       ],
-      "weights_run_seconds": 5.62743006,
-      "verify_run_seconds": 13.428407906,
+      "weights_run_seconds": 5.2914733720000005,
+      "verify_run_seconds": 13.307191009,
       "coverage": {
         "back": {
           "eligible": 257,
@@ -7839,8 +7839,8 @@
         "trinket1: Ankh of Life",
         "main_hand: Staff of Jordan"
       ],
-      "weights_run_seconds": 5.62743006,
-      "verify_run_seconds": 14.292829406000001,
+      "weights_run_seconds": 5.2914733720000005,
+      "verify_run_seconds": 14.051030956,
       "coverage": {
         "back": {
           "eligible": 259,
@@ -9514,8 +9514,8 @@
         "main_hand: Blade of Eternal Darkness",
         "off_hand: Gizlock's Hypertech Buckler"
       ],
-      "weights_run_seconds": 5.160120134,
-      "verify_run_seconds": 16.297088877,
+      "weights_run_seconds": 5.190521469,
+      "verify_run_seconds": 16.969327509,
       "coverage": {
         "back": {
           "eligible": 331,
@@ -11230,8 +11230,8 @@
         "main_hand: Blade of Eternal Darkness",
         "off_hand: Gizlock's Hypertech Buckler"
       ],
-      "weights_run_seconds": 5.160120134,
-      "verify_run_seconds": 17.603402334000002,
+      "weights_run_seconds": 5.190521469,
+      "verify_run_seconds": 18.437477167,
       "coverage": {
         "back": {
           "eligible": 336,
@@ -12980,7 +12980,7 @@
           "changed_slots": 0
         }
       },
-      "no_source_count": 2491,
+      "no_source_count": 2493,
       "no_source_sample": [
         "1189 Overseer's Ring",
         "1216 Frost Bracers",
@@ -13016,8 +13016,8 @@
         "off_hand: Rhombeard Protector",
         "ranged: Totem of the Storm"
       ],
-      "weights_run_seconds": 5.384026368,
-      "verify_run_seconds": 51.959744727,
+      "weights_run_seconds": 5.041942943,
+      "verify_run_seconds": 52.028628585999996,
       "coverage": {
         "back": {
           "eligible": 477,
@@ -13079,7 +13079,7 @@
           "sourced": 15
         },
         "shoulder": {
-          "eligible": 482,
+          "eligible": 483,
           "sourced": 338,
           "rare_spawn_skipped": 5
         },
@@ -13099,7 +13099,7 @@
           "rare_spawn_skipped": 14
         },
         "wrist": {
-          "eligible": 500,
+          "eligible": 501,
           "sourced": 346,
           "rare_spawn_skipped": 9
         }
@@ -14784,7 +14784,7 @@
           "changed_slots": 0
         }
       },
-      "no_source_count": 2442,
+      "no_source_count": 2444,
       "no_source_sample": [
         "1189 Overseer's Ring",
         "1216 Frost Bracers",
@@ -14819,8 +14819,8 @@
         "off_hand: Rhombeard Protector",
         "ranged: Totem of the Storm"
       ],
-      "weights_run_seconds": 5.384026368,
-      "verify_run_seconds": 54.355224483,
+      "weights_run_seconds": 5.041942943,
+      "verify_run_seconds": 53.567407306,
       "coverage": {
         "back": {
           "eligible": 484,
@@ -14882,7 +14882,7 @@
           "sourced": 15
         },
         "shoulder": {
-          "eligible": 484,
+          "eligible": 485,
           "sourced": 348,
           "rare_spawn_skipped": 5
         },
@@ -14902,7 +14902,7 @@
           "rare_spawn_skipped": 14
         },
         "wrist": {
-          "eligible": 506,
+          "eligible": 507,
           "sourced": 363,
           "rare_spawn_skipped": 9
         }
@@ -16541,7 +16541,7 @@
           "changed_slots": 0
         }
       },
-      "no_source_count": 2491,
+      "no_source_count": 2493,
       "no_source_sample": [
         "1189 Overseer's Ring",
         "1216 Frost Bracers",
@@ -16576,8 +16576,8 @@
         "main_hand: Ironbark Staff",
         "ranged: Totem of the Storm"
       ],
-      "weights_run_seconds": 4.030283024,
-      "verify_run_seconds": 42.85588816200001,
+      "weights_run_seconds": 3.642260206,
+      "verify_run_seconds": 44.4035249,
       "coverage": {
         "back": {
           "eligible": 477,
@@ -16639,7 +16639,7 @@
           "sourced": 15
         },
         "shoulder": {
-          "eligible": 482,
+          "eligible": 483,
           "sourced": 338,
           "rare_spawn_skipped": 5
         },
@@ -16659,7 +16659,7 @@
           "rare_spawn_skipped": 14
         },
         "wrist": {
-          "eligible": 500,
+          "eligible": 501,
           "sourced": 346,
           "rare_spawn_skipped": 9
         }
@@ -18258,7 +18258,7 @@
           "trinket1"
         ]
       },
-      "no_source_count": 2442,
+      "no_source_count": 2444,
       "no_source_sample": [
         "1189 Overseer's Ring",
         "1216 Frost Bracers",
@@ -18293,8 +18293,8 @@
         "main_hand: Ironbark Staff",
         "ranged: Totem of the Storm"
       ],
-      "weights_run_seconds": 4.030283024,
-      "verify_run_seconds": 44.206596267,
+      "weights_run_seconds": 3.642260206,
+      "verify_run_seconds": 45.987216878,
       "coverage": {
         "back": {
           "eligible": 484,
@@ -18356,7 +18356,7 @@
           "sourced": 15
         },
         "shoulder": {
-          "eligible": 484,
+          "eligible": 485,
           "sourced": 348,
           "rare_spawn_skipped": 5
         },
@@ -18376,7 +18376,7 @@
           "rare_spawn_skipped": 14
         },
         "wrist": {
-          "eligible": 506,
+          "eligible": 507,
           "sourced": 363,
           "rare_spawn_skipped": 9
         }
