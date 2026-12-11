@@ -1,14 +1,14 @@
 // web/src/lib/planner/store.test.ts
 import { describe, expect, it } from 'vitest';
-import fixtureClasses from '../../fixtures/planner/classes.json';
-import fixtureCombos from '../../fixtures/planner/combos.json';
-import fixtureItems from '../../fixtures/planner/items/warrior.json';
-import fixtureRaces from '../../fixtures/planner/races.json';
-import fixtureSets from '../../fixtures/planner/sets.json';
-import fixtureTalents from '../../fixtures/planner/talents/warrior.json';
-import { messages } from './rules';
+import fixtureClasses from '../../fixtures/build-data/classes.json';
+import fixtureCombos from '../../fixtures/build-data/combos.json';
+import fixtureItems from '../../fixtures/build-data/items/warrior.json';
+import fixtureRaces from '../../fixtures/build-data/races.json';
+import fixtureSets from '../../fixtures/build-data/sets.json';
+import fixtureTalents from '../../fixtures/build-data/talents/warrior.json';
+import { messages } from '../game/rules';
 import { createPlannerStore, READ_ONLY_REASON } from './store.svelte';
-import type { ClassRow, Combo, ItemFile, ItemSet, RaceRow, TalentFile } from './types';
+import type { ClassRow, Combo, ItemFile, ItemSet, RaceRow, TalentFile } from '../game/types';
 
 const BUILD = '1.15.9.69722';
 

@@ -3,7 +3,7 @@
 // sections 3 and 4.1): which of four states `/v1/me` puts the block in, what its state line
 // reads, and the inline shape check for a pasted URL.
 import type { DiscordNotifications, DiscordSource, Me } from './api';
-import { API_BASE_URL } from '../planner/config';
+import { API_BASE_URL } from '../config';
 import { discordStateCopy, notificationsCopy } from './notifications-copy';
 
 export type DiscordBlockState =

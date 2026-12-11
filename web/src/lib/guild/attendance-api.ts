@@ -5,7 +5,7 @@
 // `already_posted`, `post_failed`, `forbidden`). Every write answering a
 // raid view drops the guild's cached reads through `invalidateGuild`; the post does too, since the
 // raid view carries `report.posted_at`.
-import { API_BASE_URL } from '../planner/config';
+import { API_BASE_URL } from '../config';
 import {
   GuildApiError,
   call,

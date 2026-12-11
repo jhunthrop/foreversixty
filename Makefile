@@ -432,7 +432,7 @@ loot-check:
 	  tests/test_loot_buffs.py tests/test_phases.py -q --no-cov)
 
 .PHONY: bis
-# bis runs sim/cmd/leveling-bis (docs/superpowers/specs/2026-09-28-
+# bis runs sim/cmd/raid-bis (docs/superpowers/specs/2026-09-28-
 # leveling-bis-design.md): once per spec and band, never per character.
 # By default it ranks every spec in data/curated/specs.json with a
 # written rotation, at bands 20-60 step 10, both factions, and writes
@@ -448,7 +448,7 @@ loot-check:
 # Needs the embedded item database (`make simdb`), the same as
 # `cd sim && go test ./request`.
 #
-# A spec that fails or hits leveling-bis's per-spec cap keeps its previous
+# A spec that fails or hits raid-bis's per-spec cap keeps its previous
 # file, and the run still exits 0 so bis.yml commits every spec that did
 # finish (2026-11-04: three healers over the cap cost all 28 specs' picks).
 # The failure is not hidden: it prints a GitHub error annotation naming the
@@ -457,12 +457,12 @@ loot-check:
 BIS_ARGS ?= -all
 bis: simdb
 	@test -n "$(ACTIVE_BUILD)" || { echo "$(ACTIVE_BUILD_JSON) names no build"; exit 1; }
-	@{ go run ./sim/cmd/leveling-bis $(BIS_ARGS); echo $$? > .bis-status; } 2>&1 | tee .bis-run.log; \
+	@{ go run ./sim/cmd/raid-bis $(BIS_ARGS); echo $$? > .bis-status; } 2>&1 | tee .bis-run.log; \
 	  status=$$(cat .bis-status); failed=$$(grep -o '[0-9]* of [0-9]* spec(s) failed: .*' .bis-run.log | tail -1); \
 	  rm -f .bis-status .bis-run.log; \
 	  if [ "$$status" -ne 0 ]; then \
 	    if [ -z "$$failed" ] || [ -n "$(BIS_STRICT)" ]; then exit "$$status"; fi; \
-	    echo "::error title=leveling-bis::$$failed; their previous files stand"; \
+	    echo "::error title=raid-bis::$$failed; their previous files stand"; \
 	  fi
 
 .PHONY: brand-fonts

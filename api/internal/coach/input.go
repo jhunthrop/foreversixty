@@ -31,11 +31,18 @@ type Tables struct {
 	// rotation cast at the player's level (a mana-bound band's downrank); F5 never calls
 	// those low. Nil where no row holds the level.
 	RankChoices map[string][]int
-	Rotation    sims.Rotation
-	RotationOK  bool
-	Consumables consumables.RoleCatalogue
-	RaidBuffs   []consumables.RaidBuff
-	Mechanics   *mechanics.Table
+	// CastSpells is family -> the spell ids the spec's own rotation casts
+	// (request.CastSpellIDs, the embedded APL), at the ranks it was authored at: F5 never
+	// calls those ranks low. Nil when the spec has no rotation, which turns F5's low-rank
+	// read off.
+	CastSpells map[string][]int64
+	// SpellFamilies is the class's spellranks.json family of each spell id.
+	SpellFamilies map[int64]string
+	Rotation      sims.Rotation
+	RotationOK    bool
+	Consumables   consumables.RoleCatalogue
+	RaidBuffs     []consumables.RaidBuff
+	Mechanics     *mechanics.Table
 	// Assignments are the officer marks ActivityIdleMS subtracts; rating/store.go passes
 	// nil today, and so does Task 29b.
 	Assignments  []ratingengine.Assignment

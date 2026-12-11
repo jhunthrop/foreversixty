@@ -145,7 +145,7 @@ def test_trainer_taught_recipe_is_never_gated_by_the_recipe_side_at_all():
 def test_dark_iron_plate_stays_open_launch_content_bg_thorium_brotherhood_plans():
     """Dark Iron Plate's own real shape: the Plans are a BRD Thorium
     Brotherhood reputation-vendor sale (launch content, no `opens` --
-    `sim/cmd/leveling-bis/data.go`'s own `repFactionRaidPhaseOpens` names
+    `sim/cmd/raid-bis/data.go`'s own `repFactionRaidPhaseOpens` names
     no gate for that faction) and its reagents are ordinary, unrestricted
     ones -- must NOT gain a gate."""
     document = LootFile(

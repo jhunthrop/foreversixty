@@ -13,8 +13,8 @@
      rank in the lead column, the gain the primary figure), the per-slot summary an open Section
      of Rows under it. -->
 <script lang="ts">
-  import { loadItems } from '../../lib/planner/load';
-  import type { Item } from '../../lib/planner/types';
+  import { loadItems } from '../../lib/game/load';
+  import type { Item } from '../../lib/game/types';
   import { slotLabelForClass } from '../../lib/bis/slot-display-labels';
   import type { BulkResult } from '../../lib/sim/bulk-types';
   import { closestOverlappingPair, comboRows, deltaLabel, rowName, slotSummary } from '../../lib/sim/combos';

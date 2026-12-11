@@ -7,7 +7,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { GEAR_FIXTURE_ITEMS } from '../../fixtures/character-gear';
 
 const loadItems = vi.fn();
-vi.mock('../planner/load', () => ({ loadItems: (...args: unknown[]) => loadItems(...args) }));
+vi.mock('../game/load', () => ({ loadItems: (...args: unknown[]) => loadItems(...args) }));
 
 const { itemFacts, nameClass, iconOf, resetItemFacts } = await import('./qualities');
 

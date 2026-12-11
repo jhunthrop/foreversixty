@@ -7,7 +7,7 @@
   import type { ClaimRowKind } from '../../lib/guild/claim-row';
   import { guildHomeCopy } from '../../lib/guild/copy';
   import { inviteUrl } from '../../lib/guild/invite-link';
-  import { SECONDARY_BUTTON_FIXED } from '../../lib/planner/styles';
+  import { SECONDARY_BUTTON_FIXED } from '../../lib/ui/button-styles';
   import { createCopyFeedback, type CopyFeedbackState } from '../../lib/ui/copy-feedback';
   import ActionLink from '../ui/ActionLink.svelte';
   import CopyLinkField from '../ui/CopyLinkField.svelte';

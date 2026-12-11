@@ -5,9 +5,9 @@
 #
 # Prints a GitHub Actions matrix (`{"include":[{"class":"druid","specs":"druid-balance,..."}]}`)
 # of every spec with a written rotation (data/curated/specs.json's slugs whose
-# data/curated/apl/<spec>.json has state "written", the rule sim/cmd/leveling-bis's
+# data/curated/apl/<spec>.json has state "written", the rule sim/cmd/raid-bis's
 # writtenSpecs reads; TestBISMatrixScriptAgreesWithWrittenSpecs keeps the two equal), grouped
-# by specs.json's class_slug in specs.json order. Each leg runs `leveling-bis -all -specs
+# by specs.json's class_slug in specs.json order. Each leg runs `raid-bis -all -specs
 # <its list>`.
 #
 # One leg per class because the ranking's wall clock is the slowest class: the priests (Holy

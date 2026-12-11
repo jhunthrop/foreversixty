@@ -10,8 +10,8 @@
      returns a bare slot->item_id map with no room for either. -->
 <script lang="ts">
   import { buildCodeFor } from '../../../lib/addon/build-code';
-  import { indexTalents } from '../../../lib/planner/rules';
-  import type { Item, ItemSet, TalentFile } from '../../../lib/planner/types';
+  import { indexTalents } from '../../../lib/game/rules';
+  import type { Item, ItemSet, TalentFile } from '../../../lib/game/types';
   import { slotLabelForClass } from '../../../lib/bis/slot-display-labels';
   import type { BulkResult } from '../../../lib/sim/bulk-types';
   import { codeForCharacterSpec } from '../../../lib/sim/character';

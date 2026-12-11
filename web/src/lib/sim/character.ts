@@ -20,7 +20,7 @@
 //     "off_hand_imbue:shadow_oil". An id the engine does not know
 //     is ErrUnknownBuff or ErrUnknownConsume and fails the run, so nothing here invents one.
 import { simCopy } from './copy';
-import { pointsPerTree, ranksByTalent } from '../planner/derive';
+import { pointsPerTree, ranksByTalent } from '../game/derive';
 import {
   decodeFS1,
   encodeFS1V2,
@@ -28,11 +28,11 @@ import {
   type FS1Item,
   type FS1Loadout,
   type FS1Set,
-} from '../planner/fs1';
-import { indexTalents, type TalentIndex } from '../planner/rules';
+} from '../fs1/fs1';
+import { indexTalents, type TalentIndex } from '../game/rules';
 import type { PlannerStore } from '../planner/store.svelte';
-import type { BuildDraft, ClassRow, Gear, RaceRow, Slot, TalentFile } from '../planner/types';
-import { BASE_LEVEL, SLOTS } from '../planner/types';
+import type { BuildDraft, ClassRow, Gear, RaceRow, Slot, TalentFile } from '../game/types';
+import { BASE_LEVEL, SLOTS } from '../game/types';
 import { SPECS } from './specs';
 import type { CharacterSource, CharacterSpec, CooldownSpec, GearSlot } from './types';
 
@@ -458,7 +458,7 @@ export type CharacterResult = { ok: true; character: SimCharacter } | { ok: fals
 
 /**
  * An addon export into a character. Decoding and the rank-to-order reconstruction are the
- * planner's (lib/planner/fs1.ts): the addon writes one string and both pillars read it with
+ * planner's (lib/fs1/fs1.ts): the addon writes one string and both pillars read it with
  * the same code, so a format change cannot reach one and miss the other.
  */
 export function characterFromFs1(

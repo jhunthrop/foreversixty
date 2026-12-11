@@ -17,7 +17,7 @@
 // race and level (account-character.ts). Loading never writes the pointer: it changes only when
 // the player chooses (the selector, Set as main, a paste, Forget).
 import { buildCodeFor } from '../addon/build-code';
-import { decodeFS1, type FS1Result } from './fs1';
+import { decodeFS1, type FS1Result } from '../fs1/fs1';
 import type { PlannerStore } from './store.svelte';
 import type { CurrentCharacter } from '../current-character';
 import { characterFromPlanner, plannerHrefFor } from '../sim/character';

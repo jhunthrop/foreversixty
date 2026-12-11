@@ -577,13 +577,13 @@ function MeTab.inputs(deps)
 	local spec = deps.Follow.buildSpec(deps.data, deps.Follow.build)
 	local ack = message(key, "ack")
 	local loot = message(key, "loot_values")
-	local synced = MeTab.hasCompanion() and deps.BuildDialog.parseUtc(inbox().generated_at) or nil
+	local synced = MeTab.hasCompanion() and deps.CopyBox.parseUtc(inbox().generated_at) or nil
 	local guild = Theme.playerGuild()
 	local input = {
 		level = Compat.playerLevel(), record = ownRecord(key), pack = pack, packDays = Score.ageDays(pack, clock),
 		lastRaid = message(key, "last_raid"), raidName = type(loot) == "table" and loot.raid or nil,
 		companion = MeTab.hasCompanion(),
-		syncedAgo = synced ~= nil and deps.BuildDialog.ago(synced, { now = clock }) or nil,
+		syncedAgo = synced ~= nil and deps.CopyBox.ago(synced, { now = clock }) or nil,
 		sim = message(key, "sim_result"), upgrades = Codec.inboxMessages(inbox(), key, "upgrade"),
 		spec = spec, queued = deps.Export.simRequest ~= nil or (type(ack) == "table" and ack.sim_request_state == "queued"),
 		leads = MeTab.entries(deps.Hub), urgentOrder = deps.Hub.URGENT_ORDER,

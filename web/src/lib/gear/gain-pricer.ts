@@ -8,7 +8,7 @@
 import type { BisBand } from '../bis/types';
 import { slotScoreUnitFor } from '../bis/tank-view';
 import { slotGainFor, weightsRecordFor } from '../home/upgrades';
-import type { Item } from '../planner/types';
+import type { Item } from '../game/types';
 import type { GainPricer, PaperdollSlotKey } from './paperdoll';
 
 /** Rings and trinkets are one pair each: a pick listed under either slot prices either. */

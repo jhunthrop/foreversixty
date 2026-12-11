@@ -19,7 +19,7 @@
   import { createQueryState } from '../../lib/data/query.svelte';
   import { onCurrentCharacterChange, readCurrent, type CurrentCharacter } from '../../lib/current-character';
   import { guildHref } from '../../lib/characters';
-  import { API_BASE_URL } from '../../lib/planner/config';
+  import { API_BASE_URL } from '../../lib/config';
   import { PHONE_QUERY } from '../../lib/shell/config';
   import { navGuildOf } from '../../lib/shell/nav-guild';
   import { watchGuildSupportRead, type SupportRead } from '../../lib/support-api';

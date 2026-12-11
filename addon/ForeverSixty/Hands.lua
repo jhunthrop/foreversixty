@@ -13,7 +13,7 @@ local Compat = ns.Compat or require("Compat")
 local Rules = ns.Rules or require("Rules")
 local Talents = ns.Talents or require("Talents")
 local Gear = ns.Gear or require("Gear")
-local Follow = ns.Follow or require("Follow")
+local Context = ns.Context or require("Context")
 
 local Hands = {}
 
@@ -98,14 +98,14 @@ function Hands.resolve(data, classSlug, opts)
 end
 
 --- The player's hands in `spec` ("warrior-fury": the class is its first word) at `level`, read
---- from the client: the talents, the faction and the BiS the player follows (Follow.bisSpec).
+--- from the client: the talents, the faction and the BiS the player follows (Context.bisSpec).
 function Hands.ofPlayer(data, spec, level)
 	local classSlug = type(spec) == "string" and spec:match("^([^-]+)") or nil
 	if classSlug == nil then
 		return nil
 	end
 	return Hands.resolve(data, classSlug, {
-		ranks = Talents.readRanks(data), bisSpec = Follow.bisSpec(data, spec, { level = level }),
+		ranks = Talents.readRanks(data), bisSpec = Context.bisSpec(data, spec, { level = level }),
 		level = level, faction = Compat.playerFaction(),
 	})
 end

@@ -7,8 +7,8 @@
 // contents, which is exactly the class of bug that makes a checkbox render one tick behind.
 import { bulkCopy } from './copy';
 import { NO_ENCHANT } from './enchants';
-import { slotsForItem } from '../planner/rules';
-import { SLOT_ALIASES, type Item, type Slot } from '../planner/types';
+import { slotsForItem } from '../game/rules';
+import { SLOT_ALIASES, type Item, type Slot } from '../game/types';
 import type { BulkMode, BulkSpec, Candidate, GearSet, Precision, TalentLoadout } from './bulk-types';
 
 /** Contract 1.3's origin vocabulary. `drop:` and `set:` carry an id after the colon. */

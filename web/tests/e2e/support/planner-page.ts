@@ -3,7 +3,7 @@
 // design/mocks/web/web-planner*.html), from the files the mocks read: the trees, icons, tree art,
 // band files and reference data of data/builds/<active build> are served to the fixture build in
 // place of its trimmed ones (as support/sim-parity.ts serves the simulator's), and the signed-in
-// account is fixtures/planner/me-34-talents.json (Felsnap, a level 34 Dwarf Beast Mastery hunter
+// account is fixtures/build-data/me-34-talents.json (Felsnap, a level 34 Dwarf Beast Mastery hunter
 // whose 25 points are real ranks: gap G5). planner_facts.mjs reads the same files, so both sides
 // draw one build.
 import { existsSync, readFileSync } from 'node:fs';

@@ -55,7 +55,7 @@ describe('presetSummary', () => {
    * humanises an id the build's table has no row for (buff-names.test.ts covers that rule
    * generically); this names the gap for the two ids the brief's own acceptance test reads
    * off the page, over a names table exactly as sparse as this repo's fixture data really
-   * is (src/fixtures/planner/simbuffs.json has three rows, and sunder_armor and
+   * is (src/fixtures/build-data/simbuffs.json has three rows, and sunder_armor and
    * trueshot_aura are not among them).
    */
   it('never prints a bare id, even for a build whose table has no row for it', () => {

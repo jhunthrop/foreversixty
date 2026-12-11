@@ -151,7 +151,7 @@ test.describe('/sim/specs', () => {
 
 test.describe('the in-page fidelity note', () => {
   // Combat Rogue: the fixture's data build only ships a warrior talent tree
-  // (src/fixtures/planner/talents/warrior.json is the one file FOREVER_DATA=fixture
+  // (src/fixtures/build-data/talents/warrior.json is the one file FOREVER_DATA=fixture
   // publishes), so this stubs `/data/<build>/talents/rogue.json` with the smallest legal
   // two-tree file that decodes to rogue-combat -- one point, no prereq, in a tier-0 talent
   // of the second tree. rogue-combat is the fixture /v1/specs answer's own unsupported row.
@@ -189,7 +189,7 @@ test.describe('the in-page fidelity note', () => {
   const ROGUE_FS1 = `FS1:${activeBuild.build}:rogue:orc:0/1/0:`;
 
   // Fury Warrior: the fixture's data build ships this class's talent tree directly
-  // (src/fixtures/planner/talents/warrior.json), so loading it needs no route stub -- the
+  // (src/fixtures/build-data/talents/warrior.json), so loading it needs no route stub -- the
   // same character sim-run.spec.ts and sim-settings.spec.ts load. It is the fixture
   // /v1/specs answer's own validated row.
   const FURY_FS1 = `FS1:${activeBuild.build}:warrior:orc:0/5530515/0:head=12640,main_hand=11726`;

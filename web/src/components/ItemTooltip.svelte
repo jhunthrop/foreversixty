@@ -25,7 +25,7 @@
   import type { ItemTooltipModel } from '../lib/items/tooltip';
   import { TOOLTIP_PANEL_PLACEMENT } from '../lib/items/tooltip-position';
   import { bisCopy } from '../lib/bis/copy';
-  import { rarityClassFor } from '../lib/planner/items';
+  import { rarityClassFor } from '../lib/game/items';
   import ItemIcon from './ui/ItemIcon.svelte';
   import Overlay from './ui/Overlay.svelte';
 

@@ -14,7 +14,6 @@ import { iconUrl } from '../../lib/ui/assets';
 import Base from '../../layouts/Base.astro';
 import PageHeader from '../ui/PageHeader.svelte';
 import Notice from '../ui/Notice.svelte';
-import { getCollection } from 'astro:content';
 import BisSpecPage from './BisSpecPage.svelte';
 import BisTooltipHost from '../BisTooltipHost.svelte';
 import BisLeveling from './BisLeveling.astro';
@@ -46,10 +45,11 @@ import { bisBarStates } from '../../lib/bis/bar-groups';
 import { bisContext } from '../../lib/bis/page-context';
 import { meKey } from '../../lib/account/api';
 import { storageKey } from '../../lib/data/query';
-import { API_BASE_URL } from '../../lib/planner/config';
+import { API_BASE_URL } from '../../lib/config';
+import { raidBuildFor } from '../../lib/bis/raid-builds';
 import { publishedIcon } from '../../lib/bis/spec-icon';
 import { classColorVar } from '../../lib/report/format';
-import { classRows, racesForClass } from '../../lib/planner/reference';
+import { classRows, racesForClass } from '../../lib/game/reference';
 import { breadcrumbListLd } from '../../lib/seo';
 import type { Faction, SpecCatalogEntry } from '../../lib/bis/types';
 import type { ControlOption } from '../../lib/ui/primitives';
@@ -66,14 +66,10 @@ const { spec: specEntry, band: pathBand, preRaidPage = false } = Astro.props;
 const classSlug = specEntry.class_slug;
 const className = classes.find((c) => c.slug === classSlug)?.name ?? classSlug;
 const specPath = bisSpecPath(classSlug, specEntry.spec_slug);
-const guideHref = `/guides/${classSlug}/${specEntry.spec_slug}`;
-// Each playstyle's stat order from the spec's guide: What to stack shows it, ranked, while the
-// style's band has no weights of its own (survival playstyles build review r2, 2026-12-07).
-const guideEntry = (await getCollection('guides')).find(
-  (guide) => guide.id === `${classSlug}/${specEntry.spec_slug}`,
-);
+// Each playstyle's stat order from the spec's raid build: What to stack shows it, ranked, while
+// the style's band has no weights of its own (survival playstyles build review r2, 2026-12-07).
 const styleStatOrder = Object.fromEntries(
-  Object.entries(guideEntry?.data.styles ?? {}).map(([id, style]) => [id, style.statPriority]),
+  Object.entries(raidBuildFor(specEntry.spec).styles ?? {}).map(([id, style]) => [id, style.statPriority]),
 );
 const build = activeBuild.build;
 
@@ -213,11 +209,7 @@ const followAttributes =
     {server === undefined || band === undefined ? (
       <div class="bis-empty" data-testid="bis-empty-state">
         <PageHeader title={specEntry.full_name} tone={{ classSlug } as never} />
-        <Notice
-          text={`${bisCopy.noDataYet} ${bisCopy.noDataYetBody}`}
-          action={{ label: `${specEntry.name} guide`, href: guideHref }}
-          tone="neutral"
-        />
+        <Notice text={`${bisCopy.noDataYet} ${bisCopy.noDataYetBody}`} tone="neutral" />
       </div>
     ) : (
       <Fragment>

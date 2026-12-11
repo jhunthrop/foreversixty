@@ -4,7 +4,7 @@
 // under the member's eyes, and keeps the two localStorage hints current (spec 2026-10-24
 // sections 3.5 and 3.7). SimView owns one; ServerRuns.svelte only draws what it holds.
 import { invalidate } from '../data/query';
-import { API_BASE_URL } from '../planner/config';
+import { API_BASE_URL } from '../config';
 import { listMySims, markSimSeen } from './api';
 import { POLL_INTERVAL_MS, hasInFlight, markLive, newlyFinished, withSeen } from './server-runs-poll';
 import type { SimListRow } from './types';

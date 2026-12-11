@@ -2,10 +2,11 @@
 -- The build dialog (spec section 4.10): paste a build in, copy the character out.
 -- BuildDialog.evaluate is the paste box's whole verdict (Codec.loadBuild's own answer,
 -- the codec's own reason on a refusal); pasteView, refusal, preview and split are what
--- paste mode shows; copyModel is the whole of copy mode, with the clock handed in;
+-- paste mode shows (copy mode's model is CopyBox's, copy_box_spec.lua);
 -- inboxRows and rowsView are the "from the site" list. Pure: hand-built tables only,
 -- no client mock and no frame.
 local BuildDialog = require("BuildDialog")
+local CopyBox = require("CopyBox")
 local Hub = require("Hub")
 local Codec = require("Codec")
 local Follow = require("Follow")
@@ -55,7 +56,7 @@ local ARMS = code(31, 20, {
 })
 
 --- 4 Nov 2026 14:02:00 UTC as seconds since the epoch.
-local NOV4_1402 = BuildDialog.civilSeconds(2026, 11, 4, 14, 2, 0)
+local NOV4_1402 = CopyBox.civilSeconds(2026, 11, 4, 14, 2, 0)
 
 local function build(text)
 	return BuildDialog.evaluate(text, DATA).build
@@ -703,267 +704,6 @@ describe("BuildDialog, paste mode's model", function()
 	end)
 end)
 
-describe("BuildDialog, the clock", function()
-	it("counts seconds from the epoch for a UTC date, and back", function()
-		assert.are.equal(0, BuildDialog.civilSeconds(1970, 1, 1, 0, 0, 0))
-		assert.are.equal(951782400, BuildDialog.civilSeconds(2000, 2, 29, 0, 0, 0))
-		assert.are.equal(1793800920, NOV4_1402)
-		assert.are.same({ year = 2026, month = 11, day = 4, hour = 14, min = 2, sec = 0 },
-			BuildDialog.utcFields(NOV4_1402))
-		assert.are.same({ year = 2000, month = 2, day = 29, hour = 0, min = 0, sec = 0 }, BuildDialog.utcFields(951782400))
-	end)
-
-	it("reads an RFC 3339 time, with Z, an offset or fractional seconds", function()
-		assert.are.equal(NOV4_1402 + 60, BuildDialog.parseUtc("2026-11-04T14:03:00Z"))
-		assert.are.equal(NOV4_1402 + 60, BuildDialog.parseUtc("2026-11-04T14:03:00.250Z"))
-		assert.are.equal(NOV4_1402 + 60, BuildDialog.parseUtc("2026-11-04T15:03:00+01:00"))
-		assert.are.equal(NOV4_1402 + 60, BuildDialog.parseUtc("2026-11-04T09:03:00-05:00"))
-		assert.is_nil(BuildDialog.parseUtc("2026-11-04 14:03"))
-		assert.is_nil(BuildDialog.parseUtc(nil))
-	end)
-
-	it("reads the outbox's local wall time through the clock", function()
-		assert.are.equal(NOV4_1402, BuildDialog.parseLocal("2026-11-04 14:02", BuildDialog.utcClock(0)))
-		assert.are.equal(NOV4_1402, BuildDialog.parseLocal("2026-11-04 15:02", BuildDialog.utcClock(3600)))
-		assert.is_nil(BuildDialog.parseLocal("4 Nov 14:02", BuildDialog.utcClock(0)))
-	end)
-
-	it("says when: the time today, yesterday and the time, else the date and the time", function()
-		local clock = BuildDialog.utcClock(0, NOV4_1402 + 3600)
-		assert.are.equal("14:02", BuildDialog.when(NOV4_1402, clock))
-		assert.are.equal(string.format(L.dialogYesterday, "14:02"), BuildDialog.when(NOV4_1402 - 86400, clock))
-		assert.are.equal(string.format(L.dialogOnDate, "2 Nov", "14:02"), BuildDialog.when(NOV4_1402 - 2 * 86400, clock))
-		-- Local midnight, not UTC's: 23:30 UTC on the 4th is 00:30 on the 5th at UTC+1,
-		-- the same local day as 11:00 on the 5th.
-		local late = BuildDialog.utcClock(3600, BuildDialog.civilSeconds(2026, 11, 5, 10, 0, 0))
-		assert.are.equal("00:30", BuildDialog.when(BuildDialog.civilSeconds(2026, 11, 4, 23, 30, 0), late))
-	end)
-end)
-
-describe("BuildDialog, copy mode's model", function()
-	local CODE = "FS1:1.60.1.70291:warrior:human:0/0/0:head=12640"
-	local ACK = { type = "ack", export_seen_at = "2026-11-04T14:03:00Z" }
-
-	local function model(overrides)
-		local input = { code = CODE, clock = BuildDialog.utcClock(0, NOV4_1402 + 3600) }
-		for key, value in pairs(overrides or {}) do
-			input[key] = value
-		end
-		return BuildDialog.copyModel(input)
-	end
-
-	-- L3.7 item 30: the API now sends `failed` on a sim_result.
-	it("says a sim failed, in place of the request's state, when the newest result carries failed", function()
-		local failed = model({ ack = ACK, simFailed = true })
-		assert.are.equal(L.dialogSimFailed, failed.sim)
-		assert.are.equal("Sim could not run", L.dialogSimFailed)
-		assert.are.equal(L.dialogSimQueued ~= nil and model({ ack = ACK }).sim, model({ ack = ACK }).sim)
-		assert.are_not.equal(L.dialogSimFailed, model({ ack = ACK, simFailed = false }).sim)
-		-- Nothing about it beside a /fs link page.
-		assert.is_nil(model({ simFailed = true, link = { url = "x.gg/c", name = "Bob" } }).sim)
-	end)
-
-	it("shows the whole export selected under the lead line, and no button (fix 2, 4)", function()
-		local copy = model()
-		assert.are.equal(CODE, copy.text)
-		assert.is_true(copy.selected)
-		assert.is_nil(copy.button)
-		assert.are.same({ text = L.dialogSelectedLead, hexKey = "body" }, copy.lead)
-		assert.are.equal("Selected. Press Ctrl+C.", L.dialogSelectedLead)
-	end)
-
-	it("claims a copy only after a real Ctrl+C, in the gain green, and keeps saying so", function()
-		local copy = model({ copiedAt = NOV4_1402 })
-		assert.are.same({ text = string.format(L.dialogYouCopied, "14:02"), hexKey = "success" }, copy.lead)
-		assert.are.equal("You copied 14:02. Now paste it on " .. L.siteName .. ".", copy.lead.text)
-		assert.is_true(BuildDialog.copyKey("C", true, true, true))
-		assert.is_false(BuildDialog.copyKey("C", false, true, true))
-		assert.is_false(BuildDialog.copyKey("C", true, false, true))
-		assert.is_false(BuildDialog.copyKey("C", true, true, false))
-		assert.is_false(BuildDialog.copyKey("V", true, true, true))
-	end)
-
-	-- L4.4 ruling 2: /fs link puts a character's site page in the box instead of the export.
-	it("holds a /fs link page under its own leads, with nothing about the export", function()
-		local link = { url = "foreversixty.gg/character/us/pvp/bow-jackzon",
-			name = "Bow Jackzon" }
-		local copy = model({ link = link, ack = ACK, savedAt = "2026-11-04 14:02", simInUse = true,
-			nextStep = "Next talent" })
-		assert.are.equal(link.url, copy.text)
-		assert.is_true(copy.selected)
-		assert.are.same({ text = string.format(L.dialogLinkLead, "Bow Jackzon"), hexKey = "body" }, copy.lead)
-		assert.are.equal("Bow Jackzon's page on " .. L.siteName .. ". Press Ctrl+C, then paste it in your browser.",
-			copy.lead.text)
-		assert.is_nil(copy.seen)
-		assert.is_nil(copy.sim)
-		assert.is_nil(copy.simNext)
-		assert.is_nil(copy.companion)
-		local copied = model({ link = link, copiedAt = NOV4_1402 })
-		assert.are.same({ text = "You copied Bow Jackzon's page. Paste it in your browser.", hexKey = "success" },
-			copied.lead)
-	end)
-
-	-- Fix round 2, item 6: a site address is read, so it is not muted; the export is a code.
-	it("draws a /fs link page in the tooltip text colour and the export muted", function()
-		local link = { url = "foreversixty.gg/character/us/pvp/bow-jackzon", name = "Bow Jackzon" }
-		assert.are.equal("tooltipText", model({ link = link }).textHex)
-		assert.are.equal("tooltipText", model({ link = link, copiedAt = NOV4_1402 }).textHex)
-		assert.are.equal(BuildDialog.COLLAPSED_TEXT, model({ code = "FS1:abc" }).textHex)
-		assert.are.equal("muted", model({ code = "FS1:abc" }).textHex)
-	end)
-
-	it("says why there is nothing to copy", function()
-		local copy = model({ code = false, reason = "No export" })
-		assert.are.equal("", copy.text)
-		assert.is_false(copy.selected)
-		assert.are.same({ text = "No export", hexKey = "muted" }, copy.lead)
-	end)
-
-	it("says the site saw this export when the ack is at or after the save", function()
-		-- A.2: an age on the chat's clock, never a time of day (the ack is 14:03; now is 15:02).
-		assert.are.equal("Site has your save from 59 min ago", model({ ack = ACK, savedAt = "2026-11-04 14:02" }).seen)
-		assert.are.equal(string.format(L.dialogSeen, "59 min ago"), model({ ack = ACK }).seen)
-		-- The same age whatever the player's offset from UTC: it is a difference of two instants.
-		assert.are.equal("Site has your save from 59 min ago",
-			model({ ack = ACK, savedAt = "2026-11-04 15:02", clock = BuildDialog.utcClock(3600, NOV4_1402 + 3600) }).seen)
-	end)
-
-	it("words an age: just now, minutes, hours and minutes, days (A.2)", function()
-		local seen = BuildDialog.parseUtc(ACK.export_seen_at)
-		local function ago(seconds)
-			return BuildDialog.ago(seen, BuildDialog.utcClock(0, seen + seconds))
-		end
-		assert.are.equal("just now", ago(0))
-		assert.are.equal("just now", ago(59))
-		assert.are.equal("just now", ago(-30))
-		assert.are.equal("1 min ago", ago(60))
-		assert.are.equal("35 min ago", ago(35 * 60))
-		assert.are.equal("1 h ago", ago(3600))
-		assert.are.equal("1 h 35 min ago", ago(3600 + 35 * 60 + 20))
-		assert.are.equal("23 h 59 min ago", ago(86399))
-		assert.are.equal("1 day ago", ago(86400))
-		assert.are.equal("3 days ago", ago(3 * 86400 + 5000))
-		assert.are.equal("Site has your save from 1 h 35 min ago",
-			model({ ack = ACK, clock = BuildDialog.utcClock(0, seen + 3600 + 35 * 60) }).seen)
-		assert.are.equal("Site has your save from just now",
-			model({ ack = ACK, clock = BuildDialog.utcClock(0, seen + 10) }).seen)
-	end)
-
-	it("says nothing has been sent when no ack ever came, and nothing about a /fs link page (A.2)", function()
-		assert.are.equal("Not sent to the site yet \194\183 log out to send", model().seen)
-		assert.are.equal(L.dialogNotSent, model().seen)
-		assert.is_nil(model({ link = { url = "foreversixty.gg/x", name = "Bob" } }).seen)
-	end)
-
-	it("waits for the site after a real copy until an ack at or after it arrives (fix 3, 5)", function()
-		local copied = model({ ack = ACK, savedAt = "2026-11-04 14:02", copiedAt = NOV4_1402 + 120 })
-		assert.are.equal(L.dialogWaitingSite, copied.seen)
-		assert.are.equal("Waiting for the site to see this copy. It answers at your next login.", copied.seen)
-		local seenAfter = model({ ack = ACK, savedAt = "2026-11-04 14:02", copiedAt = NOV4_1402 + 30 })
-		assert.are.equal(string.format(L.dialogSeen, "59 min ago"), seenAfter.seen)
-		-- No ack, no companion: nothing to wait for; it was not sent, the companion lines say why.
-		assert.are.equal(L.dialogNotSent, model({ copiedAt = NOV4_1402 }).seen)
-	end)
-
-	it("says the site's copy is older in one line (fix 5, 11)", function()
-		assert.are.equal("Site has your save from 59 min ago. Yours is newer: log out to send it.",
-			model({ ack = ACK, savedAt = "2026-11-04 14:05" }).seen)
-	end)
-
-	it("says only that the sim is done while its weights are in use and the message is undated (fix 7, 1)", function()
-		-- Today's weights message carries no time and no request says "done": no copy is named
-		-- and a lingering "queued" never reads as a new sim (fix round 7 ruling).
-		local queued = { export_seen_at = ACK.export_seen_at, sim_request_state = "queued" }
-		local done = model({ ack = queued, simInUse = true, nextStep = "Take Deflection (1 of 2)" })
-		assert.are.equal("Sim done · your sim weights are in use", done.sim)
-		assert.are.equal("Take Deflection (1 of 2)", done.simNext)
-		assert.are.equal(L.dialogSimDone, model({ ack = ACK, simInUse = true }).sim)
-		assert.are.equal(L.dialogSimDone, model({ simInUse = true }).sim)
-		assert.is_nil(model({ simInUse = true, nextStep = "" }).simNext)
-		-- The request's own lines only while no sim weights are in use.
-		assert.are.equal("Sim queued for the 14:03 copy.", model({ ack = queued, simInUse = false }).sim)
-		assert.is_nil(model({ ack = queued }).simNext)
-	end)
-
-	it("names the copy, and a newer request, once the weights message is dated (fix 7, 1; lights up with L6.11)",
-		function()
-			local today = model({ ack = ACK, simInUse = true, simGeneratedAt = "2026-11-04T14:03:00Z" })
-			assert.are.equal("Sim done from the 14:03 copy · your sim weights are in use", today.sim)
-			local yesterday = model({ simInUse = true, simGeneratedAt = "2026-11-03T20:00:00Z" })
-			assert.are.equal("Sim done from yesterday's 20:00 copy · your sim weights are in use", yesterday.sim)
-			local older = model({ simInUse = true, simGeneratedAt = "2026-10-09T20:00:00Z" })
-			assert.are.equal("Sim done from the 9 Oct 20:00 copy · your sim weights are in use", older.sim)
-			local newer = { export_seen_at = ACK.export_seen_at, sim_request_state = "queued",
-				requested_at = "2026-11-04T14:30:00Z" }
-			assert.are.equal("Sim done from the 14:03 copy · a new sim is queued",
-				model({ ack = newer, simInUse = true, simGeneratedAt = "2026-11-04T14:03:00Z" }).sim)
-			local stale = { export_seen_at = ACK.export_seen_at, sim_request_state = "queued",
-				requested_at = "2026-11-04T13:00:00Z" }
-			assert.are.equal("Sim done from the 14:03 copy · your sim weights are in use",
-				model({ ack = stale, simInUse = true, simGeneratedAt = "2026-11-04T14:03:00Z" }).sim)
-		end)
-
-	it("says the site has an older character when the save is newer than the ack", function()
-		assert.are.equal(string.format(L.dialogSiteOlder, "59 min ago"),
-			model({ ack = ACK, savedAt = "2026-11-04 14:05" }).seen)
-		local older = { export_seen_at = "2026-11-03T20:00:00Z" }
-		assert.are.equal(string.format(L.dialogSiteOlder, "19 h 2 min ago"),
-			model({ ack = older, savedAt = "2026-11-04 14:00" }).seen)
-	end)
-
-	it("says nothing about the site with no ack or an unreadable one", function()
-		assert.are.equal(L.dialogNotSent, model().seen)
-		assert.is_nil(model({ ack = { export_seen_at = "yesterday" } }).seen)
-	end)
-
-	it("explains the companion only when no ack was ever seen, with the site's host", function()
-		assert.are.same({ L.dialogNoCompanion, L.dialogCompanionWhat, string.format(L.dialogPasteAtSite, L.siteName) },
-			model().companion)
-		assert.is_nil(model({ ack = ACK }).companion)
-	end)
-
-	it("words the sim request state, with the time it was queued", function()
-		local queued = { export_seen_at = ACK.export_seen_at, sim_request_state = "queued" }
-		-- Fix 4, 4: the sim belongs to the copy the site saw (the ack's export time), worded by day.
-		assert.are.equal("Sim queued for the 14:03 copy.", model({ ack = queued }).sim)
-		local yesterday = { export_seen_at = "2026-11-03T20:00:00Z", sim_request_state = "queued" }
-		assert.are.equal("Sim queued for yesterday's 20:00 copy.", model({ ack = yesterday }).sim)
-		local older = { export_seen_at = "2026-10-09T20:00:00Z", sim_request_state = "queued" }
-		assert.are.equal("Sim queued for the 9 Oct 20:00 copy.", model({ ack = older }).sim)
-		assert.are.equal(L.dialogSimQueued, model({ ack = { sim_request_state = "queued" } }).sim)
-		for _, state in ipairs({ "duplicate", "invalid" }) do
-			assert.are.equal(L.dialogSimState[state],
-				model({ ack = { export_seen_at = ACK.export_seen_at, sim_request_state = state } }).sim)
-		end
-		assert.are.equal(L.dialogSimFailed, model({ ack = { sim_request_state = "needs_premium" } }).sim)
-		assert.are.equal(L.dialogSimFailed, model({ ack = { sim_request_state = "exploded" } }).sim)
-		assert.is_nil(model({ ack = ACK }).sim)
-	end)
-
-	it("sizes the export box in whole lines from the measured text, capped by the room (fix 2, 1 and 9)", function()
-		-- A 14 px first line and a 13 px advance: 5 lines of text measure 14 + 4 * 13 = 66.
-		local lines = BuildDialog.boxLines(66, 14, 13, 200)
-		assert.are.same({ total = 5, visible = 5, height = 66, scroll = false }, lines)
-		-- Room for 3 whole lines (14 + 2 * 13 = 40 <= 50 < 53): never a fourth partial one.
-		assert.are.same({ total = 5, visible = 3, height = 40, scroll = true }, BuildDialog.boxLines(66, 14, 13, 50))
-		-- A measure a pixel off still counts whole lines.
-		assert.are.equal(5, BuildDialog.boxLines(67.4, 14, 13, 200).total)
-		assert.are.same({ total = 1, visible = 1, height = 14, scroll = false }, BuildDialog.boxLines(nil, 14, 13, 200))
-		assert.are.equal(1, BuildDialog.boxLines(66, 14, 13, 5).visible)
-	end)
-
-	it("reads the outbox's save time only when the outbox is this character's", function()
-		local db = { outbox = { export = { character = "Bob-Ashbringer", saved_at = "2026-11-04 14:02" },
-			sim_request = { character = "Bob-Ashbringer", requested_at = "2026-11-04 13:40" } } }
-		assert.are.equal("2026-11-04 14:02", BuildDialog.savedAtFor(db, "Bob-Ashbringer"))
-
-		assert.is_nil(BuildDialog.savedAtFor(db, "Alice-Ashbringer"))
-
-		assert.is_nil(BuildDialog.savedAtFor({}, "Bob-Ashbringer"))
-		assert.is_nil(BuildDialog.savedAtFor(nil, "Bob-Ashbringer"))
-	end)
-end)
-
 describe("BuildDialog, builds from the site", function()
 	local KEY = "US/Ashbringer/Bob"
 	local MINE = code(31, 20)
@@ -1143,7 +883,7 @@ describe("BuildDialog, the frame's pure rules", function()
 		assert.are.equal(export, (shown:gsub(BuildDialog.BREAK, "")))
 		assert.are.equal("\226\128\139", BuildDialog.BREAK)
 		-- The model's text, which the box holds and Ctrl+C copies, is the export byte for byte.
-		local copy = BuildDialog.copyModel({ code = export, clock = BuildDialog.utcClock(0, 0) })
+		local copy = CopyBox.copyModel({ code = export, clock = CopyBox.utcClock(0, 0) })
 		assert.are.equal(export, copy.text)
 		assert.is_nil(copy.text:find(BuildDialog.BREAK, 1, true))
 	end)
@@ -1283,11 +1023,11 @@ describe("BuildDialog, the gear row's source and the build's title (A.2)", funct
 	end)
 
 	it("reads the day the inbox was written on the player's own calendar", function()
-		local clock = BuildDialog.utcClock(0, NOV4_1402)
+		local clock = CopyBox.utcClock(0, NOV4_1402)
 		assert.are.equal("22 Oct", BuildDialog.inboxDay({ generated_at = "2026-10-22T12:00:00Z" }, clock))
 		-- Late in the evening UTC is already the next day an ocean east.
 		assert.are.equal("23 Oct",
-			BuildDialog.inboxDay({ generated_at = "2026-10-22T23:00:00Z" }, BuildDialog.utcClock(3 * 3600, NOV4_1402)))
+			BuildDialog.inboxDay({ generated_at = "2026-10-22T23:00:00Z" }, CopyBox.utcClock(3 * 3600, NOV4_1402)))
 		assert.is_nil(BuildDialog.inboxDay({}, clock))
 		assert.is_nil(BuildDialog.inboxDay({ generated_at = "soon" }, clock))
 		assert.is_nil(BuildDialog.inboxDay(nil, clock))
@@ -1300,18 +1040,18 @@ describe("BuildDialog, the gear row's source and the build's title (A.2)", funct
 				gearSlots = { { slot = "head", itemId = 12640, stats = {} }, { slot = "neck", itemId = 15411, stats = {} } } })
 		end
 		assert.are.equal("2 items \194\183 3 professions \194\183 your guild and realm are included",
-			BuildDialog.exportSummary(export(24, { "leatherworking", "skinning", "first-aid" },
+			CopyBox.exportSummary(export(24, { "leatherworking", "skinning", "first-aid" },
 				{ name = "Guild", rankIndex = 1 })))
 		assert.are.equal("2 items \194\183 1 profession \194\183 your realm is included",
-			BuildDialog.exportSummary(export(24, { "skinning" })))
-		assert.are.equal("2 items \194\183 your realm is included", BuildDialog.exportSummary(export(nil)))
-		assert.is_nil(BuildDialog.exportSummary("not an export"))
-		assert.is_nil(BuildDialog.exportSummary(nil))
+			CopyBox.exportSummary(export(24, { "skinning" })))
+		assert.are.equal("2 items \194\183 your realm is included", CopyBox.exportSummary(export(nil)))
+		assert.is_nil(CopyBox.exportSummary("not an export"))
+		assert.is_nil(CopyBox.exportSummary(nil))
 		-- Copy mode carries it; a /fs link page holds none.
-		local model = BuildDialog.copyModel({ code = export(24), clock = BuildDialog.utcClock(0, NOV4_1402) })
+		local model = CopyBox.copyModel({ code = export(24), clock = CopyBox.utcClock(0, NOV4_1402) })
 		assert.are.equal("2 items \194\183 your realm is included", model.summary)
-		assert.is_nil(BuildDialog.copyModel({ link = { url = "foreversixty.gg/x", name = "Bob" },
-			clock = BuildDialog.utcClock(0, NOV4_1402) }).summary)
+		assert.is_nil(CopyBox.copyModel({ link = { url = "foreversixty.gg/x", name = "Bob" },
+			clock = CopyBox.utcClock(0, NOV4_1402) }).summary)
 	end)
 
 	it("says the next point's level in the chat line after Use, and the plan's talent when it has one", function()

@@ -1247,7 +1247,7 @@ components:
           description: >-
             The band's best-in-slot pick for the spec and the character's faction (from the
             export's race, else the faction the Battle.net import stored), as the Forever Sixty
-            Data addon ships it: the leveling-bis ladder's pick for the band without raid buffs,
+            Data addon ships it: the raid-bis ladder's pick for the band without raid buffs,
             except that an item whose stats the client has not confirmed is never a pick. Every
             slot whose own pick is confirmed keeps it; each other slot takes the next confirmed
             candidate in the ladder's order that the band's rules allow beside them: the two

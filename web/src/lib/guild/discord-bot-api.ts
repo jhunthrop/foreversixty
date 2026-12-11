@@ -3,7 +3,7 @@
 // channel save, the test post and the remove. Same transport and error class as api.ts, so a
 // refusal is a `GuildApiError` carrying the API's status and `code` (`channel_unusable`).
 // Each write drops the guild's cached reads, as discord-api.ts does.
-import { API_BASE_URL } from '../planner/config';
+import { API_BASE_URL } from '../config';
 import {
   call,
   invalidateGuild,

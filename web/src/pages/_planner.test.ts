@@ -10,8 +10,8 @@ import { createPageContainer } from '../test-support/page-container';
 import { beforeAll, describe, expect, it } from 'vitest';
 import Planner from './planner.astro';
 import activeBuild from '../data/active-build.json';
-import { loadTalentFile } from '../lib/guides/build-tree';
-import { DEFAULT_CLASS_SLUG } from '../lib/planner/config';
+import { loadTalentFile } from '../lib/game/talent-file';
+import { DEFAULT_CLASS_SLUG } from '../lib/config';
 import { plannerCopy } from '../lib/planner/copy';
 
 let container: AstroContainer;

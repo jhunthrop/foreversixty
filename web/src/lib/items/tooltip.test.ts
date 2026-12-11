@@ -1,6 +1,6 @@
 // web/src/lib/items/tooltip.test.ts
 import { describe, expect, it } from 'vitest';
-import type { Item, ItemSet } from '../planner/types';
+import type { Item, ItemSet } from '../game/types';
 import type { LootFile } from '../sim/loot';
 import { itemTooltipModel, type ItemTooltipSources } from './tooltip';
 

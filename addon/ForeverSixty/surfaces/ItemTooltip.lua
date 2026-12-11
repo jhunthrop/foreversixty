@@ -28,6 +28,7 @@ local Theme = ns.Theme or require("Theme")
 local Prefs = ns.Prefs or require("Prefs")
 local Rules = ns.Rules or require("Rules")
 local Follow = ns.Follow or require("Follow")
+local Context = ns.Context or require("Context")
 local Progress = ns.Progress or require("Progress")
 local Hands = ns.Hands or require("Hands")
 
@@ -617,7 +618,7 @@ local function chooseSlot(slots, equipped, weights, weapon)
 end
 
 --- The spec's own tree name ("Arms" for "warrior-arms"), Talents.tabName's.
---- The key the context's BiS is read at: its `bisSpec` (the shown style's own bands, Follow.bisSpec),
+--- The key the context's BiS is read at: its `bisSpec` (the shown style's own bands, Context.bisSpec),
 --- else its spec. Every pick and band the tooltip names reads it; the spec's name and weights do not.
 local function bisOf(ctx)
 	return ctx.bisSpec or ctx.spec
@@ -1741,7 +1742,7 @@ local function currentSpec(data)
 	if classSlug == nil or data == nil or data.classes == nil then
 		return nil, nil
 	end
-	return Follow.currentSpec(data, classSlug), classSlug
+	return Context.currentSpec(data, classSlug), classSlug
 end
 
 --- Everything ItemTooltip.section reads from the client but the item: the data, the
@@ -1755,7 +1756,7 @@ function ItemTooltip.baseContext(data)
 	end
 	return {
 		data = data, spec = spec, current = current,
-		bisSpec = Follow.bisSpec(data, spec),
+		bisSpec = Context.bisSpec(data, spec),
 		classToken = classSlug ~= nil and classSlug:upper() or nil,
 		level = Compat.playerLevel(), faction = Compat.playerFaction(),
 		equipped = Gear.readEquipped(), build = Follow.build,
@@ -1823,7 +1824,7 @@ end
 --- spec (one per paper-doll slot, 17 at most) it does not hold yet, so the
 --- next upgrade's name and compare tooltip are there on the first hover.
 function ItemTooltip.warmPicks(data)
-	local spec = Follow.bisSpec(data, (currentSpec(data)))
+	local spec = Context.bisSpec(data, (currentSpec(data)))
 	local faction = Compat.playerFaction()
 	local specBis = spec ~= nil and type(data.bis) == "table" and data.bis[spec] or nil
 	local band = faction ~= nil and Gear.bandFor(specBis, Compat.playerLevel()) or nil

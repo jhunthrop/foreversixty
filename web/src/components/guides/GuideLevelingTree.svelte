@@ -9,7 +9,8 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { guidesCopy } from '../../lib/guides/copy';
-  import { onGuideCharacter, MAX_LEVEL } from '../../lib/guides/guide-character';
+  import { MAX_LEVEL } from '../../lib/bis/band-levels';
+  import { onGuideCharacter } from '../../lib/character-answer/character-bus';
   import type { LadderStep } from '../../lib/guides/leveling-builds';
   import { LINK } from '../../lib/ui/primitives';
   import LevelSlider from '../ui/LevelSlider.svelte';

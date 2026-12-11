@@ -348,7 +348,7 @@ WEAPON_INVENTORY_TYPES = frozenset({13, 15, 17, 21, 22, 25, 26})
 #: (classicdb-fidelity lane, 2026-09-30). Melee subclasses collapse their
 #: one-hand/two-hand pair into one type -- `two_hand` (TWO_HAND_INVENTORY_TYPES)
 #: already carries that distinction, so a caller does not need it twice.
-#: Ranged subclasses stay one-to-one: `sim/cmd/leveling-bis`'s
+#: Ranged subclasses stay one-to-one: `sim/cmd/raid-bis`'s
 #: `weapon_requirements.go` (`bis-ranker-integrity-6` lane) gates a caster's
 #: wand slot and a hunter's/warrior's/rogue's bow-or-gun-or-crossbow-or-thrown
 #: slot by this exact vocabulary. Values and ids are `pipeline.proficiency`'s
@@ -436,7 +436,7 @@ def reputation_for(
     `side` when `factions` (`pipeline.normalize.factions.load_factions`) knows
     it. None for no requirement, no column, or a rank the table above does not
     name. The BiS ranker holds every source of such an item to this standing
-    (sim/cmd/leveling-bis/reputation.go), and loot sources an otherwise
+    (sim/cmd/raid-bis/reputation.go), and loot sources an otherwise
     unsourced reward from it (`pipeline.loot.client_rep`)."""
     if not faction_id or standing not in REPUTATION_STANDINGS:
         return None
@@ -799,7 +799,7 @@ def _has_gear_value(
     `SLOT_BY_INVENTORY_TYPE`'s InventoryType 28 comment). A relic survives on
     the quality and junk-name clauses alone, same as a weapon; whether its
     effect is one the simulator can model at all is judged downstream by
-    `sim/cmd/leveling-bis`'s ranker, not here.
+    `sim/cmd/raid-bis`'s ranker, not here.
 
     An `effect_text` (`EffectIndex.text`, a use or proc description this
     build's build_class_items resolves before this call) also exempts any

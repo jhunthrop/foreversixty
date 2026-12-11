@@ -1,7 +1,7 @@
 // web/src/lib/planner/live-gate.test.ts
 import { describe, expect, it } from 'vitest';
 import { isConstrainedDevice, liveGate } from './live-gate';
-import { MAX_POINTS } from './types';
+import { MAX_POINTS } from '../game/types';
 
 describe('liveGate', () => {
   it('runs nothing while points are still unspent, whatever the device', () => {

@@ -10,8 +10,8 @@
 // file never silently stops covering one.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { decodeFS1, orderFromRanks } from '../../src/lib/planner/fs1';
-import { pointsAvailableAt, pointsPerTree } from '../../src/lib/planner/derive';
+import { decodeFS1, orderFromRanks } from '../../src/lib/fs1/fs1';
+import { pointsAvailableAt, pointsPerTree } from '../../src/lib/game/derive';
 import {
   canAddPoint,
   canRemovePoint,
@@ -20,8 +20,8 @@ import {
   withPoint,
   withoutLastPoint,
   type TalentIndex,
-} from '../../src/lib/planner/rules';
-import { FIRST_POINT_LEVEL, MAX_POINTS, POINTS_PER_TIER, type TalentFile } from '../../src/lib/planner/types';
+} from '../../src/lib/game/rules';
+import { FIRST_POINT_LEVEL, MAX_POINTS, POINTS_PER_TIER, type TalentFile } from '../../src/lib/game/types';
 
 /** The classes the vectors walk: one with deep prerequisite chains, one with many 5-rank rows. */
 export const GOLDEN_CLASSES = ['shaman', 'warrior', 'druid'] as const;

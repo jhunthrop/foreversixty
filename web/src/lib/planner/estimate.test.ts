@@ -1,11 +1,11 @@
 // web/src/lib/planner/estimate.test.ts
 import { describe, expect, it } from 'vitest';
-import fixtureTalents from '../../fixtures/planner/talents/warrior.json';
+import fixtureTalents from '../../fixtures/build-data/talents/warrior.json';
 import type { BisBand } from '../bis/types';
 import type { SimCharacter } from '../sim/character';
 import { bandGear, estimateCharacter } from './estimate';
-import { indexTalents } from './rules';
-import type { TalentFile } from './types';
+import { indexTalents } from '../game/rules';
+import type { TalentFile } from '../game/types';
 
 const index = indexTalents(fixtureTalents as TalentFile);
 const band = {

@@ -4,10 +4,9 @@ role: dps
 status: starter
 version: starter edition
 sources:
-  - web/src/content/guides/hunter/beast-mastery.md
-  - data/curated/apl/hunter-beast-mastery.json
-  - data/builds/1.60.1.70790/spellconst/hunter.json
+  - data/curated/coach/hunter-beast-mastery.md
   - sim/request/raid-consumes.json
+  - data/curated/presets.json
   - logs/engine/mechanics/consumables/catalogue.json
   - data/curated/specs.json
 reviewed: wow-player, 2026-10-28
@@ -18,23 +17,6 @@ reviewed: wow-player, 2026-10-28
 This is the best Beast Mastery Hunter on Forever. Beast Mastery is the pet spec: your cat does a big share of the damage, Bestial Wrath is the burst, and your shots fill every gap.
 
 ## What they know
-
-**The priority, in words.** Your buttons, in the order you press them. Where a button has a reason or a condition, it follows the name.
-
-- Hunter's Mark first, before the pull, so the mana is back by the time the boss is pulled.
-- Aspect of the Hawk goes up before the pull.
-- Bestial Wrath from forty on the pull with Rapid Fire and your trinkets, then again every two minutes.
-- Rapid Fire from twenty-six on the pull, as an auto shot leaves. Press it as the shared cooldown is about to come back, and from forty with Bestial Wrath.
-- Aimed Shot from twenty, every time the cooldown it shares with Multi-Shot comes up. Your auto shots keep firing while you cast it.
-- Multi-Shot on its cooldown at eighteen and nineteen. From twenty it is for packs and for moving, and never under a quarter of your mana.
-- Serpent Sting when it is about to drop.
-- Arcane Shot to fill a gap; from eighteen, only with the shared cooldown over a global away or under a quarter mana.
-- Feign Death from thirty, before you reach the tank's threat, not after the boss turns. If it says Resisted, you still have all your threat.
-- Volley from forty is a mana-heavy channel on a thirty second cooldown, worth it only on a big pack that lives through it.
-- Freezing Trap from twenty is your crowd control, laid before the pull. Any damage breaks it.
-- Explosive Trap from thirty-four under a pack the tank is holding hits everything within ten yards. At sixty it costs more than Volley, so save it for the same big packs.
-- Tranquilizing Shot removes a boss's frenzy, and on a frenzying boss it is a raid job that someone is assigned to: if it is you, it comes before any damage.
-- Distracting Shot puts a big lump of threat on a loose add, enough to pull it off a healer and onto you.
 
 **The mistakes to look for, by finding.**
 - Core abilities under-used: a button the priority list wants sitting ready while something lower went first.

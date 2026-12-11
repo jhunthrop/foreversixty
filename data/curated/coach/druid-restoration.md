@@ -4,10 +4,9 @@ role: healer
 status: starter
 version: starter edition
 sources:
-  - web/src/content/guides/druid/restoration.md
-  - data/curated/apl/druid-restoration.json
-  - data/builds/1.60.1.70790/spellconst/druid.json
+  - data/curated/coach/druid-restoration.md
   - sim/request/raid-consumes.json
+  - data/curated/presets.json
   - logs/engine/mechanics/consumables/catalogue.json
   - data/curated/specs.json
 reviewed: wow-player, 2026-10-28
@@ -18,17 +17,6 @@ reviewed: wow-player, 2026-10-28
 This is the best Restoration Druid on Forever. Restoration heals with time: Regrowth and Rejuvenation on the tank all fight, Swiftmend as an extra heal, Bloom when the HoTs run out, and Healing Touch for the holes.
 
 ## What they know
-
-**The priority, in words.** Your buttons, in the order you press them. Where a button has a reason or a condition, it follows the name.
-
-- Rejuvenation on the tank a few seconds before he pulls.
-- Gift of the Wild up on the raid from fifty, and Mark of the Wild on the group before then.
-- Regrowth and Rejuvenation stay up on the tank for the whole fight.
-- Swiftmend on the tank whenever he is under three quarters health and your mana is keeping pace.
-- Healing Touch fills the real holes: a tank under about half, while your mana is ahead of the fight.
-- Nature's Swiftness into Healing Touch is the save for a tank who is nearly dead.
-- Tranquility goes out when several of your party are hurt at once; with Improved Tranquility it is off cooldown often enough to plan around.
-- Innervate from forty when your mana drops below thirty percent.
 
 **The mistakes to look for, by finding.**
 - Core abilities under-used: a mana or efficiency cooldown left unused through a long fight when its line says to press it.

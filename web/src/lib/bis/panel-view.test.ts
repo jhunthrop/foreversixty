@@ -16,7 +16,7 @@ import type {
   ItemDetail,
   LootQuestsFile,
 } from './types';
-import { SLOTS } from '../planner/types';
+import { SLOTS } from '../game/types';
 
 const REAL_HUNTER_MARKSMANSHIP = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),

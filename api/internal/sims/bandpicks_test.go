@@ -28,7 +28,7 @@ func TestBandPicksAreTheBareEntryThroughTheUnconfirmedWalk(t *testing.T) {
 	if head.ItemID != 12640 || head.Name != "Lionheart Helm" || head.Source != "Blacksmithing" || head.Chance != nil || head.Promoted {
 		t.Errorf("head = %+v, want Lionheart Helm (12640) from Blacksmithing, no chance, not promoted", head)
 	}
-	// leveling-bis drops client-unconfirmed items before ranking (ruling 2), so the file's
+	// raid-bis drops client-unconfirmed items before ranking (ruling 2), so the file's
 	// own pick stands: Darkmoon Card: Heroism, a quest reward with no drop chance, not
 	// promoted. (Before the ranker change the own pick, Hand of Justice, was unconfirmed and
 	// the walk promoted Frozen Heart of the Mountain; the walk's rules are pinned on
@@ -166,7 +166,7 @@ func ptrInt(v int) *int { return &v }
 // The walk's rules on hand-built rows, so each one is pinned whatever the real data holds:
 // L1.4's two phases (the band's confirmed own picks are fixed, then each other slot promotes
 // its first confirmed candidate the rules allow beside them), the pair rule by id or name,
-// and the two-hand rule (a promoted two-hander empties the off-hand, as leveling-bis's
+// and the two-hand rule (a promoted two-hander empties the off-hand, as raid-bis's
 // confirmed.go does).
 func TestTheWalkKeepsTheBandWideRules(t *testing.T) {
 	items := map[int]trees.Item{

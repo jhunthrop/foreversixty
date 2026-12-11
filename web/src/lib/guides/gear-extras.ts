@@ -19,11 +19,11 @@
 // Classic flask stacks with the battle and guardian elixirs, so all of them are listed together.
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
-import { repoRoot } from '../data/build-files';
+import { buildFile, readBuildJson, repoRoot } from '../data/build-files';
 import { bandEntry } from '../bis/load';
 import { slotDisplayLabel } from '../bis/slot-display-labels';
 import { enchantFits, type EnchantRule, type EnchantTarget } from '../gear/enchant-fit';
-import { buildFile, buildItemCatalog, readBuildJson } from './build-files';
+import { buildItemCatalog } from './build-files';
 
 export { enchantFits, type EnchantTarget };
 import { factionForFirstRace, rankedBisFile } from './class-dps';

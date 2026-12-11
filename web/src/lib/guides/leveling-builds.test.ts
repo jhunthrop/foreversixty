@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { parse as parseYaml } from 'yaml';
 import { describe, expect, it } from 'vitest';
 import { readSpecCatalog } from '../bis/load';
-import { indexTalents, validateOrder } from '../planner/rules';
+import { indexTalents, validateOrder } from '../game/rules';
 import {
   buildCodeDigits,
   guideLadderSteps,

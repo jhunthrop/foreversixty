@@ -7,7 +7,7 @@ import type { MeCharacter } from '../account/api';
 import type { AnswerSpec, HeaderAction, HeaderAnswer } from '../character-header/types';
 import { characterSpecName } from '../character-spec';
 import { homeHeroCardsCopy } from '../home-panel-copy';
-import { SLOTS, type Slot } from '../planner/types';
+import { SLOTS, type Slot } from '../game/types';
 import { wearsListedBest } from './best-in-slot';
 import { bandEntryFor, fetchBisFile } from './hover';
 import { FIRST_BAND_LEVEL, bandForCharacter } from './landing-bands';

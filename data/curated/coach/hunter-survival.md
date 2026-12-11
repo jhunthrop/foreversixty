@@ -4,10 +4,9 @@ role: dps
 status: starter
 version: starter edition
 sources:
-  - web/src/content/guides/hunter/survival.md
-  - data/curated/apl/hunter-survival.json
-  - data/builds/1.60.1.70790/spellconst/hunter.json
+  - data/curated/coach/hunter-survival.md
   - sim/request/raid-consumes.json
+  - data/curated/presets.json
   - logs/engine/mechanics/consumables/catalogue.json
   - data/curated/specs.json
 reviewed: wow-player, 2026-10-28
@@ -18,22 +17,6 @@ reviewed: wow-player, 2026-10-28
 This is the best Survival Hunter on Forever. Survival is a melee spec in Forever: two weapons, Raptor Strike queued every time it comes off cooldown, Mongoose Bite whenever it lights up, and no pet in a raid.
 
 ## What they know
-
-**The priority, in words.** Your buttons, in the order you press them. Where a button has a reason or a condition, it follows the name.
-
-- Hunter's Mark on the boss first, so the mana is back by the pull. Wear Aspect of the Monkey until thirty, then Aspect of the Beast, and leave it up.
-- Raptor Strike on every swing it is ready. At twenty-six to twenty-nine, forty to fifty-two and fifty-six to fifty-nine an older rank does nearly the same for less mana; the guide's rank list gives the rank for each level and race, a rank lower on a Horde character. Lacerate costs full price, so the mana goes there and into traps.
-- Mongoose Bite the moment it lights up after a dodge. From thirty-five, Expose Prey also opens it off your hits on a marked target.
-- Lacerate from thirty whenever its bleed has fallen off.
-- Strider Kick from thirty on its eight second cooldown, ahead of Immolation Trap.
-- Immolation Trap on cooldown.
-- Wing Clip only with a Windfury Totem in the group, on a global with nothing else ready. Without the totem it loses damage.
-- Rapid Fire from twenty-six on the pull with your trinkets. Add Elune's Light, Blood Fury or Berserking if your race has one.
-- Disengage from twenty trims some threat on a five second cooldown. It turns off your auto attack, so start swinging again the moment it lands.
-- Feign Death from thirty drops all of your threat if it lands. Check the message, because it can be resisted.
-- Explosive Trap from thirty-four under the pack is your AoE, and Engineering's explosives are the rest.
-- Freezing Trap from twenty is your crowd control, laid before the pull.
-- Deterrence from twenty-five is your emergency button when something turns on you.
 
 **The mistakes to look for, by finding.**
 - Core abilities under-used: a button the priority list wants sitting ready while something lower went first.

@@ -1,9 +1,9 @@
 // web/src/lib/planner/share.ts
 // Saving a build. The API answers in the Phase 0 envelope { ok, data, error, request_id };
 // 201 is a new id, 200 is the same build saved before, and both carry { id, url }.
-import { API_BASE_URL } from './config';
+import { API_BASE_URL } from '../config';
 import { plannerCopy } from './copy';
-import type { BuildDraft } from './types';
+import type { BuildDraft } from '../game/types';
 
 export interface SavedBuild {
   id: string;

@@ -1,7 +1,7 @@
 // web/src/lib/account/discord-link-api.ts
 // The account page's two Discord link calls (experience spec 2026-10-27-discord-bot §3.2 and
 // the contract in §9): the start route is a navigation, the unlink is a DELETE that answers 204.
-import { API_BASE_URL } from '../planner/config';
+import { API_BASE_URL } from '../config';
 import { meKey, requestEnvelope } from './api';
 import type { Me } from './api';
 import { setQueryData, subscribe, type QueryState } from '../data/query';

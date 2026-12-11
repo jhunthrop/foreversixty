@@ -1,4 +1,4 @@
-"""Regenerate sim/cmd/leveling-bis/clienteffects_generated.go from the
+"""Regenerate sim/cmd/raid-bis/clienteffects_generated.go from the
 client's own item-effect tables.
 
 The ranker flags a pick whose proc or equip effect the engine does not
@@ -45,7 +45,7 @@ from collections import defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-OUT = HERE.parent / "cmd" / "leveling-bis" / "clienteffects_generated.go"
+OUT = HERE.parent / "cmd" / "raid-bis" / "clienteffects_generated.go"
 
 TRIGGER_ON_USE = "0"
 TRIGGER_ON_EQUIP = "1"

@@ -10,9 +10,9 @@
   import { onMount } from 'svelte';
   import { averageItemLevel } from '../../../lib/gear/paperdoll';
   import { slotsFromWorn } from '../../../lib/gear/paperdoll-slots';
-  import { loadTalents } from '../../../lib/planner/load';
-  import { indexTalents, type TalentIndex } from '../../../lib/planner/rules';
-  import type { Item, TalentFile } from '../../../lib/planner/types';
+  import { loadTalents } from '../../../lib/game/load';
+  import { indexTalents, type TalentIndex } from '../../../lib/game/rules';
+  import type { Item, TalentFile } from '../../../lib/game/types';
   import { plannerHrefFor, talentsString, type SimCharacter } from '../../../lib/sim/character';
   import { talentSplit } from '../../../lib/sim/result-band';
   import { simCopy } from '../../../lib/sim/copy';

@@ -15,7 +15,7 @@
 // reconciled.
 import { AccountError, requestEnvelope, type EnvelopeResult } from '../account/api';
 import { query } from '../data/query';
-import { API_BASE_URL } from '../planner/config';
+import { API_BASE_URL } from '../config';
 import type { CharacterPath } from '../characters';
 import { normaliseReportRatings } from '../rating/normalise';
 import type { CharacterRating, ReportRatings } from '../rating/types';

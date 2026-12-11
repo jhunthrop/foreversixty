@@ -24,7 +24,7 @@
   import { mainCharacter } from '../../lib/account/main-character';
   import { sessionHinted } from '../../lib/data/query';
   import { createQueryState } from '../../lib/data/query.svelte';
-  import { API_BASE_URL } from '../../lib/planner/config';
+  import { API_BASE_URL } from '../../lib/config';
   import type { CharacterPath } from '../../lib/characters';
   import { parseCharacterPath } from '../../lib/characters';
   import { onCurrentCharacterChange, readCurrent, type CurrentCharacter } from '../../lib/current-character';

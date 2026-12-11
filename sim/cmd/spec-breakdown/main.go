@@ -6,7 +6,7 @@
 // It exists to compare two specs side by side under identical conditions
 // and to measure one arrangement of consumables against another; it reads
 // the published entry and layers the class kit and preset exactly as
-// sim/cmd/leveling-bis does (withKit), so its total equals the ranker's
+// sim/cmd/raid-bis does (withKit), so its total equals the ranker's
 // set_dps for the same seed and iteration count.
 //
 //	go run ./cmd/spec-breakdown -repo-root .. -spec rogue-combat -preset raid
@@ -277,7 +277,7 @@ type bisEntry struct {
 }
 
 // bisSlot is one published slot: its pick, the permanent enchant the raid
-// pass ranked it with (leveling-bis enchants.go; 0 on a bare entry) and the
+// pass ranked it with (raid-bis enchants.go; 0 on a bare entry) and the
 // band's runners-up for it.
 type bisSlot struct {
 	Slot         string    `json:"slot"`
@@ -471,7 +471,7 @@ func buildRequest(o options) (api.SimRequest, error) {
 		Name: "breakdown", Race: race, Class: info.ClassSlug, Level: level,
 		Talents: talents, Gear: gear, Buffs: kitBuffs, Consumes: kitConsumes,
 	}
-	// Where the ranker stands the spec (leveling-bis's bandCharacter), so
+	// Where the ranker stands the spec (raid-bis's bandCharacter), so
 	// a range-gated spell behaves the same in both.
 	if leveling.NoMeleeAutoAttackSpecs[o.spec] {
 		character.DistanceFromTarget = leveling.CasterDistanceFromTarget

@@ -969,7 +969,7 @@ describe("LootCouncil", function()
 			start({ inbox = inbox() })
 			local Codec = require("Codec")
 			assert.is_true(Codec.MESSAGE_TYPES.loot_values)
-			assert.are.equal(1, #require("Follow").messages(_G.ForeverSixtyInbox, "us/Classic Beta PvP/Tester", "loot_values"))
+			assert.are.equal(1, #require("Context").messages(_G.ForeverSixtyInbox, "us/Classic Beta PvP/Tester", "loot_values"))
 			assert.is_nil(LootCouncil.siteValue(104))
 		end)
 
@@ -1068,14 +1068,13 @@ describe("LootCouncil", function()
 				assert.are.equal("/Classic Beta PvP/Bow Jackzon", message.character)
 			end
 			assert.are.same({ weights = 1, sim_result = 1, last_raid = 1, loot_values = 1 }, kinds)
-			local Follow = require("Follow")
 			local key = "us/Classic Beta PvP/Bow Jackzon"
-			local raid = Follow.messages(inbox, key, "last_raid")[1]
+			local raid = require("Context").messages(inbox, key, "last_raid")[1]
 			assert.are.equal("2026-10-12", raid.date)
 			assert.are.equal(4, #raid.bosses)
 			assert.are.same({ "flask" }, raid.bosses[2].consumables_missed)
 			assert.are.equal("downtime", raid.bosses[1].biggest_loss)
-			local values = Follow.messages(inbox, key, "loot_values")[1]
+			local values = require("Context").messages(inbox, key, "loot_values")[1]
 			local planned = 0
 			for _, entry in pairs(values.items) do
 				assert.are.equal("dps", entry.unit)
@@ -1083,14 +1082,14 @@ describe("LootCouncil", function()
 			end
 			assert.are.equal(2, planned)
 			-- Not another character's.
-			assert.are.same({}, Follow.messages(inbox, "us/Classic Beta PvP/Someone Else", "last_raid"))
+			assert.are.same({}, require("Context").messages(inbox, "us/Classic Beta PvP/Someone Else", "last_raid"))
 		end)
 
 		-- design/specs/2026-11-13-addon-hub.md 4.1: the window's Me tab draws the last raid boss by boss.
 		it("renders the Me tab's Last raid from it: every boss, its loss and the night's summary", function()
 			start()
 			local inbox = fixture()
-			local raid = require("Follow").messages(inbox, "us/Classic Beta PvP/Bow Jackzon", "last_raid")[1]
+			local raid = require("Context").messages(inbox, "us/Classic Beta PvP/Bow Jackzon", "last_raid")[1]
 			local section = require("MeTab").lastRaid({ lastRaid = raid, companion = true })
 			assert.is_truthy(section.note:find("12 Oct", 1, true))
 			assert.are.equal(4, #section.rows)

@@ -17,9 +17,9 @@ local Follow = ns.Follow or require("Follow")
 local HubFrame = ns.HubFrame or require("HubFrame")
 local Hub = ns.Hub or require("Hub")
 local HubPlates = ns.HubPlates or require("HubPlates")
-local BuildsWindow = ns.BuildsWindow or require("BuildsWindow")
-local BuildDialog = ns.BuildDialog or require("BuildDialog")
 local MeTab = ns.MeTab or require("MeTab")
+local HubDraw = ns.HubDraw or require("HubDraw")
+local CopyBox = ns.CopyBox or require("CopyBox")
 
 local MeFrame = {}
 
@@ -142,7 +142,7 @@ end
 
 local function buildScore(parent, width)
 	local G = MeFrame.LAYOUT
-	local score = BuildsWindow.buildSection(parent, width, { text = text }, L.meScore, nil)
+	local score = HubDraw.buildSection(parent, width, { text = text }, L.meScore, nil)
 	score.line = text(parent, "muted", width)
 	score.number = text(parent, "body")
 	Theme.setFace(score.number, Tokens.type.addon.strong, G.bigSize)
@@ -163,7 +163,7 @@ local function buildScore(parent, width)
 end
 
 local function buildRaid(parent, width)
-	local raid = BuildsWindow.buildSection(parent, width, { text = text }, L.meLastRaid, nil)
+	local raid = HubDraw.buildSection(parent, width, { text = text }, L.meLastRaid, nil)
 	raid.heads, raid.rows = {}, {}
 	for index, column in ipairs(MeFrame.COLUMNS) do
 		local head = text(parent, "muted", column.width)
@@ -197,7 +197,7 @@ end
 
 local function buildNow(parent, width)
 	local G = MeFrame.LAYOUT
-	local now = BuildsWindow.buildSection(parent, width, { text = text }, L.meRightNow, nil)
+	local now = HubDraw.buildSection(parent, width, { text = text }, L.meRightNow, nil)
 	now.rows = {}
 	for index = 1, MeTab.MAX_NOW do
 		local row = {}
@@ -222,7 +222,7 @@ end
 
 local function buildSim(parent, width)
 	local G = MeFrame.LAYOUT
-	local sim = BuildsWindow.buildSection(parent, width, { text = text }, L.meSim, nil)
+	local sim = HubDraw.buildSection(parent, width, { text = text }, L.meSim, nil)
 	sim.dps = text(parent, "strong")
 	Theme.setFace(sim.dps, Tokens.type.addon.strong, G.simSize)
 	sim.error = text(parent, "muted")
@@ -245,7 +245,7 @@ end
 --- Where you stand (no site activity yet): a row each of label, track and fill, icon, value and note.
 local function buildStanding(parent, width)
 	local G = MeFrame.LAYOUT
-	local standing = BuildsWindow.buildSection(parent, width, { text = text }, L.meStanding, nil)
+	local standing = HubDraw.buildSection(parent, width, { text = text }, L.meStanding, nil)
 	standing.rows = {}
 	for index = 1, MeTab.MAX_STANDING do
 		local row = { label = text(parent, "muted", G.partLabel), value = text(parent, "body"),
@@ -261,7 +261,7 @@ end
 --- at the right), then the Gear tab's own enchant rows (GearEnchants), or the empty line.
 local function buildGear(parent, width)
 	local G = MeFrame.LAYOUT
-	local gear = BuildsWindow.buildSection(parent, width, { text = text }, L.meGear, nil)
+	local gear = HubDraw.buildSection(parent, width, { text = text }, L.meGear, nil)
 	gear.rows = {}
 	for index = 1, MeTab.MAX_LOCAL_GAINS do
 		local value = text(parent, "success", G.gainValue)
@@ -302,9 +302,9 @@ end
 
 -- Drawing ------------------------------------------------------------------------------------------------
 
---- A section's heading (the Builds tab's, BuildsWindow.drawSection) and its note at `y`; the y under it.
+--- A section's heading (the Builds tab's, HubDraw.drawSection) and its note at `y`; the y under it.
 local function heading(section, parent, width, y, note)
-	return BuildsWindow.drawSection(section, parent, width, y, note, fit, textHeight) + MeFrame.LAYOUT.underHead
+	return HubDraw.drawSection(section, parent, width, y, note, fit, textHeight) + MeFrame.LAYOUT.underHead
 end
 
 local function hideSection(section)
@@ -753,7 +753,7 @@ MeFrame.kit = {
 	text = text, link = link, itemCell = itemCell, paintCell = paintCell, heading = heading, place = place,
 	fit = fit, hideAll = hideAll, hideSection = hideSection,
 	section = function(parent, width, title)
-		return BuildsWindow.buildSection(parent, width, { text = text }, title, nil)
+		return HubDraw.buildSection(parent, width, { text = text }, title, nil)
 	end,
 }
 
@@ -763,7 +763,7 @@ MeFrame.setup = nil
 
 --- The live inputs.
 function MeFrame.inputs()
-	return MeTab.inputs({ Hub = Hub, Export = Export, Follow = Follow, BuildDialog = BuildDialog,
+	return MeTab.inputs({ Hub = Hub, Export = Export, Follow = Follow, CopyBox = CopyBox,
 		data = MeFrame.data or ns.Data })
 end
 
@@ -789,13 +789,13 @@ function MeFrame.openLog()
 		return false
 	end
 	local day = MeFrame.logDay or ""
-	return BuildDialog.openLink(MeFrame.logUrl, Compat.playerName() or "",
+	return CopyBox.openLink(MeFrame.logUrl, Compat.playerName() or "",
 		{ lead = string.format(L.meLogLead, day), copied = string.format(L.meLogCopied, day) })
 end
 
 --- The companion app's address in the copy box.
 function MeFrame.openApp()
-	return BuildDialog.openLink(L.meAppLink, Compat.playerName() or "", { lead = L.meAppLead, copied = L.meAppCopied })
+	return CopyBox.openLink(L.meAppLink, Compat.playerName() or "", { lead = L.meAppLead, copied = L.meAppCopied })
 end
 
 --- Sim again (contract 4): the sim request set as Export.outbox's `simRequest` part and written into the

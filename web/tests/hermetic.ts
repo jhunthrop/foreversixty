@@ -14,7 +14,7 @@
 /** The API origin the e2e and capture builds carry: the discard port on loopback, refused at once. */
 export const DEAD_API_BASE = 'http://127.0.0.1:9';
 
-/** The production API's host: the default `lib/planner/config.ts` falls back to. */
+/** The production API's host: the default `lib/config.ts` falls back to. */
 export const PRODUCTION_API_HOST = 'api.foreversixty.gg';
 
 /** Chromium's host-resolver rule that makes the production API's host fail DNS. lighthouserc.json

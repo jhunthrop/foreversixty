@@ -5,7 +5,7 @@ Blizzard's own `RequiredPVPRank` column names a RANK, not a side, so
 "Knight-Lieutenant's Pauldrons" (Alliance) and "Blood Guard's
 Pauldrons" (Horde) land in the exact same `pvp:rank-11` bucket. The
 site then has no fact to gate a hybrid spec's ranker on (`sim/cmd/
-leveling-bis/data.go`'s own `Side`), and the bare bucket name "Rank 9"
+raid-bis/data.go`'s own `Side`), and the bare bucket name "Rank 9"
 reads like neither faction's own Quartermaster to a player.
 
 `split_pvp_sources_by_faction` is `build_loot`'s own post-step, run the
@@ -321,7 +321,7 @@ def drop_non_rank_rewards(
     Bindings in pvp:rank-12:horde) -- classic-db is authoritative for a
     classic id, and agrees with the client's RequiredPVPRank on every
     ranked id of 1.60.1.70658. bis-phase-gate lane, 2026-10-30:
-    sim/cmd/leveling-bis applies the same rule to whatever loot.json it
+    sim/cmd/raid-bis applies the same rule to whatever loot.json it
     loads (classicranks.go).
     """
     if not not_rank_rewards:
@@ -422,7 +422,7 @@ def split_pvp_sources_by_faction(
             # Fourth wow-player sweep, item 1: a rank quartermaster's own
             # "vendor" row (Captain O'Neal, Sergeant Thunderhorn, ...)
             # duplicates its matching "pvp" source's item list verbatim,
-            # but carries no faction of its own -- sim/cmd/leveling-bis's
+            # but carries no faction of its own -- sim/cmd/raid-bis's
             # own vendorInheritsPvpRankGate (data.go) needs the vendor
             # row's OWN known side to disambiguate which pvp source's
             # Rank/Faction it should inherit whenever more than one pvp

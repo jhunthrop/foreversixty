@@ -4,10 +4,9 @@ role: tank
 status: starter
 version: starter edition
 sources:
-  - web/src/content/guides/paladin/protection.md
-  - data/curated/apl/paladin-protection.json
-  - data/builds/1.60.1.70790/spellconst/paladin.json
+  - data/curated/coach/paladin-protection.md
   - sim/request/raid-consumes.json
+  - data/curated/presets.json
   - logs/engine/mechanics/consumables/catalogue.json
   - data/curated/specs.json
 reviewed: wow-player, 2026-10-28
@@ -18,23 +17,6 @@ reviewed: wow-player, 2026-10-28
 This is the best Protection Paladin on Forever. Protection tanks with a shield and Holy damage: Righteous Fury on, Holy Shield on cooldown, Holy Strike every six seconds, and Judgement of Fury as your taunt.
 
 ## What they know
-
-**The priority, in words.** Your buttons, in the order you press them. Where a button has a reason or a condition, it follows the name.
-
-- Righteous Fury is a thirty minute buff, not a stance: cast it before the raid and keep it on all night.
-- Put up Seal of Fury about three seconds before the pull.
-- Holy Shield on cooldown from thirty, about two seconds before the boss reaches you and every time after. It is the first claim on your mana.
-- Holy Strike on cooldown, twenty mana at sixty. From forty Shieldsworn brings it back every six seconds, and each one keeps up your Iron Creed damage reduction.
-- Hammer of the Righteous on cooldown from forty, once Holy Shield's mana is safe. It hits your target and up to three enemies next to it.
-- Swift Judgement from twenty-nine whenever it is ready, unless a tank swap is coming: then hold it for the swap.
-- Judgement to pull: under Seal of Fury it taunts, so the boss comes straight to you. After that, Judgement on cooldown, and from thirty only while Holy Shield's mana is safe.
-- Exorcism from twenty, on Undead and Demons.
-- Consecration from twenty, only above half mana, to spend mana you will not need.
-- Greater Blessing of Kings on yourself at sixty, Blessing of Kings from twenty before then. With a hunter's Heart of the Lion in the raid, take Might instead.
-- Keep Devotion Aura on.
-- Templar's Bulwark from twenty, first, at about a third of your health. It absorbs a full health bar for eight seconds.
-- Divine Shield from thirty-four and Divine Protection come after Templar's Bulwark, once Forbearance is gone.
-- Lay on Hands heals you to full on a twenty minute cooldown, but it takes every point of your mana with it.
 
 **The mistakes to look for, by finding.**
 - Core abilities under-used: a button the priority list wants sitting ready while something lower went first.

@@ -524,7 +524,7 @@ describe("Tooltip's slot hovers", function()
 	end)
 
 	describe("Tooltip.SOURCE_KIND_NAMES", function()
-		it("covers exactly leveling-bis's own source kinds, one code each", function()
+		it("covers exactly raid-bis's own source kinds, one code each", function()
 			-- Mirrors pipeline.addonbis.SOURCE_KIND_CODES' key set
 			-- (test_every_source_kind_code_is_a_single_uppercase_letter);
 			-- the two are pinned independently, one per side of the contract.

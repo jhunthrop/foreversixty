@@ -4,7 +4,7 @@
 //   src/data/generated/*.json    imported at build time by src/pages/classes.astro
 //
 // FOREVER_DATA picks the source explicitly. `real` (the default) publishes data/builds/ as
-// described below. `fixture` publishes src/fixtures/planner regardless of what data/builds
+// described below. `fixture` publishes src/fixtures/build-data regardless of what data/builds
 // holds, so the unit tests and the browser suite run against the small, fixed two-tree
 // warrior they were written for instead of whatever the data pipeline last emitted. Tests
 // that assert on talent names, item ids and counts are only meaningful against data that
@@ -22,7 +22,7 @@
 // The pipeline's manifest.json is the contract: every path it lists must exist on disk, or
 // this script throws and names the missing files. Under FOREVER_DATA=real, a build whose
 // manifest lists none of the Phase 1 per-class directories falls back to the checked-in
-// fixture at src/fixtures/planner — loudly. Neither that fallback nor an explicit
+// fixture at src/fixtures/build-data — loudly. Neither that fallback nor an explicit
 // FOREVER_DATA=fixture is allowed when CF_PAGES is set (the same deploy guard
 // astro.config.mjs uses for placeholder community links).
 import { access, cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
@@ -177,7 +177,7 @@ async function readJson(file) {
  * }} options
  */
 async function resolveSourceDir({ repoRoot, webRoot, build, source, allowFixture }) {
-  const fixtureDir = path.join(webRoot, 'src/fixtures/planner');
+  const fixtureDir = path.join(webRoot, 'src/fixtures/build-data');
   if (source === 'fixture') {
     if (!allowFixture) {
       throw new Error(
@@ -597,7 +597,7 @@ async function copyBuild({ repoRoot, webRoot, build, sourceDir }) {
   copied.push(...(await writeSimNames(sourceDir, publicDir)));
   copied.push(...(await publishFallbackBis({ repoRoot, build, sourceDir, publicDir })));
   copied.push(...(await publishBisFixtures({ webRoot, publicDir })));
-  const fixture = sourceDir === path.join(webRoot, 'src/fixtures/planner');
+  const fixture = sourceDir === path.join(webRoot, 'src/fixtures/build-data');
   if (fixture) copied.push(...(await publishBisIcons({ repoRoot, webRoot, build, publicDir })));
   copied.push(...(await publishSpellIcons({ repoRoot, webRoot, build, publicDir, fixture })));
 
@@ -663,7 +663,7 @@ async function pruneUnpublished({ webRoot, published }) {
   return removed;
 }
 
-/** src/data/generated/item-supersets.json, read by lib/planner/item-supersets.ts. */
+/** src/data/generated/item-supersets.json, read by lib/game/item-supersets.ts. */
 export const ITEM_SUPERSETS_FILE = 'item-supersets.json';
 
 /**
@@ -757,7 +757,7 @@ export async function syncData({
   if (usedFixture && source === 'real') {
     log.warn(
       `sync-data: data/builds/${build} has no Phase 1 talent data; copying the fixture from ` +
-        `src/fixtures/planner instead. Talent and item content on this build is placeholder data.`,
+        `src/fixtures/build-data instead. Talent and item content on this build is placeholder data.`,
     );
   }
   const copied = await copyBuild({ repoRoot, webRoot, build, sourceDir });

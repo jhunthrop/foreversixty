@@ -296,7 +296,7 @@ label:has(input[type='checkbox']:disabled) {
     background: rgb(255 255 255 / 0.06);
     border-color: rgb(255 255 255 / 0.18);
   }
-  /* SECONDARY_BUTTON_FIXED and PRIMARY_BUTTON_FIXED (lib/planner/styles.ts), launch pricing
+  /* SECONDARY_BUTTON_FIXED (lib/ui/button-styles.ts), launch pricing
      spec 4 Disabled: off reads at 50 % with a not-allowed cursor. A busy button (aria-busy,
      the spinner and busy word) keeps its own look. In the components layer, so a caller's utility still wins. */
   .control-fixed:disabled:not([aria-busy='true']),

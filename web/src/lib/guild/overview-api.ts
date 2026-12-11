@@ -4,7 +4,7 @@
 // and the Discord ping. Same transport, cache and error class as api.ts; every write drops the
 // guild's cached reads through `invalidateGuild`.
 import { query } from '../data/query';
-import { API_BASE_URL } from '../planner/config';
+import { API_BASE_URL } from '../config';
 import { GUILD_TTL_MS, call, invalidateGuild, type GuildKeyItem, type GuildRaidView } from './api';
 import { raidPath, type RaidId } from './raids-api';
 

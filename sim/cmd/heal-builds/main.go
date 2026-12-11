@@ -86,7 +86,7 @@ type bandSlot struct {
 	Slot   string `json:"slot"`
 	ItemID int    `json:"item_id"`
 	// EnchantID is the permanent enchant the ranker measured the set
-	// wearing (leveling-bis enchants.go).
+	// wearing (raid-bis enchants.go).
 	EnchantID int `json:"enchant_id"`
 }
 

@@ -50,7 +50,7 @@ const dpsRegressionTolerance = 0.01
 // Talents: truncating a guide's level-60 build to a lower level.
 //
 // Moved to sim/leveling (lane bis-all) so the leveling BiS pipeline
-// (sim/cmd/leveling-bis) can share the exact same rule instead of
+// (sim/cmd/raid-bis) can share the exact same rule instead of
 // approximating its own. talentNode/talentTree/talentsFile/
 // loadTalentTrees/guideBuildTalents/guideTalentTargets/
 // ladderTalentString now live there as leveling.TalentNode/
@@ -350,7 +350,7 @@ func loadRequiredLevelFloors(repoRoot, build string, items []buildItem) (map[int
 		} else if crafted[it.ID] || it.RequiredLevel == 0 {
 			// A recipe's product, or a row with no required level at all
 			// (Forever-new items ship required_level 0 -- a data gap, the
-			// same gate sim/cmd/leveling-bis applies), floors at its item
+			// same gate sim/cmd/raid-bis applies), floors at its item
 			// level's proxy.
 			floors[it.ID] = leveling.ItemLevelProxyRequiredLevel(it.ItemLevel)
 		}
@@ -1166,6 +1166,31 @@ func extractCastSpellIDs(node any, out map[int]bool) {
 			extractCastSpellIDs(child, out)
 		}
 	}
+}
+
+// CastSpellIDs is every spell id spec's embedded rotation
+// (apl/<spec>.apl.json, kept equal to data/curated/apl/<spec>.json by
+// `make apl-check`) names in a castSpell action, at the ranks it was
+// authored at, sorted ascending with no duplicates. The log coach's F5
+// reads it for the ranks the site's own rotation casts. A spec with no
+// embedded rotation is an error naming it.
+func CastSpellIDs(spec string) ([]int, error) {
+	b, err := aplFS.ReadFile(aplPath(spec))
+	if err != nil {
+		return nil, fmt.Errorf("request: no embedded rotation for spec %s: %w", spec, err)
+	}
+	var tree any
+	if err := json.Unmarshal(b, &tree); err != nil {
+		return nil, fmt.Errorf("request: parsing the embedded rotation for spec %s: %w", spec, err)
+	}
+	found := map[int]bool{}
+	extractCastSpellIDs(tree, found)
+	ids := make([]int, 0, len(found))
+	for id := range found {
+		ids = append(ids, id)
+	}
+	sort.Ints(ids)
+	return ids, nil
 }
 
 // authoredCastSpellIDs is every spell id a curated rotation's own JSON

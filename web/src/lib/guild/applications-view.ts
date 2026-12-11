@@ -2,7 +2,7 @@
 // The officers' applications page as plain data (web layout spec 2026-11-05 §7.2 Applications,
 // "Do we take them?"): the applicant's facts line, the decision record, what the bot did on
 // Discord in plain words, and the recruiting card's edit (wanted lines, the role id). Pure.
-import { MAX_LEVEL } from '../guides/guide-character';
+import { MAX_LEVEL } from '../bis/band-levels';
 import { classDisplayName } from '../sim/spec-label';
 import { SPECS } from '../sim/specs';
 import { outputFigure, outputUnit } from './output-figure';

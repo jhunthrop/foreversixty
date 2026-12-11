@@ -963,7 +963,7 @@ func TestWeightsConvertsPopulationStdevToStandardError(t *testing.T) {
 // published Error: -5.7 on spell_power (its own repro) because this
 // engine holds "no stat lowers a damage spec's own DPS", so a
 // reference stat's raw DPS-per-point that measures negative is always
-// measurement noise, never a real effect (sim/cmd/leveling-bis/
+// measurement noise, never a real effect (sim/cmd/raid-bis/
 // weights.go's referenceMeasurementReason flags exactly this band as
 // untrustworthy) - but errAmt here divided the ALWAYS-NON-NEGATIVE
 // population stdev by that same signed, negative scale, flipping its

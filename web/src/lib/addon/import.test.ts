@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { importFromAddon } from './import';
 import { addonCopy } from './copy';
-import { indexTalents } from '../planner/rules';
-import type { TalentFile } from '../planner/types';
+import { indexTalents } from '../game/rules';
+import type { TalentFile } from '../game/types';
 
 const talents: TalentFile = {
   build: '1.60.1.69893',

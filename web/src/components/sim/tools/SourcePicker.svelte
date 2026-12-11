@@ -36,7 +36,7 @@
     tickedSources,
   } from '../../../lib/sim/source-rows';
   import type { Faction } from '../../../lib/bis/types';
-  import type { Item } from '../../../lib/planner/types';
+  import type { Item } from '../../../lib/game/types';
   import Disclosure from '../../ui/Disclosure.svelte';
   import ItemIcon from '../../ui/ItemIcon.svelte';
   import ToolSection from './ToolSection.svelte';

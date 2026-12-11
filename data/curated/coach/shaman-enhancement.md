@@ -4,10 +4,9 @@ role: dps
 status: starter
 version: starter edition
 sources:
-  - web/src/content/guides/shaman/enhancement.md
-  - data/curated/apl/shaman-enhancement.json
-  - data/builds/1.60.1.70790/spellconst/shaman.json
+  - data/curated/coach/shaman-enhancement.md
   - sim/request/raid-consumes.json
+  - data/curated/presets.json
   - logs/engine/mechanics/consumables/catalogue.json
   - data/curated/specs.json
 reviewed: wow-player, 2026-10-28
@@ -18,22 +17,6 @@ reviewed: wow-player, 2026-10-28
 This is the best Enhancement Shaman on Forever. Enhancement is the shaman's melee spec: one weapon and its imbue, Stormstrike on cooldown, and a free instant Lightning Bolt whenever Maelstrom Weapon reaches five stacks.
 
 ## What they know
-
-**The priority, in words.** Your buttons, in the order you press them. Where a button has a reason or a condition, it follows the name.
-
-- Windfury Weapon on your weapon from thirty, before the pull and whenever it falls off. Before thirty, and in a raid where a Windfury Totem reaches you, use Rockbiter Weapon.
-- Windfury Totem from thirty-two in your Air slot when no other shaman has it down near the melee.
-- Strength of Earth Totem whenever it is down. It is Strength for every melee player near you, and in Forever the totem reaches the whole raid within thirty yards.
-- Mana Spring Totem from twenty-six in your Water slot when your party has no other shaman.
-- Totemic Call from twenty-two when the boss moves away from your totems: follow it, and it brings them to you.
-- Rage of the Farseer from forty, with your trinkets and any damage racial, on the pull and again on cooldown.
-- Stormstrike on cooldown from twenty-five. It makes your next Lightning Bolt, Chain Lightning or Earth Shock on the target hit twenty percent harder.
-- Lightning Bolt at five Maelstrom Weapon stacks once you have all five points: it is instant and free then.
-- Searing Totem when it is down, unless the boss is about to die.
-- Fire Nova on a Clearcasting proc, with the raid build. It is free then, and in melee your Searing Totem stands within its ten yards of the boss.
-- Earth Shock last, on cooldown while your mana is above a sixth. That last sixth keeps Stormstrike and a totem drop paid for.
-- Magma Totem from twenty-six on a big pack, with Fire Nova on cooldown and Chain Lightning while mana lasts. Both totems' bursts reach a few yards, and in melee you stand at the totem.
-- Lightning Shield only fires when something hits you, which behind a boss is never.
 
 **The mistakes to look for, by finding.**
 - Core abilities under-used: a button the priority list wants sitting ready while something lower went first.

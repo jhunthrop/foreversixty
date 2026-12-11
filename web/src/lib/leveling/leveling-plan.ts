@@ -5,7 +5,7 @@
 // computed at build time from each guide's own build (pages/data/leveling-plans.json.ts) so the
 // home page and the guide's Leveling strip always name the same talents.
 import type { MeCharacter } from '../account/api';
-import { FIRST_POINT_LEVEL, BASE_LEVEL } from '../planner/types';
+import { FIRST_POINT_LEVEL, BASE_LEVEL } from '../game/types';
 import { classSlugFromName } from '../report/tree-sizes';
 import { SPECS } from '../sim/specs';
 

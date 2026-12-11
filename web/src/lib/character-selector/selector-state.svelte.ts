@@ -9,7 +9,7 @@ import { sessionHinted } from '../data/query';
 import { settlePointerForSession } from '../account/session-pointer';
 import { mainCharacter } from '../account/main-character';
 import { onCurrentCharacterChange, readCurrent, type CurrentCharacter } from '../current-character';
-import { API_BASE_URL } from '../planner/config';
+import { API_BASE_URL } from '../config';
 import { readChosenKeys } from './order';
 import { isRestoredPointer, readSessionStartPointer } from './restored';
 import { accountPanelOf, type AccountPanel } from './account-panel';

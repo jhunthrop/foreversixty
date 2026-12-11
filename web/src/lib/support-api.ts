@@ -3,7 +3,7 @@
 // cancel and the Discord Supporter role. The routes 404 when SUPPORT_ENABLED is off, so a 404 on
 // the view reads as "support is not available" (null) and every surface hides its support parts.
 import { call, GuildApiError } from './guild/api';
-import { API_BASE_URL } from './planner/config';
+import { API_BASE_URL } from './config';
 import type { SupportThreshold } from './support';
 
 export interface Supporter {

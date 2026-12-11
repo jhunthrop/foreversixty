@@ -120,9 +120,9 @@ describe("Follow.ensureDefault under the rule", function()
 	end)
 
 	it("shows the points split beside the question, in tab order, and nothing with no points", function()
-		assert.are.equal("2 Holy · 2 Retribution", Follow.specSplit(DATA, "paladin",
+		assert.are.equal("2 Holy · 2 Retribution", require("Context").specSplit(DATA, "paladin",
 			{ [3] = { ["1:2"] = 2 }, [1] = { ["1:1"] = 2 } }))
-		assert.is_nil(Follow.specSplit(DATA, "paladin", {}))
+		assert.is_nil(require("Context").specSplit(DATA, "paladin", {}))
 	end)
 
 	it("names the talent the character would take next on a spec's default", function()
@@ -134,15 +134,15 @@ describe("Follow.ensureDefault under the rule", function()
 	end)
 
 	it("words the question from the trees that hold points, else every tree", function()
-		assert.are.equal("Are you Holy or Retribution?", Follow.specQuestion(DATA, "paladin",
+		assert.are.equal("Are you Holy or Retribution?", require("Context").specQuestion(DATA, "paladin",
 			{ [1] = { ["1:1"] = 2 }, [3] = { ["1:2"] = 2 } }))
 		assert.are.equal("Are you Holy, Protection or Retribution?",
-			Follow.specQuestion(DATA, "paladin", {}))
+			require("Context").specQuestion(DATA, "paladin", {}))
 		-- One point names nothing yet; two in one tree do.
-		assert.are.equal("Are you Holy, Protection or Retribution?", Follow.specQuestion(DATA, "paladin",
+		assert.are.equal("Are you Holy, Protection or Retribution?", require("Context").specQuestion(DATA, "paladin",
 			{ [2] = { ["1:1"] = 1 } }))
-		assert.is_nil(Follow.specQuestion(DATA, "paladin", { [2] = { ["1:1"] = 2 } }))
-		assert.is_nil(Follow.specQuestion(DATA, "paladin", { [2] = { ["1:1"] = 5 } }))
+		assert.is_nil(require("Context").specQuestion(DATA, "paladin", { [2] = { ["1:1"] = 2 } }))
+		assert.is_nil(require("Context").specQuestion(DATA, "paladin", { [2] = { ["1:1"] = 5 } }))
 	end)
 end)
 

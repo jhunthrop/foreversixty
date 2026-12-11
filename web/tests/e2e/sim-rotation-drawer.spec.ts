@@ -26,7 +26,7 @@ const activeBuild = JSON.parse(
 ) as { build: string };
 
 // The fixture data build (FOREVER_DATA=fixture) ships only a warrior talent tree
-// (src/fixtures/planner/talents/warrior.json) -- sim-specs.spec.ts's own ROGUE_TALENTS
+// (src/fixtures/build-data/talents/warrior.json) -- sim-specs.spec.ts's own ROGUE_TALENTS
 // established the pattern this follows: stub /data/<build>/talents/mage.json with the
 // smallest legal three-tree file (a mage always has three) that decodes to mage-frost, one
 // point in a tier-0 talent of the third tree, no prereq.
@@ -75,7 +75,7 @@ async function loadFrostMage(page: Page): Promise<void> {
 }
 
 // The tank review's own repro: an Arms Warrior. No talent stub needed -- the fixture data
-// build ships the warrior tree directly (src/fixtures/planner/talents/warrior.json),
+// build ships the warrior tree directly (src/fixtures/build-data/talents/warrior.json),
 // exactly the one sim-run.spec.ts's own FURY_FS1 already loads with no route at all.
 // `3/0/0` spends 3 points on Improved Heroic Strike (id 1001, tier 0, column 0, no
 // prereq, max_rank 3) -- the fixture's own first Arms talent, so `specForSplit` resolves

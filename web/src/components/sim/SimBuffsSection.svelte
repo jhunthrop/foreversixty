@@ -6,7 +6,7 @@
 <script lang="ts">
   import { spellTipKey } from '../../lib/tooltips/game-tip';
   import activeBuild from '../../data/active-build.json';
-  import { loadWeights } from '../../lib/planner/load';
+  import { loadWeights } from '../../lib/game/load';
   import type { ActionNames } from '../../lib/sim/action-names';
   import { actionTip, resolveIconUrl } from '../../lib/sim/action-mark';
   import { auraCard, type AuraColumn, type AuraEntry } from '../../lib/sim/aura-card';

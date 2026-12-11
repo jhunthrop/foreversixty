@@ -6,7 +6,7 @@
 <script lang="ts">
   import { simCopy } from '../../lib/sim/copy';
   import type { SimCharacter } from '../../lib/sim/character';
-  import type { RaceRow } from '../../lib/planner/types';
+  import type { RaceRow } from '../../lib/game/types';
   import Select from '../ui/Select.svelte';
 
   let {

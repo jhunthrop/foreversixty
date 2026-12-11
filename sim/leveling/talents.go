@@ -1,7 +1,7 @@
 // Package leveling holds rules shared by the rotation ladder
 // (sim/request/ladder.go, Phase 1a of
 // docs/superpowers/specs/2026-09-28-rotation-accuracy-program-design.md)
-// and the leveling BiS pipeline (sim/cmd/leveling-bis,
+// and the leveling BiS pipeline (sim/cmd/raid-bis,
 // docs/superpowers/specs/2026-09-28-leveling-bis-design.md):
 //
 //   - Talent truncation (this file): a guide's level-60 build, truncated

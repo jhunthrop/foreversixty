@@ -14,7 +14,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SLOTS, type Slot } from '../planner/types';
+import { SLOTS, type Slot } from '../game/types';
 import { LOOT_KINDS, SOURCE_KIND_LABELS, type LootFile, type LootKind } from '../sim/loot';
 import { SPECS, SPEC_BY_KEY } from '../sim/specs';
 import { bisSourceBuild } from '../../../scripts/bis-source-build.mjs';
@@ -151,7 +151,7 @@ function normaliseRole(band: BisBand): Pick<BisBand, 'role' | 'metrics'> {
  *  and a Go nil map also encodes as JSON `null` -- either way the contract is an object, the
  *  same reasoning `new_at_band` already applies to its own array.
  *
- *  Also defaults each slot's `alternatives` (`sim/cmd/leveling-bis/report.go`'s own
+ *  Also defaults each slot's `alternatives` (`sim/cmd/raid-bis/report.go`'s own
  *  `slotRow.Alternatives`) to `[]`, each slot's `dps_delta` to `null`, each band's
  *  `reference_dps_per_point` to `null`, each band's `weights_reason` to `null`, each band's
  *  `set_dps_partial` to `false`, each band's `scale_reference_stat` to `null`, each band's

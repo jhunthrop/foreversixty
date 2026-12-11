@@ -2,7 +2,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { plannerCopy } from './copy';
 import { cardUrlFor, RATE_LIMIT_MESSAGE, SAVE_FAILED_MESSAGE, saveBuild, sharedFields } from './share';
-import type { BuildDraft } from './types';
+import type { BuildDraft } from '../game/types';
 
 const draft: BuildDraft = {
   class_id: 1,

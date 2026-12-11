@@ -16,6 +16,7 @@ local Theme = ns.Theme or require("Theme")
 local Widgets = ns.Widgets or require("Widgets")
 local Compat = ns.Compat or require("Compat")
 local Follow = ns.Follow or require("Follow")
+local Context = ns.Context or require("Context")
 local Score = ns.Score or require("Score")
 local LootCouncil = ns.LootCouncil or require("LootCouncil")
 local RaidDrops = ns.RaidDrops or require("RaidDrops")
@@ -24,7 +25,6 @@ local GuildRaid = ns.GuildRaid or require("GuildRaid")
 local ReadyCheck = ns.ReadyCheck or require("ReadyCheck")
 local Officer = ns.Officer or require("Officer")
 local OfficerLoot = ns.OfficerLoot or require("OfficerLoot")
-local BuildsPane = ns.BuildsPane or require("BuildsPane")
 local Comms = ns.Comms or require("Comms")
 local HubDraw = ns.HubDraw or require("HubDraw")
 local Hub = ns.Hub or require("Hub")
@@ -266,7 +266,7 @@ end
 --- bare slots, the last report's age, offline.
 function OfficerTab.rowHint(row)
 	local lines = { nameText(row.name, row.classToken) }
-	local spec = row.spec ~= nil and Follow.specName(row.spec) or ""
+	local spec = row.spec ~= nil and Context.specName(row.spec) or ""
 	if type(row.level) == "number" then
 		lines[#lines + 1] = Theme.inlineColor("tooltipMuted", (string.format(L.offLevel, row.level, spec):gsub("%s+$", "")))
 	end
@@ -620,7 +620,7 @@ local function drawPush(view, parent, width, push, y)
 	local G = OfficerTab.LAYOUT
 	y = heading(view, parent, "push", width, y, L.offPush, nil)
 	local x = 0
-	local path = push.spec ~= nil and BuildsPane.specIcon(Officer.data or ns.Data, push.spec) or nil
+	local path = push.spec ~= nil and Theme.specIcon(Officer.data or ns.Data, push.spec) or nil
 	if path ~= nil then
 		local icon = HubDraw.icon(view, parent, "push", G.buildIcon)
 		icon:SetTexture(path)

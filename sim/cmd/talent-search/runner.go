@@ -25,7 +25,7 @@ type simSetup struct {
 
 // character is the band's character wearing the band's BiS set with
 // talents - built the way the ranker builds its verify character
-// (sim/cmd/leveling-bis bandCharacter + plainRequest): the class kit,
+// (sim/cmd/raid-bis bandCharacter + plainRequest): the class kit,
 // and casters standing out of melee range.
 func (s simSetup) character(talents string) api.CharacterSpec {
 	buffs, consumes := leveling.KitBuffs(s.spec.Spec, s.level), leveling.KitConsumes(s.spec.Spec, s.level)

@@ -7,7 +7,7 @@
 // a screenshot (design/specs/2026-11-09-directions.md, round 5).
 
 import { isRealIcon } from '../icons/placeholder';
-import { dataUrl } from '../planner/load';
+import { dataUrl } from '../game/load';
 
 const DIR = '/art';
 

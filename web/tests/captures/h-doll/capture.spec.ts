@@ -43,7 +43,7 @@ const SET: readonly [string, number, number?][] = [
 ];
 const FS1 = `FS1:${BUILD}:warrior:orc:0/5530515/0:${SET.map(([slot, id, ench]) => `${slot}=${id}${ench ? `:${ench}` : ''}`).join(',')}|who=Thandrel:Realm`;
 
-/** The log's slot order (lib/report/planner-link.ts LOG_PAPERDOLL_SLOTS). */
+/** The log's slot order (lib/report/combatant-gear.ts LOG_PAPERDOLL_SLOTS). */
 const LOG_ORDER = [
   'head',
   'neck',

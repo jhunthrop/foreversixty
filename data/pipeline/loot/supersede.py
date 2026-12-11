@@ -40,7 +40,7 @@ whatever already-owned character equips one -- items.json's own
 no-shrink gate (`pipeline.csvio.check_item_sparse_completeness`) counts
 it exactly like any other row; nothing here removes it from the file.
 
-The ranker (`sim/cmd/leveling-bis`, Go) is the intended reader of
+The ranker (`sim/cmd/raid-bis`, Go) is the intended reader of
 `superseded_by`: "a row with `superseded_by` set is never a pick
 candidate" is a one-line change on that side, out of scope for this
 lane -- see the lane report for the exact JSON key.

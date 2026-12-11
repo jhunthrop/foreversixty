@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import fixtureTalents from '../../fixtures/planner/talents/warrior.json';
-import { decodeFS1 } from '../planner/fs1';
-import { indexTalents } from '../planner/rules';
-import type { TalentFile } from '../planner/types';
+import fixtureTalents from '../../fixtures/build-data/talents/warrior.json';
+import { decodeFS1 } from '../fs1/fs1';
+import { indexTalents } from '../game/rules';
+import type { TalentFile } from '../game/types';
 import { parseSimState } from '../sim/url';
 import { bisSimHref, rankingSimHrefFor } from './sim-link';
 import type { BisBand, BisSlot } from './types';

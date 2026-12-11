@@ -7,7 +7,7 @@
 //     Kept while signed out, for the sign-in.
 //  2. Load the cookieless Cloudflare Web Analytics beacon, on the production host only.
 import { csrfToken } from '../account/api';
-import { API_BASE_URL } from '../planner/config';
+import { API_BASE_URL } from '../config';
 import {
   ARRIVAL_KEY,
   ARRIVAL_NEXT_KEY,

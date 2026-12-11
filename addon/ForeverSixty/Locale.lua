@@ -619,7 +619,7 @@ local L = {
 	diagBuildRefused = "the default build for %s does not load",
 	diagBuildUndecided = "spec undecided: %s Nothing loads until the player picks one.",
 	diagBuildSavedRefused = "the saved build does not load",
-	-- /fs diag with dual spec (Follow.specGroupsLine): each talent window tab and the spec its points name.
+	-- /fs diag with dual spec (Context.specGroupsLine): each talent window tab and the spec its points name.
 	diagSpecGroups = "Dual spec: %s",
 	diagSpecGroup = "%s %s",
 	diagSpecGroupActive = "%s %s (active)",
@@ -1117,14 +1117,14 @@ L.chipHintOpen = "Click: open Forever Sixty"
 -- After a row's source when the item asks for a higher level: " · level 27".
 L.panelTalentAt = "Level %d: %s"
 L.panelSpendNow = "Spend %d now"
--- The spec question (Follow.specQuestion, spec section 6.2): asked wherever a spec is needed and the
+-- The spec question (Context.specQuestion, spec section 6.2): asked wherever a spec is needed and the
 -- character's points do not name a tree (Talents.decideTree). "Are you Holy or Retribution?": the
 -- trees that hold points when two or more do, else every tree of the class. Shared by the tour's
 -- last page, the panel, the chip's path card and the Builds dialog.
 L.pathAsk = "Are you %s?"
 L.pathAskComma = ", "
 L.pathAskOr = " or "
--- The points split beside the question ("2 Holy · 2 Retribution", Follow.specSplit, joined by
+-- The points split beside the question ("2 Holy · 2 Retribution", Context.specSplit, joined by
 -- exportTreeSeparator), and the talent the character would take next on a spec's build
 -- (Follow.defaultNext), under the tour's tiles, on the panel's Pick rows and at the right of the
 -- Builds dialog's own rows.

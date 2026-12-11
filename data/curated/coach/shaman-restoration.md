@@ -4,10 +4,9 @@ role: healer
 status: starter
 version: starter edition
 sources:
-  - web/src/content/guides/shaman/restoration.md
-  - data/curated/apl/shaman-restoration.json
-  - data/builds/1.60.1.70790/spellconst/shaman.json
+  - data/curated/coach/shaman-restoration.md
   - sim/request/raid-consumes.json
+  - data/curated/presets.json
   - logs/engine/mechanics/consumables/catalogue.json
   - data/curated/specs.json
 reviewed: wow-player, 2026-10-28
@@ -18,20 +17,6 @@ reviewed: wow-player, 2026-10-28
 This is the best Restoration Shaman on Forever. Restoration is the shaman's healing spec: Riptide on the tank, Chain Heal through the group, and Water Shield and Mana Tide to keep the mana coming.
 
 ## What they know
-
-**The priority, in words.** Your buttons, in the order you press them. Where a button has a reason or a condition, it follows the name.
-
-- Water Shield from twenty whenever it is down. Each globe returns two percent of your maximum mana when you are hit or a heal crits.
-- Healing Stream Totem from twenty whenever your Water slot is empty: it heals your party every two seconds.
-- Mana Tide Totem from twenty-five when your mana drops below a quarter. It takes the Water slot, so put Healing Stream back when it ends.
-- Riptide from fifty on the tank when it is hurt and your last Riptide has run out. An early recast loses its last tick.
-- Chain Heal from forty on the tank as soon as anyone near it is hurt. Your mana has to be ahead of the fight. On a target with your Riptide it heals twenty-five percent more.
-- Healing Wave on the tank when it drops to sixty percent. When your mana falls behind, drop a rank, but never below rank eight at sixty.
-- Lesser Healing Wave from twenty when the tank is down to thirty percent and the next hit could kill it.
-- Nature's Swiftness from forty-four when the tank drops below twenty-five percent, into your highest rank of Healing Wave.
-- Poison Cleansing Totem from twenty-two in the Water slot on fights that poison. Disease Cleansing Totem from thirty-eight on fights that disease.
-- Cure Poison from sixteen and Cure Disease from twenty-two reach anyone the totems do not.
-- Ancestral Spirit brings a dead player back after the fight.
 
 **The mistakes to look for, by finding.**
 - Core abilities under-used: a mana or efficiency cooldown left unused through a long fight when its line says to press it.

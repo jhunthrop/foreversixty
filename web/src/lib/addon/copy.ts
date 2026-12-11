@@ -5,7 +5,7 @@ import { copiedThen } from '../ui/copy';
 // Every string this lane adds to the site: the FSB1 decoder's refusals, the share
 // panel's button, the planner's import box and the /addon page. Components import from
 // here and tests assert against the same constants, the way web/src/lib/sim/copy.ts and
-// web/src/lib/planner/rules.ts's `messages` already do.
+// web/src/lib/game/rules.ts's `messages` already do.
 //
 // Voice, per design/DESIGN-SYSTEM.md: reference, not pitch. State the thing and stop.
 

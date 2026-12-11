@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import lootJson from '../../fixtures/planner/loot.json';
+import lootJson from '../../fixtures/build-data/loot.json';
 import activeBuild from '../../data/active-build.json';
 import {
   DEFAULT_OFF_KINDS,

@@ -256,7 +256,7 @@ func TestGuideRaidBuildTalentsMissingGuide(t *testing.T) {
 // Round 23 (platform): Assassination's raid build spends nothing in Subtlety,
 // so its code ends in an empty tree ('.../30230302020122/:'). The tree groups
 // required a digit, so the raid line never matched and the reader fell back to
-// the leveling build: addon-builds, talent-search -raid, leveling-bis and
+// the leveling build: addon-builds, talent-search -raid, raid-bis and
 // dps-per-point all read Assassination's leveling build as its raid build.
 func TestGuideBuildLinesKeepAnEmptyTree(t *testing.T) {
 	dir := t.TempDir()

@@ -217,14 +217,14 @@ describe("Follow.inbox", function()
 	end)
 end)
 
--- Follow.messages: the typed inbox messages Codec.inboxMessages decodes
+-- Context.messages: the typed inbox messages Codec.inboxMessages decodes
 -- (Wave C), addressed and ordered the same way Follow.inbox already
 -- handles builds -- newest first, per character.
-describe("Follow.messages", function()
-	local Follow
+describe("Context.messages", function()
+	local Context
 
 	before_each(function()
-		Follow = helper.load("Follow")
+		Context = helper.load("Context")
 	end)
 
 	after_each(function()
@@ -238,7 +238,7 @@ describe("Follow.messages", function()
 			{ type = "upgrade", character = "us/pvp/someone-else", slot = "legs" },
 			{ type = "upgrade", slot = "feet" },
 		} }
-		local usable = Follow.messages(inbox, "US/PvP/Bow Jackzon", "upgrade")
+		local usable = Context.messages(inbox, "US/PvP/Bow Jackzon", "upgrade")
 		assert.are.equal(2, #usable)
 	end)
 
@@ -248,58 +248,58 @@ describe("Follow.messages", function()
 			{ type = "upgrade", slot = "second" },
 			{ type = "upgrade", slot = "third" },
 		} }
-		local usable = Follow.messages(inbox, "US/PvP/Bow Jackzon", "upgrade")
+		local usable = Context.messages(inbox, "US/PvP/Bow Jackzon", "upgrade")
 		assert.are.same({ "third", "second", "first" }, { usable[1].slot, usable[2].slot, usable[3].slot })
 	end)
 
 	it("reports nothing for an inbox that is not there", function()
-		assert.are.same({}, Follow.messages(nil, "US/PvP/Bow Jackzon", "weights"))
+		assert.are.same({}, Context.messages(nil, "US/PvP/Bow Jackzon", "weights"))
 	end)
 end)
 
-describe("Follow.sameCharacter", function()
-	local Follow
+describe("Context.sameCharacter", function()
+	local Context
 
 	before_each(function()
-		Follow = helper.load("Follow")
+		Context = helper.load("Context")
 	end)
 
 	-- The rule (Do item 3): lower-case, spaces folded to hyphens, each of
 	-- the three "/"-separated segments compared that way -- so the site's
 	-- slugified key and the addon's own display-name key agree.
 	it("matches the addon's display-name key against the site's slugified one", function()
-		assert.is_true(Follow.sameCharacter("US/Ashbringer/Bow Jackzon", "us/ashbringer/bow-jackzon"))
+		assert.is_true(Context.sameCharacter("US/Ashbringer/Bow Jackzon", "us/ashbringer/bow-jackzon"))
 	end)
 
 	it("is case-insensitive on every segment", function()
-		assert.is_true(Follow.sameCharacter("us/ashbringer/bow jackzon", "US/ASHBRINGER/BOW-JACKZON"))
+		assert.is_true(Context.sameCharacter("us/ashbringer/bow jackzon", "US/ASHBRINGER/BOW-JACKZON"))
 	end)
 
 	it("does not match a different name", function()
-		assert.is_false(Follow.sameCharacter("US/Ashbringer/Bow Jackzon", "us/ashbringer/someone-else"))
+		assert.is_false(Context.sameCharacter("US/Ashbringer/Bow Jackzon", "us/ashbringer/someone-else"))
 	end)
 
 	it("does not match a different realm or ruleset segment", function()
-		assert.is_false(Follow.sameCharacter("US/Ashbringer/Bow Jackzon", "us/pvp/bow-jackzon"))
+		assert.is_false(Context.sameCharacter("US/Ashbringer/Bow Jackzon", "us/pvp/bow-jackzon"))
 	end)
 
 	it("reads a realm name as the ruleset it spells, against the site's ruleset segment", function()
-		assert.is_true(Follow.sameCharacter("us/Classic Beta PvP/Bow Jackzon", "us/pvp/bow-jackzon"))
-		assert.is_true(Follow.sameCharacter("us/pvp/bow-jackzon", "us/Classic Beta PvP/Bow Jackzon"))
-		assert.is_true(Follow.sameCharacter("us/Classic Beta PvE 2/Booty Twerk", "us/normal/booty-twerk"))
-		assert.is_true(Follow.sameCharacter("us/ClassicBetaPvP/Bow Jackzon", "us/pvp/bow-jackzon"))
-		assert.is_true(Follow.sameCharacter("us/Hardcore/Yell", "us/hardcore/yell"))
+		assert.is_true(Context.sameCharacter("us/Classic Beta PvP/Bow Jackzon", "us/pvp/bow-jackzon"))
+		assert.is_true(Context.sameCharacter("us/pvp/bow-jackzon", "us/Classic Beta PvP/Bow Jackzon"))
+		assert.is_true(Context.sameCharacter("us/Classic Beta PvE 2/Booty Twerk", "us/normal/booty-twerk"))
+		assert.is_true(Context.sameCharacter("us/ClassicBetaPvP/Bow Jackzon", "us/pvp/bow-jackzon"))
+		assert.is_true(Context.sameCharacter("us/Hardcore/Yell", "us/hardcore/yell"))
 	end)
 
 	it("still tells a pvp realm from a normal one, and a name or region apart", function()
-		assert.is_false(Follow.sameCharacter("us/Classic Beta PvP/Bow Jackzon", "us/normal/bow-jackzon"))
-		assert.is_false(Follow.sameCharacter("us/Classic Beta PvP/Bow Jackzon", "us/pvp/someone-else"))
-		assert.is_false(Follow.sameCharacter("eu/Classic Beta PvP/Bow Jackzon", "us/pvp/bow-jackzon"))
+		assert.is_false(Context.sameCharacter("us/Classic Beta PvP/Bow Jackzon", "us/normal/bow-jackzon"))
+		assert.is_false(Context.sameCharacter("us/Classic Beta PvP/Bow Jackzon", "us/pvp/someone-else"))
+		assert.is_false(Context.sameCharacter("eu/Classic Beta PvP/Bow Jackzon", "us/pvp/bow-jackzon"))
 	end)
 
 	it("refuses a value with no character-key shape", function()
-		assert.is_false(Follow.sameCharacter("not-a-key", "US/Ashbringer/Bow Jackzon"))
-		assert.is_false(Follow.sameCharacter(nil, "US/Ashbringer/Bow Jackzon"))
+		assert.is_false(Context.sameCharacter("not-a-key", "US/Ashbringer/Bow Jackzon"))
+		assert.is_false(Context.sameCharacter(nil, "US/Ashbringer/Bow Jackzon"))
 	end)
 end)
 
@@ -493,7 +493,7 @@ describe("Follow.inboxBuilds on the beta's realm names", function()
 
 	it("offers a guild note addressed to the site's key likewise", function()
 		local inbox = { messages = { { type = "guild", character = "us/pvp/obnoxious-yell", guild_name = "Sanguine" } } }
-		assert.are.equal(1, #Follow.messages(inbox, "us/Classic Beta PvP/Obnoxious Yell", "guild"))
-		assert.are.equal(0, #Follow.messages(inbox, "us/Classic Beta PvP/Someone Else", "guild"))
+		assert.are.equal(1, #require("Context").messages(inbox, "us/Classic Beta PvP/Obnoxious Yell", "guild"))
+		assert.are.equal(0, #require("Context").messages(inbox, "us/Classic Beta PvP/Someone Else", "guild"))
 	end)
 end)

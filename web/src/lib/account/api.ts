@@ -4,7 +4,7 @@
 // whole mechanism. CSRF is the double-submit pair the contract specifies -- the readable
 // fs_csrf cookie echoed in X-CSRF-Token -- on every state-changing request. DELETE
 // /v1/sessions and PATCH /v1/me { anonymize } come from the contract's Amendments section.
-import { API_BASE_URL } from '../planner/config';
+import { API_BASE_URL } from '../config';
 import { forgetPrivate, invalidate, query, refetch, setQueryData } from '../data/query';
 import { forgetGuildReserves } from '../guild/reserve-keys';
 export type {

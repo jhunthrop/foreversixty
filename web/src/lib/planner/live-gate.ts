@@ -7,7 +7,7 @@
 // and a phone spun up workers for a figure nobody had asked for. So the live estimate waits
 // for a build worth simming, and on a device that pays for it in battery or data it waits to
 // be asked.
-import { MAX_POINTS } from './types';
+import { MAX_POINTS } from '../game/types';
 
 /**
  * `unfinished`  points are still unspent: nothing is downloaded or run.

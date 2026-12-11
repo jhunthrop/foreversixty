@@ -3,7 +3,7 @@
 // guilds.RaidAssignments). Officers set a slot's names in order, clear one, and post them all to
 // Discord as a reply under the raid's post. Manual only: nothing here picks a name. Same
 // transport, cache and error class as api.ts; every write drops the guild's cached reads.
-import { API_BASE_URL } from '../planner/config';
+import { API_BASE_URL } from '../config';
 import { call, invalidateGuild, type GuildRaidGroup, type GuildRaidView } from './api';
 import { raidPath, type RaidId } from './raids-api';
 

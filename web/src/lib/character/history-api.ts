@@ -6,7 +6,7 @@
 // chart that disagrees with the fights just uploaded.
 import { AccountError, requestEnvelope } from '../account/api';
 import type { CharacterPath } from '../characters';
-import { API_BASE_URL } from '../planner/config';
+import { API_BASE_URL } from '../config';
 import type { CharacterFight } from '../rankings/api';
 import { historyCopy } from './history-copy';
 

@@ -4,10 +4,9 @@ role: dps
 status: starter
 version: starter edition
 sources:
-  - web/src/content/guides/warrior/arms.md
-  - data/curated/apl/warrior-arms.json
-  - data/builds/1.60.1.70790/spellconst/warrior.json
+  - data/curated/coach/warrior-arms.md
   - sim/request/raid-consumes.json
+  - data/curated/presets.json
   - logs/engine/mechanics/consumables/catalogue.json
   - data/curated/specs.json
 reviewed: wow-player, 2026-10-28
@@ -18,22 +17,6 @@ reviewed: wow-player, 2026-10-28
 This is the best Arms Warrior on Forever. Arms is the two-handed warrior: Rend, Overpower and Mortal Strike in Battle Stance, a stance swap for Recklessness, and a full bar of rage spent on one huge Execute.
 
 ## What they know
-
-**The priority, in words.** Your buttons, in the order you press them. Where a button has a reason or a condition, it follows the name.
-
-- Bloodrage whenever Rage drops below eighty, since Rage limits everything else here.
-- Spend the Charge's rage on Battle Shout as you arrive, unless a raid warrior's shout is already on you. Then press Bloodrage as your first swing lands.
-- Rend kept ticking: the bleed ignores armor and grows with your attack power. Once Bloodthrill is in, your main-hand hits on a target bleeding from your Rend can light Overpower too.
-- Overpower the moment it lights up, even ahead of Mortal Strike from forty. A dodge opens it for a few seconds, and a Bloodthrill proc does too once the talent is in.
-- Mortal Strike on cooldown from forty, and from fifty-seven in the raid build Reckless Swings right behind it.
-- Slam only with Improved Slam, between Mortal Strikes from forty: the talent keeps your swing timer running through the cast.
-- Spearing Strike from twenty-seven, on any free global in Battle Stance. It stops at the execute swap.
-- Heroic Strike only when you are about to cap at ninety or more. Below that, keep the rage for Overpower from twelve, Execute from twenty-four and Mortal Strike from forty.
-- Hamstring only with a Windfury Totem in the group, on a free global for ten rage. Never from twenty-five percent down: that rage is the first Execute.
-- Execute from twenty-four, at twenty percent, in Battle Stance first. It spends your whole bar, so that first Execute is your biggest hit of the fight.
-- Recklessness from fifty: once that first Execute has emptied the bar, swap to Berserker Stance and press it. Before fifty, stay in Battle Stance.
-- Sweeping Strikes only with two or more targets, from thirty-six. Press it in Battle Stance, then Berserker Stance and Whirlwind, and back for Overpower and Rend.
-- Cleave from twenty instead of Heroic Strike when two mobs are in front of you.
 
 **The mistakes to look for, by finding.**
 - Core abilities under-used: a button the priority list wants sitting ready while something lower went first.

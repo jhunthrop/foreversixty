@@ -29,6 +29,7 @@ Cards.lua
 RaidPrep.lua
 RaidDrops.lua
 Export.lua
+Context.lua
 Follow.lua
 Sources.lua
 EquipPercent.lua
@@ -60,6 +61,7 @@ surfaces\BuildsWindow.lua
 surfaces\HubFrame.lua
 surfaces\Hub.lua
 surfaces\HubDraw.lua
+surfaces\CopyBox.lua
 surfaces\BuildDialog.lua
 surfaces\MeTab.lua
 surfaces\MeFrame.lua

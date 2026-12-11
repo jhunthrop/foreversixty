@@ -1,6 +1,6 @@
 // web/src/lib/sim/copy.ts
 // Every user-visible string on the simulator lane. Components import from here and tests
-// assert against the same constants, the way web/src/lib/planner/rules.ts holds `messages`:
+// assert against the same constants, the way web/src/lib/game/rules.ts holds `messages`:
 // a copy change is then one diff in one file, and no test asserts on a literal that a
 // component could quietly stop rendering.
 //

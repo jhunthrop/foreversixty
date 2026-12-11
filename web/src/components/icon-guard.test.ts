@@ -87,7 +87,7 @@ const RULES: readonly Rule[] = [
     allowed: (file) =>
       file === 'lib/gear/slots.ts' ||
       // The combat log's own equipped-item layouts (retail and Forever), positions not an order.
-      file === 'lib/report/planner-link.ts',
+      file === 'lib/report/combatant-gear.ts',
     scans: ANY,
   },
   {

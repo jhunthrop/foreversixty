@@ -1,7 +1,7 @@
 // web/src/lib/character-search-api.ts
 // The typeahead's one read: GET /v1/characters/search, through rankings/api.ts's shared
 // envelope transport. Nothing is cached -- a suggestion list is as fresh as the last keystroke.
-import { API_BASE_URL } from './planner/config';
+import { API_BASE_URL } from './config';
 import { get, search } from './rankings/api';
 
 /** One suggestion row. `class`, `level` and `spec` are null for a character not yet scanned. */

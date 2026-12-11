@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import activeBuild from '../../data/active-build.json';
 import { bandEntry, loadBisFile } from '../bis/load';
 import { guideExpertiseCapLine, guideHitCapLine } from './hit-cap-line';
-import { railStatRows } from './rail-stats';
+import { railStatRows } from '../bis/rail-stats';
 import { guideStatLane, perPointText } from './stat-lane';
 import { bandTalentHits } from './talent-hit';
 

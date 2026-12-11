@@ -14,12 +14,12 @@
 import { render } from 'svelte/server';
 import { describe, expect, it } from 'vitest';
 import bulkResultJson from '../../../fixtures/sim/bulk-result.json';
-import itemsJson from '../../../fixtures/planner/items/warrior.json';
-import setsJson from '../../../fixtures/planner/sets.json';
-import talentsJson from '../../../fixtures/planner/talents/warrior.json';
+import itemsJson from '../../../fixtures/build-data/items/warrior.json';
+import setsJson from '../../../fixtures/build-data/sets.json';
+import talentsJson from '../../../fixtures/build-data/talents/warrior.json';
 import { addonCopy } from '../../../lib/addon/copy';
-import { decodeFS1 } from '../../../lib/planner/fs1';
-import type { Item, ItemSet, TalentFile } from '../../../lib/planner/types';
+import { decodeFS1 } from '../../../lib/fs1/fs1';
+import type { Item, ItemSet, TalentFile } from '../../../lib/game/types';
 import type { BulkResult } from '../../../lib/sim/bulk-types';
 import { ranksFromTalentsString } from '../../../lib/sim/character';
 import { canPlanCombo, comboRows } from '../../../lib/sim/combos';

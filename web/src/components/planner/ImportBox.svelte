@@ -7,8 +7,8 @@
 <script lang="ts">
   import { addonCopy } from '../../lib/addon/copy';
   import { importFromAddon, type ImportOutcome } from '../../lib/addon/import';
-  import type { TalentIndex } from '../../lib/planner/rules';
-  import type { Gear } from '../../lib/planner/types';
+  import type { TalentIndex } from '../../lib/game/rules';
+  import type { Gear } from '../../lib/game/types';
   import { LINK } from '../../lib/ui/primitives';
   import Button from '../ui/Button.svelte';
   import CodeField from '../ui/CodeField.svelte';

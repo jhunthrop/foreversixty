@@ -15,8 +15,8 @@ local HubPlates = ns.HubPlates or require("HubPlates")
 
 local HubDraw = {}
 
---- A section heading's line and a text line, in px.
-HubDraw.LAYOUT = { head = 18, line = 15 }
+--- A section heading's line, a text line, and the room under a section's explanation, in px.
+HubDraw.LAYOUT = { head = 18, line = 15, underWhat = 6 }
 
 --- The tab's body, once, into the hub's content frame: the two columns on their plates (Hub.columns),
 --- and the pools a draw fills.
@@ -277,6 +277,51 @@ function HubDraw.textLine(view, parent, key, x, y, width, text, hexKey, wrap)
 	region:SetText(text)
 	HubDraw.place(region, parent, x, y)
 	return y + math.max(HubDraw.LAYOUT.line, HubDraw.textHeight(region)), region
+end
+
+--- A section heading on `parent` (the strong colour, the semibold face), its right-hand note muted,
+--- and the explanation under it. `deps.text(parent, hexKey, width)` makes a line at the window's size.
+function HubDraw.buildSection(parent, width, deps, heading, what)
+	local section = {}
+	-- The title face, as the planner's panel titles (brand review 2026-11-13).
+	section.heading = Theme.titleFont(deps.text(parent, "bone"), Theme.SIZES.windowSection)
+	section.heading:SetText(heading)
+	section.note = deps.text(parent, "muted")
+	section.note:SetJustifyH("RIGHT")
+	if type(section.note.SetWordWrap) == "function" then
+		section.note:SetWordWrap(false)
+	end
+	if what ~= nil then
+		section.what = deps.text(parent, "muted", width)
+		section.what:SetText(what)
+	end
+	return section
+end
+
+--- Draw a section's heading (and its note, cut to the room beside it) at `y`, then its explanation;
+--- the y under them. `fit(region, raw, width)` cuts a line with an ellipsis. The section starts a plate
+--- there (HubPlates.mark; `section.plateLook` makes it the tab's lead plate).
+function HubDraw.drawSection(section, parent, width, y, note, fit, textHeight)
+	local G = HubDraw.LAYOUT
+	HubDraw.place(section.heading, parent, 0, y + (G.head - textHeight(section.heading)) / 2)
+	HubPlates.mark(parent, section.heading, y, section.plateLook)
+	if note ~= nil and note ~= "" then
+		local headingWidth = type(section.heading.GetStringWidth) == "function" and section.heading:GetStringWidth() or 0
+		local room = width - (headingWidth or 0) - Theme.SIZES.gap * 2
+		section.note:ClearAllPoints()
+		section.note:SetPoint("TOPRIGHT", parent, "TOPRIGHT", 0, -(y + (G.head - textHeight(section.heading)) / 2))
+		fit(section.note, note, room)
+		section.note:SetJustifyH("RIGHT")
+		section.note:Show()
+	else
+		section.note:Hide()
+	end
+	y = y + G.head
+	if section.what ~= nil then
+		HubDraw.place(section.what, parent, 0, y + 2)
+		y = y + 2 + textHeight(section.what) + G.underWhat
+	end
+	return y
 end
 
 ns.HubDraw = HubDraw

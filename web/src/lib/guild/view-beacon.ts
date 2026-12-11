@@ -8,7 +8,7 @@
 // carries the session cookie, so the API's CSRF check needs the X-CSRF-Token header sendBeacon
 // cannot set, and the API drops a beacon whose Referer is not one of our guild pages, so the
 // request asks for the full Referer (the default policy would send the origin alone).
-import { API_BASE_URL } from '../planner/config';
+import { API_BASE_URL } from '../config';
 import { csrfToken, fetchMeOnce } from '../account/api';
 import { selectedCharacter } from '../account/hero-character';
 import { readCurrent } from '../current-character';

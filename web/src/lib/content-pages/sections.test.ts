@@ -2,7 +2,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { renderGuideMarkdown } from '../guides/markdown';
+import { renderGuideMarkdown } from './markdown';
 import { splitDocument, tocFromFor } from './sections';
 
 const PAGES = path.resolve(import.meta.dirname, '../../content/pages');

@@ -13,6 +13,7 @@ local _, ns = ...
 ns = type(ns) == "table" and ns or {}
 local L = ns.L or require("Locale")
 local Prefs = ns.Prefs or require("Prefs")
+local Context = ns.Context or require("Context")
 
 local Sources = {}
 
@@ -160,8 +161,7 @@ function Sources.characterKey()
 end
 
 local function sameCharacter(a, b)
-	local Follow = ns.Follow or require("Follow")
-	return Follow.sameCharacter(a, b)
+	return Context.sameCharacter(a, b)
 end
 
 --- The saved entry of `key` ({ on }), or nil; `create` makes it.

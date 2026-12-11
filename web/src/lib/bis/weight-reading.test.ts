@@ -1,6 +1,6 @@
 // web/src/lib/bis/weight-reading.test.ts
 import { describe, expect, it } from 'vitest';
-import { readingOf as railReadingOf } from '../guides/rail-stats';
+import { readingOf as railReadingOf } from './rail-stats';
 import { bandReadingOf, isRanked, perPercentOf, readingOf } from './weight-reading';
 
 describe('readingOf', () => {

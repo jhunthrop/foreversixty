@@ -12,9 +12,9 @@
 // src/planner-island.test.ts holds it to both.
 import { mount } from 'svelte';
 import Planner from './components/planner/Planner.svelte';
-import { DEFAULT_CLASS_SLUG } from './lib/planner/config';
-import { loadReference } from './lib/planner/load';
-import type { BuildRecord } from './lib/planner/types';
+import { DEFAULT_CLASS_SLUG } from './lib/config';
+import { loadReference } from './lib/game/load';
+import type { BuildRecord } from './lib/game/types';
 import './styles/fonts.css';
 import './styles/global.css';
 

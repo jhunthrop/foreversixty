@@ -4,7 +4,7 @@
 // the client's spelltips, so the page itself carries none of it and fetches the file once.
 import type { APIRoute, GetStaticPaths } from 'astro';
 import { activeBuildPaths, jsonResponse } from '../../../../lib/app-data/endpoint';
-import { classRows } from '../../../../lib/planner/reference';
+import { classRows } from '../../../../lib/game/reference';
 import { simSpellBundle } from '../../../../lib/sim/spell-bundle';
 
 export const getStaticPaths: GetStaticPaths = () =>

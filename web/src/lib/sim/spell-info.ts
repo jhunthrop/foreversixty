@@ -3,7 +3,7 @@
 // cooldown and the game tooltip (spec 2026-11-04-sim-results 3.5, 3.6). Two static build files,
 // both fetched once and both optional: a build without them still renders every row, with the
 // name in plain text and the icon box empty, never a broken image.
-import { dataUrl, loadOptional } from '../planner/load';
+import { dataUrl, loadOptional } from '../game/load';
 import type { GameTipModel } from '../tooltips/game-tip';
 import { parseActionKey } from './action-names';
 import { iconUrl } from '../ui/assets';

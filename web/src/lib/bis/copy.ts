@@ -224,7 +224,7 @@ export const bisCopy = {
   /** Haste's own one-line caption (owner correction, 2026-09-30, after player review: haste
    *  is not a per-point stat and never appears as a table row) -- `scaleFactor` is the same
    *  number `band.haste_scale_factor` (or its client-side fallback) publishes. `noItemAtBand`
-   *  is `!band.haste_on_items` (`sim/cmd/leveling-bis/report.go`'s own `bandHasHasteCandidate`
+   *  is `!band.haste_on_items` (`sim/cmd/raid-bis/report.go`'s own `bandHasHasteCandidate`
    *  -- a plain inventory check, "does any candidate this band considered carry a haste
    *  stat"), never a haste row's own `insignificant` flag: that answers a different,
    *  statistical question (was the sweep's own sample clean enough to trust the number) and
@@ -251,7 +251,7 @@ export const bisCopy = {
   /** The crit/hit rating-per-percent conversion, stated once as a standing caption rather
    *  than only in each row's own hover (`weightsRatingFactorLine`) -- this ruleset's own
    *  `gametables/combatratings.txt` conversion is fixed at level 60 regardless of the band a
-   *  page is showing (`sim/cmd/leveling-bis/data.go`'s own `loadRatingFactors` doc), so one
+   *  page is showing (`sim/cmd/raid-bis/data.go`'s own `loadRatingFactors` doc), so one
    *  note for the whole rail, not per band. */
   weightsRatingConversionNote: 'At level 60, 1% crit = 14 rating and 1% hit = 10 rating.',
   /** What every BiS sim is run against, under the preset caption. Static copy, so it may

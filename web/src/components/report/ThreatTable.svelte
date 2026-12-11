@@ -23,7 +23,7 @@
   import EmptyState from '../ui/EmptyState.svelte';
   import { splitUnitName } from '../../lib/characters';
   import { approximateMark, classColorVar } from '../../lib/report/format';
-  import { classSlugOf } from '../../lib/report/planner-link';
+  import { classSlugOf } from '../../lib/report/combatant-gear';
   import { chartCopy } from '../../lib/chart/copy';
   import type { ThreatPlayer } from '../../lib/chart/threat';
   import type { ChartEvent, ChartPhase } from '../../lib/chart/types';

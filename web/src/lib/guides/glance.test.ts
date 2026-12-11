@@ -12,7 +12,7 @@ import {
   racesByFaction,
 } from './glance';
 import type { RotationItem } from './rotation-lists';
-import type { RailStatRow } from './rail-stats';
+import type { RailStatRow } from '../bis/rail-stats';
 import type { GuideRaceRow } from './race-table';
 
 const item = (name: string, clause: string, extra: Partial<RotationItem> = {}): RotationItem => ({

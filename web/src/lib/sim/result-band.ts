@@ -2,7 +2,7 @@
 // The saved run's band as data (spec 2026-11-04-sim-results 3.3): which heading it wears, the
 // descriptor, the error line and the facts row. Pure, so the figures are pinned by a test and
 // the talent split is computed once for the whole page.
-import { classRows, raceRows } from '../planner/reference';
+import { classRows, raceRows } from '../game/reference';
 import { PLACEHOLDER_CHARACTER_NAMES, ranksFromTalentsString } from './character';
 import { clockSeconds } from '../format/duration';
 import { formatMargin } from './estimate';

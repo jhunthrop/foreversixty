@@ -30,7 +30,7 @@ const WEB_ROOT = path.resolve(import.meta.dirname, '..', '..');
 /**
  * The build `FOREVER_DATA=fixture` publishes to public/data/. scripts/sync-data.mjs names
  * the published directory after src/data/active-build.json's own `build` field even under
- * FOREVER_DATA=fixture -- only the *content* underneath it comes from src/fixtures/planner
+ * FOREVER_DATA=fixture -- only the *content* underneath it comes from src/fixtures/build-data
  * (whose own JSON files carry the build id they were captured against, '1.15.9.69722', which
  * is not the directory name once the planner has moved to a later active build -- see
  * src/lib/sim/character.test.ts's own note on the same fact). Reading the file rather than
@@ -42,7 +42,7 @@ export const FIXTURE_BUILD_ID = 'bld123456789';
 
 /**
  * The planner's own data files, as FOREVER_DATA=fixture publishes them to public/data/: the
- * checked-in fixture (src/fixtures/planner), with bis/ from the committed BiS fixture
+ * checked-in fixture (src/fixtures/build-data), with bis/ from the committed BiS fixture
  * (src/data/fixtures/bis, scripts/sync-data.mjs's publishBisFixtures). Read from those
  * sources, never from public/data/ itself (L8.5 ruling 6): `npm run check` and `npm run dev`
  * sync the REAL data there, and a suite that read it passed or failed on whichever sync ran
@@ -51,7 +51,7 @@ export const FIXTURE_BUILD_ID = 'bld123456789';
 function dataFile(relative: string): Response {
   const source = relative.startsWith('bis/')
     ? path.join(WEB_ROOT, 'src/data/fixtures/bis', relative.slice('bis/'.length))
-    : path.join(WEB_ROOT, 'src/fixtures/planner', relative);
+    : path.join(WEB_ROOT, 'src/fixtures/build-data', relative);
   try {
     const body = readFileSync(source, 'utf8');
     return new Response(body, { status: 200, headers: { 'content-type': 'application/json' } });
@@ -268,7 +268,7 @@ export function createSimApi(): SimApiStub {
         }),
     },
     // fromPlannerBuild's GET /v1/builds/{id} read (Task 7). The class and race ids are the
-    // fixture's own -- warrior is 1 and orc is 2 in src/fixtures/planner/classes.json and
+    // fixture's own -- warrior is 1 and orc is 2 in src/fixtures/build-data/classes.json and
     // races.json -- so a test reads them from those files rather than repeating the numbers.
     {
       method: 'GET',
@@ -289,7 +289,7 @@ export function createSimApi(): SimApiStub {
             }),
     },
     // fromPlannerBuild and fromAddonExport (Task 7) both read /data/<build>/… files with
-    // lib/planner/load.ts's own loaders. Last and broadest on purpose: its capture is the
+    // lib/game/load.ts's own loaders. Last and broadest on purpose: its capture is the
     // whole remaining path, so talents/warrior.json and classes.json are both served by
     // this one route rather than by two that could disagree, and it must stay ordered
     // after every /v1/… route above or it would swallow them too.

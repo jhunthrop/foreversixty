@@ -3,7 +3,7 @@
 // the worst-first sort are pure functions over `GuildReadinessRow` (api.ts, the contract's
 // own shape) so GuildReadiness.svelte never re-derives a number the API already sent.
 import type { GuildReadinessRow } from './api';
-import { SLOT_LABELS, type Slot } from '../planner/types';
+import { SLOT_LABELS, type Slot } from '../game/types';
 import { counted } from '../plural';
 import { upperFirst } from '../text';
 
@@ -79,7 +79,7 @@ export function passesEveryCheck(row: GuildReadinessRow): boolean {
 }
 
 /** Humanises an enchant slot key ("main_hand" -> "Main Hand") via the shared slot-label
- *  table every other item surface already uses (web/src/lib/planner/types.ts's
+ *  table every other item surface already uses (web/src/lib/game/types.ts's
  *  `SLOT_LABELS`) -- never a second, drifting slot-name table for this one cell. Falls
  *  back to a bare capitalised slug for a key `SLOT_LABELS` does not carry, the same
  *  fail-open leniency `capitalize` alone already gave an unrecognised value. */

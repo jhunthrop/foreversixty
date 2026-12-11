@@ -24,7 +24,8 @@ import {
   type EnchantTarget,
 } from './gear-extras';
 import type { BisStatWeight } from '../bis/types';
-import { buildItemCatalog, readBuildJson } from './build-files';
+import { readBuildJson } from '../data/build-files';
+import { buildItemCatalog } from './build-files';
 import { specGuideData } from './guide-tips';
 
 const BUILD = activeBuild.build;

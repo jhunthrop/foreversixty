@@ -129,7 +129,7 @@
     raceOptions: Readonly<Record<Faction, readonly { value: string; label: string }[]>>;
     /** The page's full data (every band); the HTML carries only the default state's slice. */
     dataHref: string;
-    /** Each playstyle's stat order from its guide, by style id (What to stack before weights). */
+    /** Each playstyle's stat order from its raid build, by style id (What to stack before weights). */
     styleStatOrder?: Readonly<Record<string, readonly string[]>>;
   } = $props();
 
@@ -215,7 +215,7 @@
   /** A playstyle's list draws a two-hander's off hand as the dark "Two-handed" socket (spec 4.2). */
   const cells = $derived(styleModel ? twoHandedSockets(listCells) : listCells);
   const stops = $derived(itinerary(model, cells));
-  /** A style with no weights of its own: its guide's stat order fills What to stack. */
+  /** A style with no weights of its own: its raid build's stat order fills What to stack. */
   const statOrder = $derived(shownStyle === fallbackStyle ? [] : (styleStatOrder[shownStyle ?? ''] ?? []));
   const figure = $derived(setFigureFor(model, state.sources, changed));
   /** The label carries the unit ("Set DPS"); a style not yet checked against logs says "simmed". */

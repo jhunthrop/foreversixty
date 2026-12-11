@@ -1,0 +1,469 @@
+{
+  "druid-balance": {
+    "build": "FS1:1.60.1.71346:druid:night-elf:5532220115001351/0/525003:",
+    "recommendedRaces": [
+      "night-elf",
+      "tauren"
+    ],
+    "statPriority": [
+      "Spell power",
+      "Arcane power",
+      "Hit",
+      "Nature power",
+      "Critical strike",
+      "MP5",
+      "Intellect",
+      "Spirit",
+      "Spell haste",
+      "Spell penetration"
+    ]
+  },
+  "druid-feral": {
+    "build": "FS1:1.60.1.71346:druid:night-elf:050022/50230032023012125001/055:",
+    "recommendedRaces": [
+      "night-elf",
+      "tauren"
+    ],
+    "statPriority": [
+      "Agility",
+      "Hit",
+      "Critical strike",
+      "Strength",
+      "Attack power",
+      "Feral attack power",
+      "Melee haste"
+    ]
+  },
+  "druid-feral-bear": {
+    "build": "FS1:1.60.1.71346:druid:night-elf:0/5123033202310212551/055:",
+    "recommendedRaces": [
+      "night-elf",
+      "tauren"
+    ],
+    "statPriority": [
+      "Defense",
+      "Stamina",
+      "Dodge",
+      "Agility",
+      "Armor",
+      "Hit",
+      "Expertise",
+      "Critical strike",
+      "Strength",
+      "Attack power"
+    ]
+  },
+  "druid-restoration": {
+    "build": "FS1:1.60.1.71346:druid:night-elf:05302001/0/555300515311321:",
+    "recommendedRaces": [
+      "night-elf",
+      "tauren"
+    ],
+    "statPriority": [
+      "MP5",
+      "Spirit",
+      "Intellect",
+      "Healing power",
+      "Critical strike"
+    ]
+  },
+  "hunter-beast-mastery": {
+    "build": "FS1:1.60.1.71346:hunter:night-elf:5420001505001251/00523500014/0:",
+    "recommendedRaces": [
+      "night-elf",
+      "orc"
+    ],
+    "statPriority": [
+      "Hit",
+      "Agility",
+      "Intellect",
+      "Critical strike",
+      "Ranged attack power",
+      "Attack speed"
+    ]
+  },
+  "hunter-marksmanship": {
+    "build": "FS1:1.60.1.71346:hunter:night-elf:5/0052550011503051/50005003:",
+    "recommendedRaces": [
+      "night-elf",
+      "troll"
+    ],
+    "statPriority": [
+      "Hit",
+      "Agility",
+      "Intellect",
+      "Critical strike",
+      "Ranged attack power",
+      "Attack speed"
+    ]
+  },
+  "hunter-survival": {
+    "build": "FS1:1.60.1.71346:hunter:night-elf:5/005005201/500230230050222151:",
+    "recommendedRaces": [
+      "night-elf",
+      "orc"
+    ],
+    "statPriority": [
+      "Hit",
+      "Critical strike",
+      "Agility",
+      "Intellect",
+      "Strength",
+      "Attack power",
+      "Attack speed"
+    ],
+    "styles": {
+      "weave": {
+        "build": "FS1:1.60.1.71346:hunter:night-elf:0/00530501114/500230230050221051:",
+        "statPriority": [
+          "Hit",
+          "Critical strike",
+          "Attack speed",
+          "Agility",
+          "Strength",
+          "Attack power",
+          "Intellect"
+        ]
+      }
+    }
+  },
+  "mage-arcane": {
+    "build": "FS1:1.60.1.71346:mage:gnome:131205203100311531/525000012001/003:",
+    "recommendedRaces": [
+      "gnome",
+      "undead"
+    ],
+    "statPriority": [
+      "Spell power",
+      "Hit",
+      "Intellect",
+      "Arcane power",
+      "Critical strike",
+      "Spell haste",
+      "Spell penetration"
+    ]
+  },
+  "mage-fire": {
+    "build": "FS1:1.60.1.71346:mage:human:0501052001/55500201230133031/003:",
+    "recommendedRaces": [
+      "human",
+      "undead"
+    ],
+    "statPriority": [
+      "Hit",
+      "Spell power",
+      "Fire power",
+      "Critical strike",
+      "Intellect",
+      "Spell haste",
+      "Spell penetration"
+    ]
+  },
+  "mage-frost": {
+    "build": "FS1:1.60.1.71346:mage:gnome:230005203/5/253510130101301221:",
+    "recommendedRaces": [
+      "gnome",
+      "undead"
+    ],
+    "statPriority": [
+      "Spell power",
+      "Hit",
+      "Frost power",
+      "Critical strike",
+      "Intellect",
+      "Spell haste",
+      "Spell penetration"
+    ]
+  },
+  "paladin-holy": {
+    "build": "FS1:1.60.1.71346:paladin:human:50320215012101251/50322/0503:",
+    "recommendedRaces": [
+      "human",
+      "undead"
+    ],
+    "statPriority": [
+      "MP5",
+      "Intellect",
+      "Healing power",
+      "Critical strike",
+      "Spirit"
+    ]
+  },
+  "paladin-protection": {
+    "build": "FS1:1.60.1.71346:paladin:dwarf:05005/15302102513501031/5003:",
+    "recommendedRaces": [
+      "dwarf",
+      "undead"
+    ],
+    "statPriority": [
+      "Defense",
+      "Block",
+      "Dodge",
+      "Parry",
+      "Agility",
+      "Block value",
+      "Stamina",
+      "Hit",
+      "Expertise",
+      "Strength",
+      "Critical strike",
+      "Armor",
+      "Attack power"
+    ]
+  },
+  "paladin-retribution": {
+    "build": "FS1:1.60.1.71346:paladin:human:050050002/503/05233301001301351:",
+    "recommendedRaces": [
+      "human",
+      "undead"
+    ],
+    "statPriority": [
+      "Hit",
+      "Intellect",
+      "Strength",
+      "Critical strike",
+      "Agility",
+      "Spell power",
+      "Attack power",
+      "Melee haste"
+    ]
+  },
+  "priest-discipline": {
+    "build": "FS1:1.60.1.71346:priest:human:00500503133001143/3350500303/0:",
+    "recommendedRaces": [
+      "human",
+      "undead"
+    ],
+    "statPriority": [
+      "MP5",
+      "Spirit",
+      "Healing power",
+      "Intellect",
+      "Critical strike"
+    ]
+  },
+  "priest-holy": {
+    "build": "FS1:1.60.1.71346:priest:human:00500503103/33505003030121431/0:",
+    "recommendedRaces": [
+      "human",
+      "undead"
+    ],
+    "statPriority": [
+      "MP5",
+      "Healing power",
+      "Spirit",
+      "Intellect",
+      "Critical strike"
+    ]
+  },
+  "priest-shadow": {
+    "build": "FS1:1.60.1.71346:priest:human:00510503103/0/50052201211312251:",
+    "recommendedRaces": [
+      "human",
+      "undead"
+    ],
+    "statPriority": [
+      "Spell power",
+      "Shadow power",
+      "Hit",
+      "Spell haste",
+      "Critical strike",
+      "Intellect",
+      "Spell penetration"
+    ]
+  },
+  "rogue-assassination": {
+    "build": "FS1:1.60.1.71346:rogue:night-elf:00530311251051031/30230302020122/0:",
+    "recommendedRaces": [
+      "night-elf",
+      "undead"
+    ],
+    "statPriority": [
+      "Hit",
+      "Agility",
+      "Critical strike",
+      "Strength",
+      "Attack power",
+      "Melee haste"
+    ]
+  },
+  "rogue-combat": {
+    "build": "FS1:1.60.1.71346:rogue:gnome:005203002/3043030002012321451/005:",
+    "recommendedRaces": [
+      "gnome",
+      "undead"
+    ],
+    "statPriority": [
+      "Hit",
+      "Agility",
+      "Strength",
+      "Attack power",
+      "Critical strike",
+      "Melee haste"
+    ]
+  },
+  "rogue-subtlety": {
+    "build": "FS1:1.60.1.71346:rogue:night-elf:005302011/320003/035230031321001151:",
+    "recommendedRaces": [
+      "night-elf",
+      "undead"
+    ],
+    "statPriority": [
+      "Hit",
+      "Agility",
+      "Critical strike",
+      "Strength",
+      "Attack power",
+      "Melee haste"
+    ]
+  },
+  "shaman-elemental": {
+    "build": "FS1:1.60.1.71346:shaman:dwarf:5500331220001351/055/053002:",
+    "recommendedRaces": [
+      "dwarf",
+      "orc"
+    ],
+    "statPriority": [
+      "Spell power",
+      "Hit",
+      "Nature power",
+      "Intellect",
+      "Critical strike",
+      "Spell haste",
+      "Spell penetration"
+    ]
+  },
+  "shaman-enhancement": {
+    "build": "FS1:1.60.1.71346:shaman:dwarf:0535001/054030310051202051/05:",
+    "recommendedRaces": [
+      "dwarf",
+      "orc"
+    ],
+    "statPriority": [
+      "Hit",
+      "Intellect",
+      "Critical strike",
+      "Agility",
+      "Strength",
+      "Attack power",
+      "Spell power",
+      "Melee haste"
+    ]
+  },
+  "shaman-restoration": {
+    "build": "FS1:1.60.1.71346:shaman:dwarf:0/055/5530003315513151:",
+    "recommendedRaces": [
+      "dwarf",
+      "orc"
+    ],
+    "statPriority": [
+      "MP5",
+      "Intellect",
+      "Healing power",
+      "Spirit",
+      "Critical strike"
+    ]
+  },
+  "warlock-affliction": {
+    "build": "FS1:1.60.1.71346:warlock:human:05520020135201351/0050203001/05:",
+    "recommendedRaces": [
+      "human",
+      "orc"
+    ],
+    "statPriority": [
+      "Spell power",
+      "Shadow power",
+      "Hit",
+      "Critical strike",
+      "Intellect",
+      "Spell haste",
+      "Spell penetration"
+    ]
+  },
+  "warlock-demonology": {
+    "build": "FS1:1.60.1.71346:warlock:human:05/2035103021220001351/0550005:",
+    "recommendedRaces": [
+      "human",
+      "orc"
+    ],
+    "statPriority": [
+      "Spell power",
+      "Shadow power",
+      "Hit",
+      "Critical strike",
+      "Intellect",
+      "Fire power",
+      "Spell haste",
+      "Spell penetration"
+    ]
+  },
+  "warlock-destruction": {
+    "build": "FS1:1.60.1.71346:warlock:human:25500000033/0/0050355103101351:",
+    "recommendedRaces": [
+      "human",
+      "orc"
+    ],
+    "statPriority": [
+      "Spell power",
+      "Hit",
+      "Fire power",
+      "Critical strike",
+      "Shadow power",
+      "Intellect",
+      "Spell haste",
+      "Spell penetration"
+    ]
+  },
+  "warrior-arms": {
+    "build": "FS1:1.60.1.71346:warrior:night-elf:30303213132215201/05050005012/1:",
+    "recommendedRaces": [
+      "night-elf",
+      "undead"
+    ],
+    "statPriority": [
+      "Hit",
+      "Critical strike",
+      "Strength",
+      "Agility",
+      "Attack power",
+      "Melee haste"
+    ]
+  },
+  "warrior-fury": {
+    "build": "FS1:1.60.1.71346:warrior:night-elf:30323013002/050530025122100231/2:",
+    "recommendedRaces": [
+      "night-elf",
+      "undead"
+    ],
+    "statPriority": [
+      "Hit",
+      "Critical strike",
+      "Strength",
+      "Agility",
+      "Attack power",
+      "Melee haste"
+    ]
+  },
+  "warrior-protection": {
+    "build": "FS1:1.60.1.71346:warrior:night-elf:35300003/0/250533120330001351:",
+    "recommendedRaces": [
+      "night-elf",
+      "undead"
+    ],
+    "statPriority": [
+      "Defense",
+      "Dodge",
+      "Agility",
+      "Parry",
+      "Stamina",
+      "Block value",
+      "Strength",
+      "Critical strike",
+      "Attack power",
+      "Armor",
+      "Hit",
+      "Expertise",
+      "Block"
+    ]
+  }
+}

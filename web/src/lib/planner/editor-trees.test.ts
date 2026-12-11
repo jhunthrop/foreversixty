@@ -1,10 +1,10 @@
 // web/src/lib/planner/editor-trees.test.ts
 import { describe, expect, it } from 'vitest';
-import fixtureTalents from '../../fixtures/planner/talents/warrior.json';
+import fixtureTalents from '../../fixtures/build-data/talents/warrior.json';
 import type { BandDiffView } from './band-compare';
 import { editorTrees, type EditorTreesInput } from './editor-trees';
-import { indexTalents } from './rules';
-import type { TalentFile } from './types';
+import { indexTalents } from '../game/rules';
+import type { TalentFile } from '../game/types';
 
 const index = indexTalents(fixtureTalents as TalentFile);
 const base: EditorTreesInput = {

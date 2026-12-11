@@ -1,6 +1,6 @@
 // web/tests/e2e/real-data.spec.ts
 // The pre-deploy smoke against the real pipeline output. Every other spec in this directory
-// runs on src/fixtures/planner (see playwright.config.ts), because they assert on talent
+// runs on src/fixtures/build-data (see playwright.config.ts), because they assert on talent
 // names, item ids and counts that the real data moves under them on every regeneration. This
 // one runs only under FOREVER_DATA=real -- `npm run test:e2e:real` -- and asserts on
 // structure plus the names it reads back out of the synced data itself, never on hardcoded
@@ -13,7 +13,7 @@ import { expect, test } from './support/test';
 import { collectPageErrors } from './support/console';
 import { ACTIVE_BUILD } from './support/active-build';
 import { chooseClass, expectClass, pointsSpent, spentIs, shareBuild } from './support/planner';
-import { POINTS_PER_TIER } from '../../src/lib/planner/types';
+import { POINTS_PER_TIER } from '../../src/lib/game/types';
 
 const WEB_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -70,7 +70,7 @@ async function openPlanner(page: Page): Promise<string> {
 
 /**
  * The prerequisite links a tree draws (TalentEditor), one per prerequisite, sorted by the
- * prerequisite's id then the talent's (lib/planner/connectors.ts) -- they carry no id of their own.
+ * prerequisite's id then the talent's (lib/talents/connectors.ts) -- they carry no id of their own.
  */
 function treeLinks(page: Page, treeId: number): Locator {
   return page.getByTestId(`tree-${treeId}`).locator('path[data-met]');

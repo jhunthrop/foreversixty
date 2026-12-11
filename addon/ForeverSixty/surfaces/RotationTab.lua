@@ -20,13 +20,14 @@ local Compat = ns.Compat or require("Compat")
 local Talents = ns.Talents or require("Talents")
 local Export = ns.Export or require("Export")
 local Follow = ns.Follow or require("Follow")
+local Context = ns.Context or require("Context")
 local Gear = ns.Gear or require("Gear")
 local LastRaid = ns.LastRaid or require("LastRaid")
 local Rotation = ns.Rotation or require("Rotation")
 local Hub = ns.Hub or require("Hub")
 local HubPlates = ns.HubPlates or require("HubPlates")
-local BuildsWindow = ns.BuildsWindow or require("BuildsWindow")
 local StatWeights = ns.StatWeights or require("StatWeights")
+local HubDraw = ns.HubDraw or require("HubDraw")
 
 local RotationTab = {}
 
@@ -109,7 +110,7 @@ function RotationTab.model(input)
 	local stops = RotationTab.stops(input.data, input.spec, input.level)
 	local shown = input.shown or input.level or stops[1]
 	return {
-		spec = input.spec, specName = Follow.specName(input.spec), followed = input.followed,
+		spec = input.spec, specName = Context.specName(input.spec), followed = input.followed,
 		buildName = input.buildName, companion = input.companion, stops = stops, shown = shown,
 		previous = RotationTab.step(stops, shown, -1), next = RotationTab.step(stops, shown, 1),
 		lines = RotationTab.priority(input.data, input.spec, shown, input.level, input.measure, input.width),
@@ -395,7 +396,7 @@ local function drawLeft(view, model)
 	local parent = view.left
 	local note = not model.followed and Theme.inlineColor("muted", string.format(L.rotFor, model.specName)) or nil
 	view.priority.heading:SetText(L.rotPriority .. (note ~= nil and " " .. note or ""))
-	local y = BuildsWindow.drawSection(view.priority, parent, Theme.SIZES.windowLeft, 0, nil, fit, textHeight)
+	local y = HubDraw.drawSection(view.priority, parent, Theme.SIZES.windowLeft, 0, nil, fit, textHeight)
 	drawStepper(view.stepper, parent, model, 0)
 	y = y + Theme.SIZES.gap
 	for index, line in ipairs(model.lines) do
@@ -461,7 +462,7 @@ local function drawPlayed(view, played, y)
 		y = drawLine(view.more, parent, string.format(L.rotMore, played.more), y)
 	end
 	if #played.lost > 0 then
-		y = BuildsWindow.drawSection(view.lost, parent, width, y + G.sectionGap, nil, fit, textHeight)
+		y = HubDraw.drawSection(view.lost, parent, width, y + G.sectionGap, nil, fit, textHeight)
 		y = drawRows(view.lostRows, parent, y, lostEntries(played), lostLayout())
 	end
 	if Hub.isAvailable(Hub.tab("me")) then
@@ -476,7 +477,7 @@ end
 local function drawRight(view, model)
 	local played = model.played
 	hideRight(view)
-	local y = BuildsWindow.drawSection(view.played, view.right, Theme.SIZES.windowRight, 0,
+	local y = HubDraw.drawSection(view.played, view.right, Theme.SIZES.windowRight, 0,
 		played ~= nil and played.note or nil, fit, textHeight)
 	if played == nil then
 		return drawLine(view.summary, view.right, model.companion and L.rotNoRaidLogged or L.meNoRaid, y)
@@ -506,12 +507,12 @@ function RotationTab.build(body)
 	local S = Theme.SIZES
 	local view = { body = body, lines = {}, bossRows = {}, lostRows = {} }
 	view.left, view.right = Hub.columns(body)
-	view.priority = BuildsWindow.buildSection(view.left, S.windowLeft, DEPS, L.rotPriority, nil)
+	view.priority = HubDraw.buildSection(view.left, S.windowLeft, DEPS, L.rotPriority, nil)
 	view.priority.plateLook = HubPlates.LEAD
 	view.stepper = buildStepper(view, view.left)
 	view.weights = StatWeights.build(view.left, S.windowLeft)
-	view.played = BuildsWindow.buildSection(view.right, S.windowRight, DEPS, L.rotPlayed, nil)
-	view.lost = BuildsWindow.buildSection(view.right, S.windowRight, DEPS, L.rotLost, nil)
+	view.played = HubDraw.buildSection(view.right, S.windowRight, DEPS, L.rotPlayed, nil)
+	view.lost = HubDraw.buildSection(view.right, S.windowRight, DEPS, L.rotLost, nil)
 	view.summary = text(view.right, "body", S.windowRight)
 	if type(view.summary.SetWordWrap) == "function" then
 		view.summary:SetWordWrap(true)

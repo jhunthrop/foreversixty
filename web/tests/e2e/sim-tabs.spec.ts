@@ -15,7 +15,7 @@ import { gotoSim, simCharacter } from './support/sim-page';
 test.beforeEach(({ page }) => apiUnreachable(page, '**/v1/builds?*'));
 
 // Not imported from lib/report/shell-paths.ts: that module reaches lib/rankings/api.ts,
-// which reads `import.meta.env.PUBLIC_API_BASE_URL` (lib/planner/config.ts) -- fine for
+// which reads `import.meta.env.PUBLIC_API_BASE_URL` (lib/config.ts) -- fine for
 // every in-app import (Vite supplies it), but Playwright's own Node runtime has no
 // `import.meta.env` and throws on load, the same class of import sim-specs.spec.ts's own
 // header comment avoids for `dpsSpecs`. `sim-phone.spec.ts`'s saved-sim case hardcodes the

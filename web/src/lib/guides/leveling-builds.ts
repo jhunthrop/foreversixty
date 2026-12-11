@@ -32,7 +32,7 @@ export interface LadderFirstRank {
 type Targets = ReadonlyMap<number, number>;
 type Ranks = Map<number, number>;
 
-/** The planner's tier gate (web/src/lib/planner/types.ts POINTS_PER_TIER). */
+/** The planner's tier gate (web/src/lib/game/types.ts POINTS_PER_TIER). */
 const POINTS_PER_TIER = 5;
 
 /** The level ranges the Leveling strip shows: 20 to 29 up to 60. */

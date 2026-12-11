@@ -3,10 +3,10 @@
 // The signed-in answer in the PageHeader of /guides, a class landing and a spec guide (guides
 // spec 2026-11-08 §4.4): the shared ui/CharacterAnswer (crest at the outer edge), reserved at its
 // final size while the account loads when a session is hinted (no reserve signed out), then
-// painted by lib/guides/guide-answer-mount.ts after load from the header selector's character.
+// painted by lib/character-answer/answer-mount.ts after load from the header selector's character.
 import CharacterAnswer from '../ui/CharacterAnswer.svelte';
 import { guidesCopy } from '../../lib/guides/copy';
-import type { GuideAnswerPage } from '../../lib/guides/guide-answer';
+import type { GuideAnswerPage } from '../../lib/character-answer/answer';
 
 interface Props {
   page: GuideAnswerPage;
@@ -26,6 +26,6 @@ const { page } = Astro.props;
   import { afterPaint } from '../../lib/after-paint';
 
   afterPaint(() => {
-    void import('../../lib/guides/guide-answer-mount').then((m) => m.mountGuideAnswer());
+    void import('../../lib/character-answer/answer-mount').then((m) => m.mountGuideAnswer());
   });
 </script>

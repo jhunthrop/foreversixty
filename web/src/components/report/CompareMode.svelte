@@ -43,7 +43,7 @@
   import { selectCopy } from '../../lib/ui/copy';
   import type { SelectOption } from '../../lib/ui/listbox-model';
   import { classOption } from '../../lib/ui/select-options';
-  import { classSlugOf } from '../../lib/report/planner-link';
+  import { classSlugOf } from '../../lib/report/combatant-gear';
   import type { StatColumn, StatFigure } from '../../lib/ui/stat-table';
   import { clockDuration } from '../../lib/format/duration';
   import { compact } from '../../lib/format/number';

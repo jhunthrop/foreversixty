@@ -1,7 +1,7 @@
 """The content-phase gate: which sources are not open at launch, by game id.
 
 `curated/content-phases.json` is the one statement of it, read here and by
-`sim/cmd/leveling-bis/contentphases.go`, which applies the same gates to
+`sim/cmd/raid-bis/contentphases.go`, which applies the same gates to
 whatever loot.json it ranks from. The house rule (pending owner
 confirmation) and the key vocabulary are in that file's own notes.
 

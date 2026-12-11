@@ -1,7 +1,7 @@
 // web/src/lib/guild/records.ts
 // The guild's record downloads (Settings, Records card): plain links to the API origin, so they
 // work with no script; the file name comes from the API's Content-Disposition.
-import { API_BASE_URL } from '../planner/config';
+import { API_BASE_URL } from '../config';
 
 export type ExportKind = 'attendance' | 'loot';
 

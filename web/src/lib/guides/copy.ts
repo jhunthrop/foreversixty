@@ -1,6 +1,7 @@
 // Every user-visible string the guide pages (/guides, the class landings, the spec guides) and
 // their components render, reference voice throughout (design/DESIGN-SYSTEM.md: state the
 // thing and stop).
+import { contentPagesCopy } from '../content-pages/copy';
 
 /** The unit a role's per-point and set figures are in: a tank's per-point figures are
  *  tank-score points (mitigation, risk and threat combined), never damage. */
@@ -102,7 +103,7 @@ export const guidesCopy = {
   /** What the band's best-in-slot set and buffs already give toward a cap (`baseline` less its
    *  talents, which `capFrom` names one by one): "10.2% hit from BiS gear and buffs". Not "built
    *  in": two specs with the same talents differ here because their sets differ. `sources` is
-   *  what the ranker counts besides talents (`sim/cmd/leveling-bis/hitcap.go`, `expertisecap.go`). */
+   *  what the ranker counts besides talents (`sim/cmd/raid-bis/hitcap.go`, `expertisecap.go`). */
   capOnSet: (percent: string, stat: string, sources: string): string =>
     `${percent}% ${stat} from BiS ${sources}`,
   /** The hit that set is still short of the cap. */
@@ -160,7 +161,7 @@ export const guidesCopy = {
   levelSliderLabel: 'Level',
   levelValueText: (level: number): string => `Level ${level}`,
   loadLevelBuildAriaLabel: (level: number): string => `Load the level ${level} build in the planner`,
-  tocBarLabel: 'Jump to',
+  tocBarLabel: contentPagesCopy.tocBarLabel,
   /** A folded section's phone line: "Show 8 races", "Show professions". */
   foldShow: (what: string): string => `Show ${what}`,
   /** The Best in slot fold's count: "17 items". */
@@ -172,7 +173,7 @@ export const guidesCopy = {
   alsoUsed: 'Food, oil and potions',
   // --- the flat system (design/specs/2026-11-08-guides.md, rulings 0A) -----------------------
   /** The signed-in answer's label, all three guide pages. */
-  answerLabel: 'Your character',
+  answerLabel: contentPagesCopy.answerLabel,
   /** The answer's link on the guide of the character's own spec below 60 (to #leveling). */
   talentsAtLevel: (level: number): string => `Talents at level ${level}`,
   /** Beside it: the ladder's next point (Q5), "Next point at 35: Expose Prey". */
@@ -191,7 +192,7 @@ export const guidesCopy = {
   rankLabel: (rank: number, cheap = false): string => `Rank ${rank}${cheap ? ' (cheap rank)' : ''}`,
   /** The Talents and builds lane's label over the build rows. */
   builds: 'Builds',
-  sources: 'Sources',
+  sources: contentPagesCopy.sources,
   statColumn: 'Stat',
   indexTitle: 'Guides',
   indexDescription:

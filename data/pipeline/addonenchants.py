@@ -1,7 +1,7 @@
 """The enchant each spec's BiS picks wear, by slot, for the addon's Gear tab.
 
 The BiS ranker's raid pass wears data/curated/raid-enchants.json's plan (a role profile,
-overlaid by the spec's own slots; a null slot takes none: sim/cmd/leveling-bis/enchants.go's
+overlaid by the spec's own slots; a null slot takes none: sim/cmd/raid-bis/enchants.go's
 parseRaidEnchants). The Gear tab names that enchant where the player's slot has none, or a
 weaker one: "No enchant: Enchant Chest - Greater Stats".
 

@@ -17,8 +17,8 @@
 //     literal percent (`percent_stats`) prints the client's own sentence ("Equip: Improves
 //     your chance to hit by 2%."), after the flat stats, as the client orders them.
 import { itemSourceRows, sourceRowLine } from './item-sources';
-import type { Item, ItemSet } from '../planner/types';
-import { SLOT_LABELS, STAT_KEYS, STAT_LABELS, type StatKey } from '../planner/types';
+import type { Item, ItemSet } from '../game/types';
+import { SLOT_LABELS, STAT_KEYS, STAT_LABELS, type StatKey } from '../game/types';
 import { RELIC_SLOT_LABEL } from '../bis/slot-display-labels';
 import type { LootFile } from '../sim/loot';
 import { humanise } from '../sim/humanise';

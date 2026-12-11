@@ -12,7 +12,7 @@
 // sourced item ids do not exist in the 1.60 client, loot.json lists only items the build
 // has, and the first curated overlay records the gap per raid in its notes. The page shows
 // what the file contains and counts what it does not -- it never fabricates a drop.
-import { dataUrl, loadOptional } from '../planner/load';
+import { dataUrl, loadOptional } from '../game/load';
 import { bulkCopy } from './copy';
 import { hasOpened, type PhaseRow } from './phase';
 import { poolQualityCopy } from './pool-quality-copy';

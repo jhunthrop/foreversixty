@@ -19,7 +19,7 @@ import (
 )
 
 // ladderCheckpointLevels are the levels any sim runs a band build at: the rotation ladder
-// (sim/request/ladder.go ladderLevels: 10, 20, 30, 38, 40, 50, 60), the leveling-bis and
+// (sim/request/ladder.go ladderLevels: 10, 20, 30, 38, 40, 50, 60), the raid-bis and
 // guide-strip bands (20 to 60 by ten) and dps-per-point's mid-band levels (bandLevel:
 // 25, 35, 45, 55).
 var ladderCheckpointLevels = []int{10, 20, 25, 30, 35, 38, 40, 45, 50, 55, 60}

@@ -61,10 +61,18 @@ func withRankChoice(in Input, family string, rank int) Input {
 	return in
 }
 
-// withRotationNaming is in with the shipped rotation's band naming ids exactly, the ranks
-// the site's rotation casts there.
-func withRotationNaming(in Input, ids ...int64) Input {
-	in.Tables.Rotation = in.Tables.Rotation.Naming(ids...)
+// withCastSpells is in with the spec's rotation also casting ids, each under its family:
+// the ranks the site's rotation casts. in's own map is not changed.
+func withCastSpells(in Input, ids ...int64) Input {
+	cast := make(map[string][]int64, len(in.Tables.CastSpells))
+	for family, have := range in.Tables.CastSpells {
+		cast[family] = slices.Clone(have)
+	}
+	for _, id := range ids {
+		family := in.Tables.SpellFamilies[id]
+		cast[family] = append(cast[family], id)
+	}
+	in.Tables.CastSpells = cast
 	return in
 }
 

@@ -11,11 +11,11 @@
 // carry one until the ranking re-spends it.
 import { simCodeHref } from '../handoff-links';
 import { defaultSimState, simSearch, withSimState } from '../sim/url';
-import { bandTreeRanksFrom } from '../planner/band-compare';
-import { encodeFS1V2, orderFromRanks, type FS1GearSlot } from '../planner/fs1';
-import type { TalentIndex } from '../planner/rules';
+import { bandTreeRanksFrom } from '../talents/tree-ranks';
+import { encodeFS1V2, orderFromRanks, type FS1GearSlot } from '../fs1/fs1';
+import type { TalentIndex } from '../game/rules';
 import { talentsString } from '../sim/character';
-import { SLOTS, type Gear, type Slot } from '../planner/types';
+import { SLOTS, type Gear, type Slot } from '../game/types';
 import { MAX_LEVEL } from '../sim/character';
 import { isSimulatedSpec } from '../sim/spec-row';
 import { presetOf, RAID_PRESET } from './presets';

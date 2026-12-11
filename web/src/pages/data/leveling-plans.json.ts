@@ -6,13 +6,13 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import activeBuild from '../../data/active-build.json';
-import { loadTalentFile } from '../../lib/guides/build-tree';
+import { loadTalentFile } from '../../lib/game/talent-file';
 import { guideLadderOrder, guideLevelingBuilds } from '../../lib/guides/leveling-builds';
 import { guideTipsUrl } from '../../lib/guides/guide-tips';
 import { FIRST_BAND_LEVEL } from '../../lib/bis/landing-bands';
 import { jsonResponse } from '../../lib/app-data/endpoint';
 import { levelingGuideHref, type LevelingPlan, type LevelingPoint } from '../../lib/leveling/leveling-plan';
-import { FIRST_POINT_LEVEL, type TalentFile } from '../../lib/planner/types';
+import { FIRST_POINT_LEVEL, type TalentFile } from '../../lib/game/types';
 import { SPECS } from '../../lib/sim/specs';
 
 interface TalentCell {

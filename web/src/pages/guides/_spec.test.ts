@@ -21,7 +21,7 @@ import { parse as parseYaml } from 'yaml';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { guideSchema } from '../../content.config';
 import SpecPage from './[class]/[spec].astro';
-import { raceRows } from '../../lib/planner/reference';
+import { raceRows } from '../../lib/game/reference';
 import { racialEffects } from '../../lib/guides/race-table';
 import { bandEntry, readSpecCatalog } from '../../lib/bis/load';
 import { guideLadderSteps } from '../../lib/guides/leveling-builds';

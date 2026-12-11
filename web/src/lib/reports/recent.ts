@@ -8,7 +8,7 @@
 // AccountError-to-module-error wrapping below mirrors rankings/api.ts's own `get()`.
 import { AccountError, requestEnvelope } from '../account/api';
 import { query } from '../data/query';
-import { API_BASE_URL } from '../planner/config';
+import { API_BASE_URL } from '../config';
 
 export const RECENT_REPORTS_FAILED = 'Recent reports did not load';
 

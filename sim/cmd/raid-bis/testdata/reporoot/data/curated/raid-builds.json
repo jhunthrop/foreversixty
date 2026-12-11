@@ -1,0 +1,12 @@
+{
+  "hunter-beast-mastery": {
+    "build": "FS1:testbuild:hunter:dwarf:1/1/1:",
+    "recommendedRaces": ["dwarf", "troll"],
+    "statPriority": ["Agility"]
+  },
+  "hunter-marksmanship": {
+    "build": "FS1:testbuild:hunter:dwarf:5/5/5:",
+    "recommendedRaces": ["dwarf", "troll"],
+    "statPriority": ["Agility"]
+  }
+}

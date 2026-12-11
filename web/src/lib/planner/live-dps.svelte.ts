@@ -11,7 +11,7 @@
 //   2. A burst of edits is one run. Clicking through five talents must not queue five runs.
 //   3. The last figure stays on screen, dimmed, while the next one is computed. A number
 //      that blanks and reappears on every click is worse than a stale number that dims.
-import type { TalentIndex } from './rules';
+import type { TalentIndex } from '../game/rules';
 import { EMPTY_ESTIMATE } from '../sim/estimate';
 import { runSim, SimRunError, type RunHandle } from '../sim/run';
 import { loadPresetSets } from '../sim/preset-sets';

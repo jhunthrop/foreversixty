@@ -4,7 +4,7 @@
 // the character answer's gear panel (the character page). One mapping per data shape, so no
 // call site decides a slot's state itself.
 import { itemIdLabel } from '../items/unknown-item-copy';
-import { SLOTS, type Item } from '../planner/types';
+import { SLOTS, type Item } from '../game/types';
 import type { GainPricer, PaperdollItemRef, PaperdollSlot, PaperdollSlotKey } from './paperdoll';
 import { upgradeFor } from './paperdoll';
 import type { GearItemTable } from './qualities';

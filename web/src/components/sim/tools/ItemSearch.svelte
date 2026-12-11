@@ -5,7 +5,7 @@
      character has no way to obtain. -->
 <script lang="ts">
   import ItemName from '../../ui/ItemName.svelte';
-  import type { Item } from '../../../lib/planner/types';
+  import type { Item } from '../../../lib/game/types';
   import { bulkCopy } from '../../../lib/sim/copy';
   import {
     defaultItemQuery,

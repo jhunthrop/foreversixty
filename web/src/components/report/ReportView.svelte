@@ -171,7 +171,7 @@
     type Placement,
   } from '../../lib/report/percentile';
   import activeBuild from '../../data/active-build.json';
-  import { loadTalents } from '../../lib/planner/load';
+  import { loadTalents } from '../../lib/game/load';
   import { encounterSlug as slugFor } from '../../lib/rankings/api';
   import { phaseAt } from '../../lib/rankings/phases';
   import { inSource, scopeSource } from '../../lib/report/source';
@@ -203,7 +203,8 @@
   import type { CastCounts, ExactSplit, DeadSpan, ExactTotals, TargetScope } from '../../lib/report/exact';
   import { resolveTreeSizes } from '../../lib/report/tree-sizes';
   import ReportSkeleton from './ReportSkeleton.svelte';
-  import { classSlugOf, plannerLinkFor } from '../../lib/report/planner-link';
+  import { classSlugOf } from '../../lib/report/combatant-gear';
+  import { plannerLinkFor } from '../../lib/report/planner-link';
   import { simLinkFor } from '../../lib/report/sim-link';
 
   let { reportId, inlineMeta = null }: { reportId: string; inlineMeta?: ReportMeta | null } = $props();

@@ -4,7 +4,7 @@
 // `GuildApiError` carrying the API's status and `code` (`claim_contested`).
 // Its own module so the settings page's entry chunk does not carry it: only the lazily loaded
 // Discord section calls these.
-import { API_BASE_URL } from '../planner/config';
+import { API_BASE_URL } from '../config';
 import { call, invalidateGuild } from './api';
 
 function discordPath(guildId: number): string {

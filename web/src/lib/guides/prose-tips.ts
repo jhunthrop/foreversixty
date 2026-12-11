@@ -7,7 +7,7 @@
 // longest name wins where two overlap ("Improved Heroic Strike" over "Heroic Strike"), and
 // nothing inside a heading, a link, code or an already marked name is touched. Every mention
 // is marked, as a game guide's links are.
-import { rarityClassFor } from '../planner/items';
+import { rarityClassFor } from '../game/items';
 import { escapeHtml } from '../html';
 
 export type ProseTarget = { key: string } | { itemId: number; quality: number };

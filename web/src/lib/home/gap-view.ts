@@ -5,7 +5,7 @@
 // only: with no gear imported the row says so and points at the sim, never an assumed set. Pure.
 import { scoreUnitWord } from '../bis/tank-view';
 import { oneDecimal } from '../format/number';
-import { SLOT_LABELS, type Item } from '../planner/types';
+import { SLOT_LABELS, type Item } from '../game/types';
 import type { CachedUpgrades } from './upgrades-loader';
 import { gainText } from './home-view';
 

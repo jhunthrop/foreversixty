@@ -1,7 +1,7 @@
 // web/src/lib/gear/doll-cells.test.ts
 import { describe, expect, it } from 'vitest';
 import type { BisBand, BisSlot } from '../bis/types';
-import type { Item } from '../planner/types';
+import type { Item } from '../game/types';
 import { dollCellsFromSlots, wornGain, wornGainSummary } from './doll-cells';
 import { bandPricer, UNPRICED } from './gain-pricer';
 import type { PaperdollItemRef, PaperdollSlot } from './paperdoll';

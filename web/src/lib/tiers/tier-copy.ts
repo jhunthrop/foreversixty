@@ -85,11 +85,12 @@ function requireContext(value: number | undefined, name: string, role: BisRole):
 
 /**
  * How a row's race was chosen, in one place so the wording can change in one edit: the ranker
- * reads it from each guide's `recommendedRaces` frontmatter and does not sim the races (a ranker
- * race sweep is a later lane; when it lands this reads "best" again).
+ * reads it from each spec's raid build's `recommendedRaces` (data/curated/raid-builds.json) and
+ * does not sim the races (a ranker race sweep is a later lane; when it lands this reads "best"
+ * again).
  */
 export function raceBasis(faction: Faction): string {
-  return `the guide's recommended ${FACTION_LABELS[faction]} race`;
+  return `the raid build's recommended ${FACTION_LABELS[faction]} race`;
 }
 
 function gearSentence(ctx: NoteContext): string {

@@ -8,7 +8,7 @@
 <script lang="ts">
   import { addonCopy } from '../lib/addon/copy';
   import { ADDON_PASTE_STATUS_MIN_H } from '../lib/addon/paste-layout';
-  import { decodeFS1, type FS1Build } from '../lib/planner/fs1';
+  import { decodeFS1, type FS1Build } from '../lib/fs1/fs1';
   import { recordPastedExport } from '../lib/character-selector/paste';
   import { plannerCodeHref, simExportHref } from '../lib/handoff-links';
   import { LINK } from '../lib/ui/primitives';

@@ -222,7 +222,7 @@ def test_split_pvp_sources_by_faction_exposes_faction_on_a_matching_vendor_row()
     """The fourth wow-player sweep's own item 1: Captain O'Neal's vendor
     row sells the exact same rank-18 items pvp:rank-18 does -- once his
     own npc_id resolves via the classic-db barracks map, his row must
-    carry that same faction so sim/cmd/leveling-bis's
+    carry that same faction so sim/cmd/raid-bis's
     vendorInheritsPvpRankGate can tell which of (possibly several) pvp
     sources for a shared item id is really his own side's."""
     document = LootFile(

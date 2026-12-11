@@ -6,9 +6,8 @@ import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { changelogSchema } from '../../content.config';
 import { repoRoot } from '../data/build-files';
-import { plainText } from '../guides/overview';
-import { isoDay } from './guide-file';
-import { splitFrontmatter } from './guide-content';
+import { plainText } from '../text/plain-text';
+import { parse as parseYaml } from 'yaml';
 
 export type ChangelogBlockType = 'p' | 'h' | 'li';
 
@@ -33,6 +32,18 @@ export interface AppChangelog {
 }
 
 const CHANGELOG_DIR = 'web/src/content/changelog';
+
+/** `2026-10-31T…` → `2026-10-31`. */
+export function isoDay(date: Date): string {
+  return date.toISOString().slice(0, 10);
+}
+
+/** `---\n{yaml}\n---\n{body}` split into the parsed YAML and the body. */
+export function splitFrontmatter(raw: string): { frontmatter: unknown; body: string } {
+  const [, block, ...rest] = raw.split('---');
+  if (block === undefined) throw new Error('guide content: a file has no frontmatter');
+  return { frontmatter: parseYaml(block) as unknown, body: rest.join('---') };
+}
 
 /** A Markdown body as blocks: `#` lines are headings, `- ` lines items, the rest paragraphs. */
 export function markdownBlocks(body: string): ChangelogBlock[] {

@@ -4,7 +4,7 @@
 // is one the engine computed for this run; nothing is recomputed here.
 import type { PaperdollSlot } from '../gear/paperdoll';
 import { slotsFromWorn } from '../gear/paperdoll-slots';
-import type { Item, ItemSet } from '../planner/types';
+import type { Item, ItemSet } from '../game/types';
 import { attemptsOf } from '../report/ability-table';
 import { parseActionKey } from './action-names';
 import { withEnchants } from './enchant-names';

@@ -5,8 +5,8 @@
 // reach the pool at all -- a hand-built `deps` that would throw if `envelope()` or the pool
 // were ever touched is the sharpest way to prove that.
 import { beforeAll, describe, expect, it } from 'vitest';
-import warriorTalentsJson from '../../fixtures/planner/talents/warrior.json';
-import type { TalentFile } from '../planner/types';
+import warriorTalentsJson from '../../fixtures/build-data/talents/warrior.json';
+import type { TalentFile } from '../game/types';
 import { buildRequest, type BulkRequestDeps } from './bulk-store-request';
 import type { WeightsRequest } from './bulk-types';
 import { bulkCopy, weightsUnsupportedSpec } from './copy';

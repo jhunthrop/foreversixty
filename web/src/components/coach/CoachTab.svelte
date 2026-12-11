@@ -16,7 +16,7 @@
   import { splitUnitName } from '../../lib/characters';
   import { createReportRatingsFetch } from '../../lib/rating/report-ratings.svelte';
   import { REPORT_LAZY_MIN_H } from '../../lib/report/layout';
-  import { classSlugOf } from '../../lib/report/planner-link';
+  import { classSlugOf } from '../../lib/report/combatant-gear';
   import type { FightEntry } from '../../lib/report/types';
   import Crest from '../ui/Crest.svelte';
   import CoachPanel from './CoachPanel.svelte';

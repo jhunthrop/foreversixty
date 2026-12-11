@@ -3,7 +3,7 @@
      candidate that replaces every slot at once. Sets come from the addon export (part A's
      FS1 v2 `sets=` section) or from a second export string pasted here. -->
 <script lang="ts">
-  import { decodeFS1, type FS1GearSlot, type FS1Set } from '../../../lib/planner/fs1';
+  import { decodeFS1, type FS1GearSlot, type FS1Set } from '../../../lib/fs1/fs1';
   import type { GearSet } from '../../../lib/sim/bulk-types';
   import type { SimCharacter } from '../../../lib/sim/character';
   import { bulkCopy } from '../../../lib/sim/copy';

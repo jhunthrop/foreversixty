@@ -13,9 +13,11 @@ local L = ns.L or require("Locale")
 local Theme = ns.Theme or require("Theme")
 local Codec = ns.Codec or require("Codec")
 local Follow = ns.Follow or require("Follow")
+local Context = ns.Context or require("Context")
 local Export = ns.Export or require("Export")
 local Compat = ns.Compat or require("Compat")
 local BuildDialog = ns.BuildDialog or require("BuildDialog")
+local CopyBox = ns.CopyBox or require("CopyBox")
 
 local SiteStatus = {}
 
@@ -32,7 +34,7 @@ end
 
 --- The newest ack for this character (the inbox is append-ordered), or nil.
 local function ack()
-	local ok, found = pcall(Follow.messages, ForeverSixtyInbox, Export.characterKey(), "ack")
+	local ok, found = pcall(Context.messages, ForeverSixtyInbox, Export.characterKey(), "ack")
 	return ok and type(found) == "table" and found[1] or nil
 end
 
@@ -120,10 +122,10 @@ end
 --- time, whatever `export_changed_at` says), age (seconds), characters, gear (the record carries gear),
 --- loginAt (epoch of the last login), clock }.
 function SiteStatus.facts(clock)
-	clock = clock or BuildDialog.liveClock()
+	clock = clock or CopyBox.liveClock()
 	local mine = record()
 	local newest = ack()
-	local seen = newest ~= nil and BuildDialog.parseUtc(newest.export_seen_at) or nil
+	local seen = newest ~= nil and CopyBox.parseUtc(newest.export_seen_at) or nil
 	local facts = {
 		clock = clock,
 		seen = seen,
@@ -154,7 +156,7 @@ function SiteStatus.siteLine(facts)
 		local days = math.floor(facts.age / 86400)
 		return string.format(days == 1 and L.diagSiteOldOne or L.diagSiteOld, dayOf(facts.seen, facts.clock), days)
 	end
-	local stamp = BuildDialog.ago(facts.seen, facts.clock)
+	local stamp = CopyBox.ago(facts.seen, facts.clock)
 	if facts.characters == 1 then
 		return string.format(L.diagSiteSeenOne, stamp)
 	end
@@ -178,7 +180,7 @@ function SiteStatus.inboxLine(data, facts)
 		if facts.loginAt == nil then
 			return L.diagInboxEmptyNoLogin
 		end
-		return string.format(L.diagInboxEmpty, BuildDialog.when(facts.loginAt, facts.clock))
+		return string.format(L.diagInboxEmpty, CopyBox.when(facts.loginAt, facts.clock))
 	end
 	-- With no message to count, the builds alone (never "0 messages").
 	if next(counts) == nil then
@@ -243,7 +245,7 @@ function SiteStatus.afterEnteringWorld(data, initial, reloading)
 	SiteStatus.announced = true
 	local remembered = SiteStatus.memory(true)
 	if login then
-		remembered.loginAt = BuildDialog.liveClock().now
+		remembered.loginAt = CopyBox.liveClock().now
 	end
 	Theme.after(SiteStatus.LOGIN_DELAY, function()
 		local line = SiteStatus.loginLine(data)

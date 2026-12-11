@@ -9,7 +9,7 @@
      ruleset and faction; no one else sees it. -->
 <script lang="ts">
   import { rulesetLabel } from '../../lib/characters';
-  import { MAX_LEVEL } from '../../lib/guides/guide-character';
+  import { MAX_LEVEL } from '../../lib/bis/band-levels';
   import { languageName, playStyleLabel } from '../../lib/guild/directory';
   import { GuildApiError } from '../../lib/guild/api';
   import {

@@ -34,8 +34,8 @@ import {
 import { barSyncScript, seenScript, SHOW_HEAD_SCRIPT } from '../lib/changelog/page-scripts';
 import { latest } from '../lib/dates';
 import UpdatedStamp from '../components/UpdatedStamp.astro';
-import { guidesCopy } from '../lib/guides/copy';
-import { pageScript } from '../lib/guides/page-script';
+import { contentPagesCopy } from '../lib/content-pages/copy';
+import { pageScript } from '../lib/content-pages/page-script';
 import { REGION } from '../lib/ui/regions';
 
 const collection = await getCollection('changelog');
@@ -68,7 +68,7 @@ const hideCss = (['game', 'site'] as const satisfies readonly ChangelogShow[])
   <script slot="head" is:inline set:html={SHOW_HEAD_SCRIPT}></script>
   {hideCss !== '' && <style slot="head" is:inline set:html={`${hideCss}{display:none}`}></style>}
   <main id="main" tabindex="-1" class="pb-(--section-gap)" data-testid="changelog">
-    <Page layout="reading" tocFrom={1760} tocLabel={guidesCopy.tocBarLabel} testid="changelog-body">
+    <Page layout="reading" tocFrom={1760} tocLabel={contentPagesCopy.tocBarLabel} testid="changelog-body">
       <PageHeader slot="header" title={changelogCopy.title}>
         <UpdatedStamp slot="meta" date={updated} />
       </PageHeader>
@@ -79,7 +79,7 @@ const hideCss = (['game', 'site'] as const satisfies readonly ChangelogShow[])
       {months.length > 0 && (
         <Toc
           slot="toc"
-          label={guidesCopy.tocBarLabel}
+          label={contentPagesCopy.tocBarLabel}
           items={months.map((month) => ({ title: month.title, id: month.anchor }))}
           current={months[0]?.anchor}
           testid="changelog-toc"
@@ -89,7 +89,7 @@ const hideCss = (['game', 'site'] as const satisfies readonly ChangelogShow[])
       {comingUp.length > 0 && (
         <ReadingPanel testid="changelog-coming-up-panel">
           <ReadingSection title={changelogCopy.comingUp} anchor="coming-up" testid="changelog-coming-up">
-            <LaneBlock slot="lane" label={guidesCopy.sources}>
+            <LaneBlock slot="lane" label={contentPagesCopy.sources}>
               <div class="flex flex-col">
                 <Row title={COMING_UP_SOURCE.label} href={COMING_UP_SOURCE.url} density="slim" open>
                   <span slot="titleContent" class="text-gold font-semibold">

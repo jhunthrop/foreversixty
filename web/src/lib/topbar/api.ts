@@ -5,7 +5,7 @@
 // leaves out reads as zero or null and the panels never draw `undefined`; an Activity row's data
 // strings become numbers here. The shapes live in ./api-types.ts.
 import { requestEnvelope } from '../account/api';
-import { API_BASE_URL } from '../planner/config';
+import { API_BASE_URL } from '../config';
 import { TOPBAR_REQUEST_TIMEOUT_MS } from './limits';
 import {
   ACTIVITY_GROUPS,

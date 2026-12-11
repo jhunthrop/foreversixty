@@ -4,7 +4,7 @@
 // are kept at any level; the guild page, recruiting card, roster and raid posts show them from
 // level I.
 import { call, invalidateGuild } from './api';
-import { API_BASE_URL } from '../planner/config';
+import { API_BASE_URL } from '../config';
 
 /** The tag rule the API holds too: 2 to 5 letters or digits. */
 const TAG = /^[A-Za-z0-9]{2,5}$/;

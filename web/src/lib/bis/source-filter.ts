@@ -1,7 +1,7 @@
 // web/src/lib/bis/source-filter.ts
 // The BiS page's source filters (owner MUST 2026-11-05): filtering is not hiding. With a kind
 // off, a slot shows the best pick from the kinds still on. This is the twin of the ranker's
-// own resolver (`sim/cmd/leveling-bis/source_filter.go`'s `resolveFilteredSlots`): the pick
+// own resolver (`sim/cmd/raid-bis/source_filter.go`'s `resolveFilteredSlots`): the pick
 // first whenever one of its kinds is on, else the lowest-ranked `by_kind` entry among the kinds
 // on. A pair's second slot (finger2, trinket2, off_hand) also steers clear of whatever the first
 // slot resolved to (`not_with`, falling back to `next`), and no off hand sits beside a

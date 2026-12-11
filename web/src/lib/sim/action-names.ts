@@ -30,7 +30,7 @@
 // is the fallback now: real prose with no number in it at all. `humaniseKey` itself is
 // untouched (DropResults.svelte's own "kind:id" keys are not spell/item ids and still want
 // its generic behaviour).
-import { dataUrl, fetchJson, loadOptional } from '../planner/load';
+import { dataUrl, fetchJson, loadOptional } from '../game/load';
 import { attackHandName, simCopy } from './copy';
 import { humanise } from './humanise';
 

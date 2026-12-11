@@ -396,7 +396,7 @@ func TestBuildRequestTakesTheTargetType(t *testing.T) {
 	}
 }
 
-// The ranker stands a caster out of melee range (leveling-bis's
+// The ranker stands a caster out of melee range (raid-bis's
 // bandCharacter), so the breakdown of its entry must too, or a range-gated
 // spell such as Cone of Cold would fire here and not in the ranker.
 func TestBuildRequestStandsCastersWhereTheRankerDoes(t *testing.T) {

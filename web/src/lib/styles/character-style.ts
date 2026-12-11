@@ -3,7 +3,7 @@
 // GET /v1/me carries each character's resolved `playstyle` and `playstyle_source`; only a
 // `saved` choice is step 2, the talent points feed step 4's inference. A choice is written with
 // PATCH /v1/characters/{region}/{ruleset}/{name} { playstyle }.
-import { API_BASE_URL } from '../planner/config';
+import { API_BASE_URL } from '../config';
 import { requestEnvelope } from '../account/api';
 import type { Me, MeCharacter } from '../account/me-types';
 import type { CurrentCharacter } from '../current-character';

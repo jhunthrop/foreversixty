@@ -16,7 +16,7 @@
   import EmptyState from '../ui/EmptyState.svelte';
   import { splitUnitName } from '../../lib/characters';
   import { classColorVar, tauntKey } from '../../lib/report/format';
-  import { classSlugOf } from '../../lib/report/planner-link';
+  import { classSlugOf } from '../../lib/report/combatant-gear';
   import type { AuraTrack, Summary, Taunt } from '../../lib/report/types';
   import type { TimeWindow } from '../../lib/report/window';
   import { clearChartCursor, setChartCursor } from '../../lib/chart/cursor.svelte';

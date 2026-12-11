@@ -138,7 +138,7 @@ def resolve_quest_faction(
        DEFAULTED (not real) item restriction -- `QuestSource`'s own doc,
        item 270018 Hammerbone/quest 914 for why a quest's own faction and
        an unrestricted item's can legitimately disagree.
-       `sim/cmd/leveling-bis/data.go`'s own `questFactionSide` map has no
+       `sim/cmd/raid-bis/data.go`'s own `questFactionSide` map has no
        `"unknown"` key, so a Go map lookup's own zero value reads this
        exactly like `"both"` until a real source covers it -- not a new
        runtime behaviour, just an honest label in place of a wrong guess.
@@ -688,7 +688,7 @@ def apply_quest_opens_gate(
     # Every NON-"quest"-kind source's own opens, per item id it names --
     # the flat "quest" LootSource carries no per-quest opens of its own
     # (LootSource.opens is never set on it), so it is excluded here the
-    # same way sim/cmd/leveling-bis/data.go's loadLootIndex already
+    # same way sim/cmd/raid-bis/data.go's loadLootIndex already
     # skips that kind in favour of the per-quest detail below.
     non_quest_ways: dict[int, list[str]] = defaultdict(list)
     for source in document.sources:
@@ -841,7 +841,7 @@ def apply_crafted_opens_gate(
     items (kept on the original id, `opens` still unset) and, for every
     distinct non-empty gate `_crafted_item_gate` computes, a same-
     profession `crafted:<profession>:<phase>` sibling with `opens` set --
-    the shape `sim/cmd/leveling-bis/data.go`'s own `loadLootIndex`
+    the shape `sim/cmd/raid-bis/data.go`'s own `loadLootIndex`
     already understands with NO Go change at all: it applies one
     `itemSource.Opens` per SOURCE (`lootSource.Opens`' own doc), never a
     per-item map for a `crafted`-kind source, so two differently-gated

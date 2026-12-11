@@ -7,7 +7,7 @@
 // with 64 MiB parts a 500 MB raid night would move the progress bar eight times. The
 // constructor is injected so the tests drive a fake instead of a network.
 import { AccountError, requestEnvelope } from '../account/api';
-import { API_BASE_URL } from '../planner/config';
+import { API_BASE_URL } from '../config';
 
 /** The contract's part size. R2 multipart requires every part but the last to match. */
 export const PART_SIZE_BYTES = 64 * 1024 * 1024;

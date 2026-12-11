@@ -7,7 +7,7 @@
 // whose numbers are all correct. The table is `data/builds/<build>/simbuffs.json`
 // (contract 10.4), owned by the data lane; until a build publishes one, every row falls
 // back.
-import { dataUrl, fetchJson } from '../planner/load';
+import { dataUrl, fetchJson } from '../game/load';
 import { IMPROVED_SUFFIX } from './buff-id';
 import { simCopy } from './copy';
 import { humanise } from './humanise';

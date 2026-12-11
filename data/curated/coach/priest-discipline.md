@@ -4,10 +4,9 @@ role: healer
 status: starter
 version: starter edition
 sources:
-  - web/src/content/guides/priest/discipline.md
-  - data/curated/apl/priest-discipline.json
-  - data/builds/1.60.1.70790/spellconst/priest.json
+  - data/curated/coach/priest-discipline.md
   - sim/request/raid-consumes.json
+  - data/curated/presets.json
   - logs/engine/mechanics/consumables/catalogue.json
   - data/curated/specs.json
 reviewed: wow-player, 2026-10-28
@@ -18,21 +17,6 @@ reviewed: wow-player, 2026-10-28
 This is the best Discipline Priest on Forever. Discipline heals the tank with Penance on cooldown, a shield to open Renewed Hope, and crits that leave Divine Aegis shields behind.
 
 ## What they know
-
-**The priority, in words.** Your buttons, in the order you press them. Where a button has a reason or a condition, it follows the name.
-
-- Lightwell from forty, dropped before the pull, and tell the raid it is up.
-- Fear Ward the tank if the boss fears.
-- Penance from thirty on cooldown, on whoever is hurt: three heals one second apart every twelve seconds.
-- Power Word: Shield on the tank at the top rank once he is hurt and Weakened Soul is off him. Your mana has to keep pace with the fight.
-- Keep Renew on the tank all fight; at sixty that means rank seven or higher.
-- Flash Heal at the top rank on a tank who is really low: the fast heal, and the dear one.
-- Prayer of Healing from thirty, when three or more in a group are hurt.
-- Greater Heal at the top rank as the tank's filler at sixty: he takes the big hits, so the big heal goes on him.
-- Heal rank one on the tank through thirty-five and rank three from thirty-six, until you learn Greater Heal at forty: rank one keeps your whole healing bonus until thirty-three and heals the most for its mana, and rank four costs more mana than its extra healing is worth.
-- Lesser Heal rank three on the tank until you learn Heal at sixteen: your shield and Renew alone will not keep him up.
-- Inner Focus on a Prayer of Healing from thirty or a Greater Heal from forty. It makes the spell free and adds twenty-five percent crit chance. A Greater Heal crit leaves the biggest Divine Aegis you can make.
-- Dark Sacrifice if you are Undead, once your mana is down enough.
 
 **The mistakes to look for, by finding.**
 - Core abilities under-used: a mana or efficiency cooldown left unused through a long fight when its line says to press it.

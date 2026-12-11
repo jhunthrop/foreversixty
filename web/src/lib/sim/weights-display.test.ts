@@ -6,7 +6,7 @@ import type { StatWeight } from './types';
 // The owner's own repro (2026-09-28): a level-20 hunter-marksmanship weights run --
 // attack_power dropped from the spec's weight_stats by this same lane (data/curated/
 // specs.json), so it never reaches this module at all. `insignificant` here is exactly
-// what the JSON this lane's Go change writes carries (sim/cmd/leveling-bis/report.go's
+// what the JSON this lane's Go change writes carries (sim/cmd/raid-bis/report.go's
 // isWeightSignificant, a 25%-of-value error bar): this module never recomputes that ratio
 // itself -- the wire's own flag, read through weights.ts's `isSignificant`, is the single
 // source of truth, the same way every other significance-aware component on the site

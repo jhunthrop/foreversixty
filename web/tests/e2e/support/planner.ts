@@ -3,7 +3,7 @@
 // controls are spelled out in one place: the ControlBar's class crests and race select (one
 // line that opens on a phone), the head's figures, the tree tabs below 768.
 import { expect, type Locator, type Page } from '@playwright/test';
-import { MAX_POINTS } from '../../../src/lib/planner/types';
+import { MAX_POINTS } from '../../../src/lib/game/types';
 import { choose } from './select';
 
 /** Tailwind's `md`. Below it the planner shows one tree at a time behind the tree tabs. */

@@ -1,6 +1,6 @@
 // web/src/lib/sim/sim-buffs.test.ts
 import { describe, expect, it } from 'vitest';
-import simbuffsJson from '../../fixtures/planner/simbuffs.json';
+import simbuffsJson from '../../fixtures/build-data/simbuffs.json';
 import { buffIcon, buffName, type SimBuffFile } from './sim-buffs';
 
 const file = simbuffsJson as unknown as SimBuffFile;

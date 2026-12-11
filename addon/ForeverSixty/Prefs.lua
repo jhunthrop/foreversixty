@@ -177,14 +177,14 @@ function Prefs.current()
 end
 
 --- This character's chip entry ({ pathChosen, pathKind }), or nil. `same`
---- (Follow.sameCharacter) lets a key saved before the client said its region still count;
+--- (Context.sameCharacter) lets a key saved before the client said its region still count;
 --- `create` makes the entry under `key` when none matches.
 function Prefs.chipCharacter(key, same, create)
 	return Prefs.characterEntry(Prefs.current().chip.byCharacter, key, same, create)
 end
 
 --- The entry for `key` in a per-character table (`byCharacter`: the chip's, the guild tab's), the
---- one rule both read through: an exact key, else a key `same` (Follow.sameCharacter) matches, else
+--- one rule both read through: an exact key, else a key `same` (Context.sameCharacter) matches, else
 --- a new entry under `key` when `create`, else nil.
 function Prefs.characterEntry(byCharacter, key, same, create)
 	if type(key) ~= "string" or key == "" then

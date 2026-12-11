@@ -11,8 +11,8 @@
 // dependency injection -- `StoreRequestDeps` is a plain object of getters, setters and the
 // store's own private helpers, built once in `store.svelte.ts` and closed over there. This
 // module never touches `$state` itself and needs no `.svelte.ts` extension.
-import { indexTalents } from '../planner/rules';
-import type { TalentFile } from '../planner/types';
+import { indexTalents } from '../game/rules';
+import type { TalentFile } from '../game/types';
 import { codeForCharacterSpec, toCharacterSpec, type SimCharacter } from './character';
 import { simCopy } from './copy';
 import type { RequestValidation } from './engine';

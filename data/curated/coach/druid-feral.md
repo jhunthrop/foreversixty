@@ -4,10 +4,9 @@ role: dps
 status: starter
 version: starter edition
 sources:
-  - web/src/content/guides/druid/feral.md
-  - data/curated/apl/druid-feral.json
-  - data/builds/1.60.1.70790/spellconst/druid.json
+  - data/curated/coach/druid-feral.md
   - sim/request/raid-consumes.json
+  - data/curated/presets.json
   - logs/engine/mechanics/consumables/catalogue.json
   - data/curated/specs.json
 reviewed: wow-player, 2026-10-28
@@ -18,18 +17,6 @@ reviewed: wow-player, 2026-10-28
 This is the best Feral Druid on Forever. The cat opens with Ravage, keeps Rip and Rake on the boss, Shreds from behind and turns mana into energy with Shifting Power.
 
 ## What they know
-
-**The priority, in words.** Your buttons, in the order you press them. Where a button has a reason or a condition, it follows the name.
-
-- Ravage from thirty-two: Prowl, walk behind the boss and open once the tank has two or three globals on it.
-- Faerie Fire whenever the boss has none on it. In Cat Form it is free.
-- Shifting Power from forty, every time it comes off cooldown, but only at sixty energy or lower. Then the whole forty energy fits under the cap.
-- Rip at five combo points when it is off the boss or has under two seconds left.
-- Ferocious Bite is for five points while Rip still has five seconds or more; between two and five seconds, keep Shredding and hold the points for the Rip.
-- Rake whenever it is off the target, from twenty-four: its hit and its bleed both grow with your attack power, and it is a combo point.
-- Shred fills every other global from twenty-one, building combo points. At twenty, Claw is the builder.
-- Claw: When the boss turns to you, or you cannot get behind, Claw in place of Shred until you can.
-- Cower.
 
 **The mistakes to look for, by finding.**
 - Core abilities under-used: a button the priority list wants sitting ready while something lower went first.

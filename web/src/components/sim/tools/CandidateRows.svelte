@@ -8,7 +8,7 @@
   import ItemIcon from '../../ui/ItemIcon.svelte';
   import Row from '../../ui/Row.svelte';
   import { button } from '../../../lib/ui/button';
-  import type { Slot } from '../../../lib/planner/types';
+  import type { Slot } from '../../../lib/game/types';
   import { candidateKey, type CandidateRow } from '../../../lib/sim/candidates';
   import { bulkCopy } from '../../../lib/sim/copy';
   import { suffixesForItem, type EnchantRow, type SuffixRow } from '../../../lib/sim/enchants';

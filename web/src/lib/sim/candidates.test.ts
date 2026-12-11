@@ -1,6 +1,6 @@
 // web/src/lib/sim/candidates.test.ts
 import { describe, expect, it } from 'vitest';
-import itemsJson from '../../fixtures/planner/items/warrior.json';
+import itemsJson from '../../fixtures/build-data/items/warrior.json';
 import {
   addRow,
   buildBulkSpec,
@@ -17,7 +17,7 @@ import {
 } from './candidates';
 import { bulkCopy } from './copy';
 import { KEEP_CURRENT_ENCHANT, NO_ENCHANT } from './enchants';
-import type { Item } from '../planner/types';
+import type { Item } from '../game/types';
 
 const items = itemsJson.items as unknown as Item[];
 const helm = items.find((item) => item.id === 16963)!;

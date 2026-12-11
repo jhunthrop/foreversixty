@@ -4,7 +4,7 @@
 -- matching any, the move of a record saved under the old empty-region key,
 -- and the outbox's own name. Pure: no client mock.
 local Export = require("Export")
-local Follow = require("Follow")
+local Context = require("Context")
 local Codec = require("Codec")
 
 describe("Export.keyFor", function()
@@ -25,9 +25,9 @@ end)
 
 describe("an empty region", function()
 	it("matches any region, on either side", function()
-		assert.is_true(Follow.sameCharacter("/Classic Beta PvP/Obnoxious Yell", "us/Classic Beta PvP/Obnoxious Yell"))
-		assert.is_true(Follow.sameCharacter("us/Classic Beta PvP/Obnoxious Yell", "/classic-beta-pvp/obnoxious-yell"))
-		assert.is_false(Follow.sameCharacter("eu/Classic Beta PvP/Obnoxious Yell", "us/Classic Beta PvP/Obnoxious Yell"))
+		assert.is_true(Context.sameCharacter("/Classic Beta PvP/Obnoxious Yell", "us/Classic Beta PvP/Obnoxious Yell"))
+		assert.is_true(Context.sameCharacter("us/Classic Beta PvP/Obnoxious Yell", "/classic-beta-pvp/obnoxious-yell"))
+		assert.is_false(Context.sameCharacter("eu/Classic Beta PvP/Obnoxious Yell", "us/Classic Beta PvP/Obnoxious Yell"))
 	end)
 
 	it("lets the controller's inbox fixture reach the character", function()

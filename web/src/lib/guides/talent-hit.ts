@@ -4,7 +4,7 @@
 // "6% hit from BiS gear and buffs" when all 6% was Precision).
 //
 // Read from the client's own talent text at the rank taken (`talents/<class>.json`), sorted by
-// what the ranker counts in each published figure (`sim/cmd/leveling-bis/hitcap.go`,
+// what the ranker counts in each published figure (`sim/cmd/raid-bis/hitcap.go`,
 // `expertisecap.go`):
 // - 'hit': "Improves your chance to hit by 3%" (Precision, Suppression, Tidal Focus,
 //   Surefooted, Nature's Reach) is the unit's hit stat, in every melee and spell baseline.

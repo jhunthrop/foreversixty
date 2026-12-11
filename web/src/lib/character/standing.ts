@@ -8,7 +8,7 @@ import { query } from '../data/query';
 import type { NextRaidView } from '../guild/api';
 import type { FeedPage, FeedSegment } from '../home/feed';
 import type { GuildSims, SpecWeek } from '../home/home-answer';
-import { API_BASE_URL } from '../planner/config';
+import { API_BASE_URL } from '../config';
 import { clockLabel, clockParts } from '../ui/countdown';
 import { sharedCharacterActivity, sharedCharacterActivityFailed } from '../copy/shared/character.generated';
 import {

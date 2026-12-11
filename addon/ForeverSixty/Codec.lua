@@ -1056,7 +1056,7 @@ end
 --- its region) or both fold equal; the name when both fold equal; the middle segment when both
 --- fold equal or both stand for the same ruleset, so "us/Classic Beta PvP/Bow Jackzon" is
 --- "us/pvp/bow-jackzon" while "US/Ashbringer/Bow Jackzon" (a "normal" realm) is not. The one
---- matcher: Follow.sameCharacter and Codec.inboxMessages both read it. Pure.
+--- matcher: Context.sameCharacter and Codec.inboxMessages both read it. Pure.
 function Codec.sameCharacter(a, b)
 	if type(a) ~= "string" or type(b) ~= "string" then
 		return false

@@ -2,8 +2,8 @@
 // Whether a stored talents string can be drawn on a build's trees (spec 2026-11-04-sim-results
 // 4.7). The planner's own gates decide the prerequisites and the tier rule, through the order
 // `orderFromRanks` can rebuild: a rank it could not place breaks one of them.
-import { orderFromRanks } from '../planner/fs1';
-import type { TalentIndex } from '../planner/rules';
+import { orderFromRanks } from '../fs1/fs1';
+import type { TalentIndex } from '../game/rules';
 import { ranksFromTalentsString } from './character';
 
 const ONE_DIGIT_PER_TALENT = /^\d*$/;

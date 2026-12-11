@@ -1,10 +1,10 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { decodeFS1, orderFromRanks } from '../planner/fs1';
+import { decodeFS1, orderFromRanks } from '../fs1/fs1';
 import { createPlannerStore } from '../planner/store.svelte';
-import { indexTalents, validateOrder } from '../planner/rules';
-import type { ClassRow, Combo, RaceRow, TalentFile } from '../planner/types';
+import { indexTalents, validateOrder } from '../game/rules';
+import type { ClassRow, Combo, RaceRow, TalentFile } from '../game/types';
 import { simCopy } from './copy';
 import { presetConsumables, RAID_BUFFS } from './settings';
 import raidConsumes from '../../data/generated/raid-consumes.json';
@@ -44,11 +44,11 @@ beforeAll(() => loadPresetSets());
 const WEB_ROOT = path.resolve(import.meta.dirname, '../../..');
 const BUILD = '1.15.9.69722';
 
-// Reads the checked-in fixture directly (as src/fixtures/planner/fixture.test.ts does)
+// Reads the checked-in fixture directly (as src/fixtures/build-data/fixture.test.ts does)
 // rather than public/data/<build>/, which only exists after a sync step and is published
 // under src/data/active-build.json's build id, not this fixture's own.
 async function json<T>(relative: string): Promise<T> {
-  return JSON.parse(await readFile(path.join(WEB_ROOT, 'src/fixtures/planner', relative), 'utf8')) as T;
+  return JSON.parse(await readFile(path.join(WEB_ROOT, 'src/fixtures/build-data', relative), 'utf8')) as T;
 }
 const warriorTalents = (): Promise<TalentFile> => json<TalentFile>('talents/warrior.json');
 const classes = (): Promise<ClassRow[]> => json<ClassRow[]>('classes.json');

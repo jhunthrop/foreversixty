@@ -7,7 +7,7 @@
 <script lang="ts">
   import { splitUnitName } from '../../lib/characters';
   import { cleanPlayers } from '../../lib/report/mechanics';
-  import { classSlugOf } from '../../lib/report/planner-link';
+  import { classSlugOf } from '../../lib/report/combatant-gear';
   import type { Summary } from '../../lib/report/types';
   import { classTone } from '../../lib/ui/primitives';
   import Crest from '../ui/Crest.svelte';

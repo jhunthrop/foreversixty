@@ -4,7 +4,7 @@
 // an addon export or an unsaved build's FS1 code, bare or wrapped in a planner link's ?code=
 // (build-input.ts's parseBuildInput), and decodes it with the planner's own grammar (fs1.ts). A
 // bare saved-build id has no local decode; "From a build" under the Plate loads that one.
-import { decodeFS1 } from '../planner/fs1';
+import { decodeFS1 } from '../fs1/fs1';
 import { parseBuildInput } from './build-input';
 import { simPageCopy } from './page-copy';
 

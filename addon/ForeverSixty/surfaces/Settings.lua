@@ -1,7 +1,7 @@
 -- addon/ForeverSixty/surfaces/Settings.lua
 -- The Settings page (spec section 4.11, L3.5; rebuilt for the hub, design/specs/2026-11-13-addon-hub.md 7):
 -- the client's own Settings, one canvas, in the Forever Sixty window's type: the title in the title face,
--- section headings as the window's (BuildsWindow.buildSection), text at the window's 12 px, no rules.
+-- section headings as the window's (HubDraw.buildSection), text at the window's 12 px, no rules.
 -- The /fs command list, the switches in three sections ("Tooltips only" first), Reset positions on the
 -- window's one button recipe (Widgets.clientButton), and two lines at the foot: whether the addon's data
 -- is for this client's patch, and the player ratings' state. The first of those in the warning colour is
@@ -386,7 +386,7 @@ end
 
 -- The frame -------------------------------------------------------------------
 
---- A section heading in the window's own recipe (BuildsWindow.buildSection's: the title face, cream, 14 px).
+--- A section heading in the window's own recipe (HubDraw.buildSection's: the title face, cream, 14 px).
 function SettingsPage.heading(parent, text)
 	return Theme.titleFont(Widgets.label(parent, text, "bone"), Theme.SIZES.windowSection)
 end

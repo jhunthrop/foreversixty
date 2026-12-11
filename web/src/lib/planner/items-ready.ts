@@ -2,9 +2,9 @@
 // The planner's item catalogue is not part of the page's boot (the gear panel left the page), but
 // two things need it: the draft that goes to the API carries only gear the class catalogue lists,
 // and the character card names what it left out. Both ask here; the file loads once per class.
-import { loadItems } from './load';
+import { loadItems } from '../game/load';
 import type { PlannerStore } from './store.svelte';
-import type { ItemFile } from './types';
+import type { ItemFile } from '../game/types';
 
 const inFlight = new Map<string, Promise<void>>();
 

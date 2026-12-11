@@ -4,7 +4,7 @@
 // slots of the character's newest addon export in the export's order, each with what it wears,
 // the band's pick and the gap, and `gear_gap_total` beside them. Nothing is invented: a pick the
 // data does not have is null, and a gap that cannot be scored is null.
-import type { Slot } from '../planner/types';
+import type { Slot } from '../game/types';
 
 /** `GearSlotName`: the planner's slot vocabulary. */
 export type GearSlotName = Slot;

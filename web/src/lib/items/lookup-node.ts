@@ -7,7 +7,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import type { Item, ItemSet } from '../planner/types';
+import type { Item, ItemSet } from '../game/types';
 import type { LootFile } from '../sim/loot';
 import { itemTooltipModel, type ItemTooltipModel, type ItemTooltipSources } from './tooltip';
 

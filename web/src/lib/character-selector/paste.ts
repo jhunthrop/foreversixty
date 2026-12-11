@@ -7,7 +7,7 @@ import { fetchMeOnce, type MeCharacter } from '../account/api';
 import { sameCharacter } from '../account/hero-character';
 import { pointerForCharacter } from '../account/main-character';
 import { announcePageLoadedCharacter, writeCurrent, type CurrentCharacter } from '../current-character';
-import { decodeFS1 } from '../planner/fs1';
+import { decodeFS1 } from '../fs1/fs1';
 import { factionOfRace } from '../race-faction';
 import { upperFirst } from '../text';
 

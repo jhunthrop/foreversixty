@@ -9,11 +9,11 @@
   import { onMount } from 'svelte';
   import activeBuild from '../../../data/active-build.json';
   import { fetchBisFile } from '../../../lib/bis/hover';
-  import { decodeFS1, orderFromRanks } from '../../../lib/planner/fs1';
-  import { loadTalents } from '../../../lib/planner/load';
-  import { viewTrees } from '../../../lib/planner/editor-trees';
-  import { indexTalents } from '../../../lib/planner/rules';
-  import type { BuildRecord, TalentFile } from '../../../lib/planner/types';
+  import { decodeFS1, orderFromRanks } from '../../../lib/fs1/fs1';
+  import { loadTalents } from '../../../lib/game/load';
+  import { viewTrees } from '../../../lib/talents/view-trees';
+  import { indexTalents } from '../../../lib/game/rules';
+  import type { BuildRecord, TalentFile } from '../../../lib/game/types';
   import { createLazyComponent, type LazyLoadState } from '../../../lib/report/lazy-component.svelte';
   import { fetchMyBuilds, SimApiError } from '../../../lib/sim/api';
   import type { TalentLoadout } from '../../../lib/sim/bulk-types';

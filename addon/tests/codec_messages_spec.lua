@@ -64,7 +64,7 @@ describe("Codec.inboxMessages", function()
 		assert.are.same({}, usable)
 	end)
 
-	it("matches a character key the same loose way Follow.sameCharacter does", function()
+	it("matches a character key the same loose way Context.sameCharacter does", function()
 		local usable = Codec.inboxMessages({ messages = {
 			{ type = "guild", character = "US/Ashbringer/Bow Jackzon", guild_name = "Sanguine" },
 		} }, "us/ashbringer/bow-jackzon", "guild")
@@ -82,7 +82,7 @@ describe("Codec.inboxMessages", function()
 	end)
 end)
 
--- Codec.newestFirst: the inbox readers (Follow.messages, and through it
+-- Codec.newestFirst: the inbox readers (require("Context").messages, and through it
 -- Gear.currentWeights for the item tooltip) want the companion's own append order reversed, since nothing on
 -- the wire timestamps one message against another.
 describe("Codec.newestFirst", function()

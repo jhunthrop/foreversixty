@@ -367,7 +367,9 @@ func protInput(t *testing.T) Input {
 func fixtureInput(t *testing.T, s summary.Summary, guid string, rules SpecRules, spells map[int64]SpellConst, trainable map[string][]TrainableRank) Input {
 	t.Helper()
 	row := rosterRowOf(t, s, guid)
-	rot, rotOK := fixtureRotation(t, rating.DataSpecSlug(row.Class, row.Spec))
+	slug := rating.DataSpecSlug(row.Class, row.Spec)
+	rot, rotOK := fixtureRotation(t, slug)
+	families, castSpells := fixtureCastSpells(t, slug)
 	cat := consumables.Load()
 	role, ok := cat.For(row.Role)
 	if !ok {
@@ -381,6 +383,7 @@ func fixtureInput(t *testing.T, s summary.Summary, guid string, rules SpecRules,
 		Fight: s, Row: row, Size: 40, BossName: onyxiaName, Refs: noPool(0),
 		Tables: Tables{
 			Rules: rules, Spells: spells, Trainable: trainable, Rotation: rot, RotationOK: rotOK,
+			CastSpells: castSpells, SpellFamilies: families,
 			Consumables: role, RaidBuffs: cat.RaidBuffs, Mechanics: &table, WorstActions: map[string]bool{},
 		},
 	}
@@ -401,6 +404,22 @@ var (
 	gearOnce sync.Once
 	gearErr  error
 )
+
+// fixtureCastSpells is the active build's spell families for spec's class and the spells
+// spec's embedded rotation casts, grouped by family (TablesFor's own reads).
+func fixtureCastSpells(t *testing.T, spec string) (map[int64]string, map[string][]int64) {
+	t.Helper()
+	class, _, _ := strings.Cut(spec, "-")
+	_, families, err := readSpellRanks(buildsDir, activeBuild(t), class)
+	if err != nil {
+		t.Fatal(err)
+	}
+	cast, err := CastSpellsFor(spec, families)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return families, cast
+}
 
 // fixtureRotation is the newest build's shipped rotation for spec at level 60.
 func fixtureRotation(t *testing.T, spec string) (sims.Rotation, bool) {

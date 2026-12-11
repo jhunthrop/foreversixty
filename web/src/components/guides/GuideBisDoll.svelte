@@ -39,7 +39,7 @@
 
   onMount(() => {
     let stop: (() => void) | undefined;
-    void import('../../lib/guides/guide-character').then(({ onGuideCharacter }) => {
+    void import('../../lib/character-answer/character-bus').then(({ onGuideCharacter }) => {
       stop = onGuideCharacter((character) => {
         faction = character?.faction ?? undefined;
       });

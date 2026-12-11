@@ -1,9 +1,9 @@
 // web/src/lib/sim/combos.test.ts
 import { describe, expect, it } from 'vitest';
 import bulkResultJson from '../../fixtures/sim/bulk-result.json';
-import itemsJson from '../../fixtures/planner/items/warrior.json';
-import setsJson from '../../fixtures/planner/sets.json';
-import talentsJson from '../../fixtures/planner/talents/warrior.json';
+import itemsJson from '../../fixtures/build-data/items/warrior.json';
+import setsJson from '../../fixtures/build-data/sets.json';
+import talentsJson from '../../fixtures/build-data/talents/warrior.json';
 import { buildCodeFor } from '../addon/build-code';
 import { decodeFSB1 } from '../addon/fsb1';
 import { ranksFromTalentsString } from './character';
@@ -35,11 +35,11 @@ import {
   type ComboRow,
 } from './combos';
 import { bulkCopy } from './copy';
-import { decodeFS1 } from '../planner/fs1';
+import { decodeFS1 } from '../fs1/fs1';
 import type { BulkResult, Combo } from './bulk-types';
 import type { Estimate, GearSlot } from './types';
-import { indexTalents } from '../planner/rules';
-import type { Item, ItemSet, TalentFile } from '../planner/types';
+import { indexTalents } from '../game/rules';
+import type { Item, ItemSet, TalentFile } from '../game/types';
 
 const result = bulkResultJson as unknown as BulkResult;
 const items = new Map((itemsJson.items as unknown as Item[]).map((item) => [item.id, item]));

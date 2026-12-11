@@ -12,8 +12,8 @@
 // read is a getter (or a plain field, for the two values that never change after
 // construction) and every write is a setter, all passed in by `createBulkStore` once, at
 // construction -- the same seam store-request.ts uses for `store.svelte.ts`.
-import { indexTalents } from '../planner/rules';
-import type { TalentFile } from '../planner/types';
+import { indexTalents } from '../game/rules';
+import type { TalentFile } from '../game/types';
 import {
   BulkCapError,
   BulkRunError,

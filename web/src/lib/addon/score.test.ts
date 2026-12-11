@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import ratingFixture from '../../../../docs/contracts/fixtures/rating-per-percent.json';
 import activeBuild from '../../data/active-build.json';
 import { RATING_PER_PERCENT, scoreItem, specKeyFor, type SpecWeights } from './score';
-import type { Item } from '../planner/types';
+import type { Item } from '../game/types';
 
 const item = (stats: Record<string, number>, armor = 0, percent_stats: Record<string, number> = {}): Item =>
   ({

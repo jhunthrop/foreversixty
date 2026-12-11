@@ -55,7 +55,7 @@ def test_a_vendor_item_keeps_its_vendor_as_its_way_in_and_gets_its_side():
     """Round 10: a rep source beside the vendor that sells the item is a
     second way in that no gate on the vendor closes. The vendor is where the
     item comes from; the ranker holds it to the client standing
-    (sim/cmd/leveling-bis reputation.go), so only the side is added."""
+    (sim/cmd/raid-bis reputation.go), so only the side is added."""
     out, added = apply_client_reputations(document(CREEG), {272096: DARKSPEAR}, {272096})
     assert [s.id for s in out.sources] == ["vendor:263570"]
     assert out.factions["272096"] == "horde"

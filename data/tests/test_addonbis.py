@@ -66,7 +66,7 @@ def test_two_factions_at_one_band_merge_into_one_entry(tmp_path):
 
 
 def test_a_slot_with_no_item_id_is_left_out(tmp_path):
-    """leveling-bis writes a bare {"slot": ..., "verified": false} row when
+    """raid-bis writes a bare {"slot": ..., "verified": false} row when
     nothing eligible was found -- no pick, no line in the addon table."""
     _write_bis(
         tmp_path,
@@ -80,8 +80,8 @@ def test_a_slot_with_no_item_id_is_left_out(tmp_path):
 
 def test_every_pick_of_a_specs_first_band_is_new_at_that_band(tmp_path):
     """Fix round 1, item 2: "new at <band>" comes from the final picks, not
-    leveling-bis's own new_at_band strings; with no band before it, every
-    pick of the first band is new (leveling-bis's own rule: report.go
+    raid-bis's own new_at_band strings; with no band before it, every
+    pick of the first band is new (raid-bis's own rule: report.go
     compares against a nil previous band)."""
     _write_bis(
         tmp_path,
@@ -147,7 +147,7 @@ def test_an_unknown_slot_refuses(tmp_path):
 
 
 def test_every_source_kind_code_is_a_single_uppercase_letter():
-    """leveling-bis's own vocabulary (sim/cmd/leveling-bis/band.go's
+    """raid-bis's own vocabulary (sim/cmd/raid-bis/band.go's
     sourceKindPriority); a code for a kind that vocabulary drops would be
     dead, and a new kind with no code here is what
     pipeline.addonlua._source_kind_code refuses at render time."""
@@ -212,7 +212,7 @@ def test_a_pick_with_no_source_label_is_simply_empty(tmp_path):
 
 def test_a_bands_weights_keep_only_the_significant_ones(tmp_path):
     """lane addon-tooltip-polish item 4: the tooltip's verdict scores a
-    hovered item against these, never an insignificant one leveling-bis
+    hovered item against these, never an insignificant one raid-bis
     itself flagged as noise."""
     _write_bis(
         tmp_path,
@@ -337,7 +337,7 @@ def test_a_pick_with_no_source_label_but_a_chance_keeps_chance_fourth(tmp_path):
 
 
 def test_a_band_written_before_chance_existed_has_nil_chance_and_no_alternatives(tmp_path):
-    """bis/<spec>.json files leveling-bis wrote before it emitted `chance`
+    """bis/<spec>.json files raid-bis wrote before it emitted `chance`
     and `runners_up` still load; their picks render exactly as before."""
     old_pick = {
         "slot": "chest",
@@ -394,7 +394,7 @@ def test_the_chance_pick_table_reads_back_in_a_real_lua(tmp_path):
 
 
 def test_a_legacy_band_without_runners_up_takes_two_of_its_alternatives_and_no_chance(tmp_path):
-    """bis files the nightly job wrote before leveling-bis emitted
+    """bis files the nightly job wrote before raid-bis emitted
     `runners_up` already carry `alternatives` (up to three, best first):
     the first two stand in until the next nightly run, chance stays nil."""
     legacy_pick = {
@@ -472,7 +472,7 @@ def test_a_source_with_the_field_separator_refuses_to_pack(tmp_path):
 
 _VERDAN_SOURCE = "Wailing Caverns: Verdan the Everliving"
 
-#: The Arms band-20 main-hand slot as leveling-bis wrote it in the real
+#: The Arms band-20 main-hand slot as raid-bis wrote it in the real
 #: build: its pick, The Axe of Severing (23171), is `client_unconfirmed` in
 #: items.json, so the client never resolves it and the slot fell silent.
 _VERDAN = {"item_id": 6631, "source_kind": "dungeon", "source": _VERDAN_SOURCE}
@@ -876,7 +876,7 @@ def test_the_real_build_breaks_no_pair_or_two_hand_rule():
 
 def test_new_at_band_comes_from_the_final_picks(tmp_path):
     """Band 20's unconfirmed main hand is replaced by band 10's own pick, so
-    the main hand is not new at 20 (leveling-bis's own tag named the
+    the main hand is not new at 20 (raid-bis's own tag named the
     unconfirmed item); the head changed, so it is."""
     _hands_items(
         tmp_path,
@@ -930,7 +930,7 @@ def test_the_real_new_at_band_tags_match_the_final_picks():
 
 
 def test_a_promoted_drop_pick_keeps_its_drop_chance(tmp_path):
-    """leveling-bis's dropChance: loot.json's percent at the pick's own
+    """raid-bis's dropChance: loot.json's percent at the pick's own
     source, as a fraction rounded to six decimals."""
     _severing_items(tmp_path)
     (tmp_path / BUILD / "loot.json").write_text(
@@ -1010,7 +1010,7 @@ def test_no_real_pick_carries_a_chance_the_loot_data_lacks():
                         )
 
 
-# --- Task L1.6: leveling-bis ignores client-unconfirmed items; the packer follows the sim ---
+# --- Task L1.6: raid-bis ignores client-unconfirmed items; the packer follows the sim ---
 
 
 def test_the_only_confirmed_main_hand_is_a_two_hander_so_it_is_adopted_and_the_off_hand_empties(
@@ -1039,7 +1039,7 @@ def test_the_only_confirmed_main_hand_is_a_two_hander_so_it_is_adopted_and_the_o
 
 
 def test_the_shipped_build_has_no_client_unconfirmed_candidate_to_skip():
-    """Ruling 2: leveling-bis drops unconfirmed items before ranking, so the
+    """Ruling 2: raid-bis drops unconfirmed items before ranking, so the
     packer's L1.4 safety net finds nothing in a regenerated build."""
     from pipeline.addonbis import build_bis_with_skips, unconfirmed_skips_line
 
@@ -1051,7 +1051,7 @@ def test_the_shipped_build_has_no_client_unconfirmed_candidate_to_skip():
 
 
 def test_every_real_leveling_bis_pick_is_packed():
-    """No slot leveling-bis published a pick for is emptied by the packer:
+    """No slot raid-bis published a pick for is emptied by the packer:
     an empty slot is one where no confirmed item exists at all."""
     bis = build_bis(Path("builds"), BUILD)
     emptied = []
@@ -1074,7 +1074,7 @@ def test_every_real_leveling_bis_pick_is_packed():
 
 def test_the_drop_chance_lookup_reproduces_every_real_picks_own_chance():
     """The lookup a promoted pick uses gives back exactly the chance
-    leveling-bis wrote for every pick it published with one."""
+    raid-bis wrote for every pick it published with one."""
     from pipeline.addonbis import _drop_chances
 
     chances = _drop_chances(Path("builds"), BUILD)
@@ -1094,14 +1094,14 @@ def test_the_drop_chance_lookup_reproduces_every_real_picks_own_chance():
 
 
 # --- Task L1.7: the packer names a rare spawn's source and a shared trash drop as
-# leveling-bis does ---
+# raid-bis does ---
 
 
 def test_the_chance_lookup_names_a_rare_spawn_rare_and_a_shared_trash_drop_by_its_instance(
     tmp_path,
 ):
-    """_drop_chances keys each rate by the label leveling-bis itself writes:
-    a rare spawn's source ends "(rare)" (sim/cmd/leveling-bis rareLabelSuffix),
+    """_drop_chances keys each rate by the label raid-bis itself writes:
+    a rare spawn's source ends "(rare)" (sim/cmd/raid-bis rareLabelSuffix),
     and a trash drop several creatures share with no rate is the instance
     alone and so carries no chance at all."""
     from pipeline.addonbis import _drop_chances
@@ -1157,7 +1157,7 @@ def test_the_chance_lookup_names_a_rare_spawn_rare_and_a_shared_trash_drop_by_it
 def _rare_ring_build(root: Path, finger2: dict) -> None:
     """A band-20 hunter whose finger2 nothing but a rare spawn's drop
     fills: Signet of the Zhevra, from Swiftmane (a Barrens rare) and a zone
-    source leveling-bis never picks (fix round 1, D1 and D2)."""
+    source raid-bis never picks (fix round 1, D1 and D2)."""
     _write_items(
         root,
         BUILD,
@@ -1213,7 +1213,7 @@ def _rare_ring_build(root: Path, finger2: dict) -> None:
 
 def test_a_rare_pick_nothing_else_covers_keeps_its_rare_label_and_chance(tmp_path):
     """Fix round 1, D5: the "(rare)" label and its chance reach the addon
-    through the Python path, for a pick leveling-bis made and for one the
+    through the Python path, for a pick raid-bis made and for one the
     packer promotes (its chance looked up by the "(rare)" label)."""
     rare = {"item_id": 285330, "source_kind": "world", "source": "Swiftmane (rare)"}
     _rare_ring_build(tmp_path, dict(rare, slot="finger2", chance=0.3))
@@ -1249,7 +1249,7 @@ def test_a_rare_pick_nothing_else_covers_keeps_its_rare_label_and_chance(tmp_pat
 def test_no_real_pick_is_a_rare_spawns_drop_while_another_source_fills_its_slot():
     """Task L1.7's rule on the shipped picks (fix round 1): a pick whose
     source ends "(rare)" only where nothing from another source fills the
-    slot. leveling-bis leaves the pair-mate's pick out of a slot's
+    slot. raid-bis leaves the pair-mate's pick out of a slot's
     alternatives, so beside a rare pick every alternative from another
     source adds nothing to the spec: its score (the pick's score plus its
     dps_delta in reference-stat points) is 0. The addon ships each rare pick

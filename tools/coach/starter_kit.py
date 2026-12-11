@@ -2,7 +2,7 @@
 
 Consumables come from the spec's published raid preset (starter_food), checked against the
 catalogue the coach reads, never a role-wide or resource-wide list. Drills are shared by role;
-a spec whose guide plays a drill differently gives its own text in starter_overrides.DRILL_LINES.
+a spec that plays a drill differently gives its own text in DRILL_LINES.
 """
 
 from __future__ import annotations
@@ -11,8 +11,62 @@ from dataclasses import dataclass
 from typing import Any
 
 from starter_food import band_labels, first_level, preset_food, preset_labels
-from starter_overrides import DRILL_LINES
 from starter_text import number_words
+
+# code -> drill, for a spec that plays a drill differently from its role's shared text.
+DRILL_LINES: dict[str, dict[str, str]] = {
+    "druid-restoration": {
+        "ranks": (
+            "In a raid, keep the top rank on the tank and bind Rejuvenation rank seven for a hurt party member. "
+            "While leveling, use the ranks your level calls for."
+        ),
+        "resource": (
+            "Before the pull, note the mana you should have at the halfway mark. If you are behind it, let the HoTs "
+            "and Swiftmend carry the tank and keep Nature's Swiftness for the save."
+        ),
+    },
+    "paladin-holy": {
+        "ranks": (
+            "Bind the ranks you use: at sixty, Flash of Light rank five on the tank, and in a raid on everyone else too; "
+            "without raid buffs, rank four on the party. Holy Light at its top rank. Rank one is a trap at sixty."
+        ),
+        "resource": (
+            "Before the pull, note the mana you should have at the halfway mark. If you are behind it, heal with "
+            "Flash of Light alone until you catch up."
+        ),
+    },
+    "paladin-protection": {
+        "death": (
+            "From twenty, put Templar's Bulwark on a key you can hit without looking, and press it on trash pulls when your health "
+            "falls to about a third. Divine Shield and Divine Protection wait for Forbearance to fade."
+        ),
+    },
+    "priest-discipline": {
+        "ranks": (
+            "Before forty, bind the Heal rank your level calls for. From forty, bind Greater Heal rank one: "
+            "it is the party's small-hole heal, and the tank's filler too until you learn rank four at fifty-eight. "
+            "From then the tank gets the top rank."
+        ),
+        "resource": (
+            "Before the pull, note your halfway mana. If you are behind it, keep Penance on cooldown, "
+            "hold the shield until you are back on pace, let the filler wait and save Flash Heal for the emergency."
+        ),
+    },
+    "shaman-restoration": {
+        "core_casts": (
+            "When your mana drops below a quarter, drop Mana Tide Totem, then put Healing Stream back when it ends. "
+            "Use mana potions and runes as soon as each fits under your cap."
+        ),
+        "ranks": (
+            "Bind Healing Wave at the rank your level calls for, and at sixty never below rank eight. "
+            "Keep your top rank for Nature's Swiftness."
+        ),
+        "resource": (
+            "Before the pull, note the mana you should have at the halfway mark. If you are behind it, drop Healing "
+            "Wave a rank and let Riptide and Healing Stream carry the small holes."
+        ),
+    },
+}
 
 ROLE_LABEL = {"dps": "damage dealer", "healer": "healer", "tank": "tank"}
 HEALER_CODES = ("core_casts", "uptime", "resource", "ranks", "preparation", "death")

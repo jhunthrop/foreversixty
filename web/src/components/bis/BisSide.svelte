@@ -35,7 +35,7 @@
     weightsHref?: string;
     /** Where to go's one link (the pre-raid list). */
     whereAction?: { label: string; href: string; onclick?: (event: MouseEvent) => void };
-    /** A playstyle's stat order from its guide, shown ranked with no figure while its band has
+    /** A playstyle's stat order from its raid build, shown ranked with no figure while its band has
      *  no weights of its own (style-model.ts: it never borrows the default's). */
     statOrder?: readonly string[];
   } = $props();
@@ -270,7 +270,7 @@
     line-height: 20px;
     font-variant-numeric: tabular-nums;
   }
-  /* The guide's stat order, ranked like its Stat priority, until the band has weights. */
+  /* The raid build's stat order, ranked, until the band has weights. */
   .bis-stat-order {
     display: flex;
     flex-direction: column;

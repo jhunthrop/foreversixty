@@ -10,7 +10,7 @@ import { describe, expect, it } from 'vitest';
 import activeBuild from '../../data/active-build.json';
 import { appGuideIndex, appGuides, appTiers } from '../app-data/app-files';
 import { specIconSrc } from '../guild/raid-spec';
-import { dataUrl } from '../planner/load';
+import { dataUrl } from '../game/load';
 import { SPEC_BY_KEY, SPEC_ICON_BUILD, SPECS } from '../sim/specs';
 import { specIconByName } from '../ui/select-options';
 import { loadLandingData } from './landing-build';

@@ -3,8 +3,8 @@
 // out of the component so the bulk-versus-run choice is tested directly rather than through
 // a page whose talent and item files only arrive after mount.
 import { buildCodeFor } from '../addon/build-code';
-import type { TalentIndex } from '../planner/rules';
-import type { Item } from '../planner/types';
+import type { TalentIndex } from '../game/rules';
+import type { Item } from '../game/types';
 import { requestKind, type BulkResult } from './bulk-types';
 import { winningGear, winningTalents } from './combos';
 import type { SimResult } from './types';

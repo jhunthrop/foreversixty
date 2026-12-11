@@ -11,7 +11,7 @@ import { rateUnitFor, type SlotScoreUnit } from './tank-view';
 import type { BisStatWeight } from './types';
 
 /** `melee_haste`/`spell_haste` -- the only two haste ids a spec's own `weight_stats` ever
- *  carries (`sim/cmd/leveling-bis/report.go`'s own `isHasteStat`, mirrored here client-side
+ *  carries (`sim/cmd/raid-bis/report.go`'s own `isHasteStat`, mirrored here client-side
  *  for the same reason: vanilla haste has no rating conversion in this ruleset and is not
  *  comparable point-for-point against a primary/rating stat -- owner correction,
  *  2026-09-30). Never a table row on this rail; see `hasteCaptionFor` below. */
@@ -28,7 +28,7 @@ export interface ScaleFactors {
 /** `scale_factor`/`dps_per_point`/`scale_error` for every row in `weights`, one `ScaleFactors`
  *  per stat id, plus the stat id every `scaleFactor` was normalized against (`""` when none
  *  qualified). Reads the ranker's own published fields
- *  (`sim/cmd/leveling-bis/report.go`'s own `normalizeScaleFactors`) when present; otherwise
+ *  (`sim/cmd/raid-bis/report.go`'s own `normalizeScaleFactors`) when present; otherwise
  *  computes the identical numbers here (this lane's brief: "the rail must fall back
  *  gracefully on a JSON that lacks the new fields"), mirroring that function's own rule
  *  exactly -- the significant, non-haste row with the largest `weight` is the anchor; a band

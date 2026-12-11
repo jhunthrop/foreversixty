@@ -3,7 +3,7 @@
 // 2026-10-25-discord-notifications section 10). None of them ever carries the webhook URL back:
 // the API answers the block that `/v1/me` carries. A success writes nothing itself: the caller
 // patches the cached `/v1/me` with `patchMeDiscord`, so the page updates in place.
-import { API_BASE_URL } from '../planner/config';
+import { API_BASE_URL } from '../config';
 import { AccountError, meKey, requestEnvelope } from './api';
 import type { DiscordEvents, DiscordNotifications, Me } from './api';
 import { setQueryData } from '../data/query';

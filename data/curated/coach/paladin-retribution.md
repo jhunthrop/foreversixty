@@ -4,10 +4,9 @@ role: dps
 status: starter
 version: starter edition
 sources:
-  - web/src/content/guides/paladin/retribution.md
-  - data/curated/apl/paladin-retribution.json
-  - data/builds/1.60.1.70790/spellconst/paladin.json
+  - data/curated/coach/paladin-retribution.md
   - sim/request/raid-consumes.json
+  - data/curated/presets.json
   - logs/engine/mechanics/consumables/catalogue.json
   - data/curated/specs.json
 reviewed: wow-player, 2026-10-28
@@ -18,20 +17,6 @@ reviewed: wow-player, 2026-10-28
 This is the best Retribution Paladin on Forever. Retribution is a two-handed Seal fighter: keep a Seal up, Judge every eight seconds, Holy Strike on cooldown, and finish with an instant Hammer of Wrath.
 
 ## What they know
-
-**The priority, in words.** Your buttons, in the order you press them. Where a button has a reason or a condition, it follows the name.
-
-- Put a Blessing of Might on yourself if nobody has given you one.
-- Seal of the Crusader about a second and a half before the pull, then Judge it on your first swing. Skip it if another paladin's Crusader Judgement is up.
-- Judgement on cooldown. It is off the global cooldown, so press it the moment it is ready.
-- Exorcism from twenty, on cooldown, against Undead and Demons only.
-- Hammer of Wrath from forty-four, below twenty percent target health, at its highest rank.
-- Seal of Righteousness while leveling, at the top rank you have trained, straight after the opening Crusader Judgement. Recast it in its last second. With Unsealed Wrath it is your Seal whenever your mana falls behind the fight.
-- Seal of Command once you have Unsealed Wrath, in a dungeon or a raid. Three swings store three Commands and the twist is under way. Twist only while your mana is at least four fifths of the fight left.
-- Holy Strike on cooldown, every ten seconds. It spends the globals Seal upkeep leaves free.
-- Consecration from twenty and last, while the mana left after it still pays for your seal, Judgement and Holy Strike. Do not let your mana fall far behind the fight.
-- Blessing of Wisdom.
-- Holy Wrath from fifty, only against a pack of Undead or Demons: on anything else it does nothing.
 
 **The mistakes to look for, by finding.**
 - Core abilities under-used: a button the priority list wants sitting ready while something lower went first.

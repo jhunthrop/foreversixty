@@ -4,7 +4,7 @@
      500; items keep their quality colour), `glabel` (a bold-only paragraph as a 12 px caps label),
      and the modifiers `ruled` (a fact list with gold marks and hairlines), `cols` (two columns from
      1024), `plus` / `minus` (Strengths and Weaknesses marks). The html is the build's own render
-     of committed markdown (lib/guides/markdown.ts), never user input. -->
+     of committed markdown (lib/content-pages/markdown.ts), never user input. -->
 <script lang="ts">
   type ProseMod = 'lane' | 'ruled' | 'cols' | 'plus' | 'minus';
 

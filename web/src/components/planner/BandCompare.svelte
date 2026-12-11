@@ -25,7 +25,7 @@
   } from '../../lib/planner/band-compare';
   import { bandRangeLabel } from '../../lib/planner/band-title';
   import { bandCompareCopy } from '../../lib/planner/copy';
-  import { levelReached, pointsAvailableAt } from '../../lib/planner/derive';
+  import { levelReached, pointsAvailableAt } from '../../lib/game/derive';
   import type { PlannerStore } from '../../lib/planner/store.svelte';
   import { siblingSpecNames, specDisplayName } from '../../lib/sim/spec-label';
   import { specKeyFor } from '../../lib/addon/score';

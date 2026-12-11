@@ -118,6 +118,9 @@ jobs:
       - name: the Play upload
         if: vars.LAUNCH_MODE != 'true'
         run: node --test tools/tests/*.test.ts
+      - name: the raid-build carry onto a new client's talent trees
+        if: vars.LAUNCH_MODE != 'true'
+        run: node --test tools/tests/test_carry_raid_builds.mjs
       - name: shellcheck
         run: shellcheck tools/*.sh tools/engine/*.sh tools/tests/*.sh tools/engine/tests/*.sh
       - name: actionlint

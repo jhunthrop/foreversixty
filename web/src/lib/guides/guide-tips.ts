@@ -22,9 +22,10 @@ import {
   type SpellTipRow,
   type TalentTipEntry,
 } from '../tooltips/game-tip';
-import { buildIconExists, spellIcons } from '../data/build-files';
-import { buildItemCatalog, readBuildJson } from './build-files';
-import { loadTalentFile, type DecodedTreeView } from './build-tree';
+import { buildIconExists, readBuildJson, spellIcons } from '../data/build-files';
+import { buildItemCatalog } from './build-files';
+import { loadTalentFile } from '../game/talent-file';
+import type { DecodedTreeView } from './build-tree';
 import { guideGearExtras, type GearExtras } from './gear-extras';
 import { loadGuideBis, type GuideBis } from './guide-bis';
 import type { ProseTarget } from './prose-tips';

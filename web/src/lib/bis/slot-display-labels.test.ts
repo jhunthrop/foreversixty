@@ -1,6 +1,6 @@
 // web/src/lib/bis/slot-display-labels.test.ts
 import { describe, expect, it } from 'vitest';
-import { SLOT_LABELS } from '../planner/types';
+import { SLOT_LABELS } from '../game/types';
 import {
   SLOT_DISPLAY_LABELS,
   isRelicSlot,
