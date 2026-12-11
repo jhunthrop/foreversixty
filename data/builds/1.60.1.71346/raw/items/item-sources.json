@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T16:38:22.113139+00:00",
+ "generated_at": "2026-12-11T23:50:11.614016+00:00",
  "source": {
   "wowhead": {
    "note": "scraped per item id, ONLY for ids the fork database names no source for at all; see pipeline.wowhead_item_sources for the URL pattern, the four listviews read, and the politeness rules. An item no page covers yet may instead carry the drop rows wowhead's gear-planner payload states for it (pipeline.planner_sources)."
