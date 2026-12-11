@@ -12,6 +12,7 @@ import {
   CHARACTER,
   CHARACTER_PATH,
   CHARACTER_URL,
+  GEAR,
   OWNER_SCORE,
   ownerMeAnswer,
   routeCharacterSearch,
@@ -98,6 +99,24 @@ test('a character with ranked fights and no score yet says so and draws no Figur
   await expect(page.getByTestId('character-no-logs')).toHaveText('No Forever Score yet.');
   await expect(page.getByTestId('character-score-figure')).toHaveCount(0);
   await expect(page.getByTestId('character-score')).not.toContainText(/\b0\b/);
+});
+
+// Raid first (ruling 6): below level 60 the page keeps the gear and the raid BiS link but shows
+// no Forever Score and no upgrades.
+test('level 45 character page has gear and raid BiS, no score, no upgrades', async ({ page }) => {
+  await stub(page, { ...CHARACTER.data, ...GEAR, character: { ...CHARACTER.data.character, level: 45 } });
+  await page.goto(CHARACTER_PATH);
+
+  await expect(page.getByTestId('character')).toBeVisible();
+  await expect(page.getByTestId('character-gear-section')).toBeVisible();
+  await expect(page.getByTestId('character-score')).toHaveCount(0);
+  await expect(page.getByTestId('character-score-figure')).toHaveCount(0);
+  await expect(page.getByTestId('character-upgrades')).toHaveCount(0);
+  for (const href of await page.locator('a[href^="/bis/"]').evaluateAll((links) =>
+    links.map((link) => link.getAttribute('href') ?? ''),
+  )) {
+    expect(href).not.toMatch(/#levels-|\/60(\/|\?|$)/);
+  }
 });
 
 test('a score its owner hid is no score block at all: no figure, no "no logs", no label', async ({

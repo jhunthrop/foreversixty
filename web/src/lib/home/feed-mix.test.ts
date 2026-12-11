@@ -105,12 +105,12 @@ describe('feed mix', () => {
         spec: 'hunter-beast-mastery',
         href: '/bis/hunter/beast-mastery',
       }),
-      row('floor:guide:hunter-beast-mastery', 20, {
+      row('floor:changelog:hunter-beast-mastery', 20, {
         kind: 'site',
-        tag: 'guides',
+        tag: 'patch',
         spec: 'hunter-beast-mastery',
       }),
-      row('floor:guide:warrior-fury', 5, { kind: 'site', tag: 'guides', spec: 'warrior-fury' }),
+      row('floor:changelog:warrior-fury', 5, { kind: 'site', tag: 'patch', spec: 'warrior-fury' }),
     ];
     const api = [
       sim('s', 1, 'Vessa', '71.2'),
@@ -124,7 +124,7 @@ describe('feed mix', () => {
       ownGuild: GUILD,
       raidOnPlaque: false,
     });
-    expect(rows.map((r) => r.id)).toEqual(['s', 'floor:guide:hunter-beast-mastery', 'bis', 'a', 'b', 'c']);
+    expect(rows.map((r) => r.id)).toEqual(['s', 'floor:changelog:hunter-beast-mastery', 'bis', 'a', 'b', 'c']);
     expect(rows[1].tag).toBe('your_spec');
   });
 

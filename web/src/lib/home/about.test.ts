@@ -7,7 +7,6 @@ const FACTS: AboutFacts = {
   readAt: '2026-11-11T07:32:30Z',
   bisRankedAt: '2026-11-10T06:00:00Z',
   bisSpecs: new Set(SPECS.map((spec) => spec.spec)),
-  bands: { first: 20, last: 60 },
   raids: { day: '2026-12-09T00:00:00.000Z', open: false },
   ranked: [
     { name: 'Saltspine', slug: 'saltspine', size: 5 },
@@ -18,10 +17,11 @@ const FACTS: AboutFacts = {
 const prose = (parts: readonly Part[]) => parts.map((part) => part.text).join('');
 
 describe('aboutView', () => {
-  it('reads every fact from the data: bands, build, read day, ranking day, raid day', () => {
+  it('reads every fact from the data: build, read day, ranking day, raid day', () => {
     const view = aboutView(FACTS);
     const text = view.paragraphs.map(prose).join('\n');
-    expect(text).toContain('Every spec has BiS for each ten-level band from 20 to 60');
+    expect(text).toContain('Every spec has BiS at level 60, ranked on its raid build');
+    expect(text).not.toMatch(/guide|planner|leveling|ten-level/i);
     expect(view.build).toBe('Client build 1.60.1.70790, read 11 Nov. BiS ranked 10 Nov.');
     expect(text).toContain("opens on 9 Dec with Barrow Deeps, Hyjal Summit and Onyxia's Lair.");
   });

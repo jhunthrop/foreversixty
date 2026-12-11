@@ -8,9 +8,6 @@ describe('floor', () => {
     bis: [
       { spec: 'warrior-fury', generatedAt: '2026-11-06T14:52:10Z', href: '/bis/warrior/fury', icon: 'f' },
     ],
-    guides: [
-      { spec: 'warrior-fury', updated: '2026-11-04T00:00:00.000Z', href: '/guides/warrior/fury', icon: 'f' },
-    ],
     changelog: [{ id: 'c1', title: 'Raid sign-ups show spec.', date: '2026-11-05T00:00:00.000Z' }],
   };
 
@@ -20,7 +17,6 @@ describe('floor', () => {
       'floor:raids',
       'floor:bis:warrior-fury',
       'floor:changelog:c1',
-      'floor:guide:warrior-fury',
     ]);
     expect(floor[0]?.date_only).toBe(true);
     expect(floor.every((row) => row.kind === 'site')).toBe(true);
@@ -31,13 +27,12 @@ describe('floor', () => {
     expect(bis?.segments.map((s) => s.text).join('')).toBe('Best in slot refreshed for Fury Warrior');
     expect(bis?.spec).toBe('warrior-fury');
     expect(bis?.crest).toBe('warrior');
-    expect(buildFloor(inputs).find((row) => row.id === 'floor:guide:warrior-fury')?.crest).toBe('warrior');
   });
 
   it('tags a BiS refresh Best in slot, the same tag the API gives a bis_change row', () => {
     const floor = buildFloor(inputs);
     expect(floor.find((row) => row.id === 'floor:bis:warrior-fury')?.tag).toBe('best_in_slot');
-    expect(floor.find((row) => row.id === 'floor:guide:warrior-fury')?.tag).toBe('guides');
+    expect(floor.some((row) => row.id.startsWith('floor:guide:'))).toBe(false);
   });
 
   it('drops the raid row once raids are open', () => {

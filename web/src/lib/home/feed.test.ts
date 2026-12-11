@@ -41,7 +41,7 @@ describe('feed', () => {
   });
 
   it('fills a quiet filter to five from the floor, and only with the spec on Your spec', () => {
-    const floor = [row('raid'), row('fury', { spec: 'warrior-fury', tag: 'guides' }), row('a'), row('b')];
+    const floor = [row('raid'), row('fury', { spec: 'warrior-fury', tag: 'best_in_slot' }), row('a'), row('b')];
     expect(withFloor([row('1'), row('2')], floor, 'all', undefined).map((r) => r.id)).toEqual([
       '1',
       '2',

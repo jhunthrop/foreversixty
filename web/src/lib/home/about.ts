@@ -24,9 +24,8 @@ export interface AboutFacts {
   readAt: string | null;
   /** The newest BiS ranking (ISO), or null when no spec has a file. */
   bisRankedAt: string | null;
-  /** The specs with a BiS file, and the bands every file covers. */
+  /** The specs with a BiS file. */
   bisSpecs: ReadonlySet<string>;
-  bands: { first: number; last: number } | null;
   /** The first tier's opening (ISO) and whether it has passed; null when no date is set. */
   raids: { day: string; open: boolean } | null;
   /** The most-logged ranked encounters, most kills first. */
@@ -63,17 +62,11 @@ export function listParts(items: readonly Part[]): Part[] {
   });
 }
 
-function gearParagraph(facts: AboutFacts): Part[] {
-  const bands =
-    facts.bands === null ? '' : ` for each ten-level band from ${facts.bands.first} to ${facts.bands.last}`;
+function gearParagraph(): Part[] {
   return [
-    text(`Every spec has `),
+    text('Every spec has '),
     link('BiS', '/bis'),
-    text(`${bands}, each piece with its quest, dungeon or vendor, a `),
-    link('guide', '/guides'),
-    text(" written for Forever's changes, and talent builds you can open in the "),
-    link('planner', '/planner'),
-    text('.'),
+    text(' at level 60, ranked on its raid build, each piece with the quest, dungeon, vendor or boss it comes from.'),
   ];
 }
 
@@ -143,9 +136,9 @@ function bisRoles(facts: AboutFacts): AboutView['roles'] {
 
 export function aboutView(facts: AboutFacts): AboutView {
   return {
-    paragraphs: [gearParagraph(facts), simParagraph(), raidParagraph(facts)],
+    paragraphs: [gearParagraph(), simParagraph(), raidParagraph(facts)],
     build: buildLine(facts),
     roles: bisRoles(facts),
-    bisMeta: facts.bands === null ? undefined : `Levels ${facts.bands.first} to ${facts.bands.last}`,
+    bisMeta: facts.bisSpecs.size === 0 ? undefined : 'Level 60',
   };
 }

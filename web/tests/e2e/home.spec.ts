@@ -44,7 +44,7 @@ test.describe('signed in', () => {
       '/icons/hd/specs/warrior-fury.webp',
     );
     await expect(hero.getByTestId('tier-answer-bis')).toBeInViewport();
-    await expect(hero.getByTestId('tier-answer-guide')).toBeInViewport();
+    await expect(hero.getByTestId('tier-answer-guide')).toHaveCount(0);
     await expect(page.getByTestId('home-gap-upgrade')).toHaveCount(3);
     for (const row of await page.getByTestId('home-gap-upgrade').all()) await expect(row).toBeInViewport();
     await expect(page.getByTestId('home-gap-count')).toHaveText(/^\d+$/);

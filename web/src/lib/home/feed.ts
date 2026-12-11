@@ -9,7 +9,6 @@ import {
   sharedFeedFailed,
   sharedFeedLogsEmpty,
   sharedFeedTagBestInSlot,
-  sharedFeedTagGuides,
   sharedFeedTagLogs,
   sharedFeedTagPatch,
   sharedFeedTagRankings,
@@ -21,9 +20,8 @@ import {
 import { compactAgo, weekdayDayMonth } from '../dates';
 
 export type FeedFilter = 'all' | 'spec' | 'guild' | 'logs';
-/** The API's tags (one per event kind, api/internal/activity KindTag) plus `guides`, which only
- *  the floor's guide-update rows carry. */
-export type FeedTag = 'your_spec' | 'logs' | 'rankings' | 'best_in_slot' | 'guides' | 'your_guild' | 'patch';
+/** The API's tags (one per event kind, api/internal/activity KindTag). */
+export type FeedTag = 'your_spec' | 'logs' | 'rankings' | 'best_in_slot' | 'your_guild' | 'patch';
 export type FeedKind =
   | 'log_upload'
   | 'boss_kill'
@@ -95,7 +93,6 @@ export const feedCopy = {
     logs: sharedFeedTagLogs,
     rankings: sharedFeedTagRankings,
     best_in_slot: sharedFeedTagBestInSlot,
-    guides: sharedFeedTagGuides,
     your_guild: sharedFeedTagYourGuild,
     patch: sharedFeedTagPatch,
   } satisfies Record<FeedTag, string>,
