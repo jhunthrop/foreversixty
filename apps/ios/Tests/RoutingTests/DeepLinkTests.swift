@@ -46,7 +46,7 @@ struct DeepLinkTests {
         #expect(character == .character(region: "eu", ruleset: "normal", name: "jäger"))
         #expect(DeepLink(url: URL(string: "https://foreversixty.gg/app/raid/2/41/night")!) == .raidNight(guild: 2, raid: 41))
         #expect(DeepLink(url: URL(string: "https://foreversixty.gg/app/guild/7")!) == .guild(guild: 7))
-        #expect(DeepLink(url: URL(string: "https://foreversixty.gg/app/bis/warrior-fury/40")!) == .bis(spec: "warrior-fury", band: "40"))
+        #expect(DeepLink(url: URL(string: "https://foreversixty.gg/app/bis/warrior-fury")!) == .bis(spec: "warrior-fury"))
         #expect(DeepLink(url: URL(string: "https://foreversixty.gg/app/sim/abc")!) == .sim(id: "abc"))
         #expect(DeepLink(url: URL(string: "https://foreversixty.gg/app/you/notifications")!) == .notifications)
         #expect(DeepLink(url: URL(string: "https://foreversixty.gg/app/you/plan")!) == .plan)

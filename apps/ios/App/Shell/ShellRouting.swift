@@ -3,8 +3,8 @@ import SwiftUI
 
 /// Where links, pushes and intents land (flows spec F4, F6): each screen pushed under its tab.
 extension RootView {
-    /// Sim, report, rankings, player and guide links land under Home (lanes F5, F10, F11, F9),
-    /// list links under Gear (lane F9), raid links under Guild (lane F4), the account's under Home.
+    /// Sim, report, rankings and player links land under Home (lanes F5, F10, F11), list and tier
+    /// links under Gear, raid links under Guild (lane F4), the account's under Home.
     func openLink(_ link: DeepLink) {
         // F6: the site's own pages open the app's screen for them, under its tab.
         if let app = siteLink(link) {
@@ -17,9 +17,6 @@ extension RootView {
             bisRouter.openTiers()
         } else if case let .guildRaidPage(region, ruleset, guildName, raid) = link {
             openGuildRaid(region: region, ruleset: ruleset, slug: guildName, raid: raid, url: link.url)
-        } else if PlannerRouter.handles(link) {
-            // Lane F13: with the switch off, a pasted /b/ link opens the site's page instead.
-            if !plannerRouter.open(link), case .sharedBuild = link { openURL(link.url) }
         } else if SimsRouter.handles(link) {
             guard environment.isAvailable(.sims) else { return }
             shell.selection = .home
@@ -32,10 +29,6 @@ extension RootView {
             guard environment.isAvailable(.rankings) else { return }
             shell.selection = .home
             rankingsRouter.open(link)
-        } else if GuidesRouter.handles(link) {
-            guard environment.isAvailable(.guides) else { return }
-            guidesRouter.open(link)
-            shell.push(.guides, on: .home)
         } else if BisRouter.handles(link) {
             guard environment.isAvailable(.bis) else { return }
             shell.selection = .gear
@@ -54,10 +47,7 @@ extension RootView {
         case let .simPage(id): .sim(id: id)
         case let .reportPage(id): .report(id: id)
         case let .characterPage(region, ruleset, name): .player(region: region, ruleset: ruleset, name: name)
-        case let .bisPage(className, spec): .bis(spec: "\(className)-\(spec)", band: BisRouter.raidLinkBand)
-        case let .guidePage(className, spec): .guide(className: className, spec: spec)
-        case let .guidesClassPage(className):
-            guidesRouter.openClass(className) ? .guides : nil
+        case let .bisPage(className, spec): .bis(spec: "\(className)-\(spec)")
         default: nil
         }
     }

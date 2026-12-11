@@ -177,13 +177,13 @@ final class BackfillCaptureTests: XCTestCase {
         app.tabBars.buttons["Home"].tap()
         CaptureLaunch.switchCharacter(app, to: "Gorvash")
         CaptureLaunch.openMenu(app)
-        tapSteps(app, "Planner", "menu-06-planner")
+        tapSteps(app, "Rankings", "menu-06-rankings")
         app.tabBars.buttons["Guild"].tap()
         sleep(2)
-        save("menu-07-raid-after-planner")
+        save("menu-07-raid-after-rankings")
         app.tabBars.buttons["Home"].tap()
         sleep(2)
-        save("menu-08-home-after-planner")
+        save("menu-08-home-after-rankings")
     }
 
     // MARK: Round 4 (i2): the officer's Raid tab, the drawer in flight, the push landings

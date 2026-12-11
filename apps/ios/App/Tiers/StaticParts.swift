@@ -7,30 +7,19 @@ enum StaticLayout {
     static let gutter: CGFloat = 16
     static let sectionGap: CGFloat = 22
     static let cardPadding: CGFloat = 14
-    static let headIcon: CGFloat = 56
     static let rowIcon: CGFloat = 40
     static let tierIcon: CGFloat = 36
-    static let crest: CGFloat = 44
-    static let chip: CGFloat = 36
-    static let chipDisc: CGFloat = 22
-    static let yourCard: CGFloat = 80
     static let tierRow: CGFloat = 68
     /// The skeleton's stand-in for a row's figure column.
     static let tierFigure: CGFloat = 56
     static let yoursEdge: CGFloat = 3
     static let dateBlock = CGSize(width: 56, height: 48)
-    static let factionMark: CGFloat = 24
     static let glyph: CGFloat = 18
-    /// The guide's section strip: 36 pt pills with their padding.
-    static let stripHeight: CGFloat = 52
-    /// A section counts as current once its top passes under the strip.
-    static let currentThreshold: CGFloat = 80
     static let tabBarClearance: CGFloat = 96
-    static let chipNumberSize: CGFloat = 12
 }
 
-/// A group's head over the ground (Overview, All classes, Rotation, What changed): `SectionTitle`, as
-/// Android's, with the spec's 22 pt above it.
+/// A group's head over the ground (What changed): `SectionTitle`, as Android's, with the spec's
+/// 22 pt above it.
 struct StaticSectionLabel: View {
     let text: String
 
@@ -64,29 +53,28 @@ struct StaticLinkRow: View {
     }
 }
 
-/// `Sources`: one quiet disclosure at an entry's foot; each label opens its page.
+/// An entry's sources at its foot, open: each label names its page and opens it.
 struct StaticSources: View {
     let sources: [GuideSourceLink]
-    @State private var isOpen = false
     @Environment(\.openURL) private var openURL
 
     var body: some View {
-        if !sources.isEmpty {
-            DisclosureGroup(isExpanded: $isOpen) {
-                VStack(alignment: .leading, spacing: 0) {
-                    ForEach(sources, id: \.url) { source in
-                        if let url = URL(string: source.url) {
-                            StaticLinkRow(text: source.label, systemImage: "arrow.up.right") { openURL(url) }
-                        }
-                    }
+        let links = sources.compactMap { source in URL(string: source.url).map { SourceLink(label: source.label, url: $0) } }
+        if !links.isEmpty {
+            VStack(alignment: .leading, spacing: 0) {
+                ForEach(links) { link in
+                    StaticLinkRow(text: link.label, systemImage: "arrow.up.right") { openURL(link.url) }
                 }
-            } label: {
-                Text(Copy.guidesSources).font(ScaledType.bodyStrong).foregroundStyle(FSColor.ledgerInk1)
             }
-            .tint(FSColor.ledgerInk2)
-            .padding(StaticLayout.cardPadding)
             .quietCard()
         }
+    }
+
+    private struct SourceLink: Identifiable {
+        let label: String
+        let url: URL
+
+        var id: URL { url }
     }
 }
 

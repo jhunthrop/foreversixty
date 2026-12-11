@@ -19,7 +19,7 @@ struct ChangesView: View {
             StaticSectionLabel(text: Copy.changesList)
             switch changelog {
             case .loading: SkeletonBar(width: nil, height: 240)
-            case .notCached: StaticNotCached(text: Copy.guidesListNotCached)
+            case .notCached: StaticNotCached(text: Copy.tiersListNotCached)
             case .failed: ReportsErrorCard(text: Copy.changesError, retry: retry)
             case let .loaded(file, _):
                 StaticCardRows(items: ChangelogLogic.rows(file)) { row in

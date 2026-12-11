@@ -147,7 +147,7 @@ struct ProfileMenuSummaryTests {
     @Test("the tools and the account rows, in the owner's order, with their lines")
     func rows() {
         let summary = MenuTestData.summary([MenuTestData.thandrel])
-        #expect(summary.tools.map(\.title) == [Copy.sharedNavGuides, Copy.sharedNavTierList, Copy.sharedNavChangelog, Copy.sharedNavSim, Copy.sharedNavReports, Copy.sharedNavPlanner, Copy.sharedNavRankings])
+        #expect(summary.tools.map(\.title) == [Copy.sharedNavTierList, Copy.sharedNavChangelog, Copy.sharedNavSim, Copy.sharedNavReports, Copy.sharedNavRankings])
         #expect(summary.account.map(\.line) == [
             "Gear and sims, guild ladder, tiers off", "3 signed in · newest iPhone 17", "26.6 MB on this phone", "Sign out, delete account",
         ])
@@ -158,7 +158,7 @@ struct ProfileMenuSummaryTests {
         let summary = MenuTestData.summary(nil)
         #expect(summary.you == nil)
         #expect(summary.account.isEmpty)
-        #expect(summary.tools.map(\.destination) == [.guides, .tiers, .patchNotes, .planner, .rankings])
+        #expect(summary.tools.map(\.destination) == [.tiers, .patchNotes, .rankings])
     }
 
     @Test("round 6, row 1: the Notifications value says what a player misses")
@@ -191,15 +191,15 @@ struct AppShellTests {
     @Test("a link to a menu screen selects its tab and pushes there")
     func push() {
         let shell = AppShell(selection: .activity)
-        shell.push(.guides, on: .home)
+        shell.push(.rankings, on: .home)
         #expect(shell.selection == .home)
-        #expect(shell.pushed[.home] == .guides)
+        #expect(shell.pushed[.home] == .rankings)
     }
 
     @Test("account links land under Home")
     func accountLinks() {
         #expect(RootView.accountDestination(.notifications) == .notifications)
-        #expect(RootView.accountDestination(.guides) == nil)
+        #expect(RootView.accountDestination(.tiersPage) == nil)
     }
 }
 

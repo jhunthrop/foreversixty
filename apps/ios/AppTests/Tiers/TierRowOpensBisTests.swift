@@ -1,6 +1,7 @@
 @testable import ForeverSixty
 import Foundation
 import Models
+import Routing
 import Testing
 
 /// Ruling 11: a tier row opens that spec's level 60 raid list in Gear.
@@ -32,6 +33,17 @@ struct TierRowOpensBisTests {
         #expect(first != nil)
         router.openTiers()
         #expect(router.tiersRequest != first)
+    }
+
+    @MainActor
+    @Test("/app/bis/warrior-fury opens Gear on warrior fury 60")
+    func theBisLinkOpensTheRaidList() throws {
+        let link = try #require(DeepLink(url: URL(string: "https://foreversixty.gg/app/bis/warrior-fury")!))
+        #expect(BisRouter.handles(link))
+        let router = BisRouter()
+        router.open(link)
+        #expect(router.request?.spec == "warrior-fury")
+        #expect(router.request?.range == .raid)
     }
 }
 

@@ -51,15 +51,6 @@ extension RootView {
         case .tiers, .patchNotes:
             // Never pushed: these rows select Gear's Tiers and Activity's What changed (openMenuRow).
             EmptyView()
-        case .guides:
-            GuidesScreen(
-                dependencies: .live(environment, session: session), session: session,
-                router: guidesRouter,
-                openBis: { gear in
-                    shell.selection = .gear
-                    bisRouter.openRaid(spec: gear.spec, band: gear.band)
-                }
-            )
         case .sims:
             if let deps = HomeDependencies.live(environment).sims {
                 SimsScreen(dependencies: deps, router: simsRouter)
@@ -79,8 +70,6 @@ extension RootView {
                     reportsAccount: ReportsAccount.of(me, current: session?.currentCharacter), encounter: nil
                 )
             }
-        case .planner:
-            YourBuildsScreen(dependencies: plannerRouter.dependencies, router: plannerRouter, newBuild: plannerNewBuild())
         case .notifications:
             NotificationSettingsScreen(service: LiveNotificationSettingsService(client: environment.client))
         case .devices, .offlineData:

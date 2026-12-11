@@ -11,7 +11,7 @@ enum GearSegment: String, CaseIterable, Identifiable, Sendable {
     var title: String {
         switch self {
         case .gear: AppTab.gear.title
-        case .tiers: Copy.guidesSegmentTiers
+        case .tiers: Copy.tiersSegment
         }
     }
 
@@ -30,7 +30,7 @@ enum GearSegment: String, CaseIterable, Identifiable, Sendable {
 enum GearTiers {
     /// A tier row opens that spec's level 60 raid list in Gear.
     static func request(_ row: TierRow) -> BisRequest {
-        BisRequest(spec: row.spec, range: BisRange(band: BisRange.lastBand, preset: BisRange.raidPreset))
+        BisRequest(spec: row.spec, range: .raid)
     }
 }
 
@@ -60,7 +60,7 @@ struct GearTiersPage: View {
     var body: some View {
         ScrollView {
             BandPage {
-                PageTitle(Copy.guidesSegmentTiers) {
+                PageTitle(Copy.tiersSegment) {
                     if case let .loaded(_, since) = phase, let since {
                         Text(Copy.offlineStrip(time: OfflineStamp.format(since, now: now)))
                             .type(RowType.sub).foregroundStyle(FSColor.ledgerInk2)

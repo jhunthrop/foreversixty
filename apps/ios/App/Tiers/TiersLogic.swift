@@ -47,6 +47,9 @@ struct TierRowModel: Identifiable, Equatable, Sendable {
     let count: Int
     let isYours: Bool
 
+    /// Joins the spoken parts: `..., Troll, tied`.
+    private static let a11ySeparator = ", "
+
     var id: String { row.spec }
     /// `S` to `D` on a DPS list; nil on tank and healer lists.
     var letter: String? { row.tier }
@@ -64,7 +67,7 @@ struct TierRowModel: Identifiable, Equatable, Sendable {
                 name: row.name, rank: "\(row.rank)", count: "\(count)", tier: tier,
                 gap: Copy.tiersA11yGap(n: Self.spokenPercent(row.gapPercent)), race: row.race
             )
-        return row.tie == nil ? base : [base, Copy.tiersA11yTie].joined(separator: GuideCopy.listSeparator)
+        return row.tie == nil ? base : [base, Copy.tiersA11yTie].joined(separator: Self.a11ySeparator)
     }
 
     private static func spokenPercent(_ value: Double) -> String {

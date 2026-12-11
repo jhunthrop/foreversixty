@@ -9,9 +9,9 @@ enum RoleLabel {
 
     static func label(_ role: String) -> String {
         switch role {
-        case healer: Copy.guidesRoleHealer
-        case tank: Copy.guidesRoleTank
-        default: Copy.guidesRoleDps
+        case healer: Copy.tiersRoleHealer
+        case tank: Copy.tiersRoleTank
+        default: Copy.tiersRoleDps
         }
     }
 }

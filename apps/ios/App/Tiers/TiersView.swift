@@ -18,7 +18,7 @@ struct TiersView: View {
             TierChips(choice: choice, select: select)
             switch phase {
             case .loading: TiersSkeleton()
-            case .notCached: StaticNotCached(text: Copy.guidesListNotCached)
+            case .notCached: StaticNotCached(text: Copy.tiersListNotCached)
             case .failed: LoadError(Copy.tiersError, retryLabel: Copy.commonTryAgain, retry: retry)
             case let .loaded(file, _): loaded(TiersLogic.list(file, choice: choice), build: file.build)
             }
