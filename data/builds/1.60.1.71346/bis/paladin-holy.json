@@ -1,8 +1,8 @@
 {
   "spec": "paladin-holy",
   "build": "1.60.1.71346",
-  "engine_version": "a656e5428",
-  "generated_at": "2026-12-10T20:55:00Z",
+  "engine_version": "78d1f00bf",
+  "generated_at": "2026-12-11T00:20:14Z",
   "bands": [
     {
       "spec": "paladin-holy",
@@ -1099,8 +1099,8 @@
         "finger2: Minor Channeling Ring",
         "main_hand: Taskmaster Axe"
       ],
-      "weights_run_seconds": 4.755980773,
-      "verify_run_seconds": 34.423909912,
+      "weights_run_seconds": 4.829931024,
+      "verify_run_seconds": 34.705762502000006,
       "coverage": {
         "back": {
           "eligible": 104,
@@ -2312,8 +2312,8 @@
         "finger2: Lavishly Jeweled Ring",
         "main_hand: Taskmaster Axe"
       ],
-      "weights_run_seconds": 4.755980773,
-      "verify_run_seconds": 31.653124603,
+      "weights_run_seconds": 4.829931024,
+      "verify_run_seconds": 31.878476298,
       "coverage": {
         "back": {
           "eligible": 105,
@@ -3670,8 +3670,8 @@
         "main_hand: Death Speaker Scepter",
         "off_hand: Orb of Souls"
       ],
-      "weights_run_seconds": 5.265031162,
-      "verify_run_seconds": 38.804021768999995,
+      "weights_run_seconds": 5.624164699,
+      "verify_run_seconds": 39.336130181,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -5003,8 +5003,8 @@
         "main_hand: Death Speaker Scepter",
         "off_hand: Orb of Souls"
       ],
-      "weights_run_seconds": 5.265031162,
-      "verify_run_seconds": 39.31652198,
+      "weights_run_seconds": 5.624164699,
+      "verify_run_seconds": 39.128428861,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -6432,8 +6432,8 @@
         "main_hand: Hand of Righteousness",
         "off_hand: Orb of Lorica"
       ],
-      "weights_run_seconds": 4.245558384,
-      "verify_run_seconds": 27.385106115000003,
+      "weights_run_seconds": 4.310508942,
+      "verify_run_seconds": 26.245780677,
       "coverage": {
         "back": {
           "eligible": 257,
@@ -7837,8 +7837,8 @@
         "main_hand: Hand of Righteousness",
         "off_hand: Prophetic Cane"
       ],
-      "weights_run_seconds": 4.245558384,
-      "verify_run_seconds": 26.053615844,
+      "weights_run_seconds": 4.310508942,
+      "verify_run_seconds": 25.087742027999997,
       "coverage": {
         "back": {
           "eligible": 259,
@@ -9497,8 +9497,8 @@
         "trinket1: Enriched Seal",
         "off_hand: Gizlock's Hypertech Buckler"
       ],
-      "weights_run_seconds": 9.962127407,
-      "verify_run_seconds": 141.242503896,
+      "weights_run_seconds": 10.199128398,
+      "verify_run_seconds": 139.64947142399998,
       "coverage": {
         "back": {
           "eligible": 331,
@@ -11114,8 +11114,8 @@
         "trinket1: Darkspear Voodoo Seal",
         "off_hand: Gizlock's Hypertech Buckler"
       ],
-      "weights_run_seconds": 9.962127407,
-      "verify_run_seconds": 138.073310804,
+      "weights_run_seconds": 10.199128398,
+      "verify_run_seconds": 135.99612231100002,
       "coverage": {
         "back": {
           "eligible": 336,
@@ -12838,7 +12838,7 @@
           "ranged"
         ]
       },
-      "no_source_count": 2584,
+      "no_source_count": 2588,
       "no_source_sample": [
         "913 Huge Ogre Sword",
         "1189 Overseer's Ring",
@@ -12874,8 +12874,8 @@
         "main_hand: The Hammer of Grace",
         "off_hand: Lei of the Lifegiver"
       ],
-      "weights_run_seconds": 10.996837181,
-      "verify_run_seconds": 572.289113431,
+      "weights_run_seconds": 11.508329852,
+      "verify_run_seconds": 575.051677664,
       "coverage": {
         "back": {
           "eligible": 477,
@@ -12913,7 +12913,7 @@
           "rare_spawn_skipped": 10
         },
         "legs": {
-          "eligible": 741,
+          "eligible": 742,
           "sourced": 533,
           "rare_spawn_skipped": 11
         },
@@ -12937,7 +12937,7 @@
           "sourced": 13
         },
         "shoulder": {
-          "eligible": 567,
+          "eligible": 568,
           "sourced": 408,
           "rare_spawn_skipped": 5
         },
@@ -12957,7 +12957,7 @@
           "rare_spawn_skipped": 16
         },
         "wrist": {
-          "eligible": 585,
+          "eligible": 587,
           "sourced": 409,
           "rare_spawn_skipped": 9
         }
@@ -14530,7 +14530,7 @@
           "changed_slots": 0
         }
       },
-      "no_source_count": 2617,
+      "no_source_count": 2621,
       "no_source_sample": [
         "913 Huge Ogre Sword",
         "1189 Overseer's Ring",
@@ -14565,8 +14565,8 @@
         "trinket2: Shard of the Splithooves",
         "main_hand: Hammer of the Grand Crusader"
       ],
-      "weights_run_seconds": 10.996837181,
-      "verify_run_seconds": 531.248390514,
+      "weights_run_seconds": 11.508329852,
+      "verify_run_seconds": 531.892364019,
       "coverage": {
         "back": {
           "eligible": 482,
@@ -14604,7 +14604,7 @@
           "rare_spawn_skipped": 10
         },
         "legs": {
-          "eligible": 732,
+          "eligible": 733,
           "sourced": 515,
           "rare_spawn_skipped": 11
         },
@@ -14628,7 +14628,7 @@
           "sourced": 13
         },
         "shoulder": {
-          "eligible": 564,
+          "eligible": 565,
           "sourced": 401,
           "rare_spawn_skipped": 5
         },
@@ -14648,7 +14648,7 @@
           "rare_spawn_skipped": 16
         },
         "wrist": {
-          "eligible": 588,
+          "eligible": 590,
           "sourced": 416,
           "rare_spawn_skipped": 9
         }
@@ -16185,7 +16185,7 @@
           "wrist"
         ]
       },
-      "no_source_count": 2584,
+      "no_source_count": 2588,
       "no_source_sample": [
         "913 Huge Ogre Sword",
         "1189 Overseer's Ring",
@@ -16220,8 +16220,8 @@
         "trinket2: Dormant Heart of the Mountain",
         "main_hand: Hammer of the Grand Crusader"
       ],
-      "weights_run_seconds": 6.390458169,
-      "verify_run_seconds": 300.29219169799995,
+      "weights_run_seconds": 6.533962142,
+      "verify_run_seconds": 308.278633634,
       "coverage": {
         "back": {
           "eligible": 477,
@@ -16259,7 +16259,7 @@
           "rare_spawn_skipped": 10
         },
         "legs": {
-          "eligible": 741,
+          "eligible": 742,
           "sourced": 533,
           "rare_spawn_skipped": 11
         },
@@ -16283,7 +16283,7 @@
           "sourced": 13
         },
         "shoulder": {
-          "eligible": 567,
+          "eligible": 568,
           "sourced": 408,
           "rare_spawn_skipped": 5
         },
@@ -16303,7 +16303,7 @@
           "rare_spawn_skipped": 16
         },
         "wrist": {
-          "eligible": 585,
+          "eligible": 587,
           "sourced": 409,
           "rare_spawn_skipped": 9
         }
@@ -17827,7 +17827,7 @@
           "trinket1"
         ]
       },
-      "no_source_count": 2617,
+      "no_source_count": 2621,
       "no_source_sample": [
         "913 Huge Ogre Sword",
         "1189 Overseer's Ring",
@@ -17862,8 +17862,8 @@
         "trinket2: Burst of Knowledge",
         "main_hand: Hammer of the Grand Crusader"
       ],
-      "weights_run_seconds": 6.390458169,
-      "verify_run_seconds": 306.37630158,
+      "weights_run_seconds": 6.533962142,
+      "verify_run_seconds": 313.427483079,
       "coverage": {
         "back": {
           "eligible": 482,
@@ -17901,7 +17901,7 @@
           "rare_spawn_skipped": 10
         },
         "legs": {
-          "eligible": 732,
+          "eligible": 733,
           "sourced": 515,
           "rare_spawn_skipped": 11
         },
@@ -17925,7 +17925,7 @@
           "sourced": 13
         },
         "shoulder": {
-          "eligible": 564,
+          "eligible": 565,
           "sourced": 401,
           "rare_spawn_skipped": 5
         },
@@ -17945,7 +17945,7 @@
           "rare_spawn_skipped": 16
         },
         "wrist": {
-          "eligible": 588,
+          "eligible": 590,
           "sourced": 416,
           "rare_spawn_skipped": 9
         }

@@ -8,7 +8,7 @@ Forever unifies melee, ranged and spell hit into one stat. An item's crit rating
 
 ### Band 20 (dwarf, 00000000000000000-15301100000000000-00000000000000000)
 
-Set DPS (verified): 24.1. Weights run: 5.0s. Verify run: 6.3s. 310 eligible items had no known source.
+Set DPS (verified): 24.1. Weights run: 5.0s. Verify run: 5.9s. 310 eligible items had no known source.
 
 Race sweep: human 46.6 ± 0.1, dwarf 46.3 ± 0.1 (threat_per_second); human beats the guide race dwarf by 0.3 (0.68%) ± 0.1, beyond error.
 
@@ -40,7 +40,7 @@ No-known-source sample (15 of 310, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 30 (dwarf, 00000000000000000-15302102510001000-00000000000000000)
 
-Set DPS (verified): 48.4. Weights run: 4.9s. Verify run: 11.1s. 536 eligible items had no known source.
+Set DPS (verified): 48.4. Weights run: 5.1s. Verify run: 9.8s. 536 eligible items had no known source.
 
 Race sweep: human 111.5 ± 0.2, dwarf 111.1 ± 0.2 (threat_per_second); human beats the guide race dwarf by 0.4 (0.34%) ± 0.3, beyond error.
 
@@ -72,7 +72,7 @@ No-known-source sample (15 of 536, see the JSON for more): 913 Huge Ogre Sword; 
 
 ### Band 40 (dwarf, 00000000000000000-15302102513501011-00000000000000000)
 
-Set DPS (verified): 105.5. Weights run: 4.6s. Verify run: 12.3s. 773 eligible items had no known source.
+Set DPS (verified): 105.5. Weights run: 4.6s. Verify run: 11.5s. 773 eligible items had no known source.
 
 Race sweep: human 256.9 ± 0.5, dwarf 256.4 ± 0.5 (threat_per_second); human beats the guide race dwarf by 0.5 (0.19%) ± 0.7, inside error.
 
@@ -104,7 +104,7 @@ No-known-source sample (15 of 773, see the JSON for more): 913 Huge Ogre Sword; 
 
 ### Band 50 (dwarf, 05003000000000000-15302102513501031-00000000000000000)
 
-Set DPS (verified): 141.2. Weights run: 4.6s. Verify run: 15.7s. 996 eligible items had no known source.
+Set DPS (verified): 141.2. Weights run: 4.7s. Verify run: 14.7s. 996 eligible items had no known source.
 
 Race sweep: human 357.9 ± 0.7, dwarf 355.5 ± 0.7 (threat_per_second); human beats the guide race dwarf by 2.3 (0.66%) ± 1.0, beyond error.
 
@@ -136,7 +136,7 @@ No-known-source sample (15 of 996, see the JSON for more): 913 Huge Ogre Sword; 
 
 ### Band 60 (dwarf, 05005000000000000-15302102513501031-50030000000000000)
 
-Set DPS (verified): 182.8. Weights run: 12.4s. Verify run: 103.0s. 2584 eligible items had no known source.
+Set DPS (verified): 182.8. Weights run: 13.0s. Verify run: 100.7s. 2588 eligible items had no known source.
 
 Race sweep: dwarf 473.3 ± 0.7, human 472.9 ± 0.7 (threat_per_second); the guide race dwarf is best.
 
@@ -164,11 +164,11 @@ Stat weights (normalized to stamina = 1.0, error under 25% of the weight to publ
 
 **New at 60:** head: Helm of Narv; neck: Master Sergeant's Insignia; shoulder: Theramore Spaulders; back: Bloodmoon Cloak; chest: Breastplate of the Chromatic Flight; wrist: Vigorsteel Vambraces; hands: Deathbone Gauntlets; waist: Redeemer's Waistcord; legs: Sentinel's Lamellar Legguards; feet: Deathbone Sabatons; finger1: Myrmidon's Signet; finger2: Band of Flesh; trinket1: Enriched Seal; trinket2: Talisman of Arathor; main_hand: Sageblade; off_hand: The Immovable Object
 
-No-known-source sample (15 of 2584, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3579 Ornate Copper Shoulders; 4081 Blackforge Leggings; 4116 Olmann Sewar; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4797 Fiery Cloak
+No-known-source sample (15 of 2588, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3579 Ornate Copper Shoulders; 4081 Blackforge Leggings; 4116 Olmann Sewar; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4797 Fiery Cloak
 
 ### Band 60, raid preset (dwarf, 05005000000000000-15302102513501031-50030000000000000)
 
-Set DPS (verified): 469.8. Weights run: 11.4s. Verify run: 89.4s. 2584 eligible items had no known source.
+Set DPS (verified): 469.8. Weights run: 11.6s. Verify run: 83.6s. 2588 eligible items had no known source.
 
 Race sweep: dwarf 1088.5 ± 1.0, human 1086.4 ± 1.0 (threat_per_second); the guide race dwarf is best.
 
@@ -196,13 +196,13 @@ Stat weights (normalized to stamina = 1.0, error under 25% of the weight to publ
 
 **New at 60:** head: Enchanted Thorium Helm; neck: Talisman of Evasion; shoulder: Highlander's Plate Spaulders; back: Bloodmoon Cloak; chest: Breastplate of the Chromatic Flight; wrist: Vigorsteel Vambraces; hands: Stronghold Gauntlets; waist: Deathbone Girdle; legs: Sentinel's Plate Legguards; feet: Ribsteel Footguards; finger1: Ring of Awareness; finger2: Myrmidon's Signet; trinket1: Defender's Grip Stabilizer; trinket2: Stormpike Insignia Rank 6; main_hand: Hurley's Tankard; off_hand: The Immovable Object
 
-No-known-source sample (15 of 2584, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3579 Ornate Copper Shoulders; 4081 Blackforge Leggings; 4116 Olmann Sewar; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4797 Fiery Cloak
+No-known-source sample (15 of 2588, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3579 Ornate Copper Shoulders; 4081 Blackforge Leggings; 4116 Olmann Sewar; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4797 Fiery Cloak
 
 ## Horde
 
 ### Band 20 (undead, 00000000000000000-15301100000000000-00000000000000000)
 
-Set DPS (verified): 27.0. Weights run: 5.0s. Verify run: 5.8s. 297 eligible items had no known source.
+Set DPS (verified): 27.0. Weights run: 5.0s. Verify run: 5.5s. 297 eligible items had no known source.
 
 Race sweep: undead 49.9 ± 0.1 (threat_per_second); the guide race undead is best.
 
@@ -234,7 +234,7 @@ No-known-source sample (15 of 297, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 30 (undead, 00000000000000000-15302102510001000-00000000000000000)
 
-Set DPS (verified): 52.5. Weights run: 4.9s. Verify run: 10.9s. 523 eligible items had no known source.
+Set DPS (verified): 52.5. Weights run: 5.1s. Verify run: 10.0s. 523 eligible items had no known source.
 
 Race sweep: undead 115.7 ± 0.2 (threat_per_second); the guide race undead is best.
 
@@ -266,7 +266,7 @@ No-known-source sample (15 of 523, see the JSON for more): 913 Huge Ogre Sword; 
 
 ### Band 40 (undead, 00000000000000000-15302102513501011-00000000000000000)
 
-Set DPS (verified): 112.5. Weights run: 4.6s. Verify run: 11.7s. 757 eligible items had no known source.
+Set DPS (verified): 112.5. Weights run: 4.6s. Verify run: 10.9s. 757 eligible items had no known source.
 
 Race sweep: undead 264.7 ± 0.5 (threat_per_second); the guide race undead is best.
 
@@ -298,7 +298,7 @@ No-known-source sample (15 of 757, see the JSON for more): 913 Huge Ogre Sword; 
 
 ### Band 50 (undead, 05003000000000000-15302102513501031-00000000000000000)
 
-Set DPS (verified): 150.8. Weights run: 4.6s. Verify run: 18.0s. 996 eligible items had no known source.
+Set DPS (verified): 150.8. Weights run: 4.7s. Verify run: 17.1s. 996 eligible items had no known source.
 
 Race sweep: undead 366.2 ± 0.7 (threat_per_second); the guide race undead is best.
 
@@ -330,7 +330,7 @@ No-known-source sample (15 of 996, see the JSON for more): 913 Huge Ogre Sword; 
 
 ### Band 60 (undead, 05005000000000000-15302102513501031-50030000000000000)
 
-Set DPS (verified): 195.0. Weights run: 12.4s. Verify run: 94.1s. 2617 eligible items had no known source.
+Set DPS (verified): 195.0. Weights run: 13.0s. Verify run: 91.0s. 2621 eligible items had no known source.
 
 Race sweep: undead 493.4 ± 0.7 (threat_per_second); the guide race undead is best.
 
@@ -358,11 +358,11 @@ Stat weights (normalized to stamina = 1.0, error under 25% of the weight to publ
 
 **New at 60:** head: Enchanted Thorium Helm; neck: Senior Sergeant's Insignia; shoulder: Darkspear Spaulders; back: Bloodmoon Cloak; chest: Deathbone Chestplate; wrist: Vigorsteel Vambraces; hands: Deathbone Gauntlets; waist: Deathbone Girdle; legs: Deathbone Legguards; feet: Deathbone Sabatons; finger1: Ring of Awareness; finger2: Myrmidon's Signet; trinket1: Defender's Grip Stabilizer; trinket2: Defiler's Talisman; main_hand: Sageblade; off_hand: The Immovable Object
 
-No-known-source sample (15 of 2617, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3579 Ornate Copper Shoulders; 4081 Blackforge Leggings; 4116 Olmann Sewar; 4196 Feathered Mantle; 4642 Star of Xil'yeh
+No-known-source sample (15 of 2621, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3579 Ornate Copper Shoulders; 4081 Blackforge Leggings; 4116 Olmann Sewar; 4196 Feathered Mantle; 4642 Star of Xil'yeh
 
 ### Band 60, raid preset (undead, 05005000000000000-15302102513501031-50030000000000000)
 
-Set DPS (verified): 465.6. Weights run: 11.4s. Verify run: 86.5s. 2617 eligible items had no known source.
+Set DPS (verified): 465.6. Weights run: 11.6s. Verify run: 81.6s. 2621 eligible items had no known source.
 
 Race sweep: undead 1067.9 ± 1.0 (threat_per_second); the guide race undead is best.
 
@@ -390,5 +390,5 @@ Stat weights (normalized to stamina = 1.0, error under 25% of the weight to publ
 
 **New at 60:** head: Enchanted Thorium Helm; neck: Talisman of Evasion; shoulder: Defiler's Plate Spaulders; back: Bloodmoon Cloak; chest: Breastplate of the Chromatic Flight; wrist: Vigorsteel Vambraces; hands: Stronghold Gauntlets; waist: Deathbone Girdle; legs: Legplates of Vigilance; feet: Ribsteel Footguards; finger1: Ring of Awareness; finger2: Myrmidon's Signet; trinket1: Frostwolf Insignia Rank 6; trinket2: Defiler's Talisman; main_hand: Hurley's Tankard; off_hand: The Immovable Object
 
-No-known-source sample (15 of 2617, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3579 Ornate Copper Shoulders; 4081 Blackforge Leggings; 4116 Olmann Sewar; 4196 Feathered Mantle; 4642 Star of Xil'yeh
+No-known-source sample (15 of 2621, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3579 Ornate Copper Shoulders; 4081 Blackforge Leggings; 4116 Olmann Sewar; 4196 Feathered Mantle; 4642 Star of Xil'yeh
 

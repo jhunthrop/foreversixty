@@ -1,8 +1,8 @@
 {
   "spec": "paladin-retribution",
   "build": "1.60.1.71346",
-  "engine_version": "a656e5428",
-  "generated_at": "2026-12-10T21:08:35Z",
+  "engine_version": "78d1f00bf",
+  "generated_at": "2026-12-11T00:33:27Z",
   "bands": [
     {
       "spec": "paladin-retribution",
@@ -1148,8 +1148,8 @@
         "finger2: Lorekeeper's Ring",
         "main_hand: Verigan's Fist"
       ],
-      "weights_run_seconds": 6.010694054,
-      "verify_run_seconds": 15.203694242000001,
+      "weights_run_seconds": 6.257107059,
+      "verify_run_seconds": 15.479448719,
       "coverage": {
         "back": {
           "eligible": 104,
@@ -2391,8 +2391,8 @@
         "finger2: Legionnaire's Band",
         "main_hand: Forsaken Greataxe"
       ],
-      "weights_run_seconds": 6.010694054,
-      "verify_run_seconds": 15.336296012,
+      "weights_run_seconds": 6.257107059,
+      "verify_run_seconds": 15.530004873,
       "coverage": {
         "back": {
           "eligible": 105,
@@ -3728,8 +3728,8 @@
         "finger2: Lorekeeper's Ring",
         "main_hand: Manual Crowd Pummeler"
       ],
-      "weights_run_seconds": 6.534719547,
-      "verify_run_seconds": 16.948165042,
+      "weights_run_seconds": 6.757796095,
+      "verify_run_seconds": 16.665121252,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -5045,8 +5045,8 @@
         "finger2: Advisor's Ring",
         "main_hand: Manual Crowd Pummeler"
       ],
-      "weights_run_seconds": 6.534719547,
-      "verify_run_seconds": 15.970815956,
+      "weights_run_seconds": 6.757796095,
+      "verify_run_seconds": 15.449449624,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -6441,8 +6441,8 @@
         "main_hand: Fiery War Axe",
         "ranged: Libram of Invocation"
       ],
-      "weights_run_seconds": 6.586467802,
-      "verify_run_seconds": 20.578219968,
+      "weights_run_seconds": 6.822929869,
+      "verify_run_seconds": 19.776653033,
       "coverage": {
         "back": {
           "eligible": 257,
@@ -7825,8 +7825,8 @@
         "main_hand: Fiery War Axe",
         "ranged: Libram of Invocation"
       ],
-      "weights_run_seconds": 6.586467802,
-      "verify_run_seconds": 25.179286079,
+      "weights_run_seconds": 6.822929869,
+      "verify_run_seconds": 24.674120902,
       "coverage": {
         "back": {
           "eligible": 259,
@@ -9435,8 +9435,8 @@
         "trinket2: Thunderbrew's Boot Flask",
         "main_hand: Warmonger"
       ],
-      "weights_run_seconds": 6.342614618,
-      "verify_run_seconds": 26.319779689,
+      "weights_run_seconds": 6.7263669,
+      "verify_run_seconds": 26.810207739,
       "coverage": {
         "back": {
           "eligible": 331,
@@ -11054,8 +11054,8 @@
         "trinket2: Frozen Heart of the Mountain",
         "main_hand: Warmonger"
       ],
-      "weights_run_seconds": 6.342614618,
-      "verify_run_seconds": 26.574718927,
+      "weights_run_seconds": 6.7263669,
+      "verify_run_seconds": 26.804708987999998,
       "coverage": {
         "back": {
           "eligible": 336,
@@ -12725,7 +12725,7 @@
           "changed_slots": 0
         }
       },
-      "no_source_count": 2584,
+      "no_source_count": 2588,
       "no_source_sample": [
         "913 Huge Ogre Sword",
         "1189 Overseer's Ring",
@@ -12761,8 +12761,8 @@
         "main_hand: Blade of Hanna",
         "ranged: Libram of Fervor"
       ],
-      "weights_run_seconds": 6.238274466,
-      "verify_run_seconds": 96.119784866,
+      "weights_run_seconds": 6.742534499,
+      "verify_run_seconds": 91.345885318,
       "coverage": {
         "back": {
           "eligible": 477,
@@ -12800,7 +12800,7 @@
           "rare_spawn_skipped": 10
         },
         "legs": {
-          "eligible": 741,
+          "eligible": 742,
           "sourced": 533,
           "rare_spawn_skipped": 11
         },
@@ -12824,7 +12824,7 @@
           "sourced": 13
         },
         "shoulder": {
-          "eligible": 567,
+          "eligible": 568,
           "sourced": 408,
           "rare_spawn_skipped": 5
         },
@@ -12844,7 +12844,7 @@
           "rare_spawn_skipped": 16
         },
         "wrist": {
-          "eligible": 585,
+          "eligible": 587,
           "sourced": 409,
           "rare_spawn_skipped": 9
         }
@@ -14362,7 +14362,7 @@
           "changed_slots": 0
         }
       },
-      "no_source_count": 2617,
+      "no_source_count": 2621,
       "no_source_sample": [
         "913 Huge Ogre Sword",
         "1189 Overseer's Ring",
@@ -14398,8 +14398,8 @@
         "main_hand: Blade of Hanna",
         "ranged: Libram of Fervor"
       ],
-      "weights_run_seconds": 6.238274466,
-      "verify_run_seconds": 89.101222178,
+      "weights_run_seconds": 6.742534499,
+      "verify_run_seconds": 84.004069494,
       "coverage": {
         "back": {
           "eligible": 482,
@@ -14437,7 +14437,7 @@
           "rare_spawn_skipped": 10
         },
         "legs": {
-          "eligible": 732,
+          "eligible": 733,
           "sourced": 515,
           "rare_spawn_skipped": 11
         },
@@ -14461,7 +14461,7 @@
           "sourced": 13
         },
         "shoulder": {
-          "eligible": 564,
+          "eligible": 565,
           "sourced": 401,
           "rare_spawn_skipped": 5
         },
@@ -14481,7 +14481,7 @@
           "rare_spawn_skipped": 16
         },
         "wrist": {
-          "eligible": 588,
+          "eligible": 590,
           "sourced": 416,
           "rare_spawn_skipped": 9
         }
@@ -16009,7 +16009,7 @@
           "wrist"
         ]
       },
-      "no_source_count": 2584,
+      "no_source_count": 2588,
       "no_source_sample": [
         "913 Huge Ogre Sword",
         "1189 Overseer's Ring",
@@ -16045,8 +16045,8 @@
         "main_hand: The Unstoppable Force",
         "ranged: Libram of Law"
       ],
-      "weights_run_seconds": 6.618536765,
-      "verify_run_seconds": 98.00047443199999,
+      "weights_run_seconds": 6.73965498,
+      "verify_run_seconds": 91.613327751,
       "coverage": {
         "back": {
           "eligible": 477,
@@ -16084,7 +16084,7 @@
           "rare_spawn_skipped": 10
         },
         "legs": {
-          "eligible": 741,
+          "eligible": 742,
           "sourced": 533,
           "rare_spawn_skipped": 11
         },
@@ -16108,7 +16108,7 @@
           "sourced": 13
         },
         "shoulder": {
-          "eligible": 567,
+          "eligible": 568,
           "sourced": 408,
           "rare_spawn_skipped": 5
         },
@@ -16128,7 +16128,7 @@
           "rare_spawn_skipped": 16
         },
         "wrist": {
-          "eligible": 585,
+          "eligible": 587,
           "sourced": 409,
           "rare_spawn_skipped": 9
         }
@@ -17698,7 +17698,7 @@
           "changed_slots": 0
         }
       },
-      "no_source_count": 2617,
+      "no_source_count": 2621,
       "no_source_sample": [
         "913 Huge Ogre Sword",
         "1189 Overseer's Ring",
@@ -17734,8 +17734,8 @@
         "main_hand: The Unstoppable Force",
         "ranged: Libram of Law"
       ],
-      "weights_run_seconds": 6.618536765,
-      "verify_run_seconds": 95.29587945200001,
+      "weights_run_seconds": 6.73965498,
+      "verify_run_seconds": 87.437086483,
       "coverage": {
         "back": {
           "eligible": 482,
@@ -17773,7 +17773,7 @@
           "rare_spawn_skipped": 10
         },
         "legs": {
-          "eligible": 732,
+          "eligible": 733,
           "sourced": 515,
           "rare_spawn_skipped": 11
         },
@@ -17797,7 +17797,7 @@
           "sourced": 13
         },
         "shoulder": {
-          "eligible": 564,
+          "eligible": 565,
           "sourced": 401,
           "rare_spawn_skipped": 5
         },
@@ -17817,7 +17817,7 @@
           "rare_spawn_skipped": 16
         },
         "wrist": {
-          "eligible": 588,
+          "eligible": 590,
           "sourced": 416,
           "rare_spawn_skipped": 9
         }

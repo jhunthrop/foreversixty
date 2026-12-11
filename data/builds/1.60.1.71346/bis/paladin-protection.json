@@ -1,8 +1,8 @@
 {
   "spec": "paladin-protection",
   "build": "1.60.1.71346",
-  "engine_version": "a656e5428",
-  "generated_at": "2026-12-10T21:01:28Z",
+  "engine_version": "78d1f00bf",
+  "generated_at": "2026-12-11T00:26:31Z",
   "bands": [
     {
       "spec": "paladin-protection",
@@ -1350,8 +1350,8 @@
         "main_hand: Diamond Hammer",
         "off_hand: Redbeard Crest"
       ],
-      "weights_run_seconds": 5.001611443,
-      "verify_run_seconds": 6.2530492650000005,
+      "weights_run_seconds": 5.011911214,
+      "verify_run_seconds": 5.871604117,
       "coverage": {
         "back": {
           "eligible": 104,
@@ -2777,8 +2777,8 @@
         "main_hand: Diamond Hammer",
         "off_hand: Redbeard Crest"
       ],
-      "weights_run_seconds": 5.001611443,
-      "verify_run_seconds": 5.816748042,
+      "weights_run_seconds": 5.011911214,
+      "verify_run_seconds": 5.458998717,
       "coverage": {
         "back": {
           "eligible": 105,
@@ -4324,8 +4324,8 @@
         "main_hand: Looming Gavel",
         "off_hand: Heart of Agamaggan"
       ],
-      "weights_run_seconds": 4.880344313,
-      "verify_run_seconds": 11.063478069999999,
+      "weights_run_seconds": 5.096368296,
+      "verify_run_seconds": 9.805277815,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -5853,8 +5853,8 @@
         "main_hand: Looming Gavel",
         "off_hand: Heart of Agamaggan"
       ],
-      "weights_run_seconds": 4.880344313,
-      "verify_run_seconds": 10.910472612,
+      "weights_run_seconds": 5.096368296,
+      "verify_run_seconds": 9.983527706,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -7554,8 +7554,8 @@
         "main_hand: Slavecrusher Scepter",
         "off_hand: Aegis of the Scarlet Commander"
       ],
-      "weights_run_seconds": 4.632425541,
-      "verify_run_seconds": 12.293684883,
+      "weights_run_seconds": 4.605154371,
+      "verify_run_seconds": 11.531751769,
       "coverage": {
         "back": {
           "eligible": 257,
@@ -9240,8 +9240,8 @@
         "main_hand: Slavecrusher Scepter",
         "off_hand: Aegis of the Scarlet Commander"
       ],
-      "weights_run_seconds": 4.632425541,
-      "verify_run_seconds": 11.694757805,
+      "weights_run_seconds": 4.605154371,
+      "verify_run_seconds": 10.936961342,
       "coverage": {
         "back": {
           "eligible": 259,
@@ -11028,8 +11028,8 @@
         "main_hand: Axe of Rin'ji",
         "off_hand: Wall of the Dead"
       ],
-      "weights_run_seconds": 4.607016015,
-      "verify_run_seconds": 15.676379695,
+      "weights_run_seconds": 4.692537907,
+      "verify_run_seconds": 14.689107292000001,
       "coverage": {
         "back": {
           "eligible": 331,
@@ -12811,8 +12811,8 @@
         "main_hand: Axe of Rin'ji",
         "off_hand: Wall of the Dead"
       ],
-      "weights_run_seconds": 4.607016015,
-      "verify_run_seconds": 18.036147059999998,
+      "weights_run_seconds": 4.692537907,
+      "verify_run_seconds": 17.142158019,
       "coverage": {
         "back": {
           "eligible": 336,
@@ -14621,7 +14621,7 @@
           "waist"
         ]
       },
-      "no_source_count": 2584,
+      "no_source_count": 2588,
       "no_source_sample": [
         "913 Huge Ogre Sword",
         "1189 Overseer's Ring",
@@ -14657,8 +14657,8 @@
         "main_hand: Sageblade",
         "off_hand: The Immovable Object"
       ],
-      "weights_run_seconds": 12.379245967,
-      "verify_run_seconds": 103.019415578,
+      "weights_run_seconds": 12.968036706,
+      "verify_run_seconds": 100.658790184,
       "coverage": {
         "back": {
           "eligible": 477,
@@ -14696,7 +14696,7 @@
           "rare_spawn_skipped": 10
         },
         "legs": {
-          "eligible": 741,
+          "eligible": 742,
           "sourced": 533,
           "rare_spawn_skipped": 11
         },
@@ -14720,7 +14720,7 @@
           "sourced": 13
         },
         "shoulder": {
-          "eligible": 567,
+          "eligible": 568,
           "sourced": 408,
           "rare_spawn_skipped": 5
         },
@@ -14740,7 +14740,7 @@
           "rare_spawn_skipped": 16
         },
         "wrist": {
-          "eligible": 585,
+          "eligible": 587,
           "sourced": 409,
           "rare_spawn_skipped": 9
         }
@@ -16417,7 +16417,7 @@
           "trinket1"
         ]
       },
-      "no_source_count": 2617,
+      "no_source_count": 2621,
       "no_source_sample": [
         "913 Huge Ogre Sword",
         "1189 Overseer's Ring",
@@ -16453,8 +16453,8 @@
         "main_hand: Sageblade",
         "off_hand: The Immovable Object"
       ],
-      "weights_run_seconds": 12.379245967,
-      "verify_run_seconds": 94.146574957,
+      "weights_run_seconds": 12.968036706,
+      "verify_run_seconds": 91.038687058,
       "coverage": {
         "back": {
           "eligible": 482,
@@ -16492,7 +16492,7 @@
           "rare_spawn_skipped": 10
         },
         "legs": {
-          "eligible": 732,
+          "eligible": 733,
           "sourced": 515,
           "rare_spawn_skipped": 11
         },
@@ -16516,7 +16516,7 @@
           "sourced": 13
         },
         "shoulder": {
-          "eligible": 564,
+          "eligible": 565,
           "sourced": 401,
           "rare_spawn_skipped": 5
         },
@@ -16536,7 +16536,7 @@
           "rare_spawn_skipped": 16
         },
         "wrist": {
-          "eligible": 588,
+          "eligible": 590,
           "sourced": 416,
           "rare_spawn_skipped": 9
         }
@@ -18210,7 +18210,7 @@
           "trinket2"
         ]
       },
-      "no_source_count": 2584,
+      "no_source_count": 2588,
       "no_source_sample": [
         "913 Huge Ogre Sword",
         "1189 Overseer's Ring",
@@ -18246,8 +18246,8 @@
         "main_hand: Hurley's Tankard",
         "off_hand: The Immovable Object"
       ],
-      "weights_run_seconds": 11.356789137,
-      "verify_run_seconds": 89.366315591,
+      "weights_run_seconds": 11.563473627,
+      "verify_run_seconds": 83.59332028899999,
       "coverage": {
         "back": {
           "eligible": 477,
@@ -18285,7 +18285,7 @@
           "rare_spawn_skipped": 10
         },
         "legs": {
-          "eligible": 741,
+          "eligible": 742,
           "sourced": 533,
           "rare_spawn_skipped": 11
         },
@@ -18309,7 +18309,7 @@
           "sourced": 13
         },
         "shoulder": {
-          "eligible": 567,
+          "eligible": 568,
           "sourced": 408,
           "rare_spawn_skipped": 5
         },
@@ -18329,7 +18329,7 @@
           "rare_spawn_skipped": 16
         },
         "wrist": {
-          "eligible": 585,
+          "eligible": 587,
           "sourced": 409,
           "rare_spawn_skipped": 9
         }
@@ -19977,7 +19977,7 @@
           "trinket2"
         ]
       },
-      "no_source_count": 2617,
+      "no_source_count": 2621,
       "no_source_sample": [
         "913 Huge Ogre Sword",
         "1189 Overseer's Ring",
@@ -20013,8 +20013,8 @@
         "main_hand: Hurley's Tankard",
         "off_hand: The Immovable Object"
       ],
-      "weights_run_seconds": 11.356789137,
-      "verify_run_seconds": 86.49705499400001,
+      "weights_run_seconds": 11.563473627,
+      "verify_run_seconds": 81.572662269,
       "coverage": {
         "back": {
           "eligible": 482,
@@ -20052,7 +20052,7 @@
           "rare_spawn_skipped": 10
         },
         "legs": {
-          "eligible": 732,
+          "eligible": 733,
           "sourced": 515,
           "rare_spawn_skipped": 11
         },
@@ -20076,7 +20076,7 @@
           "sourced": 13
         },
         "shoulder": {
-          "eligible": 564,
+          "eligible": 565,
           "sourced": 401,
           "rare_spawn_skipped": 5
         },
@@ -20096,7 +20096,7 @@
           "rare_spawn_skipped": 16
         },
         "wrist": {
-          "eligible": 588,
+          "eligible": 590,
           "sourced": 416,
           "rare_spawn_skipped": 9
         }
