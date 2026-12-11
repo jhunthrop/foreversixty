@@ -4,7 +4,7 @@
 // consumable categories the engine proved missing (combatants[].prep). Only what the log says: a
 // player with no character sheet is never flagged, and nothing here guesses at a better item.
 import type { PaperdollSlotKey } from '../gear/paperdoll';
-import { slotLabel } from '../gear/paperdoll';
+import { slotLabelForClass as slotLabel } from '../bis/slot-display-labels';
 import { wornAtPull } from './combatant-gear';
 import type { CombatantRow, PrepCategory } from './types';
 

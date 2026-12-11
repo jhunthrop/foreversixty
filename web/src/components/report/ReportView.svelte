@@ -76,7 +76,6 @@
   import ActorTable from '../coach/GatedActorTable.svelte';
   import DeathsTab from './DeathsTab.svelte';
   import NightView from './NightView.svelte';
-  import AtPull from './AtPull.svelte';
   import { bossHistories, nightPost, pullPost } from '../../lib/report/pulls';
   import { wipeRead } from '../../lib/report/wipe';
   import WipeRead from './WipeRead.svelte';
@@ -138,6 +137,8 @@
   // time its mode or view is actually picked, instead of sitting in every visitor's initial
   // bundle. See lazy-component.svelte.ts.
   const compareModeLazy = createLazyComponent(() => import('./CompareMode.svelte'));
+  /** The rail's At pull audit: below the fold, so off the startup closure. */
+  const atPullLazy = createLazyComponent(() => import('./AtPull.svelte'));
   const mechanicsModeLazy = createLazyComponent(() => import('./MechanicsMode.svelte'));
   const timelinesViewLazy = createLazyComponent(() => import('./TimelinesView.svelte'));
   const eventsViewLazy = createLazyComponent(() => import('./EventsView.svelte'));
@@ -1481,6 +1482,7 @@
   // costs nothing further.
   $effect(() => {
     if (state.tab === 'compare' && summary !== null && !nightMode) compareModeLazy.load();
+    if (state.tab === 'summary' && !nightMode && fight?.kind === 'encounter') atPullLazy.load();
   });
   $effect(() => {
     if (state.tab === 'mechanics' && base !== null) mechanicsModeLazy.load();
@@ -2064,12 +2066,14 @@
               tabHref={hrefWith({ tab: 'buffs' })}
             />
             {#if fight?.kind === 'encounter' && scoped.combatants.length > 0}
-              <AtPull
-                combatants={scoped.combatants}
-                {classOf}
-                {gearHref}
-                simHref={(guid) => simLinkFor(reportId, state.fight, guid).href}
-              />
+              {#if atPullLazy.current}
+                <atPullLazy.current
+                  combatants={scoped.combatants}
+                  {classOf}
+                  {gearHref}
+                  simHref={(guid: string) => simLinkFor(reportId, state.fight, guid).href}
+                />
+              {/if}
             {/if}
             {#if rankingsHref !== null}
               <a
