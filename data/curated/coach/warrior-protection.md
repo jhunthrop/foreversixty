@@ -4,7 +4,7 @@ role: tank
 status: full
 version: first full edition
 sources:
-  - web/src/content/guides/warrior/protection.md
+  - data/curated/raid-builds.json
   - data/curated/apl/warrior-protection.json
   - data/builds/1.60.1.70790/spellconst/warrior.json
   - logs/engine/mechanics/consumables/catalogue.json

@@ -40,22 +40,22 @@ web/
 ├── scripts/                 # build-time Node scripts (sync-data, make-build-data-fixture, check-island-size)
 ├── src/
 │   ├── components/          # Astro components and Svelte islands, with their co-located unit tests
-│   │   └── planner/         # the planner island's own Svelte components (Planner, TreeGrid, GearPanel, …)
-│   ├── content/             # Markdown content collections (changelog, dungeons, guides, pages, zones)
+│   ├── content/             # Markdown content collections (changelog, dungeons, pages, zones)
 │   ├── data/                # static JSON data (active build, dates, tools, classes, community links, unknowns)
 │   ├── directives/          # custom client directives (e.g. `client:interaction`)
-│   ├── fixtures/build-data/    # checked-in planner data the sync falls back to off a deploy
+│   ├── fixtures/build-data/ # checked-in build data the sync falls back to off a deploy
 │   ├── layouts/             # shared page layouts (Base, Content)
 │   ├── lib/                 # framework-agnostic helpers (dates, sources, OG image generation)
-│   │   └── planner/         # the planner's logic modules — see the table below
+│   │   ├── game/            # the client's classes, races and talent rules, shared by every page
+│   │   ├── talents/         # talent tree layout and drawing for the sim and the character page
+│   │   └── fs1/             # the addon's FS1 export decoder
 │   ├── pages/               # file-based routes, including dynamic `[slug]` and OG image routes
 │   ├── styles/              # global CSS and design tokens
 │   ├── content.config.ts    # content collection schemas (zod)
-│   ├── planner-island.ts    # entry for the standalone island bundle the API's /b/:id page links
-│   └── worker.ts            # the Cloudflare Worker for /b/* (the only server code here)
+│   └── worker.ts            # the Cloudflare Worker (the only server code here)
 ├── tests/e2e/               # Playwright end-to-end specs (fixture data; real-data.spec.ts is the real-data smoke)
 ├── lighthouserc.json        # Lighthouse CI budgets
-├── vite.island.config.ts    # the second Vite build that emits dist/planner-island.{js,css}
+├── vite.island.config.ts    # the shared island build config (`islandConfig`)
 ├── wrangler.jsonc           # Workers deploy config (assets, routes, custom domains)
 ├── playwright.config.ts
 ├── vitest.config.ts
@@ -66,24 +66,20 @@ web/
 └── package.json
 ```
 
-## Data for the planner
+## Build data
 
 `scripts/sync-data.mjs` runs before `dev`, `check`, `test` and `build` (npm `pre*` hooks). It reads
 `src/data/active-build.json` (`{ "build": "1.15.9.69722" }`), then copies
 `../data/builds/<build>/{talents,items,icons,sets.json,classes.json,races.json,combos.json}` into
-`public/data/<build>/` for the island to fetch at runtime, and mirrors the three reference files into
+`public/data/<build>/` for the islands to fetch at runtime, and mirrors the three reference files into
 `src/data/generated/` for `src/pages/classes.astro` to import at build time. Both destinations are
 gitignored.
 
-`active-build.json` names the default build for `/planner` and `/classes`, but the sync publishes
-**every** build under `../data/builds/` whose `manifest.json` lists Phase 1 talent data, each into its
-own `public/data/<build>/`, and logs which ones it published. Saved builds are immutable and carry the
-`tree_version` they were made against: `/b/:id` mounts the island on that build id and the island
-fetches `/data/<tree_version>/…` for its talents, items and reference files. Publishing only the active
-build would break every share link already circulating the moment `active-build.json` moved on. The
-retained set is the same set the API accepts — any `tree_version` it holds data for. A build directory
-with no Phase 1 talent data is skipped and named in a warning. `src/data/generated/` still comes from
-the active build alone, since those are build-time page imports rather than per-build fetches.
+`active-build.json` names the build every page reads, but the sync publishes **every** build under
+`../data/builds/` whose `manifest.json` lists Phase 1 talent data, each into its own
+`public/data/<build>/`, and logs which ones it published. A build directory with no Phase 1 talent
+data is skipped and named in a warning. `src/data/generated/` comes from the active build alone,
+since those are build-time page imports rather than per-build fetches.
 
 Every path listed in the build's `manifest.json` must exist on disk or the sync fails and names the
 missing files. While `data/builds/<build>/` still holds only the Phase 0 flat files, the sync falls
@@ -91,7 +87,7 @@ back to the checked-in fixture at `src/fixtures/build-data/` and says so on stdo
 refused when `CF_PAGES` is set, so a deploy can never publish fixture talent data. Regenerate the
 fixture with `node scripts/make-build-data-fixture.mjs`. A `public/data/<build>/` directory this run did
 not publish is removed, so switching sources or retiring a build never leaves a stale build behind
-for the island to fetch.
+for an island to fetch.
 
 ### `FOREVER_DATA`: which data the sync publishes
 
@@ -112,10 +108,7 @@ warrior with a handful of items and the full nine-by-nine reference tables, and 
 those suites are deterministic.
 
 **The real data gets a smoke suite.** `tests/e2e/real-data.spec.ts` skips unless `FOREVER_DATA=real`,
-and `npm run test:e2e:real` builds with real data and runs it alone: `/planner` opens on the default
-class and lays out its three trees under the names the synced talent file gives them, switching class
-lays out the new class's trees, `/classes` crosses nine classes with nine races, and the share panel is
-there. It asserts on structure and on names it reads back out of `public/data/<build>/`, never on
+and `npm run test:e2e:real` builds with real data and runs it alone. It asserts on structure and on names it reads back out of `public/data/<build>/`, never on
 particular Forever facts, so regenerating `data/builds/` cannot turn it red on its own. It is not in
 CI's verify job — run it before a deploy.
 
@@ -142,55 +135,19 @@ is the one the Lighthouse budgets below were measured against. `e2e` shards the 
 the full 16-URL list still runs nightly, unchanged (`lhci-nightly`, schedule trigger), same budgets,
 same `numberOfRuns`.
 
-## The planner island
+## Fonts
 
-`/planner` mounts `src/components/planner/Planner.svelte` with `client:load`. All the logic sits in
-plain modules under `src/lib/planner/`:
+`src/styles/fonts.css` holds the three self-hosted faces (Cinzel, Barlow, JetBrains Mono) in one module,
+so the static site (`src/layouts/Base.astro`) and every standalone island bundle import the same faces.
 
-| Module            | Responsibility                                                               |
-| :---------------- | :--------------------------------------------------------------------------- |
-| `config.ts`       | The API base url, the default class, the era data notice                     |
-| `types.ts`        | Shapes from the Phase 1 interface contract, the 17 gear slots, the stat keys |
-| `rules.ts`        | Validation rules 1-6, mirrored from the API so the UI refuses the same moves |
-| `derive.ts`       | Split, level per point, gear stat totals, active set bonuses                 |
-| `grid.ts`         | Sparse tier-by-column layout and arrow-key movement                          |
-| `store.svelte.ts` | The one rune store: draft build, loaded data, refusal, read-only and fork    |
-| `load.ts`         | Fetches under `/data/<build>/`                                               |
-| `share.ts`        | `POST /v1/builds` and its wording                                            |
-| `items.ts`        | Item list helpers for the gear panel, and the rarity token per quality       |
-| `styles.ts`       | The class strings more than one planner component renders                    |
-| `reference.ts`    | Typed access to `src/data/generated/*.json` for `/classes`                   |
+## The Worker
 
-`npm run build` also runs `build:island`, a second Vite build (`vite.island.config.ts`) that writes
-`dist/planner-island.js` and `dist/planner-island.css` at fixed, unhashed paths. It uses a plain
-`rollupOptions` entry with pinned output filenames rather than Vite's library mode: library mode inlines
-every referenced asset as a base64 data URL regardless of `assetsInlineLimit`, and the island's
-stylesheet imports `src/styles/fonts.css` for ten font files, which turned `planner-island.css` from
-26 KB into 307 KB of render-blocking base64. `rollupOptions` instead emits the font files under
-`dist/assets/` as their own content-hashed, cacheable requests. The Go API links the two fixed-name
-files from its server-rendered `/b/<id>` page. `postbuild` then runs `scripts/check-island-size.mjs`,
-which fails the build if `planner-island.js` passes 60 KB gzipped.
-
-`src/styles/fonts.css` holds the three self-hosted faces (Cinzel, Barlow, JetBrains Mono) in one module
-because both the static site (`src/layouts/Base.astro`) and the island entry (`src/planner-island.ts`)
-import it; the island's page links only `planner-island.css`, so without a shared module its header,
-footer and planner would fall back to Georgia and Arial on the domain every share link points at.
-
-## Shared build pages and the Worker
-
-`src/worker.ts` is the only server code in `web/`. `wrangler.jsonc` sets `main` to it and
-`assets.run_worker_first` to `["/b/*"]`, so it runs for shared build pages and their preview cards and
-nothing else; every other path is served straight from the static assets with no Worker invocation. The
-handler proxies `/b/<id>` and `/b/<id>/card.png` to `API_BASE_URL` (a `var` in `wrangler.jsonc`),
-forwarding only `Accept` and `Accept-Language` to the upstream request — an allow-list, so the
-browser's `Cookie` header is never forwarded — and setting `X-Forwarded-For` from Cloudflare's own
-`CF-Connecting-IP` (a client-supplied `X-Forwarded-For` is never read, so it can't be spoofed through).
-On the way back, every upstream response header passes through unchanged except `Set-Cookie`, which is
-stripped so a cacheable, edge-cached response never leaks a session cookie. A 404 is the API's own "no
-such build" page. A network failure or a 5xx from the API serves `dist/b-unavailable.html` with status
-503 and `Cache-Control: no-store`. That fallback is internal plumbing rather than a destination, so
-`astro.config.mjs` filters it out of the sitemap and the page carries `<meta name="robots"
-content="noindex">`: nobody should arrive at it from a search result.
+`src/worker.ts` is the only server code in `web/`. `wrangler.jsonc` sets `main` to it, and
+`assets.run_worker_first` lists exactly the prefixes it owns (the tracked `/go/` links, the `/dl/`
+downloads, report files and the DuckDB runtime out of R2, the engine module's brotli negotiation, and
+the report, sim, rankings, character and guild shells). Every other path is served straight from the
+static assets with no Worker invocation. The old shared-build links (`/b/*`) answer a 301 to `/sim`
+from the redirects, not from the Worker.
 
 ### Environment
 
@@ -233,8 +190,8 @@ on 5.
 
 ### The report island
 
-`dist/report-island.js` is a second standalone bundle, built exactly like the planner's by
-`vite.report-island.config.ts`, and budgeted at 140 KB gzipped by
+`dist/report-island.js` is a standalone bundle, built by
+`vite.report-island.config.ts` at a fixed, unhashed path, and budgeted at 140 KB gzipped by
 `scripts/check-island-size.mjs`. Everything it computes lives in plain TypeScript under
 `src/lib/report/`:
 
@@ -248,7 +205,6 @@ on 5.
 | `percentile.ts`   | parse percentiles, six at a time, cached                              |
 | `events.ts`       | the Events view's list, built from what the summary timestamps        |
 | `query.ts`        | the DuckDB-WASM query layer, behind an interface the tests fake       |
-| `planner-link.ts` | a combatant's gear and talents as an FS1 link into the planner        |
 
 ### Deep queries
 
@@ -313,7 +269,7 @@ Sessions are an opaque `HttpOnly` cookie, so no code here reads one — `credent
 header and board skeleton that are its largest contentful paint) rather than a third standalone
 Vite build: Astro bundles each into `dist/_astro/` under a content-hashed filename
 (`Rankings.<hash>.js`, and so on), so they cannot be checked by a fixed-path budget the way
-`planner-island.js` and `report-island.js` are. `/rankings` and the fixture
+`report-island.js` and `sim-island.js` are. `/rankings` and the fixture
 `/rankings/warden-kelthas` are in `lighthouserc.json`'s `collect.url` under the catch-all budget
 (performance 0.95, LCP 2400 ms); the character shell is not. `scripts/check-island-size.mjs` therefore also globs
 `dist/_astro/` for each of the three by component name and holds them to 16 KB gzipped —
@@ -335,7 +291,7 @@ in its smallest dimension. `npm run test:e2e:phone` runs just these four, agains
 
 ## Simulator
 
-Three routes. `/sim` and `/sim/specs` are static, prerendered pages, same as `/planner` and
+Three routes. `/sim` and `/sim/specs` are static, prerendered pages, same as
 `/classes`. `/sim/<sim_id>` is Worker-served: `src/worker.ts`'s `SHELL_ROUTES` maps `/sim/`
 to the `/sim.html` asset and rewrites its head from `GET /v1/sims/{sim_id}` the same way it
 does for `/reports/<id>`, `/rankings/<slug>`, `/character/…` and `/guild/…` — a saved sim
@@ -352,11 +308,10 @@ and publishes it, and it is never committed), and the default, `fake`, swaps in
 `web/src/fixtures/sim/engine-fake.ts` over the same four functions so the pages, tests and
 this repository's own `npm run build` work with no Go toolchain and no wasm artifact at all.
 
-`postbuild`'s `scripts/check-island-size.mjs` holds three fixed-path bundles to a gzipped
-ceiling: `planner-island.js` at 60 KB, `report-island.js` at 140 KB, and `sim-island.js` —
-this lane's addition — at 90 KB. The engine itself never counts against that budget: it
+`postbuild`'s `scripts/check-island-size.mjs` holds the fixed-path bundles to a gzipped
+ceiling: `report-island.js` at 140 KB and `sim-island.js` at 90 KB. The engine itself never counts against that budget: it
 loads from the worker chunk after first paint, never from the island's own module graph
-(`grep -rn "_sim/" dist/sim-island.js dist/planner-island.js` finds nothing in either, and
+(`grep -rn "_sim/" dist/sim-island.js` finds nothing, and
 under the checked-in `fake` engine the wasm loader is dead code that never reaches `dist/`
 at all).
 
@@ -368,12 +323,12 @@ reads (`GET /v1/specs`), never as a list hard-coded here.
 round 3):**
 
 - `/sim.html` and `/sim/specs.html` carry no `largest-contentful-paint` assertion in
-  `lighthouserc.json`, joining `planner.html`, `logs.html` and `reports/*.html` — all four
+  `lighthouserc.json`, joining `logs.html` and `reports/*.html`: all of them
   measure 2.1–2.5 s because each loads its own island's CSS as a separate, render-blocking
   `<link rel="stylesheet">` rather than inlined the way the rest of the site's CSS is
   (`inlineStylesheets: 'always'`, `styles/fonts.css`'s own comment). Closing the gap for
   real, rather than exempting these pages from the budget, means inlining
-  `sim-island.css`/`planner-island.css`/`report-island.css` the same way — a site-wide
+  `sim-island.css`/`report-island.css` the same way, a site-wide
   change, not this lane's alone.
 - The site-wide footer in `Base.astro` shifts (CLS ~0.33) when `barlow-latin-600-normal
 .woff2` loads, on any page short enough for the footer to sit in the first viewport
@@ -427,8 +382,7 @@ the account page shows the paste form alone.
 
 ## Deploy (Cloudflare Workers, static assets)
 
-The site is served by Cloudflare Workers as static assets, plus the one Worker described above for
-`/b/*`; `wrangler.jsonc` holds the config (asset directory `dist`, `auto-trailing-slash` so
+The site is served by Cloudflare Workers as static assets, plus the one Worker described above; `wrangler.jsonc` holds the config (asset directory `dist`, `auto-trailing-slash` so
 `dungeons.html` answers at `/dungeons`, the `404-page` handling for unknown paths, and the two custom
 domains `foreversixty.gg` and `www.foreversixty.gg`).
 Cloudflare Pages was the original plan; it has since been folded into Workers and new projects cannot be

@@ -26,7 +26,7 @@ Ranked by how often it answers "what do I do now" without alt-tabbing.
 
 1. **Level-up talent toast** (exists): "Level 12. Take Improved Rend, rank 2 of 3." Fed by the loaded build.
 2. **Next-point tracker** (exists): "Next: Improved Rend, 12 of 51 points."
-3. **Rotation toast at new-ability levels** (missing): "Level 20: Sunder Armor opens your rotation now." and, on the Overview, a "Your rotation at level N" card with the three to five abilities in order. Fed by per-level rotation lines the accuracy program's ladder is producing for every spec (`docs/superpowers/specs/2026-09-28-rotation-accuracy-program-design.md`, Phase 3): the pipeline emits them into Data.lua per class per level band. This is the biggest novice gap and it costs the site nothing new once Phase 3 lands.
+3. **Rotation toast at new-ability levels** (missing): "Level 20: Sunder Armor opens your rotation now." and, on the Overview, a "Your rotation at level N" card with the three to five abilities in order. Fed by per-level rotation lines the accuracy program's ladder is producing for every spec (`docs/archive/specs/2026-09-28-rotation-accuracy-program-design.md`, Phase 3): the pipeline emits them into Data.lua per class per level band. This is the biggest novice gap and it costs the site nothing new once Phase 3 lands.
 4. **"Planned for your Chest" tooltip** (exists): stops a new player vendoring what the build wants.
 5. **Talent glow** (exists): no misclicks in an unfamiliar trait window.
 

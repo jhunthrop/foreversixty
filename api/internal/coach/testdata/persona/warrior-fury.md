@@ -4,7 +4,7 @@ role: dps
 status: full
 version: fixture
 sources:
-  - web/src/content/guides/warrior/fury.md
+  - data/curated/raid-builds.json
 reviewed: fixture
 ---
 

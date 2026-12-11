@@ -1,6 +1,6 @@
 // web/src/lib/game/rules.ts
 // Client-side mirror of the API's build validation (rules 1-6 in
-// docs/superpowers/specs/2026-09-13-phase-1-interfaces.md), so the planner refuses exactly
+// docs/archive/specs/2026-09-13-phase-1-interfaces.md), so the planner refuses exactly
 // the moves POST /v1/builds refuses, with the same wording.
 //
 // Rules 2-5 are expressed once, in validateOrder. canAddPoint and canRemovePoint build the

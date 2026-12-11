@@ -18,7 +18,7 @@ How the log coach is deployed, switched on and switched off. The design is
   - on the re-rating jobs (`rating-backfill`, `rerate-flagged`, `rating-rebuild-preparation`), it comes from `ratingStoreWithCoach`.
 - **Cloud Run jobs.** All three run from the API image, one job per command. Each API runner is bound to one job by its name, in `SIM_JOB_PROJECT` / `SIM_JOB_REGION`.
   - `coach-review <report> <fight> <player_key> <account_id> <holder>`: queued by the fight route. It writes one review.
-  - `coach-simref <engine> <build> <spec> <band> <duration>`: queued on a sim-reference miss. It sims the spec's BiS-ladder character.
+  - `coach-simref <engine> <build> <spec> <band> <duration>`: queued on a sim-reference miss. It sims the spec's level 60 raid BiS character; `<band>` is always 60.
   - `coach-samples [YYYY-MM-DD]`: nightly. It samples 20 of yesterday's (UTC) reviews for the moderators.
 
   An unreachable runner is not fatal. The service logs one `jobs` warn line and carries on:
