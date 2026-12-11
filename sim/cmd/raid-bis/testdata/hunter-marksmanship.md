@@ -1,70 +1,10 @@
-# Leveling BiS: Marksmanship
+# Raid BiS: Marksmanship
 
 Prototype output of `sim/cmd/raid-bis` (lane `bis-proto`). See the lane report for method, run times and gaps.
 
 Forever unifies melee, ranged and spell hit into one stat. An item's crit rating reaches every table too, one point higher on melee, ranged and spell crit at once, while Agility raises melee and ranged crit only and Intellect spell crit only (wowsims-forever's `proto/common.proto` StatHit/StatCrit, `data/pipeline/simdb/statmap.py`, `research/01-official-facts.md`). So a caster item carrying only Hit/Crit with no Intellect or Spell Power still raises that caster's own spell hit and crit chance, and is a correct pick, not a scoring bug.
 
 ## Alliance
-
-### Band 20 (dwarf, 0000000000000000-35300000000000000-000000000000000000)
-
-Set DPS (verified): 75.5. Weights run: 0.8s. Verify run: 1.2s. 217 eligible items had no known source.
-
-Stat weights (normalized to ranged_attack_power = 1.0, error under 25% of the weight to publish - see report.go's isWeightSignificant; a rating-family stat's weight is per RATING point, matching the item tooltip, not per 1% hit/crit/dodge/parry/block/defense): ranged_attack_power=1.000 ± 0.004, agility=2.567 ± 0.314, crit=0.505 ± 0.072 per rating point (14 rating = 1%, 7.077 per %), hit=0.151 ± 0.027 per rating point (10 rating = 1%, 1.512 per %), melee_haste=not significant (7.284 ± 3.386)
-
-| Slot | Item | Source | Score (ranged_attack_power points) | Verified | Alternatives |
-|---|---|---|---|---|---|
-| head | Brawler's Leather Hood (252504) | Leatherworking [crafted] | 20.5 ranged_attack_power points (1.23 DPS) | yes | Resilient Cloth Headband (211500, -1.05 DPS, sim-verified) [vendor] |
-| neck | Sentinel's Medallion (20444) | Silverwing Sentinels [rep] | 15.4 ranged_attack_power points (0.93 DPS) | yes | Erudite's Amulet (277204, -0.26 DPS, sim-verified) [quest] |
-| shoulder | Serpent's Shoulders (5404) | Wailing Caverns: Lady Anacondra [dungeon] | 12.8 ranged_attack_power points (0.77 DPS) | yes | Slime-encrusted Pads (6461, -0.81 DPS, sim-verified) [dungeon] |
-| back | Glowing Lizardscale Cloak (6449) | Wailing Caverns: Skum [dungeon] | 15.4 ranged_attack_power points (0.93 DPS) | yes | Cape of the Brotherhood (5193, +0.00 DPS, sim-verified) [dungeon]; Hide of Lupos (3018, -0.31 DPS) [world]; Bristlebark Cape (14571, -0.31 DPS) [world_drop] |
-| chest | Tunic of Westfall (2041) | The Defias Brotherhood [quest] | 28.2 ranged_attack_power points (1.70 DPS) | yes | Brawler's Leather Armor (252490, -0.61 DPS, sim-verified) [crafted]; Trapper's Leather Armor (252491, -0.62 DPS) [crafted]; Dark Leather Tunic (2317, -0.77 DPS) [crafted] |
-| wrist | Forest Leather Bracers (3202) | World drop [world_drop] | 12.8 ranged_attack_power points (0.77 DPS) | yes | Wolf Bracers (4794, -0.13 DPS, sim-verified) [vendor]; Bravo's Armbands (270015, -0.15 DPS) [quest]; Ratchet Wristwraps (274742, -0.31 DPS) [vendor] |
-| hands | Serpent Gloves (5970) | Wailing Caverns: Lord Serpentis [dungeon] | 15.4 ranged_attack_power points (0.93 DPS) | yes | Gloves of the Fang (10413, -0.08 DPS, sim-verified) [dungeon]; Forest Leather Gloves (3058, -0.31 DPS) [world_drop]; Nimble Leather Gloves (7285, -0.31 DPS) [crafted] |
-| waist | Blackened Defias Belt (10403) | Westfall: Captain Greenskin [dungeon] | 18.0 ranged_attack_power points (1.08 DPS) | yes | Deviate Scale Belt (6468, -0.31 DPS) [crafted]; Dark Leather Belt (4249, -0.46 DPS) [crafted]; Dusty Belt (279897, -0.79 DPS, sim-verified) [quest] |
-| legs | Leggings of the Fang (10410) (or Trapper's Leather Pants (252501)) | Wailing Caverns: Lord Cobrahn [dungeon] | 23.1 ranged_attack_power points (1.39 DPS) | yes | Trapper's Leather Pants (252501, +0.00 DPS) [crafted]; Bluegill Breeches (3022, -0.15 DPS) [world]; Brawler's Leather Pants (252500, -0.35 DPS, sim-verified) [crafted] |
-| feet | Feet of the Lynx (1121) | World drop [world_drop] | 20.5 ranged_attack_power points (1.23 DPS) | yes | Footpads of the Fang (10411, -0.26 DPS, sim-verified) [dungeon]; Blackened Defias Boots (10402, -0.31 DPS) [dungeon]; Agile Boots (4788, -0.46 DPS) [vendor] |
-| finger1 | Signet of the Zhevra (285330) | Swiftmane [world] | 15.4 ranged_attack_power points (0.93 DPS) | yes | Lavishly Jeweled Ring (1156, -0.62 DPS) [dungeon]; The 1 Ring (8350, -0.77 DPS) [world] |
-| finger2 | Protector's Band (20439) | Silverwing Sentinels [rep] | 10.3 ranged_attack_power points (0.62 DPS) | yes | Lavishly Jeweled Ring (1156, +0.00 DPS, sim-verified) [dungeon]; The 1 Ring (8350, -0.46 DPS) [world] |
-| trinket1 | - | - |  |  |  |
-| trinket2 | - | - |  |  |  |
-| main_hand | Bronze Dory (250603) | Blacksmithing [crafted] | 26.5 ranged_attack_power points (1.59 DPS) | yes | Impaling Harpoon (5200, +0.00 DPS, sim-verified) [dungeon]; Scythe Axe (5749, -0.51 DPS) [world]; Lupine Axe (1220, -0.67 DPS) [world] |
-| off_hand | - | - |  |  |  |
-| ranged | Ranger Bow (3021) | World drop [world_drop] | 178.8 ranged_attack_power points (10.75 DPS) | yes | Lil Timmy's Peashooter (13136, -1.62 DPS, sim-verified) [world_drop]; Cracked Blacksmith Hammer (285279, -2.33 DPS) [crafted]; Lovingly Crafted Boomstick (4372, -2.57 DPS) [crafted] |
-
-**New at 20:** head: Brawler's Leather Hood; neck: Sentinel's Medallion; shoulder: Serpent's Shoulders; back: Glowing Lizardscale Cloak; chest: Tunic of Westfall; wrist: Forest Leather Bracers; hands: Serpent Gloves; waist: Blackened Defias Belt; legs: Leggings of the Fang; feet: Feet of the Lynx; finger1: Signet of the Zhevra; finger2: Protector's Band; main_hand: Bronze Dory; ranged: Ranger Bow
-
-No-known-source sample (15 of 217, see the JSON for more): 1189 Overseer's Ring; 2664 Spinner Fang; 2952 Fine Light Hide Jerkin; 3038 Archer's Longbow; 3222 Wicked Dagger; 3738 Brewing Rod; 4642 Star of Xil'yeh; 4763 Blackwood Recurve Bow; 4797 Fiery Cloak; 4798 Heavy Runed Cloak; 4799 Antiquated Cloak; 5255 Quilboar Tomahawk; 5748 Centaur Longbow; 5821 Darkstalker Boots; 5968 Rugged Boots
-
-### Band 40 (dwarf, 0000000000000000-35305500115003000-000000000000000000)
-
-Set DPS (verified): 110.3. Weights run: 0.8s. Verify run: 1.3s. 591 eligible items had no known source.
-
-Stat weights (normalized to ranged_attack_power = 1.0, error under 25% of the weight to publish - see report.go's isWeightSignificant; a rating-family stat's weight is per RATING point, matching the item tooltip, not per 1% hit/crit/dodge/parry/block/defense): ranged_attack_power=1.000 ± 0.008, agility=2.000 ± 0.016, crit=0.832 ± 0.162 per rating point (14 rating = 1%, 11.643 per %), hit=0.218 ± 0.040 per rating point (10 rating = 1%, 2.175 per %), melee_haste=not significant (2.790 ± 4.937)
-
-| Slot | Item | Source | Score (ranged_attack_power points) | Verified | Alternatives |
-|---|---|---|---|---|---|
-| head | Warden's Wizard Hat (14604) | World drop [world_drop] | 26.0 ranged_attack_power points (1.52 DPS) | yes | Guard's Chain Helm (250499, -0.12 DPS) [crafted]; Skullsplitter Helm (1624, -0.23 DPS) [world]; Nightscape Headband (8176, -0.24 DPS, sim-verified) [crafted] |
-| neck | Sentinel's Medallion (19540) | Silverwing Sentinels [rep] | 22.0 ranged_attack_power points (1.28 DPS) | yes | Zealous Shadowshard Pendant (17772, -0.32 DPS, sim-verified) [quest]; Ghostshard Talisman (7731, -0.47 DPS) [dungeon]; Erudite's Amulet (277204, -0.82 DPS) [quest] |
-| shoulder | Sunburn Spaulders (274751) | Rettrick [vendor] | 34.0 ranged_attack_power points (1.98 DPS) | yes | Forest Tracker Epaulets (2278, -0.70 DPS) [world_drop]; Nightscape Shoulders (8192, -0.72 DPS, sim-verified) [crafted]; Flintrock Shoulders (7755, -0.82 DPS) [dungeon] |
-| back | Dark Hooded Cape (5257) | Nimar the Slayer [world] | 20.0 ranged_attack_power points (1.17 DPS) | yes | Imperial Cloak (6432, -0.23 DPS) [dungeon]; Tigerstrike Mantle (13108, -0.23 DPS) [world_drop]; Parachute Cloak (10518, -0.28 DPS, sim-verified) [crafted] |
-| chest | Quillward Harness (10583) | Razorfen Downs: Withered Warrior [dungeon] | 38.0 ranged_attack_power points (2.22 DPS) | yes | Wolffear Harness (13110, +0.00 DPS, sim-verified) [world_drop]; Nightscape Tunic (8175, -0.47 DPS) [crafted]; Tough Scorpid Breastplate (8203, -0.47 DPS) [crafted] |
-| wrist | Branded Leather Bracers (19508) | Scarlet Monastery: High Inquisitor Fairbanks [dungeon] | 20.0 ranged_attack_power points (1.17 DPS) | yes | Dusky Bracers (7378, -0.07 DPS, sim-verified) [crafted]; Imperial Leather Bracers (4061, -0.23 DPS) [dungeon]; Tough Scorpid Bracers (8205, -0.35 DPS) [crafted] |
-| hands | Gauntlets of Divinity (7724) | Scarlet Monastery: Scarlet Commander Mograine [dungeon] | 32.0 ranged_attack_power points (1.87 DPS) | yes | Gloves of Holy Might (867, +0.00 DPS, sim-verified) [world_drop]; Dragonscale Gauntlets (8347, -0.49 DPS) [crafted]; Tough Scorpid Gloves (8204, -0.70 DPS) [crafted] |
-| waist | Highlander's Leather Girdle (20116) | The League of Arathor [rep] | 30.0 ranged_attack_power points (1.75 DPS) | yes | Highlander's Chain Girdle (20090, -0.36 DPS, sim-verified) [rep]; Scorpashi Sash (14652, -0.58 DPS) [world_drop] |
-| legs | Basilisk Hide Pants (1718) | World drop [world_drop] | 42.0 ranged_attack_power points (2.45 DPS) | yes | Triprunner Dungarees (9624, -0.11 DPS, sim-verified) [quest]; Petrolspill Leggings (9509, -0.82 DPS) [dungeon]; Hawkeye's Breeches (14595, -0.82 DPS) [world_drop] |
-| feet | Swampwalker Boots (2276) | World drop [world_drop] | 26.0 ranged_attack_power points (1.52 DPS) | yes | Dusky Boots (7390, -0.23 DPS) [crafted]; Worn Running Boots (9398, -0.23 DPS) [dungeon]; Imperial Leather Boots (6431, -0.28 DPS, sim-verified) [dungeon] |
-| finger1 | Ring of the Underwood (2951) | World drop [world_drop] | 20.0 ranged_attack_power points (1.17 DPS) | yes | Assault Band (13095, -0.00 DPS) [world_drop]; Falcon's Hook (7552, -0.12 DPS) [dungeon]; Ironspine's Eye (7686, -0.12 DPS) [dungeon] |
-| finger2 | Mark of Kern (2262) (or Assault Band (13095)) | Scarlet Monastery: Houndmaster Loksey [dungeon] | 20.0 ranged_attack_power points (1.17 DPS) | yes | Assault Band (13095, +0.00 DPS, sim-verified) [world_drop]; Falcon's Hook (7552, -0.12 DPS) [dungeon]; Ironspine's Eye (7686, -0.12 DPS) [dungeon] |
-| trinket1 | - | - |  |  |  |
-| trinket2 | - | - |  |  |  |
-| main_hand | Vanquisher's Sword (10823) | Bring the Light [quest] | sim-verified (110.3 DPS) | yes | Manslayer (10570, +0.00 DPS) [dungeon]; Steel Spear (250605, +0.00 DPS) [crafted]; Gut Ripper (2164, -1.32 DPS, sim-verified) [world_drop] |
-| off_hand | Jhordy's Misplaced Screwdriver (274753) | Rettrick [vendor] | 18.0 ranged_attack_power points (1.05 DPS) | yes | Blue Glittering Axe (7942, +0.00 DPS, sim-verified) [crafted]; Satyr's Rod (15962, -0.93 DPS) [world_drop] |
-| ranged | Bow of Searing Arrows (2825) | World drop [world_drop] | 350.0 ranged_attack_power points (20.40 DPS) | yes | Shadowforge Bushmaster (9422, -1.83 DPS) [dungeon]; Monolithic Bow (9426, -2.22 DPS) [dungeon]; The Silencer (13138, -2.68 DPS, sim-verified) [world_drop] |
-
-**New at 40:** head: Warden's Wizard Hat; neck: Sentinel's Medallion; shoulder: Sunburn Spaulders; back: Dark Hooded Cape; chest: Quillward Harness; wrist: Branded Leather Bracers; hands: Gauntlets of Divinity; waist: Highlander's Leather Girdle; legs: Basilisk Hide Pants; feet: Swampwalker Boots; finger1: Ring of the Underwood; finger2: Mark of Kern; main_hand: Vanquisher's Sword; off_hand: Jhordy's Misplaced Screwdriver; ranged: Bow of Searing Arrows
-
-No-known-source sample (15 of 591, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3038 Archer's Longbow; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings; 4110 Master Hunter's Bow
 
 ### Band 60 (dwarf, 5522000000000000-35305500115003000-510000000000000000)
 
@@ -92,71 +32,9 @@ Stat weights (normalized to ranged_attack_power = 1.0, error under 25% of the we
 | off_hand | - | - |  |  |  |
 | ranged | Hyper Deluxe Sniper Rifle Mk XVII (279273) | Engineering [crafted] | sim-verified (185.9 DPS) | yes | Grand Marshal's Bullseye (234585, +0.00 DPS) [pvp]; Grand Marshal's Repeater (234586, +0.00 DPS) [pvp]; Dark Iron Rifle (16004, -8.07 DPS, sim-verified) [crafted] |
 
-**New at 60:** head: Field Marshal's Chain Greathelm; neck: Medallion of the Dawn; shoulder: Darkspear Pauldrons; back: Cape of the Black Baron; chest: Dawn Armor; wrist: Bracers of the Eclipse; hands: Marshal's Chain Vices; waist: Dense Timbermaw Belt; legs: Sentinel's Chain Leggings; feet: Marshal's Chain Sabatons; finger1: Signet Ring of the Bronze Dragonflight; finger2: Don Julio's Band; trinket1: Burst of Knowledge; trinket2: Second Wind; main_hand: Legionite Glaive; ranged: Hyper Deluxe Sniper Rifle Mk XVII
-
 No-known-source sample (15 of 1627, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3038 Archer's Longbow; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings; 4110 Master Hunter's Bow
 
 ## Horde
-
-### Band 20 (troll, 0000000000000000-35300000000000000-000000000000000000)
-
-Set DPS (verified): 75.0. Weights run: 0.8s. Verify run: 1.3s. 213 eligible items had no known source.
-
-Stat weights (normalized to ranged_attack_power = 1.0, error under 25% of the weight to publish - see report.go's isWeightSignificant; a rating-family stat's weight is per RATING point, matching the item tooltip, not per 1% hit/crit/dodge/parry/block/defense): ranged_attack_power=1.000 ± 0.004, agility=2.567 ± 0.314, crit=0.505 ± 0.072 per rating point (14 rating = 1%, 7.077 per %), hit=0.151 ± 0.027 per rating point (10 rating = 1%, 1.512 per %), melee_haste=not significant (7.284 ± 3.386)
-
-| Slot | Item | Source | Score (ranged_attack_power points) | Verified | Alternatives |
-|---|---|---|---|---|---|
-| head | Brawler's Leather Hood (252504) | Leatherworking [crafted] | 20.5 ranged_attack_power points (1.23 DPS) | yes | Resilient Cloth Headband (211500, -1.00 DPS, sim-verified) [vendor] |
-| neck | Scout's Medallion (20442) | Warsong Outriders [rep] | 15.4 ranged_attack_power points (0.93 DPS) | yes | Erudite's Amulet (277204, -0.25 DPS, sim-verified) [quest] |
-| shoulder | Serpent's Shoulders (5404) | Wailing Caverns: Lady Anacondra [dungeon] | 12.8 ranged_attack_power points (0.77 DPS) | yes | Slime-encrusted Pads (6461, -0.67 DPS, sim-verified) [dungeon] |
-| back | Glowing Lizardscale Cloak (6449) | Wailing Caverns: Skum [dungeon] | 15.4 ranged_attack_power points (0.93 DPS) | yes | Cape of the Brotherhood (5193, -0.23 DPS, sim-verified) [dungeon]; Hide of Lupos (3018, -0.31 DPS) [world]; Bristlebark Cape (14571, -0.31 DPS) [world_drop] |
-| chest | Brawler's Leather Armor (252490) (or Trapper's Leather Armor (252491)) | Leatherworking [crafted] | 18.0 ranged_attack_power points (1.08 DPS) | yes | Trapper's Leather Armor (252491, +0.00 DPS, sim-verified) [crafted]; Dark Leather Tunic (2317, -0.15 DPS) [crafted]; Prospector's Chestpiece (14562, -0.15 DPS) [world_drop] |
-| wrist | Forest Leather Bracers (3202) | World drop [world_drop] | 12.8 ranged_attack_power points (0.77 DPS) | yes | Wolf Bracers (4794, -0.13 DPS, sim-verified) [vendor]; Bristlebark Bindings (14569, -0.31 DPS) [world_drop]; Ratchet Wristwraps (274742, -0.31 DPS) [vendor] |
-| hands | Serpent Gloves (5970) | Wailing Caverns: Lord Serpentis [dungeon] | 15.4 ranged_attack_power points (0.93 DPS) | yes | Gloves of the Fang (10413, -0.08 DPS, sim-verified) [dungeon]; Forest Leather Gloves (3058, -0.31 DPS) [world_drop]; Nimble Leather Gloves (7285, -0.31 DPS) [crafted] |
-| waist | Blackened Defias Belt (10403) | Westfall: Captain Greenskin [dungeon] | 18.0 ranged_attack_power points (1.08 DPS) | yes | Deviate Scale Belt (6468, -0.44 DPS, sim-verified) [crafted]; Guardsman Belt (3429, -0.46 DPS) [world]; Dark Leather Belt (4249, -0.46 DPS) [crafted] |
-| legs | Leggings of the Fang (10410) (or Brawler's Leather Pants (252500), Trapper's Leather Pants (252501)) | Wailing Caverns: Lord Cobrahn [dungeon] | 23.1 ranged_attack_power points (1.39 DPS) | yes | Brawler's Leather Pants (252500, +0.00 DPS, sim-verified) [crafted]; Trapper's Leather Pants (252501, +0.00 DPS) [crafted]; Bluegill Breeches (3022, -0.15 DPS) [world] |
-| feet | Feet of the Lynx (1121) | World drop [world_drop] | 20.5 ranged_attack_power points (1.23 DPS) | yes | Footpads of the Fang (10411, -0.25 DPS, sim-verified) [dungeon]; Blackened Defias Boots (10402, -0.31 DPS) [dungeon]; Agile Boots (4788, -0.46 DPS) [vendor] |
-| finger1 | Signet of the Zhevra (285330) | Swiftmane [world] | 15.4 ranged_attack_power points (0.93 DPS) | yes | Bounty Hunter's Ring (5351, -0.46 DPS) [quest]; Lavishly Jeweled Ring (1156, -0.62 DPS) [dungeon]; The 1 Ring (8350, -0.77 DPS) [world] |
-| finger2 | Legionnaire's Band (20429) | Warsong Outriders [rep] | 10.3 ranged_attack_power points (0.62 DPS) | yes | Bounty Hunter's Ring (5351, -0.13 DPS, sim-verified) [quest]; Lavishly Jeweled Ring (1156, -0.31 DPS) [dungeon]; The 1 Ring (8350, -0.46 DPS) [world] |
-| trinket1 | - | - |  |  |  |
-| trinket2 | - | - |  |  |  |
-| main_hand | Bronze Dory (250603) | Blacksmithing [crafted] | 26.5 ranged_attack_power points (1.59 DPS) | yes | Impaling Harpoon (5200, +0.00 DPS, sim-verified) [dungeon]; Scythe Axe (5749, -0.51 DPS) [world]; Crescent Staff (6505, -0.51 DPS) [quest] |
-| off_hand | - | - |  |  |  |
-| ranged | Ranger Bow (3021) | World drop [world_drop] | 178.8 ranged_attack_power points (10.75 DPS) | yes | Lil Timmy's Peashooter (13136, -0.74 DPS, sim-verified) [world_drop]; Cracked Blacksmith Hammer (285279, -2.33 DPS) [crafted]; Lovingly Crafted Boomstick (4372, -2.57 DPS) [crafted] |
-
-**New at 20:** head: Brawler's Leather Hood; neck: Scout's Medallion; shoulder: Serpent's Shoulders; back: Glowing Lizardscale Cloak; chest: Brawler's Leather Armor; wrist: Forest Leather Bracers; hands: Serpent Gloves; waist: Blackened Defias Belt; legs: Leggings of the Fang; feet: Feet of the Lynx; finger1: Signet of the Zhevra; finger2: Legionnaire's Band; main_hand: Bronze Dory; ranged: Ranger Bow
-
-No-known-source sample (15 of 213, see the JSON for more): 1189 Overseer's Ring; 1832 Lucky Trousers; 2664 Spinner Fang; 2952 Fine Light Hide Jerkin; 3038 Archer's Longbow; 3222 Wicked Dagger; 3738 Brewing Rod; 4642 Star of Xil'yeh; 4763 Blackwood Recurve Bow; 5255 Quilboar Tomahawk; 5748 Centaur Longbow; 5821 Darkstalker Boots; 5968 Rugged Boots; 6478 Rat Stompers; 7187 VanCleef's Boots
-
-### Band 40 (troll, 0000000000000000-35305500115003000-000000000000000000)
-
-Set DPS (verified): 110.5. Weights run: 0.8s. Verify run: 1.3s. 579 eligible items had no known source.
-
-Stat weights (normalized to ranged_attack_power = 1.0, error under 25% of the weight to publish - see report.go's isWeightSignificant; a rating-family stat's weight is per RATING point, matching the item tooltip, not per 1% hit/crit/dodge/parry/block/defense): ranged_attack_power=1.000 ± 0.008, agility=2.000 ± 0.016, crit=0.832 ± 0.162 per rating point (14 rating = 1%, 11.643 per %), hit=0.218 ± 0.040 per rating point (10 rating = 1%, 2.175 per %), melee_haste=not significant (2.790 ± 4.937)
-
-| Slot | Item | Source | Score (ranged_attack_power points) | Verified | Alternatives |
-|---|---|---|---|---|---|
-| head | Warden's Wizard Hat (14604) | World drop [world_drop] | 26.0 ranged_attack_power points (1.52 DPS) | yes | Nightscape Headband (8176, +0.00 DPS, sim-verified) [crafted]; Guard's Chain Helm (250499, -0.12 DPS) [crafted]; Skullsplitter Helm (1624, -0.23 DPS) [world] |
-| neck | Scout's Medallion (19536) | Warsong Outriders [rep] | 22.0 ranged_attack_power points (1.28 DPS) | yes | Zealous Shadowshard Pendant (17772, -0.32 DPS, sim-verified) [quest]; Ghostshard Talisman (7731, -0.47 DPS) [dungeon]; Erudite's Amulet (277204, -0.82 DPS) [quest] |
-| shoulder | Sunburn Spaulders (274751) | Rettrick [vendor] | 34.0 ranged_attack_power points (1.98 DPS) | yes | Forest Tracker Epaulets (2278, -0.70 DPS) [world_drop]; Nightscape Shoulders (8192, -0.72 DPS, sim-verified) [crafted]; Flintrock Shoulders (7755, -0.82 DPS) [dungeon] |
-| back | Dark Hooded Cape (5257) | Nimar the Slayer [world] | 20.0 ranged_attack_power points (1.17 DPS) | yes | Imperial Cloak (6432, -0.23 DPS) [dungeon]; Tigerstrike Mantle (13108, -0.23 DPS) [world_drop]; Parachute Cloak (10518, -0.27 DPS, sim-verified) [crafted] |
-| chest | Quillward Harness (10583) | Razorfen Downs: Withered Warrior [dungeon] | 38.0 ranged_attack_power points (2.22 DPS) | yes | Wolffear Harness (13110, +0.00 DPS, sim-verified) [world_drop]; Nightscape Tunic (8175, -0.47 DPS) [crafted]; Tough Scorpid Breastplate (8203, -0.47 DPS) [crafted] |
-| wrist | Branded Leather Bracers (19508) | Scarlet Monastery: High Inquisitor Fairbanks [dungeon] | 20.0 ranged_attack_power points (1.17 DPS) | yes | Dusky Bracers (7378, -0.11 DPS, sim-verified) [crafted]; Imperial Leather Bracers (4061, -0.23 DPS) [dungeon]; Tough Scorpid Bracers (8205, -0.35 DPS) [crafted] |
-| hands | Gauntlets of Divinity (7724) | Scarlet Monastery: Scarlet Commander Mograine [dungeon] | 32.0 ranged_attack_power points (1.87 DPS) | yes | Gloves of Holy Might (867, +0.00 DPS, sim-verified) [world_drop]; Dragonscale Gauntlets (8347, -0.49 DPS) [crafted]; Tough Scorpid Gloves (8204, -0.70 DPS) [crafted] |
-| waist | Defiler's Leather Girdle (20192) | The Defilers [rep] | 30.0 ranged_attack_power points (1.75 DPS) | yes | Defiler's Chain Girdle (20152, -0.36 DPS, sim-verified) [rep]; Scorpashi Sash (14652, -0.58 DPS) [world_drop]; Deftkin Belt (16659, -0.58 DPS) [quest] |
-| legs | Basilisk Hide Pants (1718) | World drop [world_drop] | 42.0 ranged_attack_power points (2.45 DPS) | yes | Triprunner Dungarees (9624, -0.28 DPS, sim-verified) [quest]; Petrolspill Leggings (9509, -0.82 DPS) [dungeon]; Hawkeye's Breeches (14595, -0.82 DPS) [world_drop] |
-| feet | Swampwalker Boots (2276) | World drop [world_drop] | 26.0 ranged_attack_power points (1.52 DPS) | yes | Dusky Boots (7390, -0.23 DPS) [crafted]; Worn Running Boots (9398, -0.23 DPS) [dungeon]; Imperial Leather Boots (6431, -0.27 DPS, sim-verified) [dungeon] |
-| finger1 | Ring of the Underwood (2951) | World drop [world_drop] | 20.0 ranged_attack_power points (1.17 DPS) | yes | Assault Band (13095, -0.00 DPS) [world_drop]; Falcon's Hook (7552, -0.12 DPS) [dungeon]; Ironspine's Eye (7686, -0.12 DPS) [dungeon] |
-| finger2 | Mark of Kern (2262) (or Assault Band (13095)) | Scarlet Monastery: Houndmaster Loksey [dungeon] | 20.0 ranged_attack_power points (1.17 DPS) | yes | Assault Band (13095, +0.00 DPS, sim-verified) [world_drop]; Falcon's Hook (7552, -0.12 DPS) [dungeon]; Ironspine's Eye (7686, -0.12 DPS) [dungeon] |
-| trinket1 | - | - |  |  |  |
-| trinket2 | - | - |  |  |  |
-| main_hand | Vanquisher's Sword (10823) | Bring the End [quest] | sim-verified (110.5 DPS) | yes | Manslayer (10570, +0.00 DPS) [dungeon]; Steel Spear (250605, +0.00 DPS) [crafted]; Gut Ripper (2164, -1.32 DPS, sim-verified) [world_drop] |
-| off_hand | Jhordy's Misplaced Screwdriver (274753) | Rettrick [vendor] | 18.0 ranged_attack_power points (1.05 DPS) | yes | Blue Glittering Axe (7942, +0.00 DPS, sim-verified) [crafted]; Satyr's Rod (15962, -0.93 DPS) [world_drop] |
-| ranged | Bow of Searing Arrows (2825) | World drop [world_drop] | 350.0 ranged_attack_power points (20.40 DPS) | yes | Shadowforge Bushmaster (9422, -1.83 DPS) [dungeon]; The Silencer (13138, -2.12 DPS, sim-verified) [world_drop]; Monolithic Bow (9426, -2.22 DPS) [dungeon] |
-
-**New at 40:** head: Warden's Wizard Hat; neck: Scout's Medallion; shoulder: Sunburn Spaulders; back: Dark Hooded Cape; chest: Quillward Harness; wrist: Branded Leather Bracers; hands: Gauntlets of Divinity; waist: Defiler's Leather Girdle; legs: Basilisk Hide Pants; feet: Swampwalker Boots; finger1: Ring of the Underwood; finger2: Mark of Kern; main_hand: Vanquisher's Sword; off_hand: Jhordy's Misplaced Screwdriver; ranged: Bow of Searing Arrows
-
-No-known-source sample (15 of 579, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3038 Archer's Longbow; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings
 
 ### Band 60 (troll, 5522000000000000-35305500115003000-510000000000000000)
 
@@ -183,8 +61,6 @@ Stat weights (normalized to ranged_attack_power = 1.0, error under 25% of the we
 | main_hand | Legionite Glaive (250619) | Blacksmithing [crafted] | sim-verified (187.8 DPS) | yes | High Warlord's Pig Sticker (234547, +0.00 DPS) [pvp]; High Warlord's Pig Poker (234548, +0.00 DPS) [vendor]; Glacial Blade (19099, -6.02 DPS, sim-verified) [rep] |
 | off_hand | - | - |  |  |  |
 | ranged | Hyper Deluxe Sniper Rifle Mk XVII (279273) | Engineering [crafted] | sim-verified (187.8 DPS) | yes | High Warlord's Recurve (234559, +0.00 DPS) [pvp]; High Warlord's Crossbow (234560, +0.00 DPS) [pvp]; Dark Iron Rifle (16004, -6.82 DPS, sim-verified) [crafted] |
-
-**New at 60:** head: Warlord's Chain Greathelm; neck: Medallion of the Dawn; shoulder: Darkspear Pauldrons; back: Cape of the Black Baron; chest: Dawn Armor; wrist: Bracers of the Eclipse; hands: General's Chain Vices; waist: Dense Timbermaw Belt; legs: Sentinel's Chain Leggings; feet: General's Chain Greaves; finger1: Signet Ring of the Bronze Dragonflight; finger2: Don Julio's Band; trinket1: Rune of the Guard Captain; trinket2: Burst of Knowledge; main_hand: Legionite Glaive; ranged: Hyper Deluxe Sniper Rifle Mk XVII
 
 No-known-source sample (15 of 1616, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3038 Archer's Longbow; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings
 

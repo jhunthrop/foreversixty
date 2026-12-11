@@ -9,7 +9,6 @@ import (
 	"github.com/jhunthrop/foreversixty/sim/adapter"
 	"github.com/jhunthrop/foreversixty/sim/api"
 	"github.com/jhunthrop/foreversixty/sim/internal/simdb"
-	"github.com/jhunthrop/foreversixty/sim/leveling"
 	engine "github.com/wowsims/classic/sim"
 	"github.com/wowsims/classic/sim/core"
 	"github.com/wowsims/classic/sim/core/proto"
@@ -286,10 +285,7 @@ func TestSubtletyBuildSpendsNoPointOnAmbush(t *testing.T) {
 		dirtyDeeds     = 3 // Subtlety tree positions, talents/rogue.json 1.60.1.70755
 		improvedAmbush = 5
 	)
-	_, trees, err := leveling.GuideBuildTalents(repoRoot, "rogue", "subtlety")
-	if err != nil {
-		t.Fatal(err)
-	}
+	_, trees := raidBuildTalents(t, "rogue-subtlety")
 	sub := trees[2]
 	if got := sub[improvedAmbush]; got != '0' {
 		t.Errorf("the Subtlety build spends %c points in Improved Ambush, which the rotation never uses (%s)", got, sub)

@@ -1,4 +1,3 @@
-from dataclasses import dataclass
 from typing import Any, Literal
 
 from pydantic import (
@@ -6,7 +5,6 @@ from pydantic import (
     Field,
     SerializerFunctionWrapHandler,
     field_serializer,
-    field_validator,
     model_serializer,
 )
 
@@ -884,40 +882,6 @@ class AddonClass(BaseModel):
     tabs: list[AddonTab]
 
 
-class AddonRotationLine(BaseModel):
-    """One priority-list entry the rotation card and the rotation toast
-    show: which ability, at the rank this level band actually casts, and
-    why (the curated APL's `panel_when` line for the step, else its own one-line
-    `notes`, unedited)."""
-
-    spell_id: int
-    name: str
-    condition: str
-    #: The resolved rank's own icon (tenet 3: "an ability is never just a
-    #: name"), the same convention as an item's or a talent's `icon` --
-    #: a lowercase file name with no extension, resolved off the
-    #: client's own `SpellMisc.SpellIconFileDataID` through
-    #: `ManifestInterfaceData` (`pipeline.icons.resolve_icon`, the same
-    #: join a talent's icon already goes through). Appended last, like
-    #: `TalentEntry.spell_id`: the emitted key order is this schema's
-    #: only compatibility surface, so new fields go on the end.
-    icon: str
-    #: Each race's own id (by the site's race slug) where a race's
-    #: rank-choice row (round 13) casts a different rank from `spell_id`,
-    #: which is what every other race casts; empty where every race casts
-    #: `spell_id`. Appended last, like `icon`.
-    race_spell_ids: dict[str, int] = {}
-
-
-class AddonRotationBand(BaseModel):
-    """One level band's rotation: `lines` in priority order, each already
-    resolved to the highest rank learned by `level` (pipeline.addonrotation
-    does the resolving; the addon never re-derives a rank from a level)."""
-
-    level: int
-    lines: list[AddonRotationLine]
-
-
 class AddonBisAlternative(BaseModel):
     """One of a BiS pick's runners-up (raid-bis's `runners_up`, the next
     two candidates by its own ranking): the item a player who cannot get
@@ -1066,19 +1030,6 @@ class AddonBisBand(BaseModel):
     hit_to_cap: dict[str, AddonHitToCap] = {}
 
 
-class AddonDefaultBuild(BaseModel):
-    """One default talent build the addon loads for a character with none
-    saved (docs/contracts/addon-v2.md, contract 1): the guide's leveling or
-    raid build as sim/cmd/addon-builds orders it -- one (tab, tier, column)
-    triple per point in learning order, 1-based, the codec's own triple --
-    and the guide's own short why for it, its frontmatter `buildWhy:` or
-    `raidBuildWhy:` (sim/leveling.GuideBuildWhy), for the Builds pane."""
-
-    name: str
-    why: str
-    order: list[tuple[int, int, int]]
-
-
 class AddonHandRef(BaseModel):
     """One reference weapon of a band's hands: its own DPS and its stats in the
     addon's stat names, so the addon scores it as it scores any weapon."""
@@ -1109,39 +1060,19 @@ class AddonHands(BaseModel):
     refs: AddonHandRefs
 
 
-class AddonDpsPerPointBand(BaseModel):
-    """One leveling band's figures (task L1.5): sim/cmd/dps-per-point's
-    derivatives on that band's own character -- the bare band's BiS set,
-    the guide's leveling build, at the middle of the band's levels."""
+class AddonRaidBuild(BaseModel):
+    """A spec's raid build as the addon reads it (data/curated/raid-builds.json): the
+    points each of its class's three trees holds, in tree order. Enough for the addon to
+    tell a spec from the character's own talents (Feral cat from bear)."""
 
-    #: The spec's reference stat, repeated so a band table stands alone.
-    reference: str
-    #: Damage (healing for a healer) per second per reference-stat point.
-    dps: float
-    #: Damage per second one more point of the swung weapon's own damage
-    #: per second is worth (the main hand; the ranged weapon for a
-    #: ranged-attack-power spec); 0 for a spec that does not swing it.
-    weapon_dps: float
-    #: The band's hands, or None (most specs).
-    hands: AddonHands | None = None
-
-    @model_serializer(mode="wrap")
-    def _without_absent_hands(self, handler: SerializerFunctionWrapHandler) -> dict[str, Any]:
-        """A band with no hands writes no `hands` key, so addon-data.json keeps its shape
-        for every spec that carries none."""
-        out = handler(self)
-        if out.get("hands") is None:
-            out.pop("hands", None)
-        return out
+    points: tuple[int, int, int]
 
 
 class AddonDpsPerPoint(BaseModel):
     """What one point of a spec's reference stat is worth (docs/contracts/
     addon-v2.md, contract 1): sim/cmd/dps-per-point's raw stat-weights
-    derivative on the guide's level-60 raid character. The addon's Progress
-    multiplies a score delta, which is in reference-stat points, by `dps`.
-    Task L1.5: `bands` carries the same figures per leveling band, which
-    differ from the level-60 one by far more than 25 percent."""
+    derivative on the level-60 raid character. The addon's Progress
+    multiplies a score delta, which is in reference-stat points, by `dps`."""
 
     #: The spec's reference stat (data/curated/specs.json), the one the
     #: addon's weights are normalised to 1.0 against.
@@ -1150,12 +1081,21 @@ class AddonDpsPerPoint(BaseModel):
     dps: float
     #: True for a healer: the addon says "healing" instead of "damage".
     healing: bool
-    #: The level-60 raid character's DPS per +1 weapon DPS (see
-    #: AddonDpsPerPointBand.weapon_dps).
+    #: Damage per second one more point of the swung weapon's own damage
+    #: per second is worth (the main hand; the ranged weapon for a
+    #: ranged-attack-power spec); 0 for a spec that does not swing it.
     weapon_dps: float = 0.0
-    #: Band (20 ... 60) -> that band's figures; a band the sim could not
-    #: measure beyond its own error is absent.
-    bands: dict[int, AddonDpsPerPointBand] = {}
+    #: The two hand types measured apart, or None (most specs).
+    hands: AddonHands | None = None
+
+    @model_serializer(mode="wrap")
+    def _without_absent_hands(self, handler: SerializerFunctionWrapHandler) -> dict[str, Any]:
+        """A spec with no hands writes no `hands` key, so addon-data.json keeps its shape
+        for every spec that carries none."""
+        out = handler(self)
+        if out.get("hands") is None:
+            out.pop("hands", None)
+        return out
 
 
 class AddonEncounterNeeds(BaseModel):
@@ -1178,16 +1118,11 @@ class AddonData(BaseModel):
     build: str
     classes: dict[str, AddonClass]
     weights: dict[str, dict[str, float]]
-    #: Keyed by spec ("warrior-fury"): a band at each pipeline.addonrotation.LEVEL_BANDS rung
-    #: and at every level between where a line changes.
-    rotations: dict[str, list[AddonRotationBand]] = {}
     #: Keyed by spec, one band per pipeline.addonbis.BIS_LEVEL_BANDS entry
     #: actually present in data/builds/<build>/bis/<spec>.json. Empty for
     #: every spec until the nightly workflow (.github/workflows/bis.yml)
     #: has written that directory -- pipeline.addonbis.build_bis tolerates
-    #: a missing bis/ the same way build_rotations does not tolerate a
-    #: missing curated/apl entry (the two directories have different
-    #: maturity, hence the different rule).
+    #: a missing bis/.
     bis: dict[str, list[AddonBisBand]] = {}
     #: Keyed by spec, the same shape as `bis`, for the bands raid-bis also ranked
     #: under its raid preset (level 60 today): the Gear tab's Raid-ready list. Only the
@@ -1196,10 +1131,9 @@ class AddonData(BaseModel):
     #: Keyed by spec: the raid preset's conditions (AddonBisConditions). A spec whose
     #: file has no raid preset has no key.
     bis_conditions: dict[str, AddonBisConditions] = {}
-    #: Keyed by spec, then "leveling" or "raid": data/builds/<build>/
-    #: addon-builds.json, written by sim/cmd/addon-builds. Empty when that
-    #: file does not exist.
-    default_builds: dict[str, dict[str, AddonDefaultBuild]] = {}
+    #: Keyed by spec, and `<spec>:<style>` for an enabled playstyle: each raid build's tree
+    #: points (data/curated/raid-builds.json).
+    raid_builds: dict[str, AddonRaidBuild] = {}
     #: Keyed by spec: the client icon that stands for it, the one the site's
     #: planner draws (pipeline.specs.spec_icons). Empty for a build directory
     #: with no talent trees.
@@ -1215,10 +1149,6 @@ class AddonData(BaseModel):
     #: supplies and the protection potions. Empty for a build with no
     #: simconsumes.json to check the ids against.
     consumables: dict[int, str] = {}
-    #: Rotation spell id -> the level the first rank of its ability is
-    #: learned (pipeline.addonrotation.build_ability_levels), for the
-    #: rotation region's "at level N". Every id any rotation line carries.
-    ability_levels: dict[int, int] = {}
     #: Every item id that is a BiS pick or alternative in any band -> its
     #: items.json display name (pipeline.addonbis.build_bis_items, task
     #: L1.4), so the tooltip can name a pick before the client's item cache
@@ -1303,102 +1233,6 @@ class AplDocument(BaseModel):
     engineering_notes: dict[str, str] = {}
     #: Per-level versions of step notes (AplLevelNote).
     level_notes: list[AplLevelNote] = []
-    #: The addon rotation panel's short condition line for a `rotation.priorityList` step,
-    #: keyed by that step's 0-based index (a string key, as `engineering_notes`): "when the
-    #: target is below 20%", "on cooldown". Top level for the same reason as `level_notes`:
-    #: the engine's APLListItem rejects any other key on a step. A step with no line here
-    #: falls back to its note's first sentence (pipeline.addonrotation). The step's `notes`
-    #: stay the guides' prose; this is only the panel's line. A value is one line for every
-    #: level, or level-scoped variants ([{"from_level": 1, "text": ...}, {"from_level": 18,
-    #: "text": ...}]) where a clause names a spell the character learns later
-    #: (pipeline.panelnames).
-    panel_when: dict[str, str | list[dict]] = {}
-
-    @field_validator("panel_when")
-    @classmethod
-    def _check_panel_when(cls, value: dict[str, str | list[dict]]) -> dict[str, str | list[dict]]:
-        check_panel_when(value)
-        return value
-
-
-#: The longest panel condition line (`AplDocument.panel_when`) a curated file may carry.
-PANEL_WHEN_MAX_CHARS = 60
-#: Never in a panel line: the house style has no em dashes.
-PANEL_WHEN_FORBIDDEN = ("\u2014",)
-
-
-@dataclass(frozen=True)
-class PanelWhen:
-    """One panel condition line and the first level it prints at."""
-
-    from_level: int
-    text: str
-
-
-#: The level cap: a variant's `from_level` is a level a character can be.
-PANEL_WHEN_MAX_LEVEL = 60
-
-#: The keys of one level-scoped `panel_when` variant.
-PANEL_WHEN_VARIANT_KEYS = frozenset({"from_level", "text"})
-
-
-def check_panel_when(lines: dict[str, str | list[dict]]) -> dict[int, tuple[PanelWhen, ...]]:
-    """`panel_when` keyed by step index, each step's lines in ascending `from_level` (a plain
-    string is one line from level 1), or ValueError naming the first bad entry: a key that is
-    not a step index, a variant list that is empty, malformed or not strictly ascending, or a
-    line that is empty, padded, over PANEL_WHEN_MAX_CHARS or holding an em dash."""
-    checked: dict[int, tuple[PanelWhen, ...]] = {}
-    for key, value in lines.items():
-        if not key.isdigit():
-            raise ValueError(f"panel_when key {key!r} is not a priorityList index")
-        variants = _panel_when_variants(key, value)
-        for variant in variants:
-            _check_panel_line(key, variant.text)
-        levels = [variant.from_level for variant in variants]
-        if levels != sorted(set(levels)):
-            raise ValueError(f"panel_when[{key}] from_level {levels} is not strictly ascending")
-        checked[int(key)] = variants
-    return checked
-
-
-def _panel_when_variants(key: str, value: object) -> tuple[PanelWhen, ...]:
-    """One step's `panel_when` value as its variants: a string is one line from level 1."""
-    if isinstance(value, str):
-        return (PanelWhen(1, value),)
-    if not isinstance(value, list) or not value:
-        raise ValueError(f"panel_when[{key}] is empty")
-    variants = []
-    for variant in value:
-        if not isinstance(variant, dict) or set(variant) != PANEL_WHEN_VARIANT_KEYS:
-            raise ValueError(
-                f"panel_when[{key}] variant {variant!r} needs exactly from_level and text"
-            )
-        level = variant["from_level"]
-        if (
-            isinstance(level, bool)
-            or not isinstance(level, int)
-            or not 1 <= level <= PANEL_WHEN_MAX_LEVEL
-        ):
-            raise ValueError(
-                f"panel_when[{key}] from_level {level!r} is not a level 1 to {PANEL_WHEN_MAX_LEVEL}"
-            )
-        variants.append(PanelWhen(level, variant["text"]))
-    return tuple(variants)
-
-
-def _check_panel_line(key: str, line: object) -> None:
-    """ValueError when one panel line is empty, padded, too long or holds an em dash."""
-    if not isinstance(line, str) or not line.strip():
-        raise ValueError(f"panel_when[{key}] is empty")
-    if line != line.strip():
-        raise ValueError(f"panel_when[{key}] {line!r} has leading or trailing space")
-    if len(line) > PANEL_WHEN_MAX_CHARS:
-        raise ValueError(
-            f"panel_when[{key}] {line!r} is {len(line)} characters; "
-            f"the panel line is at most {PANEL_WHEN_MAX_CHARS}"
-        )
-    if any(mark in line for mark in PANEL_WHEN_FORBIDDEN):
-        raise ValueError(f"panel_when[{key}] {line!r} has an em dash")
 
 
 class SpellEffectConstant(BaseModel):

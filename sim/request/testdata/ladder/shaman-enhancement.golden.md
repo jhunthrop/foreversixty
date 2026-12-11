@@ -1,24 +1,16 @@
 # shaman-enhancement rotation ladder
 
-Rules this ladder runs under (Phase 1a,
-docs/superpowers/specs/2026-09-28-rotation-accuracy-program-design.md):
+Rules this ladder runs under (the level 60 APL regression guard):
 
-- Levels: 10, 20, 30, 38, 40, 50, 60. 300 iterations, seed 1, the
-  default encounter (a stationary target three levels above the
-  character).
-- Talents: the guide's level-60 FS1 build code
-  (web/src/content/guides/<class>/<spec>.md), truncated to level-9
-  points (0 below level 10). Each talent's guide-assigned rank is read
-  by the talent's own stable id against the client build the guide
-  names, then re-resolved to that talent's row in the ACTIVE build
+- Level: 60. 300 iterations, seed 1, the default encounter (a
+  stationary target three levels above the character).
+- Talents: the spec's default raid build
+  (data/curated/raid-builds.json). Each talent's rank is read by the
+  talent's own stable id against the client build the code names, then
+  re-resolved to that talent's row in the ACTIVE build
   (data/builds/<active>/talents/<class>.json) - a talent the active
   build no longer carries is dropped rather than misaligning every
-  digit after it. Points are spent walking the active build's trees
-  top row down, the spec's own tree first, then the other two in the
-  build code's own order (0, 1, 2, skipping the spec's own). A row the
-  budget runs out before reaching is simply left at 0. If the guide
-  build itself spends fewer than level-9 points, the remainder is left
-  unspent.
+  digit after it.
 - Gear: main_hand always, off_hand for the classes that dual-wield in
   this build (rogue, warrior-fury, hunter), a shield in the off_hand
   for shaman-elemental and shaman-enhancement (shamans never dual
@@ -58,11 +50,9 @@ docs/superpowers/specs/2026-09-28-rotation-accuracy-program-design.md):
   level 20, are the one exception: ladderKitConsumes), so this can
   never resolve, at any level, any spec; (3) it is a talent-granted spell
   (data/builds/<build>/talents/<class>.json's own "ranks[].spell_id")
-  and the ladder's own truncated build (ladderTalentString's budget
-  walk) has spent zero points on that talent at this level - expected
-  right up until the level this ladder's approximation of the guide's
-  build actually reaches that talent's row, a violation only once the
-  build HAS spent points on it and the id still will not resolve. An
+  and the raid build spends zero points on that talent - a violation
+  only once the build HAS spent points on it and the id still will not
+  resolve. An
   aura such a talent registers (talentOwnedAuraIDs: Arcane Blast's
   stacking buff, Fingers of Frost's charge buff) is held to the same
   rule as the talent's own spell id.
@@ -100,60 +90,10 @@ docs/superpowers/specs/2026-09-28-rotation-accuracy-program-design.md):
 
 | Level | Talents | Gear | DPS | Distinct casts | Top casts | Unresolved |
 |---|---|---|---|---|---|---|
-| 10 | 0000000000000000-010000000000000000-0000000000000000 | main_hand:1927 off_hand:3651 | 15.2 | 6 | other:attack/1=70.3, spell:3606=66.9, spell:8044=17.7, spell:3599=5.7, spell:8050=2.5 | {SpellID: 17364}, {SpellID: 408498} |
-| 20 | 0000000000000000-053030000000000000-0000000000000000 | main_hand:2236 off_hand:4820 | 27.7 | 6 | other:attack/1=121.6, spell:6350=65.4, spell:8045=14.8, spell:6363=4.8, spell:8052=3.2 | {SpellID: 16246}, {SpellID: 17364}, {SpellID: 408498} |
-| 30 | 0000000000000000-055030310031000000-0000000000000000 | main_hand:7687 off_hand:4066 | 46.8 | 7 | other:attack/1=78.3, spell:6351=53.7, spell:17364=21.8, spell:8046=3.6, spell:6364=3.5 | {SpellID: 16246}, {SpellID: 408498} |
-| 38 | 0000000000000000-055030310051002040-0000000000000000 | main_hand:868 off_hand:7496 | 68.0 | 8 | other:attack/1=89.5, spell:6351=35.4, spell:17364=21.2, spell:10391=7.3, spell:10412=3.6 | {SpellID: 16246} |
-| 40 | 0000000000000000-055030310051002051-0000000000000000 | main_hand:2164 off_hand:9918 | 73.2 | 9 | other:attack/1=110.2, spell:17364=20.9, spell:6352=19.6, spell:10391=8.3, spell:10412=3.9 | {SpellID: 16246} |
-| 50 | 1000000000000000-055030310051202251-0500000000000000 | main_hand:810 off_hand:10195 | 117.8 | 10 | other:attack/1=96.7, spell:10435=43.4, spell:17364=22.5, spell:15207=9.3, spell:10413=4.6 | {SpellID: 16246} |
-| 60 | 5030000000000000-055030310051202251-0530000000000000 | main_hand:22802 off_hand:22819 | 189.9 | 10 | other:attack/1=115.9, spell:10436=69.1, spell:17364=22.6, spell:15208=9.1, spell:10414=7.4 | {SpellID: 16246} |
+| 60 | 0535001000000000-054030310051202051-0500000000000000 | main_hand:22802 off_hand:22819 | 160.3 | 11 | other:attack/1=116.0, spell:10436=23.0, spell:17364=20.1, spell:15208=9.1, spell:10414=3.9 | - |
 
 ## Learned but unused (informational)
 
-
-### Level 10
-
-- Flametongue Attack (spell 10444)
-- Lightning Bolt (spell 529)
-
-### Level 20
-
-- Flametongue Attack (spell 10444)
-- Frost Shock (spell 8056)
-- Frostbrand Attack (spell 8034)
-- Lightning Bolt (spell 915)
-
-### Level 30
-
-- Flametongue Attack (spell 10444)
-- Frost Shock (spell 8056)
-- Frostbrand Attack (spell 8037)
-- Lava Burst (spell 408490)
-- Lightning Bolt (spell 943)
-
-### Level 38
-
-- Chain Lightning (spell 421)
-- Flametongue Attack (spell 10444)
-- Frost Shock (spell 8058)
-- Frostbrand Attack (spell 10458)
-- Lava Burst (spell 408490)
-
-### Level 40
-
-- Chain Lightning (spell 930)
-- Flametongue Attack (spell 10444)
-- Frost Shock (spell 8058)
-- Frostbrand Attack (spell 10458)
-- Lava Burst (spell 1238299)
-
-### Level 50
-
-- Chain Lightning (spell 2860)
-- Flametongue Attack (spell 10444)
-- Frost Shock (spell 10472)
-- Frostbrand Attack (spell 16352)
-- Lava Burst (spell 1238300)
 
 ### Level 60
 
@@ -165,6 +105,4 @@ docs/superpowers/specs/2026-09-28-rotation-accuracy-program-design.md):
 
 ## Violations found in this run
 
-- shaman-enhancement level=10 kind=zero_casts spell="Lightning Bolt" id=529 authored=15208
-- shaman-enhancement level=20 kind=zero_casts spell="Lightning Bolt" id=915 authored=15208
-- shaman-enhancement level=30 kind=zero_casts spell="Lightning Bolt" id=943 authored=15208
+None.

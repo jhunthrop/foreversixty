@@ -111,7 +111,7 @@ func TestRunSpecNeverCitesASupersededItemInSwapNote(t *testing.T) {
 	}
 
 	outDir := t.TempDir()
-	if err := runSpec(fake, repoRoot, buildDir, "testbuild", outDir, "hunter-marksmanship", []int{20}, 5, identityTalentLayout); err != nil {
+	if err := runSpec(fake, repoRoot, buildDir, "testbuild", outDir, "hunter-marksmanship", 5, identityTalentLayout); err != nil {
 		t.Fatalf("runSpec: %v", err)
 	}
 
@@ -136,7 +136,7 @@ func TestRunSpecNeverCitesASupersededItemInSwapNote(t *testing.T) {
 
 	var headRow *slotRow
 	for _, b := range report.Bands {
-		if b.Band != 20 {
+		if b.Band != bisBand || b.Preset != presetBare {
 			continue
 		}
 		for i := range b.Slots {
@@ -146,7 +146,7 @@ func TestRunSpecNeverCitesASupersededItemInSwapNote(t *testing.T) {
 		}
 	}
 	if headRow == nil {
-		t.Fatal("no head row published at band 20")
+		t.Fatal("no head row published at band 60")
 	}
 	// The pick must be the surviving, higher-agility current item
 	// (1001 outscores 1012 under these weights; what matters is that

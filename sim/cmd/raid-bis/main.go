@@ -1,7 +1,7 @@
-// Command raid-bis ranks the best leveling gear for a spec, once
-// per spec and band, never per character (the design doc's own words:
-// docs/superpowers/specs/2026-09-28-leveling-bis-design.md). For every
-// band and both factions it ranks every eligible item per slot by the
+// Command raid-bis ranks the best level 60 gear for a spec, once per
+// spec, never per character: a pre-raid (bare) list and a raid list, both
+// on the spec's raid build (data/curated/raid-builds.json). For both
+// passes and both factions it ranks every eligible item per slot by the
 // spec's own stat weights, picks the best per slot (trinkets by an
 // engine-verified top-item-level ranking instead, since they carry no
 // scorable stats - trinkets.go), verifies the pick against its
@@ -11,13 +11,13 @@
 //
 // Usage (from the repository root):
 //
-//	go run ./sim/cmd/raid-bis -spec hunter-marksmanship -bands 20,30,40,60
+//	go run ./sim/cmd/raid-bis -spec hunter-marksmanship
 //	go run ./sim/cmd/raid-bis -all
 //	go run ./sim/cmd/raid-bis -all -specs priest-discipline,priest-holy,priest-shadow
 //
 // See docs/superpowers/specs/2026-09-28-leveling-bis-design.md for the
-// design this implements and this lane's own brief (repeated in the
-// lane report) for the exact rules.
+// ranking method and docs/superpowers/specs/2026-12-10-raid-first-design.md
+// for why only level 60 is ranked.
 package main
 
 import (
@@ -25,7 +25,6 @@ import (
 	"flag"
 	"fmt"
 	"log"
-	"maps"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -49,12 +48,10 @@ func main() {
 	}
 }
 
-// defaultBandsFlag is the raid-bis band list: 20 through 60, step
-// 10 - "the best you can wear at level L", one list per rung a leveling
-// character actually stops on to gear up. Owner ruling 2026-09-29: five
-// bands, not the earlier 10..60 step 5 (a list every five levels was
-// noise, and nothing below 20 is worth gearing for).
-const defaultBandsFlag = "20,30,40,50,60"
+// bisBand is the one level raid-bis ranks: 60, the raid band
+// (request.RaidPresetBand). Raid first (2026-12-10) removed the leveling
+// bands 20 to 50.
+const bisBand = request.RaidPresetBand
 
 // run takes execPath and args explicitly (main passes os.Args[0] and
 // os.Args[1:]) rather than reading the process's own os.Args and the
@@ -72,7 +69,6 @@ func run(execPath string, args []string) error {
 	style := fs.String("style", "", "with -spec: rank one of the spec's non-default playstyles (specs.json styles, e.g. weave) on its guide build and variant rotation, raid pass only, into <spec>.<style>.json (style.go)")
 	all := fs.Bool("all", false, "rank every spec in data/curated/specs.json with a written rotation (data/curated/apl/<spec>.json state == \"written\"), one output file per spec - what make bis and the nightly workflow run")
 	specsFlag := fs.String("specs", "", "under -all: rank only these written specs (comma-separated slugs, one of bis.yml's matrix legs); every name must have a written rotation")
-	bandsFlag := fs.String("bands", defaultBandsFlag, "comma-separated level bands")
 	build := fs.String("build", "", "data build to read from data/builds/<build>; defaults to web/src/data/active-build.json's build")
 	weightsIterations := fs.Int("weights-iterations", 100, "iterations PER DIRECTION the weights sweep runs (multiplied by the engine's own WeightsIterationsFactor); the brief allows reducing this to stay under the time budget")
 	out := fs.String("out", "", "output directory; defaults to data/builds/<build>/bis under -repo-root (lane bis-web's read contract)")
@@ -112,11 +108,6 @@ func run(execPath string, args []string) error {
 		outDir = filepath.Join(*repoRoot, "data", "builds", activeBuild, "bis")
 	}
 
-	bands, err := parseBands(*bandsFlag)
-	if err != nil {
-		return err
-	}
-
 	// -all runs each spec in its OWN subprocess (runSpecSubprocess)
 	// rather than looping runSpec in this process. This is a direct
 	// fix for a real incident: a full -all run (20 written specs, the
@@ -149,9 +140,9 @@ func run(execPath string, args []string) error {
 		if *style != "" {
 			return fmt.Errorf("-style ranks one spec's playstyle; use -spec, not -all")
 		}
-		return runAllSpecsIsolated(execPath, specTimeout, *repoRoot, activeBuild, outDir, only, *bandsFlag, *weightsIterations, *memProfile)
+		return runAllSpecsIsolated(execPath, specTimeout, *repoRoot, activeBuild, outDir, only, *weightsIterations, *memProfile)
 	}
-	return runSpecInStyle(realEngine{}, *repoRoot, buildDir, activeBuild, outDir, *spec, *style, bands, *weightsIterations, resolveTalentLayout)
+	return runSpecInStyle(realEngine{}, *repoRoot, buildDir, activeBuild, outDir, *spec, *style, *weightsIterations, resolveTalentLayout)
 }
 
 // specTimeout bounds one spec's subprocess: it catches a hang rather
@@ -178,7 +169,7 @@ const specTimeout = 80 * time.Minute
 // os.Args[0]; timeout is normally specTimeout) so a test can point both
 // at a fast, scripted stand-in process instead of re-execing the real,
 // slow ranking binary.
-func runAllSpecsIsolated(execPath string, timeout time.Duration, repoRoot, activeBuild, outDir string, only []string, bandsFlag string, weightsIterations int, memProfile string) error {
+func runAllSpecsIsolated(execPath string, timeout time.Duration, repoRoot, activeBuild, outDir string, only []string, weightsIterations int, memProfile string) error {
 	specs, err := specsToRank(repoRoot, only)
 	if err != nil {
 		return err
@@ -188,7 +179,7 @@ func runAllSpecsIsolated(execPath string, timeout time.Duration, repoRoot, activ
 	var failed []string
 	for _, s := range specs {
 		specStart := time.Now()
-		if err := runSpecSubprocess(execPath, timeout, repoRoot, activeBuild, outDir, s, bandsFlag, weightsIterations, memProfile); err != nil {
+		if err := runSpecSubprocess(execPath, timeout, repoRoot, activeBuild, outDir, s, weightsIterations, memProfile); err != nil {
 			// -all is a nightly batch of independent units of work - a
 			// mage bug returning no engine data this run genuinely
 			// cannot rank should not cost every OTHER spec its BiS
@@ -218,13 +209,12 @@ func runAllSpecsIsolated(execPath string, timeout time.Duration, repoRoot, activ
 // stdout/stderr live so the parent's log stays one continuous stream.
 // -all is deliberately NOT forwarded (this call always names -spec),
 // which is what keeps this from recursing.
-func runSpecSubprocess(execPath string, timeout time.Duration, repoRoot, build, outDir, spec, bandsFlag string, weightsIterations int, memProfile string) error {
+func runSpecSubprocess(execPath string, timeout time.Duration, repoRoot, build, outDir, spec string, weightsIterations int, memProfile string) error {
 	ctx, cancel := context.WithTimeout(context.Background(), timeout)
 	defer cancel()
 	args := []string{
 		"-repo-root", repoRoot,
 		"-spec", spec,
-		"-bands", bandsFlag,
 		"-build", build,
 		"-out", outDir,
 		"-weights-iterations", strconv.Itoa(weightsIterations),
@@ -268,14 +258,6 @@ type factionWork struct {
 	trinketSeconds float64
 }
 
-// goodWeights is a band's trusted weights, kept for the next band's
-// fallback (see runSpec's lastGood).
-type goodWeights struct {
-	weights              map[string]float64
-	referenceDPSPerPoint float64
-	band                 int
-}
-
 // talentLayout is enginetalents.Layout's own Reposition method,
 // abstracted the same way engineRunner abstracts the real engine: a
 // test supplies a layout matching its own synthetic talent ids
@@ -307,20 +289,20 @@ func resolveTalentLayout(repoRoot, class string) (talentLayout, error) {
 	return layout, nil
 }
 
-// runSpec ranks one spec across every band and both factions and writes
-// its two output files (json, md) under outDir.
-func runSpec(runner engineRunner, repoRoot, buildDir, activeBuild, outDir, spec string, bands []int, weightsIterations int, resolveLayout talentLayoutResolver) error {
-	return runSpecInStyle(runner, repoRoot, buildDir, activeBuild, outDir, spec, "", bands, weightsIterations, resolveLayout)
+// runSpec ranks one spec at level 60, both passes and both factions, and
+// writes its two output files (json, md) under outDir.
+func runSpec(runner engineRunner, repoRoot, buildDir, activeBuild, outDir, spec string, weightsIterations int, resolveLayout talentLayoutResolver) error {
+	return runSpecInStyle(runner, repoRoot, buildDir, activeBuild, outDir, spec, "", weightsIterations, resolveLayout)
 }
 
 // runSpecInStyle is runSpec for one of the spec's playstyles (style.go); an
 // empty style is runSpec itself.
-func runSpecInStyle(runner engineRunner, repoRoot, buildDir, activeBuild, outDir, spec, style string, bands []int, weightsIterations int, resolveLayout talentLayoutResolver) error {
+func runSpecInStyle(runner engineRunner, repoRoot, buildDir, activeBuild, outDir, spec, style string, weightsIterations int, resolveLayout talentLayoutResolver) error {
 	specInfo, err := loadSpec(repoRoot, spec)
 	if err != nil {
 		return err
 	}
-	if specInfo, err = withPlaystyle(specInfo, style, bands); err != nil {
+	if specInfo, err = withPlaystyle(specInfo, style); err != nil {
 		return err
 	}
 	// The file stem and the rotation the ranking reads: the spec, or <spec>.<style>.
@@ -340,21 +322,13 @@ func runSpecInStyle(runner engineRunner, repoRoot, buildDir, activeBuild, outDir
 	if err != nil {
 		return err
 	}
-	// The shared talent-truncation rule (sim/leveling, moved verbatim
-	// out of sim/request/ladder.go by this lane): the guide's level-60
-	// build, read by stable talent id, re-resolved against the
-	// ACTIVE build's own trees so a talent the active build no longer
-	// carries is dropped rather than silently misaligning every digit
-	// after it (sim/leveling's own GuideTalentTargets doc explains why
-	// - the same paladin build-drift finding sim/request/ladder_test.go
-	// guards against). One read per spec, not per band: the trees and
-	// targets do not change across bands, only how many points
-	// LadderTalentString spends from them.
-	// Both guide builds, read by stable talent id against the active
-	// build's trees (raid_build.go): the leveling build for every leveling
-	// band and the bare band 60, the raid build for the raid preset's
-	// band 60 only. Each stamp is checked against the active build there.
-	targets, err := loadPassTargets(repoRoot, activeBuild, specInfo)
+	// The spec's raid build, read by stable talent id and re-resolved
+	// against the ACTIVE build's own trees so a talent the active build
+	// no longer carries is dropped rather than silently misaligning every
+	// digit after it (sim/leveling's TalentTargets doc). Both passes
+	// spend it (raid_build.go); its stamp is checked against the active
+	// build there.
+	targets, err := loadRaidTargets(repoRoot, activeBuild, specInfo)
 	if err != nil {
 		return err
 	}
@@ -499,7 +473,6 @@ func runSpecInStyle(runner engineRunner, repoRoot, buildDir, activeBuild, outDir
 			return err
 		}
 	}
-	previous := map[string]map[string]slotPick{"alliance": nil, "horde": nil}
 	// notInSimWarned: this lane's brief, item 1's last sentence - "log
 	// every stripped id once per spec run at warning level so the
 	// nightly log names them". A single id can carry a SimStatus of
@@ -528,306 +501,263 @@ func runSpecInStyle(runner engineRunner, repoRoot, buildDir, activeBuild, outDir
 	}
 
 	var reports []bandReport
-	// lastGood tracks, per pass (a raid pass never falls back to bare
-	// weights), the most recent LOWER band whose own sweep measured its reference
-	// stat positive beyond its own error - this lane's brief, item 1's
-	// fallback: a band whose own sweep (even re-run at
-	// weightsRetryIterationsFactor iterations) still cannot be trusted
-	// ranks and verifies its picks against this band's weights instead
-	// of an empty map, rather than publishing nine empty slots over a
-	// noisy sweep (warlock-destruction band 60's own repro). Bands run
-	// in ascending order (defaultBandsFlag's own doc), so "the nearest
-	// lower band" is simply the last one stored.
-	lastGood := map[string]goodWeights{}
-	for _, band := range bands {
-		// priorPicks is every faction's picks at the previous band, which
-		// both passes of this band diff against; only the bare pass
-		// advances it, so the raid pass at level 60 reads the same
-		// previous band the bare one does.
-		priorPicks := maps.Clone(previous)
-		for _, pass := range stylePasses(specInfo, passesFor(specInfo, band, raidPreset)) {
-			specInfo := pass.spec
-			lg := lastGood[pass.name]
-			// talents is the published band string, kept in the site's own
-			// (active-build) layout - talentPoints and buildReport's own
-			// "talents" field both read it unconverted, since that is the
-			// layout the web planner decodes. engineTalents is the SAME
-			// build, repositioned onto the compiled engine's own field
-			// order (engineLayout, above) - every character this band
-			// builds for the engine (ladderCh and every rank/verify/set
-			// character below) is spent from engineTalents, never talents,
-			// or paladin and shaman misread every talent at and after the
-			// first talent whose tree position moved between the engine's
-			// proto build and the active one (this lane's own brief).
-			talents, engineTalents, err := bandTalentStrings(activeTrees, targets.forPass(pass.name), specInfo.TreeIndex, band, engineLayout, leveling.ForSpec(specInfo.Spec))
+	band := bisBand
+	for _, pass := range stylePasses(specInfo, passesFor(specInfo, raidPreset)) {
+		specInfo := pass.spec
+		// talents is the published band string, kept in the site's own
+		// (active-build) layout - talentPoints and buildReport's own
+		// "talents" field both read it unconverted, since that is the
+		// layout the web planner decodes. engineTalents is the SAME
+		// build, repositioned onto the compiled engine's own field
+		// order (engineLayout, above) - every character this band
+		// builds for the engine (ladderCh and every rank/verify/set
+		// character below) is spent from engineTalents, never talents,
+		// or paladin and shaman misread every talent at and after the
+		// first talent whose tree position moved between the engine's
+		// proto build and the active one (this lane's own brief).
+		talents, engineTalents, err := bandTalentStrings(activeTrees, targets, specInfo.TreeIndex, band, engineLayout)
+		if err != nil {
+			return fmt.Errorf("band %d: %w", band, err)
+		}
+		talentPoints := talentPointsSpent(talents)
+
+		weapon := ladderWeapon(items, band)
+		ladderCh := ladderCharacter(guide.AllianceRace, specInfo.ClassSlug, band, engineTalents, weapon, ladderMeleeWeapons(items, band, specInfo.Spec)...)
+		ladderCh = tankLadderCharacter(specInfo, items, band, ladderCh)
+
+		weightsStart := time.Now()
+		// Round 8: the band ranks by weights measured on a character
+		// wearing its own first-pass set, not on the bare ladder
+		// character (geared_weights.go).
+		measured, err := gearedBandWeights(runner, specInfo, band, weightsIterations, anchorStat, ladderCh,
+			func(w map[string]float64, referenceDPSPerPoint float64) []api.GearSlot {
+				wandCredit := 0.0
+				if castsShoot {
+					wandCredit = fullWandScorePerDPS(referenceDPSPerPoint)
+				}
+				first := pickBand(items, lootIdx, specInfo, band, factions[0].name, w, wandCredit, weaponSubclasses, requiresDagger)
+				return buildGear(clearTrinketPlaceholders(first.picks))
+			})
+		if err != nil {
+			return err
+		}
+		wreq, wresult, referenceDPSPerPoint, weightsReason, weightsLowConfidence := measured.request, measured.result, measured.referenceDPSPerPoint, measured.reason, measured.lowConfidence
+		// weightsSeconds covers the whole band, including either
+		// retry above when one ran - a single per-band number, the
+		// same field buildReport has always taken one of.
+		weightsSeconds := time.Since(weightsStart).Seconds()
+		// buildBandPool/score() only ever need the plain number (a
+		// candidate's stats dotted against it), and only for a weight
+		// this command's own significance bar trusts -- effectiveWeights
+		// (weights.go) zeros the rest, so an insignificant (possibly
+		// negative) weight cannot move a ranking. wresult itself (with
+		// Error and Insignificant) still rides through to buildReport
+		// unchanged, so the published JSON keeps publishing what
+		// isWeightSignificant says about each one instead of a bare,
+		// unqualified number.
+		weights := effectiveWeights(wresult)
+		bandReferenceDPSPerPoint := referenceDPSPerPoint
+		if weightsReason != "" {
+			// No lower band is left to borrow weights from (raid first):
+			// a sweep that cannot be trusted even after its retries
+			// (referenceMeasurementReason) stops the spec rather than
+			// ranking on weights nobody measured.
+			return fmt.Errorf("%s band %d %s: no trustworthy weights: %s", spec, band, pass.name, weightsReason)
+		}
+		log.Printf("raid-bis: %s band %d weights (%.1fs): %s", spec, band, weightsSeconds, formatWeights(specInfo.WeightStats, wresult))
+
+		// Round 8: a band ranked by a geared sweep is ranked by the
+		// ladder sweep too, start to finish, and each faction publishes
+		// the better verified set (band_pipeline.go chooseRun).
+		ranker := bandRanker{
+			runner: runner, spec: specInfo, pass: pass.name, band: band, talents: engineTalents,
+			items: items, lootIdx: lootIdx, weaponSubclasses: weaponSubclasses,
+			requiresDagger: requiresDagger, castsShoot: castsShoot, setCat: setCat, factions: factions,
+		}
+		variants := []rankingWeights{{
+			label: "geared", request: wreq, result: wresult, weights: weights,
+			referenceDPSPerPoint: bandReferenceDPSPerPoint, reason: weightsReason, lowConfidence: weightsLowConfidence,
+		}}
+		if measured.ladder == nil {
+			variants[0].label = "ladder"
+		} else {
+			l := measured.ladder
+			variants = append(variants, rankingWeights{
+				label: "ladder", request: l.request, result: l.result, weights: effectiveWeights(l.result),
+				referenceDPSPerPoint: l.referenceDPSPerPoint, reason: l.reason, lowConfidence: l.lowConfidence,
+			})
+		}
+		rankStart := time.Now()
+		runs := make([]map[string]*factionRun, len(variants))
+		if err := forEach(len(variants), runsConcurrently(runner), func(i int) error {
+			var rankErr error
+			runs[i], rankErr = ranker.rank(variants[i])
+			return rankErr
+		}); err != nil {
+			return err
+		}
+		log.Printf("raid-bis: %s band %d %s: ranked under %d weight set(s) in %.1fs", spec, band, pass.name, len(variants), time.Since(rankStart).Seconds())
+
+		for _, f := range factions {
+			chosen := 0
+			if len(runs) > 1 {
+				finals := make([]map[string]slotPick, len(runs))
+				for i := range runs {
+					finals[i] = runs[i][f.name].verified.picks
+				}
+				var scores []float64
+				if chosen, scores, err = chooseRun(runner, specInfo, f.race, band, engineTalents, finals); err != nil {
+					return fmt.Errorf("band %d %s: %w", band, f.name, err)
+				}
+				log.Printf("raid-bis: %s band %d %s %s: publishing the %s weights' set (geared %.1f, ladder %.1f)", spec, band, f.name, pass.name, variants[chosen].label, scores[0], scores[1])
+			}
+			run, v := runs[chosen][f.name], variants[chosen]
+			wreq, wresult, bandReferenceDPSPerPoint, weightsReason, weightsLowConfidence := v.request, v.result, v.referenceDPSPerPoint, v.reason, v.lowConfidence
+			pool, bySlot, pickBySlot := run.pool, run.bySlot, run.pickBySlot
+			trinketSeconds, effectSeconds := run.trinketSeconds, run.effectSeconds
+			verified, considered, heldUnconfirmed := run.verified, run.considered, run.heldUnconfirmed
+			verifyStart := time.Now()
+			incumbentGear := incumbents[incumbentKey{Band: band, Preset: pass.name, Faction: f.name}]
+			if incumbent, ok := incumbentPicks(incumbentGear, verified.picks, pickBySlot); ok {
+				considered = append(considered, consideredSet{Label: consideredIncumbent, Picks: incumbent})
+			} else if len(incumbentGear) > 0 {
+				log.Printf("raid-bis: %s band %d %s %s: the previous published set is not reproducible on this run's pools; the guard cannot compare it", spec, band, f.name, pass.name)
+			}
+			var kept *keptAlternative
+			verified, kept, err = keepVerifyBest(runner, specInfo, f.race, specInfo.ClassSlug, band, engineTalents, verified, considered)
 			if err != nil {
-				return fmt.Errorf("band %d: %w", band, err)
+				return fmt.Errorf("band %d %s: %w", band, f.name, err)
 			}
-			talentPoints := talentPointsSpent(talents)
-
-			weapon := ladderWeapon(items, band)
-			ladderCh := ladderCharacter(guide.AllianceRace, specInfo.ClassSlug, band, engineTalents, weapon, ladderMeleeWeapons(items, band, specInfo.Spec)...)
-			ladderCh = tankLadderCharacter(specInfo, items, band, ladderCh)
-
-			weightsStart := time.Now()
-			// Round 8: the band ranks by weights measured on a character
-			// wearing its own first-pass set, not on the bare ladder
-			// character (geared_weights.go).
-			measured, err := gearedBandWeights(runner, specInfo, band, weightsIterations, anchorStat, ladderCh,
-				func(w map[string]float64, referenceDPSPerPoint float64) []api.GearSlot {
-					wandCredit := 0.0
-					if castsShoot {
-						wandCredit = fullWandScorePerDPS(referenceDPSPerPoint)
-					}
-					first := pickBand(items, lootIdx, specInfo, band, factions[0].name, w, wandCredit, weaponSubclasses, requiresDagger)
-					return buildGear(clearTrinketPlaceholders(first.picks))
-				})
+			if kept != nil {
+				log.Printf("raid-bis: %s band %d %s %s: kept %s (%.1f +/- %.1f beats the final set's %.1f +/- %.1f; differs in %v)", spec, band, f.name, pass.name, kept.Kept, kept.KeptScore, kept.KeptError, kept.NewScore, kept.NewError, kept.DifferingSlots)
+			}
+			picks, swaps, verifyErrors := verified.picks, verified.swaps, verified.errors
+			setDPS, setDPSError, err := measureFinalSet(runner, specInfo, f.race, band, engineTalents, picks)
 			if err != nil {
-				return err
+				return fmt.Errorf("band %d %s: measuring the final set at %d iterations: %w", band, f.name, finalSetIterations, err)
 			}
-			wreq, wresult, referenceDPSPerPoint, weightsReason, weightsLowConfidence := measured.request, measured.result, measured.referenceDPSPerPoint, measured.reason, measured.lowConfidence
-			// weightsSeconds covers the whole band, including either
-			// retry above when one ran - a single per-band number, the
-			// same field buildReport has always taken one of.
-			weightsSeconds := time.Since(weightsStart).Seconds()
-			// buildBandPool/score() only ever need the plain number (a
-			// candidate's stats dotted against it), and only for a weight
-			// this command's own significance bar trusts -- effectiveWeights
-			// (weights.go) zeros the rest, so an insignificant (possibly
-			// negative) weight cannot move a ranking. wresult itself (with
-			// Error and Insignificant) still rides through to buildReport
-			// unchanged, so the published JSON keeps publishing what
-			// isWeightSignificant says about each one instead of a bare,
-			// unqualified number.
-			weights := effectiveWeights(wresult)
-			bandReferenceDPSPerPoint := referenceDPSPerPoint
-			if weightsReason != "" {
-				if lg.weights != nil {
-					// The fallback half of the guard: rank and verify this
-					// band's picks against the nearest lower band's own
-					// trusted weights instead of an empty map, and say
-					// exactly that in the published weights_reason - an
-					// empty slot is only ever published when no candidate
-					// exists, never because a sweep was noisy (this lane's
-					// brief).
-					weights = lg.weights
-					bandReferenceDPSPerPoint = lg.referenceDPSPerPoint
-					weightsReason = fallbackWeightsReason(specInfo.ReferenceStat, wresult, referenceDPSPerPoint, band, lg.band)
-				} else {
-					// No earlier band to fall back to (this is the lowest
-					// band run, or every band so far has been untrustworthy)
-					// - the whole sweep is untrustworthy (see
-					// referenceMeasurementReason's own doc) and nothing it
-					// measured may rank an item or convert a wand's flat
-					// DPS into score units for this band, so both feeds a
-					// corrupted reference could poison are cleared the
-					// same way an unmeasured band always reads: no weight,
-					// no reference to convert against.
-					weights = map[string]float64{}
-					bandReferenceDPSPerPoint = 0
-				}
-				log.Printf("raid-bis: %s band %d: %s", spec, band, weightsReason)
-			} else {
-				lastGood[pass.name] = goodWeights{weights: weights, referenceDPSPerPoint: bandReferenceDPSPerPoint, band: band}
+			// The race sweep: the final set on every race the class can be
+			// in this faction, at the published figure's count and seed
+			// (the guide race's own run is the one just measured).
+			sweep, err := sweepRaces(runner, specInfo, f.race, racesByFaction[f.name], band, engineTalents, buildGear(picks), finalSetIterations, verifySeed)
+			if err != nil {
+				return fmt.Errorf("band %d %s: %w", band, f.name, err)
 			}
-			log.Printf("raid-bis: %s band %d weights (%.1fs): %s", spec, band, weightsSeconds, formatWeights(specInfo.WeightStats, wresult))
+			log.Printf("raid-bis: %s band %d %s %s: race sweep: %s", spec, band, f.name, pass.name, formatRaceSweep(sweep))
+			for _, e := range verifyErrors {
+				log.Printf("raid-bis: %s band %d %s: could not verify %s", spec, band, f.name, e)
+			}
+			verifySeconds := run.verifySeconds + time.Since(verifyStart).Seconds()
 
-			// Round 8: a band ranked by a geared sweep is ranked by the
-			// ladder sweep too, start to finish, and each faction publishes
-			// the better verified set (band_pipeline.go chooseRun).
-			ranker := bandRanker{
-				runner: runner, spec: specInfo, pass: pass.name, band: band, talents: engineTalents,
-				items: items, lootIdx: lootIdx, weaponSubclasses: weaponSubclasses,
-				requiresDagger: requiresDagger, castsShoot: castsShoot, setCat: setCat, factions: factions,
+			report := buildReport(specInfo, band, f.name, f.race, talents, talentPoints, wresult, specInfo.WeightStats, picks, setDPS, swaps, pool.NoSource, weightsSeconds, verifySeconds, verifyErrors, pool.Coverage, bySlot, bandReferenceDPSPerPoint, weightsReason)
+			// This lane's brief (ranker-weights-anchor), item 3:
+			// weights_low_confidence is this band's own flag (set
+			// above, once per band, before the faction loop) - not
+			// per-faction data, but published on every faction's own
+			// report the same way every other band-level field here is.
+			report.WeightsLowConfidence = weightsLowConfidence
+			report.Preset = pass.name
+			report.Style = specInfo.Playstyle
+			report.UnconfirmedWithinErrorHeld = heldUnconfirmed
+			report.KeptAlternative = kept
+			report.SetDPSError = setDPSError
+			report.RaceSweep = &sweep
+			report.Slots = withEnchantIDs(specInfo, report.Slots)
+			report.Slots = withSourceKindPicks(report.Slots, sourceFilterInputs{Spec: specInfo.Spec, Picks: picks, PickBySlot: pickBySlot, ReferenceDPSPerPoint: bandReferenceDPSPerPoint})
+			filtered, filterNotes := measureFilteredSets(runner, filteredSetInputs{Spec: specInfo, Race: f.race, Band: band, Talents: engineTalents, Picks: picks, PickBySlot: pickBySlot, SetDPS: setDPS, SetDPSError: setDPSError})
+			report.FilteredSetDPS = filtered
+			for _, note := range filterNotes {
+				log.Printf("raid-bis: %s band %d %s %s: %s", spec, band, f.name, pass.name, note)
 			}
-			variants := []rankingWeights{{
-				label: "geared", request: wreq, result: wresult, weights: weights,
-				referenceDPSPerPoint: bandReferenceDPSPerPoint, reason: weightsReason, lowConfidence: weightsLowConfidence,
-			}}
-			if measured.ladder == nil {
-				variants[0].label = "ladder"
-			} else {
-				l := measured.ladder
-				variants = append(variants, rankingWeights{
-					label: "ladder", request: l.request, result: l.result, weights: effectiveWeights(l.result),
-					referenceDPSPerPoint: l.referenceDPSPerPoint, reason: l.reason, lowConfidence: l.lowConfidence,
-				})
+			// "No primary stat ever published as 'not significant'"
+			// (this lane's brief, item 3) - clears Insignificant on
+			// exactly the anchor row, on an otherwise-trustworthy band
+			// (see forceAnchorRowSignificant's own doc for why an
+			// already-untrustworthy band is excluded). Must run before
+			// normalizeScaleFactors below, which trusts this flag when
+			// deciding whether the anchor row is even usable as a
+			// divisor.
+			report.Weights = forceAnchorRowSignificant(report.Weights, anchorStat, weightsReason)
+			// This lane's brief, item 3: what the site publishes is per
+			// RATING point (what the item's own tooltip shows), not per
+			// sim unit (percent) - publishWeightRatingUnits (report.go)
+			// converts exactly the rating-family rows, keeping the raw
+			// sim-unit weight under weight_per_percent. Applied here,
+			// once per band+faction, rather than inside buildReport
+			// itself - see that function's own doc for why.
+			report.Weights = publishWeightRatingUnits(report.Weights, ratingFactorsForBuild)
+			// This lane's brief (bis-weights-simc, extended by
+			// ranker-weights-anchor): republish the same rows again,
+			// this time in the SimulationCraft/Pawn-familiar
+			// scale-factor convention (per point, normalized to the
+			// spec's own PRIMARY stat = 1.00, anchorStat) - see
+			// normalizeScaleFactors' own doc (weights.go) for why this
+			// runs after, not instead of, publishWeightRatingUnits
+			// above (it needs the already-converted per-rating-point
+			// Weight, not the raw per-percent one).
+			report.Weights, report.ScaleReferenceStat = normalizeScaleFactors(report.Weights, report.ReferenceDPSPerPoint, anchorStat)
+			// Owner correction, 2026-09-30, after player review: haste
+			// is not a table row on the site's own weight rail any
+			// more, only a one-line caption built from this one number
+			// - see bandReport.HasteScaleFactor's own doc.
+			report.HasteScaleFactor = hasteScaleFactorFromRows(report.Weights, report.ScaleReferenceStat)
+			// Owner correction, 2026-09-30, after the caption's own
+			// doubled-suffix bug was found on screenshot review: a
+			// plain inventory check (does this band's own eligible
+			// pool carry a haste stat at all), independent of whether
+			// the sweep's own sample happened to land significant -
+			// see bandReport.HasteOnItems' own doc.
+			report.HasteOnItems = bandHasHasteCandidate(pool.Scored, pool.NoSource)
+			// hit_to_cap and expertise_to_cap: where the published set
+			// stands against the miss table (hitToCap's own doc), on
+			// this faction's race - never the weights sweep's own
+			// character, whose first-pass gear and race the page does
+			// not show.
+			profile, err := runner.HitProfileFor(publishedSetRequest(wreq, f.race, picks))
+			if err != nil {
+				return fmt.Errorf("band %d hit profile: %w", band, err)
 			}
-			rankStart := time.Now()
-			runs := make([]map[string]*factionRun, len(variants))
-			if err := forEach(len(variants), runsConcurrently(runner), func(i int) error {
-				var rankErr error
-				runs[i], rankErr = ranker.rank(variants[i])
-				return rankErr
-			}); err != nil {
-				return err
+			report.HitToCap = reportHitToCap(hitToCapFor(specInfo.Spec, profile))
+			report.ExpertiseToCap = expertiseToCapFor(specInfo.Spec, profile)
+			if err := annotateTankBand(runner, specInfo, f.race, band, engineTalents, picks, &report); err != nil {
+				return fmt.Errorf("band %d %s tank figures: %w", band, f.name, err)
 			}
-			log.Printf("raid-bis: %s band %d %s: ranked under %d weight set(s) in %.1fs", spec, band, pass.name, len(variants), time.Since(rankStart).Seconds())
-
-			for _, f := range factions {
-				chosen := 0
-				if len(runs) > 1 {
-					finals := make([]map[string]slotPick, len(runs))
-					for i := range runs {
-						finals[i] = runs[i][f.name].verified.picks
-					}
-					var scores []float64
-					if chosen, scores, err = chooseRun(runner, specInfo, f.race, band, engineTalents, finals); err != nil {
-						return fmt.Errorf("band %d %s: %w", band, f.name, err)
-					}
-					log.Printf("raid-bis: %s band %d %s %s: publishing the %s weights' set (geared %.1f, ladder %.1f)", spec, band, f.name, pass.name, variants[chosen].label, scores[0], scores[1])
-				}
-				run, v := runs[chosen][f.name], variants[chosen]
-				wreq, wresult, bandReferenceDPSPerPoint, weightsReason, weightsLowConfidence := v.request, v.result, v.referenceDPSPerPoint, v.reason, v.lowConfidence
-				pool, bySlot, pickBySlot := run.pool, run.bySlot, run.pickBySlot
-				trinketSeconds, effectSeconds := run.trinketSeconds, run.effectSeconds
-				verified, considered, heldUnconfirmed := run.verified, run.considered, run.heldUnconfirmed
-				verifyStart := time.Now()
-				incumbentGear := incumbents[incumbentKey{Band: band, Preset: pass.name, Faction: f.name}]
-				if incumbent, ok := incumbentPicks(incumbentGear, verified.picks, pickBySlot); ok {
-					considered = append(considered, consideredSet{Label: consideredIncumbent, Picks: incumbent})
-				} else if len(incumbentGear) > 0 {
-					log.Printf("raid-bis: %s band %d %s %s: the previous published set is not reproducible on this run's pools; the guard cannot compare it", spec, band, f.name, pass.name)
-				}
-				var kept *keptAlternative
-				verified, kept, err = keepVerifyBest(runner, specInfo, f.race, specInfo.ClassSlug, band, engineTalents, verified, considered)
-				if err != nil {
-					return fmt.Errorf("band %d %s: %w", band, f.name, err)
-				}
-				if kept != nil {
-					log.Printf("raid-bis: %s band %d %s %s: kept %s (%.1f +/- %.1f beats the final set's %.1f +/- %.1f; differs in %v)", spec, band, f.name, pass.name, kept.Kept, kept.KeptScore, kept.KeptError, kept.NewScore, kept.NewError, kept.DifferingSlots)
-				}
-				picks, swaps, verifyErrors := verified.picks, verified.swaps, verified.errors
-				setDPS, setDPSError, err := measureFinalSet(runner, specInfo, f.race, band, engineTalents, picks)
-				if err != nil {
-					return fmt.Errorf("band %d %s: measuring the final set at %d iterations: %w", band, f.name, finalSetIterations, err)
-				}
-				// The race sweep: the final set on every race the class can be
-				// in this faction, at the published figure's count and seed
-				// (the guide race's own run is the one just measured).
-				sweep, err := sweepRaces(runner, specInfo, f.race, racesByFaction[f.name], band, engineTalents, buildGear(picks), finalSetIterations, verifySeed)
-				if err != nil {
-					return fmt.Errorf("band %d %s: %w", band, f.name, err)
-				}
-				log.Printf("raid-bis: %s band %d %s %s: race sweep: %s", spec, band, f.name, pass.name, formatRaceSweep(sweep))
-				for _, e := range verifyErrors {
-					log.Printf("raid-bis: %s band %d %s: could not verify %s", spec, band, f.name, e)
-				}
-				verifySeconds := run.verifySeconds + time.Since(verifyStart).Seconds()
-
-				report := buildReport(specInfo, band, f.name, f.race, talents, talentPoints, wresult, specInfo.WeightStats, picks, setDPS, swaps, pool.NoSource, priorPicks[f.name], weightsSeconds, verifySeconds, verifyErrors, pool.Coverage, bySlot, bandReferenceDPSPerPoint, weightsReason)
-				// This lane's brief (ranker-weights-anchor), item 3:
-				// weights_low_confidence is this band's own flag (set
-				// above, once per band, before the faction loop) - not
-				// per-faction data, but published on every faction's own
-				// report the same way every other band-level field here is.
-				report.WeightsLowConfidence = weightsLowConfidence
-				report.Preset = pass.name
-				report.Style = specInfo.Playstyle
-				report.UnconfirmedWithinErrorHeld = heldUnconfirmed
-				report.KeptAlternative = kept
-				report.SetDPSError = setDPSError
-				report.RaceSweep = &sweep
-				report.Slots = withEnchantIDs(specInfo, report.Slots)
-				report.Slots = withSourceKindPicks(report.Slots, sourceFilterInputs{Spec: specInfo.Spec, Picks: picks, PickBySlot: pickBySlot, ReferenceDPSPerPoint: bandReferenceDPSPerPoint})
-				filtered, filterNotes := measureFilteredSets(runner, filteredSetInputs{Spec: specInfo, Race: f.race, Band: band, Talents: engineTalents, Picks: picks, PickBySlot: pickBySlot, SetDPS: setDPS, SetDPSError: setDPSError})
-				report.FilteredSetDPS = filtered
-				for _, note := range filterNotes {
-					log.Printf("raid-bis: %s band %d %s %s: %s", spec, band, f.name, pass.name, note)
-				}
-				// "No primary stat ever published as 'not significant'"
-				// (this lane's brief, item 3) - clears Insignificant on
-				// exactly the anchor row, on an otherwise-trustworthy band
-				// (see forceAnchorRowSignificant's own doc for why an
-				// already-untrustworthy band is excluded). Must run before
-				// normalizeScaleFactors below, which trusts this flag when
-				// deciding whether the anchor row is even usable as a
-				// divisor.
-				report.Weights = forceAnchorRowSignificant(report.Weights, anchorStat, weightsReason)
-				// This lane's brief, item 3: what the site publishes is per
-				// RATING point (what the item's own tooltip shows), not per
-				// sim unit (percent) - publishWeightRatingUnits (report.go)
-				// converts exactly the rating-family rows, keeping the raw
-				// sim-unit weight under weight_per_percent. Applied here,
-				// once per band+faction, rather than inside buildReport
-				// itself - see that function's own doc for why.
-				report.Weights = publishWeightRatingUnits(report.Weights, ratingFactorsForBuild)
-				// This lane's brief (bis-weights-simc, extended by
-				// ranker-weights-anchor): republish the same rows again,
-				// this time in the SimulationCraft/Pawn-familiar
-				// scale-factor convention (per point, normalized to the
-				// spec's own PRIMARY stat = 1.00, anchorStat) - see
-				// normalizeScaleFactors' own doc (weights.go) for why this
-				// runs after, not instead of, publishWeightRatingUnits
-				// above (it needs the already-converted per-rating-point
-				// Weight, not the raw per-percent one).
-				report.Weights, report.ScaleReferenceStat = normalizeScaleFactors(report.Weights, report.ReferenceDPSPerPoint, anchorStat)
-				// Owner correction, 2026-09-30, after player review: haste
-				// is not a table row on the site's own weight rail any
-				// more, only a one-line caption built from this one number
-				// - see bandReport.HasteScaleFactor's own doc.
-				report.HasteScaleFactor = hasteScaleFactorFromRows(report.Weights, report.ScaleReferenceStat)
-				// Owner correction, 2026-09-30, after the caption's own
-				// doubled-suffix bug was found on screenshot review: a
-				// plain inventory check (does this band's own eligible
-				// pool carry a haste stat at all), independent of whether
-				// the sweep's own sample happened to land significant -
-				// see bandReport.HasteOnItems' own doc.
-				report.HasteOnItems = bandHasHasteCandidate(pool.Scored, pool.NoSource)
-				// hit_to_cap and expertise_to_cap: where the published set
-				// stands against the miss table (hitToCap's own doc), on
-				// this faction's race - never the weights sweep's own
-				// character, whose first-pass gear and race the page does
-				// not show.
-				profile, err := runner.HitProfileFor(publishedSetRequest(wreq, f.race, picks))
-				if err != nil {
-					return fmt.Errorf("band %d hit profile: %w", band, err)
-				}
-				report.HitToCap = reportHitToCap(hitToCapFor(specInfo.Spec, profile))
-				report.ExpertiseToCap = expertiseToCapFor(specInfo.Spec, profile)
-				if err := annotateTankBand(runner, specInfo, f.race, band, engineTalents, picks, &report); err != nil {
-					return fmt.Errorf("band %d %s tank figures: %w", band, f.name, err)
-				}
-				if err := attachHealerFields(&report, runner, specInfo, f.race, specInfo.ClassSlug, band, engineTalents, picks); err != nil {
-					return fmt.Errorf("band %d %s: %w", band, f.name, err)
-				}
-				reports = append(reports, report)
-				if pass.name == presetBare {
-					previous[f.name] = picks
-				}
-
-				// This lane's brief, item 1's last sentence: name every id
-				// this band published with SimStatus "not_in_sim" once per
-				// spec run, at warning level, so the nightly log tells the
-				// Python data lane exactly which ids its own simdb.bin
-				// rebuild needs to carry a row for (report.go's own
-				// SimStatus/SetDPSPartial doc has the full reasoning).
-				for _, row := range report.Slots {
-					if row.SimStatus != notInSimReason || notInSimWarned[row.ItemID] {
-						continue
-					}
-					notInSimWarned[row.ItemID] = true
-					log.Printf("raid-bis: %s: WARNING item %d (%s) is not in this build's simdb.bin (simdb.Known false) - stripped by simdb.Attach's UnequipUnknown before every sim, published score-decided with sim_status=not_in_sim", spec, row.ItemID, row.ItemName)
-				}
-
-				// This is the per-spec/band/faction breakdown the controller
-				// asked for after the memory incident: weights (once per
-				// band, logged above), trinket-rank and verify seconds
-				// separately per faction, so a slow band/spec is visible
-				// without re-deriving it from timestamps.
-				log.Printf("raid-bis: %s band %d %s: set DPS %.1f, trinket-rank %.1fs, effect-rank+set-completion %.1fs, verify %.1fs, %d no-source, %d cross-class set item(s) excluded, %d weapon candidate(s) with no dps (lane data-weapons' gap), %d rare-spawn drop(s) given way (%s), %d verify errors", spec, band, f.name, setDPS, trinketSeconds, effectSeconds, verifySeconds, len(pool.NoSource), len(pool.CrossClassSet), len(pool.NoDPSWeapon), pool.RareSpawnSkipped, rareSpawnSlotSummary(pool.Coverage), len(verifyErrors))
-				// lane rank-guardrails, guardrail A: one line per band+faction
-				// naming how much of the slot table a reader is actually
-				// looking at versus how much the ranker could see at all -
-				// the same coverage the published JSON's own Coverage field
-				// carries (report.go's coverageSummary), so a nightly log
-				// reader sees the honesty gap without opening the JSON.
-				log.Printf("raid-bis: %s band %d %s: coverage %s", spec, band, f.name, coverageSummary(pool.Coverage))
+			if err := attachHealerFields(&report, runner, specInfo, f.race, specInfo.ClassSlug, band, engineTalents, picks); err != nil {
+				return fmt.Errorf("band %d %s: %w", band, f.name, err)
 			}
+			reports = append(reports, report)
+
+			// This lane's brief, item 1's last sentence: name every id
+			// this band published with SimStatus "not_in_sim" once per
+			// spec run, at warning level, so the nightly log tells the
+			// Python data lane exactly which ids its own simdb.bin
+			// rebuild needs to carry a row for (report.go's own
+			// SimStatus/SetDPSPartial doc has the full reasoning).
+			for _, row := range report.Slots {
+				if row.SimStatus != notInSimReason || notInSimWarned[row.ItemID] {
+					continue
+				}
+				notInSimWarned[row.ItemID] = true
+				log.Printf("raid-bis: %s: WARNING item %d (%s) is not in this build's simdb.bin (simdb.Known false) - stripped by simdb.Attach's UnequipUnknown before every sim, published score-decided with sim_status=not_in_sim", spec, row.ItemID, row.ItemName)
+			}
+
+			// This is the per-spec/band/faction breakdown the controller
+			// asked for after the memory incident: weights (once per
+			// band, logged above), trinket-rank and verify seconds
+			// separately per faction, so a slow band/spec is visible
+			// without re-deriving it from timestamps.
+			log.Printf("raid-bis: %s band %d %s: set DPS %.1f, trinket-rank %.1fs, effect-rank+set-completion %.1fs, verify %.1fs, %d no-source, %d cross-class set item(s) excluded, %d weapon candidate(s) with no dps (lane data-weapons' gap), %d rare-spawn drop(s) given way (%s), %d verify errors", spec, band, f.name, setDPS, trinketSeconds, effectSeconds, verifySeconds, len(pool.NoSource), len(pool.CrossClassSet), len(pool.NoDPSWeapon), pool.RareSpawnSkipped, rareSpawnSlotSummary(pool.Coverage), len(verifyErrors))
+			// lane rank-guardrails, guardrail A: one line per band+faction
+			// naming how much of the slot table a reader is actually
+			// looking at versus how much the ranker could see at all -
+			// the same coverage the published JSON's own Coverage field
+			// carries (report.go's coverageSummary), so a nightly log
+			// reader sees the honesty gap without opening the JSON.
+			log.Printf("raid-bis: %s band %d %s: coverage %s", spec, band, f.name, coverageSummary(pool.Coverage))
 		}
 	}
 
-	if err := requireBandsMatchGuide(repoRoot, buildDir, activeBuild, specInfo, reports); err != nil {
+	if err := requireBandsMatchRaidBuild(repoRoot, buildDir, activeBuild, specInfo, reports); err != nil {
 		return err
 	}
 	jsonPath := filepath.Join(outDir, reportName+".json")
@@ -882,8 +812,8 @@ func formatWeights(order []string, weights map[string]api.StatWeight) string {
 // that invariant for a real class the two layouts are known to
 // differ on, rather than trusting every call site to keep passing the
 // right one of the two strings by hand.
-func bandTalentStrings(activeTrees []leveling.TalentTree, targets map[int]int, treeIndex, band int, layout talentLayout, opts ...leveling.LadderOption) (site, engine string, err error) {
-	site = leveling.LadderTalentString(activeTrees, targets, treeIndex, band, opts...)
+func bandTalentStrings(activeTrees []leveling.TalentTree, targets map[int]int, treeIndex, band int, layout talentLayout) (site, engine string, err error) {
+	site = leveling.LadderTalentString(activeTrees, targets, treeIndex, band)
 	engine, err = layout.Reposition(activeTrees, site)
 	if err != nil {
 		return "", "", fmt.Errorf("converting talents to the engine's own layout: %w", err)
@@ -899,19 +829,6 @@ func talentPointsSpent(talents string) int {
 		}
 	}
 	return total
-}
-
-func parseBands(s string) ([]int, error) {
-	parts := strings.Split(s, ",")
-	out := make([]int, 0, len(parts))
-	for _, p := range parts {
-		n, err := strconv.Atoi(strings.TrimSpace(p))
-		if err != nil {
-			return nil, fmt.Errorf("-bands: %q is not a number: %w", p, err)
-		}
-		out = append(out, n)
-	}
-	return out, nil
 }
 
 // writeHeapProfile writes a pprof heap snapshot to path - `go tool

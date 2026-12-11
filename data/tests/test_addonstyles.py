@@ -10,11 +10,9 @@ from pipeline.addonlua import render_lua
 from pipeline.addonstyles import (
     StyleGate,
     addon_spec_styles,
-    apl_specs,
     gate_keys,
     load_style_gate,
     split_styled_bands,
-    style_apl_stems,
     style_key,
 )
 from pipeline.models import AddonData
@@ -63,27 +61,6 @@ def test_an_enabled_style_gets_its_own_key_with_only_its_bands():
 def test_an_enabled_style_with_no_band_gets_no_key():
     split = split_styled_bands(SURVIVAL, {"bands": [_band(60)]}, WEAVE_ON)
     assert list(split) == [SURVIVAL]
-
-
-def test_a_style_apl_lives_under_variants_and_is_not_a_spec_of_its_own(tmp_path: Path):
-    (tmp_path / "variants").mkdir()
-    for name in ("hunter-survival.json", "variants/hunter-survival.weave.json", "mage-frost.json"):
-        (tmp_path / name).write_text("{}")
-    assert apl_specs(tmp_path) == ["hunter-survival", "mage-frost"]
-    assert style_apl_stems(tmp_path, WEAVE_OFF) == {}
-    assert style_apl_stems(tmp_path, WEAVE_ON) == {
-        "hunter-survival:weave": ("hunter-survival", "variants/hunter-survival.weave")
-    }
-
-
-def test_a_style_apl_beside_the_spec_apl_is_not_read(tmp_path: Path):
-    (tmp_path / "hunter-survival.weave.json").write_text("{}")
-    assert style_apl_stems(tmp_path, WEAVE_ON) == {}
-
-
-def test_an_enabled_style_with_no_apl_gets_no_rotation(tmp_path: Path):
-    (tmp_path / "hunter-survival.json").write_text("{}")
-    assert style_apl_stems(tmp_path, WEAVE_ON) == {}
 
 
 def test_gate_keys_drops_a_disabled_styles_entries():
@@ -152,7 +129,7 @@ def test_build_addon_data_publishes_the_styles_and_no_weave_key():
 
     data = build_addon_data(newest_build())
     assert data.spec_styles[SURVIVAL][1]["id"] == "weave"
-    tables = (data.bis, data.bis_raid, data.rotations, data.default_builds, data.weights)
+    tables = (data.bis, data.bis_raid, data.raid_builds, data.weights)
     assert not any(":" in key for table in tables for key in table)
 
 

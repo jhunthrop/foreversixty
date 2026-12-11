@@ -113,11 +113,8 @@ func runLadderSpec(t *testing.T, build string, spec specs.Spec, curated ladderCu
 	class := spec.ClassSlug
 	race := smokeRace(t, class)
 
-	guideBuild, treeDigits, err := leveling.GuideBuildTalents(repoRoot, class, spec.SpecSlug)
-	if err != nil {
-		t.Fatal(err)
-	}
-	guideTrees, err := leveling.LoadTalentTrees(repoRoot, guideBuild, class)
+	raidBuild, treeDigits := raidBuildTalents(t, spec.Spec)
+	buildTrees, err := leveling.LoadTalentTrees(repoRoot, raidBuild, class)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -125,7 +122,7 @@ func runLadderSpec(t *testing.T, build string, spec specs.Spec, curated ladderCu
 	if err != nil {
 		t.Fatal(err)
 	}
-	targets := leveling.GuideTalentTargets(guideTrees, treeDigits)
+	targets := leveling.TalentTargets(buildTrees, treeDigits)
 
 	// engineLayout: the COMPILED engine's own talent string layout for
 	// class (sim/internal/enginetalents' own doc) - the engine's proto
@@ -228,7 +225,7 @@ func runLadderSpec(t *testing.T, build string, spec specs.Spec, curated ladderCu
 		// SAME build, repositioned onto engineLayout's own field
 		// order; the character below is spent from engineTalents, not
 		// talents (engineLayout's own doc).
-		talents := leveling.LadderTalentString(activeTrees, targets, spec.TreeIndex, level, leveling.ForSpec(spec.Spec))
+		talents := leveling.LadderTalentString(activeTrees, targets, spec.TreeIndex, level)
 		engineTalents, err := engineLayout.Reposition(activeTrees, talents)
 		if err != nil {
 			t.Fatalf("%s level %d: converting talents to the engine's own layout: %v", spec.Spec, level, err)

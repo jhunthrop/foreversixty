@@ -1,24 +1,16 @@
 # priest-discipline rotation ladder
 
-Rules this ladder runs under (Phase 1a,
-docs/superpowers/specs/2026-09-28-rotation-accuracy-program-design.md):
+Rules this ladder runs under (the level 60 APL regression guard):
 
-- Levels: 10, 20, 30, 38, 40, 50, 60. 300 iterations, seed 1, the
-  default encounter (a stationary target three levels above the
-  character).
-- Talents: the guide's level-60 FS1 build code
-  (web/src/content/guides/<class>/<spec>.md), truncated to level-9
-  points (0 below level 10). Each talent's guide-assigned rank is read
-  by the talent's own stable id against the client build the guide
-  names, then re-resolved to that talent's row in the ACTIVE build
+- Level: 60. 300 iterations, seed 1, the default encounter (a
+  stationary target three levels above the character).
+- Talents: the spec's default raid build
+  (data/curated/raid-builds.json). Each talent's rank is read by the
+  talent's own stable id against the client build the code names, then
+  re-resolved to that talent's row in the ACTIVE build
   (data/builds/<active>/talents/<class>.json) - a talent the active
   build no longer carries is dropped rather than misaligning every
-  digit after it. Points are spent walking the active build's trees
-  top row down, the spec's own tree first, then the other two in the
-  build code's own order (0, 1, 2, skipping the spec's own). A row the
-  budget runs out before reaching is simply left at 0. If the guide
-  build itself spends fewer than level-9 points, the remainder is left
-  unspent.
+  digit after it.
 - Gear: main_hand always, off_hand for the classes that dual-wield in
   this build (rogue, warrior-fury, hunter), a shield in the off_hand
   for shaman-elemental and shaman-enhancement (shamans never dual
@@ -58,11 +50,9 @@ docs/superpowers/specs/2026-09-28-rotation-accuracy-program-design.md):
   level 20, are the one exception: ladderKitConsumes), so this can
   never resolve, at any level, any spec; (3) it is a talent-granted spell
   (data/builds/<build>/talents/<class>.json's own "ranks[].spell_id")
-  and the ladder's own truncated build (ladderTalentString's budget
-  walk) has spent zero points on that talent at this level - expected
-  right up until the level this ladder's approximation of the guide's
-  build actually reaches that talent's row, a violation only once the
-  build HAS spent points on it and the id still will not resolve. An
+  and the raid build spends zero points on that talent - a violation
+  only once the build HAS spent points on it and the id still will not
+  resolve. An
   aura such a talent registers (talentOwnedAuraIDs: Arcane Blast's
   stacking buff, Fingers of Frost's charge buff) is held to the same
   rule as the talent's own spell id.
@@ -100,81 +90,10 @@ docs/superpowers/specs/2026-09-28-rotation-accuracy-program-design.md):
 
 | Level | Talents | Gear | DPS | Distinct casts | Top casts | Unresolved |
 |---|---|---|---|---|---|---|
-| 10 | 001000000000000000-00000000000000000-00000000000000000 | main_hand:263937 | 15.0 | 3 | spell:139=19.1, spell:2053=17.5, spell:17=4.8 | - |
-| 20 | 005005000010000000-00000000000000000-00000000000000000 | main_hand:890 | 19.6 | 6 | spell:139=20.0, spell:2053=13.1, spell:2054=7.3, other:mana_gain=2.3, spell:600=1.8 | {SpellID: 2060} |
-| 30 | 005005031330001000-00000000000000000-00000000000000000 | main_hand:249392 | 44.4 | 9 | spell:2053=19.0, spell:6074=18.1, spell:402174=9.7, spell:2054=6.9, other:mana_gain=4.5 | {SpellID: 2060} |
-| 38 | 005005031330011000-33100000000000000-00000000000000000 | main_hand:873 | 59.9 | 9 | spell:2053=20.2, spell:6075=15.3, spell:402174=11.6, other:mana_gain=4.9, spell:6063=4.4 | {SpellID: 2060} |
-| 40 | 005005031330011000-33300000000000000-00000000000000000 | main_hand:873 | 74.9 | 9 | spell:6076=16.3, spell:1240720=14.5, other:mana_gain=5.0, spell:2060=4.6, spell:6065=3.3 | - |
-| 50 | 005005031330011430-33501000000000000-00000000000000000 | main_hand:812 | 115.1 | 9 | spell:1240721=14.5, spell:10927=14.0, spell:2060=5.5, other:mana_gain=5.0, spell:14751=2.0 | - |
 | 60 | 005005031330011430-33505003030000000-00000000000000000 | main_hand:19355 | 148.0 | 10 | spell:10927=14.5, spell:1316995=11.9, spell:10965=4.4, other:mana_gain=4.3, spell:2060=3.3 | - |
 
 ## Learned but unused (informational)
 
-
-### Level 10
-
-- Mind Blast (spell 8092)
-- Shadow Word: Pain (spell 594)
-- Smite (spell 591)
-- Starshards (spell 10797)
-
-### Level 20
-
-- Chastise (spell 1277331)
-- Holy Fire (spell 14914)
-- Holy Nova (spell 15237)
-- Mind Blast (spell 8102)
-- Mind Flay (spell 15407)
-- Shadow Word: Pain (spell 970)
-- Smite (spell 598)
-- Starshards (spell 19296)
-
-### Level 30
-
-- Chastise (spell 1277332)
-- Holy Fire (spell 15263)
-- Holy Nova (spell 15430)
-- Mind Blast (spell 8104)
-- Mind Flay (spell 17311)
-- Shadow Word: Pain (spell 992)
-- Smite (spell 1004)
-- Starshards (spell 19299)
-
-### Level 38
-
-- Chastise (spell 1277332)
-- Holy Fire (spell 15264)
-- Holy Nova (spell 15431)
-- Mind Blast (spell 8105)
-- Mind Flay (spell 17312)
-- Shadow Word: Death (spell 1309595)
-- Shadow Word: Pain (spell 2767)
-- Smite (spell 6060)
-- Starshards (spell 19302)
-
-### Level 40
-
-- Chastise (spell 1277333)
-- Holy Fire (spell 15264)
-- Holy Nova (spell 15431)
-- Mind Blast (spell 8106)
-- Mind Flay (spell 17312)
-- Shadow Word: Death (spell 1309633)
-- Shadow Word: Pain (spell 2767)
-- Smite (spell 6060)
-- Starshards (spell 19302)
-
-### Level 50
-
-- Chastise (spell 1277334)
-- Holy Fire (spell 15266)
-- Holy Nova (spell 27799)
-- Mind Blast (spell 10945)
-- Mind Flay (spell 17313)
-- Shadow Word: Death (spell 1309635)
-- Shadow Word: Pain (spell 10893)
-- Smite (spell 10933)
-- Starshards (spell 19304)
 
 ### Level 60
 
@@ -190,9 +109,5 @@ docs/superpowers/specs/2026-09-28-rotation-accuracy-program-design.md):
 
 ## Violations found in this run
 
-- priest-discipline level=40 kind=zero_casts spell="Heal" id=6064 authored=6064
-- priest-discipline level=40 kind=zero_casts spell="Lesser Heal" id=2053 authored=2053
-- priest-discipline level=50 kind=zero_casts spell="Heal" id=6064 authored=6064
-- priest-discipline level=50 kind=zero_casts spell="Lesser Heal" id=2053 authored=2053
 - priest-discipline level=60 kind=zero_casts spell="Heal" id=6064 authored=6064
 - priest-discipline level=60 kind=zero_casts spell="Lesser Heal" id=2053 authored=2053

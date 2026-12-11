@@ -1,6 +1,5 @@
 import json
 import os
-import re
 import shutil
 import subprocess
 import sys
@@ -154,8 +153,6 @@ def test_check_addon_data_agrees_with_a_deliberately_drifted_copy(tmp_path):
         json.dumps([{"id": 2, "name": "Paladin", "slug": "paladin", "color": "#f58cba"}]),
         encoding="utf-8",
     )
-    # build_rotations reads root/<build>/spellranks.json; an empty-but-well-formed
-    # one is enough (every rotation line resolves to nothing, which is not an error).
     (tmp_path / BUILD / "spellranks.json").write_text(
         json.dumps({"build": BUILD, "classes": {}}), encoding="utf-8"
     )
@@ -271,158 +268,95 @@ def test_the_cli_check_passes_on_a_fresh_regeneration(regenerated_addon_build, t
     assert result.returncode == 0, result.stderr
 
 
-def test_every_weighted_spec_has_a_51_point_leveling_and_raid_build():
-    """data/builds/<build>/addon-builds.json (sim/cmd/addon-builds) is what
-    the addon loads on a character's first login; a spec without one would
-    start with no build at all."""
+#: A raid build spends at most this many points: level 60 has 51, and the Forever
+#: trees leave room for no more than 61 in the rare code that over-fills (a floor, not a pin).
+RAID_BUILD_MAX_POINTS = 61
+
+
+def test_raid_builds_shape():
+    """Data.lua's raidBuilds (raid-first Task S6, read by the addon's Gear.specOf): every spec
+    in raid-builds.json has its three trees' points, Feral bear included, so the addon can
+    tell cat from bear with no default builds."""
     data = build_addon_data(BUILD)
-    for spec in data.weights:
-        builds = data.default_builds.get(spec)
-        assert builds is not None, f"{spec} has no default builds"
-        for kind in ("leveling", "raid"):
-            assert len(builds[kind].order) == 51, f"{spec} {kind}"
-    arms = data.default_builds["warrior-arms"]
-    assert arms["leveling"].name == "Arms leveling"
-    assert arms["raid"].name == "Arms raid"
-    # The codec's own triple, 1-based: Arms spends its first point in its own tab's top row.
-    assert arms["leveling"].order[0][:2] == (1, 1)
+    specs = json.loads((DATA / "curated" / "raid-builds.json").read_text(encoding="utf-8"))
+    for spec in specs:
+        build = data.raid_builds.get(spec)
+        assert build is not None, f"{spec} has no raid build"
+        assert len(build.points) == 3, spec
+        assert 0 < sum(build.points) <= RAID_BUILD_MAX_POINTS, (spec, build.points)
+    cat, bear = data.raid_builds["druid-feral"], data.raid_builds["druid-feral-bear"]
+    assert cat.points != bear.points
 
 
-def _guide_codes(class_slug: str, spec_slug: str) -> dict[str, str]:
-    """The guide's own build codes, as its page, the planner rail and the
-    tier list's raid preset read them: frontmatter `build:` (the level 60
-    build) and `raidBuild:` (the raid build; the level 60 build when absent)."""
-    guide = REPO / "web" / "src" / "content" / "guides" / class_slug / f"{spec_slug}.md"
-    front = guide.read_text(encoding="utf-8").split("---")[1]
-    codes = dict(re.findall(r"^(build|raidBuild): '([^']*)'$", front, re.M))
-    return {"leveling": codes["build"], "raid": codes.get("raidBuild", codes["build"])}
-
-
-def _code_trees(code: str) -> list[str]:
-    """A build code's three per-tree rank strings, trailing zeros dropped."""
-    trees = code.split(":")[4].split("/")
-    return [(trees[i] if i < len(trees) else "").rstrip("0") for i in range(3)]
-
-
-def _order_trees(order, talent_trees) -> list[str]:
-    """The ranks an addon build ends on, as the build code spells them: one
-    digit per talent in each tree's site order."""
-    ranks: dict[tuple[int, int, int], int] = {}
-    for point in order:
-        ranks[tuple(point)] = ranks.get(tuple(point), 0) + 1
-    return [
-        "".join(
-            str(ranks.get((index + 1, talent["tier"] + 1, talent["column"] + 1), 0))
-            for talent in tree["talents"]
-        ).rstrip("0")
-        for index, tree in enumerate(talent_trees)
-    ]
-
-
-def test_every_addon_build_ends_on_the_sites_guide_build():
-    """The owner, 2026-11-12: "the builds in the game don't follow our tier
-    list specs". The addon's two builds per spec (Data.lua's defaultBuilds,
-    from addon-builds.json) must end on the guide's own codes: the level 60
-    build on `build:`, the raid build on `raidBuild:`, which the guide page,
-    the planner's Guide builds rail and the tier list's raid preset (bis.yml
-    sims band 60 on it) are all built from. Every spec the site publishes
-    has both, a why from its guide, and the planner's icon."""
+def test_every_spec_has_its_icon():
     data = build_addon_data(BUILD)
     specs = json.loads((REPO / "web" / "src" / "data" / "specs.json").read_text(encoding="utf-8"))
-    disagree = []
-    for row in specs:
-        spec, class_slug = row["spec"], row["class_slug"]
-        talent_trees = json.loads(
-            (DATA / "builds" / BUILD / "talents" / f"{class_slug}.json").read_text(encoding="utf-8")
-        )["trees"]
-        codes = _guide_codes(class_slug, row["spec_slug"])
-        builds = data.default_builds.get(spec, {})
-        for kind in ("leveling", "raid"):
-            build = builds.get(kind)
-            if build is None:
-                disagree.append(f"{spec} {kind}: no addon build")
-                continue
-            got, want = _order_trees(build.order, talent_trees), _code_trees(codes[kind])
-            if got != want:
-                disagree.append(f"{spec} {kind}: addon {'/'.join(got)} != guide {'/'.join(want)}")
-            if not build.why.strip() or len(build.why) > 64:
-                disagree.append(f"{spec} {kind}: why missing or over 64 characters")
-        if not data.spec_icons.get(spec):
-            disagree.append(f"{spec}: no icon")
-    assert not disagree, (
-        "addon builds disagree with the site's guides; regenerate addon-builds.json with "
-        "go run ./sim/cmd/addon-builds -repo-root . and let data.yml regenerate Data.lua:\n  "
-        + "\n  ".join(disagree)
-    )
+    assert [row["spec"] for row in specs if not data.spec_icons.get(row["spec"])] == []
 
 
-def test_default_builds_are_absent_when_the_build_has_no_addon_builds_file(tmp_path):
-    (tmp_path / BUILD).mkdir(parents=True)
-    (tmp_path / BUILD / "classes.json").write_text("[]", encoding="utf-8")
-    (tmp_path / BUILD / "spellranks.json").write_text(
-        json.dumps({"build": BUILD, "classes": {}}), encoding="utf-8"
-    )
-    assert build_addon_data(BUILD, root=tmp_path).default_builds == {}
+def test_no_retired_keys():
+    """Raid-first: the addon data carries no rotations, default builds or ability levels, and
+    dpsPerPoint is the level 60 raid figure only (no leveling bands)."""
+    data = build_addon_data(BUILD)
+    dumped = data.model_dump()
+    for key in ("rotations", "default_builds", "ability_levels"):
+        assert key not in dumped, key
+    for spec, entry in dumped["dps_per_point"].items():
+        assert "bands" not in entry, spec
+    lua = render_lua(data)
+    for key in (
+        "rotations = {",
+        "defaultBuilds = {",
+        "abilityLevels = {",
+        "rotationLines",
+        "talentPoints",
+    ):
+        assert key not in lua, key
 
 
-def test_default_builds_lua_is_triples_per_point():
-    from pipeline.models import AddonData, AddonDefaultBuild
+def test_raid_builds_lua_is_points_per_tree():
+    from pipeline.models import AddonData, AddonRaidBuild
 
     data = AddonData(
         build="x",
         classes={},
         weights={},
-        default_builds={
-            "warrior-arms": {
-                "leveling": AddonDefaultBuild(
-                    name="Arms leveling", why="Iron Will.", order=[(1, 1, 2), (1, 2, 3)]
-                ),
-                "raid": AddonDefaultBuild(name="Arms raid", why='No "Will".', order=[(1, 1, 3)]),
-            }
+        raid_builds={
+            "druid-feral": AddonRaidBuild(points=(0, 30, 21)),
+            "hunter-survival:weave": AddonRaidBuild(points=(0, 11, 40)),
         },
-        spec_icons={"warrior-arms": "ability_warrior_savageblow"},
     )
-    lua = render_lua(data)
-    # A triple names no class, so every build points into one pool of the distinct ones.
-    assert "local talentPoints = {\n\t{1,1,2},\n\t{1,2,3},\n\t{1,1,3},\n}" in lua
-    start = lua.index("defaultBuilds = {")
     assert (
-        '\t\t["warrior-arms"] = {\n'
-        '\t\t\tleveling = { name = "Arms leveling", why = "Iron Will.", '
-        "order = { talentPoints[1], talentPoints[2] } },\n"
-        '\t\t\traid = { name = "Arms raid", why = "No \\"Will\\".", '
-        "order = { talentPoints[3] } },\n"
-        "\t\t},"
-    ) in lua[start:]
-    assert '\tspecIcons = {\n\t\t["warrior-arms"] = "ability_warrior_savageblow",\n\t},' in lua
+        "\traidBuilds = {\n"
+        '\t\t["druid-feral"] = { points = { 0, 30, 21 } },\n'
+        '\t\t["hunter-survival:weave"] = { points = { 0, 11, 40 } },\n'
+        "\t},\n"
+    ) in render_lua(data)
 
 
-def test_the_rendered_default_builds_load_in_a_real_lua(tmp_path):
-    """Skipped without an interpreter, like test_the_rendered_lua_is_loadable_by_a_real_lua."""
-    lua_bin = shutil.which("lua") or shutil.which("lua5.4")
-    if not lua_bin:
-        pytest.skip("no lua interpreter is available")
-    chunk = tmp_path / "Data.lua"
-    chunk.write_text(render_lua(build_addon_data(BUILD)), encoding="utf-8")
-    script = (
-        f"local data = assert(loadfile({str(chunk)!r}))() "
-        "local build = data.defaultBuilds['warrior-arms'].leveling "
-        "io.write(build.name, '|', #build.order, '|', build.order[1][1], ',', build.order[1][2])"
+def test_a_raid_build_code_without_three_trees_is_refused(tmp_path):
+    (tmp_path / "raid-builds.json").write_text(
+        json.dumps({"warrior-arms": {"build": "FS1:1.60.1.1:warrior:human:305/0:"}}),
+        encoding="utf-8",
     )
-    result = subprocess.run([lua_bin, "-e", script], capture_output=True, text=True)
-    assert result.returncode == 0, result.stderr
-    assert result.stdout == "Arms leveling|51|1,1"
+    from pipeline.addondata import _raid_builds
+
+    with pytest.raises(AddonDataError, match="three trees"):
+        _raid_builds(tmp_path)
 
 
-# --- Task L1.3: dpsPerPoint, encounterNeeds, abilityLevels (contract 1) ---
+def test_a_disabled_styles_raid_build_stays_out():
+    """Weave is switched off in curated/specs.json, so its raid build is not shipped."""
+    assert "hunter-survival:weave" not in build_addon_data(BUILD).raid_builds
+
+
+# --- Task L1.3: dpsPerPoint, encounterNeeds (contract 1) ---
 
 #: Lucifron, Molten Core's first boss (loot.json's raid:molten-core source).
 LUCIFRON = 12118
-#: Execute's resolved ids in the Arms rotation: rank 1 (learned at 24) up to rank 5.
-EXECUTE_RANKS = (5308, 20658, 20660, 20661, 20662)
 
 
-def test_the_rendered_data_lua_carries_dps_per_point_ability_levels_and_encounter_needs(tmp_path):
+def test_the_rendered_data_lua_carries_dps_per_point_and_encounter_needs(tmp_path):
     """Task L1.3 step 1, read back through a real Lua the way the addon reads it."""
     lua_bin = shutil.which("lua") or shutil.which("lua5.4") or shutil.which("lua5.1")
     if not lua_bin:
@@ -434,18 +368,12 @@ def test_the_rendered_data_lua_carries_dps_per_point_ability_levels_and_encounte
         "local arms = data.dpsPerPoint['warrior-arms'] "
         f"local lucifron = data.encounterNeeds[{LUCIFRON}] "
         "io.write(arms.reference, '|', tostring(arms.dps > 0), '|', tostring(arms.healing), '|', "
-        f"data.abilityLevels[{EXECUTE_RANKS[-1]}], '|', #lucifron.debuffs, '|', lucifron.resist)"
+        "#lucifron.debuffs, '|', lucifron.resist)"
     )
     result = subprocess.run([lua_bin, "-e", script], capture_output=True, text=True)
     assert result.returncode == 0, result.stderr
-    reference, positive, healing, execute, debuffs, resist = result.stdout.split("|")
-    assert (reference, positive, healing, execute, resist) == (
-        "attack_power",
-        "true",
-        "false",
-        "24",
-        "fire",
-    )
+    reference, positive, healing, debuffs, resist = result.stdout.split("|")
+    assert (reference, positive, healing, resist) == ("attack_power", "true", "false", "fire")
     assert int(debuffs) > 0
 
 
@@ -470,19 +398,6 @@ def test_dps_per_point_is_absent_when_the_build_has_no_sim_file(tmp_path):
     assert data.dps_per_point == {}
     # No loot.json either: no raid record to check npc ids against, so none ship.
     assert data.encounter_needs == {}
-
-
-def test_ability_levels_are_the_first_ranks_learn_level_for_every_rotation_id():
-    data = build_addon_data(BUILD)
-    for spell_id in EXECUTE_RANKS:
-        assert data.ability_levels[spell_id] == 24, spell_id
-    for spec, bands in data.rotations.items():
-        for band in bands:
-            for line in band.lines:
-                level = data.ability_levels.get(line.spell_id)
-                assert level is not None, f"{spec} {band.level} {line.name} has no ability level"
-                # A band only shows abilities learned by its level.
-                assert level <= band.level, f"{spec} {band.level} {line.name} learned at {level}"
 
 
 def test_encounter_needs_cover_molten_core_and_onyxia():
@@ -524,14 +439,15 @@ def test_the_three_additions_render_as_contract_one_shapes():
                 buffs=[], debuffs=[], resist="fire", item=15138, consumables=["fire_protection"]
             ),
         },
-        ability_levels={20662: 24, 5308: 24},
         consumables={13510: "flask", 6049: "fire_protection"},
     )
     lua = render_lua(data)
     assert (
         "\tdpsPerPoint = {\n"
-        '\t\t["priest-holy"] = { reference = "healing_power", dps = 0.305, healing = true },\n'
-        '\t\t["warrior-arms"] = { reference = "attack_power", dps = 0.2342, healing = false },\n'
+        '\t\t["priest-holy"] = { reference = "healing_power", dps = 0.305, healing = true, '
+        "weaponDps = 0 },\n"
+        '\t\t["warrior-arms"] = { reference = "attack_power", dps = 0.2342, healing = false, '
+        "weaponDps = 0 },\n"
         "\t},\n"
     ) in lua
     assert (
@@ -545,12 +461,11 @@ def test_the_three_additions_render_as_contract_one_shapes():
     assert (
         '\tconsumables = {\n\t\t[6049] = "fire_protection",\n\t\t[13510] = "flask",\n\t},\n' in lua
     )
-    assert "\tabilityLevels = {\n\t\t[5308] = 24,\n\t\t[20662] = 24,\n\t},\n" in lua
 
 
 def test_the_real_data_lua_names_every_pick_and_prices_its_weapons(tmp_path):
     """Task L1.4: bisNames/bisDps read back through a real Lua. The Arms
-    band-20 main hand is a weapon, so it has both a name and a dps; the
+    band-60 main hand is a weapon, so it has both a name and a dps; the
     head pick is not a weapon, so it has a name and no dps."""
     lua_bin = shutil.which("lua") or shutil.which("lua5.4") or shutil.which("lua5.1")
     if not lua_bin:
@@ -559,7 +474,7 @@ def test_the_real_data_lua_names_every_pick_and_prices_its_weapons(tmp_path):
     chunk.write_text(render_lua(build_addon_data(BUILD)), encoding="utf-8")
     script = (
         f"local data = assert(loadfile({chunk.as_posix()!r}))() "
-        "local band = data.bis['warrior-arms'][20].alliance "
+        "local band = data.bis['warrior-arms'][60].alliance "
         "local weapon = tonumber(band.main_hand:match('^(%d+)')) "
         "local head = tonumber(band.head:match('^(%d+)')) "
         "io.write(data.bisNames[weapon], '|', tostring(data.bisDps[weapon]), '|', "
@@ -595,7 +510,8 @@ def test_every_real_pick_and_alternative_is_named():
 #: runaway render; the addon's idle memory is for the owner to re-measure in the client.
 #: The source filter (2026-11-13) took it to 3.7 MB; pooling the rotation lines every band
 #: repeats and the talent triples every default build repeats (pipeline/addonlua.py's
-#: rotationLines and talentPoints) brought it back to 2.3 MB the same day.
+#: rotationLines and talentPoints) brought it back to 2.3 MB the same day. Raid-first
+#: (2026-12-10) took the rotations, the default builds and bands 20 to 50 out.
 DATA_LUA_IDLE_BUDGET_KB = 4096
 
 
@@ -678,15 +594,12 @@ def test_one_cli_run_parses_each_bis_file_once(monkeypatch):
     assert sorted(parsed) == specs
 
 
-# --- Task L1.5: dpsPerPoint per spec and band, with a measured weapon term ---
+# --- dpsPerPoint: the level 60 raid figure, with a measured weapon term and the hands ---
 
 #: The figures are bis.yml's nightly re-measure (sim/cmd/dps-per-point), so the
 #: tests read them from the committed dps-per-point.json, the generator's own
-#: input, and assert they are carried through, never a pinned measurement: the
-#: 2026-11-01 re-measure moved the Arms band-20 weapon term 2.1% and failed the
-#: pin (memory: data contracts are floors).
-#: The per-band model's threshold (task L1.5, ruling 2).
-BAND_DIFFERS = 0.25
+#: input, and assert they are carried through, never a pinned measurement
+#: (memory: data contracts are floors).
 
 
 def _measured_dps_per_point(spec: str) -> dict:
@@ -694,24 +607,13 @@ def _measured_dps_per_point(spec: str) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))[spec]
 
 
-def test_dps_per_point_carries_each_bands_figure_and_weapon_term():
+def test_dps_per_point_carries_the_raid_figure_and_weapon_term():
     data = build_addon_data(BUILD)
     arms = data.dps_per_point["warrior-arms"]
     measured = _measured_dps_per_point("warrior-arms")
     assert arms.dps == pytest.approx(measured["dps"])
     assert arms.weapon_dps == pytest.approx(measured["weapon_dps"])
-    assert sorted(arms.bands) == [20, 30, 40, 50, 60]
-    for level, band in arms.bands.items():
-        assert band.dps == pytest.approx(measured["bands"][str(level)]["dps"])
-        assert band.weapon_dps == pytest.approx(measured["bands"][str(level)]["weapon_dps"])
-        assert band.dps > 0 and band.weapon_dps > 0
-    band = arms.bands[20]
-    assert band.reference == "attack_power"
-    # A higher band's character gains more from a point than a lower band's.
-    assert arms.bands[30].dps > band.dps
-    assert arms.bands[30].weapon_dps > band.weapon_dps
-    # The reason for the per-band model: the level-60 figure is far off at 20.
-    assert abs(band.dps - arms.dps) / arms.dps > BAND_DIFFERS
+    assert arms.dps > 0 and arms.weapon_dps > 0
 
 
 def test_a_casters_and_a_healers_weapon_term_is_zero_in_their_reference_stat():
@@ -720,128 +622,74 @@ def test_a_casters_and_a_healers_weapon_term_is_zero_in_their_reference_stat():
     assert frost.reference == "spell_power" and holy.reference == "healing_power"
     assert holy.healing is True
     for entry in (frost, holy):
-        assert entry.weapon_dps == 0
-        assert entry.bands, entry.reference
-        for band in entry.bands.values():
-            assert band.reference == entry.reference and band.weapon_dps == 0 and band.dps > 0
+        assert entry.weapon_dps == 0 and entry.dps > 0 and entry.hands is None
 
 
-def test_dps_per_point_bands_render_beside_the_spec_figure():
-    from pipeline.models import AddonData, AddonDpsPerPoint, AddonDpsPerPointBand
-
-    data = AddonData(
-        build="x",
-        classes={},
-        weights={},
-        dps_per_point={
-            "warrior-arms": AddonDpsPerPoint(
-                reference="attack_power",
-                dps=0.2222,
-                healing=False,
-                weapon_dps=3.1536,
-                bands={
-                    30: AddonDpsPerPointBand(
-                        reference="attack_power", dps=0.0793, weapon_dps=0.9831
-                    ),
-                    20: AddonDpsPerPointBand(
-                        reference="attack_power", dps=0.0385, weapon_dps=0.5432
-                    ),
-                },
-            ),
-        },
-    )
-    assert (
-        "\tdpsPerPoint = {\n"
-        '\t\t["warrior-arms"] = { reference = "attack_power", dps = 0.2222, healing = false, '
-        "weaponDps = 3.1536,\n"
-        '\t\t\t[20] = { reference = "attack_power", dps = 0.0385, weaponDps = 0.5432 },\n'
-        '\t\t\t[30] = { reference = "attack_power", dps = 0.0793, weaponDps = 0.9831 },\n'
-        "\t\t},\n"
-        "\t},\n"
-    ) in render_lua(data)
-
-
-def test_a_band_without_hands_writes_no_hands_key():
-    """addon-data.json keeps its shape for the bands that carry no hands (every spec but the
+def test_a_spec_without_hands_writes_no_hands_key():
+    """addon-data.json keeps its shape for the specs that carry no hands (every spec but the
     few whose class picks both hand types): no `"hands": null` on each of them."""
-    from pipeline.models import AddonDpsPerPointBand
+    from pipeline.models import AddonDpsPerPoint
 
-    band = AddonDpsPerPointBand(reference="spell_power", dps=0.3, weapon_dps=0)
-    assert band.model_dump() == {"reference": "spell_power", "dps": 0.3, "weapon_dps": 0}
+    entry = AddonDpsPerPoint(reference="spell_power", dps=0.3, healing=False)
+    assert entry.model_dump() == {
+        "reference": "spell_power",
+        "dps": 0.3,
+        "healing": False,
+        "weapon_dps": 0.0,
+    }
 
 
-def test_a_bands_hands_render_with_their_reference_weapons(tmp_path):
+def test_a_specs_hands_render_with_their_reference_weapons(tmp_path):
     """The hands (sim/cmd/dps-per-point/hands.go): both hand types' terms, the measured gap and
-    the reference weapons, read from dps-per-point.json and written under the band."""
+    the reference weapons, read from dps-per-point.json and written on the spec's entry."""
     from pipeline.addondata import _dps_per_point
+    from pipeline.models import AddonData
 
     build = tmp_path / "b"
     build.mkdir()
-    (build / "dps-per-point.json").write_text(
-        json.dumps(
-            {
-                "warrior-arms": {
-                    "reference": "attack_power",
-                    "dps": 0.13,
-                    "healing": False,
-                    "weapon_dps": 2.3,
-                    "bands": {
-                        "60": {
-                            "level": 60,
-                            "dps": 0.1291,
-                            "dps_error": 0.0001,
-                            "weapon_dps": 2.3425,
-                            "weapon_dps_error": 0.0029,
-                            "hands": {
-                                "two_hand_weapon_dps": 2.3425,
-                                "two_hand_weapon_dps_error": 0.0029,
-                                "main_hand_weapon_dps": 1.8242,
-                                "main_hand_weapon_dps_error": 0.0023,
-                                "off_hand_weapon_dps": 0.3564,
-                                "off_hand_weapon_dps_error": 0.0006,
-                                "gap": 41.9619,
-                                "gap_error": 0.4165,
-                                "references": {
-                                    "two_hand": {"item_id": 12592, "weapon_dps": 59.43},
-                                    "main_hand": {
-                                        "item_id": 22384,
-                                        "weapon_dps": 45.71,
-                                        "stats": {"crit": 14, "hit": 10},
-                                    },
-                                    "off_hand": {"item_id": 12590, "weapon_dps": 45.59},
-                                },
-                            },
-                        },
-                        "50": {
-                            "level": 55,
-                            "dps": 0.11,
-                            "dps_error": 0,
-                            "weapon_dps": 1.9,
-                            "weapon_dps_error": 0,
-                        },
-                    },
-                }
-            }
-        ),
-        encoding="utf-8",
-    )
-    from pipeline.models import AddonData
-
+    hands = {
+        "two_hand_weapon_dps": 2.3425,
+        "two_hand_weapon_dps_error": 0.0029,
+        "main_hand_weapon_dps": 1.8242,
+        "main_hand_weapon_dps_error": 0.0023,
+        "off_hand_weapon_dps": 0.3564,
+        "off_hand_weapon_dps_error": 0.0006,
+        "gap": 41.9619,
+        "gap_error": 0.4165,
+        "references": {
+            "two_hand": {"item_id": 12592, "weapon_dps": 59.43},
+            "main_hand": {"item_id": 22384, "weapon_dps": 45.71, "stats": {"crit": 14, "hit": 10}},
+            "off_hand": {"item_id": 12590, "weapon_dps": 45.59},
+        },
+    }
+    figures = {
+        "warrior-arms": {
+            "reference": "attack_power",
+            "dps": 0.13,
+            "healing": False,
+            "weapon_dps": 2.3,
+            "hands": hands,
+        },
+        "mage-frost": {"reference": "spell_power", "dps": 0.5, "healing": False, "weapon_dps": 0},
+    }
+    (build / "dps-per-point.json").write_text(json.dumps(figures), encoding="utf-8")
     dps_per_point = _dps_per_point(tmp_path, "b")
-    assert dps_per_point["warrior-arms"].bands[50].hands is None
+    assert dps_per_point["mage-frost"].hands is None
     lua = render_lua(AddonData(build="x", classes={}, weights={}, dps_per_point=dps_per_point))
     assert (
-        '\t\t\t[60] = { reference = "attack_power", dps = 0.1291, weaponDps = 2.3425,\n'
-        "\t\t\t\thands = { twoHand = 2.3425, mainHand = 1.8242, offHand = 0.3564, "
+        '\t\t["mage-frost"] = { reference = "spell_power", dps = 0.5, healing = false, '
+        "weaponDps = 0 },\n"
+        '\t\t["warrior-arms"] = { reference = "attack_power", dps = 0.13, healing = false, '
+        "weaponDps = 2.3,\n"
+        "\t\t\thands = { twoHand = 2.3425, mainHand = 1.8242, offHand = 0.3564, "
         "gap = 41.9619,\n"
-        "\t\t\t\t\trefs = { twoHand = { weapon_dps = 59.43 }, "
+        "\t\t\t\trefs = { twoHand = { weapon_dps = 59.43 }, "
         "mainHand = { weapon_dps = 45.71, crit = 14, hit = 10 }, "
         "offHand = { weapon_dps = 45.59 } } } },\n"
     ) in lua
-    assert '\t\t\t[50] = { reference = "attack_power", dps = 0.11, weaponDps = 1.9 },\n' in lua
 
 
-def test_the_real_data_lua_reads_dps_per_point_by_spec_and_band(tmp_path):
+def test_the_real_data_lua_reads_dps_per_point_by_spec(tmp_path):
     lua_bin = shutil.which("lua") or shutil.which("lua5.4") or shutil.which("lua5.1")
     if not lua_bin:
         pytest.skip("no lua interpreter is available")
@@ -850,16 +698,15 @@ def test_the_real_data_lua_reads_dps_per_point_by_spec_and_band(tmp_path):
     script = (
         f"local data = assert(loadfile({chunk.as_posix()!r}))() "
         "local arms = data.dpsPerPoint['warrior-arms'] "
-        "local frost = data.dpsPerPoint['mage-frost'][20] "
-        "io.write(arms.reference, '|', arms[20].reference, '|', arms[20].dps, '|', "
-        "arms[20].weaponDps, '|', arms.dps, '|', frost.weaponDps)"
+        "local frost = data.dpsPerPoint['mage-frost'] "
+        "io.write(arms.reference, '|', arms.dps, '|', arms.weaponDps, '|', tostring(arms[20]), "
+        "'|', frost.weaponDps)"
     )
     result = subprocess.run([lua_bin, "-e", script], capture_output=True, text=True)
     assert result.returncode == 0, result.stderr
-    reference, band_reference, dps, weapon, spec_dps, frost_weapon = result.stdout.split("|")
-    assert (reference, band_reference, float(frost_weapon)) == ("attack_power", "attack_power", 0)
+    reference, dps, weapon, band, frost_weapon = result.stdout.split("|")
+    assert (reference, band, float(frost_weapon)) == ("attack_power", "nil", 0)
     measured = _measured_dps_per_point("warrior-arms")
     # Lua prints numbers rounded to its own precision.
-    assert float(dps) == pytest.approx(measured["bands"]["20"]["dps"], rel=1e-3)
-    assert float(weapon) == pytest.approx(measured["bands"]["20"]["weapon_dps"], rel=1e-3)
-    assert float(spec_dps) == pytest.approx(measured["dps"], rel=1e-3)
+    assert float(dps) == pytest.approx(measured["dps"], rel=1e-3)
+    assert float(weapon) == pytest.approx(measured["weapon_dps"], rel=1e-3)

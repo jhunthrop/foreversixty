@@ -27,9 +27,9 @@ import (
 	"github.com/wowsims/classic/sim/core/proto"
 )
 
-// ladderLevels is Phase 1a's ladder: the seven character levels every
-// written rotation is measured at.
-var ladderLevels = []int{10, 20, 30, 38, 40, 50, 60}
+// ladderLevels is the level 60 APL regression guard: the one character
+// level every written rotation is measured at, on the spec's raid build.
+var ladderLevels = []int{60}
 
 // ladderIterations and ladderSeed are the ladder's fixed run: enough
 // iterations that a rarely-reached line still gets its turn, one seed so
@@ -47,17 +47,9 @@ const (
 const dpsRegressionTolerance = 0.01
 
 // ---------------------------------------------------------------------
-// Talents: truncating a guide's level-60 build to a lower level.
-//
-// Moved to sim/leveling (lane bis-all) so the leveling BiS pipeline
-// (sim/cmd/raid-bis) can share the exact same rule instead of
-// approximating its own. talentNode/talentTree/talentsFile/
-// loadTalentTrees/guideBuildTalents/guideTalentTargets/
-// ladderTalentString now live there as leveling.TalentNode/
-// leveling.TalentTree/leveling.TalentsFile/leveling.LoadTalentTrees/
-// leveling.GuideBuildTalents/leveling.GuideTalentTargets/
-// leveling.LadderTalentString, with identical behaviour; only the call
-// sites below were renamed to match.
+// Talents: the raid build's string comes from sim/leveling
+// (LoadTalentTrees, TalentTargets, LadderTalentString), the same rule
+// sim/cmd/raid-bis uses.
 // ---------------------------------------------------------------------
 
 // ---------------------------------------------------------------------
@@ -1290,25 +1282,17 @@ func ladderKitBuffs(spec string, level int) []string { return leveling.KitBuffs(
 // directory was generated under. It is repeated verbatim into each
 // file rather than referenced, so a reader of one golden never has to
 // go find the rule that produced it.
-const ladderRulesHeader = `Rules this ladder runs under (Phase 1a,
-docs/superpowers/specs/2026-09-28-rotation-accuracy-program-design.md):
+const ladderRulesHeader = `Rules this ladder runs under (the level 60 APL regression guard):
 
-- Levels: 10, 20, 30, 38, 40, 50, 60. 300 iterations, seed 1, the
-  default encounter (a stationary target three levels above the
-  character).
-- Talents: the guide's level-60 FS1 build code
-  (web/src/content/guides/<class>/<spec>.md), truncated to level-9
-  points (0 below level 10). Each talent's guide-assigned rank is read
-  by the talent's own stable id against the client build the guide
-  names, then re-resolved to that talent's row in the ACTIVE build
+- Level: 60. 300 iterations, seed 1, the default encounter (a
+  stationary target three levels above the character).
+- Talents: the spec's default raid build
+  (data/curated/raid-builds.json). Each talent's rank is read by the
+  talent's own stable id against the client build the code names, then
+  re-resolved to that talent's row in the ACTIVE build
   (data/builds/<active>/talents/<class>.json) - a talent the active
   build no longer carries is dropped rather than misaligning every
-  digit after it. Points are spent walking the active build's trees
-  top row down, the spec's own tree first, then the other two in the
-  build code's own order (0, 1, 2, skipping the spec's own). A row the
-  budget runs out before reaching is simply left at 0. If the guide
-  build itself spends fewer than level-9 points, the remainder is left
-  unspent.
+  digit after it.
 - Gear: main_hand always, off_hand for the classes that dual-wield in
   this build (rogue, warrior-fury, hunter), a shield in the off_hand
   for shaman-elemental and shaman-enhancement (shamans never dual
@@ -1348,11 +1332,9 @@ docs/superpowers/specs/2026-09-28-rotation-accuracy-program-design.md):
   level 20, are the one exception: ladderKitConsumes), so this can
   never resolve, at any level, any spec; (3) it is a talent-granted spell
   (data/builds/<build>/talents/<class>.json's own "ranks[].spell_id")
-  and the ladder's own truncated build (ladderTalentString's budget
-  walk) has spent zero points on that talent at this level - expected
-  right up until the level this ladder's approximation of the guide's
-  build actually reaches that talent's row, a violation only once the
-  build HAS spent points on it and the id still will not resolve. An
+  and the raid build spends zero points on that talent - a violation
+  only once the build HAS spent points on it and the id still will not
+  resolve. An
   aura such a talent registers (talentOwnedAuraIDs: Arcane Blast's
   stacking buff, Fingers of Frost's charge buff) is held to the same
   rule as the talent's own spell id.

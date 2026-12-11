@@ -2592,58 +2592,5 @@
         }
       }
     ]
-  },
-  "panel_when": {
-    "1": "below 70% mana and above 70% health, Undead only",
-    "2": "on the tank below 95%",
-    "3": "on a party member below 70%",
-    "4": "on a party member below 70%",
-    "5": "on a party member below 70%",
-    "6": "on a party member below 70%",
-    "7": "on the tank below 90% with no Weakened Soul",
-    "8": "when Renew is not on the tank and he is below 95%",
-    "9": "on the tank below 20%, or below 35% while mana holds",
-    "10": "on a party member below 30% while mana holds",
-    "11": "on a party member below 30% while mana holds",
-    "12": "on a party member below 30% while mana holds",
-    "13": "on a party member below 30% while mana holds",
-    "14": "when 3 party members are below 85%",
-    "15": "on the tank below 80% while mana % is over boss health %",
-    "16": [
-      {
-        "from_level": 1,
-        "text": "on the tank below 80%"
-      },
-      {
-        "from_level": 40,
-        "text": "on the tank below 80% until Greater Heal at level 40"
-      }
-    ],
-    "17": "on the tank below 80% while mana % is over boss health %",
-    "18": "on a party member below 65% while mana holds",
-    "19": "on a party member below 65% while mana holds",
-    "20": "on a party member below 65% while mana holds",
-    "21": "on a party member below 65% while mana holds",
-    "22": "on a party member below 65% while mana holds",
-    "23": "on a party member below 65% while mana holds",
-    "24": "on a party member below 65% while mana holds",
-    "25": "on a party member below 65% while mana holds",
-    "26": "on the tank below 50% when mana % is under boss health %",
-    "27": "on the tank below 50% when mana % is under boss health %",
-    "28": "on the tank below 50% when mana % is under boss health %",
-    "29": "on a party member below 35% when mana is low",
-    "30": "on a party member below 35% when mana is low",
-    "31": "on a party member below 35% when mana is low",
-    "32": "on a party member below 35% when mana is low",
-    "33": "on a party member below 35% when mana is low",
-    "34": "on a party member below 35% when mana is low",
-    "35": "on a party member below 35% when mana is low",
-    "36": "on a party member below 35% when mana is low",
-    "37": "on the tank below 90% while mana holds",
-    "38": "on yourself below 85% while mana holds",
-    "39": "on a party member below 85% while mana holds",
-    "40": "on a party member below 85% while mana holds",
-    "41": "on a party member below 85% while mana holds",
-    "42": "on a party member below 85% while mana holds"
   }
 }

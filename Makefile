@@ -346,17 +346,6 @@ heal-profile-sync:
 rank-choices-sync:
 	cp data/curated/rank-choices.json sim/rankchoices/rank-choices.json
 
-.PHONY: ladder-first-sync
-# ladder-first-sync copies the curated per-spec leveling reservations (talent
-# ranks a spec's band builds take before the top-row-down walk) to the file
-# sim/leveling embeds. data/curated/ladder-first.json is the single source;
-# sim/leveling's TestEmbeddedLadderFirstMatchesCurated fails when the copy is stale.
-# It also copies data/curated/ladder-order.json, the hand-set leveling orders that move no
-# checkpoint build (sim/leveling/ladder_order.go; TestEmbeddedLadderOrderMatchesCurated).
-ladder-first-sync:
-	cp data/curated/ladder-first.json sim/leveling/ladder-first.json
-	cp data/curated/ladder-order.json sim/leveling/ladder-order.json
-
 .PHONY: apl-sync
 # apl-sync copies every WRITTEN curated rotation into the two places that
 # run one. data/curated/apl/<spec>.json's `rotation` block is the single
@@ -432,18 +421,18 @@ loot-check:
 	  tests/test_loot_buffs.py tests/test_phases.py -q --no-cov)
 
 .PHONY: bis
-# bis runs sim/cmd/raid-bis (docs/superpowers/specs/2026-09-28-
-# leveling-bis-design.md): once per spec and band, never per character.
+# bis runs sim/cmd/raid-bis: once per spec at level 60, never per
+# character (a pre-raid and a raid list on the spec's raid build).
 # By default it ranks every spec in data/curated/specs.json with a
-# written rotation, at bands 20-60 step 10, both factions, and writes
+# written rotation, both factions, and writes
 # data/builds/$(ACTIVE_BUILD)/bis/<spec>.json + .md - lane bis-web's
 # read contract. This is the nightly workflow's own command
 # (.github/workflows/bis.yml).
 #
-# Override BIS_ARGS for a single spec or a narrower band list during
-# development - the command's own flags (-spec, -bands, -out, -all) are
+# Override BIS_ARGS for a single spec during
+# development - the command's own flags (-spec, -style, -out, -all) are
 # all still there, `make bis` just defaults to -all:
-#   make bis BIS_ARGS="-spec hunter-marksmanship -bands 20,30"
+#   make bis BIS_ARGS="-spec hunter-marksmanship"
 #
 # Needs the embedded item database (`make simdb`), the same as
 # `cd sim && go test ./request`.

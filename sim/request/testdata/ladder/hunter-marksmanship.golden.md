@@ -1,24 +1,16 @@
 # hunter-marksmanship rotation ladder
 
-Rules this ladder runs under (Phase 1a,
-docs/superpowers/specs/2026-09-28-rotation-accuracy-program-design.md):
+Rules this ladder runs under (the level 60 APL regression guard):
 
-- Levels: 10, 20, 30, 38, 40, 50, 60. 300 iterations, seed 1, the
-  default encounter (a stationary target three levels above the
-  character).
-- Talents: the guide's level-60 FS1 build code
-  (web/src/content/guides/<class>/<spec>.md), truncated to level-9
-  points (0 below level 10). Each talent's guide-assigned rank is read
-  by the talent's own stable id against the client build the guide
-  names, then re-resolved to that talent's row in the ACTIVE build
+- Level: 60. 300 iterations, seed 1, the default encounter (a
+  stationary target three levels above the character).
+- Talents: the spec's default raid build
+  (data/curated/raid-builds.json). Each talent's rank is read by the
+  talent's own stable id against the client build the code names, then
+  re-resolved to that talent's row in the ACTIVE build
   (data/builds/<active>/talents/<class>.json) - a talent the active
   build no longer carries is dropped rather than misaligning every
-  digit after it. Points are spent walking the active build's trees
-  top row down, the spec's own tree first, then the other two in the
-  build code's own order (0, 1, 2, skipping the spec's own). A row the
-  budget runs out before reaching is simply left at 0. If the guide
-  build itself spends fewer than level-9 points, the remainder is left
-  unspent.
+  digit after it.
 - Gear: main_hand always, off_hand for the classes that dual-wield in
   this build (rogue, warrior-fury, hunter), a shield in the off_hand
   for shaman-elemental and shaman-enhancement (shamans never dual
@@ -58,11 +50,9 @@ docs/superpowers/specs/2026-09-28-rotation-accuracy-program-design.md):
   level 20, are the one exception: ladderKitConsumes), so this can
   never resolve, at any level, any spec; (3) it is a talent-granted spell
   (data/builds/<build>/talents/<class>.json's own "ranks[].spell_id")
-  and the ladder's own truncated build (ladderTalentString's budget
-  walk) has spent zero points on that talent at this level - expected
-  right up until the level this ladder's approximation of the guide's
-  build actually reaches that talent's row, a violation only once the
-  build HAS spent points on it and the id still will not resolve. An
+  and the raid build spends zero points on that talent - a violation
+  only once the build HAS spent points on it and the id still will not
+  resolve. An
   aura such a talent registers (talentOwnedAuraIDs: Arcane Blast's
   stacking buff, Fingers of Frost's charge buff) is held to the same
   rule as the talent's own spell id.
@@ -100,154 +90,10 @@ docs/superpowers/specs/2026-09-28-rotation-accuracy-program-design.md):
 
 | Level | Talents | Gear | DPS | Distinct casts | Top casts | Unresolved |
 |---|---|---|---|---|---|---|
-| 10 | 0000000000000000-0010000000000000-000000000000000000 | main_hand:1927 off_hand:1287 ranged:3036 | 35.7 | 4 | other:shoot=80.2, spell:3044=26.6, spell:13549=8.0, spell:1130=2.4, other:move=1.0 | {SpellID: 2643} |
-| 20 | 0000000000000000-0050150000000000-000000000000000000 | main_hand:2236 off_hand:1292 ranged:3021 | 63.1 | 5 | other:shoot=74.3, spell:14282=13.3, spell:13550=11.9, spell:19434=5.6, spell:1130=2.5 | - |
-| 30 | 0000000000000000-0050552001300000-000000000000000000 | main_hand:6692 off_hand:23168 ranged:274748 | 92.8 | 6 | other:shoot=75.6, spell:19434=15.8, spell:1978=13.0, spell:14283=8.1, spell:14323=2.5 | - |
-| 38 | 0000000000000000-0050552001521030-000000000000000000 | main_hand:869 off_hand:6829 ranged:2825 | 124.0 | 6 | other:shoot=78.2, spell:19434=19.7, spell:14284=8.8, spell:13552=5.3, spell:14323=2.5 | - |
-| 40 | 0000000000000000-0050552001521050-000000000000000000 | main_hand:2164 off_hand:9465 ranged:2825 | 138.8 | 6 | other:shoot=78.9, spell:19434=19.6, spell:14284=9.1, spell:13552=5.1, spell:14324=2.4 | {SpellID: 1310687} |
-| 50 | 5320000000000000-0050552001521050-000000000000000000 | main_hand:2163 off_hand:6660 ranged:2824 | 186.4 | 6 | other:shoot=88.2, spell:19434=20.6, spell:14285=11.4, spell:13551=7.1, spell:14324=2.5 | {SpellID: 1310785} |
-| 60 | 5320000500000000-0050552001521050-500000000000000000 | main_hand:22736 off_hand:23054 ranged:22811 | 308.9 | 6 | other:shoot=83.5, spell:14287=15.0, spell:20904=5.1, spell:13555=3.1, spell:14325=2.5 | {SpellID: 1310786} |
+| 60 | 5000000000000000-0052550011503051-500050030000000000 | main_hand:22736 off_hand:23054 ranged:22811 | 277.2 | 7 | other:shoot=83.1, spell:14287=12.7, spell:20904=4.0, spell:14325=2.3, spell:13555=2.1 | - |
 
 ## Learned but unused (informational)
 
-
-### Level 10
-
-- Bite (spell 17255)
-- Claw (spell 16828)
-- Lightning Breath (spell 24844)
-- Mine! (spell 1265054)
-- Raptor Strike (spell 14260)
-- Scorpid Poison (spell 24640)
-- Widow Bite (spell 26226)
-- Wyvern Strike (spell 458482)
-
-### Level 20
-
-- Bite (spell 17256)
-- Claw (spell 16829)
-- Dismember (spell 1264758)
-- Lightning Breath (spell 25008)
-- Mine! (spell 1265055)
-- Mongoose Bite (spell 1495)
-- Pinch (spell 1264735)
-- Raptor Strike (spell 14261)
-- Savage Rend (spell 1265065)
-- Scorpid Poison (spell 24640)
-- Sonic Blast (spell 1264478)
-- Swipe (spell 1264494)
-- Tendon Rip (spell 1265038)
-- Web (spell 1265843)
-- Widow Bite (spell 26226)
-- Wing Clip (spell 2974)
-- Wyvern Strike (spell 458482)
-
-### Level 30
-
-- Aimed Shot (spell 20900)
-- Bite (spell 17257)
-- Claw (spell 16830)
-- Counterattack (spell 1242634)
-- Dismember (spell 1264927)
-- Lacerate (spell 24118)
-- Lightning Breath (spell 25009)
-- Mine! (spell 1265056)
-- Mongoose Bite (spell 14269)
-- Pinch (spell 1264736)
-- Raptor Strike (spell 14262)
-- Savage Rend (spell 1265066)
-- Scorpid Poison (spell 24583)
-- Serpent Sting (spell 13551)
-- Sonic Blast (spell 1264479)
-- Summon Hawk (spell 1293241)
-- Swipe (spell 1264497)
-- Tendon Rip (spell 1265039)
-- Thunderstomp (spell 26090)
-- Web (spell 1265878)
-- Widow Bite (spell 26226)
-- Wing Clip (spell 2974)
-- Wyvern Strike (spell 458482)
-
-### Level 38
-
-- Aimed Shot (spell 20901)
-- Bite (spell 17258)
-- Claw (spell 16831)
-- Counterattack (spell 1242634)
-- Dismember (spell 1264929)
-- Lacerate (spell 24118)
-- Lightning Breath (spell 25010)
-- Mine! (spell 1265056)
-- Mongoose Bite (spell 14269)
-- Pinch (spell 1264739)
-- Raptor Strike (spell 14263)
-- Savage Rend (spell 1265067)
-- Scorpid Poison (spell 24583)
-- Sonic Blast (spell 1264480)
-- Summon Hawk (spell 1293525)
-- Swipe (spell 1264498)
-- Tendon Rip (spell 1265040)
-- Thunderstomp (spell 26090)
-- Web (spell 1265880)
-- Widow Bite (spell 26226)
-- Wing Clip (spell 14267)
-- Wyvern Strike (spell 458482)
-
-### Level 40
-
-- Aimed Shot (spell 20901)
-- Bite (spell 17259)
-- Claw (spell 16832)
-- Counterattack (spell 1242634)
-- Dismember (spell 1264929)
-- Lacerate (spell 24119)
-- Lightning Breath (spell 25010)
-- Mine! (spell 1265057)
-- Mongoose Bite (spell 14269)
-- Pinch (spell 1264739)
-- Raptor Strike (spell 14264)
-- Savage Rend (spell 1265067)
-- Scorpid Poison (spell 24586)
-- Sniper Shot (spell 1310687)
-- Sonic Blast (spell 1264480)
-- Summon Hawk (spell 1293525)
-- Swipe (spell 1264498)
-- Tendon Rip (spell 1265040)
-- Thunderstomp (spell 26187)
-- Volley (spell 1510)
-- Web (spell 1265880)
-- Widow Bite (spell 26226)
-- Wing Clip (spell 14267)
-- Wyvern Strike (spell 458482)
-
-### Level 50
-
-- Aimed Shot (spell 20902)
-- Bite (spell 17260)
-- Claw (spell 3010)
-- Counterattack (spell 20909)
-- Dismember (spell 1264930)
-- Lacerate (spell 24120)
-- Lava Breath (spell 444681)
-- Lightning Breath (spell 25011)
-- Mine! (spell 1265058)
-- Mongoose Bite (spell 14270)
-- Pinch (spell 1264741)
-- Raptor Strike (spell 14265)
-- Savage Rend (spell 1265068)
-- Scorpid Poison (spell 24586)
-- Serpent Sting (spell 13554)
-- Sniper Shot (spell 1310785)
-- Sonic Blast (spell 1264481)
-- Summon Hawk (spell 1293526)
-- Swipe (spell 1264501)
-- Tendon Rip (spell 1265041)
-- Thunderstomp (spell 26188)
-- Volley (spell 14294)
-- Web (spell 1265881)
-- Widow Bite (spell 26226)
-- Wing Clip (spell 14267)
-- Wyvern Strike (spell 458482)
 
 ### Level 60
 
@@ -265,7 +111,6 @@ docs/superpowers/specs/2026-09-28-rotation-accuracy-program-design.md):
 - Raptor Strike (spell 14266)
 - Savage Rend (spell 1265069)
 - Scorpid Poison (spell 24587)
-- Sniper Shot (spell 1310786)
 - Sonic Blast (spell 1264482)
 - Summon Hawk (spell 1293527)
 - Swipe (spell 1264502)
@@ -279,9 +124,4 @@ docs/superpowers/specs/2026-09-28-rotation-accuracy-program-design.md):
 
 ## Violations found in this run
 
-- hunter-marksmanship level=20 kind=zero_casts id=2643 authored=2643 (untracked ability; not in spellranks.json's rank chains)
-- hunter-marksmanship level=30 kind=zero_casts id=2643 authored=2643 (untracked ability; not in spellranks.json's rank chains)
-- hunter-marksmanship level=38 kind=zero_casts id=2643 authored=2643 (untracked ability; not in spellranks.json's rank chains)
-- hunter-marksmanship level=40 kind=zero_casts id=2643 authored=2643 (untracked ability; not in spellranks.json's rank chains)
-- hunter-marksmanship level=50 kind=zero_casts id=2643 authored=2643 (untracked ability; not in spellranks.json's rank chains)
 - hunter-marksmanship level=60 kind=zero_casts id=2643 authored=2643 (untracked ability; not in spellranks.json's rank chains)

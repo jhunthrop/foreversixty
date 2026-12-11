@@ -3,7 +3,7 @@ package main
 // The engine glue: turning an api.SimRequest into a DPS number or a
 // set of stat weights, in-process, the same way sim/cmd/forever-sim's
 // execute() and executeWeights() do. The plain-DPS half lives in
-// sim/internal/inproc (shared with sim/cmd/talent-search); the weights
+// sim/internal/inproc (shared with dps-per-point); the weights
 // half - request.BuildWeights, simdb.AttachWeights, core.StatWeights,
 // adapter.Weights - is repeated here because forever-sim is `package
 // main` and cannot be imported.

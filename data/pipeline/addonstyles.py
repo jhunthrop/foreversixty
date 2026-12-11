@@ -2,11 +2,11 @@
 
 A style is a variant of one spec key, never a spec of its own: `Gear.specOf` still returns
 `hunter-survival`. The default style's data keeps the bare spec key; every other style's
-builds, weights, BiS bands and rotation are keyed `<spec>:<style>` (`hunter-survival:weave`).
+raid build, weights and BiS bands are keyed `<spec>:<style>` (`hunter-survival:weave`).
 
 The gate: a non-default style's data reaches Data.lua only while curated/specs.json has the
-style `enabled` AND its data exists (a BiS band with `style`, a `<spec>.<style>.json` APL,
-an addon-builds.json entry). A styled band never falls into the default list.
+style `enabled` AND its data exists (a BiS band with `style`, a raid-builds.json style).
+A styled band never falls into the default list.
 """
 
 from __future__ import annotations
@@ -19,11 +19,6 @@ from pipeline.specs import load_specs, resolve_styles, styles_json
 
 #: Separates the spec from the style in a Data.lua key.
 STYLE_SEPARATOR = ":"
-#: Separates the spec from the style in an APL file stem (`hunter-survival.weave.json`).
-APL_STYLE_SEPARATOR = "."
-#: A style's APL sits in this folder under data/curated/apl (the engine lane's layout:
-#: apl_sync copies `variants/hunter-survival.weave.json` to sim/request/apl).
-APL_VARIANTS_DIR = "variants"
 
 
 def style_key(spec: str, style: str) -> str:
@@ -103,25 +98,6 @@ def split_styled_bands(spec: str, payload: dict, gate: StyleGate) -> dict[str, d
         if own:
             split[style_key(spec, style)] = {**payload, "bands": own}
     return split
-
-
-def apl_specs(apl_dir: Path) -> list[str]:
-    """The specs with an APL of their own: a style's APL (`<spec>.<style>.json`) is not one."""
-    if not apl_dir.exists():
-        return []
-    return sorted(p.stem for p in apl_dir.glob("*.json") if APL_STYLE_SEPARATOR not in p.stem)
-
-
-def style_apl_stems(apl_dir: Path, gate: StyleGate) -> dict[str, tuple[str, str]]:
-    """`<spec>:<style>` -> (spec, APL path stem under `apl_dir`) for each enabled style whose
-    APL exists in the variants folder."""
-    stems: dict[str, tuple[str, str]] = {}
-    for spec in sorted(gate.extras):
-        for style in gate.extras[spec]:
-            stem = f"{APL_VARIANTS_DIR}/{spec}{APL_STYLE_SEPARATOR}{style}"
-            if (apl_dir / f"{stem}.json").exists():
-                stems[style_key(spec, style)] = (spec, stem)
-    return stems
 
 
 def gate_keys[T](table: dict[str, T], gate: StyleGate) -> dict[str, T]:

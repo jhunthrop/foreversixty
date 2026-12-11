@@ -1,8 +1,8 @@
 // Package inproc runs a plain (non-weights, non-bulk) DPS sim in this
 // process, the same pipeline sim/cmd/forever-sim's execute() runs:
 // request.BuildWith, simdb.Attach, the engine's concurrent entry point,
-// simdrain.ToResult, adapter.DPS. sim/cmd/raid-bis and
-// sim/cmd/talent-search both need it; this is the one copy.
+// simdrain.ToResult, adapter.DPS. sim/cmd/raid-bis, dps-per-point and
+// spec-breakdown need it; this is the one copy.
 package inproc
 
 import (
@@ -50,7 +50,7 @@ func PlainDPS(req api.SimRequest) (api.Estimate, error) {
 // replaced by rotation when it is non-nil. The request still names
 // req.Spec so the player gets the right agent and default options
 // (totems, shout, and the rest of applySpec's per-spec setup) - only
-// the priority list changes, which is what lets sim/cmd/rotation-search
+// the priority list changes, which is what lets a test
 // sim a mutated APL without ever touching the curated or embedded
 // rotation files on disk. A nil rotation is exactly PlainDPS.
 func PlainDPSWithRotation(req api.SimRequest, rotation *proto.APLRotation) (api.Estimate, error) {

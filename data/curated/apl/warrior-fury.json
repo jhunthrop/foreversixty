@@ -443,28 +443,5 @@
       "id": 7373,
       "reason": "Hamstring is gated on the Windfury Totem buff (spell 10610), which the engine registers only for a character a totem reaches; the ladder character has no raid around it, so the gate is false and the line correctly never fires at any level. In the raid-ready run it is a free-global filler between Reckless Swings and Berserker Rage."
     }
-  ],
-  "panel_when": {
-    "1": "under 80 rage",
-    "2": "on the pull, below 20%, or in the last 30 s of the fight",
-    "3": "when the target is below 20%, or in the last 15 s",
-    "4": "when Battle Shout is down",
-    "5": "when the target is below 20%",
-    "6": "on cooldown",
-    "7": "on cooldown",
-    "8": [
-      {
-        "from_level": 1,
-        "text": "on cooldown"
-      },
-      {
-        "from_level": 36,
-        "text": "on cooldown, after Whirlwind"
-      }
-    ],
-    "9": "with Windfury Totem up, target above 25%",
-    "10": "on cooldown under 80 rage",
-    "11": "the moment it lights up",
-    "12": "at 60 rage while the target is above 25%"
-  }
+  ]
 }

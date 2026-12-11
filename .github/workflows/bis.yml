@@ -1,7 +1,7 @@
 # .github/workflows/bis.yml
-# Nightly: rank leveling BiS for every written spec (sim/cmd/raid-bis,
-# docs/superpowers/specs/2026-09-28-leveling-bis-design.md - "built once
-# per spec and band, never per character") and commit the result to main,
+# Nightly: rank level 60 BiS, pre-raid and raid, for every written spec on its raid build
+# (sim/cmd/raid-bis, docs/superpowers/specs/2026-12-10-raid-first-design.md; built once
+# per spec, never per character) and commit the result to main,
 # the same commit/push-with-skip-when-unchanged pattern data.yml's own
 # `fetch` job uses for data/builds/*/ (addon-data-release.yml, the other
 # nightly job in this repo, does not actually commit to main - it commits
@@ -597,7 +597,7 @@ jobs:
   # dps-per-point.carried-from beside it. The first full ranking on the new build whose
   # every leg finished green re-measures it on the new picks, here, after they have
   # landed: one leg per class, each
-  # its own process on its own runner (the single-process run of every spec and band lost
+  # its own process on its own runner (the single-process run of every spec lost
   # its runner after 57 minutes in run 43445589374). A build with no marker is never
   # re-measured.
   remeasure:

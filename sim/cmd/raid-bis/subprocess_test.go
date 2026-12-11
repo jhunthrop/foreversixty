@@ -46,7 +46,7 @@ esac
 func TestRunSpecSubprocessSuccess(t *testing.T) {
 	t.Setenv("LBIS_FAKE_BEHAVIOR", "")
 	script := fakeLevelingBisScript(t)
-	err := runSpecSubprocess(script, 5*time.Second, "repo", "build", "out", "hunter-marksmanship", "20,30", 5, "")
+	err := runSpecSubprocess(script, 5*time.Second, "repo", "build", "out", "hunter-marksmanship", 5, "")
 	if err != nil {
 		t.Fatalf("runSpecSubprocess: %v", err)
 	}
@@ -55,7 +55,7 @@ func TestRunSpecSubprocessSuccess(t *testing.T) {
 func TestRunSpecSubprocessPropagatesFailure(t *testing.T) {
 	t.Setenv("LBIS_FAKE_BEHAVIOR", "fail")
 	script := fakeLevelingBisScript(t)
-	err := runSpecSubprocess(script, 5*time.Second, "repo", "build", "out", "hunter-marksmanship", "20,30", 5, "")
+	err := runSpecSubprocess(script, 5*time.Second, "repo", "build", "out", "hunter-marksmanship", 5, "")
 	if err == nil {
 		t.Fatal("runSpecSubprocess with a failing subprocess: want an error, got nil")
 	}
@@ -64,7 +64,7 @@ func TestRunSpecSubprocessPropagatesFailure(t *testing.T) {
 func TestRunSpecSubprocessTimesOut(t *testing.T) {
 	t.Setenv("LBIS_FAKE_BEHAVIOR", "hang")
 	script := fakeLevelingBisScript(t)
-	err := runSpecSubprocess(script, 100*time.Millisecond, "repo", "build", "out", "hunter-marksmanship", "20,30", 5, "")
+	err := runSpecSubprocess(script, 100*time.Millisecond, "repo", "build", "out", "hunter-marksmanship", 5, "")
 	if err == nil {
 		t.Fatal("runSpecSubprocess with a hung subprocess: want a timeout error, got nil")
 	}
@@ -79,7 +79,7 @@ func TestRunSpecSubprocessMemProfileSuffixesPerSpec(t *testing.T) {
 	// validated by this function - the fake script ignores it entirely).
 	t.Setenv("LBIS_FAKE_BEHAVIOR", "")
 	script := fakeLevelingBisScript(t)
-	err := runSpecSubprocess(script, 5*time.Second, "repo", "build", "out", "hunter-marksmanship", "20", 5, filepath.Join(t.TempDir(), "heap.prof"))
+	err := runSpecSubprocess(script, 5*time.Second, "repo", "build", "out", "hunter-marksmanship", 5, filepath.Join(t.TempDir(), "heap.prof"))
 	if err != nil {
 		t.Fatalf("runSpecSubprocess with -memprofile set: %v", err)
 	}
@@ -92,7 +92,7 @@ func TestRunAllSpecsIsolatedRunsEveryWrittenSpec(t *testing.T) {
 	// (mage-fire is "draft", priest-shadow has no apl file) - see
 	// data_test.go's TestWrittenSpecs for the same fixture asserted
 	// directly.
-	err := runAllSpecsIsolated(script, 5*time.Second, repoRootFixture, "testbuild", t.TempDir(), nil, defaultBandsFlag, 5, "")
+	err := runAllSpecsIsolated(script, 5*time.Second, repoRootFixture, "testbuild", t.TempDir(), nil, 5, "")
 	if err != nil {
 		t.Fatalf("runAllSpecsIsolated: %v", err)
 	}
@@ -120,7 +120,7 @@ func TestRunAllSpecsIsolatedOneFailureFailsTheRunButNotBeforeTryingEveryOne(t *t
 
 	t.Setenv("LBIS_FAKE_BEHAVIOR", "fail")
 	script := fakeLevelingBisScript(t)
-	err := runAllSpecsIsolated(script, 5*time.Second, dir, "testbuild", t.TempDir(), nil, defaultBandsFlag, 5, "")
+	err := runAllSpecsIsolated(script, 5*time.Second, dir, "testbuild", t.TempDir(), nil, 5, "")
 	if err == nil {
 		t.Fatal("runAllSpecsIsolated with every subprocess failing: want an error, got nil")
 	}
@@ -139,10 +139,10 @@ func TestRunUnknownRepoRootErrors(t *testing.T) {
 	}
 }
 
-func TestRunInvalidBandsErrors(t *testing.T) {
-	err := run("raid-bis", []string{"-repo-root", repoRootFixture, "-bands", "not-a-number"})
+func TestRunRejectsTheRetiredBandsFlag(t *testing.T) {
+	err := run("raid-bis", []string{"-repo-root", repoRootFixture, "-bands", "60"})
 	if err == nil {
-		t.Fatal("run with -bands not-a-number: want an error, got nil")
+		t.Fatal("run with the retired -bands flag: want an error, got nil")
 	}
 }
 

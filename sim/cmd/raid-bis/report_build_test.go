@@ -54,7 +54,7 @@ func TestBuildReportFirstBandHasNoPreviousSoEveryPickIsNew(t *testing.T) {
 	picks := map[string]slotPick{
 		"head": {Item: &scored{candidate: candidate{ID: 1, Name: "Helm"}, Score: 10, HasSource: true, Source: itemSource{Kind: "quest", Label: "A Quest"}}},
 	}
-	r := buildReport(reportSpec(), 20, "horde", "troll", "0500000", 5, map[string]api.StatWeight{"agility": {Stat: "agility", Weight: 1.5, Error: 0.1}}, reportSpec().WeightStats, picks, 500, nil, nil, nil, 1.2, 3.4, nil, nil, nil, 0, "")
+	r := buildReport(reportSpec(), 20, "horde", "troll", "0500000", 5, map[string]api.StatWeight{"agility": {Stat: "agility", Weight: 1.5, Error: 0.1}}, reportSpec().WeightStats, picks, 500, nil, nil, 1.2, 3.4, nil, nil, nil, 0, "")
 	if r.Band != 20 || r.Faction != "horde" || r.Race != "troll" || r.TalentPoints != 5 {
 		t.Fatalf("buildReport base fields wrong: %+v", r)
 	}
@@ -76,73 +76,6 @@ func TestBuildReportFirstBandHasNoPreviousSoEveryPickIsNew(t *testing.T) {
 	if headRow.Source != "A Quest" || headRow.SourceKind != "quest" {
 		t.Fatalf("head row source = %q/%q, want A Quest/quest", headRow.Source, headRow.SourceKind)
 	}
-	if len(r.NewAtBand) != 1 || !strings.Contains(r.NewAtBand[0], "Helm") {
-		t.Fatalf("NewAtBand = %v, want Helm listed (no previous band)", r.NewAtBand)
-	}
-}
-
-func TestBuildReportUnchangedFromPreviousBandIsNotNew(t *testing.T) {
-	// Score: 10 (not the zero-value default) so this row clears the
-	// zero-value gate above and actually publishes with an ItemID -
-	// new_at_band is computed from the final, gated rows (this lane's
-	// brief, item 7), not the raw pick, so a zero-scoring item here
-	// would be emptied before new_at_band ever saw it.
-	item1 := &scored{candidate: candidate{ID: 1, Name: "Helm"}, Score: 10}
-	picks := map[string]slotPick{"head": {Item: item1}}
-	previous := map[string]slotPick{"head": {Item: item1}}
-	r := buildReport(reportSpec(), 30, "horde", "troll", "", 0, nil, nil, picks, 0, nil, nil, previous, 0, 0, nil, nil, nil, 0, "")
-	if len(r.NewAtBand) != 0 {
-		t.Fatalf("NewAtBand = %v, want empty: item 1 unchanged from the previous band", r.NewAtBand)
-	}
-}
-
-func TestBuildReportChangedFromPreviousBandIsNew(t *testing.T) {
-	picks := map[string]slotPick{"head": {Item: &scored{candidate: candidate{ID: 2, Name: "Better Helm"}, Score: 10}}}
-	previous := map[string]slotPick{"head": {Item: &scored{candidate: candidate{ID: 1, Name: "Helm"}, Score: 10}}}
-	r := buildReport(reportSpec(), 30, "horde", "troll", "", 0, nil, nil, picks, 0, nil, nil, previous, 0, 0, nil, nil, nil, 0, "")
-	if len(r.NewAtBand) != 1 || !strings.Contains(r.NewAtBand[0], "Better Helm") {
-		t.Fatalf("NewAtBand = %v, want Better Helm listed", r.NewAtBand)
-	}
-}
-
-// This lane's brief (bis-ranker-integrity-6), item 7: the mage-fire
-// band 20 Alliance repro - new_at_band named "neck: Sentinel's
-// Medallion", "trinket1: Rune of Perfection" and "trinket2: Rune of
-// Duty" while every one of those slots' own row published empty
-// (score() valued each at exactly 0 with no effect_text, the same
-// zero-value gate TestBuildReportPublishesEmptySlotWithNoDPSValueReason
-// exercises). new_at_band must never name a slot its own row does not
-// actually publish a pick for.
-func TestBuildReportNewAtBandNeverNamesAnEmptiedSlot(t *testing.T) {
-	picks := map[string]slotPick{
-		// A real, kept pick (Score != 0): should be named.
-		"head": {Item: &scored{candidate: candidate{ID: 1, Name: "Real Helm"}, Score: 10}},
-		// Zero-scoring, no effect_text, no trinket/weapon exemption -
-		// the zero-value gate empties this row entirely.
-		"neck":     {Item: &scored{candidate: candidate{ID: 2, Name: "Sentinel's Medallion"}, Score: 0}},
-		"trinket1": {Item: &scored{candidate: candidate{ID: 3, Name: "Rune of Perfection"}, Score: 0}},
-		"trinket2": {Item: &scored{candidate: candidate{ID: 4, Name: "Rune of Duty"}, Score: 0}},
-	}
-	r := buildReport(reportSpec(), 20, "alliance", "human", "", 0, nil, nil, picks, 0, nil, nil, nil, 0, 0, nil, nil, nil, 0, "")
-	byslot := map[string]slotRow{}
-	for _, s := range r.Slots {
-		byslot[s.Slot] = s
-	}
-	for _, slot := range []string{"neck", "trinket1", "trinket2"} {
-		if byslot[slot].ItemID != 0 {
-			t.Fatalf("test setup wrong: %s row = %+v, want emptied by the zero-value gate", slot, byslot[slot])
-		}
-	}
-	for _, entry := range r.NewAtBand {
-		slot, _, _ := strings.Cut(entry, ":")
-		row, ok := byslot[slot]
-		if !ok || row.ItemID == 0 {
-			t.Errorf("new_at_band entry %q names a slot with no published pick - row = %+v", entry, row)
-		}
-	}
-	if len(r.NewAtBand) != 1 || !strings.Contains(r.NewAtBand[0], "Real Helm") {
-		t.Fatalf("NewAtBand = %v, want only head: Real Helm", r.NewAtBand)
-	}
 }
 
 func TestBuildReportSwapBeatenRowIsTheWinnerVerifiedWithNote(t *testing.T) {
@@ -152,7 +85,7 @@ func TestBuildReportSwapBeatenRowIsTheWinnerVerifiedWithNote(t *testing.T) {
 	beaten := &scored{candidate: candidate{ID: 1, Name: "Helm"}}
 	picks := map[string]slotPick{"head": {Item: winner, RunnerUp: beaten}}
 	swaps := []swapResult{{Slot: "head", SwapDPS: 200, BaselineDPS: 150, Beat: true}}
-	r := buildReport(reportSpec(), 30, "horde", "troll", "", 0, nil, nil, picks, 200, swaps, nil, nil, 0, 0, nil, nil, nil, 0, "")
+	r := buildReport(reportSpec(), 30, "horde", "troll", "", 0, nil, nil, picks, 200, swaps, nil, 0, 0, nil, nil, nil, 0, "")
 	var headRow slotRow
 	for _, s := range r.Slots {
 		if s.Slot == "head" {
@@ -185,7 +118,7 @@ func TestBuildReportSwapNoteDisambiguatesASameNameRunnerUp(t *testing.T) {
 	beaten := &scored{candidate: candidate{ID: 22752, Name: "Sentinel's Silk Leggings", ItemLevel: 65}}
 	picks := map[string]slotPick{"legs": {Item: winner, RunnerUp: beaten}}
 	swaps := []swapResult{{Slot: "legs", SwapDPS: 143.0, BaselineDPS: 140.0, Beat: true}}
-	r := buildReport(reportSpec(), 60, "alliance", "human", "", 0, nil, nil, picks, 143.0, swaps, nil, nil, 0, 0, nil, nil, nil, 0, "")
+	r := buildReport(reportSpec(), 60, "alliance", "human", "", 0, nil, nil, picks, 143.0, swaps, nil, 0, 0, nil, nil, nil, 0, "")
 	var legsRow slotRow
 	for _, s := range r.Slots {
 		if s.Slot == "legs" {
@@ -331,7 +264,7 @@ func TestBuildReportSwapBeatPublishesDPSDelta(t *testing.T) {
 	beaten := &scored{candidate: candidate{ID: 1, Name: "Helm"}}
 	picks := map[string]slotPick{"head": {Item: winner, RunnerUp: beaten}}
 	swaps := []swapResult{{Slot: "head", SwapDPS: 200, BaselineDPS: 150, Beat: true}}
-	r := buildReport(reportSpec(), 30, "horde", "troll", "", 0, nil, nil, picks, 200, swaps, nil, nil, 0, 0, nil, nil, nil, 0, "")
+	r := buildReport(reportSpec(), 30, "horde", "troll", "", 0, nil, nil, picks, 200, swaps, nil, 0, 0, nil, nil, nil, 0, "")
 	var headRow slotRow
 	for _, s := range r.Slots {
 		if s.Slot == "head" {
@@ -359,7 +292,7 @@ func TestBuildReportSwapBeatOmitsUncorroboratedAbsoluteNumbers(t *testing.T) {
 	// The band's own final SetDPS (182.9), measured AFTER other slots'
 	// own promotions this same run - it does not match this row's own
 	// 180.8, so that number is stale, not the finished set's own total.
-	r := buildReport(reportSpec(), 60, "alliance", "human", "", 0, nil, nil, picks, 182.9, swaps, nil, nil, 0, 0, nil, nil, nil, 0, "")
+	r := buildReport(reportSpec(), 60, "alliance", "human", "", 0, nil, nil, picks, 182.9, swaps, nil, 0, 0, nil, nil, nil, 0, "")
 	var headRow slotRow
 	for _, s := range r.Slots {
 		if s.Slot == "head" {
@@ -407,7 +340,7 @@ func TestBuildReportKeptPickOmitsUncorroboratedAbsoluteNumbers(t *testing.T) {
 	// pre-promotion baseline (178.4) - some OTHER slot's own promotion
 	// this band raised the real total past what this slot's own swap
 	// pass ever measured.
-	r := buildReport(reportSpec(), 60, "alliance", "human", "", 0, nil, nil, picks, 182.9, swaps, nil, nil, 0, 0, nil, nil, bySlot, 0, "")
+	r := buildReport(reportSpec(), 60, "alliance", "human", "", 0, nil, nil, picks, 182.9, swaps, nil, 0, 0, nil, nil, bySlot, 0, "")
 	var row slotRow
 	for _, s := range r.Slots {
 		if s.Slot == "main_hand" {
@@ -447,7 +380,7 @@ func TestBuildReportRefreshesStaleSimDPSFromTheLaterSwapBaseline(t *testing.T) {
 	// beat it (Beat: false), matching the real druid-feral row's own
 	// dps_delta of -0.97 on the alternative.
 	swaps := []swapResult{{Slot: "trinket2", SwapDPS: 154.8, BaselineDPS: 155.8, Beat: false}}
-	r := buildReport(reportSpec(), 50, "alliance", "night_elf", "", 0, nil, nil, picks, 155.8, swaps, nil, nil, 0, 0, nil, nil, bySlot, 0, "")
+	r := buildReport(reportSpec(), 50, "alliance", "night_elf", "", 0, nil, nil, picks, 155.8, swaps, nil, 0, 0, nil, nil, bySlot, 0, "")
 	var row slotRow
 	for _, s := range r.Slots {
 		if s.Slot == "trinket2" {
@@ -469,7 +402,7 @@ func TestBuildReportSwapLostKeepsSlotVerified(t *testing.T) {
 	runnerUp := &scored{candidate: candidate{ID: 2, Name: "Worse Helm"}}
 	picks := map[string]slotPick{"head": {Item: pick, RunnerUp: runnerUp}}
 	swaps := []swapResult{{Slot: "head", SwapDPS: 50, Beat: false}}
-	r := buildReport(reportSpec(), 30, "horde", "troll", "", 0, nil, nil, picks, 150, swaps, nil, nil, 0, 0, nil, nil, nil, 0, "")
+	r := buildReport(reportSpec(), 30, "horde", "troll", "", 0, nil, nil, picks, 150, swaps, nil, 0, 0, nil, nil, nil, 0, "")
 	var headRow slotRow
 	for _, s := range r.Slots {
 		if s.Slot == "head" {
@@ -486,7 +419,7 @@ func TestBuildReportVerifyErrorMarksSlotUnconfirmed(t *testing.T) {
 	runnerUp := &scored{candidate: candidate{ID: 2, Name: "Other Helm"}}
 	picks := map[string]slotPick{"head": {Item: pick, RunnerUp: runnerUp}}
 	verifyErrors := []string{"head: runner-up Other Helm (id 2): the engine reported an error: boom"}
-	r := buildReport(reportSpec(), 30, "horde", "troll", "", 0, nil, nil, picks, 150, nil, nil, nil, 0, 0, verifyErrors, nil, nil, 0, "")
+	r := buildReport(reportSpec(), 30, "horde", "troll", "", 0, nil, nil, picks, 150, nil, nil, 0, 0, verifyErrors, nil, nil, 0, "")
 	var headRow slotRow
 	for _, s := range r.Slots {
 		if s.Slot == "head" {
@@ -509,7 +442,7 @@ func TestBuildReportNoSourceCountAndSample(t *testing.T) {
 	for i := 1; i <= noSourceSampleSize+5; i++ {
 		noSource = append(noSource, candidate{ID: i, Name: "Unsourced"})
 	}
-	r := buildReport(reportSpec(), 30, "horde", "troll", "", 0, nil, nil, map[string]slotPick{}, 0, nil, noSource, nil, 0, 0, nil, nil, nil, 0, "")
+	r := buildReport(reportSpec(), 30, "horde", "troll", "", 0, nil, nil, map[string]slotPick{}, 0, nil, noSource, 0, 0, nil, nil, nil, 0, "")
 	if r.NoSourceCount != len(noSource) {
 		t.Fatalf("NoSourceCount = %d, want %d", r.NoSourceCount, len(noSource))
 	}
@@ -524,7 +457,7 @@ func TestBuildReportWeightsFollowOrder(t *testing.T) {
 		"ranged_attack_power": {Stat: "ranged_attack_power", Weight: 1.0, Error: 0.05},
 	}
 	order := []string{"ranged_attack_power", "agility"}
-	r := buildReport(reportSpec(), 30, "horde", "troll", "", 0, weights, order, map[string]slotPick{}, 0, nil, nil, nil, 0, 0, nil, nil, nil, 0, "")
+	r := buildReport(reportSpec(), 30, "horde", "troll", "", 0, weights, order, map[string]slotPick{}, 0, nil, nil, 0, 0, nil, nil, nil, 0, "")
 	if len(r.Weights) != 2 || r.Weights[0].Stat != "ranged_attack_power" || r.Weights[1].Stat != "agility" {
 		t.Fatalf("r.Weights = %+v, want order preserved", r.Weights)
 	}
@@ -543,7 +476,7 @@ func TestBuildReportFlagsInsignificantWeights(t *testing.T) {
 		"melee_haste": {Stat: "melee_haste", Weight: 14.87, Error: 6.0},
 	}
 	order := []string{"agility", "melee_haste"}
-	r := buildReport(reportSpec(), 20, "horde", "troll", "", 0, weights, order, map[string]slotPick{}, 0, nil, nil, nil, 0, 0, nil, nil, nil, 0, "")
+	r := buildReport(reportSpec(), 20, "horde", "troll", "", 0, weights, order, map[string]slotPick{}, 0, nil, nil, 0, 0, nil, nil, nil, 0, "")
 	byStat := map[string]weightRow{}
 	for _, w := range r.Weights {
 		byStat[w.Stat] = w
@@ -580,7 +513,7 @@ func TestBuildReportReferenceRowIsSignificantWhenBandIsTrusted(t *testing.T) {
 		"agility": {Stat: "agility", Weight: 1.00, Error: 0.43},
 	}
 	order := []string{"ranged_attack_power", "agility"}
-	r := buildReport(reportSpec(), 60, "horde", "troll", "", 0, weights, order, map[string]slotPick{}, 0, nil, nil, nil, 0, 0, nil, nil, nil, 0.5, "")
+	r := buildReport(reportSpec(), 60, "horde", "troll", "", 0, weights, order, map[string]slotPick{}, 0, nil, nil, 0, 0, nil, nil, nil, 0.5, "")
 	byStat := map[string]weightRow{}
 	for _, w := range r.Weights {
 		byStat[w.Stat] = w
@@ -604,7 +537,7 @@ func TestBuildReportFlagsEffectUnmodelledOnAnUnimplementedProcButNotAnImplemente
 		// A plain item with no effect_text at all must never be flagged.
 		"head": {Item: &scored{candidate: candidate{ID: 1, Name: "Plain Helm"}}},
 	}
-	r := buildReport(reportSpec(), 30, "horde", "troll", "", 0, nil, nil, picks, 0, nil, nil, nil, 0, 0, nil, nil, nil, 0, "")
+	r := buildReport(reportSpec(), 30, "horde", "troll", "", 0, nil, nil, picks, 0, nil, nil, 0, 0, nil, nil, nil, 0, "")
 	byslot := map[string]slotRow{}
 	for _, s := range r.Slots {
 		byslot[s.Slot] = s
@@ -636,7 +569,7 @@ func TestBuildReportFlagsEffectUnmodelledOnARelicTheEngineDoesNotImplement(t *te
 			EffectText: "Reduces the cast time of Holy Light.",
 		}}},
 	}
-	r := buildReport(reportSpec(), 30, "horde", "troll", "", 0, nil, nil, picks, 0, nil, nil, nil, 0, 0, nil, nil, nil, 0, "")
+	r := buildReport(reportSpec(), 30, "horde", "troll", "", 0, nil, nil, picks, 0, nil, nil, 0, 0, nil, nil, nil, 0, "")
 	byslot := map[string]slotRow{}
 	for _, s := range r.Slots {
 		byslot[s.Slot] = s
@@ -661,7 +594,7 @@ func TestBuildReportCarriesTiedAlternatives(t *testing.T) {
 		},
 		"head": {Item: &scored{candidate: candidate{ID: 4, Name: "Plain Helm"}, Score: 12}},
 	}
-	r := buildReport(reportSpec(), 20, "horde", "troll", "", 0, nil, nil, picks, 0, nil, nil, nil, 0, 0, nil, nil, nil, 0, "")
+	r := buildReport(reportSpec(), 20, "horde", "troll", "", 0, nil, nil, picks, 0, nil, nil, 0, 0, nil, nil, nil, 0, "")
 	byslot := map[string]slotRow{}
 	for _, s := range r.Slots {
 		byslot[s.Slot] = s
@@ -700,7 +633,7 @@ func TestBuildReportDropsATieARealSimMeasuredAsALoss(t *testing.T) {
 	// (Gloves of the Fang's own measured DPS) is a real -0.08, well
 	// past swapDeltaNoiseFloorDPS (0.05) - not a measurement artifact.
 	swaps := []swapResult{{Slot: "hands", BaselineDPS: 100.08, SwapDPS: 100.00, Beat: false}}
-	r := buildReport(reportSpec(), 20, "horde", "troll", "", 0, nil, nil, picks, 100.08, swaps, nil, nil, 0, 0, nil, nil, nil, 0, "")
+	r := buildReport(reportSpec(), 20, "horde", "troll", "", 0, nil, nil, picks, 100.08, swaps, nil, 0, 0, nil, nil, nil, 0, "")
 	byslot := map[string]slotRow{}
 	for _, s := range r.Slots {
 		byslot[s.Slot] = s
@@ -736,7 +669,7 @@ func TestBuildReportKeepsATieTheSimNeverContradicted(t *testing.T) {
 			Ties: []scored{{candidate: candidate{ID: 101, Name: "Gloves of the Fang"}, Score: 10}},
 		},
 	}
-	r := buildReport(reportSpec(), 20, "horde", "troll", "", 0, nil, nil, picks, 0, nil, nil, nil, 0, 0, nil, nil, nil, 0, "")
+	r := buildReport(reportSpec(), 20, "horde", "troll", "", 0, nil, nil, picks, 0, nil, nil, 0, 0, nil, nil, nil, 0, "")
 	var hands slotRow
 	for _, s := range r.Slots {
 		if s.Slot == "hands" {
@@ -758,7 +691,7 @@ func TestBuildReportPublishesEmptySlotWithNoDPSValueReason(t *testing.T) {
 	picks := map[string]slotPick{
 		"neck": {Item: &scored{candidate: candidate{ID: 1, Name: "Sentinel's Medallion"}, Score: 0}},
 	}
-	r := buildReport(reportSpec(), 20, "horde", "troll", "", 0, nil, nil, picks, 0, nil, nil, nil, 0, 0, nil, nil, nil, 0, "")
+	r := buildReport(reportSpec(), 20, "horde", "troll", "", 0, nil, nil, picks, 0, nil, nil, 0, 0, nil, nil, nil, 0, "")
 	var neckRow slotRow
 	for _, s := range r.Slots {
 		if s.Slot == "neck" {
@@ -781,7 +714,7 @@ func TestBuildReportFlagsLowValueOnAZeroScoringWeaponInsteadOfEmptying(t *testin
 	picks := map[string]slotPick{
 		"main_hand": {Item: &scored{candidate: candidate{ID: 1, Name: "Notched Shortsword"}, Score: 0}},
 	}
-	r := buildReport(reportSpec(), 20, "horde", "troll", "", 0, nil, nil, picks, 0, nil, nil, nil, 0, 0, nil, nil, nil, 0, "")
+	r := buildReport(reportSpec(), 20, "horde", "troll", "", 0, nil, nil, picks, 0, nil, nil, 0, 0, nil, nil, nil, 0, "")
 	var row slotRow
 	for _, s := range r.Slots {
 		if s.Slot == "main_hand" {
@@ -802,7 +735,7 @@ func TestBuildReportDoesNotFlagLowValueOnARealScoringWeapon(t *testing.T) {
 	picks := map[string]slotPick{
 		"main_hand": {Item: &scored{candidate: candidate{ID: 1, Name: "A Real Sword"}, Score: 12.5}},
 	}
-	r := buildReport(reportSpec(), 20, "horde", "troll", "", 0, nil, nil, picks, 0, nil, nil, nil, 0, 0, nil, nil, nil, 0, "")
+	r := buildReport(reportSpec(), 20, "horde", "troll", "", 0, nil, nil, picks, 0, nil, nil, 0, 0, nil, nil, nil, 0, "")
 	var row slotRow
 	for _, s := range r.Slots {
 		if s.Slot == "main_hand" {
@@ -824,7 +757,7 @@ func TestBuildReportEmptyOffHandUnderTwoHanderCarriesTwoHandEquippedReason(t *te
 		"main_hand": {Item: &scored{candidate: candidate{ID: 1, Name: "A Greatsword", TwoHand: true}, Score: 10}},
 		"off_hand":  {},
 	}
-	r := buildReport(reportSpec(), 40, "alliance", "human", "", 0, nil, nil, picks, 0, nil, nil, nil, 0, 0, nil, nil, nil, 0, "")
+	r := buildReport(reportSpec(), 40, "alliance", "human", "", 0, nil, nil, picks, 0, nil, nil, 0, 0, nil, nil, nil, 0, "")
 	var row slotRow
 	for _, s := range r.Slots {
 		if s.Slot == "off_hand" {
@@ -844,7 +777,7 @@ func TestBuildReportEmptySlotWithNoTwoHanderCarriesNoSourcedItemReason(t *testin
 	picks := map[string]slotPick{
 		"waist": {},
 	}
-	r := buildReport(reportSpec(), 20, "horde", "troll", "", 0, nil, nil, picks, 0, nil, nil, nil, 0, 0, nil, nil, nil, 0, "")
+	r := buildReport(reportSpec(), 20, "horde", "troll", "", 0, nil, nil, picks, 0, nil, nil, 0, 0, nil, nil, nil, 0, "")
 	var row slotRow
 	for _, s := range r.Slots {
 		if s.Slot == "waist" {
@@ -867,7 +800,7 @@ func TestBuildReportContractEveryRowHasAnItemOrAnEmptyReason(t *testing.T) {
 		"neck":      {Item: &scored{candidate: candidate{ID: 2, Name: "Sentinel's Medallion"}, Score: 0}},
 		"waist":     {},
 	}
-	r := buildReport(reportSpec(), 20, "horde", "troll", "", 0, nil, nil, picks, 0, nil, nil, nil, 0, 0, nil, nil, nil, 0, "")
+	r := buildReport(reportSpec(), 20, "horde", "troll", "", 0, nil, nil, picks, 0, nil, nil, 0, 0, nil, nil, nil, 0, "")
 	for _, row := range r.Slots {
 		if row.ItemID == 0 && row.EmptyReason == "" {
 			t.Errorf("slot %s: no item and no EmptyReason - every empty slot must carry a reason", row.Slot)
@@ -904,7 +837,7 @@ func TestBuildReportContractNoVerifiedAlternativeOutranksItsOwnPick(t *testing.T
 		{Slot: "trinket2", SwapDPS: 154.8, BaselineDPS: 155.8, Beat: false},
 		{Slot: "head", SwapDPS: 200, BaselineDPS: 150, Beat: true},
 	}
-	r := buildReport(reportSpec(), 50, "alliance", "night_elf", "", 0, nil, nil, picks, 155.8, swaps, nil, nil, 0, 0, nil, nil, bySlot, 0, "")
+	r := buildReport(reportSpec(), 50, "alliance", "night_elf", "", 0, nil, nil, picks, 155.8, swaps, nil, 0, 0, nil, nil, bySlot, 0, "")
 	for _, row := range r.Slots {
 		pickDPS := row.SimDPS
 		for _, a := range row.Alternatives {
@@ -928,7 +861,7 @@ func TestBuildReportKeepsATrinketWithAnEffectAtScoreZero(t *testing.T) {
 	picks := map[string]slotPick{
 		"trinket1": {Item: &scored{candidate: candidate{ID: 1, Name: "A Proc Trinket", EffectText: "Chance on hit: deals damage"}, Score: 0}},
 	}
-	r := buildReport(reportSpec(), 60, "horde", "troll", "", 0, nil, nil, picks, 0, nil, nil, nil, 0, 0, nil, nil, nil, 0, "")
+	r := buildReport(reportSpec(), 60, "horde", "troll", "", 0, nil, nil, picks, 0, nil, nil, 0, 0, nil, nil, nil, 0, "")
 	var row slotRow
 	for _, s := range r.Slots {
 		if s.Slot == "trinket1" {
@@ -951,7 +884,7 @@ func TestBuildReportEmptiesATrinketWithNoEffectAndNoValueAtScoreZero(t *testing.
 	picks := map[string]slotPick{
 		"trinket1": {Item: &scored{candidate: candidate{ID: 1, Name: "Rune of Perfection", Stats: map[string]float64{"spell_penetration": 6, "stamina": 4}}, Score: 0}},
 	}
-	r := buildReport(reportSpec(), 20, "horde", "troll", "", 0, nil, nil, picks, 0, nil, nil, nil, 0, 0, nil, nil, nil, 0, "")
+	r := buildReport(reportSpec(), 20, "horde", "troll", "", 0, nil, nil, picks, 0, nil, nil, 0, 0, nil, nil, nil, 0, "")
 	var row slotRow
 	for _, s := range r.Slots {
 		if s.Slot == "trinket1" {
@@ -985,7 +918,7 @@ func TestBuildReportDropsAFactionNoteThatNeedsAPickTheRowNoLongerShows(t *testin
 			FactionNoteNeedsPick: true,
 		},
 	}
-	r := buildReport(reportSpec(), 50, "alliance", "dwarf", "", 0, nil, nil, picks, 0, nil, nil, nil, 0, 0, nil, nil, nil, 0, "")
+	r := buildReport(reportSpec(), 50, "alliance", "dwarf", "", 0, nil, nil, picks, 0, nil, nil, 0, 0, nil, nil, nil, 0, "")
 	var row slotRow
 	for _, s := range r.Slots {
 		if s.Slot == "trinket2" {
@@ -1015,7 +948,7 @@ func TestBuildReportKeepsAFactionNoteThatDoesNotNeedAPickEvenWhenTheRowEmpties(t
 			FactionNoteNeedsPick: false,
 		},
 	}
-	r := buildReport(reportSpec(), 50, "horde", "troll", "", 0, nil, nil, picks, 0, nil, nil, nil, 0, 0, nil, nil, nil, 0, "")
+	r := buildReport(reportSpec(), 50, "horde", "troll", "", 0, nil, nil, picks, 0, nil, nil, 0, 0, nil, nil, nil, 0, "")
 	var row slotRow
 	for _, s := range r.Slots {
 		if s.Slot == "trinket2" {
@@ -1037,7 +970,7 @@ func TestBuildReportKeepsAnEffectUnmodelledPickAtScoreZero(t *testing.T) {
 	picks := map[string]slotPick{
 		"back": {Item: &scored{candidate: candidate{ID: 1, Name: "Mystery Cloak", EffectText: "Does something unimplemented"}, Score: 0}},
 	}
-	r := buildReport(reportSpec(), 20, "horde", "troll", "", 0, nil, nil, picks, 0, nil, nil, nil, 0, 0, nil, nil, nil, 0, "")
+	r := buildReport(reportSpec(), 20, "horde", "troll", "", 0, nil, nil, picks, 0, nil, nil, 0, 0, nil, nil, nil, 0, "")
 	var row slotRow
 	for _, s := range r.Slots {
 		if s.Slot == "back" {
@@ -1588,7 +1521,7 @@ func TestBuildReportWiresAlternativesFromBySlot(t *testing.T) {
 			{candidate: candidate{ID: 2, Name: "Runner Up Helm"}, Score: 8, Source: itemSource{Kind: "quest", Label: "Quests"}},
 		},
 	}
-	r := buildReport(reportSpec(), 20, "horde", "troll", "", 0, nil, nil, picks, 0, nil, nil, nil, 0, 0, nil, nil, bySlot, 0, "")
+	r := buildReport(reportSpec(), 20, "horde", "troll", "", 0, nil, nil, picks, 0, nil, nil, 0, 0, nil, nil, bySlot, 0, "")
 	byslot := map[string]slotRow{}
 	for _, s := range r.Slots {
 		byslot[s.Slot] = s
@@ -1604,7 +1537,7 @@ func TestBuildReportWiresAlternativesFromBySlot(t *testing.T) {
 // This lane's brief, item 2: reference_dps_per_point flows from
 // buildReport's own parameter straight onto the published band.
 func TestBuildReportPublishesReferenceDPSPerPoint(t *testing.T) {
-	r := buildReport(reportSpec(), 20, "horde", "troll", "", 0, nil, nil, map[string]slotPick{}, 0, nil, nil, nil, 0, 0, nil, nil, nil, 0.0714, "")
+	r := buildReport(reportSpec(), 20, "horde", "troll", "", 0, nil, nil, map[string]slotPick{}, 0, nil, nil, 0, 0, nil, nil, nil, 0.0714, "")
 	if r.ReferenceDPSPerPoint == nil || *r.ReferenceDPSPerPoint != 0.0714 {
 		t.Fatalf("ReferenceDPSPerPoint = %v, want a pointer to 0.0714", r.ReferenceDPSPerPoint)
 	}
@@ -1621,7 +1554,7 @@ func TestBuildReportUntrustworthyReferenceOmitsItAndForcesInsignificant(t *testi
 		"intellect":   {Stat: "intellect", Weight: 4.55, Error: -0.74},
 	}
 	order := []string{"spell_power", "intellect"}
-	r := buildReport(reportSpec(), 60, "horde", "troll", "", 0, weights, order, map[string]slotPick{}, 0, nil, nil, nil, 0, 0, nil, nil, nil, -0.189, "reference stat spell_power measured -0.1890 DPS per point - not positive beyond its own error")
+	r := buildReport(reportSpec(), 60, "horde", "troll", "", 0, weights, order, map[string]slotPick{}, 0, nil, nil, 0, 0, nil, nil, nil, -0.189, "reference stat spell_power measured -0.1890 DPS per point - not positive beyond its own error")
 	if r.ReferenceDPSPerPoint != nil {
 		t.Fatalf("ReferenceDPSPerPoint = %v, want nil (omitted)", *r.ReferenceDPSPerPoint)
 	}
@@ -1638,7 +1571,7 @@ func TestBuildReportUntrustworthyReferenceOmitsItAndForcesInsignificant(t *testi
 // This lane's brief, item 7: bandReport always documents its own
 // Score field's unit, regardless of what the band's picks look like.
 func TestBuildReportAlwaysPublishesScoreUnit(t *testing.T) {
-	r := buildReport(reportSpec(), 20, "horde", "troll", "", 0, nil, nil, map[string]slotPick{}, 0, nil, nil, nil, 0, 0, nil, nil, nil, 0, "")
+	r := buildReport(reportSpec(), 20, "horde", "troll", "", 0, nil, nil, map[string]slotPick{}, 0, nil, nil, 0, 0, nil, nil, nil, 0, "")
 	if r.ScoreUnit != scoreUnitReferenceStatPoints {
 		t.Fatalf("ScoreUnit = %q, want %q", r.ScoreUnit, scoreUnitReferenceStatPoints)
 	}
@@ -1658,7 +1591,7 @@ func TestBuildReportSimDecidedPickPublishesSimDPSNotScore(t *testing.T) {
 	// new hygiene guard) - this test is about the simDecided/Score
 	// convention, not about that guard, so setDPS is set to describe
 	// the same finished set this pick's own MeasuredDPS does.
-	r := buildReport(reportSpec(), 60, "horde", "troll", "", 0, nil, nil, picks, 301.5, nil, nil, nil, 0, 0, nil, nil, nil, 0, "")
+	r := buildReport(reportSpec(), 60, "horde", "troll", "", 0, nil, nil, picks, 301.5, nil, nil, 0, 0, nil, nil, nil, 0, "")
 	var row slotRow
 	for _, s := range r.Slots {
 		if s.Slot == "trinket1" {
@@ -1682,7 +1615,7 @@ func TestBuildReportScoreDecidedPickPublishesScoreNotSimDPS(t *testing.T) {
 	picks := map[string]slotPick{
 		"head": {Item: &scored{candidate: candidate{ID: 1, Name: "A Real Helm"}, Score: 42}},
 	}
-	r := buildReport(reportSpec(), 20, "horde", "troll", "", 0, nil, nil, picks, 0, nil, nil, nil, 0, 0, nil, nil, nil, 0, "")
+	r := buildReport(reportSpec(), 20, "horde", "troll", "", 0, nil, nil, picks, 0, nil, nil, 0, 0, nil, nil, nil, 0, "")
 	var row slotRow
 	for _, s := range r.Slots {
 		if s.Slot == "head" {
@@ -1712,7 +1645,7 @@ func TestBuildReportSwapPromotedPickPublishesSimDPS(t *testing.T) {
 	// this trial's own number (bis-ranker-integrity-7 lane, item 2's own
 	// hygiene guard - see TestBuildReportSwapPromotedPickOmitsSimDPSWhenAnotherSlotAlsoPromoted
 	// for the mismatched case).
-	r := buildReport(reportSpec(), 60, "horde", "troll", "", 0, nil, nil, picks, 32.2, swaps, nil, nil, 0, 0, nil, nil, nil, 0, "")
+	r := buildReport(reportSpec(), 60, "horde", "troll", "", 0, nil, nil, picks, 32.2, swaps, nil, 0, 0, nil, nil, nil, 0, "")
 	var row slotRow
 	for _, s := range r.Slots {
 		if s.Slot == "main_hand" {
@@ -1747,7 +1680,7 @@ func TestBuildReportSwapPromotedPickOmitsSimDPSWhenAnotherSlotAlsoPromoted(t *te
 		"main_hand": {Item: promoted, RunnerUp: demoted},
 	}
 	swaps := []swapResult{{Slot: "main_hand", SwapDPS: 32.2, BaselineDPS: 29.9, Beat: true}}
-	r := buildReport(reportSpec(), 60, "horde", "troll", "", 0, nil, nil, picks, 40.0, swaps, nil, nil, 0, 0, nil, nil, nil, 0, "")
+	r := buildReport(reportSpec(), 60, "horde", "troll", "", 0, nil, nil, picks, 40.0, swaps, nil, 0, 0, nil, nil, nil, 0, "")
 	var row slotRow
 	for _, s := range r.Slots {
 		if s.Slot == "main_hand" {
@@ -1814,7 +1747,6 @@ func TestWriteMarkdownRendersFactionsSortedWithTablesAndNotes(t *testing.T) {
 				{Slot: "neck"}, // unpicked slot renders as "-"
 			},
 			SetDPS: 250.5, NoSourceCount: 2, NoSourceSample: []string{"3 Ghost Item"},
-			NewAtBand: []string{"head: Helm"},
 		},
 		{
 			Band: 20, Faction: "alliance", Race: "dwarf", Talents: "0500000",
@@ -1843,12 +1775,6 @@ func TestWriteMarkdownRendersFactionsSortedWithTablesAndNotes(t *testing.T) {
 	}
 	if !strings.Contains(content, "A Quest [quest]") {
 		t.Error("markdown missing the item's source label/kind")
-	}
-	if !strings.Contains(content, "New at 20:") && !strings.Contains(content, "head: Helm") {
-		t.Error("markdown missing the New at band line")
-	}
-	if !strings.Contains(content, "New at this band:** nothing changed") {
-		t.Error("markdown missing the no-change fallback line for the alliance band")
 	}
 	if !strings.Contains(content, "No-known-source sample") {
 		t.Error("markdown missing the no-known-source sample line")
@@ -1984,7 +1910,7 @@ func TestBuildReportEmptiesATrinketWithLowMeasuredGain(t *testing.T) {
 	picks := map[string]slotPick{
 		"trinket1": {Item: &scored{candidate: candidate{ID: 21566, Name: "Rune of Perfection", Stats: map[string]float64{"spell_penetration": 6, "stamina": 4}}, MeasuredDPS: 73.65, MeasuredGainDPS: 0, GainMeasured: true}},
 	}
-	r := buildReport(reportSpec(), 20, "horde", "troll", "", 0, nil, nil, picks, 0, nil, nil, nil, 0, 0, nil, nil, nil, 0, "")
+	r := buildReport(reportSpec(), 20, "horde", "troll", "", 0, nil, nil, picks, 0, nil, nil, 0, 0, nil, nil, nil, 0, "")
 	var row slotRow
 	for _, s := range r.Slots {
 		if s.Slot == "trinket1" {
@@ -2004,7 +1930,7 @@ func TestBuildReportKeepsATrinketWithMeasuredGainAboveThreshold(t *testing.T) {
 	}
 	// setDPS matches (bis-ranker-integrity-7 lane, item 2's own hygiene
 	// guard, same reasoning as TestBuildReportSimDecidedPickPublishesSimDPSNotScore).
-	r := buildReport(reportSpec(), 60, "horde", "troll", "", 0, nil, nil, picks, 250, nil, nil, nil, 0, 0, nil, nil, nil, 0, "")
+	r := buildReport(reportSpec(), 60, "horde", "troll", "", 0, nil, nil, picks, 250, nil, nil, 0, 0, nil, nil, nil, 0, "")
 	var row slotRow
 	for _, s := range r.Slots {
 		if s.Slot == "trinket1" {
@@ -2029,7 +1955,7 @@ func TestBuildReportKeepsATrinketWhoseGainWasNeverMeasured(t *testing.T) {
 	picks := map[string]slotPick{
 		"trinket1": {Item: &scored{candidate: candidate{ID: 1, Name: "A Real Trinket"}, MeasuredDPS: 250}},
 	}
-	r := buildReport(reportSpec(), 60, "horde", "troll", "", 0, nil, nil, picks, 0, nil, nil, nil, 0, 0, nil, nil, nil, 0, "")
+	r := buildReport(reportSpec(), 60, "horde", "troll", "", 0, nil, nil, picks, 0, nil, nil, 0, 0, nil, nil, nil, 0, "")
 	var row slotRow
 	for _, s := range r.Slots {
 		if s.Slot == "trinket1" {
@@ -2059,7 +1985,7 @@ func TestBuildReportTrinketLowGainKeepsAlternatives(t *testing.T) {
 	runnerUp := &scored{candidate: candidate{ID: 2, Name: "Real Runner Up"}}
 	picks := map[string]slotPick{"trinket1": {Item: pick, RunnerUp: runnerUp}}
 	swaps := []swapResult{{Slot: "trinket1", SwapDPS: 98.0, BaselineDPS: 100.0, Beat: false}}
-	r := buildReport(reportSpec(), 50, "horde", "troll", "", 0, nil, nil, picks, 100.0, swaps, nil, nil, 0, 0, nil, nil, nil, 0, "")
+	r := buildReport(reportSpec(), 50, "horde", "troll", "", 0, nil, nil, picks, 100.0, swaps, nil, 0, 0, nil, nil, nil, 0, "")
 	var row slotRow
 	for _, s := range r.Slots {
 		if s.Slot == "trinket1" {
@@ -2099,7 +2025,7 @@ func TestBuildReportEmptiesARelicWithAnUnmodelledEffect(t *testing.T) {
 			EffectText: "Engrave your cloak with the Improved Swipe rune.",
 		}}},
 	}
-	r := buildReport(reportSpec(), 20, "horde", "troll", "", 0, nil, nil, picks, 0, nil, nil, nil, 0, 0, nil, nil, nil, 0, "")
+	r := buildReport(reportSpec(), 20, "horde", "troll", "", 0, nil, nil, picks, 0, nil, nil, 0, 0, nil, nil, nil, 0, "")
 	var row slotRow
 	for _, s := range r.Slots {
 		if s.Slot == "ranged" {
@@ -2121,7 +2047,7 @@ func TestBuildReportDoesNotEmptyANonRelicWithAnUnmodelledEffect(t *testing.T) {
 	picks := map[string]slotPick{
 		"back": {Item: &scored{candidate: candidate{ID: 1, Name: "Mystery Cloak", EffectText: "Does something unimplemented"}, Score: 0}},
 	}
-	r := buildReport(reportSpec(), 20, "horde", "troll", "", 0, nil, nil, picks, 0, nil, nil, nil, 0, 0, nil, nil, nil, 0, "")
+	r := buildReport(reportSpec(), 20, "horde", "troll", "", 0, nil, nil, picks, 0, nil, nil, 0, 0, nil, nil, nil, 0, "")
 	var row slotRow
 	for _, s := range r.Slots {
 		if s.Slot == "back" {
@@ -2160,7 +2086,7 @@ func TestBuildReportAddsSwapNoteWhenVerifiedButNoVisibleEvidence(t *testing.T) {
 		},
 	}
 	swaps := []swapResult{{Slot: "main_hand", SwapDPS: 38.0, BaselineDPS: 45.8, Beat: false}}
-	r := buildReport(reportSpec(), 20, "horde", "troll", "", 0, nil, nil, picks, 45.8, swaps, nil, nil, 0, 0, nil, nil, bySlot, 0, "")
+	r := buildReport(reportSpec(), 20, "horde", "troll", "", 0, nil, nil, picks, 45.8, swaps, nil, 0, 0, nil, nil, bySlot, 0, "")
 	var row slotRow
 	for _, s := range r.Slots {
 		if s.Slot == "main_hand" {
@@ -2236,7 +2162,7 @@ func TestBuildReportSkipsFallbackSwapNoteWhenAlternativeAlreadyShowsIt(t *testin
 		},
 	}
 	swaps := []swapResult{{Slot: "head", SwapDPS: 40, BaselineDPS: 50, Beat: false}}
-	r := buildReport(reportSpec(), 20, "horde", "troll", "", 0, nil, nil, picks, 50, swaps, nil, nil, 0, 0, nil, nil, bySlot, 0.05, "")
+	r := buildReport(reportSpec(), 20, "horde", "troll", "", 0, nil, nil, picks, 50, swaps, nil, 0, 0, nil, nil, bySlot, 0.05, "")
 	var row slotRow
 	for _, s := range r.Slots {
 		if s.Slot == "head" {
@@ -2391,7 +2317,7 @@ func TestBuildReportOmitsSimDPSWhenTheSharedSwapBaselineNoLongerMatchesSetDPS(t 
 		{Slot: "head", SwapDPS: 290.0, BaselineDPS: 300.0, Beat: false},
 		{Slot: "chest", SwapDPS: 288.0, BaselineDPS: 300.0, Beat: false},
 	}
-	r := buildReport(reportSpec(), 60, "horde", "orc", "", 0, nil, nil, picks, 310.5, swaps, nil, nil, 0, 0, nil, nil, nil, 0, "")
+	r := buildReport(reportSpec(), 60, "horde", "orc", "", 0, nil, nil, picks, 310.5, swaps, nil, 0, 0, nil, nil, nil, 0, "")
 	byslot := map[string]slotRow{}
 	for _, s := range r.Slots {
 		byslot[s.Slot] = s
@@ -2492,7 +2418,7 @@ func TestBuildReportContractEverySimDPSMatchesSetDPS(t *testing.T) {
 		{Slot: "main_hand", SwapDPS: finishedSetDPS, BaselineDPS: 450.0, Beat: true},
 		{Slot: "off_hand", SwapDPS: 470.0, BaselineDPS: 450.0, Beat: true},
 	}
-	r := buildReport(reportSpec(), 60, "horde", "troll", "", 0, nil, nil, picks, finishedSetDPS, swaps, nil, nil, 0, 0, nil, nil, nil, 0, "")
+	r := buildReport(reportSpec(), 60, "horde", "troll", "", 0, nil, nil, picks, finishedSetDPS, swaps, nil, 0, 0, nil, nil, nil, 0, "")
 
 	byslot := map[string]slotRow{}
 	for _, s := range r.Slots {
@@ -2555,7 +2481,7 @@ func TestBuildReportRefusesEvidenceForAnItemNotInSimDB(t *testing.T) {
 	swaps := []swapResult{
 		{Slot: "neck", SwapDPS: 250.0, BaselineDPS: 200.0, Beat: true},
 	}
-	r := buildReport(reportSpec(), 20, "horde", "troll", "", 0, nil, nil, picks, 250.0, swaps, nil, nil, 0, 0, nil, nil, nil, 0, "")
+	r := buildReport(reportSpec(), 20, "horde", "troll", "", 0, nil, nil, picks, 250.0, swaps, nil, 0, 0, nil, nil, nil, 0, "")
 
 	byslot := map[string]slotRow{}
 	for _, s := range r.Slots {
@@ -2620,7 +2546,7 @@ func TestBuildReportAlternativesAreUniqueByItemID(t *testing.T) {
 	bySlot := map[string][]scored{
 		"main_hand": {*picks["main_hand"].Item, vendorVersion, pvpVersion},
 	}
-	r := buildReport(reportSpec(), 60, "alliance", "human", "", 0, nil, nil, picks, 500, nil, nil, nil, 0, 0, nil, nil, bySlot, 0.05, "")
+	r := buildReport(reportSpec(), 60, "alliance", "human", "", 0, nil, nil, picks, 500, nil, nil, 0, 0, nil, nil, bySlot, 0.05, "")
 
 	for _, s := range r.Slots {
 		seen := map[int]bool{}
@@ -2684,7 +2610,7 @@ func TestBuildReportNeverPublishesAPositiveDPSDeltaOnAnAlternative(t *testing.T)
 	swaps := []swapResult{
 		{Slot: "trinket2", SwapDPS: swapDPS, BaselineDPS: baselineDPS, Beat: false},
 	}
-	r := buildReport(reportSpec(), 60, "alliance", "human", "", 0, nil, nil, picks, baselineDPS, swaps, nil, nil, 0, 0, nil, nil, nil, 0.05, "")
+	r := buildReport(reportSpec(), 60, "alliance", "human", "", 0, nil, nil, picks, baselineDPS, swaps, nil, 0, 0, nil, nil, nil, 0.05, "")
 
 	var found bool
 	for _, s := range r.Slots {
@@ -2724,7 +2650,7 @@ func TestBuildReportEmptiesATrinketWhoseGainDoesNotClearTwiceItsError(t *testing
 		// this gate, so the test needs an id the client gives no effect.
 		"trinket1": {Item: &scored{candidate: candidate{ID: 424242, Name: "Fire Ruby (effect-free stand-in)"}, MeasuredDPS: 233.6139, MeasuredGainDPS: 0.773, MeasuredGainStdErr: 0.7125, GainMeasured: true}},
 	}
-	r := buildReport(reportSpec(), 50, "alliance", "dwarf", "", 0, nil, nil, picks, 0, nil, nil, nil, 0, 0, nil, nil, nil, 0, "")
+	r := buildReport(reportSpec(), 50, "alliance", "dwarf", "", 0, nil, nil, picks, 0, nil, nil, 0, 0, nil, nil, nil, 0, "")
 	var row slotRow
 	for _, s := range r.Slots {
 		if s.Slot == "trinket1" {
@@ -2746,7 +2672,7 @@ func TestBuildReportKeepsATrinketWhoseGainClearsTwiceItsError(t *testing.T) {
 	picks := map[string]slotPick{
 		"trinket2": {Item: &scored{candidate: candidate{ID: 249469, Name: "Frozen Heart of the Mountain"}, MeasuredDPS: 123.3857, MeasuredGainDPS: 3.03, MeasuredGainStdErr: 0.98, GainMeasured: true}},
 	}
-	r := buildReport(reportSpec(), 50, "horde", "troll", "", 0, nil, nil, picks, 123.3857, nil, nil, nil, 0, 0, nil, nil, nil, 0, "")
+	r := buildReport(reportSpec(), 50, "horde", "troll", "", 0, nil, nil, picks, 123.3857, nil, nil, 0, 0, nil, nil, nil, 0, "")
 	var row slotRow
 	for _, s := range r.Slots {
 		if s.Slot == "trinket2" {
@@ -2782,7 +2708,7 @@ func TestBuildReportKeepsAnEffectBearingTrinketEvenWhenItsMeasuredGainIsInsignif
 			MeasuredDPS: 275.1557, MeasuredGainDPS: 0.0, MeasuredGainStdErr: 1.8611, GainMeasured: true,
 		}},
 	}
-	r := buildReport(reportSpec(), 50, "alliance", "human", "", 0, nil, nil, picks, 275.1557, nil, nil, nil, 0, 0, nil, nil, nil, 0, "")
+	r := buildReport(reportSpec(), 50, "alliance", "human", "", 0, nil, nil, picks, 275.1557, nil, nil, 0, 0, nil, nil, nil, 0, "")
 	var row slotRow
 	for _, s := range r.Slots {
 		if s.Slot == "trinket2" {
@@ -2810,7 +2736,7 @@ func TestBuildReportKeepsAStatTrinketTheWeightsValueWhenItsGainIsNoisy(t *testin
 			MeasuredDPS: 666.1, MeasuredGainDPS: 2.0, MeasuredGainStdErr: 6.0, GainMeasured: true,
 		}},
 	}
-	r := buildReport(reportSpec(), 60, "horde", "undead", "", 0, nil, nil, picks, 666.1, nil, nil, nil, 0, 0, nil, nil, nil, 0, "")
+	r := buildReport(reportSpec(), 60, "horde", "undead", "", 0, nil, nil, picks, 666.1, nil, nil, 0, 0, nil, nil, nil, 0, "")
 	for _, s := range r.Slots {
 		if s.Slot == "trinket1" && (s.ItemID != 19120 || s.EmptyReason != "") {
 			t.Fatalf("trinket1 row = %+v, want Rune of the Guard Captain published (its stats carry real weight)", s)

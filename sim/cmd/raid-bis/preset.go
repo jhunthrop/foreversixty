@@ -44,16 +44,15 @@ type rankPass struct {
 	spec specInfo
 }
 
-// passesFor lists the rankings a band gets: always the bare one, first,
-// and the raid one as well at request.RaidPresetBand, the band whose
-// published number request.PublishedPreset names raid (the /sim page
-// defaults to the same preset through sim/request/published-presets.json).
-func passesFor(base specInfo, band int, raid request.ResolvedPreset) []rankPass {
-	passes := []rankPass{{name: presetBare, spec: passSpec(base, presetBare, raid)}}
-	if request.PublishedPreset(band) != presetRaid {
-		return passes
+// passesFor lists the rankings band 60 gets: the bare (pre-raid) one first,
+// then the raid one, the entry request.PublishedPreset names raid (the /sim
+// page defaults to the same preset through sim/request/published-presets.json).
+// Both wear the spec's raid build (loadRaidTargets).
+func passesFor(base specInfo, raid request.ResolvedPreset) []rankPass {
+	return []rankPass{
+		{name: presetBare, spec: passSpec(base, presetBare, raid)},
+		{name: presetRaid, spec: passSpec(base, presetRaid, raid)},
 	}
-	return append(passes, rankPass{name: presetRaid, spec: passSpec(base, presetRaid, raid)})
 }
 
 // rankPreset is the preset a pass's requests name, so the rotation casts

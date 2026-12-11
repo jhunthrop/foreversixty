@@ -116,9 +116,9 @@ const huntersMarkLevel = 6
 // otherwise sim without their own Arcane Intellect, Mark of the Wild
 // and Blessing of Might, a character no real player runs (a Retribution
 // number without Blessing of Might above all). Like KitConsumes it
-// takes the full spec slug and decides by spec, and the ladder, the
-// leveling BiS ranker (its stat weights included), rotation-search and
-// talent-search all read it so their numbers agree. The engine applies
+// takes the full spec slug and decides by spec, and the ladder and the
+// raid BiS ranker (its stat weights included) all read it so their
+// numbers agree. The engine applies
 // the highest rank the character's level can learn.
 //
 //   - Any mage spec, from level 1: Arcane Intellect (arcane_brilliance

@@ -15,27 +15,29 @@ var survivalStyles = specInfo{
 }
 
 func TestWithPlaystyleRanksOnlyANonDefaultStyleAtItsLevel(t *testing.T) {
-	got, err := withPlaystyle(survivalStyles, "weave", []int{60})
+	got, err := withPlaystyle(survivalStyles, "weave")
 	if err != nil {
 		t.Fatal(err)
 	}
 	if got.Playstyle != "weave" || got.reportName() != "hunter-survival.weave" || got.rotationName() != "hunter-survival.weave" {
 		t.Errorf("weave: playstyle %q, report %q, rotation %q", got.Playstyle, got.reportName(), got.rotationName())
 	}
-	if same, err := withPlaystyle(survivalStyles, "", []int{10, 60}); err != nil || same.Playstyle != "" || same.reportName() != "hunter-survival" {
+	if same, err := withPlaystyle(survivalStyles, ""); err != nil || same.Playstyle != "" || same.reportName() != "hunter-survival" {
 		t.Errorf("no style: %+v, %v; want the spec itself", same.Playstyle, err)
 	}
+	late := survivalStyles
+	late.Styles = []specStyle{{ID: "melee", Default: true, FromLevel: 1}, {ID: "weave", FromLevel: 61}}
 	for _, tc := range []struct {
+		spec  specInfo
 		style string
-		bands []int
 		want  string
 	}{
-		{"ranged", []int{60}, "no such playstyle"},
-		{"melee", []int{60}, "default style"},
-		{"weave", []int{50, 60}, "below it"},
+		{survivalStyles, "ranged", "no such playstyle"},
+		{survivalStyles, "melee", "default style"},
+		{late, "weave", "below it"},
 	} {
-		if _, err := withPlaystyle(survivalStyles, tc.style, tc.bands); err == nil || !strings.Contains(err.Error(), tc.want) {
-			t.Errorf("style %q bands %v: got %v, want an error naming %q", tc.style, tc.bands, err, tc.want)
+		if _, err := withPlaystyle(tc.spec, tc.style); err == nil || !strings.Contains(err.Error(), tc.want) {
+			t.Errorf("style %q: got %v, want an error naming %q", tc.style, err, tc.want)
 		}
 	}
 }
@@ -45,7 +47,7 @@ func TestAStyleRanksTheRaidPassOnly(t *testing.T) {
 	if got := stylePasses(survivalStyles, passes); len(got) != 2 {
 		t.Errorf("no style: %d passes, want both", len(got))
 	}
-	weave, err := withPlaystyle(survivalStyles, "weave", []int{60})
+	weave, err := withPlaystyle(survivalStyles, "weave")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -64,7 +66,7 @@ func TestAStyleReadsItsVariantRotation(t *testing.T) {
 }
 
 func TestEveryStyleRequestCarriesThePlaystyle(t *testing.T) {
-	weave, err := withPlaystyle(survivalStyles, "weave", []int{60})
+	weave, err := withPlaystyle(survivalStyles, "weave")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -82,22 +84,19 @@ func TestEveryStyleRequestCarriesThePlaystyle(t *testing.T) {
 	}
 }
 
-func TestAStyleSpendsItsGuideBuildInEveryPass(t *testing.T) {
-	root := writeRaidFixture(t, "build: 'FS1:testbuild:hunter:dwarf:2/50/0:'\n",
+func TestAStyleSpendsItsStyleBuild(t *testing.T) {
+	root := writeRaidFixture(t,
 		`{"hunter-survival": {"build": "FS1:testbuild:hunter:dwarf:2/50/0:", "recommendedRaces": ["night-elf", "orc"], "statPriority": ["Hit"],
 		  "styles": {"weave": {"build": "FS1:testbuild:hunter:dwarf:4/05/0:", "statPriority": ["Hit"]}}}}`)
-	weave, err := withPlaystyle(survivalStyles, "weave", []int{60})
+	weave, err := withPlaystyle(survivalStyles, "weave")
 	if err != nil {
 		t.Fatal(err)
 	}
-	got, err := loadPassTargets(root, "testbuild", weave)
+	got, err := loadRaidTargets(root, "testbuild", weave)
 	if err != nil {
 		t.Fatal(err)
 	}
-	want := map[int]int{1: 4, 11: 0, 10: 5}
-	for _, pass := range []string{presetBare, presetRaid} {
-		if g := got.forPass(pass); !reflect.DeepEqual(g, want) {
-			t.Errorf("%s pass targets = %v, want the weave build %v", pass, g, want)
-		}
+	if want := map[int]int{1: 4, 11: 0, 10: 5}; !reflect.DeepEqual(got, want) {
+		t.Errorf("weave targets = %v, want the weave build %v", got, want)
 	}
 }

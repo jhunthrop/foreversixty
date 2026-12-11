@@ -21,6 +21,7 @@ const (
 
 func presetFake() *fakeEngine {
 	return &fakeEngine{
+		ReferenceDPSPerPoint: 1,
 		DPSFunc: func(req api.SimRequest) (float64, error) {
 			if slices.Contains(req.Character.Buffs, "sunder_armor") {
 				return raidFixtureDPS, nil
@@ -34,10 +35,10 @@ func presetFake() *fakeEngine {
 	}
 }
 
-func runPresetSpec(t *testing.T, fake *fakeEngine, bands []int) specReport {
+func runPresetSpec(t *testing.T, fake *fakeEngine) specReport {
 	t.Helper()
 	outDir := t.TempDir()
-	if err := runSpec(fake, repoRootFixture, buildDirFixture(), "testbuild", outDir, "hunter-marksmanship", bands, 5, identityTalentLayout); err != nil {
+	if err := runSpec(fake, repoRootFixture, buildDirFixture(), "testbuild", outDir, "hunter-marksmanship", 5, identityTalentLayout); err != nil {
 		t.Fatalf("runSpec: %v", err)
 	}
 	raw, err := os.ReadFile(filepath.Join(outDir, "hunter-marksmanship.json"))
@@ -61,34 +62,8 @@ func entriesWith(report specReport, band int, preset string) []bandReport {
 	return out
 }
 
-func TestEveryBandIsTaggedAndOnlyLevelSixtyGetsARaidEntry(t *testing.T) {
-	report := runPresetSpec(t, presetFake(), []int{20, 60})
-	for _, b := range report.Bands {
-		if b.Preset == "" {
-			t.Errorf("band %d %s has no preset tag", b.Band, b.Faction)
-		}
-	}
-	if got := len(entriesWith(report, 20, presetRaid)); got != 0 {
-		t.Errorf("band 20 has %d raid entries, want none", got)
-	}
-	if got := len(entriesWith(report, 20, presetBare)); got != 2 {
-		t.Errorf("band 20 has %d bare entries, want one per faction", got)
-	}
-	for _, preset := range []string{presetBare, presetRaid} {
-		entries := entriesWith(report, 60, preset)
-		if len(entries) != 2 {
-			t.Fatalf("band 60 has %d %s entries, want one per faction", len(entries), preset)
-		}
-		factions := []string{entries[0].Faction, entries[1].Faction}
-		slices.Sort(factions)
-		if !slices.Equal(factions, []string{"alliance", "horde"}) {
-			t.Errorf("band 60 %s factions = %v", preset, factions)
-		}
-	}
-}
-
 func TestRaidEntryIsMeasuredUnderTheRaidPresetAndBareIsNot(t *testing.T) {
-	report := runPresetSpec(t, presetFake(), []int{60})
+	report := runPresetSpec(t, presetFake())
 	for _, b := range entriesWith(report, 60, presetBare) {
 		if b.SetDPS != bareFixtureDPS {
 			t.Errorf("bare %s set_dps = %v, want %v", b.Faction, b.SetDPS, bareFixtureDPS)
@@ -106,7 +81,7 @@ func TestRaidEntryIsMeasuredUnderTheRaidPresetAndBareIsNot(t *testing.T) {
 
 func TestRaidWeightsComeFromTheBuffedCharacter(t *testing.T) {
 	fake := presetFake()
-	runPresetSpec(t, fake, []int{60})
+	runPresetSpec(t, fake)
 	raidSweeps, bareSweeps := 0, 0
 	for _, buffs := range fake.WeightsBuffsSeen {
 		if slices.Contains(buffs, "battle_shout") && slices.Contains(buffs, "sunder_armor") {
@@ -121,22 +96,9 @@ func TestRaidWeightsComeFromTheBuffedCharacter(t *testing.T) {
 	}
 }
 
-func TestBareRequestsNeverCarryThePreset(t *testing.T) {
-	fake := presetFake()
-	runPresetSpec(t, fake, []int{20, 30})
-	for i, buffs := range fake.BuffsSeen {
-		if slices.Contains(buffs, "sunder_armor") || slices.Contains(buffs, "battle_shout") {
-			t.Fatalf("call %d of a run without band 60 carried preset buffs: %v", i, buffs)
-		}
-		if slices.Contains(fake.ConsumesSeen[i], "elixir_of_the_mongoose") {
-			t.Fatalf("call %d of a run without band 60 carried preset consumables", i)
-		}
-	}
-}
-
 func TestRaidPassCarriesThePresetConsumables(t *testing.T) {
 	fake := presetFake()
-	runPresetSpec(t, fake, []int{60})
+	runPresetSpec(t, fake)
 	raid := 0
 	for i, buffs := range fake.BuffsSeen {
 		if slices.Contains(buffs, "sunder_armor") {
@@ -152,7 +114,7 @@ func TestRaidPassCarriesThePresetConsumables(t *testing.T) {
 }
 
 func TestSpecReportPublishesThePresetsObject(t *testing.T) {
-	report := runPresetSpec(t, presetFake(), []int{20})
+	report := runPresetSpec(t, presetFake())
 	raid, ok := report.Presets[presetRaid]
 	if !ok {
 		t.Fatalf("presets = %v, want a raid entry", report.Presets)
@@ -171,28 +133,14 @@ func TestSpecReportPublishesThePresetsObject(t *testing.T) {
 	}
 }
 
-func TestRaidPassDoesNotDisturbTheNextBandsDiffOrWeights(t *testing.T) {
-	withRaid := runPresetSpec(t, presetFake(), []int{50, 60})
-	bare := entriesWith(withRaid, 60, presetBare)
-	raid := entriesWith(withRaid, 60, presetRaid)
-	if len(bare) != 2 || len(raid) != 2 {
-		t.Fatalf("got %d bare and %d raid band-60 entries", len(bare), len(raid))
-	}
-	for i := range bare {
-		if !slices.Equal(bare[i].NewAtBand, raid[i].NewAtBand) {
-			t.Errorf("%s: raid new_at_band %v differs from bare %v (both diff against band 50)", bare[i].Faction, raid[i].NewAtBand, bare[i].NewAtBand)
-		}
-	}
-}
-
 // Readers that take the first entry for a band and faction (the API's
-// LoadBand, talent-search, rotation-search, seedguild) must find the bare
-// one, so it is always written before the raid one.
+// LoadBand, seedguild) must find the bare one, so it is always written
+// before the raid one.
 func TestBareEntriesAreWrittenBeforeTheirRaidTwins(t *testing.T) {
-	report := runPresetSpec(t, presetFake(), []int{50, 60})
+	report := runPresetSpec(t, presetFake())
 	firstSeen := map[string]string{}
 	for _, b := range report.Bands {
-		key := b.Faction + "/" + string(rune('0'+b.Band/10))
+		key := b.Faction
 		if _, ok := firstSeen[key]; !ok {
 			firstSeen[key] = b.Preset
 		}
@@ -210,15 +158,13 @@ func TestBareEntriesAreWrittenBeforeTheirRaidTwins(t *testing.T) {
 // bare-60 sets.
 func TestEveryPassRequestNamesItsPreset(t *testing.T) {
 	base := specInfo{Spec: "priest-shadow", ClassSlug: "priest", ReferenceStat: "spell_power", WeightStats: []string{"spell_power"}}
-	for _, band := range []int{40, 60} {
-		for _, pass := range passesFor(base, band, request.ResolvedPreset{}) {
-			ch := bandCharacter("verify", "undead", "priest", base.Spec, band, "", nil)
-			if got := plainRequest(pass.spec, ch, 10, 7).Preset; got != pass.name {
-				t.Errorf("band %d %s pass: plain request preset %q, want %q", band, pass.name, got, pass.name)
-			}
-			if got := weightsRequest(pass.spec, ch, 10, weightsSeed).Preset; got != pass.name {
-				t.Errorf("band %d %s pass: weights request preset %q, want %q", band, pass.name, got, pass.name)
-			}
+	for _, pass := range passesFor(base, request.ResolvedPreset{}) {
+		ch := bandCharacter("verify", "undead", "priest", base.Spec, bisBand, "", nil)
+		if got := plainRequest(pass.spec, ch, 10, 7).Preset; got != pass.name {
+			t.Errorf("%s pass: plain request preset %q, want %q", pass.name, got, pass.name)
+		}
+		if got := weightsRequest(pass.spec, ch, 10, weightsSeed).Preset; got != pass.name {
+			t.Errorf("%s pass: weights request preset %q, want %q", pass.name, got, pass.name)
 		}
 	}
 }

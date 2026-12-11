@@ -1,24 +1,16 @@
 # shaman-restoration rotation ladder
 
-Rules this ladder runs under (Phase 1a,
-docs/superpowers/specs/2026-09-28-rotation-accuracy-program-design.md):
+Rules this ladder runs under (the level 60 APL regression guard):
 
-- Levels: 10, 20, 30, 38, 40, 50, 60. 300 iterations, seed 1, the
-  default encounter (a stationary target three levels above the
-  character).
-- Talents: the guide's level-60 FS1 build code
-  (web/src/content/guides/<class>/<spec>.md), truncated to level-9
-  points (0 below level 10). Each talent's guide-assigned rank is read
-  by the talent's own stable id against the client build the guide
-  names, then re-resolved to that talent's row in the ACTIVE build
+- Level: 60. 300 iterations, seed 1, the default encounter (a
+  stationary target three levels above the character).
+- Talents: the spec's default raid build
+  (data/curated/raid-builds.json). Each talent's rank is read by the
+  talent's own stable id against the client build the code names, then
+  re-resolved to that talent's row in the ACTIVE build
   (data/builds/<active>/talents/<class>.json) - a talent the active
   build no longer carries is dropped rather than misaligning every
-  digit after it. Points are spent walking the active build's trees
-  top row down, the spec's own tree first, then the other two in the
-  build code's own order (0, 1, 2, skipping the spec's own). A row the
-  budget runs out before reaching is simply left at 0. If the guide
-  build itself spends fewer than level-9 points, the remainder is left
-  unspent.
+  digit after it.
 - Gear: main_hand always, off_hand for the classes that dual-wield in
   this build (rogue, warrior-fury, hunter), a shield in the off_hand
   for shaman-elemental and shaman-enhancement (shamans never dual
@@ -58,11 +50,9 @@ docs/superpowers/specs/2026-09-28-rotation-accuracy-program-design.md):
   level 20, are the one exception: ladderKitConsumes), so this can
   never resolve, at any level, any spec; (3) it is a talent-granted spell
   (data/builds/<build>/talents/<class>.json's own "ranks[].spell_id")
-  and the ladder's own truncated build (ladderTalentString's budget
-  walk) has spent zero points on that talent at this level - expected
-  right up until the level this ladder's approximation of the guide's
-  build actually reaches that talent's row, a violation only once the
-  build HAS spent points on it and the id still will not resolve. An
+  and the raid build spends zero points on that talent - a violation
+  only once the build HAS spent points on it and the id still will not
+  resolve. An
   aura such a talent registers (talentOwnedAuraIDs: Arcane Blast's
   stacking buff, Fingers of Frost's charge buff) is held to the same
   rule as the talent's own spell id.
@@ -100,81 +90,10 @@ docs/superpowers/specs/2026-09-28-rotation-accuracy-program-design.md):
 
 | Level | Talents | Gear | DPS | Distinct casts | Top casts | Unresolved |
 |---|---|---|---|---|---|---|
-| 10 | 0000000000000000-000000000000000000-0100000000000000 | main_hand:263937 | 11.7 | 2 | spell:332=41.0, spell:20572=3.0 | {SpellID: 16188}, {SpellID: 408510} |
-| 20 | 0000000000000000-000000000000000000-2530000010000000 | main_hand:890 | 31.4 | 6 | spell:5672=749.4, spell:332=67.7, other:mana_gain=37.0, spell:408510=13.0, spell:8004=3.2 | {SpellID: 16188} |
-| 30 | 0000000000000000-000000000000000000-5530001010411000 | main_hand:249392 | 58.7 | 7 | spell:6371=716.9, spell:547=55.3, other:mana_gain=40.6, spell:408510=12.8, spell:8008=4.5 | {SpellID: 16188} |
-| 38 | 0000000000000000-000000000000000000-5530001011513040 | main_hand:873 | 83.7 | 7 | spell:6371=716.4, other:mana_gain=40.6, spell:8010=15.8, spell:959=15.3, spell:408510=12.9 | {SpellID: 16188} |
-| 40 | 0000000000000000-000000000000000000-5530001011513051 | main_hand:873 | 97.3 | 9 | spell:6372=716.2, other:mana_gain=40.0, spell:408521=16.6, spell:408510=12.6, spell:8010=12.2 | {SpellID: 16188} |
-| 50 | 0000000000000000-055000000000000000-5530001011513051 | main_hand:812 | 144.0 | 9 | spell:10460=717.5, other:mana_gain=40.8, spell:10466=17.3, spell:1239242=16.1, spell:408510=13.0 | {SpellID: 16188} |
 | 60 | 0000000000000000-055000000000000000-5530003315513151 | main_hand:19355 | 175.8 | 10 | spell:10461=718.3, other:mana_gain=40.3, spell:1239243=15.8, spell:408510=12.8, spell:10468=12.3 | - |
 
 ## Learned but unused (informational)
 
-
-### Level 10
-
-- Attack (spell 3606)
-- Earth Shock (spell 8044)
-- Flame Shock (spell 8050)
-- Flametongue Attack (spell 10444)
-- Lightning Bolt (spell 529)
-
-### Level 20
-
-- Attack (spell 6350)
-- Earth Shock (spell 8045)
-- Flame Shock (spell 8052)
-- Flametongue Attack (spell 10444)
-- Frost Shock (spell 8056)
-- Frostbrand Attack (spell 8034)
-- Lightning Bolt (spell 915)
-
-### Level 30
-
-- Attack (spell 6351)
-- Earth Shock (spell 8046)
-- Flame Shock (spell 8053)
-- Flametongue Attack (spell 10444)
-- Frost Shock (spell 8056)
-- Frostbrand Attack (spell 8037)
-- Lava Burst (spell 408490)
-- Lightning Bolt (spell 943)
-
-### Level 38
-
-- Attack (spell 6351)
-- Chain Lightning (spell 421)
-- Earth Shock (spell 10412)
-- Flame Shock (spell 8053)
-- Flametongue Attack (spell 10444)
-- Frost Shock (spell 8058)
-- Frostbrand Attack (spell 10458)
-- Lava Burst (spell 408490)
-- Lightning Bolt (spell 10391)
-
-### Level 40
-
-- Attack (spell 6352)
-- Chain Lightning (spell 930)
-- Earth Shock (spell 10412)
-- Flame Shock (spell 10447)
-- Flametongue Attack (spell 10444)
-- Frost Shock (spell 8058)
-- Frostbrand Attack (spell 10458)
-- Lava Burst (spell 1238299)
-- Lightning Bolt (spell 10391)
-
-### Level 50
-
-- Attack (spell 10435)
-- Chain Lightning (spell 2860)
-- Earth Shock (spell 10413)
-- Flame Shock (spell 10447)
-- Flametongue Attack (spell 10444)
-- Frost Shock (spell 10472)
-- Frostbrand Attack (spell 16352)
-- Lava Burst (spell 1238300)
-- Lightning Bolt (spell 15207)
 
 ### Level 60
 

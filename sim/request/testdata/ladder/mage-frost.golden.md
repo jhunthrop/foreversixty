@@ -1,24 +1,16 @@
 # mage-frost rotation ladder
 
-Rules this ladder runs under (Phase 1a,
-docs/superpowers/specs/2026-09-28-rotation-accuracy-program-design.md):
+Rules this ladder runs under (the level 60 APL regression guard):
 
-- Levels: 10, 20, 30, 38, 40, 50, 60. 300 iterations, seed 1, the
-  default encounter (a stationary target three levels above the
-  character).
-- Talents: the guide's level-60 FS1 build code
-  (web/src/content/guides/<class>/<spec>.md), truncated to level-9
-  points (0 below level 10). Each talent's guide-assigned rank is read
-  by the talent's own stable id against the client build the guide
-  names, then re-resolved to that talent's row in the ACTIVE build
+- Level: 60. 300 iterations, seed 1, the default encounter (a
+  stationary target three levels above the character).
+- Talents: the spec's default raid build
+  (data/curated/raid-builds.json). Each talent's rank is read by the
+  talent's own stable id against the client build the code names, then
+  re-resolved to that talent's row in the ACTIVE build
   (data/builds/<active>/talents/<class>.json) - a talent the active
   build no longer carries is dropped rather than misaligning every
-  digit after it. Points are spent walking the active build's trees
-  top row down, the spec's own tree first, then the other two in the
-  build code's own order (0, 1, 2, skipping the spec's own). A row the
-  budget runs out before reaching is simply left at 0. If the guide
-  build itself spends fewer than level-9 points, the remainder is left
-  unspent.
+  digit after it.
 - Gear: main_hand always, off_hand for the classes that dual-wield in
   this build (rogue, warrior-fury, hunter), a shield in the off_hand
   for shaman-elemental and shaman-enhancement (shamans never dual
@@ -58,11 +50,9 @@ docs/superpowers/specs/2026-09-28-rotation-accuracy-program-design.md):
   level 20, are the one exception: ladderKitConsumes), so this can
   never resolve, at any level, any spec; (3) it is a talent-granted spell
   (data/builds/<build>/talents/<class>.json's own "ranks[].spell_id")
-  and the ladder's own truncated build (ladderTalentString's budget
-  walk) has spent zero points on that talent at this level - expected
-  right up until the level this ladder's approximation of the guide's
-  build actually reaches that talent's row, a violation only once the
-  build HAS spent points on it and the id still will not resolve. An
+  and the raid build spends zero points on that talent - a violation
+  only once the build HAS spent points on it and the id still will not
+  resolve. An
   aura such a talent registers (talentOwnedAuraIDs: Arcane Blast's
   stacking buff, Fingers of Frost's charge buff) is held to the same
   rule as the talent's own spell id.
@@ -100,112 +90,10 @@ docs/superpowers/specs/2026-09-28-rotation-accuracy-program-design.md):
 
 | Level | Talents | Gear | DPS | Distinct casts | Top casts | Unresolved |
 |---|---|---|---|---|---|---|
-| 10 | 000000000000000000-00000000000000000-010000000000000000 | main_hand:284287 ranged:286750 | 11.0 | 2 | spell:5019=83.1, spell:205=36.1 | {SpellID: 400589} |
-| 20 | 000000000000000000-00000000000000000-053200010000000000 | main_hand:2567 ranged:5243 | 29.7 | 3 | spell:5019=60.6, spell:7322=41.1, spell:12051=1.0 | {SpellID: 1312002}, {SpellID: 400589}, {SpellID: 400669} |
-| 30 | 000000000000000000-00000000000000000-053510030100200100 | main_hand:249392 ranged:5213 | 41.5 | 4 | spell:7322=70.1, spell:5019=23.5, item:5514=1.0, other:mana_gain=1.0, spell:12051=1.0 | {SpellID: 12579}, {SpellID: 400589} |
-| 38 | 000000000000000000-00000000000000000-253510130101301210 | main_hand:873 ranged:10766 | 85.0 | 5 | spell:8408=49.1, spell:5019=32.7, spell:1240044=6.1, other:mana_gain=2.0, item:5513=1.0 | {SpellID: 400589} |
-| 40 | 000000000000000000-00000000000000000-253510130101301221 | main_hand:873 ranged:5216 | 93.1 | 6 | spell:8408=45.7, spell:5019=39.2, spell:1240044=5.6, spell:11426=3.0, other:mana_gain=2.0 | {SpellID: 400589} |
-| 50 | 230005000000000000-00000000000000000-253510130101301221 | main_hand:287025 ranged:249232 | 142.8 | 6 | spell:10180=43.0, spell:5019=34.5, spell:1240046=5.5, spell:13031=3.0, other:mana_gain=2.0 | {SpellID: 400589} |
-| 60 | 250005203000300000-00000000000000000-253510130101301221 | main_hand:22589 ranged:22821 | 295.5 | 7 | spell:10181=52.9, spell:10212=10.6, spell:1240047=6.1, spell:13033=3.4, spell:5019=3.4 | - |
+| 60 | 230005203000000000-50000000000000000-253510130101301221 | main_hand:22589 ranged:22821 | 287.9 | 7 | spell:10181=47.8, spell:5019=15.7, spell:10212=9.7, spell:1240047=5.9, spell:13033=3.0 | - |
 
 ## Learned but unused (informational)
 
-
-### Level 10
-
-- Arcane Missile (spell 7268)
-- Fire Blast (spell 2136)
-- Fireball (spell 143)
-- Frost Nova (spell 122)
-
-### Level 20
-
-- Arcane Blast (spell 400574)
-- Arcane Explosion (spell 1449)
-- Arcane Missile (spell 7268)
-- Blizzard (spell 10)
-- Chill (spell 1308651)
-- Fire Blast (spell 2137)
-- Fireball (spell 3140)
-- Flamestrike (spell 2120)
-- Frost Nova (spell 122)
-- Ice Lance (spell 1312002)
-- Pyroblast (spell 11366)
-
-### Level 30
-
-- Arcane Blast (spell 1239696)
-- Arcane Explosion (spell 8438)
-- Arcane Missile (spell 7268)
-- Arcane Wrath (spell 1326079)
-- Blast Wave (spell 11113)
-- Blizzard (spell 6141)
-- Chill (spell 1308651)
-- Cone of Cold (spell 120)
-- Fire Blast (spell 8412)
-- Fireball (spell 8401)
-- Flamestrike (spell 2121)
-- Frost Blast (spell 1326053)
-- Frost Nova (spell 865)
-- Frostbolt (spell 8406)
-- Pyroblast (spell 12522)
-- Scorch (spell 8444)
-
-### Level 38
-
-- Arcane Blast (spell 1239696)
-- Arcane Explosion (spell 8439)
-- Arcane Missile (spell 7268)
-- Arcane Wrath (spell 1326080)
-- Blast Wave (spell 13018)
-- Blizzard (spell 8427)
-- Chill (spell 1308651)
-- Cone of Cold (spell 8492)
-- Fire Blast (spell 8413)
-- Fireball (spell 8402)
-- Flamestrike (spell 8422)
-- Frost Blast (spell 1326054)
-- Frost Nova (spell 865)
-- Pyroblast (spell 12523)
-- Scorch (spell 8445)
-
-### Level 40
-
-- Arcane Blast (spell 1239696)
-- Arcane Explosion (spell 8439)
-- Arcane Missile (spell 7268)
-- Arcane Wrath (spell 1326080)
-- Blast Wave (spell 13018)
-- Blizzard (spell 8427)
-- Chill (spell 1308651)
-- Cone of Cold (spell 8492)
-- Fire Blast (spell 8413)
-- Fireball (spell 8402)
-- Flamestrike (spell 8423)
-- Frost Blast (spell 1326054)
-- Frost Nova (spell 6131)
-- Frostfire Bolt (spell 401502)
-- Pyroblast (spell 12523)
-- Scorch (spell 8446)
-
-### Level 50
-
-- Arcane Blast (spell 1239699)
-- Arcane Explosion (spell 10201)
-- Arcane Missile (spell 7268)
-- Arcane Wrath (spell 1326081)
-- Blast Wave (spell 13019)
-- Blizzard (spell 10185)
-- Chill (spell 1308651)
-- Cone of Cold (spell 10160)
-- Fire Blast (spell 10197)
-- Fireball (spell 10149)
-- Flamestrike (spell 10215)
-- Frost Blast (spell 1326055)
-- Frost Nova (spell 6131)
-- Frostfire Bolt (spell 1237312)
-- Pyroblast (spell 12525)
-- Scorch (spell 10205)
 
 ### Level 60
 
@@ -229,9 +117,4 @@ docs/superpowers/specs/2026-09-28-rotation-accuracy-program-design.md):
 
 ## Violations found in this run
 
-- mage-frost level=10 kind=zero_casts spell="Arcane Missiles" id=5143 authored=10212
-- mage-frost level=20 kind=zero_casts spell="Arcane Missiles" id=5144 authored=10212
-- mage-frost level=30 kind=zero_casts spell="Arcane Missiles" id=5145 authored=10212
-- mage-frost level=38 kind=zero_casts spell="Arcane Missiles" id=8416 authored=10212
-- mage-frost level=40 kind=zero_casts spell="Arcane Missiles" id=8417 authored=10212
-- mage-frost level=50 kind=zero_casts spell="Arcane Missiles" id=10211 authored=10212
+None.

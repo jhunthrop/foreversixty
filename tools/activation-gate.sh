@@ -13,7 +13,7 @@
 #            npm run format:check     (the re-encode and the link rewrite edit markdown)
 #            CF_PAGES=1 npm run build (the real-data build deploy runs: FOREVER_DATA and
 #                                      PUBLIC_SIM_ENGINE unset, so no wasm is needed, and
-#                                      every guide, BiS and planner page prerenders from
+#                                      every BiS page prerenders from
 #                                      the new build; vitest reads the fixture, so only
 #                                      this catches a page the new client breaks)
 #            npm test                 (the whole vitest suite)

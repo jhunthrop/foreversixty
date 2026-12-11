@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""revert_check.py: a merge must not quietly bring back card notes or guide text we fixed.
+"""revert_check.py: a merge must not quietly bring back card notes or coach text we fixed.
 
 Given a merge commit (HEAD by default), list every card note (a `notes` string in
-data/curated/apl/*.json, `level_notes` entries included) and every guide or coach sentence
-(the .md files under web/src/content/guides and data/curated/coach) that the merge brought
+data/curated/apl/*.json, `level_notes` entries included) and every coach sentence
+(the .md files under data/curated/coach) that the merge brought
 in relative to its first parent, and fail when one is a verbatim copy of text the first
 parent's own history had and later changed: a merge that resolved a conflict the wrong way,
 or a stale side, reverted a fix. Text the other side wrote again itself, in an ordinary
@@ -34,7 +34,7 @@ from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 
 NOTE_ROOT = "data/curated/apl"
-PROSE_ROOTS = ("web/src/content/guides", "data/curated/coach")
+PROSE_ROOTS = ("data/curated/coach",)
 #: Longer `notes` strings are top-level engineering commentary, not card text.
 NOTE_MAX_CHARS = 900
 #: Shorter fragments (headings, list stubs) repeat by accident.
@@ -179,7 +179,7 @@ def prose_sentences(text: str) -> set[str]:
 
 
 class _Texts:
-    """Card notes or guide sentences per (rev, path), each blob read once."""
+    """Card notes or coach sentences per (rev, path), each blob read once."""
 
     def __init__(self, git: Git, extract_for: Callable[[str], Callable[[str], set[str]]]) -> None:
         self.git = git
