@@ -8,7 +8,7 @@ import (
 	"testing"
 )
 
-// The planner's SLOTS (web/src/lib/planner/types.ts) is derived since the one slot vocabulary
+// The site's SLOTS (web/src/lib/game/types.ts) is derived since the one slot vocabulary
 // (1ac516c28): web/src/lib/gear/slots.ts's FRAME_LEFT, FRAME_RIGHT and FRAME_BOTTOM in that
 // order, less COSMETIC. This test derives the same list from those literal arrays, so it fails
 // the moment that file's slot list changes without this package's copy changing with it.

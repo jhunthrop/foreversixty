@@ -7,7 +7,7 @@ import (
 
 // pointsPerTier is the game's row gate: a talent in row t (0-based) opens
 // once its tree holds pointsPerTier*t points in the rows above it
-// (web/src/lib/planner/types.ts POINTS_PER_TIER, sim/leveling's own copy).
+// (web/src/lib/game/types.ts POINTS_PER_TIER, sim/leveling's own copy).
 const pointsPerTier = 5
 
 // firstTalentLevel is the level of a character's first talent point;

@@ -53,7 +53,7 @@ func TestEncodeGearMatchesASuffixedItemNameWithAnEnchant(t *testing.T) {
 // TestEncodeGearDropsASuffixWithNoEnchantToAnchorIt covers the grammar's real limit:
 // item_id[:enchant[:suffix]] has no form for "item_id, no enchant, a suffix" — a bare
 // "item_id::suffix" is not digits-only in its middle field and the site's own decoder
-// (web/src/lib/planner/fs1.ts's parseGearList) refuses it, which would otherwise fail the
+// (web/src/lib/fs1/fs1.ts's parseGearList) refuses it, which would otherwise fail the
 // whole gear list, not just this one slot. The suffix is dropped and reported instead.
 func TestEncodeGearDropsASuffixWithNoEnchantToAnchorIt(t *testing.T) {
 	raw := []byte(`{"equipped_items":[{"item":{"id":1234},"slot":{"type":"WAIST"},"name":"Girdle of the Falcon","enchantments":[]}]}`)

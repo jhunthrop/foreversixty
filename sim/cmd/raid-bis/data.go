@@ -130,7 +130,7 @@ type classItemFile struct {
 	Items     []classItem `json:"items"`
 }
 
-// slotAliases mirrors web/src/lib/planner/rules.ts's SLOT_ALIASES: the
+// slotAliases mirrors web/src/lib/game/rules.ts's SLOT_ALIASES: the
 // planner's "finger"/"trinket" collapse to two numbered slots apiece.
 var slotAliases = map[string][]string{
 	"finger":  {"finger1", "finger2"},

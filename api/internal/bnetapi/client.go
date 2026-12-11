@@ -284,7 +284,7 @@ func (c *Client) getBytes(ctx context.Context, op, rawURL, token string) ([]byte
 // classSlug lowercases a Blizzard class/name field into the site's own
 // slug vocabulary — every WoW class name is a single word, so a bare
 // lowercase is exact (matches the FS1 export's classSlug field, see
-// web/src/lib/planner/fs1.ts).
+// web/src/lib/fs1/fs1.ts).
 func classSlug(name string) string { return strings.ToLower(strings.TrimSpace(name)) }
 
 // apiLocale pins every game-data and profile response to one language.

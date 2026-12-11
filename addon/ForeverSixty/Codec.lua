@@ -3,7 +3,7 @@
 -- touches no WoW API and no addon state, so busted runs it as ordinary Lua.
 --
 --   FS1  (addon -> site)  the character export; the site's own
---                         web/src/lib/planner/fs1.ts is the reference
+--                         web/src/lib/fs1/fs1.ts is the reference
 --                         implementation and the shared fixture vectors are
 --                         generated from it, so the two cannot drift.
 --
@@ -24,7 +24,7 @@ local unpack = table.unpack or unpack -- luacheck: ignore 143
 
 local Codec = {}
 
---- The site's SLOTS order (web/src/lib/planner/types.ts). Gear encodes in
+--- The site's SLOTS order (web/src/lib/game/types.ts). Gear encodes in
 --- this order regardless of the order a caller supplies, so one build has
 --- exactly one string.
 Codec.SLOTS = {

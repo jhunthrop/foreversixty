@@ -108,7 +108,7 @@ func levelSection(level int) string {
 // rather than reaching for strconv/fmt for one character at a time.
 const base36Digits = "0123456789abcdefghijklmnopqrstuvwxyz"
 
-// encodeTree matches web/src/lib/planner/fs1.ts's encodeTree exactly: one base-36 digit per
+// encodeTree matches web/src/lib/fs1/fs1.ts's encodeTree exactly: one base-36 digit per
 // rank in tab order, trailing zeros trimmed, "0" for an empty tree.
 func encodeTree(ranks []int) string {
 	var b strings.Builder

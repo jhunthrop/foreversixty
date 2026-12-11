@@ -189,7 +189,7 @@ func displayName(bt blizzardTalentEntry) string {
 
 // positionOf finds a talent's tree index (by tree position, 0-based) and its index within
 // that tree's own Talents slice — the two coordinates encodeTree (encode.go) needs,
-// matching web/src/lib/planner/fs1.ts's own "array index is tab order" contract.
+// matching web/src/lib/fs1/fs1.ts's own "array index is tab order" contract.
 func positionOf(classTrees []trees.Tree, treeID, talentID int) (treeIndex, talentIndex int, found bool) {
 	for i, tree := range classTrees {
 		if tree.ID != treeID {

@@ -77,7 +77,7 @@ func encodeGear(raw json.RawMessage, suffixes SuffixTable) (gear string, skipped
 		case matched:
 			// The grammar has no way to write a suffix without an enchant ahead of it
 			// (item_id[:enchant[:suffix]]) — "item_id::suffix" is not a legal three-part
-			// entry, and web/src/lib/planner/fs1.ts's parseGearList refuses it (every
+			// entry, and web/src/lib/fs1/fs1.ts's parseGearList refuses it (every
 			// colon-separated part must be digits-only, and "" is not). Rather than write
 			// a string the site's own decoder cannot read, the suffix is dropped and
 			// reported (spec §1.3's honesty rule: nothing here is inferred or faked).

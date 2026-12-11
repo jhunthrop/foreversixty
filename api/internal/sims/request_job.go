@@ -78,7 +78,7 @@ const (
 )
 
 // baseLevel is the planner's BASE_LEVEL: a character with no talent points
-// is level 9, and every point is one level on (web/src/lib/planner/types.ts).
+// is level 9, and every point is one level on (web/src/lib/game/types.ts).
 const baseLevel = 9
 
 // Validate checks the request's shape: a spec the site models, a request

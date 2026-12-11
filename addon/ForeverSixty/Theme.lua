@@ -1365,7 +1365,7 @@ function Theme.classColor(token)
 end
 
 --- The rarity colour of an item name, by the client's quality number, as the site writes item names
---- on a dark ground (web/src/lib/planner/items.ts): rare and epic in the lighter text tokens, the
+--- on a dark ground (web/src/lib/game/items.ts): rare and epic in the lighter text tokens, the
 --- rest in the game's own.
 Theme.QUALITY_HEX = {
 	[0] = Tokens.color.rarity.poor,

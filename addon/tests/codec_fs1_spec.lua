@@ -1,7 +1,7 @@
 local helper = require("spec_helper")
 
 --- Trailing zero ranks are not information: the site's encoder trims them
---- (web/src/lib/planner/fs1.ts:112-116) and the decoder never pads, because
+--- (web/src/lib/fs1/fs1.ts) and the decoder never pads, because
 --- a code does not say how many talents a tree has. Two rank arrays name the
 --- same build when they agree once both are trimmed.
 local function trimmed(treeRanks)
@@ -175,7 +175,7 @@ describe("Codec FS1", function()
 
 		it("trims trailing talent ranks when it canonicalises a code", function()
 			-- Pins the canonicalisation by value rather than only by round
-			-- trip. web/src/lib/planner/fs1.ts:112-116's encodeFS1V2 emits
+			-- trip. web/src/lib/fs1/fs1.ts's encodeFS1V2 emits
 			-- this exact trimmed string for this exact vector.
 			local build = assert(Codec.decodeFS1(
 				"FS1:1.60.1.69893:paladin:human:503200000/0/0:head=12640,chest=11726"

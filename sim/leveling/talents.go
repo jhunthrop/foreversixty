@@ -132,7 +132,7 @@ func TalentTargets(buildTrees []TalentTree, treeDigits [3]string) map[int]int {
 
 // pointsPerTier is the planner's tier gate: a talent of tier t is
 // available once pointsPerTier*t points sit in its tree
-// (web/src/lib/planner/types.ts' POINTS_PER_TIER).
+// (web/src/lib/game/types.ts' POINTS_PER_TIER).
 const pointsPerTier = 5
 
 // LadderTalentString is the truncated talent string for level: level-9

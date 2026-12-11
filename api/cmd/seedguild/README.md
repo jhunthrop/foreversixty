@@ -109,7 +109,7 @@ so none of that readiness variety is visible through today's API. It exists for 
 **raid readiness board** the design spec names as out of scope but references by name
 (§9: *"we already have the data (`bags=` in FS1); nobody renders it per-raider"*) — when
 that board ships and reads the raw export client-side
-(`web/src/lib/planner/fs1.ts`), the data it needs is already real and already there.
+(`web/src/lib/fs1/fs1.ts`), the data it needs is already real and already there.
 
 ## Ratings: not written, and why
 

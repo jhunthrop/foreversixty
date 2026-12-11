@@ -1,7 +1,7 @@
 """Every stat key a committed build emits must be one the site can render.
 
 `items/<class>.json` rows carry a `stats` map whose keys are the planner's
-vocabulary. The web reads them through `web/src/lib/planner/types.ts`'s
+vocabulary. The web reads them through `web/src/lib/game/types.ts`'s
 `STAT_KEYS`/`STAT_LABELS`: a key with no label renders as `undefined` and the
 gear panel's sort crashes on `undefined.localeCompare`.
 
@@ -25,7 +25,7 @@ from pathlib import Path
 
 BUILDS_DIR = Path("builds")
 
-#: Transcribed from `web/src/lib/planner/types.ts`'s `STAT_KEYS`, which is also
+#: Transcribed from `web/src/lib/game/types.ts`'s `STAT_KEYS`, which is also
 #: the key set of `STAT_LABELS` beside it (TypeScript enforces that pairing).
 #: Transcribed rather than derived on purpose: the point of this test is to
 #: catch the pipeline emitting a key the *web* has not been taught, so reading
@@ -92,6 +92,6 @@ def test_every_emitted_gear_stat_key_has_a_web_label():
         assert not unlabelled, (
             f"{build_dir}/items/ emits stat key(s) {unlabelled} that the site cannot "
             "render. Add each one to STAT_KEYS and STAT_LABELS in "
-            "web/src/lib/planner/types.ts, and to SITE_RENDERABLE_STAT_KEYS here, in "
+            "web/src/lib/game/types.ts, and to SITE_RENDERABLE_STAT_KEYS here, in "
             "the same change -- otherwise the gear panel sorts on an undefined label."
         )

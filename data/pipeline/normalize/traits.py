@@ -36,7 +36,7 @@ from pipeline.normalize.talents import class_id_from_mask
 logger = logging.getLogger(__name__)
 
 #: `TraitCurrency` row for a class's talent points. Its `SourcedMax` is 51,
-#: the same budget `web/src/lib/planner/types.ts` calls MAX_POINTS.
+#: the same budget `web/src/lib/game/types.ts` calls MAX_POINTS.
 CLASS_CURRENCY_ID = 3820
 CLASS_POINT_BUDGET = 51
 

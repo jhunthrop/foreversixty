@@ -1,7 +1,7 @@
 // Package fs1 reads the handful of facts GET /v1/me shows about a character's build —
 // gear, talent split, level, data build and who= realm — out of the FS1 export string
 // addon_exports.export stores (addon/ForeverSixty/Codec.lua's encodeFS1,
-// web/src/lib/planner/fs1.ts's decodeFS1). It is deliberately not a full port of either:
+// web/src/lib/fs1/fs1.ts's decodeFS1). It is deliberately not a full port of either:
 // addon.ParseFS1Class and addon.ParseFS1Guild already read their own narrower slices of
 // the same string, this package reads a third, and none of the three validates the
 // sections it does not read.

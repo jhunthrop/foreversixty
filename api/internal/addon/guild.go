@@ -44,7 +44,7 @@ func ParseFS1Guild(export string) (name string, rankIndex int, ok bool) {
 }
 
 // ParseFS1Class reads the class slug out of an FS1 export's head
-// (web/src/lib/planner/fs1.ts's decodeFS1: "FS1:<data-build>:<class-
+// (web/src/lib/fs1/fs1.ts's decodeFS1: "FS1:<data-build>:<class-
 // slug>:<race-slug>:..."), ignoring everything else — the addon-export
 // and signed-in-paste paths' only source for characters.class (spec
 // §4.5), since neither carries a class field of its own the way
