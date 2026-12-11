@@ -1,8 +1,8 @@
 {
   "spec": "druid-restoration",
   "build": "1.60.1.71346",
-  "engine_version": "a656e5428",
-  "generated_at": "2026-12-10T21:09:33Z",
+  "engine_version": "78d1f00bf",
+  "generated_at": "2026-12-11T00:27:33Z",
   "bands": [
     {
       "spec": "druid-restoration",
@@ -1094,8 +1094,8 @@
         "finger2: Band of Purification",
         "main_hand: Staff of Westfall"
       ],
-      "weights_run_seconds": 7.949243797,
-      "verify_run_seconds": 62.569420342,
+      "weights_run_seconds": 6.145653919,
+      "verify_run_seconds": 48.159521718,
       "coverage": {
         "back": {
           "eligible": 104,
@@ -2302,8 +2302,8 @@
         "finger2: Band of Purification",
         "main_hand: Living Root"
       ],
-      "weights_run_seconds": 7.949243797,
-      "verify_run_seconds": 63.891500580000006,
+      "weights_run_seconds": 6.145653919,
+      "verify_run_seconds": 49.236125439,
       "coverage": {
         "back": {
           "eligible": 105,
@@ -3609,8 +3609,8 @@
         "finger2: Electrocutioner Lagnut",
         "main_hand: Staff of the Friar"
       ],
-      "weights_run_seconds": 11.448304276,
-      "verify_run_seconds": 114.60236300599999,
+      "weights_run_seconds": 8.449508005,
+      "verify_run_seconds": 85.278045997,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -4905,8 +4905,8 @@
         "finger2: Electrocutioner Lagnut",
         "main_hand: Staff of the Friar"
       ],
-      "weights_run_seconds": 11.448304276,
-      "verify_run_seconds": 114.070436875,
+      "weights_run_seconds": 8.449508005,
+      "verify_run_seconds": 85.674524497,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -6325,8 +6325,8 @@
         "main_hand: Hand of Righteousness",
         "off_hand: Beacon of Hope"
       ],
-      "weights_run_seconds": 11.201818707,
-      "verify_run_seconds": 107.33497767099999,
+      "weights_run_seconds": 8.32236098,
+      "verify_run_seconds": 80.650027443,
       "coverage": {
         "back": {
           "eligible": 257,
@@ -7733,8 +7733,8 @@
         "main_hand: Hand of Righteousness",
         "off_hand: Beacon of Hope"
       ],
-      "weights_run_seconds": 11.201818707,
-      "verify_run_seconds": 110.98411201100001,
+      "weights_run_seconds": 8.32236098,
+      "verify_run_seconds": 84.09681391699999,
       "coverage": {
         "back": {
           "eligible": 259,
@@ -9320,8 +9320,8 @@
         "trinket2: Evonice's Landin' Pilla",
         "main_hand: Glowing Brightwood Staff"
       ],
-      "weights_run_seconds": 9.359311689,
-      "verify_run_seconds": 89.828320377,
+      "weights_run_seconds": 6.978728495,
+      "verify_run_seconds": 66.629579944,
       "coverage": {
         "back": {
           "eligible": 331,
@@ -10881,8 +10881,8 @@
         "trinket2: Evonice's Landin' Pilla",
         "main_hand: Glowing Brightwood Staff"
       ],
-      "weights_run_seconds": 9.359311689,
-      "verify_run_seconds": 89.346204142,
+      "weights_run_seconds": 6.978728495,
+      "verify_run_seconds": 66.28722248700001,
       "coverage": {
         "back": {
           "eligible": 336,
@@ -12634,7 +12634,7 @@
           "changed_slots": 0
         }
       },
-      "no_source_count": 2071,
+      "no_source_count": 2073,
       "no_source_sample": [
         "1189 Overseer's Ring",
         "1216 Frost Bracers",
@@ -12667,8 +12667,8 @@
         "main_hand: Staff of Metanoia",
         "ranged: Idol of Synthesis"
       ],
-      "weights_run_seconds": 10.095246089,
-      "verify_run_seconds": 372.029368013,
+      "weights_run_seconds": 7.581267886,
+      "verify_run_seconds": 281.780020001,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -12730,7 +12730,7 @@
           "sourced": 20
         },
         "shoulder": {
-          "eligible": 354,
+          "eligible": 355,
           "sourced": 244,
           "rare_spawn_skipped": 3
         },
@@ -12750,7 +12750,7 @@
           "rare_spawn_skipped": 8
         },
         "wrist": {
-          "eligible": 352,
+          "eligible": 353,
           "sourced": 232,
           "rare_spawn_skipped": 7
         }
@@ -14403,7 +14403,7 @@
           "changed_slots": 0
         }
       },
-      "no_source_count": 2075,
+      "no_source_count": 2077,
       "no_source_sample": [
         "1189 Overseer's Ring",
         "1216 Frost Bracers",
@@ -14436,8 +14436,8 @@
         "main_hand: Staff of Metanoia",
         "ranged: Idol of Synthesis"
       ],
-      "weights_run_seconds": 10.095246089,
-      "verify_run_seconds": 371.575913872,
+      "weights_run_seconds": 7.581267886,
+      "verify_run_seconds": 281.924398205,
       "coverage": {
         "back": {
           "eligible": 484,
@@ -14499,7 +14499,7 @@
           "sourced": 20
         },
         "shoulder": {
-          "eligible": 352,
+          "eligible": 353,
           "sourced": 243,
           "rare_spawn_skipped": 3
         },
@@ -14519,7 +14519,7 @@
           "rare_spawn_skipped": 8
         },
         "wrist": {
-          "eligible": 355,
+          "eligible": 356,
           "sourced": 237,
           "rare_spawn_skipped": 7
         }
@@ -16137,7 +16137,7 @@
           "changed_slots": 0
         }
       },
-      "no_source_count": 2071,
+      "no_source_count": 2073,
       "no_source_sample": [
         "1189 Overseer's Ring",
         "1216 Frost Bracers",
@@ -16171,8 +16171,8 @@
         "trinket2: Serenity Field",
         "ranged: Idol of Synthesis"
       ],
-      "weights_run_seconds": 24.46092836,
-      "verify_run_seconds": 321.13662568399997,
+      "weights_run_seconds": 17.873673647,
+      "verify_run_seconds": 236.475897277,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -16234,7 +16234,7 @@
           "sourced": 20
         },
         "shoulder": {
-          "eligible": 354,
+          "eligible": 355,
           "sourced": 244,
           "rare_spawn_skipped": 3
         },
@@ -16254,7 +16254,7 @@
           "rare_spawn_skipped": 8
         },
         "wrist": {
-          "eligible": 352,
+          "eligible": 353,
           "sourced": 232,
           "rare_spawn_skipped": 7
         }
@@ -17890,7 +17890,7 @@
           "changed_slots": 0
         }
       },
-      "no_source_count": 2075,
+      "no_source_count": 2077,
       "no_source_sample": [
         "1189 Overseer's Ring",
         "1216 Frost Bracers",
@@ -17924,8 +17924,8 @@
         "trinket2: Lucky Shovelnose Tuft",
         "ranged: Idol of Synthesis"
       ],
-      "weights_run_seconds": 24.46092836,
-      "verify_run_seconds": 320.28609631800003,
+      "weights_run_seconds": 17.873673647,
+      "verify_run_seconds": 235.795784354,
       "coverage": {
         "back": {
           "eligible": 484,
@@ -17987,7 +17987,7 @@
           "sourced": 20
         },
         "shoulder": {
-          "eligible": 352,
+          "eligible": 353,
           "sourced": 243,
           "rare_spawn_skipped": 3
         },
@@ -18007,7 +18007,7 @@
           "rare_spawn_skipped": 8
         },
         "wrist": {
-          "eligible": 355,
+          "eligible": 356,
           "sourced": 237,
           "rare_spawn_skipped": 7
         }

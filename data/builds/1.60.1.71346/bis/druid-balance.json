@@ -1,8 +1,8 @@
 {
   "spec": "druid-balance",
   "build": "1.60.1.71346",
-  "engine_version": "a656e5428",
-  "generated_at": "2026-12-10T20:32:51Z",
+  "engine_version": "78d1f00bf",
+  "generated_at": "2026-12-10T23:59:59Z",
   "bands": [
     {
       "spec": "druid-balance",
@@ -1147,8 +1147,8 @@
         "main_hand: Evocator's Blade",
         "off_hand: Dwarven Tome"
       ],
-      "weights_run_seconds": 4.240082858,
-      "verify_run_seconds": 6.32472088,
+      "weights_run_seconds": 3.286357808,
+      "verify_run_seconds": 5.320058657,
       "coverage": {
         "back": {
           "eligible": 104,
@@ -2394,8 +2394,8 @@
         "main_hand: Evocator's Blade",
         "off_hand: Spellbinder Orb"
       ],
-      "weights_run_seconds": 4.240082858,
-      "verify_run_seconds": 6.948667982,
+      "weights_run_seconds": 3.286357808,
+      "verify_run_seconds": 5.380337729,
       "coverage": {
         "back": {
           "eligible": 105,
@@ -3752,8 +3752,8 @@
         "main_hand: Swinetusk Shank",
         "off_hand: Orb of Mystic Insight"
       ],
-      "weights_run_seconds": 4.41912293,
-      "verify_run_seconds": 7.999210296999999,
+      "weights_run_seconds": 3.5320124269999997,
+      "verify_run_seconds": 6.254099759,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -5109,8 +5109,8 @@
         "main_hand: Swinetusk Shank",
         "off_hand: Orb of Mystic Insight"
       ],
-      "weights_run_seconds": 4.41912293,
-      "verify_run_seconds": 7.455541996000001,
+      "weights_run_seconds": 3.5320124269999997,
+      "verify_run_seconds": 5.733956646,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -6529,8 +6529,8 @@
         "main_hand: Staff of Jordan",
         "ranged: Talons of Wrath"
       ],
-      "weights_run_seconds": 4.997891763,
-      "verify_run_seconds": 7.7268091199999995,
+      "weights_run_seconds": 3.753129663,
+      "verify_run_seconds": 5.678339564,
       "coverage": {
         "back": {
           "eligible": 257,
@@ -7932,8 +7932,8 @@
         "main_hand: Staff of Jordan",
         "ranged: Talons of Wrath"
       ],
-      "weights_run_seconds": 4.997891763,
-      "verify_run_seconds": 7.414209351999999,
+      "weights_run_seconds": 3.753129663,
+      "verify_run_seconds": 5.345332781,
       "coverage": {
         "back": {
           "eligible": 259,
@@ -9614,8 +9614,8 @@
         "main_hand: Blade of Eternal Darkness",
         "off_hand: Truesilver Conduit"
       ],
-      "weights_run_seconds": 4.845557195,
-      "verify_run_seconds": 12.37144969,
+      "weights_run_seconds": 3.933393382,
+      "verify_run_seconds": 9.700242509,
       "coverage": {
         "back": {
           "eligible": 331,
@@ -11286,8 +11286,8 @@
         "main_hand: Blade of Eternal Darkness",
         "off_hand: Orb of the Forgotten Seer"
       ],
-      "weights_run_seconds": 4.845557195,
-      "verify_run_seconds": 12.474920684,
+      "weights_run_seconds": 3.933393382,
+      "verify_run_seconds": 9.513076035,
       "coverage": {
         "back": {
           "eligible": 336,
@@ -12985,7 +12985,7 @@
           "waist"
         ]
       },
-      "no_source_count": 2071,
+      "no_source_count": 2073,
       "no_source_sample": [
         "1189 Overseer's Ring",
         "1216 Frost Bracers",
@@ -13019,8 +13019,8 @@
         "main_hand: Hand of Edward the Odd",
         "off_hand: Therazane's Touch"
       ],
-      "weights_run_seconds": 4.17409192,
-      "verify_run_seconds": 34.036423723,
+      "weights_run_seconds": 3.247983649,
+      "verify_run_seconds": 27.248697,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -13082,7 +13082,7 @@
           "sourced": 20
         },
         "shoulder": {
-          "eligible": 354,
+          "eligible": 355,
           "sourced": 244,
           "rare_spawn_skipped": 3
         },
@@ -13102,7 +13102,7 @@
           "rare_spawn_skipped": 8
         },
         "wrist": {
-          "eligible": 352,
+          "eligible": 353,
           "sourced": 232,
           "rare_spawn_skipped": 7
         }
@@ -14762,7 +14762,7 @@
           "changed_slots": 0
         }
       },
-      "no_source_count": 2075,
+      "no_source_count": 2077,
       "no_source_sample": [
         "1189 Overseer's Ring",
         "1216 Frost Bracers",
@@ -14796,8 +14796,8 @@
         "main_hand: Hand of Edward the Odd",
         "off_hand: Therazane's Touch"
       ],
-      "weights_run_seconds": 4.17409192,
-      "verify_run_seconds": 35.155817440999996,
+      "weights_run_seconds": 3.247983649,
+      "verify_run_seconds": 27.328498081,
       "coverage": {
         "back": {
           "eligible": 484,
@@ -14859,7 +14859,7 @@
           "sourced": 20
         },
         "shoulder": {
-          "eligible": 352,
+          "eligible": 353,
           "sourced": 243,
           "rare_spawn_skipped": 3
         },
@@ -14879,7 +14879,7 @@
           "rare_spawn_skipped": 8
         },
         "wrist": {
-          "eligible": 355,
+          "eligible": 356,
           "sourced": 237,
           "rare_spawn_skipped": 7
         }
@@ -16514,7 +16514,7 @@
           "changed_slots": 0
         }
       },
-      "no_source_count": 2071,
+      "no_source_count": 2073,
       "no_source_sample": [
         "1189 Overseer's Ring",
         "1216 Frost Bracers",
@@ -16549,8 +16549,8 @@
         "main_hand: Ironbark Staff",
         "ranged: Idol of the Moon"
       ],
-      "weights_run_seconds": 3.6704837230000003,
-      "verify_run_seconds": 32.892481954,
+      "weights_run_seconds": 2.889342864,
+      "verify_run_seconds": 25.703254039999997,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -16612,7 +16612,7 @@
           "sourced": 20
         },
         "shoulder": {
-          "eligible": 354,
+          "eligible": 355,
           "sourced": 244,
           "rare_spawn_skipped": 3
         },
@@ -16632,7 +16632,7 @@
           "rare_spawn_skipped": 8
         },
         "wrist": {
-          "eligible": 352,
+          "eligible": 353,
           "sourced": 232,
           "rare_spawn_skipped": 7
         }
@@ -18227,7 +18227,7 @@
           "changed_slots": 0
         }
       },
-      "no_source_count": 2075,
+      "no_source_count": 2077,
       "no_source_sample": [
         "1189 Overseer's Ring",
         "1216 Frost Bracers",
@@ -18261,8 +18261,8 @@
         "main_hand: Ironbark Staff",
         "ranged: Idol of the Moon"
       ],
-      "weights_run_seconds": 3.6704837230000003,
-      "verify_run_seconds": 33.810702145,
+      "weights_run_seconds": 2.889342864,
+      "verify_run_seconds": 26.164159155,
       "coverage": {
         "back": {
           "eligible": 484,
@@ -18324,7 +18324,7 @@
           "sourced": 20
         },
         "shoulder": {
-          "eligible": 352,
+          "eligible": 353,
           "sourced": 243,
           "rare_spawn_skipped": 3
         },
@@ -18344,7 +18344,7 @@
           "rare_spawn_skipped": 8
         },
         "wrist": {
-          "eligible": 355,
+          "eligible": 356,
           "sourced": 237,
           "rare_spawn_skipped": 7
         }

@@ -8,7 +8,7 @@ Forever unifies melee, ranged and spell hit into one stat. An item's crit rating
 
 ### Band 20 (night-elf, 5231000000000000-00000000000000000000-0000000000000000)
 
-Set DPS (verified): 46.5. Weights run: 4.2s. Verify run: 6.3s. 251 eligible items had no known source.
+Set DPS (verified): 46.5. Weights run: 3.3s. Verify run: 5.3s. 251 eligible items had no known source.
 
 Race sweep: high-order-skyborne 46.5 ± 0.1, night-elf 46.5 ± 0.1 (dps); high-order-skyborne beats the guide race night-elf by 0.0 (0.08%) ± 0.1, inside error.
 
@@ -40,7 +40,7 @@ No-known-source sample (15 of 251, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 30 (night-elf, 5232220113000000-00000000000000000000-0000000000000000)
 
-Set DPS (verified): 82.6. Weights run: 4.4s. Verify run: 8.0s. 425 eligible items had no known source.
+Set DPS (verified): 82.6. Weights run: 3.5s. Verify run: 6.3s. 425 eligible items had no known source.
 
 Race sweep: night-elf 82.6 ± 0.1, high-order-skyborne 82.3 ± 0.1 (dps); the guide race night-elf is best.
 
@@ -72,7 +72,7 @@ No-known-source sample (15 of 425, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 40 (night-elf, 5432220115101301-00000000000000000000-0000000000000000)
 
-Set DPS (verified): 196.0. Weights run: 5.0s. Verify run: 7.7s. 583 eligible items had no known source.
+Set DPS (verified): 196.0. Weights run: 3.8s. Verify run: 5.7s. 583 eligible items had no known source.
 
 Race sweep: night-elf 196.0 ± 0.2, high-order-skyborne 194.7 ± 0.2 (dps); the guide race night-elf is best.
 
@@ -104,7 +104,7 @@ No-known-source sample (15 of 583, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 50 (night-elf, 5532220115101301-00000000000000000000-0540000000000000)
 
-Set DPS (verified): 289.5. Weights run: 4.8s. Verify run: 12.4s. 775 eligible items had no known source.
+Set DPS (verified): 289.5. Weights run: 3.9s. Verify run: 9.7s. 775 eligible items had no known source.
 
 Race sweep: night-elf 289.5 ± 0.3, high-order-skyborne 288.2 ± 0.3 (dps); the guide race night-elf is best.
 
@@ -136,7 +136,7 @@ No-known-source sample (15 of 775, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 60 (night-elf, 5532220115101301-00000000000000000000-5553010000000000)
 
-Set DPS (verified): 436.9. Weights run: 4.2s. Verify run: 34.0s. 2071 eligible items had no known source.
+Set DPS (verified): 436.9. Weights run: 3.2s. Verify run: 27.2s. 2073 eligible items had no known source.
 
 Race sweep: night-elf 436.9 ± 0.4, high-order-skyborne 436.0 ± 0.4 (dps); the guide race night-elf is best.
 
@@ -164,11 +164,11 @@ Stat weights (normalized to spell_power = 1.0, error under 25% of the weight to 
 
 **New at 60:** head: Spellweaver's Turban; neck: Nacreous Shell Necklace; back: Arcanoweave Cloak; chest: Ironfeather Breastplate; wrist: Dryad's Wrist Bindings; waist: Elunite Cord; legs: Ironfeather Leggings; feet: Omnicast Boots; finger1: Channeler's Ring; finger2: Maiden's Circle; trinket1: Weakness Analyzer; trinket2: Eye of the Beast; main_hand: Hand of Edward the Odd; off_hand: Therazane's Touch
 
-No-known-source sample (15 of 2071, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2314 Toughened Leather Armor; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3738 Brewing Rod; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4797 Fiery Cloak; 4798 Heavy Runed Cloak; 4799 Antiquated Cloak; 4964 Goblin Smasher; 4988 Burning Obsidian Band
+No-known-source sample (15 of 2073, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2314 Toughened Leather Armor; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3738 Brewing Rod; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4797 Fiery Cloak; 4798 Heavy Runed Cloak; 4799 Antiquated Cloak; 4964 Goblin Smasher; 4988 Burning Obsidian Band
 
 ### Band 60, raid preset (night-elf, 5532220115001351-00000000000000000000-5250030000000000)
 
-Set DPS (verified): 781.8. Weights run: 3.7s. Verify run: 32.9s. 2071 eligible items had no known source.
+Set DPS (verified): 781.8. Weights run: 2.9s. Verify run: 25.7s. 2073 eligible items had no known source.
 
 Race sweep: high-order-skyborne 782.1 ± 0.6, night-elf 781.8 ± 0.7 (dps); high-order-skyborne beats the guide race night-elf by 0.3 (0.04%) ± 0.9, inside error.
 
@@ -196,13 +196,13 @@ Stat weights (normalized to spell_power = 1.0, error under 25% of the weight to 
 
 **New at 60:** head: Spellweaver's Turban; neck: Nacreous Shell Necklace; shoulder: Mantle of the Timbermaw; back: Arcanoweave Cloak; chest: Robes of Dark Summons; wrist: Dryad's Wrist Bindings; waist: Highlander's Cloth Girdle; legs: Sentinel's Silk Leggings; feet: Sergeant Major's Crackling Leather Boots; finger1: Rune Band of Wizardry; finger2: Channeler's Ring; trinket1: Eye of the Beast; trinket2: Weakness Analyzer; main_hand: Ironbark Staff; ranged: Idol of the Moon
 
-No-known-source sample (15 of 2071, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2314 Toughened Leather Armor; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3738 Brewing Rod; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4797 Fiery Cloak; 4798 Heavy Runed Cloak; 4799 Antiquated Cloak; 4964 Goblin Smasher; 4988 Burning Obsidian Band
+No-known-source sample (15 of 2073, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2314 Toughened Leather Armor; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3738 Brewing Rod; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4797 Fiery Cloak; 4798 Heavy Runed Cloak; 4799 Antiquated Cloak; 4964 Goblin Smasher; 4988 Burning Obsidian Band
 
 ## Horde
 
 ### Band 20 (tauren, 5231000000000000-00000000000000000000-0000000000000000)
 
-Set DPS (verified): 44.2. Weights run: 4.2s. Verify run: 6.9s. 247 eligible items had no known source.
+Set DPS (verified): 44.2. Weights run: 3.3s. Verify run: 5.4s. 247 eligible items had no known source.
 
 Race sweep: windshaper-skyborne 45.2 ± 0.0, tauren 44.2 ± 0.1 (dps); windshaper-skyborne beats the guide race tauren by 1.0 (2.38%) ± 0.1, beyond error.
 
@@ -234,7 +234,7 @@ No-known-source sample (15 of 247, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 30 (tauren, 5232220113000000-00000000000000000000-0000000000000000)
 
-Set DPS (verified): 82.1. Weights run: 4.4s. Verify run: 7.5s. 426 eligible items had no known source.
+Set DPS (verified): 82.1. Weights run: 3.5s. Verify run: 5.7s. 426 eligible items had no known source.
 
 Race sweep: windshaper-skyborne 83.4 ± 0.1, tauren 82.1 ± 0.1 (dps); windshaper-skyborne beats the guide race tauren by 1.4 (1.66%) ± 0.1, beyond error.
 
@@ -266,7 +266,7 @@ No-known-source sample (15 of 426, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 40 (tauren, 5432220115101301-00000000000000000000-0000000000000000)
 
-Set DPS (verified): 193.3. Weights run: 5.0s. Verify run: 7.4s. 582 eligible items had no known source.
+Set DPS (verified): 193.3. Weights run: 3.8s. Verify run: 5.3s. 582 eligible items had no known source.
 
 Race sweep: windshaper-skyborne 194.7 ± 0.2, tauren 193.3 ± 0.2 (dps); windshaper-skyborne beats the guide race tauren by 1.4 (0.72%) ± 0.3, beyond error.
 
@@ -298,7 +298,7 @@ No-known-source sample (15 of 582, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 50 (tauren, 5532220115101301-00000000000000000000-0540000000000000)
 
-Set DPS (verified): 286.2. Weights run: 4.8s. Verify run: 12.5s. 774 eligible items had no known source.
+Set DPS (verified): 286.2. Weights run: 3.9s. Verify run: 9.5s. 774 eligible items had no known source.
 
 Race sweep: windshaper-skyborne 288.8 ± 0.3, tauren 286.2 ± 0.3 (dps); windshaper-skyborne beats the guide race tauren by 2.6 (0.92%) ± 0.4, beyond error.
 
@@ -330,7 +330,7 @@ No-known-source sample (15 of 774, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 60 (tauren, 5532220115101301-00000000000000000000-5553010000000000)
 
-Set DPS (verified): 431.0. Weights run: 4.2s. Verify run: 35.2s. 2075 eligible items had no known source.
+Set DPS (verified): 431.0. Weights run: 3.2s. Verify run: 27.3s. 2077 eligible items had no known source.
 
 Race sweep: windshaper-skyborne 434.7 ± 0.4, tauren 431.0 ± 0.4 (dps); windshaper-skyborne beats the guide race tauren by 3.7 (0.85%) ± 0.6, beyond error.
 
@@ -358,11 +358,11 @@ Stat weights (normalized to spell_power = 1.0, error under 25% of the weight to 
 
 **New at 60:** head: Spellweaver's Turban; neck: Nacreous Shell Necklace; back: Arcanoweave Cloak; chest: Ironfeather Breastplate; wrist: Dryad's Wrist Bindings; waist: Elunite Cord; legs: Ironfeather Leggings; feet: Omnicast Boots; finger1: Channeler's Ring; finger2: Maiden's Circle; trinket1: Second Wind; trinket2: Weakness Analyzer; main_hand: Hand of Edward the Odd; off_hand: Therazane's Touch
 
-No-known-source sample (15 of 2075, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2314 Toughened Leather Armor; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3738 Brewing Rod; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4988 Burning Obsidian Band; 4989 Mage Dragon Robe; 4990 Scorched Bands; 5000 Coral Band
+No-known-source sample (15 of 2077, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2314 Toughened Leather Armor; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3738 Brewing Rod; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4988 Burning Obsidian Band; 4989 Mage Dragon Robe; 4990 Scorched Bands; 5000 Coral Band
 
 ### Band 60, raid preset (tauren, 5532220115001351-00000000000000000000-5250030000000000)
 
-Set DPS (verified): 771.9. Weights run: 3.7s. Verify run: 33.8s. 2075 eligible items had no known source.
+Set DPS (verified): 771.9. Weights run: 2.9s. Verify run: 26.2s. 2077 eligible items had no known source.
 
 Race sweep: windshaper-skyborne 780.9 ± 0.6, tauren 771.9 ± 0.7 (dps); windshaper-skyborne beats the guide race tauren by 9.0 (1.17%) ± 0.9, beyond error.
 
@@ -390,5 +390,5 @@ Stat weights (normalized to spell_power = 1.0, error under 25% of the weight to 
 
 **New at 60:** head: Spellweaver's Turban; neck: Nacreous Shell Necklace; shoulder: Mantle of the Timbermaw; back: Arcanoweave Cloak; chest: Robes of Dark Summons; wrist: Dryad's Wrist Bindings; waist: Defiler's Cloth Girdle; legs: Ironfeather Leggings; finger1: Rune Band of Wizardry; finger2: Channeler's Ring; trinket1: Weakness Analyzer; trinket2: Eye of the Beast; main_hand: Ironbark Staff; ranged: Idol of the Moon
 
-No-known-source sample (15 of 2075, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2314 Toughened Leather Armor; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3738 Brewing Rod; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4988 Burning Obsidian Band; 4989 Mage Dragon Robe; 4990 Scorched Bands; 5000 Coral Band
+No-known-source sample (15 of 2077, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2314 Toughened Leather Armor; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3738 Brewing Rod; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4988 Burning Obsidian Band; 4989 Mage Dragon Robe; 4990 Scorched Bands; 5000 Coral Band
 

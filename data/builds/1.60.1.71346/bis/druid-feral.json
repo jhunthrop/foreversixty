@@ -1,8 +1,8 @@
 {
   "spec": "druid-feral",
   "build": "1.60.1.71346",
-  "engine_version": "a656e5428",
-  "generated_at": "2026-12-10T20:38:34Z",
+  "engine_version": "78d1f00bf",
+  "generated_at": "2026-12-11T00:04:20Z",
   "bands": [
     {
       "spec": "druid-feral",
@@ -1041,8 +1041,8 @@
         "finger2: Demon Band",
         "main_hand: Smite's Mighty Hammer"
       ],
-      "weights_run_seconds": 6.5866610770000005,
-      "verify_run_seconds": 10.535572241999999,
+      "weights_run_seconds": 5.145664416,
+      "verify_run_seconds": 8.058202758,
       "coverage": {
         "back": {
           "eligible": 104,
@@ -2196,8 +2196,8 @@
         "finger2: Demon Band",
         "main_hand: Smite's Mighty Hammer"
       ],
-      "weights_run_seconds": 6.5866610770000005,
-      "verify_run_seconds": 10.440500251,
+      "weights_run_seconds": 5.145664416,
+      "verify_run_seconds": 8.11629189,
       "coverage": {
         "back": {
           "eligible": 105,
@@ -3458,8 +3458,8 @@
         "finger2: Thunderbrow Ring",
         "main_hand: Manual Crowd Pummeler"
       ],
-      "weights_run_seconds": 7.130709873,
-      "verify_run_seconds": 8.517188891,
+      "weights_run_seconds": 5.819850458,
+      "verify_run_seconds": 6.63984576,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -4723,8 +4723,8 @@
         "finger2: Thunderbrow Ring",
         "main_hand: Manual Crowd Pummeler"
       ],
-      "weights_run_seconds": 7.130709873,
-      "verify_run_seconds": 8.318705946,
+      "weights_run_seconds": 5.819850458,
+      "verify_run_seconds": 6.547926479999999,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -6045,8 +6045,8 @@
         "trinket2: Gill's Gills",
         "main_hand: Thornstone Sledgehammer"
       ],
-      "weights_run_seconds": 8.918137873,
-      "verify_run_seconds": 21.052740739999997,
+      "weights_run_seconds": 6.7592797650000005,
+      "verify_run_seconds": 15.672161536,
       "coverage": {
         "back": {
           "eligible": 257,
@@ -7351,8 +7351,8 @@
         "trinket2: Ankh of Life",
         "main_hand: Thornstone Sledgehammer"
       ],
-      "weights_run_seconds": 8.918137873,
-      "verify_run_seconds": 25.892610215,
+      "weights_run_seconds": 6.7592797650000005,
+      "verify_run_seconds": 19.311142439999998,
       "coverage": {
         "back": {
           "eligible": 259,
@@ -8896,8 +8896,8 @@
         "trinket2: Thunderbrew's Boot Flask",
         "main_hand: Thorium Greatmace"
       ],
-      "weights_run_seconds": 9.013745392,
-      "verify_run_seconds": 31.94395539,
+      "weights_run_seconds": 6.807243617,
+      "verify_run_seconds": 23.953576319,
       "coverage": {
         "back": {
           "eligible": 331,
@@ -10458,8 +10458,8 @@
         "trinket2: Molten Heart of the Mountain",
         "main_hand: Thorium Greatmace"
       ],
-      "weights_run_seconds": 9.013745392,
-      "verify_run_seconds": 22.760968202,
+      "weights_run_seconds": 6.807243617,
+      "verify_run_seconds": 17.569704797,
       "coverage": {
         "back": {
           "eligible": 336,
@@ -12078,7 +12078,7 @@
           "changed_slots": 0
         }
       },
-      "no_source_count": 2071,
+      "no_source_count": 2073,
       "no_source_sample": [
         "1189 Overseer's Ring",
         "1216 Frost Bracers",
@@ -12114,8 +12114,8 @@
         "main_hand: The Unstoppable Force",
         "ranged: Idol of the Dream"
       ],
-      "weights_run_seconds": 9.034697279,
-      "verify_run_seconds": 41.998033508,
+      "weights_run_seconds": 6.863846917,
+      "verify_run_seconds": 31.930951922,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -12177,7 +12177,7 @@
           "sourced": 20
         },
         "shoulder": {
-          "eligible": 354,
+          "eligible": 355,
           "sourced": 244,
           "rare_spawn_skipped": 3
         },
@@ -12197,7 +12197,7 @@
           "rare_spawn_skipped": 8
         },
         "wrist": {
-          "eligible": 352,
+          "eligible": 353,
           "sourced": 232,
           "rare_spawn_skipped": 7
         }
@@ -13732,7 +13732,7 @@
           "changed_slots": 0
         }
       },
-      "no_source_count": 2075,
+      "no_source_count": 2077,
       "no_source_sample": [
         "1189 Overseer's Ring",
         "1216 Frost Bracers",
@@ -13768,8 +13768,8 @@
         "main_hand: The Unstoppable Force",
         "ranged: Idol of the Dream"
       ],
-      "weights_run_seconds": 9.034697279,
-      "verify_run_seconds": 39.481013191,
+      "weights_run_seconds": 6.863846917,
+      "verify_run_seconds": 31.062341193,
       "coverage": {
         "back": {
           "eligible": 484,
@@ -13831,7 +13831,7 @@
           "sourced": 20
         },
         "shoulder": {
-          "eligible": 352,
+          "eligible": 353,
           "sourced": 243,
           "rare_spawn_skipped": 3
         },
@@ -13851,7 +13851,7 @@
           "rare_spawn_skipped": 8
         },
         "wrist": {
-          "eligible": 355,
+          "eligible": 356,
           "sourced": 237,
           "rare_spawn_skipped": 7
         }
@@ -15408,7 +15408,7 @@
           "changed_slots": 0
         }
       },
-      "no_source_count": 2071,
+      "no_source_count": 2073,
       "no_source_sample": [
         "1189 Overseer's Ring",
         "1216 Frost Bracers",
@@ -15444,8 +15444,8 @@
         "main_hand: The Unstoppable Force",
         "ranged: Idol of the Dream"
       ],
-      "weights_run_seconds": 8.919248413,
-      "verify_run_seconds": 70.730722368,
+      "weights_run_seconds": 6.750844031,
+      "verify_run_seconds": 53.449099980999996,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -15507,7 +15507,7 @@
           "sourced": 20
         },
         "shoulder": {
-          "eligible": 354,
+          "eligible": 355,
           "sourced": 244,
           "rare_spawn_skipped": 3
         },
@@ -15527,7 +15527,7 @@
           "rare_spawn_skipped": 8
         },
         "wrist": {
-          "eligible": 352,
+          "eligible": 353,
           "sourced": 232,
           "rare_spawn_skipped": 7
         }
@@ -17070,7 +17070,7 @@
           "changed_slots": 0
         }
       },
-      "no_source_count": 2075,
+      "no_source_count": 2077,
       "no_source_sample": [
         "1189 Overseer's Ring",
         "1216 Frost Bracers",
@@ -17106,8 +17106,8 @@
         "main_hand: The Unstoppable Force",
         "ranged: Idol of the Dream"
       ],
-      "weights_run_seconds": 8.919248413,
-      "verify_run_seconds": 68.435379662,
+      "weights_run_seconds": 6.750844031,
+      "verify_run_seconds": 51.840023474,
       "coverage": {
         "back": {
           "eligible": 484,
@@ -17169,7 +17169,7 @@
           "sourced": 20
         },
         "shoulder": {
-          "eligible": 352,
+          "eligible": 353,
           "sourced": 243,
           "rare_spawn_skipped": 3
         },
@@ -17189,7 +17189,7 @@
           "rare_spawn_skipped": 8
         },
         "wrist": {
-          "eligible": 355,
+          "eligible": 356,
           "sourced": 237,
           "rare_spawn_skipped": 7
         }

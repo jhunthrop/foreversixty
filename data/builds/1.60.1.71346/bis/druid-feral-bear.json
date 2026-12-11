@@ -1,8 +1,8 @@
 {
   "spec": "druid-feral-bear",
   "build": "1.60.1.71346",
-  "engine_version": "a656e5428",
-  "generated_at": "2026-12-10T20:42:43Z",
+  "engine_version": "78d1f00bf",
+  "generated_at": "2026-12-11T00:07:29Z",
   "bands": [
     {
       "spec": "druid-feral-bear",
@@ -1288,8 +1288,8 @@
         "trinket1: Rune of Duty",
         "main_hand: Rakzur Club"
       ],
-      "weights_run_seconds": 4.640620226,
-      "verify_run_seconds": 5.454252857,
+      "weights_run_seconds": 3.5243185009999998,
+      "verify_run_seconds": 4.266259304,
       "coverage": {
         "back": {
           "eligible": 104,
@@ -2659,8 +2659,8 @@
         "trinket1: Rune of Duty",
         "main_hand: Rakzur Club"
       ],
-      "weights_run_seconds": 4.640620226,
-      "verify_run_seconds": 5.413559177,
+      "weights_run_seconds": 3.5243185009999998,
+      "verify_run_seconds": 4.21678782,
       "coverage": {
         "back": {
           "eligible": 105,
@@ -4150,8 +4150,8 @@
         "trinket2: Rune of Duty",
         "main_hand: Viscous Hammer"
       ],
-      "weights_run_seconds": 4.106093624,
-      "verify_run_seconds": 7.936321925,
+      "weights_run_seconds": 3.150608275,
+      "verify_run_seconds": 6.212516509,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -5601,8 +5601,8 @@
         "trinket2: Defiler's Talisman",
         "main_hand: Viscous Hammer"
       ],
-      "weights_run_seconds": 4.106093624,
-      "verify_run_seconds": 7.536535078,
+      "weights_run_seconds": 3.150608275,
+      "verify_run_seconds": 5.739150920999999,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -7228,8 +7228,8 @@
         "trinket2: Talisman of Arathor",
         "main_hand: Ironshod Bludgeon"
       ],
-      "weights_run_seconds": 4.357170098,
-      "verify_run_seconds": 8.532945617,
+      "weights_run_seconds": 3.322608267,
+      "verify_run_seconds": 6.461864481999999,
       "coverage": {
         "back": {
           "eligible": 257,
@@ -8851,8 +8851,8 @@
         "trinket2: Defiler's Talisman",
         "main_hand: Cragwood Maul"
       ],
-      "weights_run_seconds": 4.357170098,
-      "verify_run_seconds": 8.442603478999999,
+      "weights_run_seconds": 3.322608267,
+      "verify_run_seconds": 6.180669345,
       "coverage": {
         "back": {
           "eligible": 259,
@@ -10577,8 +10577,8 @@
         "trinket2: Talisman of Arathor",
         "main_hand: Warden Staff"
       ],
-      "weights_run_seconds": 4.233363785,
-      "verify_run_seconds": 5.80087566,
+      "weights_run_seconds": 3.255509429,
+      "verify_run_seconds": 4.587393522999999,
       "coverage": {
         "back": {
           "eligible": 331,
@@ -12233,8 +12233,8 @@
         "trinket2: Defiler's Talisman",
         "main_hand: Warden Staff"
       ],
-      "weights_run_seconds": 4.233363785,
-      "verify_run_seconds": 7.24283932,
+      "weights_run_seconds": 3.255509429,
+      "verify_run_seconds": 5.72105044,
       "coverage": {
         "back": {
           "eligible": 336,
@@ -13927,7 +13927,7 @@
           "waist"
         ]
       },
-      "no_source_count": 2071,
+      "no_source_count": 2073,
       "no_source_sample": [
         "1189 Overseer's Ring",
         "1216 Frost Bracers",
@@ -13963,8 +13963,8 @@
         "main_hand: The Unstoppable Force",
         "ranged: Idol of Brutality"
       ],
-      "weights_run_seconds": 8.304334755,
-      "verify_run_seconds": 48.754294411000004,
+      "weights_run_seconds": 6.186980688,
+      "verify_run_seconds": 36.713522007,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -14026,7 +14026,7 @@
           "sourced": 20
         },
         "shoulder": {
-          "eligible": 354,
+          "eligible": 355,
           "sourced": 244,
           "rare_spawn_skipped": 3
         },
@@ -14046,7 +14046,7 @@
           "rare_spawn_skipped": 8
         },
         "wrist": {
-          "eligible": 352,
+          "eligible": 353,
           "sourced": 232,
           "rare_spawn_skipped": 7
         }
@@ -15658,7 +15658,7 @@
           "waist"
         ]
       },
-      "no_source_count": 2075,
+      "no_source_count": 2077,
       "no_source_sample": [
         "1189 Overseer's Ring",
         "1216 Frost Bracers",
@@ -15693,8 +15693,8 @@
         "trinket2: Defiler's Talisman",
         "main_hand: The Unstoppable Force"
       ],
-      "weights_run_seconds": 8.304334755,
-      "verify_run_seconds": 49.169854181999995,
+      "weights_run_seconds": 6.186980688,
+      "verify_run_seconds": 37.137120582,
       "coverage": {
         "back": {
           "eligible": 484,
@@ -15756,7 +15756,7 @@
           "sourced": 20
         },
         "shoulder": {
-          "eligible": 352,
+          "eligible": 353,
           "sourced": 243,
           "rare_spawn_skipped": 3
         },
@@ -15776,7 +15776,7 @@
           "rare_spawn_skipped": 8
         },
         "wrist": {
-          "eligible": 355,
+          "eligible": 356,
           "sourced": 237,
           "rare_spawn_skipped": 7
         }
@@ -17373,7 +17373,7 @@
           "trinket2"
         ]
       },
-      "no_source_count": 2071,
+      "no_source_count": 2073,
       "no_source_sample": [
         "1189 Overseer's Ring",
         "1216 Frost Bracers",
@@ -17409,8 +17409,8 @@
         "main_hand: Headmaster's Charge",
         "ranged: Idol of Brutality"
       ],
-      "weights_run_seconds": 8.916533262,
-      "verify_run_seconds": 50.615142497,
+      "weights_run_seconds": 6.632782011,
+      "verify_run_seconds": 38.207548633,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -17472,7 +17472,7 @@
           "sourced": 20
         },
         "shoulder": {
-          "eligible": 354,
+          "eligible": 355,
           "sourced": 244,
           "rare_spawn_skipped": 3
         },
@@ -17492,7 +17492,7 @@
           "rare_spawn_skipped": 8
         },
         "wrist": {
-          "eligible": 352,
+          "eligible": 353,
           "sourced": 232,
           "rare_spawn_skipped": 7
         }
@@ -19085,7 +19085,7 @@
           "trinket2"
         ]
       },
-      "no_source_count": 2075,
+      "no_source_count": 2077,
       "no_source_sample": [
         "1189 Overseer's Ring",
         "1216 Frost Bracers",
@@ -19121,8 +19121,8 @@
         "main_hand: The Unstoppable Force",
         "ranged: Idol of Brutality"
       ],
-      "weights_run_seconds": 8.916533262,
-      "verify_run_seconds": 50.368709382999995,
+      "weights_run_seconds": 6.632782011,
+      "verify_run_seconds": 38.245104694,
       "coverage": {
         "back": {
           "eligible": 484,
@@ -19184,7 +19184,7 @@
           "sourced": 20
         },
         "shoulder": {
-          "eligible": 352,
+          "eligible": 353,
           "sourced": 243,
           "rare_spawn_skipped": 3
         },
@@ -19204,7 +19204,7 @@
           "rare_spawn_skipped": 8
         },
         "wrist": {
-          "eligible": 355,
+          "eligible": 356,
           "sourced": 237,
           "rare_spawn_skipped": 7
         }
