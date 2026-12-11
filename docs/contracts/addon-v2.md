@@ -466,7 +466,7 @@ Notes for the reader:
   every reader forgives a section it does not know, while a third field would make today's readers
   refuse the code or drop the guild. Display text only; nothing trusts a rank by its name (the rank
   index stays the fact). Absent where the client cannot read the names. The site's FS1 reader
-  (`web/src/lib/planner/fs1.ts`) reads it into `guild.rankNames`.
+  (`web/src/lib/fs1/fs1.ts`) reads it into `guild.rankNames`.
 - `export.score_visible` (added 2026-11-08) is `false` when the player turned off "Show my Forever
   Score to others" in Settings, absent (visible) otherwise. The site keeps the choice per character
   and leaves a hidden character out of the nightly Data addon (contract 5), so no other player's
