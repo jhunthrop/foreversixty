@@ -24,8 +24,8 @@ local function readFixture(name)
 	error("fixture not found: " .. name, 2)
 end
 
--- Contract 3's eight message types. L2.6 replaces this list with L.inboxTypes.
-local INBOX_TYPES = { "build", "upgrade", "weights", "sim_result", "last_raid", "loot_values", "guild", "ack" }
+-- Contract 3's seven message types. L2.6 replaces this list with L.inboxTypes.
+local INBOX_TYPES = { "upgrade", "weights", "sim_result", "last_raid", "loot_values", "guild", "ack" }
 
 -- Contract 2: every FS1 type with the number of "|"-separated fields after the type.
 local FS1_FIELDS = {
@@ -172,7 +172,6 @@ describe("the v2 wire contracts, addon side", function()
 		-- Contract 3's exact key set for every message type, so a renamed or dropped field
 		-- (loss_seconds, export_seen_at, report_id, ...) fails here and not in a later lane.
 		local KEYS = {
-			build = { "character", "code", "name", "type" },
 			upgrade = { "character", "delta", "item_id", "item_name", "slot", "source", "type", "unit" },
 			weights = { "caps", "character", "dps_per_point", "export_seen_at", "generated_at", "spec", "type", "weights" },
 			sim_result = { "character", "dps", "error", "generated_at", "slots", "spec", "type" },
@@ -186,7 +185,7 @@ describe("the v2 wire contracts, addon side", function()
 			sim_result = { list = "slots", keys = { "delta", "item_id", "slot" } },
 			last_raid = {
 				list = "bosses",
-				keys = { "adherence", "biggest_loss", "consumables_missed", "deaths", "loss_seconds",
+				keys = { "biggest_loss", "consumables_missed", "deaths", "loss_seconds",
 					"name", "percentile" },
 			},
 		}
@@ -230,19 +229,6 @@ describe("the v2 wire contracts, addon side", function()
 			assert.is_true(count >= 1)
 		end)
 
-		it("keeps the legacy builds list beside the build messages", function()
-			assert.are.equal(1, #inbox.builds)
-			local legacy, message = inbox.builds[1], nil
-			for _, m in ipairs(inbox.messages) do
-				if m.type == "build" then
-					message = m
-				end
-			end
-			assert.are.equal(legacy.name, message.name)
-			assert.are.equal(legacy.code, message.code)
-			assert.are.equal(legacy.character, message.character)
-		end)
-
 		it("gives upgrade and loot_values a unit of dps or score", function()
 			local units = set({ "dps", "score" })
 			for _, message in ipairs(inbox.messages) do
@@ -280,11 +266,11 @@ describe("the v2 wire contracts, addon side", function()
 			assert.are.equal("FS1:", request.gear_code:sub(1, 4))
 		end)
 
-		it("carries roster members with exactly the seven contract fields", function()
+		it("carries roster members with exactly the six contract fields", function()
 			assert.is_string(outbox.roster_snapshot.guild)
 			assert.is_true(#outbox.roster_snapshot.members >= 1)
 			for _, member in ipairs(outbox.roster_snapshot.members) do
-				assert.are.same({ "build", "class", "gear_gap", "level", "name", "seen_at", "spec" }, sortedKeys(member))
+				assert.are.same({ "class", "gear_gap", "level", "name", "seen_at", "spec" }, sortedKeys(member))
 				assert.is_truthy(member.seen_at:match("^%d%d%d%d%-%d%d%-%d%d %d%d:%d%d$"))
 			end
 		end)
