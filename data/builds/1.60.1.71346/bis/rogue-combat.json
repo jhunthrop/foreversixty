@@ -1,8 +1,8 @@
 {
   "spec": "rogue-combat",
   "build": "1.60.1.71346",
-  "engine_version": "a656e5428",
-  "generated_at": "2026-12-10T20:40:43Z",
+  "engine_version": "78d1f00bf",
+  "generated_at": "2026-12-11T00:11:41Z",
   "bands": [
     {
       "spec": "rogue-combat",
@@ -1174,8 +1174,8 @@
         "off_hand: Assassin's Blade",
         "ranged: Lil Timmy's Peashooter"
       ],
-      "weights_run_seconds": 4.153546851,
-      "verify_run_seconds": 11.663659664999999,
+      "weights_run_seconds": 4.95203518,
+      "verify_run_seconds": 12.692488311,
       "coverage": {
         "back": {
           "eligible": 104,
@@ -2433,8 +2433,8 @@
         "off_hand: Assassin's Blade",
         "ranged: Lil Timmy's Peashooter"
       ],
-      "weights_run_seconds": 4.153546851,
-      "verify_run_seconds": 11.076713917,
+      "weights_run_seconds": 4.95203518,
+      "verify_run_seconds": 11.674696072,
       "coverage": {
         "back": {
           "eligible": 105,
@@ -3806,8 +3806,8 @@
         "off_hand: Claw of the Shadowmancer",
         "ranged: Golemsight Long Gun"
       ],
-      "weights_run_seconds": 4.317362932,
-      "verify_run_seconds": 8.640780864,
+      "weights_run_seconds": 5.063267025,
+      "verify_run_seconds": 9.355819782000001,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -5179,8 +5179,8 @@
         "off_hand: Claw of the Shadowmancer",
         "ranged: Golemsight Long Gun"
       ],
-      "weights_run_seconds": 4.317362932,
-      "verify_run_seconds": 9.13861531,
+      "weights_run_seconds": 5.063267025,
+      "verify_run_seconds": 10.289731676999999,
       "coverage": {
         "back": {
           "eligible": 186,
@@ -6604,8 +6604,8 @@
         "off_hand: Kroog's Backscratcher",
         "ranged: The Silencer"
       ],
-      "weights_run_seconds": 4.637292217,
-      "verify_run_seconds": 16.588508634,
+      "weights_run_seconds": 5.447341626,
+      "verify_run_seconds": 18.65369783,
       "coverage": {
         "back": {
           "eligible": 257,
@@ -8026,8 +8026,8 @@
         "off_hand: Kroog's Backscratcher",
         "ranged: The Silencer"
       ],
-      "weights_run_seconds": 4.637292217,
-      "verify_run_seconds": 18.683499562,
+      "weights_run_seconds": 5.447341626,
+      "verify_run_seconds": 20.483379549,
       "coverage": {
         "back": {
           "eligible": 259,
@@ -9658,8 +9658,8 @@
         "off_hand: Julie's Dagger",
         "ranged: Precisely Calibrated Boomstick"
       ],
-      "weights_run_seconds": 4.599086556,
-      "verify_run_seconds": 17.663139274,
+      "weights_run_seconds": 5.319154883,
+      "verify_run_seconds": 18.47113367,
       "coverage": {
         "back": {
           "eligible": 332,
@@ -11330,8 +11330,8 @@
         "off_hand: Julie's Dagger",
         "ranged: Precisely Calibrated Boomstick"
       ],
-      "weights_run_seconds": 4.599086556,
-      "verify_run_seconds": 17.300857517,
+      "weights_run_seconds": 5.319154883,
+      "verify_run_seconds": 18.174308537,
       "coverage": {
         "back": {
           "eligible": 337,
@@ -13015,7 +13015,7 @@
           "changed_slots": 0
         }
       },
-      "no_source_count": 2000,
+      "no_source_count": 2002,
       "no_source_sample": [
         "1189 Overseer's Ring",
         "1216 Frost Bracers",
@@ -13051,8 +13051,8 @@
         "off_hand: Alcor's Sunrazor",
         "ranged: Riphook"
       ],
-      "weights_run_seconds": 5.323028499,
-      "verify_run_seconds": 58.824527517,
+      "weights_run_seconds": 6.136539674,
+      "verify_run_seconds": 63.62662106,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -13115,7 +13115,7 @@
           "rare_spawn_skipped": 6
         },
         "shoulder": {
-          "eligible": 324,
+          "eligible": 325,
           "sourced": 238,
           "rare_spawn_skipped": 3
         },
@@ -13135,7 +13135,7 @@
           "rare_spawn_skipped": 8
         },
         "wrist": {
-          "eligible": 338,
+          "eligible": 339,
           "sourced": 232,
           "rare_spawn_skipped": 7
         }
@@ -14757,7 +14757,7 @@
           "changed_slots": 0
         }
       },
-      "no_source_count": 2003,
+      "no_source_count": 2005,
       "no_source_sample": [
         "1189 Overseer's Ring",
         "1216 Frost Bracers",
@@ -14793,8 +14793,8 @@
         "off_hand: Alcor's Sunrazor",
         "ranged: Blackcrow"
       ],
-      "weights_run_seconds": 5.323028499,
-      "verify_run_seconds": 67.72035833300001,
+      "weights_run_seconds": 6.136539674,
+      "verify_run_seconds": 73.88357956899999,
       "coverage": {
         "back": {
           "eligible": 484,
@@ -14857,7 +14857,7 @@
           "rare_spawn_skipped": 6
         },
         "shoulder": {
-          "eligible": 322,
+          "eligible": 323,
           "sourced": 237,
           "rare_spawn_skipped": 3
         },
@@ -14877,7 +14877,7 @@
           "rare_spawn_skipped": 8
         },
         "wrist": {
-          "eligible": 341,
+          "eligible": 342,
           "sourced": 236,
           "rare_spawn_skipped": 7
         }
@@ -16484,7 +16484,7 @@
           "changed_slots": 0
         }
       },
-      "no_source_count": 2000,
+      "no_source_count": 2002,
       "no_source_sample": [
         "1189 Overseer's Ring",
         "1216 Frost Bracers",
@@ -16521,8 +16521,8 @@
         "off_hand: Alcor's Sunrazor",
         "ranged: Riphook"
       ],
-      "weights_run_seconds": 5.639869564,
-      "verify_run_seconds": 72.781622852,
+      "weights_run_seconds": 6.574118788,
+      "verify_run_seconds": 78.816181494,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -16585,7 +16585,7 @@
           "rare_spawn_skipped": 6
         },
         "shoulder": {
-          "eligible": 324,
+          "eligible": 325,
           "sourced": 238,
           "rare_spawn_skipped": 3
         },
@@ -16605,7 +16605,7 @@
           "rare_spawn_skipped": 8
         },
         "wrist": {
-          "eligible": 338,
+          "eligible": 339,
           "sourced": 232,
           "rare_spawn_skipped": 7
         }
@@ -18234,7 +18234,7 @@
           "changed_slots": 0
         }
       },
-      "no_source_count": 2003,
+      "no_source_count": 2005,
       "no_source_sample": [
         "1189 Overseer's Ring",
         "1216 Frost Bracers",
@@ -18271,8 +18271,8 @@
         "off_hand: Alcor's Sunrazor",
         "ranged: Blackcrow"
       ],
-      "weights_run_seconds": 5.639869564,
-      "verify_run_seconds": 76.785309239,
+      "weights_run_seconds": 6.574118788,
+      "verify_run_seconds": 82.13585869,
       "coverage": {
         "back": {
           "eligible": 484,
@@ -18335,7 +18335,7 @@
           "rare_spawn_skipped": 6
         },
         "shoulder": {
-          "eligible": 322,
+          "eligible": 323,
           "sourced": 237,
           "rare_spawn_skipped": 3
         },
@@ -18355,7 +18355,7 @@
           "rare_spawn_skipped": 8
         },
         "wrist": {
-          "eligible": 341,
+          "eligible": 342,
           "sourced": 236,
           "rare_spawn_skipped": 7
         }

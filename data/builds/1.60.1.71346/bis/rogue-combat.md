@@ -8,7 +8,7 @@ Forever unifies melee, ranged and spell hit into one stat. An item's crit rating
 
 ### Band 20 (gnome, 00000000000000000-3113030000000000000-000000000000000000)
 
-Set DPS (verified): 46.4. Weights run: 4.2s. Verify run: 11.7s. 276 eligible items had no known source.
+Set DPS (verified): 46.4. Weights run: 5.0s. Verify run: 12.7s. 276 eligible items had no known source.
 
 Race sweep: night-elf 46.9 ± 0.0, gnome 46.4 ± 0.0, high-order-skyborne 46.3 ± 0.0, human 46.3 ± 0.0, dwarf 45.9 ± 0.0 (dps); night-elf beats the guide race gnome by 0.5 (1.10%) ± 0.1, beyond error.
 
@@ -40,7 +40,7 @@ No-known-source sample (15 of 276, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 30 (gnome, 00000000000000000-3153030000012300000-000000000000000000)
 
-Set DPS (verified): 76.8. Weights run: 4.3s. Verify run: 8.6s. 461 eligible items had no known source.
+Set DPS (verified): 76.8. Weights run: 5.1s. Verify run: 9.4s. 461 eligible items had no known source.
 
 Race sweep: night-elf 77.5 ± 0.1, gnome 76.8 ± 0.1, human 76.8 ± 0.1, high-order-skyborne 76.6 ± 0.1, dwarf 76.3 ± 0.1 (dps); night-elf beats the guide race gnome by 0.7 (0.91%) ± 0.1, beyond error.
 
@@ -72,7 +72,7 @@ No-known-source sample (15 of 461, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 40 (gnome, 00000000000000000-3153030000012321511-000000000000000000)
 
-Set DPS (verified): 143.7. Weights run: 4.6s. Verify run: 16.6s. 637 eligible items had no known source.
+Set DPS (verified): 143.7. Weights run: 5.4s. Verify run: 18.7s. 637 eligible items had no known source.
 
 Race sweep: night-elf 144.2 ± 0.1, gnome 143.7 ± 0.1, human 142.9 ± 0.1, high-order-skyborne 142.9 ± 0.1, dwarf 142.5 ± 0.1 (dps); night-elf beats the guide race gnome by 0.6 (0.40%) ± 0.2, beyond error.
 
@@ -104,7 +104,7 @@ No-known-source sample (15 of 637, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 50 (gnome, 32200000000000000-3153030000012321541-000000000000000000)
 
-Set DPS (verified): 221.6. Weights run: 4.6s. Verify run: 17.7s. 810 eligible items had no known source.
+Set DPS (verified): 221.6. Weights run: 5.3s. Verify run: 18.5s. 810 eligible items had no known source.
 
 Race sweep: night-elf 222.0 ± 0.2, gnome 221.6 ± 0.2, human 220.3 ± 0.2, high-order-skyborne 220.3 ± 0.2, dwarf 219.7 ± 0.2 (dps); night-elf beats the guide race gnome by 0.5 (0.22%) ± 0.2, beyond error.
 
@@ -136,7 +136,7 @@ No-known-source sample (15 of 810, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 60 (gnome, 32530100000000000-3153030000012321541-030000000000000000)
 
-Set DPS (verified): 315.7. Weights run: 5.3s. Verify run: 58.8s. 2000 eligible items had no known source.
+Set DPS (verified): 315.7. Weights run: 6.1s. Verify run: 63.6s. 2002 eligible items had no known source.
 
 Race sweep: gnome 315.7 ± 0.2, night-elf 315.2 ± 0.2, high-order-skyborne 315.0 ± 0.2, human 314.0 ± 0.2, dwarf 313.7 ± 0.2 (dps); the guide race gnome is best.
 
@@ -164,11 +164,11 @@ Stat weights (normalized to attack_power = 1.0, error under 25% of the weight to
 
 **New at 60:** head: Darkmantle Cap; neck: Mark of Fordring; shoulder: Highlander's Leather Shoulders; back: Cape of the Black Baron; chest: Dawn Armor; wrist: Forest Stalker's Bracers; waist: Assassin's Waistguard; legs: Sentinel's Leather Pants; feet: Pads of the Dread Wolf; finger1: Don Julio's Band; finger2: Cutthroat's Signet; trinket1: Behemoth Bones; trinket2: Blackhand's Breadth; main_hand: Felstriker; off_hand: Alcor's Sunrazor; ranged: Riphook
 
-No-known-source sample (15 of 2000, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2314 Toughened Leather Armor; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 4110 Master Hunter's Bow; 4111 Master Hunter's Rifle; 4116 Olmann Sewar; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4763 Blackwood Recurve Bow; 4797 Fiery Cloak; 4798 Heavy Runed Cloak
+No-known-source sample (15 of 2002, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2314 Toughened Leather Armor; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 4110 Master Hunter's Bow; 4111 Master Hunter's Rifle; 4116 Olmann Sewar; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4763 Blackwood Recurve Bow; 4797 Fiery Cloak; 4798 Heavy Runed Cloak
 
 ### Band 60, raid preset (gnome, 00520300200000000-3043030002012321451-005000000000000000)
 
-Set DPS (verified): 926.2. Weights run: 5.6s. Verify run: 72.8s. 2000 eligible items had no known source.
+Set DPS (verified): 926.2. Weights run: 6.6s. Verify run: 78.8s. 2002 eligible items had no known source.
 
 Race sweep: gnome 926.2 ± 0.7, high-order-skyborne 925.4 ± 0.7, night-elf 920.9 ± 0.6, human 918.3 ± 0.6, dwarf 916.4 ± 0.7 (dps); the guide race gnome is best.
 
@@ -196,13 +196,13 @@ Stat weights (normalized to attack_power = 1.0, error under 25% of the weight to
 
 **New at 60:** head: Darkmantle Cap; neck: Mark of Fordring; shoulder: Theramore Pauldrons; back: Cape of the Black Baron; chest: Darkmantle Tunic; wrist: Darkmantle Bracers; hands: Darkmantle Gloves; waist: Assassin's Waistguard; legs: Sentinel's Leather Pants; feet: Swiftwalker Boots; finger1: Don Julio's Band; finger2: Cutthroat's Signet; trinket1: Smolderweb's Eye; trinket2: Behemoth Bones; main_hand: Felstriker; off_hand: Alcor's Sunrazor; ranged: Riphook
 
-No-known-source sample (15 of 2000, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2314 Toughened Leather Armor; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 4110 Master Hunter's Bow; 4111 Master Hunter's Rifle; 4116 Olmann Sewar; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4763 Blackwood Recurve Bow; 4797 Fiery Cloak; 4798 Heavy Runed Cloak
+No-known-source sample (15 of 2002, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2314 Toughened Leather Armor; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 4110 Master Hunter's Bow; 4111 Master Hunter's Rifle; 4116 Olmann Sewar; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4763 Blackwood Recurve Bow; 4797 Fiery Cloak; 4798 Heavy Runed Cloak
 
 ## Horde
 
 ### Band 20 (undead, 00000000000000000-3113030000000000000-000000000000000000)
 
-Set DPS (verified): 47.0. Weights run: 4.2s. Verify run: 11.1s. 274 eligible items had no known source.
+Set DPS (verified): 47.0. Weights run: 5.0s. Verify run: 11.7s. 274 eligible items had no known source.
 
 Race sweep: undead 47.0 ± 0.0, troll 46.3 ± 0.0, windshaper-skyborne 46.2 ± 0.0, orc 45.8 ± 0.0 (dps); the guide race undead is best.
 
@@ -234,7 +234,7 @@ No-known-source sample (15 of 274, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 30 (undead, 00000000000000000-3153030000012300000-000000000000000000)
 
-Set DPS (verified): 77.5. Weights run: 4.3s. Verify run: 9.1s. 461 eligible items had no known source.
+Set DPS (verified): 77.5. Weights run: 5.1s. Verify run: 10.3s. 461 eligible items had no known source.
 
 Race sweep: undead 77.5 ± 0.1, troll 76.7 ± 0.1, windshaper-skyborne 76.6 ± 0.1, orc 76.3 ± 0.1 (dps); the guide race undead is best.
 
@@ -266,7 +266,7 @@ No-known-source sample (15 of 461, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 40 (undead, 00000000000000000-3153030000012321511-000000000000000000)
 
-Set DPS (verified): 144.5. Weights run: 4.6s. Verify run: 18.7s. 635 eligible items had no known source.
+Set DPS (verified): 144.5. Weights run: 5.4s. Verify run: 20.5s. 635 eligible items had no known source.
 
 Race sweep: undead 144.5 ± 0.1, windshaper-skyborne 142.9 ± 0.1, troll 142.7 ± 0.1, orc 142.2 ± 0.1 (dps); the guide race undead is best.
 
@@ -298,7 +298,7 @@ No-known-source sample (15 of 635, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 50 (undead, 32200000000000000-3153030000012321541-000000000000000000)
 
-Set DPS (verified): 225.7. Weights run: 4.6s. Verify run: 17.3s. 808 eligible items had no known source.
+Set DPS (verified): 225.7. Weights run: 5.3s. Verify run: 18.2s. 808 eligible items had no known source.
 
 Race sweep: undead 225.7 ± 0.2, troll 221.5 ± 0.2, windshaper-skyborne 221.5 ± 0.2, orc 220.8 ± 0.2 (dps); the guide race undead is best.
 
@@ -330,7 +330,7 @@ No-known-source sample (15 of 808, see the JSON for more): 1189 Overseer's Ring;
 
 ### Band 60 (undead, 32530100000000000-3153030000012321541-030000000000000000)
 
-Set DPS (verified): 318.5. Weights run: 5.3s. Verify run: 67.7s. 2003 eligible items had no known source.
+Set DPS (verified): 318.5. Weights run: 6.1s. Verify run: 73.9s. 2005 eligible items had no known source.
 
 Race sweep: undead 318.5 ± 0.2, windshaper-skyborne 312.9 ± 0.2, troll 312.6 ± 0.2, orc 311.2 ± 0.2 (dps); the guide race undead is best.
 
@@ -358,11 +358,11 @@ Stat weights (normalized to attack_power = 1.0, error under 25% of the weight to
 
 **New at 60:** head: Darkmantle Cap; neck: Mark of Fordring; shoulder: Darkspear Pauldrons; back: Howler's Furs; chest: Darkmantle Tunic; wrist: Darkmantle Bracers; hands: Darkmantle Gloves; waist: Assassin's Waistguard; legs: Plaguehound Leggings; feet: Shadowcraft Boots; finger1: Don Julio's Band; finger2: Cutthroat's Signet; trinket1: Behemoth Bones; main_hand: Felstriker; off_hand: Alcor's Sunrazor; ranged: Blackcrow
 
-No-known-source sample (15 of 2003, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2314 Toughened Leather Armor; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 4110 Master Hunter's Bow; 4111 Master Hunter's Rifle; 4116 Olmann Sewar; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4763 Blackwood Recurve Bow; 4988 Burning Obsidian Band
+No-known-source sample (15 of 2005, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2314 Toughened Leather Armor; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 4110 Master Hunter's Bow; 4111 Master Hunter's Rifle; 4116 Olmann Sewar; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4763 Blackwood Recurve Bow; 4988 Burning Obsidian Band
 
 ### Band 60, raid preset (undead, 00520300200000000-3043030002012321451-005000000000000000)
 
-Set DPS (verified): 918.4. Weights run: 5.6s. Verify run: 76.8s. 2003 eligible items had no known source.
+Set DPS (verified): 918.4. Weights run: 6.6s. Verify run: 82.1s. 2005 eligible items had no known source.
 
 Race sweep: windshaper-skyborne 918.6 ± 0.6, undead 918.4 ± 0.6, orc 916.7 ± 0.6, troll 914.0 ± 0.6 (dps); windshaper-skyborne beats the guide race undead by 0.2 (0.02%) ± 0.9, inside error.
 
@@ -390,5 +390,5 @@ Stat weights (normalized to attack_power = 1.0, error under 25% of the weight to
 
 **New at 60:** head: Darkmantle Cap; neck: Mark of Fordring; shoulder: Darkspear Pauldrons; back: Howler's Furs; chest: Dawn Armor; wrist: Forest Stalker's Bracers; hands: Devilsaur Gauntlets; waist: Assassin's Waistguard; legs: Devilsaur Leggings; feet: Shadowcraft Boots; finger1: Don Julio's Band; finger2: Cutthroat's Signet; trinket1: Behemoth Bones; trinket2: Blackhand's Breadth; main_hand: Felstriker; off_hand: Alcor's Sunrazor; ranged: Blackcrow
 
-No-known-source sample (15 of 2003, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2314 Toughened Leather Armor; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 4110 Master Hunter's Bow; 4111 Master Hunter's Rifle; 4116 Olmann Sewar; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4763 Blackwood Recurve Bow; 4988 Burning Obsidian Band
+No-known-source sample (15 of 2005, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2314 Toughened Leather Armor; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 4110 Master Hunter's Bow; 4111 Master Hunter's Rifle; 4116 Olmann Sewar; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4763 Blackwood Recurve Bow; 4988 Burning Obsidian Band
 
