@@ -165,6 +165,10 @@ func (c *Client) once(ctx context.Context, full, shown string, out any) (bool, e
 		}
 	}
 	switch {
+	case resp.StatusCode == http.StatusTooManyRequests && retryAfter(resp) > maxRetryAfter:
+		// The hourly cap (not the per-window header) is spent: retrying only extends the
+		// lockout, so the run ends here and keeps what it imported.
+		return false, fmt.Errorf("%w: WCL asks to wait %s", ErrBudget, retryAfter(resp))
 	case resp.StatusCode == http.StatusTooManyRequests || resp.StatusCode >= 500:
 		return true, fmt.Errorf("wclimport: %s: HTTP %d", shown, resp.StatusCode)
 	case resp.StatusCode != http.StatusOK:
@@ -174,6 +178,18 @@ func (c *Client) once(ctx context.Context, full, shown string, out any) (bool, e
 		return true, fmt.Errorf("wclimport: %s: decode: %w", shown, err)
 	}
 	return false, nil
+}
+
+// maxRetryAfter is the longest Retry-After a request waits out; a longer one ends the run.
+const maxRetryAfter = 2 * time.Minute
+
+// retryAfter is the response's Retry-After in seconds, zero when absent or unreadable.
+func retryAfter(resp *http.Response) time.Duration {
+	secs, err := strconv.Atoi(resp.Header.Get("Retry-After"))
+	if err != nil || secs < 0 {
+		return 0
+	}
+	return time.Duration(secs) * time.Second
 }
 
 func (c *Client) wait(ctx context.Context, d time.Duration) error {

@@ -24,7 +24,7 @@ const wclImportUsage = `usage:
   api wcl-import [--max-reports N] [--pages N] [--budget N]
     --max-reports  new reports one run imports at most (default 25)
     --pages        rankings pages walked per boss and metric (default 1)
-    --budget       WCL requests one run may make (default 2500)`
+    --budget       WCL requests one run may make (default 900, under the key's hourly cap of about 1000)`
 
 // wclImportFlags bound one run.
 type wclImportFlags struct {
@@ -33,7 +33,7 @@ type wclImportFlags struct {
 }
 
 func parseWCLImportFlags(args []string) (wclImportFlags, error) {
-	f := wclImportFlags{opts: wclimport.Options{MaxReports: 25, Pages: 1}, budget: 2500}
+	f := wclImportFlags{opts: wclimport.Options{MaxReports: 25, Pages: 1}, budget: 900}
 	for i := 0; i < len(args); i++ {
 		arg := args[i]
 		target := map[string]*int{"--max-reports": &f.opts.MaxReports, "--pages": &f.opts.Pages, "--budget": &f.budget}[arg]

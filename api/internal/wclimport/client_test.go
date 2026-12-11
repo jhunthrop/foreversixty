@@ -86,6 +86,19 @@ func TestRetriesARateLimitedRequest(t *testing.T) {
 	}
 }
 
+func TestALongRetryAfterEndsTheRunWithoutRetrying(t *testing.T) {
+	calls := 0
+	c := testClient(t, func(w http.ResponseWriter, r *http.Request) {
+		calls++
+		w.Header().Set("Retry-After", "2566")
+		w.WriteHeader(http.StatusTooManyRequests)
+	})
+	_, err := c.Zones(context.Background())
+	if !errors.Is(err, ErrBudget) || calls != 1 || strings.Contains(err.Error(), testKey) {
+		t.Fatalf("err = %v after %d calls, want ErrBudget after one", err, calls)
+	}
+}
+
 func TestBudgetStopsTheRun(t *testing.T) {
 	c := testClient(t, func(w http.ResponseWriter, r *http.Request) { fmt.Fprint(w, `[]`) })
 	c.Budget = 1

@@ -8,7 +8,7 @@ import (
 
 func TestParseWCLImportFlags(t *testing.T) {
 	f, err := parseWCLImportFlags(nil)
-	if err != nil || f.opts.MaxReports != 25 || f.opts.Pages != 1 || f.budget != 2500 {
+	if err != nil || f.opts.MaxReports != 25 || f.opts.Pages != 1 || f.budget != 900 {
 		t.Fatalf("defaults = %+v, %v", f, err)
 	}
 	f, err = parseWCLImportFlags([]string{"--max-reports", "5", "--pages", "3", "--budget", "100"})
