@@ -8,7 +8,6 @@ import SwiftUI
 /// The site pages Home opens in the browser.
 enum HomeLinks {
     static let setup = URL(string: "https://foreversixty.gg/setup")!
-    static let planner = URL(string: "https://foreversixty.gg/planner")!
 }
 
 /// What Home needs from the app: the API, the static data, the cache and the feature switch.
@@ -19,14 +18,10 @@ struct HomeDependencies {
     let isEnabled: Bool
     /// Lane F5: Sims, pushed from the Sims row; nil while its feature switch is off.
     var sims: SimsDependencies?
-    /// Lane F6: the Talents screen's files; nil while its feature switch is off.
-    var talents: (any TalentsSource)?
     /// Lane F10: Your reports, pushed from the Logs row; nil while its feature switch is off.
     var reports: ReportsDependencies?
     /// Lane F11: Rankings and character pages, pushed from the Rankings row; nil while its switch is off.
     var rankings: RankingsDependencies?
-    /// Lane F15: the CDN's active build now, for Talents' new-data strip.
-    var latestBuild: @Sendable () async -> String? = { nil }
     /// The time-aware Home's calls (flows spec 4.1).
     var flow: HomeFlowDependencies?
 
@@ -40,10 +35,8 @@ struct HomeDependencies {
             cache: FileHomeCache.standard() ?? MemoryHomeCache(),
             isEnabled: environment.isAvailable(.characterHome),
             sims: environment.isAvailable(.sims) ? .live(environment, catalog: catalog) : nil,
-            talents: environment.isAvailable(.talents) ? LiveTalentsSource.make(environment) : nil,
             reports: reports,
             rankings: environment.isAvailable(.rankings) ? .live(environment, catalog: catalog, reports: reports) : nil,
-            latestBuild: { [store = environment.staticData] in await store.latestBuild() },
             flow: .live(environment)
         )
     }

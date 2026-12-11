@@ -16,17 +16,13 @@ struct BisListTests {
             .list(file: file, band: band, specLabel: "Fury Warrior", rangeLabel: Copy.bisRangeP1)
     }
 
-    @Test("the level range follows the site's band rule; 60 reads the raid list")
-    func rangeForLevel() {
-        #expect(BisRange.forLevel(58) == BisRange(band: 50, preset: "bare"))
-        #expect(BisRange.forLevel(60) == BisRange(band: 60, preset: "raid"))
-        #expect(BisRange.forLevel(12) == BisRange(band: 20, preset: "bare"))
-        #expect(BisRange.forLevel(29) == BisRange(band: 20, preset: "bare"))
-        #expect(BisRange.forLevel(49) == BisRange(band: 40, preset: "bare"))
-        #expect(BisRange.forLevel(50) == BisRange(band: 50, preset: "bare"))
-        #expect(BisRange.forLevel(59) == BisRange(band: 50, preset: "bare"))
-        #expect(BisRange.forLevel(61) == BisRange(band: 60, preset: "raid"))
-        #expect(BisRange.all.map { BisLabels.range($0) } == ["20 to 29", "30 to 39", "40 to 49", "50 to 59", "60", "60 · Phase 1 raid"])
+    @Test("level 60 only: the Phase 1 raid list, then pre-raid; no leveling band is offered")
+    func rangesAreSixtyOnly() {
+        #expect(BisRange.all == [BisRange(band: 60, preset: "raid"), BisRange(band: 60, preset: "bare")])
+        #expect(BisRange.all.map { BisLabels.range($0) } == ["60 · Phase 1 raid", "60"])
+        #expect(BisRange.raid.isOffered && BisRange.preRaid.isOffered)
+        #expect(!BisRange(band: 50, preset: "bare").isOffered)
+        #expect(!BisRange(band: 20, preset: "bare").isOffered)
     }
 
     @Test("a band is the file's own entry for range, faction and preset, else the bare list")
@@ -139,14 +135,14 @@ struct BisListTests {
         #expect(catalog.specs(of: "shaman").map(\.name) == ["Elemental", "Enhancement", "Restoration"])
     }
 
-    @Test("a character with no reported spec opens on its class's first list")
+    @Test("a level 31 character with no reported spec opens on its class's first raid list")
     func specLessCharacter() throws {
         let catalog = try BisTestData.catalog()
         let hunter = try #require(try BisTestData.me().characters.first { $0.name == "Yellfury" })
         #expect(hunter.spec == nil)
         let first = try #require(catalog.specs(of: "hunter").first?.spec)
         let own = try #require(BisSelection.forCharacter(hunter, catalog: catalog))
-        #expect(own == BisSelection(classSlug: "hunter", spec: first, range: .forLevel(31), faction: "horde"))
+        #expect(own == BisSelection(classSlug: "hunter", spec: first, range: .raid, faction: "horde"))
     }
 
     @Test("Yours and the way back follow the character's list")

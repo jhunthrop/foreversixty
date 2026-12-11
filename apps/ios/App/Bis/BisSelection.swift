@@ -110,28 +110,26 @@ struct SpecCatalog: Equatable, Sendable {
     }
 }
 
-/// A level range of the picker: a band of the BiS file and its preset (spec F3.2).
+/// A list of the picker: the level 60 band of the BiS file and its preset (ruling 4: level 60 only,
+/// the Phase 1 raid list and the pre-raid list).
 struct BisRange: Hashable, Sendable, Codable {
     let band: Int
     let preset: String
 
     static let barePreset = "bare"
     static let raidPreset = "raid"
-    static let firstBand = 20
     static let lastBand = 60
-    static let bandStep = 10
 
-    /// `20 to 29` through `60`, then `60 · Phase 1 raid`.
-    static let all: [BisRange] = stride(from: firstBand, through: lastBand, by: bandStep)
-        .map { BisRange(band: $0, preset: barePreset) } + [BisRange(band: lastBand, preset: raidPreset)]
+    /// The Phase 1 raid list, the headline.
+    static let raid = BisRange(band: lastBand, preset: raidPreset)
+    /// The pre-raid list (the file's bare 60 band).
+    static let preRaid = BisRange(band: lastBand, preset: barePreset)
 
-    /// The site's band rule (`bandForLevel`): rounded down to the step and clamped to 20 to 60.
-    /// A level-60 character reads the raid list, the site's headline preset.
-    static func forLevel(_ level: Int) -> BisRange {
-        let clamped = min(lastBand, max(firstBand, level))
-        let band = clamped / bandStep * bandStep
-        return BisRange(band: band, preset: band == lastBand ? raidPreset : barePreset)
-    }
+    /// `60 · Phase 1 raid`, then `60` (pre-raid).
+    static let all: [BisRange] = [raid, preRaid]
+
+    /// A range the picker still offers; a stored band below 60 is not one.
+    var isOffered: Bool { Self.all.contains(self) }
 }
 
 /// Which list the BiS tab shows.
@@ -149,21 +147,21 @@ struct BisSelection: Hashable, Sendable, Codable {
         return BisSelection(
             classSlug: warrior,
             spec: catalog.specs(of: warrior).first?.spec ?? "warrior-arms",
-            range: BisRange.all.last ?? .forLevel(BisRange.lastBand),
+            range: .raid,
             faction: factions[0]
         )
     }
 
     /// The character's own list, when the catalog knows its class: its spec, else the class's first
     /// (a character whose spec Battle.net has not reported never keeps the previous character's list).
+    /// Every character reads its spec's level 60 raid list, at any level (ruling 6).
     static func forCharacter(_ character: AccountCharacter, catalog: SpecCatalog) -> BisSelection? {
         guard let classSlug = character.className,
               let spec = character.spec.flatMap({ catalog.spec(classSlug: classSlug, named: $0) })
                   ?? catalog.specs(of: classSlug).first,
-              let level = character.level,
               let faction = character.faction, factions.contains(faction)
         else { return nil }
-        return BisSelection(classSlug: classSlug, spec: spec.spec, range: .forLevel(level), faction: faction)
+        return BisSelection(classSlug: classSlug, spec: spec.spec, range: .raid, faction: faction)
     }
 
     func withClass(_ slug: String, catalog: SpecCatalog) -> BisSelection {

@@ -69,7 +69,12 @@ struct UserDefaultsBisPreferences: BisPreferences {
     }
 
     var lastSelection: BisSelection? {
-        get { defaults.data(forKey: Self.selectionKey).flatMap { try? JSONDecoder().decode(BisSelection.self, from: $0) } }
+        // A stored list below 60 (before raid first) is dropped: the picker no longer offers it.
+        get {
+            defaults.data(forKey: Self.selectionKey)
+                .flatMap { try? JSONDecoder().decode(BisSelection.self, from: $0) }
+                .flatMap { $0.range.isOffered ? $0 : nil }
+        }
         nonmutating set { defaults.set(newValue.flatMap { try? JSONEncoder().encode($0) }, forKey: Self.selectionKey) }
     }
 }
@@ -266,10 +271,9 @@ enum BisLabels {
         return band(range)
     }
 
-    /// The band's own words, whatever the preset: `50 to 59`, or `60` for the last band.
+    /// The band's own words, whatever the preset: `60`.
     static func band(_ range: BisRange) -> String {
-        if range.band == BisRange.lastBand { return Copy.bisRangeTop(n: range.band) }
-        return Copy.bisRangeSpan(from: range.band, to: range.band + BisRange.bandStep - 1)
+        Copy.bisRangeTop(n: range.band)
     }
 
     /// Home's band head: `60 · raid` for the raid list, the band's words otherwise.

@@ -236,7 +236,7 @@ struct BisScreen: View {
                 model.isPickerPresented = false
                 if model.context.characterSelection == nil { listShown = true }
                 let classSlug = String(spec.prefix { $0 != "-" })
-                let range = BisRange(band: BisRange.lastBand, preset: BisRange.raidPreset)
+                let range = BisRange.raid
                 await model.select(BisSelection(classSlug: classSlug, spec: spec, range: range, faction: "horde"))
             }
             guard let slot = defaults.string(forKey: "FSBisTooltip"), case let .loaded(list, _) = model.phase,

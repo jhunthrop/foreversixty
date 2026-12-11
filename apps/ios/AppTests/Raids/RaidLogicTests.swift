@@ -574,9 +574,9 @@ struct RaidRouterTests {
 struct NotesTextTests {
     @Test("notes_html keeps bold and https links, drops other tags")
     func notes() throws {
-        let html = "<p>Bring <strong>fire resistance</strong>. See <a href=\"https://foreversixty.gg/guides/onyxia\">the guide</a>.</p>\n<p>Second &amp; last</p>"
+        let html = "<p>Bring <strong>fire resistance</strong>. See <a href=\"https://foreversixty.gg/tiers\">the tier list</a>.</p>\n<p>Second &amp; last</p>"
         let text = NotesText.attributed(html, base: .body, bold: .headline, link: .yellow)
-        #expect(String(text.characters) == "Bring fire resistance. See the guide.\nSecond & last")
-        #expect(text.runs.contains { $0.link == URL(string: "https://foreversixty.gg/guides/onyxia") })
+        #expect(String(text.characters) == "Bring fire resistance. See the tier list.\nSecond & last")
+        #expect(text.runs.contains { $0.link == URL(string: "https://foreversixty.gg/tiers") })
     }
 }

@@ -127,7 +127,7 @@ struct APIClientTests {
     }
 
     /// Sample values for a route's `{name}` segments. The CDN fixtures cover a few specs: the BiS
-    /// and item files are Fury Warrior's, the guide files (W3-C1) Protection Warrior's among others.
+    /// and item files are Fury Warrior's; a second spec checks the patterns stay spec-generic.
     private static let sampleSpecs = ["warrior-fury", "warrior-protection"]
     private static let sampleClass = "warrior"
     private static let sampleBuild = "1.60.1.70658"

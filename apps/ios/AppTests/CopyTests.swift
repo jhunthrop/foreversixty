@@ -18,8 +18,6 @@ struct CopyTests {
 
     @Test("plurals pick their form from the count")
     func plurals() {
-        #expect(Copy.talentsUnspent(n: 1) == "1 point unspent.")
-        #expect(Copy.talentsUnspent(n: 3) == "3 points unspent.")
         #expect(Copy.homeAnswerUpgrades(n: 1) == "1 upgrade")
         #expect(Copy.homeAnswerUpgrades(n: 2) == "2 upgrades")
     }

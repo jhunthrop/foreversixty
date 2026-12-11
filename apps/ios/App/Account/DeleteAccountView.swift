@@ -25,7 +25,6 @@ struct DeleteAccountView: View {
         Copy.sharedAccountDeleteKeptBilling,
         Copy.sharedAccountDeleteKeptReports,
         Copy.sharedAccountDeleteKeptCharacters,
-        Copy.sharedAccountDeleteKeptBuilds,
     ]
 
     private var canDelete: Bool { !isDeleting && DeletionConfirmation.matches(typed, battleTag: battleTag) }
