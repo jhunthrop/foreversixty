@@ -2,7 +2,7 @@
   "spec": "mage-arcane",
   "build": "1.60.1.71346",
   "engine_version": "78d1f00bf",
-  "generated_at": "2026-12-11T15:21:14Z",
+  "generated_at": "2026-12-12T00:02:29Z",
   "bands": [
     {
       "spec": "mage-arcane",
@@ -1796,8 +1796,8 @@
         "4990 Scorched Bands",
         "5000 Coral Band"
       ],
-      "weights_run_seconds": 4.611387151,
-      "verify_run_seconds": 38.710789263,
+      "weights_run_seconds": 3.319310605,
+      "verify_run_seconds": 30.852568403,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -3644,8 +3644,8 @@
         "5004 Mark of the Kirin Tor",
         "5005 Emberspark Pendant"
       ],
-      "weights_run_seconds": 4.611387151,
-      "verify_run_seconds": 40.225893657,
+      "weights_run_seconds": 3.319310605,
+      "verify_run_seconds": 31.554533582,
       "coverage": {
         "back": {
           "eligible": 484,
@@ -5494,8 +5494,8 @@
         "4990 Scorched Bands",
         "5000 Coral Band"
       ],
-      "weights_run_seconds": 4.940010217,
-      "verify_run_seconds": 38.147879599,
+      "weights_run_seconds": 3.5007684340000003,
+      "verify_run_seconds": 30.428190641,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -7284,8 +7284,8 @@
         "5004 Mark of the Kirin Tor",
         "5005 Emberspark Pendant"
       ],
-      "weights_run_seconds": 4.940010217,
-      "verify_run_seconds": 36.102304168,
+      "weights_run_seconds": 3.5007684340000003,
+      "verify_run_seconds": 28.961198947,
       "coverage": {
         "back": {
           "eligible": 484,

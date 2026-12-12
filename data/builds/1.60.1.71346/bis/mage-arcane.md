@@ -8,7 +8,7 @@ Forever unifies melee, ranged and spell hit into one stat. An item's crit rating
 
 ### Band 60 (gnome, 131205203100311531-52500001200100000-003000000000000000)
 
-Set DPS (verified): 421.3. Weights run: 4.6s. Verify run: 38.7s. 1384 eligible items had no known source.
+Set DPS (verified): 421.3. Weights run: 3.3s. Verify run: 30.9s. 1384 eligible items had no known source.
 
 Race sweep: human 422.6 ± 0.7, gnome 421.3 ± 0.7, high-order-skyborne 413.1 ± 0.7 (dps); human beats the guide race gnome by 1.3 (0.30%) ± 1.0, beyond error.
 
@@ -40,7 +40,7 @@ No-known-source sample (15 of 1384, see the JSON for more): 1189 Overseer's Ring
 
 ### Band 60, raid preset (gnome, 131205203100311531-52500001200100000-003000000000000000)
 
-Set DPS (verified): 815.3. Weights run: 4.9s. Verify run: 38.1s. 1384 eligible items had no known source.
+Set DPS (verified): 815.3. Weights run: 3.5s. Verify run: 30.4s. 1384 eligible items had no known source.
 
 Race sweep: gnome 815.3 ± 0.8, human 809.8 ± 0.8, high-order-skyborne 803.7 ± 0.8 (dps); the guide race gnome is best.
 
@@ -74,7 +74,7 @@ No-known-source sample (15 of 1384, see the JSON for more): 1189 Overseer's Ring
 
 ### Band 60 (undead, 131205203100311531-52500001200100000-003000000000000000)
 
-Set DPS (verified): 419.6. Weights run: 4.6s. Verify run: 40.2s. 1378 eligible items had no known source.
+Set DPS (verified): 419.6. Weights run: 3.3s. Verify run: 31.6s. 1378 eligible items had no known source.
 
 Race sweep: undead 419.6 ± 0.7, orc 414.0 ± 0.7, troll 411.0 ± 0.7 (dps); the guide race undead is best.
 
@@ -106,7 +106,7 @@ No-known-source sample (15 of 1378, see the JSON for more): 1189 Overseer's Ring
 
 ### Band 60, raid preset (undead, 131205203100311531-52500001200100000-003000000000000000)
 
-Set DPS (verified): 814.6. Weights run: 4.9s. Verify run: 36.1s. 1378 eligible items had no known source.
+Set DPS (verified): 814.6. Weights run: 3.5s. Verify run: 29.0s. 1378 eligible items had no known source.
 
 Race sweep: undead 814.6 ± 0.8, orc 809.6 ± 0.8, troll 802.2 ± 0.8 (dps); the guide race undead is best.
 
