@@ -2,7 +2,7 @@
   "spec": "druid-feral-bear",
   "build": "1.60.1.71346",
   "engine_version": "78d1f00bf",
-  "generated_at": "2026-12-12T00:10:06Z",
+  "generated_at": "2026-12-12T22:52:20Z",
   "bands": [
     {
       "spec": "druid-feral-bear",
@@ -191,13 +191,13 @@
             },
             "quest": {
               "item_id": 226773,
-              "rank": 21,
+              "rank": 22,
               "source": "Saving the Best for Last",
               "dps_delta": -5654.79
             },
             "vendor": {
               "item_id": 10588,
-              "rank": 70,
+              "rank": 71,
               "source": "Barebones",
               "dps_delta": -8247.6
             },
@@ -925,19 +925,19 @@
               "dps_delta": 0
             },
             {
+              "item_id": 278409,
+              "item_name": "Ashleaf Treads",
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Mave Whisperwind",
+              "dps_delta": -433.41201109,
+              "verified": true
+            },
+            {
               "item_id": 278480,
               "item_name": "Foreststalker Treads",
               "source_kind": "raid",
               "source": "Hyjal Summit: Elder Minderel",
-              "dps_delta": -635.73446414,
-              "verified": true
-            },
-            {
-              "item_id": 231704,
-              "item_name": "Marshal's Dragonhide Greaves",
-              "source_kind": "vendor",
-              "source": "PvP rank 12 · Marshal · Alliance",
-              "dps_delta": -1362.848198803
+              "dps_delta": -1189.005404932
             }
           ],
           "runners_up": [
@@ -947,53 +947,53 @@
               "source": "PvP rank 12 · Marshal · Alliance"
             },
             {
-              "item_id": 278480,
+              "item_id": 278409,
               "source_kind": "raid",
-              "source": "Hyjal Summit: Elder Minderel"
+              "source": "Hyjal Summit: Mave Whisperwind"
             }
           ],
           "by_kind": {
             "crafted": {
               "item_id": 273899,
-              "rank": 5,
+              "rank": 6,
               "source": "Leatherworking",
               "dps_delta": -1583.75
             },
             "dungeon": {
               "item_id": 18716,
-              "rank": 3,
+              "rank": 4,
               "source": "Stratholme: Archivist Galford",
               "dps_delta": -1403.58
             },
             "pvp": {
               "item_id": 220860,
-              "rank": 44,
+              "rank": 45,
               "source": "PvP rank 5 · Sergeant Major · Alliance",
               "dps_delta": -4934.19
             },
             "quest": {
               "item_id": 15861,
-              "rank": 20,
+              "rank": 21,
               "source": "Delivery to Ridgewell",
               "dps_delta": -3666.65
             },
             "rep": {
               "item_id": 20052,
-              "rank": 10,
+              "rank": 11,
               "source": "The League of Arathor",
               "dps_delta": -2827.29,
               "standing": "revered"
             },
             "vendor": {
               "item_id": 20052,
-              "rank": 10,
+              "rank": 11,
               "source": "Samuel Hawke",
               "dps_delta": -2827.29,
               "standing": "revered"
             },
             "world": {
               "item_id": 20634,
-              "rank": 29,
+              "rank": 30,
               "source": "Taerar",
               "dps_delta": -4184.08
             }
@@ -1789,7 +1789,7 @@
           "changed_slots": 11
         }
       },
-      "no_source_count": 1893,
+      "no_source_count": 1890,
       "no_source_sample": [
         "1189 Overseer's Ring",
         "1216 Frost Bracers",
@@ -1807,8 +1807,8 @@
         "4964 Goblin Smasher",
         "4988 Burning Obsidian Band"
       ],
-      "weights_run_seconds": 9.480118207,
-      "verify_run_seconds": 63.704404413,
+      "weights_run_seconds": 8.071292735,
+      "verify_run_seconds": 53.83485056,
       "coverage": {
         "back": {
           "eligible": 479,
@@ -1822,7 +1822,7 @@
         },
         "feet": {
           "eligible": 463,
-          "sourced": 341,
+          "sourced": 342,
           "rare_spawn_skipped": 10
         },
         "finger1": {
@@ -1842,7 +1842,7 @@
         },
         "head": {
           "eligible": 381,
-          "sourced": 272,
+          "sourced": 273,
           "rare_spawn_skipped": 9
         },
         "legs": {
@@ -1871,7 +1871,7 @@
         },
         "shoulder": {
           "eligible": 355,
-          "sourced": 256,
+          "sourced": 257,
           "rare_spawn_skipped": 3
         },
         "trinket1": {
@@ -2105,13 +2105,13 @@
             },
             "quest": {
               "item_id": 226773,
-              "rank": 19,
+              "rank": 20,
               "source": "Saving the Best for Last",
               "dps_delta": -2803.72
             },
             "vendor": {
               "item_id": 10588,
-              "rank": 84,
+              "rank": 85,
               "source": "Barebones",
               "dps_delta": -4572.37
             },
@@ -2829,19 +2829,19 @@
               "dps_delta": 0
             },
             {
+              "item_id": 278409,
+              "item_name": "Ashleaf Treads",
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Mave Whisperwind",
+              "dps_delta": -511.864529223,
+              "verified": true
+            },
+            {
               "item_id": 231671,
               "item_name": "General's Dragonhide Greaves",
               "source_kind": "vendor",
               "source": "PvP rank 12 · General · Horde",
               "dps_delta": -586.488990791
-            },
-            {
-              "item_id": 278480,
-              "item_name": "Foreststalker Treads",
-              "source_kind": "raid",
-              "source": "Hyjal Summit: Elder Minderel",
-              "dps_delta": -806.089742575,
-              "verified": true
             }
           ],
           "runners_up": [
@@ -2851,53 +2851,53 @@
               "source": "PvP rank 12 · General · Horde"
             },
             {
-              "item_id": 231671,
-              "source_kind": "vendor",
-              "source": "PvP rank 12 · General · Horde"
+              "item_id": 278409,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Mave Whisperwind"
             }
           ],
           "by_kind": {
             "crafted": {
               "item_id": 273899,
-              "rank": 4,
+              "rank": 5,
               "source": "Leatherworking",
               "dps_delta": -1132.48
             },
             "dungeon": {
               "item_id": 18716,
-              "rank": 5,
+              "rank": 6,
               "source": "Stratholme: Archivist Galford",
               "dps_delta": -1149.28
             },
             "pvp": {
               "item_id": 220861,
-              "rank": 41,
+              "rank": 42,
               "source": "PvP rank 5 · First Sergeant · Horde",
               "dps_delta": -2712.66
             },
             "quest": {
               "item_id": 15861,
-              "rank": 20,
+              "rank": 21,
               "source": "The Darkstone Tablet",
               "dps_delta": -2134.47
             },
             "rep": {
               "item_id": 20186,
-              "rank": 10,
+              "rank": 11,
               "source": "The Defilers",
               "dps_delta": -1597.65,
               "standing": "revered"
             },
             "vendor": {
               "item_id": 20186,
-              "rank": 10,
+              "rank": 11,
               "source": "Rutherford Twing",
               "dps_delta": -1597.65,
               "standing": "revered"
             },
             "world": {
               "item_id": 20634,
-              "rank": 19,
+              "rank": 20,
               "source": "Taerar",
               "dps_delta": -2118.46
             }
@@ -3632,7 +3632,7 @@
           "changed_slots": 12
         }
       },
-      "no_source_count": 1897,
+      "no_source_count": 1894,
       "unconfirmed_within_error_held": 1,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -3651,8 +3651,8 @@
         "4990 Scorched Bands",
         "5000 Coral Band"
       ],
-      "weights_run_seconds": 9.480118207,
-      "verify_run_seconds": 68.317660106,
+      "weights_run_seconds": 8.071292735,
+      "verify_run_seconds": 57.503047845999994,
       "coverage": {
         "back": {
           "eligible": 485,
@@ -3666,7 +3666,7 @@
         },
         "feet": {
           "eligible": 468,
-          "sourced": 340,
+          "sourced": 341,
           "rare_spawn_skipped": 10
         },
         "finger1": {
@@ -3686,7 +3686,7 @@
         },
         "head": {
           "eligible": 382,
-          "sourced": 272,
+          "sourced": 273,
           "rare_spawn_skipped": 9
         },
         "legs": {
@@ -3715,7 +3715,7 @@
         },
         "shoulder": {
           "eligible": 353,
-          "sourced": 255,
+          "sourced": 256,
           "rare_spawn_skipped": 3
         },
         "trinket1": {
@@ -3951,13 +3951,13 @@
             },
             "quest": {
               "item_id": 17776,
-              "rank": 22,
+              "rank": 23,
               "source": "Twisted Evils",
               "dps_delta": -10376.06
             },
             "vendor": {
               "item_id": 10588,
-              "rank": 74,
+              "rank": 75,
               "source": "Barebones",
               "dps_delta": -15595.67
             },
@@ -4695,19 +4695,19 @@
               "dps_delta": -519.47445823
             },
             {
-              "item_id": 18716,
-              "item_name": "Ash Covered Boots",
-              "source_kind": "dungeon",
-              "source": "Stratholme: Archivist Galford",
-              "dps_delta": -2294.07829533
+              "item_id": 278409,
+              "item_name": "Ashleaf Treads",
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Mave Whisperwind",
+              "dps_delta": -1111.037965173,
+              "verified": true
             },
             {
               "item_id": 278480,
               "item_name": "Foreststalker Treads",
               "source_kind": "raid",
               "source": "Hyjal Summit: Elder Minderel",
-              "dps_delta": -2498.323687176,
-              "verified": true
+              "dps_delta": -2188.754010159
             }
           ],
           "runners_up": [
@@ -4717,53 +4717,53 @@
               "source": "PvP rank 12 · Marshal · Alliance"
             },
             {
-              "item_id": 18716,
-              "source_kind": "dungeon",
-              "source": "Stratholme: Archivist Galford"
+              "item_id": 278409,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Mave Whisperwind"
             }
           ],
           "by_kind": {
             "crafted": {
               "item_id": 273899,
-              "rank": 5,
+              "rank": 6,
               "source": "Leatherworking",
               "dps_delta": -4008.44
             },
             "dungeon": {
               "item_id": 18716,
-              "rank": 3,
+              "rank": 4,
               "source": "Stratholme: Archivist Galford",
               "dps_delta": -2294.08
             },
             "pvp": {
               "item_id": 220860,
-              "rank": 49,
+              "rank": 50,
               "source": "PvP rank 5 · Sergeant Major · Alliance",
               "dps_delta": -9984.66
             },
             "quest": {
               "item_id": 15861,
-              "rank": 17,
+              "rank": 18,
               "source": "Delivery to Ridgewell",
               "dps_delta": -6871.03
             },
             "rep": {
               "item_id": 20052,
-              "rank": 9,
+              "rank": 10,
               "source": "The League of Arathor",
               "dps_delta": -5510.31,
               "standing": "revered"
             },
             "vendor": {
               "item_id": 20052,
-              "rank": 9,
+              "rank": 10,
               "source": "Samuel Hawke",
               "dps_delta": -5510.31,
               "standing": "revered"
             },
             "world": {
               "item_id": 14681,
-              "rank": 27,
+              "rank": 28,
               "source_kind": "world_drop",
               "source": "World drop",
               "dps_delta": -7935.75
@@ -5572,7 +5572,7 @@
           "changed_slots": 9
         }
       },
-      "no_source_count": 1893,
+      "no_source_count": 1890,
       "unconfirmed_within_error_held": 1,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -5591,8 +5591,8 @@
         "4964 Goblin Smasher",
         "4988 Burning Obsidian Band"
       ],
-      "weights_run_seconds": 10.261117169,
-      "verify_run_seconds": 71.400922967,
+      "weights_run_seconds": 8.771025142,
+      "verify_run_seconds": 60.799914918000006,
       "coverage": {
         "back": {
           "eligible": 479,
@@ -5606,7 +5606,7 @@
         },
         "feet": {
           "eligible": 463,
-          "sourced": 341,
+          "sourced": 342,
           "rare_spawn_skipped": 10
         },
         "finger1": {
@@ -5626,7 +5626,7 @@
         },
         "head": {
           "eligible": 381,
-          "sourced": 272,
+          "sourced": 273,
           "rare_spawn_skipped": 9
         },
         "legs": {
@@ -5655,7 +5655,7 @@
         },
         "shoulder": {
           "eligible": 355,
-          "sourced": 256,
+          "sourced": 257,
           "rare_spawn_skipped": 3
         },
         "trinket1": {
@@ -5890,13 +5890,13 @@
             },
             "quest": {
               "item_id": 226773,
-              "rank": 19,
+              "rank": 20,
               "source": "Saving the Best for Last",
               "dps_delta": -5374.14
             },
             "vendor": {
               "item_id": 10588,
-              "rank": 92,
+              "rank": 93,
               "source": "Barebones",
               "dps_delta": -8833.79
             },
@@ -6632,18 +6632,18 @@
               "dps_delta": -32.529512505
             },
             {
-              "item_id": 231671,
-              "item_name": "General's Dragonhide Greaves",
-              "source_kind": "vendor",
-              "source": "PvP rank 12 · General · Horde",
-              "dps_delta": -1420.594059074
-            },
-            {
               "item_id": 278480,
               "item_name": "Foreststalker Treads",
               "source_kind": "raid",
               "source": "Hyjal Summit: Elder Minderel",
-              "dps_delta": -1643.583853238,
+              "dps_delta": -1295.781567095
+            },
+            {
+              "item_id": 278409,
+              "item_name": "Ashleaf Treads",
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Mave Whisperwind",
+              "dps_delta": -1457.189781945,
               "verified": true
             }
           ],
@@ -6654,53 +6654,53 @@
               "source": "PvP rank 12 · General · Horde"
             },
             {
-              "item_id": 231671,
-              "source_kind": "vendor",
-              "source": "PvP rank 12 · General · Horde"
+              "item_id": 278480,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Elder Minderel"
             }
           ],
           "by_kind": {
             "crafted": {
               "item_id": 273899,
-              "rank": 5,
+              "rank": 6,
               "source": "Leatherworking",
               "dps_delta": -2157.82
             },
             "dungeon": {
               "item_id": 18716,
-              "rank": 4,
+              "rank": 5,
               "source": "Stratholme: Archivist Galford",
               "dps_delta": -2056.9
             },
             "pvp": {
               "item_id": 220861,
-              "rank": 43,
+              "rank": 44,
               "source": "PvP rank 5 · First Sergeant · Horde",
               "dps_delta": -5188.67
             },
             "quest": {
               "item_id": 15861,
-              "rank": 20,
+              "rank": 21,
               "source": "The Darkstone Tablet",
               "dps_delta": -3908.29
             },
             "rep": {
               "item_id": 20186,
-              "rank": 9,
+              "rank": 10,
               "source": "The Defilers",
               "dps_delta": -2987.6,
               "standing": "revered"
             },
             "vendor": {
               "item_id": 20186,
-              "rank": 9,
+              "rank": 10,
               "source": "Rutherford Twing",
               "dps_delta": -2987.6,
               "standing": "revered"
             },
             "world": {
               "item_id": 20634,
-              "rank": 22,
+              "rank": 23,
               "source": "Taerar",
               "dps_delta": -4003.01
             }
@@ -7457,7 +7457,7 @@
           "changed_slots": 10
         }
       },
-      "no_source_count": 1897,
+      "no_source_count": 1894,
       "unconfirmed_within_error_held": 1,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -7476,8 +7476,8 @@
         "4990 Scorched Bands",
         "5000 Coral Band"
       ],
-      "weights_run_seconds": 10.261117169,
-      "verify_run_seconds": 73.426027926,
+      "weights_run_seconds": 8.771025142,
+      "verify_run_seconds": 62.180391148,
       "coverage": {
         "back": {
           "eligible": 485,
@@ -7491,7 +7491,7 @@
         },
         "feet": {
           "eligible": 468,
-          "sourced": 340,
+          "sourced": 341,
           "rare_spawn_skipped": 10
         },
         "finger1": {
@@ -7511,7 +7511,7 @@
         },
         "head": {
           "eligible": 382,
-          "sourced": 272,
+          "sourced": 273,
           "rare_spawn_skipped": 9
         },
         "legs": {
@@ -7540,7 +7540,7 @@
         },
         "shoulder": {
           "eligible": 353,
-          "sourced": 255,
+          "sourced": 256,
           "rare_spawn_skipped": 3
         },
         "trinket1": {

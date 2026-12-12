@@ -2,7 +2,7 @@
   "spec": "druid-feral",
   "build": "1.60.1.71346",
   "engine_version": "78d1f00bf",
-  "generated_at": "2026-12-12T00:06:20Z",
+  "generated_at": "2026-12-12T22:49:06Z",
   "bands": [
     {
       "spec": "druid-feral",
@@ -911,33 +911,33 @@
             },
             "pvp": {
               "item_id": 220860,
-              "rank": 54,
+              "rank": 55,
               "source": "PvP rank 5 · Sergeant Major · Alliance",
               "dps_delta": -10.55
             },
             "quest": {
               "item_id": 15861,
-              "rank": 20,
+              "rank": 21,
               "source": "Delivery to Ridgewell",
               "dps_delta": -6.74
             },
             "rep": {
               "item_id": 20052,
-              "rank": 14,
+              "rank": 15,
               "source": "The League of Arathor",
               "dps_delta": -6.22,
               "standing": "revered"
             },
             "vendor": {
               "item_id": 20052,
-              "rank": 14,
+              "rank": 15,
               "source": "Samuel Hawke",
               "dps_delta": -6.22,
               "standing": "revered"
             },
             "world": {
               "item_id": 8256,
-              "rank": 21,
+              "rank": 22,
               "source_kind": "world_drop",
               "source": "World drop",
               "dps_delta": -7.11
@@ -1664,7 +1664,7 @@
           "changed_slots": 6
         }
       },
-      "no_source_count": 1893,
+      "no_source_count": 1890,
       "no_source_sample": [
         "1189 Overseer's Ring",
         "1216 Frost Bracers",
@@ -1682,8 +1682,8 @@
         "4964 Goblin Smasher",
         "4988 Burning Obsidian Band"
       ],
-      "weights_run_seconds": 11.008759715,
-      "verify_run_seconds": 57.195758204,
+      "weights_run_seconds": 9.47964068,
+      "verify_run_seconds": 48.714441049,
       "coverage": {
         "back": {
           "eligible": 479,
@@ -1697,7 +1697,7 @@
         },
         "feet": {
           "eligible": 463,
-          "sourced": 341,
+          "sourced": 342,
           "rare_spawn_skipped": 10
         },
         "finger1": {
@@ -1717,7 +1717,7 @@
         },
         "head": {
           "eligible": 381,
-          "sourced": 272,
+          "sourced": 273,
           "rare_spawn_skipped": 9
         },
         "legs": {
@@ -1746,7 +1746,7 @@
         },
         "shoulder": {
           "eligible": 355,
-          "sourced": 256,
+          "sourced": 257,
           "rare_spawn_skipped": 3
         },
         "trinket1": {
@@ -2682,33 +2682,33 @@
             },
             "pvp": {
               "item_id": 220861,
-              "rank": 54,
+              "rank": 55,
               "source": "PvP rank 5 · First Sergeant · Horde",
               "dps_delta": -10.55
             },
             "quest": {
               "item_id": 15861,
-              "rank": 20,
+              "rank": 21,
               "source": "The Darkstone Tablet",
               "dps_delta": -6.74
             },
             "rep": {
               "item_id": 20186,
-              "rank": 14,
+              "rank": 15,
               "source": "The Defilers",
               "dps_delta": -6.22,
               "standing": "revered"
             },
             "vendor": {
               "item_id": 20186,
-              "rank": 14,
+              "rank": 15,
               "source": "Rutherford Twing",
               "dps_delta": -6.22,
               "standing": "revered"
             },
             "world": {
               "item_id": 8256,
-              "rank": 21,
+              "rank": 22,
               "source_kind": "world_drop",
               "source": "World drop",
               "dps_delta": -7.11
@@ -3464,7 +3464,7 @@
           "changed_slots": 6
         }
       },
-      "no_source_count": 1897,
+      "no_source_count": 1894,
       "no_source_sample": [
         "1189 Overseer's Ring",
         "1216 Frost Bracers",
@@ -3482,8 +3482,8 @@
         "4990 Scorched Bands",
         "5000 Coral Band"
       ],
-      "weights_run_seconds": 11.008759715,
-      "verify_run_seconds": 55.661457262999996,
+      "weights_run_seconds": 9.47964068,
+      "verify_run_seconds": 47.109250192,
       "coverage": {
         "back": {
           "eligible": 485,
@@ -3497,7 +3497,7 @@
         },
         "feet": {
           "eligible": 468,
-          "sourced": 340,
+          "sourced": 341,
           "rare_spawn_skipped": 10
         },
         "finger1": {
@@ -3517,7 +3517,7 @@
         },
         "head": {
           "eligible": 382,
-          "sourced": 272,
+          "sourced": 273,
           "rare_spawn_skipped": 9
         },
         "legs": {
@@ -3546,7 +3546,7 @@
         },
         "shoulder": {
           "eligible": 353,
-          "sourced": 255,
+          "sourced": 256,
           "rare_spawn_skipped": 3
         },
         "trinket1": {
@@ -4497,33 +4497,33 @@
             },
             "pvp": {
               "item_id": 220862,
-              "rank": 58,
+              "rank": 59,
               "source": "PvP rank 5 · Sergeant Major · Alliance",
               "dps_delta": -20.96
             },
             "quest": {
               "item_id": 15861,
-              "rank": 17,
+              "rank": 18,
               "source": "Delivery to Ridgewell",
               "dps_delta": -12.99
             },
             "rep": {
               "item_id": 20052,
-              "rank": 16,
+              "rank": 17,
               "source": "The League of Arathor",
               "dps_delta": -12.62,
               "standing": "revered"
             },
             "vendor": {
               "item_id": 20052,
-              "rank": 16,
+              "rank": 17,
               "source": "Samuel Hawke",
               "dps_delta": -12.62,
               "standing": "revered"
             },
             "world": {
               "item_id": 8294,
-              "rank": 20,
+              "rank": 21,
               "source_kind": "world_drop",
               "source": "World drop",
               "dps_delta": -13.61
@@ -5209,7 +5209,7 @@
           "changed_slots": 5
         }
       },
-      "no_source_count": 1893,
+      "no_source_count": 1890,
       "no_source_sample": [
         "1189 Overseer's Ring",
         "1216 Frost Bracers",
@@ -5227,8 +5227,8 @@
         "4964 Goblin Smasher",
         "4988 Burning Obsidian Band"
       ],
-      "weights_run_seconds": 10.717005772,
-      "verify_run_seconds": 104.13828092600001,
+      "weights_run_seconds": 9.037082812,
+      "verify_run_seconds": 88.60524002199999,
       "coverage": {
         "back": {
           "eligible": 479,
@@ -5242,7 +5242,7 @@
         },
         "feet": {
           "eligible": 463,
-          "sourced": 341,
+          "sourced": 342,
           "rare_spawn_skipped": 10
         },
         "finger1": {
@@ -5262,7 +5262,7 @@
         },
         "head": {
           "eligible": 381,
-          "sourced": 272,
+          "sourced": 273,
           "rare_spawn_skipped": 9
         },
         "legs": {
@@ -5291,7 +5291,7 @@
         },
         "shoulder": {
           "eligible": 355,
-          "sourced": 256,
+          "sourced": 257,
           "rare_spawn_skipped": 3
         },
         "trinket1": {
@@ -6238,33 +6238,33 @@
             },
             "pvp": {
               "item_id": 220863,
-              "rank": 60,
+              "rank": 61,
               "source": "PvP rank 5 · First Sergeant · Horde",
               "dps_delta": -20.96
             },
             "quest": {
               "item_id": 15861,
-              "rank": 17,
+              "rank": 18,
               "source": "The Darkstone Tablet",
               "dps_delta": -12.99
             },
             "rep": {
               "item_id": 20186,
-              "rank": 16,
+              "rank": 17,
               "source": "The Defilers",
               "dps_delta": -12.62,
               "standing": "revered"
             },
             "vendor": {
               "item_id": 20186,
-              "rank": 16,
+              "rank": 17,
               "source": "Rutherford Twing",
               "dps_delta": -12.62,
               "standing": "revered"
             },
             "world": {
               "item_id": 8294,
-              "rank": 20,
+              "rank": 21,
               "source_kind": "world_drop",
               "source": "World drop",
               "dps_delta": -13.61
@@ -7020,7 +7020,7 @@
           "changed_slots": 5
         }
       },
-      "no_source_count": 1897,
+      "no_source_count": 1894,
       "no_source_sample": [
         "1189 Overseer's Ring",
         "1216 Frost Bracers",
@@ -7038,8 +7038,8 @@
         "4990 Scorched Bands",
         "5000 Coral Band"
       ],
-      "weights_run_seconds": 10.717005772,
-      "verify_run_seconds": 97.62891327199999,
+      "weights_run_seconds": 9.037082812,
+      "verify_run_seconds": 84.63341004600001,
       "coverage": {
         "back": {
           "eligible": 485,
@@ -7053,7 +7053,7 @@
         },
         "feet": {
           "eligible": 468,
-          "sourced": 340,
+          "sourced": 341,
           "rare_spawn_skipped": 10
         },
         "finger1": {
@@ -7073,7 +7073,7 @@
         },
         "head": {
           "eligible": 382,
-          "sourced": 272,
+          "sourced": 273,
           "rare_spawn_skipped": 9
         },
         "legs": {
@@ -7102,7 +7102,7 @@
         },
         "shoulder": {
           "eligible": 353,
-          "sourced": 255,
+          "sourced": 256,
           "rare_spawn_skipped": 3
         },
         "trinket1": {

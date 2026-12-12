@@ -2,7 +2,7 @@
   "spec": "druid-balance",
   "build": "1.60.1.71346",
   "engine_version": "78d1f00bf",
-  "generated_at": "2026-12-12T00:02:20Z",
+  "generated_at": "2026-12-12T22:45:41Z",
   "bands": [
     {
       "spec": "druid-balance",
@@ -185,7 +185,7 @@
             },
             "world": {
               "item_id": 20628,
-              "rank": 18,
+              "rank": 19,
               "source": "Lethon",
               "dps_delta": -9.03
             }
@@ -1822,7 +1822,7 @@
           "changed_slots": 6
         }
       },
-      "no_source_count": 1893,
+      "no_source_count": 1890,
       "unconfirmed_within_error_held": 1,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -1841,8 +1841,8 @@
         "4964 Goblin Smasher",
         "4988 Burning Obsidian Band"
       ],
-      "weights_run_seconds": 6.050864087,
-      "verify_run_seconds": 56.899277221,
+      "weights_run_seconds": 5.200751442,
+      "verify_run_seconds": 47.959163314,
       "coverage": {
         "back": {
           "eligible": 479,
@@ -1856,7 +1856,7 @@
         },
         "feet": {
           "eligible": 463,
-          "sourced": 341,
+          "sourced": 342,
           "rare_spawn_skipped": 10
         },
         "finger1": {
@@ -1876,7 +1876,7 @@
         },
         "head": {
           "eligible": 381,
-          "sourced": 272,
+          "sourced": 273,
           "rare_spawn_skipped": 9
         },
         "legs": {
@@ -1905,7 +1905,7 @@
         },
         "shoulder": {
           "eligible": 355,
-          "sourced": 256,
+          "sourced": 257,
           "rare_spawn_skipped": 3
         },
         "trinket1": {
@@ -2121,7 +2121,7 @@
             },
             "world": {
               "item_id": 13113,
-              "rank": 32,
+              "rank": 33,
               "source_kind": "world_drop",
               "source": "World drop",
               "dps_delta": -7.55
@@ -2290,7 +2290,7 @@
             },
             "world": {
               "item_id": 18720,
-              "rank": 14,
+              "rank": 15,
               "source": "Balnazzar",
               "dps_delta": -6.63
             }
@@ -3685,7 +3685,7 @@
           "changed_slots": 5
         }
       },
-      "no_source_count": 1897,
+      "no_source_count": 1894,
       "unconfirmed_within_error_held": 2,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -3704,8 +3704,8 @@
         "4990 Scorched Bands",
         "5000 Coral Band"
       ],
-      "weights_run_seconds": 6.050864087,
-      "verify_run_seconds": 55.957362992,
+      "weights_run_seconds": 5.200751442,
+      "verify_run_seconds": 46.856497528,
       "coverage": {
         "back": {
           "eligible": 485,
@@ -3719,7 +3719,7 @@
         },
         "feet": {
           "eligible": 468,
-          "sourced": 340,
+          "sourced": 341,
           "rare_spawn_skipped": 10
         },
         "finger1": {
@@ -3739,7 +3739,7 @@
         },
         "head": {
           "eligible": 382,
-          "sourced": 272,
+          "sourced": 273,
           "rare_spawn_skipped": 9
         },
         "legs": {
@@ -3768,7 +3768,7 @@
         },
         "shoulder": {
           "eligible": 353,
-          "sourced": 255,
+          "sourced": 256,
           "rare_spawn_skipped": 3
         },
         "trinket1": {
@@ -3966,7 +3966,7 @@
           "by_kind": {
             "crafted": {
               "item_id": 252561,
-              "rank": 7,
+              "rank": 8,
               "source": "Leatherworking",
               "dps_delta": -9.03
             },
@@ -3984,7 +3984,7 @@
             },
             "world": {
               "item_id": 9429,
-              "rank": 32,
+              "rank": 33,
               "source_kind": "world_drop",
               "source": "World drop",
               "dps_delta": -18.08
@@ -4745,7 +4745,7 @@
             },
             "quest": {
               "item_id": 20641,
-              "rank": 31,
+              "rank": 32,
               "source": "Southsea Shakedown",
               "dps_delta": -17.91
             },
@@ -5543,7 +5543,7 @@
           "changed_slots": 3
         }
       },
-      "no_source_count": 1893,
+      "no_source_count": 1890,
       "unconfirmed_within_error_held": 3,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -5562,8 +5562,8 @@
         "4964 Goblin Smasher",
         "4988 Burning Obsidian Band"
       ],
-      "weights_run_seconds": 4.526202764,
-      "verify_run_seconds": 51.205903628,
+      "weights_run_seconds": 3.825043142,
+      "verify_run_seconds": 42.205989687,
       "coverage": {
         "back": {
           "eligible": 479,
@@ -5577,7 +5577,7 @@
         },
         "feet": {
           "eligible": 463,
-          "sourced": 341,
+          "sourced": 342,
           "rare_spawn_skipped": 10
         },
         "finger1": {
@@ -5597,7 +5597,7 @@
         },
         "head": {
           "eligible": 381,
-          "sourced": 272,
+          "sourced": 273,
           "rare_spawn_skipped": 9
         },
         "legs": {
@@ -5626,7 +5626,7 @@
         },
         "shoulder": {
           "eligible": 355,
-          "sourced": 256,
+          "sourced": 257,
           "rare_spawn_skipped": 3
         },
         "trinket1": {
@@ -5823,7 +5823,7 @@
           "by_kind": {
             "crafted": {
               "item_id": 252561,
-              "rank": 7,
+              "rank": 8,
               "source": "Leatherworking",
               "dps_delta": -9.03
             },
@@ -5841,7 +5841,7 @@
             },
             "world": {
               "item_id": 9429,
-              "rank": 32,
+              "rank": 33,
               "source_kind": "world_drop",
               "source": "World drop",
               "dps_delta": -18.08
@@ -6582,7 +6582,7 @@
             },
             "quest": {
               "item_id": 20641,
-              "rank": 31,
+              "rank": 32,
               "source": "Southsea Shakedown",
               "dps_delta": -17.91
             },
@@ -7364,7 +7364,7 @@
           "changed_slots": 4
         }
       },
-      "no_source_count": 1897,
+      "no_source_count": 1894,
       "unconfirmed_within_error_held": 3,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -7383,8 +7383,8 @@
         "4990 Scorched Bands",
         "5000 Coral Band"
       ],
-      "weights_run_seconds": 4.526202764,
-      "verify_run_seconds": 52.142972330999996,
+      "weights_run_seconds": 3.825043142,
+      "verify_run_seconds": 43.111120690999996,
       "coverage": {
         "back": {
           "eligible": 485,
@@ -7398,7 +7398,7 @@
         },
         "feet": {
           "eligible": 468,
-          "sourced": 340,
+          "sourced": 341,
           "rare_spawn_skipped": 10
         },
         "finger1": {
@@ -7418,7 +7418,7 @@
         },
         "head": {
           "eligible": 382,
-          "sourced": 272,
+          "sourced": 273,
           "rare_spawn_skipped": 9
         },
         "legs": {
@@ -7447,7 +7447,7 @@
         },
         "shoulder": {
           "eligible": 353,
-          "sourced": 255,
+          "sourced": 256,
           "rare_spawn_skipped": 3
         },
         "trinket1": {
