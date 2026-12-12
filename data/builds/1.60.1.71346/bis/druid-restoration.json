@@ -2,7 +2,7 @@
   "spec": "druid-restoration",
   "build": "1.60.1.71346",
   "engine_version": "78d1f00bf",
-  "generated_at": "2026-12-11T17:08:58Z",
+  "generated_at": "2026-12-12T00:23:54Z",
   "bands": [
     {
       "spec": "druid-restoration",
@@ -1735,8 +1735,8 @@
         "4964 Goblin Smasher",
         "4988 Burning Obsidian Band"
       ],
-      "weights_run_seconds": 10.105498532,
-      "verify_run_seconds": 322.119489365,
+      "weights_run_seconds": 10.858832024,
+      "verify_run_seconds": 336.63911027800003,
       "coverage": {
         "back": {
           "eligible": 479,
@@ -3570,8 +3570,8 @@
         "4990 Scorched Bands",
         "5000 Coral Band"
       ],
-      "weights_run_seconds": 10.105498532,
-      "verify_run_seconds": 334.597301233,
+      "weights_run_seconds": 10.858832024,
+      "verify_run_seconds": 351.252953906,
       "coverage": {
         "back": {
           "eligible": 485,
@@ -5418,8 +5418,8 @@
         "4964 Goblin Smasher",
         "4988 Burning Obsidian Band"
       ],
-      "weights_run_seconds": 9.75191575,
-      "verify_run_seconds": 238.30641002,
+      "weights_run_seconds": 9.908575216,
+      "verify_run_seconds": 246.275812635,
       "coverage": {
         "back": {
           "eligible": 479,
@@ -7243,8 +7243,8 @@
         "4990 Scorched Bands",
         "5000 Coral Band"
       ],
-      "weights_run_seconds": 9.75191575,
-      "verify_run_seconds": 232.115918957,
+      "weights_run_seconds": 9.908575216,
+      "verify_run_seconds": 242.558827817,
       "coverage": {
         "back": {
           "eligible": 485,

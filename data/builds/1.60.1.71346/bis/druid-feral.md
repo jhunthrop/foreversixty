@@ -8,7 +8,7 @@ Forever unifies melee, ranged and spell hit into one stat. An item's crit rating
 
 ### Band 60 (night-elf, 0500220000000000-50230032023012125001-0550000000000000)
 
-Set DPS (verified): 494.6. Weights run: 9.6s. Verify run: 48.0s. 1893 eligible items had no known source.
+Set DPS (verified): 494.6. Weights run: 11.0s. Verify run: 57.2s. 1893 eligible items had no known source.
 
 Race sweep: night-elf 494.6 ± 0.3, high-order-skyborne 490.5 ± 0.3 (dps); the guide race night-elf is best.
 
@@ -38,7 +38,7 @@ No-known-source sample (15 of 1893, see the JSON for more): 1189 Overseer's Ring
 
 ### Band 60, raid preset (night-elf, 0500220000000000-50230032023012125001-0550000000000000)
 
-Set DPS (verified): 1139.0. Weights run: 9.0s. Verify run: 87.5s. 1893 eligible items had no known source.
+Set DPS (verified): 1139.0. Weights run: 10.7s. Verify run: 104.1s. 1893 eligible items had no known source.
 
 Race sweep: night-elf 1139.0 ± 0.7, high-order-skyborne 1134.2 ± 0.7 (dps); the guide race night-elf is best.
 
@@ -70,7 +70,7 @@ No-known-source sample (15 of 1893, see the JSON for more): 1189 Overseer's Ring
 
 ### Band 60 (tauren, 0500220000000000-50230032023012125001-0550000000000000)
 
-Set DPS (verified): 486.6. Weights run: 9.6s. Verify run: 46.3s. 1897 eligible items had no known source.
+Set DPS (verified): 486.6. Weights run: 11.0s. Verify run: 55.7s. 1897 eligible items had no known source.
 
 Race sweep: windshaper-skyborne 488.7 ± 0.3, tauren 486.6 ± 0.4 (dps); windshaper-skyborne beats the guide race tauren by 2.0 (0.42%) ± 0.5, beyond error.
 
@@ -100,7 +100,7 @@ No-known-source sample (15 of 1897, see the JSON for more): 1189 Overseer's Ring
 
 ### Band 60, raid preset (tauren, 0500220000000000-50230032023012125001-0550000000000000)
 
-Set DPS (verified): 1121.3. Weights run: 9.0s. Verify run: 81.9s. 1897 eligible items had no known source.
+Set DPS (verified): 1121.3. Weights run: 10.7s. Verify run: 97.6s. 1897 eligible items had no known source.
 
 Race sweep: windshaper-skyborne 1128.8 ± 0.7, tauren 1121.3 ± 0.7 (dps); windshaper-skyborne beats the guide race tauren by 7.5 (0.67%) ± 0.9, beyond error.
 
