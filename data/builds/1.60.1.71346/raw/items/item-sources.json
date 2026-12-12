@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T23:50:11.614016+00:00",
+ "generated_at": "2026-12-12T19:16:16.551978+00:00",
  "source": {
   "wowhead": {
    "note": "scraped per item id, ONLY for ids the fork database names no source for at all; see pipeline.wowhead_item_sources for the URL pattern, the four listviews read, and the politeness rules. An item no page covers yet may instead carry the drop rows wowhead's gear-planner payload states for it (pipeline.planner_sources)."
@@ -811196,6 +811196,29 @@
    "source": "wowhead",
    "fetched_at": "2026-12-10T15:35:08.304192+00:00"
   },
+  "278268": {
+   "dropped_by": [
+    {
+     "npc_id": 250081,
+     "name": "Vaelorian",
+     "zone_ids": [
+      16597
+     ],
+     "min_level": null,
+     "max_level": null,
+     "chance": null,
+     "cost_money": 0,
+     "cost_item_ids": []
+    }
+   ],
+   "sold_by": [],
+   "crafted_by": [],
+   "quest_rewards": [],
+   "required_faction_id": null,
+   "required_standing_raw": null,
+   "source": "wowhead",
+   "fetched_at": "2026-12-12T19:16:15.775221+00:00"
+  },
   "278269": {
    "dropped_by": [
     {
@@ -811863,6 +811886,29 @@
    "source": "wowhead",
    "fetched_at": "2026-12-10T15:35:08.304192+00:00"
   },
+  "278315": {
+   "dropped_by": [
+    {
+     "npc_id": 253861,
+     "name": "Elder Minderel",
+     "zone_ids": [
+      16597
+     ],
+     "min_level": null,
+     "max_level": null,
+     "chance": null,
+     "cost_money": 0,
+     "cost_item_ids": []
+    }
+   ],
+   "sold_by": [],
+   "crafted_by": [],
+   "quest_rewards": [],
+   "required_faction_id": null,
+   "required_standing_raw": null,
+   "source": "wowhead",
+   "fetched_at": "2026-12-12T19:16:15.775221+00:00"
+  },
   "278317": {
    "dropped_by": [
     {
@@ -812092,6 +812138,29 @@
    "required_standing_raw": null,
    "source": "wowhead",
    "fetched_at": "2026-12-11T15:03:49.799965+00:00"
+  },
+  "278409": {
+   "dropped_by": [
+    {
+     "npc_id": 250085,
+     "name": "Mave Whisperwind",
+     "zone_ids": [
+      16597
+     ],
+     "min_level": null,
+     "max_level": null,
+     "chance": null,
+     "cost_money": 0,
+     "cost_item_ids": []
+    }
+   ],
+   "sold_by": [],
+   "crafted_by": [],
+   "quest_rewards": [],
+   "required_faction_id": null,
+   "required_standing_raw": null,
+   "source": "wowhead",
+   "fetched_at": "2026-12-12T19:16:15.775221+00:00"
   },
   "278410": {
    "dropped_by": [
@@ -812760,6 +812829,29 @@
    "source": "wowhead",
    "fetched_at": "2026-12-10T15:35:08.304192+00:00"
   },
+  "278447": {
+   "dropped_by": [
+    {
+     "npc_id": 250085,
+     "name": "Mave Whisperwind",
+     "zone_ids": [
+      16597
+     ],
+     "min_level": null,
+     "max_level": null,
+     "chance": null,
+     "cost_money": 0,
+     "cost_item_ids": []
+    }
+   ],
+   "sold_by": [],
+   "crafted_by": [],
+   "quest_rewards": [],
+   "required_faction_id": null,
+   "required_standing_raw": null,
+   "source": "wowhead",
+   "fetched_at": "2026-12-12T19:16:15.775221+00:00"
+  },
   "278449": {
    "dropped_by": [
     {
@@ -812851,6 +812943,29 @@
    "required_standing_raw": null,
    "source": "wowhead",
    "fetched_at": "2026-12-10T15:35:08.304192+00:00"
+  },
+  "278457": {
+   "dropped_by": [
+    {
+     "npc_id": 250083,
+     "name": "Lady Starsong",
+     "zone_ids": [
+      16597
+     ],
+     "min_level": null,
+     "max_level": null,
+     "chance": null,
+     "cost_money": 0,
+     "cost_item_ids": []
+    }
+   ],
+   "sold_by": [],
+   "crafted_by": [],
+   "quest_rewards": [],
+   "required_faction_id": null,
+   "required_standing_raw": null,
+   "source": "wowhead",
+   "fetched_at": "2026-12-12T19:16:15.775221+00:00"
   },
   "278464": {
    "dropped_by": [
@@ -815032,6 +815147,29 @@
    "required_standing_raw": null,
    "source": "wowhead",
    "fetched_at": "2026-12-10T15:35:08.304192+00:00"
+  },
+  "279487": {
+   "dropped_by": [
+    {
+     "npc_id": 249787,
+     "name": "Anara Chillwind",
+     "zone_ids": [
+      16597
+     ],
+     "min_level": null,
+     "max_level": null,
+     "chance": null,
+     "cost_money": 0,
+     "cost_item_ids": []
+    }
+   ],
+   "sold_by": [],
+   "crafted_by": [],
+   "quest_rewards": [],
+   "required_faction_id": null,
+   "required_standing_raw": null,
+   "source": "wowhead",
+   "fetched_at": "2026-12-12T19:16:15.775221+00:00"
   },
   "279488": {
    "dropped_by": [

@@ -4994,6 +4994,22 @@
           "stats_source": null,
           "client_unconfirmed": false,
           "superseded_by": null
+        },
+        {
+          "id": 293714,
+          "name": "Damaged Undermine Supply Crate",
+          "quality": 2,
+          "item_level": 60,
+          "required_level": 0,
+          "class_id": 15,
+          "subclass_id": 0,
+          "inventory_type": 0,
+          "suffixes": [],
+          "faction_restriction": "",
+          "required_level_source": null,
+          "stats_source": null,
+          "client_unconfirmed": false,
+          "superseded_by": null
         }
       ],
       "removed": [],

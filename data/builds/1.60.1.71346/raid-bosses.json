@@ -1183,6 +1183,16 @@
               "class_id": 4,
               "subclass_id": 0,
               "inventory_type": 2
+            },
+            {
+              "item_id": 279487,
+              "name": "Shoulders of the First Priestess",
+              "quality": 4,
+              "item_level": 65,
+              "required_level": 60,
+              "class_id": 4,
+              "subclass_id": 1,
+              "inventory_type": 3
             }
           ],
           "dropped_items": []
