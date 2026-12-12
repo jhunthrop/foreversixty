@@ -8,7 +8,7 @@ Forever unifies melee, ranged and spell hit into one stat. An item's crit rating
 
 ### Band 60 (dwarf, 5500331220001351-055000000000000000-0530020000000000)
 
-Set DPS (verified): 331.6. Weights run: 4.7s. Verify run: 57.4s. 2260 eligible items had no known source.
+Set DPS (verified): 331.6. Weights run: 4.4s. Verify run: 56.6s. 2260 eligible items had no known source.
 
 Race sweep: dwarf 331.6 ± 0.5 (dps); the guide race dwarf is best.
 
@@ -38,7 +38,7 @@ No-known-source sample (15 of 2260, see the JSON for more): 1189 Overseer's Ring
 
 ### Band 60, raid preset (dwarf, 5500331220001351-055000000000000000-0530020000000000)
 
-Set DPS (verified): 823.3. Weights run: 3.8s. Verify run: 51.3s. 2260 eligible items had no known source.
+Set DPS (verified): 823.3. Weights run: 3.3s. Verify run: 49.5s. 2260 eligible items had no known source.
 
 Race sweep: dwarf 823.3 ± 0.6 (dps); the guide race dwarf is best.
 
@@ -72,7 +72,7 @@ No-known-source sample (15 of 2260, see the JSON for more): 1189 Overseer's Ring
 
 ### Band 60 (orc, 5500331220001351-055000000000000000-0530020000000000)
 
-Set DPS (verified): 330.0. Weights run: 4.7s. Verify run: 61.3s. 2211 eligible items had no known source.
+Set DPS (verified): 330.0. Weights run: 4.4s. Verify run: 60.7s. 2211 eligible items had no known source.
 
 Race sweep: orc 330.0 ± 0.5, windshaper-skyborne 329.8 ± 0.6, tauren 327.0 ± 0.5, troll 326.5 ± 0.5 (dps); the guide race orc is best.
 
@@ -102,7 +102,7 @@ No-known-source sample (15 of 2211, see the JSON for more): 1189 Overseer's Ring
 
 ### Band 60, raid preset (orc, 5500331220001351-055000000000000000-0530020000000000)
 
-Set DPS (verified): 826.1. Weights run: 3.8s. Verify run: 52.3s. 2211 eligible items had no known source.
+Set DPS (verified): 826.1. Weights run: 3.3s. Verify run: 50.4s. 2211 eligible items had no known source.
 
 Race sweep: windshaper-skyborne 828.1 ± 0.6, orc 826.1 ± 0.6, troll 823.5 ± 0.6, tauren 817.1 ± 0.6 (dps); windshaper-skyborne beats the guide race orc by 2.1 (0.25%) ± 0.9, beyond error.
 

@@ -8,7 +8,7 @@ Forever unifies melee, ranged and spell hit into one stat. An item's crit rating
 
 ### Band 60 (dwarf, 0000000000000000-055000000000000000-5530003315513151)
 
-Set DPS (verified): 421.0. Weights run: 11.9s. Verify run: 565.3s. 2260 eligible items had no known source.
+Set DPS (verified): 421.0. Weights run: 11.0s. Verify run: 518.3s. 2260 eligible items had no known source.
 
 Race sweep: dwarf 420.9 ± 0.2 (heal_score); the guide race dwarf is best.
 
@@ -40,7 +40,7 @@ No-known-source sample (15 of 2260, see the JSON for more): 1189 Overseer's Ring
 
 ### Band 60, raid preset (dwarf, 0000000000000000-055000000000000000-5530003315513151)
 
-Set DPS (verified): 1004.9. Weights run: 15.9s. Verify run: 270.4s. 2260 eligible items had no known source.
+Set DPS (verified): 1004.9. Weights run: 14.8s. Verify run: 255.0s. 2260 eligible items had no known source.
 
 Race sweep: dwarf 1004.5 ± 0.7 (heal_score); the guide race dwarf is best.
 
@@ -74,7 +74,7 @@ No-known-source sample (15 of 2260, see the JSON for more): 1189 Overseer's Ring
 
 ### Band 60 (orc, 0000000000000000-055000000000000000-5530003315513151)
 
-Set DPS (verified): 424.4. Weights run: 11.9s. Verify run: 585.0s. 2211 eligible items had no known source.
+Set DPS (verified): 424.4. Weights run: 11.0s. Verify run: 538.9s. 2211 eligible items had no known source.
 
 Race sweep: orc 424.1 ± 0.2, windshaper-skyborne 423.1 ± 0.2, troll 420.6 ± 0.2, tauren 419.6 ± 0.2 (heal_score); the guide race orc is best.
 
@@ -106,7 +106,7 @@ No-known-source sample (15 of 2211, see the JSON for more): 1189 Overseer's Ring
 
 ### Band 60, raid preset (orc, 0000000000000000-055000000000000000-5530003315513151)
 
-Set DPS (verified): 1020.4. Weights run: 15.9s. Verify run: 277.4s. 2211 eligible items had no known source.
+Set DPS (verified): 1020.4. Weights run: 14.8s. Verify run: 259.6s. 2211 eligible items had no known source.
 
 Race sweep: windshaper-skyborne 1023.5 ± 0.7, orc 1019.7 ± 0.7, troll 1016.2 ± 0.7, tauren 1008.8 ± 0.7 (heal_score); windshaper-skyborne beats the guide race orc by 3.8 (0.37%) ± 1.0, beyond error.
 
