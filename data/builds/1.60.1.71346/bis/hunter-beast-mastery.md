@@ -8,7 +8,7 @@ Forever unifies melee, ranged and spell hit into one stat. An item's crit rating
 
 ### Band 60 (night-elf, 5420001505001251-0052350001400000-000000000000000000)
 
-Set DPS (verified): 495.4. Weights run: 6.6s. Verify run: 72.9s. 2203 eligible items had no known source.
+Set DPS (verified): 495.4. Weights run: 8.8s. Verify run: 94.7s. 2203 eligible items had no known source.
 
 Race sweep: night-elf 495.4 ± 0.3, high-order-skyborne 493.4 ± 0.3, human 492.8 ± 0.3, dwarf 490.3 ± 0.3 (dps); the guide race night-elf is best.
 
@@ -40,7 +40,7 @@ No-known-source sample (15 of 2203, see the JSON for more): 913 Huge Ogre Sword;
 
 ### Band 60, raid preset (night-elf, 5420001505001251-0052350001400000-000000000000000000)
 
-Set DPS (verified): 1000.3. Weights run: 6.7s. Verify run: 75.9s. 2203 eligible items had no known source.
+Set DPS (verified): 1000.3. Weights run: 8.9s. Verify run: 99.8s. 2203 eligible items had no known source.
 
 Race sweep: night-elf 1000.3 ± 0.6, high-order-skyborne 995.8 ± 0.6, human 994.2 ± 0.6, dwarf 983.7 ± 0.6 (dps); the guide race night-elf is best.
 
@@ -72,7 +72,7 @@ No-known-source sample (15 of 2203, see the JSON for more): 913 Huge Ogre Sword;
 
 ### Band 60 (orc, 5420001505001251-0052350001400000-000000000000000000)
 
-Set DPS (verified): 491.3. Weights run: 6.6s. Verify run: 73.0s. 2202 eligible items had no known source.
+Set DPS (verified): 491.3. Weights run: 8.8s. Verify run: 95.0s. 2202 eligible items had no known source.
 
 Race sweep: orc 491.3 ± 0.3, windshaper-skyborne 488.4 ± 0.3, troll 485.7 ± 0.3, tauren 479.4 ± 0.3 (dps); the guide race orc is best.
 
@@ -104,7 +104,7 @@ No-known-source sample (15 of 2202, see the JSON for more): 913 Huge Ogre Sword;
 
 ### Band 60, raid preset (orc, 5420001505001251-0052350001400000-000000000000000000)
 
-Set DPS (verified): 984.4. Weights run: 6.7s. Verify run: 78.4s. 2202 eligible items had no known source.
+Set DPS (verified): 984.4. Weights run: 8.9s. Verify run: 103.0s. 2202 eligible items had no known source.
 
 Race sweep: orc 984.4 ± 0.6, windshaper-skyborne 980.9 ± 0.5, troll 975.5 ± 0.6, tauren 964.0 ± 0.5 (dps); the guide race orc is best.
 
