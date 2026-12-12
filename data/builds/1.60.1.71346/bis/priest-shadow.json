@@ -2,7 +2,7 @@
   "spec": "priest-shadow",
   "build": "1.60.1.71346",
   "engine_version": "78d1f00bf",
-  "generated_at": "2026-12-11T16:20:09Z",
+  "generated_at": "2026-12-12T00:55:41Z",
   "bands": [
     {
       "spec": "priest-shadow",
@@ -1808,8 +1808,8 @@
         "5000 Coral Band",
         "5004 Mark of the Kirin Tor"
       ],
-      "weights_run_seconds": 2.61140274,
-      "verify_run_seconds": 21.422723752,
+      "weights_run_seconds": 2.504180322,
+      "verify_run_seconds": 18.501697383000003,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -3683,8 +3683,8 @@
         "5005 Emberspark Pendant",
         "5008 Quicksilver Ring"
       ],
-      "weights_run_seconds": 2.61140274,
-      "verify_run_seconds": 20.415528179000002,
+      "weights_run_seconds": 2.504180322,
+      "verify_run_seconds": 17.610154181,
       "coverage": {
         "back": {
           "eligible": 484,
@@ -5513,8 +5513,8 @@
         "5000 Coral Band",
         "5004 Mark of the Kirin Tor"
       ],
-      "weights_run_seconds": 2.712684683,
-      "verify_run_seconds": 27.75508488,
+      "weights_run_seconds": 2.665955985,
+      "verify_run_seconds": 24.817800614,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -7318,8 +7318,8 @@
         "5005 Emberspark Pendant",
         "5008 Quicksilver Ring"
       ],
-      "weights_run_seconds": 2.712684683,
-      "verify_run_seconds": 27.415371506,
+      "weights_run_seconds": 2.665955985,
+      "verify_run_seconds": 23.9393805,
       "coverage": {
         "back": {
           "eligible": 484,

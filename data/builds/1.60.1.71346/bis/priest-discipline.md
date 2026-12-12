@@ -8,7 +8,7 @@ Forever unifies melee, ranged and spell hit into one stat. An item's crit rating
 
 ### Band 60 (human, 005005031330011430-33505003030000000-00000000000000000)
 
-Set DPS (verified): 332.5. Weights run: 26.4s. Verify run: 806.8s. 1441 eligible items had no known source.
+Set DPS (verified): 332.5. Weights run: 23.9s. Verify run: 768.1s. 1441 eligible items had no known source.
 
 Race sweep: human 332.6 ± 0.2, gnome 324.1 ± 0.2, night-elf 310.8 ± 0.1, dwarf 308.1 ± 0.2 (heal_score); the guide race human is best.
 
@@ -40,7 +40,7 @@ No-known-source sample (15 of 1441, see the JSON for more): 1189 Overseer's Ring
 
 ### Band 60, raid preset (human, 005005031330011430-33505003030000000-00000000000000000)
 
-Set DPS (verified): 678.5. Weights run: 17.6s. Verify run: 448.4s. 1441 eligible items had no known source.
+Set DPS (verified): 678.5. Weights run: 16.3s. Verify run: 419.0s. 1441 eligible items had no known source.
 
 Race sweep: human 678.5 ± 0.4, gnome 666.2 ± 0.3, night-elf 650.5 ± 0.3, dwarf 648.0 ± 0.3 (heal_score); the guide race human is best.
 
@@ -72,7 +72,7 @@ No-known-source sample (15 of 1441, see the JSON for more): 1189 Overseer's Ring
 
 ### Band 60 (undead, 005005031330011430-33505003030000000-00000000000000000)
 
-Set DPS (verified): 332.0. Weights run: 26.4s. Verify run: 735.7s. 1436 eligible items had no known source.
+Set DPS (verified): 332.0. Weights run: 23.9s. Verify run: 698.8s. 1436 eligible items had no known source.
 
 Race sweep: undead 332.2 ± 0.2, troll 310.9 ± 0.1 (heal_score); the guide race undead is best.
 
@@ -102,7 +102,7 @@ No-known-source sample (15 of 1436, see the JSON for more): 1189 Overseer's Ring
 
 ### Band 60, raid preset (undead, 005005031330011430-33505003030000000-00000000000000000)
 
-Set DPS (verified): 673.5. Weights run: 17.6s. Verify run: 472.6s. 1436 eligible items had no known source.
+Set DPS (verified): 673.5. Weights run: 16.3s. Verify run: 443.1s. 1436 eligible items had no known source.
 
 Race sweep: undead 673.1 ± 0.4, troll 651.8 ± 0.3 (heal_score); the guide race undead is best.
 
