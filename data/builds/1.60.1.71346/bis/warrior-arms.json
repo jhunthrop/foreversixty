@@ -2,7 +2,7 @@
   "spec": "warrior-arms",
   "build": "1.60.1.71346",
   "engine_version": "78d1f00bf",
-  "generated_at": "2026-12-11T15:29:27Z",
+  "generated_at": "2026-12-12T00:04:11Z",
   "bands": [
     {
       "spec": "warrior-arms",
@@ -1674,8 +1674,8 @@
         "4081 Blackforge Leggings",
         "4110 Master Hunter's Bow"
       ],
-      "weights_run_seconds": 5.945602487,
-      "verify_run_seconds": 115.124943429,
+      "weights_run_seconds": 3.939803122,
+      "verify_run_seconds": 92.045375682,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -3456,8 +3456,8 @@
         "3738 Brewing Rod",
         "4081 Blackforge Leggings"
       ],
-      "weights_run_seconds": 5.945602487,
-      "verify_run_seconds": 120.304573371,
+      "weights_run_seconds": 3.939803122,
+      "verify_run_seconds": 95.25356627699999,
       "coverage": {
         "back": {
           "eligible": 484,
@@ -5187,8 +5187,8 @@
         "4081 Blackforge Leggings",
         "4110 Master Hunter's Bow"
       ],
-      "weights_run_seconds": 5.068311743,
-      "verify_run_seconds": 119.405296369,
+      "weights_run_seconds": 3.400069152,
+      "verify_run_seconds": 94.578034012,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -6972,8 +6972,8 @@
         "3738 Brewing Rod",
         "4081 Blackforge Leggings"
       ],
-      "weights_run_seconds": 5.068311743,
-      "verify_run_seconds": 120.609970381,
+      "weights_run_seconds": 3.400069152,
+      "verify_run_seconds": 96.456283962,
       "coverage": {
         "back": {
           "eligible": 484,
