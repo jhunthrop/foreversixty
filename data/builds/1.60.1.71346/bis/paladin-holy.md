@@ -8,7 +8,7 @@ Forever unifies melee, ranged and spell hit into one stat. An item's crit rating
 
 ### Band 60 (human, 50320215012101251-50322000000000000-05030000000000000)
 
-Set DPS (verified): 311.6. Weights run: 13.1s. Verify run: 708.4s. 2312 eligible items had no known source.
+Set DPS (verified): 311.6. Weights run: 13.4s. Verify run: 712.9s. 2306 eligible items had no known source.
 
 Race sweep: human 311.4 ± 0.3, dwarf 302.8 ± 0.3 (heal_score); the guide race human is best.
 
@@ -34,11 +34,11 @@ Stat weights (normalized to healing_power = 1.0, error under 25% of the weight t
 | off_hand | - | - |  |  |  |
 | ranged | Libram of Infusion (279248) | Enchanting [crafted] | sim-decided (no score - a real sim tournament chose this pick) | yes | Libram of Fervor (23203, +0.00 DPS) [world_drop] |
 
-No-known-source sample (15 of 2312, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3579 Ornate Copper Shoulders; 4081 Blackforge Leggings; 4116 Olmann Sewar; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4797 Fiery Cloak
+No-known-source sample (15 of 2306, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3579 Ornate Copper Shoulders; 4081 Blackforge Leggings; 4116 Olmann Sewar; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4797 Fiery Cloak
 
 ### Band 60, raid preset (human, 50320215012101251-50322000000000000-05030000000000000)
 
-Set DPS (verified): 781.0. Weights run: 7.2s. Verify run: 338.9s. 2312 eligible items had no known source.
+Set DPS (verified): 781.0. Weights run: 7.3s. Verify run: 342.8s. 2306 eligible items had no known source.
 
 Race sweep: human 780.4 ± 0.6, dwarf 766.5 ± 0.6 (heal_score); the guide race human is best.
 
@@ -55,7 +55,7 @@ Stat weights (normalized to healing_power = 1.0, error under 25% of the weight t
 | chest | Gloomhide Chestguard (278422) | Hyjal Summit: Old Gloomlurker [raid] | 103.0 healing_power points (43.36 DPS) | yes | Field Marshal's Lamellar Chestplate (231641, +0.00 DPS) [pvp]; Knight-Captain's Lamellar Chestplate (227151, -7.72 DPS) [vendor]; Starshaper Vestments (278307, -8.99 DPS, sim-verified) [raid] |
 | wrist | Vambraces of Echoing Stone (279494) | The Barrow Deeps: Amethrax [raid] | 52.8 healing_power points (22.23 DPS) | yes | Shackles of Lost Sisters (278505, -1.80 DPS) [raid]; Loomguard Armbraces (13969, -2.32 DPS) [dungeon]; Deepwell Armguards (278657, -3.64 DPS, sim-verified) [raid] |
 | hands | Hands of the Ancestors (278947) | The Barrow Deeps: Elder Tangleclaw [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | Marshal's Lamellar Gloves (231643, -5.72 DPS) [pvp]; Last Seer's Handwraps (278508, -7.97 DPS, sim-verified) [raid]; Theramore Handwraps (271945, -8.49 DPS) [rep] |
-| waist | Belt of Restorative Gales (278272) | Hyjal Summit: Sylvestris Dusksong [raid] | 85.5 healing_power points (36.01 DPS) | yes | Girdle of Soothing Winds (278295, -6.91 DPS, sim-verified) [raid]; Flayed Doomguard Belt (19134, -10.74 DPS) [world]; Sash of Mercy (14553, -11.15 DPS) [world_drop] |
+| waist | Belt of Restorative Gales (278272) | Hyjal Summit: Sylvestris Dusksong [raid] | 85.5 healing_power points (36.01 DPS) | yes | Girdle of Soothing Winds (278295, -6.91 DPS, sim-verified) [raid]; Girdle of Living Granite (278268, -10.74 DPS) [raid]; Flayed Doomguard Belt (19134, -10.74 DPS) [world] |
 | legs | Martyr's Legplates (250600) | Blacksmithing [crafted] | sim-decided (no score - a real sim tournament chose this pick) | yes | Marshal's Lamellar Legguards (231639, -1.45 DPS) [vendor]; Miststalker Leggings (278414, -4.91 DPS, sim-verified) [raid]; Legplates of Mourning (278474, -5.92 DPS) [raid] |
 | feet | Broodweaver's Sabatons (279496) | The Barrow Deeps: Khalith the Dreadspinner [raid] | 87.5 healing_power points (36.83 DPS) | yes | Boots of Gentle Rain (279492, -7.59 DPS, sim-verified) [raid]; Justice Treads (273915, -9.11 DPS) [crafted]; Blackthorne Boots (278501, -11.18 DPS) [raid] |
 | finger1 | Votive Ring (278519) | Hyjal Summit: Bandalar, Summit Guardian [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | Darkened Apotheosis Signet (280213, -1.93 DPS) [raid]; Fordring's Seal (16058, -3.23 DPS) [quest]; Naglering (11669, -24.39 DPS, sim-verified) [dungeon] |
@@ -66,13 +66,13 @@ Stat weights (normalized to healing_power = 1.0, error under 25% of the weight t
 | off_hand | - | - |  |  |  |
 | ranged | Libram of Infusion (279248) | Enchanting [crafted] | sim-decided (no score - a real sim tournament chose this pick) | yes | Libram of Fervor (23203, -2.53 DPS, sim-verified) [world_drop] |
 
-No-known-source sample (15 of 2312, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3579 Ornate Copper Shoulders; 4081 Blackforge Leggings; 4116 Olmann Sewar; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4797 Fiery Cloak
+No-known-source sample (15 of 2306, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3579 Ornate Copper Shoulders; 4081 Blackforge Leggings; 4116 Olmann Sewar; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4797 Fiery Cloak
 
 ## Horde
 
 ### Band 60 (undead, 50320215012101251-50322000000000000-05030000000000000)
 
-Set DPS (verified): 303.7. Weights run: 13.1s. Verify run: 698.8s. 2345 eligible items had no known source.
+Set DPS (verified): 303.7. Weights run: 13.4s. Verify run: 704.4s. 2339 eligible items had no known source.
 
 Race sweep: undead 303.7 ± 0.3 (heal_score); the guide race undead is best.
 
@@ -98,11 +98,11 @@ Stat weights (normalized to healing_power = 1.0, error under 25% of the weight t
 | off_hand | - | - |  |  |  |
 | ranged | Libram of Infusion (279248) | Enchanting [crafted] | sim-decided (no score - a real sim tournament chose this pick) | yes | Libram of Fervor (23203, +0.00 DPS) [world_drop] |
 
-No-known-source sample (15 of 2345, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3579 Ornate Copper Shoulders; 4081 Blackforge Leggings; 4116 Olmann Sewar; 4196 Feathered Mantle; 4642 Star of Xil'yeh
+No-known-source sample (15 of 2339, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3579 Ornate Copper Shoulders; 4081 Blackforge Leggings; 4116 Olmann Sewar; 4196 Feathered Mantle; 4642 Star of Xil'yeh
 
 ### Band 60, raid preset (undead, 50320215012101251-50322000000000000-05030000000000000)
 
-Set DPS (verified): 768.0. Weights run: 7.2s. Verify run: 327.5s. 2345 eligible items had no known source.
+Set DPS (verified): 768.0. Weights run: 7.3s. Verify run: 332.0s. 2339 eligible items had no known source.
 
 Race sweep: undead 767.8 ± 0.6 (heal_score); the guide race undead is best.
 
@@ -130,5 +130,5 @@ Stat weights (normalized to healing_power = 1.0, error under 25% of the weight t
 | off_hand | - | - |  |  |  |
 | ranged | Libram of Infusion (279248) | Enchanting [crafted] | sim-decided (no score - a real sim tournament chose this pick) | yes | Libram of Fervor (23203, -2.24 DPS, sim-verified) [world_drop] |
 
-No-known-source sample (15 of 2345, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3579 Ornate Copper Shoulders; 4081 Blackforge Leggings; 4116 Olmann Sewar; 4196 Feathered Mantle; 4642 Star of Xil'yeh
+No-known-source sample (15 of 2339, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3579 Ornate Copper Shoulders; 4081 Blackforge Leggings; 4116 Olmann Sewar; 4196 Feathered Mantle; 4642 Star of Xil'yeh
 

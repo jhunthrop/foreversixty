@@ -2,7 +2,7 @@
   "spec": "paladin-retribution",
   "build": "1.60.1.71346",
   "engine_version": "78d1f00bf",
-  "generated_at": "2026-12-12T00:36:04Z",
+  "generated_at": "2026-12-12T23:20:02Z",
   "bands": [
     {
       "spec": "paladin-retribution",
@@ -729,7 +729,7 @@
           "by_kind": {
             "crafted": {
               "item_id": 252476,
-              "rank": 24,
+              "rank": 25,
               "source": "Leatherworking",
               "dps_delta": -5.78
             },
@@ -741,7 +741,7 @@
             },
             "quest": {
               "item_id": 226971,
-              "rank": 22,
+              "rank": 23,
               "source": "Just Compensation",
               "dps_delta": -5.67
             },
@@ -1478,7 +1478,7 @@
             },
             "vendor": {
               "item_id": 19104,
-              "rank": 111,
+              "rank": 112,
               "source": "Gaelden Hammersmith",
               "dps_delta": -41.49,
               "standing": "revered"
@@ -1648,7 +1648,7 @@
           "changed_slots": 10
         }
       },
-      "no_source_count": 2312,
+      "no_source_count": 2306,
       "unconfirmed_within_error_held": 1,
       "no_source_sample": [
         "913 Huge Ogre Sword",
@@ -1667,8 +1667,8 @@
         "4642 Star of Xil'yeh",
         "4797 Fiery Cloak"
       ],
-      "weights_run_seconds": 8.606338637,
-      "verify_run_seconds": 109.413573556,
+      "weights_run_seconds": 8.913962591,
+      "verify_run_seconds": 115.609979159,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -1682,7 +1682,7 @@
         },
         "feet": {
           "eligible": 738,
-          "sourced": 576,
+          "sourced": 577,
           "rare_spawn_skipped": 15
         },
         "finger1": {
@@ -1702,7 +1702,7 @@
         },
         "head": {
           "eligible": 560,
-          "sourced": 438,
+          "sourced": 440,
           "rare_spawn_skipped": 10
         },
         "legs": {
@@ -1712,7 +1712,7 @@
         },
         "main_hand": {
           "eligible": 1006,
-          "sourced": 664,
+          "sourced": 665,
           "rare_spawn_skipped": 46
         },
         "neck": {
@@ -1731,7 +1731,7 @@
         },
         "shoulder": {
           "eligible": 568,
-          "sourced": 429,
+          "sourced": 430,
           "rare_spawn_skipped": 5
         },
         "trinket1": {
@@ -1746,7 +1746,7 @@
         },
         "waist": {
           "eligible": 680,
-          "sourced": 535,
+          "sourced": 536,
           "rare_spawn_skipped": 16
         },
         "wrist": {
@@ -1918,7 +1918,7 @@
             },
             "quest": {
               "item_id": 18807,
-              "rank": 23,
+              "rank": 24,
               "source": "The Darkreaver Menace",
               "dps_delta": -10.61
             },
@@ -2478,7 +2478,7 @@
           "by_kind": {
             "crafted": {
               "item_id": 252476,
-              "rank": 23,
+              "rank": 24,
               "source": "Leatherworking",
               "dps_delta": -5.78
             },
@@ -2490,7 +2490,7 @@
             },
             "quest": {
               "item_id": 11909,
-              "rank": 57,
+              "rank": 58,
               "source": "Roll the Bones",
               "dps_delta": -7.59
             },
@@ -2662,7 +2662,7 @@
             },
             "pvp": {
               "item_id": 220800,
-              "rank": 159,
+              "rank": 160,
               "source": "PvP rank 5 · First Sergeant · Horde",
               "dps_delta": -11.04
             },
@@ -3408,7 +3408,7 @@
           "changed_slots": 10
         }
       },
-      "no_source_count": 2345,
+      "no_source_count": 2339,
       "unconfirmed_within_error_held": 1,
       "no_source_sample": [
         "913 Huge Ogre Sword",
@@ -3427,8 +3427,8 @@
         "4196 Feathered Mantle",
         "4642 Star of Xil'yeh"
       ],
-      "weights_run_seconds": 8.606338637,
-      "verify_run_seconds": 103.943144767,
+      "weights_run_seconds": 8.913962591,
+      "verify_run_seconds": 109.786608941,
       "coverage": {
         "back": {
           "eligible": 483,
@@ -3442,7 +3442,7 @@
         },
         "feet": {
           "eligible": 734,
-          "sourced": 562,
+          "sourced": 563,
           "rare_spawn_skipped": 15
         },
         "finger1": {
@@ -3462,7 +3462,7 @@
         },
         "head": {
           "eligible": 558,
-          "sourced": 426,
+          "sourced": 428,
           "rare_spawn_skipped": 10
         },
         "legs": {
@@ -3472,7 +3472,7 @@
         },
         "main_hand": {
           "eligible": 999,
-          "sourced": 667,
+          "sourced": 668,
           "rare_spawn_skipped": 46
         },
         "neck": {
@@ -3491,7 +3491,7 @@
         },
         "shoulder": {
           "eligible": 565,
-          "sourced": 422,
+          "sourced": 423,
           "rare_spawn_skipped": 5
         },
         "trinket1": {
@@ -3506,7 +3506,7 @@
         },
         "waist": {
           "eligible": 679,
-          "sourced": 531,
+          "sourced": 532,
           "rare_spawn_skipped": 16
         },
         "wrist": {
@@ -4458,13 +4458,13 @@
             },
             "pvp": {
               "item_id": 220814,
-              "rank": 38,
+              "rank": 39,
               "source": "PvP rank 5 · Sergeant Major · Alliance",
               "dps_delta": -8.87
             },
             "quest": {
               "item_id": 9637,
-              "rank": 68,
+              "rank": 69,
               "source": "Deliver to MacKinley",
               "dps_delta": -10.51
             },
@@ -4476,21 +4476,21 @@
             },
             "rep": {
               "item_id": 20049,
-              "rank": 14,
+              "rank": 15,
               "source": "The League of Arathor",
               "dps_delta": -5.87,
               "standing": "revered"
             },
             "vendor": {
               "item_id": 20049,
-              "rank": 14,
+              "rank": 15,
               "source": "Samuel Hawke",
               "dps_delta": -5.87,
               "standing": "revered"
             },
             "world": {
               "item_id": 20629,
-              "rank": 5,
+              "rank": 6,
               "source": "Lethon",
               "dps_delta": -2.12
             }
@@ -5013,7 +5013,7 @@
             },
             "vendor": {
               "item_id": 19104,
-              "rank": 109,
+              "rank": 110,
               "source": "Gaelden Hammersmith",
               "dps_delta": -56.37,
               "standing": "revered"
@@ -5187,7 +5187,7 @@
           "changed_slots": 5
         }
       },
-      "no_source_count": 2312,
+      "no_source_count": 2306,
       "no_source_sample": [
         "913 Huge Ogre Sword",
         "1189 Overseer's Ring",
@@ -5205,8 +5205,8 @@
         "4642 Star of Xil'yeh",
         "4797 Fiery Cloak"
       ],
-      "weights_run_seconds": 7.581221387,
-      "verify_run_seconds": 115.636871741,
+      "weights_run_seconds": 7.930162851,
+      "verify_run_seconds": 120.137387576,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -5220,7 +5220,7 @@
         },
         "feet": {
           "eligible": 738,
-          "sourced": 576,
+          "sourced": 577,
           "rare_spawn_skipped": 15
         },
         "finger1": {
@@ -5240,7 +5240,7 @@
         },
         "head": {
           "eligible": 560,
-          "sourced": 438,
+          "sourced": 440,
           "rare_spawn_skipped": 10
         },
         "legs": {
@@ -5250,7 +5250,7 @@
         },
         "main_hand": {
           "eligible": 1006,
-          "sourced": 664,
+          "sourced": 665,
           "rare_spawn_skipped": 46
         },
         "neck": {
@@ -5269,7 +5269,7 @@
         },
         "shoulder": {
           "eligible": 568,
-          "sourced": 429,
+          "sourced": 430,
           "rare_spawn_skipped": 5
         },
         "trinket1": {
@@ -5284,7 +5284,7 @@
         },
         "waist": {
           "eligible": 680,
-          "sourced": 535,
+          "sourced": 536,
           "rare_spawn_skipped": 16
         },
         "wrist": {
@@ -5467,7 +5467,7 @@
             },
             "world": {
               "item_id": 13359,
-              "rank": 22,
+              "rank": 23,
               "source": "Balnazzar",
               "dps_delta": -9.14
             }
@@ -6201,7 +6201,7 @@
             },
             "pvp": {
               "item_id": 220800,
-              "rank": 104,
+              "rank": 105,
               "source": "PvP rank 5 · First Sergeant · Horde",
               "dps_delta": -12.72
             },
@@ -6957,7 +6957,7 @@
           "changed_slots": 8
         }
       },
-      "no_source_count": 2345,
+      "no_source_count": 2339,
       "unconfirmed_within_error_held": 1,
       "no_source_sample": [
         "913 Huge Ogre Sword",
@@ -6976,8 +6976,8 @@
         "4196 Feathered Mantle",
         "4642 Star of Xil'yeh"
       ],
-      "weights_run_seconds": 7.581221387,
-      "verify_run_seconds": 118.57132968100001,
+      "weights_run_seconds": 7.930162851,
+      "verify_run_seconds": 122.588717656,
       "coverage": {
         "back": {
           "eligible": 483,
@@ -6991,7 +6991,7 @@
         },
         "feet": {
           "eligible": 734,
-          "sourced": 562,
+          "sourced": 563,
           "rare_spawn_skipped": 15
         },
         "finger1": {
@@ -7011,7 +7011,7 @@
         },
         "head": {
           "eligible": 558,
-          "sourced": 426,
+          "sourced": 428,
           "rare_spawn_skipped": 10
         },
         "legs": {
@@ -7021,7 +7021,7 @@
         },
         "main_hand": {
           "eligible": 999,
-          "sourced": 667,
+          "sourced": 668,
           "rare_spawn_skipped": 46
         },
         "neck": {
@@ -7040,7 +7040,7 @@
         },
         "shoulder": {
           "eligible": 565,
-          "sourced": 422,
+          "sourced": 423,
           "rare_spawn_skipped": 5
         },
         "trinket1": {
@@ -7055,7 +7055,7 @@
         },
         "waist": {
           "eligible": 679,
-          "sourced": 531,
+          "sourced": 532,
           "rare_spawn_skipped": 16
         },
         "wrist": {
