@@ -2,7 +2,7 @@
   "spec": "rogue-assassination",
   "build": "1.60.1.71346",
   "engine_version": "78d1f00bf",
-  "generated_at": "2026-12-12T00:03:00Z",
+  "generated_at": "2026-12-12T22:46:39Z",
   "bands": [
     {
       "spec": "rogue-assassination",
@@ -895,7 +895,7 @@
             },
             "pvp": {
               "item_id": 220860,
-              "rank": 42,
+              "rank": 43,
               "source": "PvP rank 5 · Sergeant Major · Alliance",
               "dps_delta": -4.7
             },
@@ -1709,7 +1709,7 @@
           "changed_slots": 7
         }
       },
-      "no_source_count": 1831,
+      "no_source_count": 1827,
       "unconfirmed_within_error_held": 3,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -1728,8 +1728,8 @@
         "4797 Fiery Cloak",
         "4798 Heavy Runed Cloak"
       ],
-      "weights_run_seconds": 6.056450206,
-      "verify_run_seconds": 62.11221633,
+      "weights_run_seconds": 5.245351581,
+      "verify_run_seconds": 58.621332271,
       "coverage": {
         "back": {
           "eligible": 479,
@@ -1743,7 +1743,7 @@
         },
         "feet": {
           "eligible": 435,
-          "sourced": 333,
+          "sourced": 334,
           "rare_spawn_skipped": 10
         },
         "finger1": {
@@ -1763,7 +1763,7 @@
         },
         "head": {
           "eligible": 352,
-          "sourced": 264,
+          "sourced": 265,
           "rare_spawn_skipped": 9
         },
         "legs": {
@@ -1773,7 +1773,7 @@
         },
         "main_hand": {
           "eligible": 806,
-          "sourced": 515,
+          "sourced": 516,
           "rare_spawn_skipped": 14
         },
         "neck": {
@@ -1793,7 +1793,7 @@
         },
         "shoulder": {
           "eligible": 325,
-          "sourced": 247,
+          "sourced": 248,
           "rare_spawn_skipped": 3
         },
         "trinket1": {
@@ -2684,10 +2684,10 @@
               "dps_delta": 0
             },
             {
-              "item_id": 278480,
-              "item_name": "Foreststalker Treads",
+              "item_id": 278409,
+              "item_name": "Ashleaf Treads",
               "source_kind": "raid",
-              "source": "Hyjal Summit: Elder Minderel",
+              "source": "Hyjal Summit: Mave Whisperwind",
               "dps_delta": 0
             },
             {
@@ -2706,9 +2706,9 @@
               "source": "Hyjal Summit: Sylvestris Dusksong"
             },
             {
-              "item_id": 278480,
+              "item_id": 278409,
               "source_kind": "raid",
-              "source": "Hyjal Summit: Elder Minderel"
+              "source": "Hyjal Summit: Mave Whisperwind"
             }
           ],
           "by_kind": {
@@ -2720,13 +2720,13 @@
             },
             "pvp": {
               "item_id": 220861,
-              "rank": 45,
+              "rank": 46,
               "source": "PvP rank 5 · First Sergeant · Horde",
               "dps_delta": -2.02
             },
             "quest": {
               "item_id": 20255,
-              "rank": 20,
+              "rank": 21,
               "source": "The Azure Key",
               "dps_delta": -1.25
             },
@@ -2738,21 +2738,21 @@
             },
             "rep": {
               "item_id": 20186,
-              "rank": 11,
+              "rank": 12,
               "source": "The Defilers",
               "dps_delta": -0.81,
               "standing": "revered"
             },
             "vendor": {
               "item_id": 20186,
-              "rank": 11,
+              "rank": 12,
               "source": "Rutherford Twing",
               "dps_delta": -0.81,
               "standing": "revered"
             },
             "world": {
               "item_id": 8294,
-              "rank": 19,
+              "rank": 20,
               "source_kind": "world_drop",
               "source": "World drop",
               "dps_delta": -1.25
@@ -3479,7 +3479,7 @@
           "changed_slots": 3
         }
       },
-      "no_source_count": 1834,
+      "no_source_count": 1830,
       "unconfirmed_within_error_held": 1,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -3498,8 +3498,8 @@
         "4763 Blackwood Recurve Bow",
         "4988 Burning Obsidian Band"
       ],
-      "weights_run_seconds": 6.056450206,
-      "verify_run_seconds": 70.49465015599999,
+      "weights_run_seconds": 5.245351581,
+      "verify_run_seconds": 65.908052327,
       "coverage": {
         "back": {
           "eligible": 485,
@@ -3513,7 +3513,7 @@
         },
         "feet": {
           "eligible": 440,
-          "sourced": 333,
+          "sourced": 334,
           "rare_spawn_skipped": 10
         },
         "finger1": {
@@ -3533,7 +3533,7 @@
         },
         "head": {
           "eligible": 353,
-          "sourced": 265,
+          "sourced": 266,
           "rare_spawn_skipped": 9
         },
         "legs": {
@@ -3543,7 +3543,7 @@
         },
         "main_hand": {
           "eligible": 805,
-          "sourced": 523,
+          "sourced": 524,
           "rare_spawn_skipped": 14
         },
         "neck": {
@@ -3563,7 +3563,7 @@
         },
         "shoulder": {
           "eligible": 323,
-          "sourced": 246,
+          "sourced": 247,
           "rare_spawn_skipped": 3
         },
         "trinket1": {
@@ -4473,18 +4473,18 @@
           "verified": true,
           "alternatives": [
             {
+              "item_id": 278409,
+              "item_name": "Ashleaf Treads",
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Mave Whisperwind",
+              "dps_delta": -3.502958293
+            },
+            {
               "item_id": 278480,
               "item_name": "Foreststalker Treads",
               "source_kind": "raid",
               "source": "Hyjal Summit: Elder Minderel",
               "dps_delta": -3.651238731
-            },
-            {
-              "item_id": 16711,
-              "item_name": "Shadowcraft Boots",
-              "source_kind": "dungeon",
-              "source": "Scholomance: Rattlegore",
-              "dps_delta": -4.934612909
             },
             {
               "item_id": 278274,
@@ -4497,32 +4497,32 @@
           ],
           "runners_up": [
             {
+              "item_id": 278409,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Mave Whisperwind"
+            },
+            {
               "item_id": 278480,
               "source_kind": "raid",
               "source": "Hyjal Summit: Elder Minderel"
-            },
-            {
-              "item_id": 16711,
-              "source_kind": "dungeon",
-              "source": "Scholomance: Rattlegore"
             }
           ],
           "by_kind": {
             "dungeon": {
               "item_id": 16711,
-              "rank": 4,
+              "rank": 5,
               "source": "Scholomance: Rattlegore",
               "dps_delta": -4.93
             },
             "pvp": {
               "item_id": 220860,
-              "rank": 55,
+              "rank": 56,
               "source": "PvP rank 5 · Sergeant Major · Alliance",
               "dps_delta": -10.12
             },
             "quest": {
               "item_id": 20255,
-              "rank": 19,
+              "rank": 20,
               "source": "The Azure Key",
               "dps_delta": -7.81
             },
@@ -4534,21 +4534,21 @@
             },
             "rep": {
               "item_id": 20052,
-              "rank": 12,
+              "rank": 13,
               "source": "The League of Arathor",
               "dps_delta": -7.27,
               "standing": "revered"
             },
             "vendor": {
               "item_id": 20052,
-              "rank": 12,
+              "rank": 13,
               "source": "Samuel Hawke",
               "dps_delta": -7.27,
               "standing": "revered"
             },
             "world": {
               "item_id": 8294,
-              "rank": 18,
+              "rank": 19,
               "source_kind": "world_drop",
               "source": "World drop",
               "dps_delta": -7.81
@@ -5250,7 +5250,7 @@
           "changed_slots": 3
         }
       },
-      "no_source_count": 1831,
+      "no_source_count": 1827,
       "unconfirmed_within_error_held": 1,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -5269,8 +5269,8 @@
         "4797 Fiery Cloak",
         "4798 Heavy Runed Cloak"
       ],
-      "weights_run_seconds": 6.441227084,
-      "verify_run_seconds": 64.940424563,
+      "weights_run_seconds": 5.767957385,
+      "verify_run_seconds": 58.828158746,
       "coverage": {
         "back": {
           "eligible": 479,
@@ -5284,7 +5284,7 @@
         },
         "feet": {
           "eligible": 435,
-          "sourced": 333,
+          "sourced": 334,
           "rare_spawn_skipped": 10
         },
         "finger1": {
@@ -5304,7 +5304,7 @@
         },
         "head": {
           "eligible": 352,
-          "sourced": 264,
+          "sourced": 265,
           "rare_spawn_skipped": 9
         },
         "legs": {
@@ -5314,7 +5314,7 @@
         },
         "main_hand": {
           "eligible": 806,
-          "sourced": 515,
+          "sourced": 516,
           "rare_spawn_skipped": 14
         },
         "neck": {
@@ -5334,7 +5334,7 @@
         },
         "shoulder": {
           "eligible": 325,
-          "sourced": 247,
+          "sourced": 248,
           "rare_spawn_skipped": 3
         },
         "trinket1": {
@@ -6233,18 +6233,18 @@
           "verified": true,
           "alternatives": [
             {
+              "item_id": 278409,
+              "item_name": "Ashleaf Treads",
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Mave Whisperwind",
+              "dps_delta": -3.502958293
+            },
+            {
               "item_id": 278480,
               "item_name": "Foreststalker Treads",
               "source_kind": "raid",
               "source": "Hyjal Summit: Elder Minderel",
               "dps_delta": -3.651238731
-            },
-            {
-              "item_id": 16711,
-              "item_name": "Shadowcraft Boots",
-              "source_kind": "dungeon",
-              "source": "Scholomance: Rattlegore",
-              "dps_delta": -4.934612909
             },
             {
               "item_id": 278274,
@@ -6257,32 +6257,32 @@
           ],
           "runners_up": [
             {
+              "item_id": 278409,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Mave Whisperwind"
+            },
+            {
               "item_id": 278480,
               "source_kind": "raid",
               "source": "Hyjal Summit: Elder Minderel"
-            },
-            {
-              "item_id": 16711,
-              "source_kind": "dungeon",
-              "source": "Scholomance: Rattlegore"
             }
           ],
           "by_kind": {
             "dungeon": {
               "item_id": 16711,
-              "rank": 4,
+              "rank": 5,
               "source": "Scholomance: Rattlegore",
               "dps_delta": -4.93
             },
             "pvp": {
               "item_id": 220861,
-              "rank": 55,
+              "rank": 56,
               "source": "PvP rank 5 · First Sergeant · Horde",
               "dps_delta": -10.12
             },
             "quest": {
               "item_id": 20255,
-              "rank": 19,
+              "rank": 20,
               "source": "The Azure Key",
               "dps_delta": -7.81
             },
@@ -6294,21 +6294,21 @@
             },
             "rep": {
               "item_id": 20186,
-              "rank": 12,
+              "rank": 13,
               "source": "The Defilers",
               "dps_delta": -7.27,
               "standing": "revered"
             },
             "vendor": {
               "item_id": 20186,
-              "rank": 12,
+              "rank": 13,
               "source": "Rutherford Twing",
               "dps_delta": -7.27,
               "standing": "revered"
             },
             "world": {
               "item_id": 8294,
-              "rank": 18,
+              "rank": 19,
               "source_kind": "world_drop",
               "source": "World drop",
               "dps_delta": -7.81
@@ -7106,7 +7106,7 @@
           "changed_slots": 3
         }
       },
-      "no_source_count": 1834,
+      "no_source_count": 1830,
       "unconfirmed_within_error_held": 1,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -7125,8 +7125,8 @@
         "4763 Blackwood Recurve Bow",
         "4988 Burning Obsidian Band"
       ],
-      "weights_run_seconds": 6.441227084,
-      "verify_run_seconds": 62.545523657,
+      "weights_run_seconds": 5.767957385,
+      "verify_run_seconds": 56.440670061,
       "coverage": {
         "back": {
           "eligible": 485,
@@ -7140,7 +7140,7 @@
         },
         "feet": {
           "eligible": 440,
-          "sourced": 333,
+          "sourced": 334,
           "rare_spawn_skipped": 10
         },
         "finger1": {
@@ -7160,7 +7160,7 @@
         },
         "head": {
           "eligible": 353,
-          "sourced": 265,
+          "sourced": 266,
           "rare_spawn_skipped": 9
         },
         "legs": {
@@ -7170,7 +7170,7 @@
         },
         "main_hand": {
           "eligible": 805,
-          "sourced": 523,
+          "sourced": 524,
           "rare_spawn_skipped": 14
         },
         "neck": {
@@ -7190,7 +7190,7 @@
         },
         "shoulder": {
           "eligible": 323,
-          "sourced": 246,
+          "sourced": 247,
           "rare_spawn_skipped": 3
         },
         "trinket1": {

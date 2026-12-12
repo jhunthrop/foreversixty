@@ -2,7 +2,7 @@
   "spec": "rogue-subtlety",
   "build": "1.60.1.71346",
   "engine_version": "78d1f00bf",
-  "generated_at": "2026-12-12T00:09:59Z",
+  "generated_at": "2026-12-12T22:53:03Z",
   "bands": [
     {
       "spec": "rogue-subtlety",
@@ -890,13 +890,13 @@
             },
             "pvp": {
               "item_id": 220860,
-              "rank": 52,
+              "rank": 53,
               "source": "PvP rank 5 · Sergeant Major · Alliance",
               "dps_delta": -8.23
             },
             "quest": {
               "item_id": 20255,
-              "rank": 18,
+              "rank": 19,
               "source": "The Azure Key",
               "dps_delta": -5.82
             },
@@ -908,21 +908,21 @@
             },
             "rep": {
               "item_id": 20052,
-              "rank": 11,
+              "rank": 12,
               "source": "The League of Arathor",
               "dps_delta": -4.91,
               "standing": "revered"
             },
             "vendor": {
               "item_id": 20052,
-              "rank": 11,
+              "rank": 12,
               "source": "Samuel Hawke",
               "dps_delta": -4.91,
               "standing": "revered"
             },
             "world": {
               "item_id": 8294,
-              "rank": 17,
+              "rank": 18,
               "source_kind": "world_drop",
               "source": "World drop",
               "dps_delta": -5.82
@@ -1726,7 +1726,7 @@
           "changed_slots": 3
         }
       },
-      "no_source_count": 1831,
+      "no_source_count": 1827,
       "unconfirmed_within_error_held": 2,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -1745,8 +1745,8 @@
         "4797 Fiery Cloak",
         "4798 Heavy Runed Cloak"
       ],
-      "weights_run_seconds": 6.752861655,
-      "verify_run_seconds": 71.987446964,
+      "weights_run_seconds": 6.236661964,
+      "verify_run_seconds": 66.16866034,
       "coverage": {
         "back": {
           "eligible": 479,
@@ -1760,7 +1760,7 @@
         },
         "feet": {
           "eligible": 435,
-          "sourced": 333,
+          "sourced": 334,
           "rare_spawn_skipped": 10
         },
         "finger1": {
@@ -1780,7 +1780,7 @@
         },
         "head": {
           "eligible": 352,
-          "sourced": 264,
+          "sourced": 265,
           "rare_spawn_skipped": 9
         },
         "legs": {
@@ -1790,7 +1790,7 @@
         },
         "main_hand": {
           "eligible": 806,
-          "sourced": 515,
+          "sourced": 516,
           "rare_spawn_skipped": 14
         },
         "neck": {
@@ -1810,7 +1810,7 @@
         },
         "shoulder": {
           "eligible": 325,
-          "sourced": 247,
+          "sourced": 248,
           "rare_spawn_skipped": 3
         },
         "trinket1": {
@@ -2722,13 +2722,13 @@
             },
             "pvp": {
               "item_id": 220861,
-              "rank": 51,
+              "rank": 52,
               "source": "PvP rank 5 · First Sergeant · Horde",
               "dps_delta": -8.23
             },
             "quest": {
               "item_id": 20255,
-              "rank": 18,
+              "rank": 19,
               "source": "The Azure Key",
               "dps_delta": -5.82
             },
@@ -2740,21 +2740,21 @@
             },
             "rep": {
               "item_id": 20186,
-              "rank": 11,
+              "rank": 12,
               "source": "The Defilers",
               "dps_delta": -4.91,
               "standing": "revered"
             },
             "vendor": {
               "item_id": 20186,
-              "rank": 11,
+              "rank": 12,
               "source": "Rutherford Twing",
               "dps_delta": -4.91,
               "standing": "revered"
             },
             "world": {
               "item_id": 8294,
-              "rank": 17,
+              "rank": 18,
               "source_kind": "world_drop",
               "source": "World drop",
               "dps_delta": -5.82
@@ -3572,7 +3572,7 @@
           "changed_slots": 5
         }
       },
-      "no_source_count": 1834,
+      "no_source_count": 1830,
       "unconfirmed_within_error_held": 2,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -3591,8 +3591,8 @@
         "4763 Blackwood Recurve Bow",
         "4988 Burning Obsidian Band"
       ],
-      "weights_run_seconds": 6.752861655,
-      "verify_run_seconds": 71.33179526800001,
+      "weights_run_seconds": 6.236661964,
+      "verify_run_seconds": 65.38824389,
       "coverage": {
         "back": {
           "eligible": 485,
@@ -3606,7 +3606,7 @@
         },
         "feet": {
           "eligible": 440,
-          "sourced": 333,
+          "sourced": 334,
           "rare_spawn_skipped": 10
         },
         "finger1": {
@@ -3626,7 +3626,7 @@
         },
         "head": {
           "eligible": 353,
-          "sourced": 265,
+          "sourced": 266,
           "rare_spawn_skipped": 9
         },
         "legs": {
@@ -3636,7 +3636,7 @@
         },
         "main_hand": {
           "eligible": 805,
-          "sourced": 523,
+          "sourced": 524,
           "rare_spawn_skipped": 14
         },
         "neck": {
@@ -3656,7 +3656,7 @@
         },
         "shoulder": {
           "eligible": 323,
-          "sourced": 246,
+          "sourced": 247,
           "rare_spawn_skipped": 3
         },
         "trinket1": {
@@ -4594,13 +4594,13 @@
             },
             "pvp": {
               "item_id": 220860,
-              "rank": 48,
+              "rank": 49,
               "source": "PvP rank 5 · Sergeant Major · Alliance",
               "dps_delta": -12.12
             },
             "quest": {
               "item_id": 20255,
-              "rank": 18,
+              "rank": 19,
               "source": "The Azure Key",
               "dps_delta": -7.71
             },
@@ -4626,7 +4626,7 @@
             },
             "world": {
               "item_id": 8294,
-              "rank": 17,
+              "rank": 18,
               "source_kind": "world_drop",
               "source": "World drop",
               "dps_delta": -7.71
@@ -5415,7 +5415,7 @@
           "changed_slots": 6
         }
       },
-      "no_source_count": 1831,
+      "no_source_count": 1827,
       "unconfirmed_within_error_held": 3,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -5434,8 +5434,8 @@
         "4797 Fiery Cloak",
         "4798 Heavy Runed Cloak"
       ],
-      "weights_run_seconds": 7.132399369,
-      "verify_run_seconds": 66.905415126,
+      "weights_run_seconds": 6.343969966,
+      "verify_run_seconds": 62.72075969,
       "coverage": {
         "back": {
           "eligible": 479,
@@ -5449,7 +5449,7 @@
         },
         "feet": {
           "eligible": 435,
-          "sourced": 333,
+          "sourced": 334,
           "rare_spawn_skipped": 10
         },
         "finger1": {
@@ -5469,7 +5469,7 @@
         },
         "head": {
           "eligible": 352,
-          "sourced": 264,
+          "sourced": 265,
           "rare_spawn_skipped": 9
         },
         "legs": {
@@ -5479,7 +5479,7 @@
         },
         "main_hand": {
           "eligible": 806,
-          "sourced": 515,
+          "sourced": 516,
           "rare_spawn_skipped": 14
         },
         "neck": {
@@ -5499,7 +5499,7 @@
         },
         "shoulder": {
           "eligible": 325,
-          "sourced": 247,
+          "sourced": 248,
           "rare_spawn_skipped": 3
         },
         "trinket1": {
@@ -6425,13 +6425,13 @@
             },
             "pvp": {
               "item_id": 220861,
-              "rank": 47,
+              "rank": 48,
               "source": "PvP rank 5 · First Sergeant · Horde",
               "dps_delta": -12.12
             },
             "quest": {
               "item_id": 20255,
-              "rank": 18,
+              "rank": 19,
               "source": "The Azure Key",
               "dps_delta": -7.71
             },
@@ -6457,7 +6457,7 @@
             },
             "world": {
               "item_id": 8294,
-              "rank": 17,
+              "rank": 18,
               "source_kind": "world_drop",
               "source": "World drop",
               "dps_delta": -7.71
@@ -7258,7 +7258,7 @@
           "changed_slots": 6
         }
       },
-      "no_source_count": 1834,
+      "no_source_count": 1830,
       "unconfirmed_within_error_held": 4,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -7277,8 +7277,8 @@
         "4763 Blackwood Recurve Bow",
         "4988 Burning Obsidian Band"
       ],
-      "weights_run_seconds": 7.132399369,
-      "verify_run_seconds": 66.681322144,
+      "weights_run_seconds": 6.343969966,
+      "verify_run_seconds": 61.968061493,
       "coverage": {
         "back": {
           "eligible": 485,
@@ -7292,7 +7292,7 @@
         },
         "feet": {
           "eligible": 440,
-          "sourced": 333,
+          "sourced": 334,
           "rare_spawn_skipped": 10
         },
         "finger1": {
@@ -7312,7 +7312,7 @@
         },
         "head": {
           "eligible": 353,
-          "sourced": 265,
+          "sourced": 266,
           "rare_spawn_skipped": 9
         },
         "legs": {
@@ -7322,7 +7322,7 @@
         },
         "main_hand": {
           "eligible": 805,
-          "sourced": 523,
+          "sourced": 524,
           "rare_spawn_skipped": 14
         },
         "neck": {
@@ -7342,7 +7342,7 @@
         },
         "shoulder": {
           "eligible": 323,
-          "sourced": 246,
+          "sourced": 247,
           "rare_spawn_skipped": 3
         },
         "trinket1": {

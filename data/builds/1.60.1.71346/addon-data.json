@@ -14743,9 +14743,9 @@
                   "source": "Hyjal Summit: Sylvestris Dusksong"
                 },
                 {
-                  "item_id": 278480,
+                  "item_id": 278409,
                   "source_kind": "raid",
-                  "source": "Hyjal Summit: Elder Minderel"
+                  "source": "Hyjal Summit: Mave Whisperwind"
                 }
               ]
             },
@@ -32945,14 +32945,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 278409,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Mave Whisperwind"
+                },
+                {
                   "item_id": 278480,
                   "source_kind": "raid",
                   "source": "Hyjal Summit: Elder Minderel"
-                },
-                {
-                  "item_id": 16711,
-                  "source_kind": "dungeon",
-                  "source": "Scholomance: Rattlegore"
                 }
               ]
             },
@@ -33248,14 +33248,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 278409,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Mave Whisperwind"
+                },
+                {
                   "item_id": 278480,
                   "source_kind": "raid",
                   "source": "Hyjal Summit: Elder Minderel"
-                },
-                {
-                  "item_id": 16711,
-                  "source_kind": "dungeon",
-                  "source": "Scholomance: Rattlegore"
                 }
               ]
             },
@@ -43137,6 +43137,7 @@
     "278394": "Drake Root Pauldrons",
     "278405": "Despair's End",
     "278407": "Gloves of Flourishing Grace",
+    "278409": "Ashleaf Treads",
     "278410": "Spaulders of the King's Hunt",
     "278412": "Cloak of the Unerring",
     "278413": "Mirewoven Mitts",

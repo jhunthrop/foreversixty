@@ -8,7 +8,7 @@ Forever unifies melee, ranged and spell hit into one stat. An item's crit rating
 
 ### Band 60 (night-elf, 00530311251051031-3023030202012200000-000000000000000000)
 
-Set DPS (verified): 386.5. Weights run: 6.1s. Verify run: 62.1s. 1831 eligible items had no known source.
+Set DPS (verified): 386.5. Weights run: 5.2s. Verify run: 58.6s. 1827 eligible items had no known source.
 
 Race sweep: gnome 387.8 ± 0.3, night-elf 386.5 ± 0.3, high-order-skyborne 385.9 ± 0.3, human 385.6 ± 0.3, dwarf 385.5 ± 0.3 (dps); gnome beats the guide race night-elf by 1.3 (0.33%) ± 0.5, beyond error.
 
@@ -36,11 +36,11 @@ Stat weights (normalized to attack_power = 1.0, error under 25% of the weight to
 | off_hand | Felstriker (12590) | Blackrock Spire: Warchief Rend Blackhand [dungeon] | 638.2 attack_power points (94.20 DPS) | yes | Alcor's Sunrazor (14555, -12.43 DPS, sim-verified) [world_drop] |
 | ranged | Crystalstring Hornbow (278666) | The Barrow Deeps: Chillhowl [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | Riphook (12653, -0.35 DPS) [dungeon]; Precisely Calibrated Boomstick (2100, -0.39 DPS) [world_drop]; Polished Ironwood Crossbow (20599, -3.27 DPS, sim-verified) [world] |
 
-No-known-source sample (15 of 1831, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2314 Toughened Leather Armor; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 4110 Master Hunter's Bow; 4111 Master Hunter's Rifle; 4116 Olmann Sewar; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4763 Blackwood Recurve Bow; 4797 Fiery Cloak; 4798 Heavy Runed Cloak
+No-known-source sample (15 of 1827, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2314 Toughened Leather Armor; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 4110 Master Hunter's Bow; 4111 Master Hunter's Rifle; 4116 Olmann Sewar; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4763 Blackwood Recurve Bow; 4797 Fiery Cloak; 4798 Heavy Runed Cloak
 
 ### Band 60, raid preset (night-elf, 00530311251051031-3023030202012200000-000000000000000000)
 
-Set DPS (verified): 956.0. Weights run: 6.4s. Verify run: 64.9s. 1831 eligible items had no known source.
+Set DPS (verified): 956.0. Weights run: 5.8s. Verify run: 58.8s. 1827 eligible items had no known source.
 
 Race sweep: gnome 961.3 ± 0.7, high-order-skyborne 956.2 ± 0.8, night-elf 956.0 ± 0.8, human 953.6 ± 0.7, dwarf 949.5 ± 0.7 (dps); gnome beats the guide race night-elf by 5.3 (0.55%) ± 1.1, beyond error.
 
@@ -59,7 +59,7 @@ Stat weights (normalized to attack_power = 1.0, error under 25% of the weight to
 | hands | Darkmantle Gloves (226850) | Just Compensation [quest] | sim-decided (no score - a real sim tournament chose this pick) | yes | Marshal's Leather Handgrips (231544, +0.00 DPS) [pvp]; Grimstitch Gloves (273929, +0.00 DPS) [crafted]; Vaelorian's Clutches (278264, -16.64 DPS, sim-verified) [raid] |
 | waist | Darkmantle Belt (226832) | Just Compensation [quest] | sim-decided (no score - a real sim tournament chose this pick) | yes | Highlander's Leather Girdle (20045, +0.00 DPS) [rep]; Wildkeeper's Cord (278204, +0.00 DPS) [raid]; Assassin's Waistguard (272395, -10.91 DPS, sim-verified) [vendor] |
 | legs | Grimstitch Pants (273928) | Leatherworking [crafted] | sim-verified (+1.4 DPS vs the runner-up, not corroborated against the finished set) | yes | Marshal's Leather Leggings (231548, +0.00 DPS) [pvp]; Sentinel's Leather Pants (237818, -1.45 DPS, sim-verified) [vendor]; Knight-Captain's Leather Legguards (23299, -2.18 DPS) [vendor] |
-| feet | Grimstitch Boots (273931) | Leatherworking [crafted] | 106.8 attack_power points (12.17 DPS) | yes | Foreststalker Treads (278480, -3.65 DPS) [raid]; Shadowcraft Boots (16711, -4.93 DPS) [dungeon]; Summitrider Footpads (278274, -5.47 DPS, sim-verified) [raid] |
+| feet | Grimstitch Boots (273931) | Leatherworking [crafted] | 106.8 attack_power points (12.17 DPS) | yes | Ashleaf Treads (278409, -3.50 DPS) [raid]; Foreststalker Treads (278480, -3.65 DPS) [raid]; Summitrider Footpads (278274, -5.47 DPS, sim-verified) [raid] |
 | finger1 | Gloomrunner's Ring (278426) | Hyjal Summit: Old Gloomlurker [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | Cutthroat's Signet (272408, -2.83 DPS) [vendor]; Blackstone Ring (17713, -4.14 DPS) [dungeon]; Naglering (11669, -15.62 DPS, sim-verified) [dungeon] |
 | finger2 | Don Julio's Band (19325) | Stormpike Guard [rep] | sim-decided (no score - a real sim tournament chose this pick) | yes | Cutthroat's Signet (272408, -1.91 DPS) [vendor]; Blackstone Ring (17713, -3.22 DPS) [dungeon]; Loop of Lingering Echoes (278433, -3.66 DPS) [raid] |
 | trinket1 | Hand of Justice (11815) | Blackrock Depths: Emperor Dagran Thaurissan [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Smolderweb's Eye (13213, +0.00 DPS) [dungeon]; Frozen Heart of the Mountain (249469, +0.00 DPS) [crafted]; Prism of Duality (278304, +0.00 DPS) [raid] |
@@ -68,13 +68,13 @@ Stat weights (normalized to attack_power = 1.0, error under 25% of the weight to
 | off_hand | Felstriker (12590) | Blackrock Spire: Warchief Rend Blackhand [dungeon] | 638.2 attack_power points (72.68 DPS) | yes | Alcor's Sunrazor (14555, -23.67 DPS, sim-verified) [world_drop] |
 | ranged | Crystalstring Hornbow (278666) | The Barrow Deeps: Chillhowl [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | Wraithfang Knives (278260, -0.46 DPS) [raid]; Blackcrow (12651, -1.44 DPS) [dungeon]; Dark Iron Rifle (16004, -7.52 DPS, sim-verified) [crafted] |
 
-No-known-source sample (15 of 1831, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2314 Toughened Leather Armor; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 4110 Master Hunter's Bow; 4111 Master Hunter's Rifle; 4116 Olmann Sewar; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4763 Blackwood Recurve Bow; 4797 Fiery Cloak; 4798 Heavy Runed Cloak
+No-known-source sample (15 of 1827, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2314 Toughened Leather Armor; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 4110 Master Hunter's Bow; 4111 Master Hunter's Rifle; 4116 Olmann Sewar; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4763 Blackwood Recurve Bow; 4797 Fiery Cloak; 4798 Heavy Runed Cloak
 
 ## Horde
 
 ### Band 60 (undead, 00530311251051031-3023030202012200000-000000000000000000)
 
-Set DPS (verified): 387.6. Weights run: 6.1s. Verify run: 70.5s. 1834 eligible items had no known source.
+Set DPS (verified): 387.6. Weights run: 5.2s. Verify run: 65.9s. 1830 eligible items had no known source.
 
 Race sweep: undead 387.6 ± 0.3, windshaper-skyborne 382.2 ± 0.3, troll 381.7 ± 0.3, orc 380.4 ± 0.3 (dps); the guide race undead is best.
 
@@ -93,7 +93,7 @@ Stat weights (normalized to attack_power = 1.0, error under 25% of the weight to
 | hands | Shadowcraft Gloves (16712) | Blackrock Spire: Shadow Hunter Vosh'gajin [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | General's Leather Mitts (231555, +0.00 DPS) [pvp]; Vaelorian's Clutches (278264, +0.00 DPS) [raid]; Doomhide Gauntlets (18544, -6.70 DPS, sim-verified) [world] |
 | waist | Assassin's Waistguard (272395) | Pix Xizzix [vendor] | 122.9 attack_power points (7.71 DPS) | yes | Defiler's Leather Girdle (20190, -3.85 DPS) [rep]; General's Leather Girdle (16557, -4.40 DPS) [pvp]; Wildkeeper's Cord (278204, -5.83 DPS, sim-verified) [raid] |
 | legs | Dark Heart Pants (20627) | Lethon [world] | sim-decided (no score - a real sim tournament chose this pick) | yes | Legionnaire's Leather Legguards (227059, +0.00 DPS) [pvp]; General's Leather Legguards (231554, +0.00 DPS) [pvp]; Grimstitch Pants (273928, -2.45 DPS, sim-verified) [crafted] |
-| feet | Shadowcraft Boots (16711) | Scholomance: Rattlegore [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Summitrider Footpads (278274, +0.00 DPS) [raid]; Foreststalker Treads (278480, +0.00 DPS) [raid]; Grimstitch Boots (273931, -8.12 DPS, sim-verified) [crafted] |
+| feet | Shadowcraft Boots (16711) | Scholomance: Rattlegore [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Summitrider Footpads (278274, +0.00 DPS) [raid]; Ashleaf Treads (278409, +0.00 DPS) [raid]; Grimstitch Boots (273931, -8.12 DPS, sim-verified) [crafted] |
 | finger1 | Gloomrunner's Ring (278426) | Hyjal Summit: Old Gloomlurker [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | Cutthroat's Signet (272408, -1.23 DPS) [vendor]; Loop of Lingering Echoes (278433, -1.49 DPS) [raid]; Naglering (11669, -6.57 DPS, sim-verified) [dungeon] |
 | finger2 | Don Julio's Band (19325) | Frostwolf Clan [rep] | sim-decided (no score - a real sim tournament chose this pick) | yes | Cutthroat's Signet (272408, -1.05 DPS) [vendor]; Loop of Lingering Echoes (278433, -1.30 DPS) [raid]; Blackstone Ring (17713, -1.36 DPS) [dungeon] |
 | trinket1 | Blackhand's Breadth (13965) | For The Horde! [quest] | sim-verified (+3.9 DPS vs the runner-up, not corroborated against the finished set) | yes | Rune of the Guard Captain (19120, +0.00 DPS) [quest]; Prism of Duality (278304, +0.00 DPS) [raid]; Heart of Wyrmthalak (22321, -3.88 DPS, sim-verified) [dungeon] |
@@ -102,11 +102,11 @@ Stat weights (normalized to attack_power = 1.0, error under 25% of the weight to
 | off_hand | Felstriker (12590) | Blackrock Spire: Warchief Rend Blackhand [dungeon] | 638.2 attack_power points (40.05 DPS) | yes | Alcor's Sunrazor (14555, -14.50 DPS, sim-verified) [world_drop] |
 | ranged | Crystalstring Hornbow (278666) | The Barrow Deeps: Chillhowl [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | Wraithfang Knives (278260, -0.25 DPS) [raid]; Blackcrow (12651, -0.81 DPS) [dungeon]; Precisely Calibrated Boomstick (2100, -1.91 DPS) [world_drop] |
 
-No-known-source sample (15 of 1834, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2314 Toughened Leather Armor; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 4110 Master Hunter's Bow; 4111 Master Hunter's Rifle; 4116 Olmann Sewar; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4763 Blackwood Recurve Bow; 4988 Burning Obsidian Band
+No-known-source sample (15 of 1830, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2314 Toughened Leather Armor; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 4110 Master Hunter's Bow; 4111 Master Hunter's Rifle; 4116 Olmann Sewar; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4763 Blackwood Recurve Bow; 4988 Burning Obsidian Band
 
 ### Band 60, raid preset (undead, 00530311251051031-3023030202012200000-000000000000000000)
 
-Set DPS (verified): 962.7. Weights run: 6.4s. Verify run: 62.5s. 1834 eligible items had no known source.
+Set DPS (verified): 962.7. Weights run: 5.8s. Verify run: 56.4s. 1830 eligible items had no known source.
 
 Race sweep: undead 962.7 ± 0.7, windshaper-skyborne 958.5 ± 0.7, orc 956.6 ± 0.7, troll 956.1 ± 0.7 (dps); the guide race undead is best.
 
@@ -125,7 +125,7 @@ Stat weights (normalized to attack_power = 1.0, error under 25% of the weight to
 | hands | Darkmantle Gloves (226850) | Just Compensation [quest] | sim-decided (no score - a real sim tournament chose this pick) | yes | General's Leather Mitts (231555, +0.00 DPS) [pvp]; Grimstitch Gloves (273929, +0.00 DPS) [crafted]; Vaelorian's Clutches (278264, -28.15 DPS, sim-verified) [raid] |
 | waist | Assassin's Waistguard (272395) | Pix Xizzix [vendor] | 155.6 attack_power points (17.72 DPS) | yes | Defiler's Leather Girdle (20190, -9.94 DPS) [rep]; General's Leather Girdle (16557, -10.62 DPS) [pvp]; Wildkeeper's Cord (278204, -15.92 DPS, sim-verified) [raid] |
 | legs | Grimstitch Pants (273928) | Leatherworking [crafted] | 141.6 attack_power points (16.13 DPS) | yes | General's Leather Legguards (231554, +0.00 DPS) [pvp]; Legionnaire's Leather Legguards (227059, -2.18 DPS) [pvp]; Plaguehound Leggings (18736, -8.94 DPS, sim-verified) [dungeon] |
-| feet | Grimstitch Boots (273931) | Leatherworking [crafted] | 106.8 attack_power points (12.17 DPS) | yes | Foreststalker Treads (278480, -3.65 DPS) [raid]; Shadowcraft Boots (16711, -4.93 DPS) [dungeon]; Summitrider Footpads (278274, -14.66 DPS, sim-verified) [raid] |
+| feet | Grimstitch Boots (273931) | Leatherworking [crafted] | 106.8 attack_power points (12.17 DPS) | yes | Ashleaf Treads (278409, -3.50 DPS) [raid]; Foreststalker Treads (278480, -3.65 DPS) [raid]; Summitrider Footpads (278274, -14.66 DPS, sim-verified) [raid] |
 | finger1 | Gloomrunner's Ring (278426) | Hyjal Summit: Old Gloomlurker [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | Cutthroat's Signet (272408, -2.83 DPS) [vendor]; Blackstone Ring (17713, -4.14 DPS) [dungeon]; Naglering (11669, -19.96 DPS, sim-verified) [dungeon] |
 | finger2 | Don Julio's Band (19325) | Frostwolf Clan [rep] | sim-decided (no score - a real sim tournament chose this pick) | yes | Blackstone Ring (17713, -3.22 DPS) [dungeon]; Cutthroat's Signet (272408, -3.53 DPS, sim-verified) [vendor]; Loop of Lingering Echoes (278433, -3.66 DPS) [raid] |
 | trinket1 | Hand of Justice (11815) | Blackrock Depths: Emperor Dagran Thaurissan [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Smolderweb's Eye (13213, +0.00 DPS) [dungeon]; Rune of the Guard Captain (19120, +0.00 DPS) [quest]; Prism of Duality (278304, -3.87 DPS, sim-verified) [raid] |
@@ -134,5 +134,5 @@ Stat weights (normalized to attack_power = 1.0, error under 25% of the weight to
 | off_hand | Felstriker (12590) | Blackrock Spire: Warchief Rend Blackhand [dungeon] | 638.2 attack_power points (72.68 DPS) | yes | Alcor's Sunrazor (14555, -29.37 DPS, sim-verified) [world_drop] |
 | ranged | Crystalstring Hornbow (278666) | The Barrow Deeps: Chillhowl [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | Wraithfang Knives (278260, -0.46 DPS) [raid]; Blackcrow (12651, -1.44 DPS) [dungeon]; Precisely Calibrated Boomstick (2100, -4.02 DPS) [world_drop] |
 
-No-known-source sample (15 of 1834, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2314 Toughened Leather Armor; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 4110 Master Hunter's Bow; 4111 Master Hunter's Rifle; 4116 Olmann Sewar; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4763 Blackwood Recurve Bow; 4988 Burning Obsidian Band
+No-known-source sample (15 of 1830, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2314 Toughened Leather Armor; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 4110 Master Hunter's Bow; 4111 Master Hunter's Rifle; 4116 Olmann Sewar; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4763 Blackwood Recurve Bow; 4988 Burning Obsidian Band
 
