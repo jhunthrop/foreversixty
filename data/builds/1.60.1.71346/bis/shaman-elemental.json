@@ -2,7 +2,7 @@
   "spec": "shaman-elemental",
   "build": "1.60.1.71346",
   "engine_version": "78d1f00bf",
-  "generated_at": "2026-12-12T00:01:43Z",
+  "generated_at": "2026-12-12T22:47:03Z",
   "bands": [
     {
       "spec": "shaman-elemental",
@@ -167,7 +167,7 @@
             },
             "quest": {
               "item_id": 13216,
-              "rank": 25,
+              "rank": 26,
               "source": "Houses of the Holy",
               "dps_delta": -5.47
             },
@@ -1794,7 +1794,7 @@
           "changed_slots": 7
         }
       },
-      "no_source_count": 2260,
+      "no_source_count": 2257,
       "no_source_sample": [
         "1189 Overseer's Ring",
         "1216 Frost Bracers",
@@ -1812,8 +1812,8 @@
         "4196 Feathered Mantle",
         "4642 Star of Xil'yeh"
       ],
-      "weights_run_seconds": 4.413988559,
-      "verify_run_seconds": 56.591279654000004,
+      "weights_run_seconds": 7.389067056,
+      "verify_run_seconds": 71.700410144,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -1827,7 +1827,7 @@
         },
         "feet": {
           "eligible": 630,
-          "sourced": 482,
+          "sourced": 483,
           "rare_spawn_skipped": 14
         },
         "finger1": {
@@ -1847,7 +1847,7 @@
         },
         "head": {
           "eligible": 486,
-          "sourced": 364,
+          "sourced": 365,
           "rare_spawn_skipped": 10
         },
         "legs": {
@@ -1876,7 +1876,7 @@
         },
         "shoulder": {
           "eligible": 483,
-          "sourced": 354,
+          "sourced": 355,
           "rare_spawn_skipped": 5
         },
         "trinket1": {
@@ -3697,7 +3697,7 @@
           "changed_slots": 7
         }
       },
-      "no_source_count": 2211,
+      "no_source_count": 2208,
       "no_source_sample": [
         "1189 Overseer's Ring",
         "1216 Frost Bracers",
@@ -3715,8 +3715,8 @@
         "4081 Blackforge Leggings",
         "4196 Feathered Mantle"
       ],
-      "weights_run_seconds": 4.413988559,
-      "verify_run_seconds": 60.743579649000004,
+      "weights_run_seconds": 7.389067056,
+      "verify_run_seconds": 76.995184507,
       "coverage": {
         "back": {
           "eligible": 485,
@@ -3730,7 +3730,7 @@
         },
         "feet": {
           "eligible": 635,
-          "sourced": 487,
+          "sourced": 488,
           "rare_spawn_skipped": 14
         },
         "finger1": {
@@ -3750,7 +3750,7 @@
         },
         "head": {
           "eligible": 489,
-          "sourced": 374,
+          "sourced": 375,
           "rare_spawn_skipped": 10
         },
         "legs": {
@@ -3779,7 +3779,7 @@
         },
         "shoulder": {
           "eligible": 485,
-          "sourced": 364,
+          "sourced": 365,
           "rare_spawn_skipped": 5
         },
         "trinket1": {
@@ -3972,7 +3972,7 @@
             },
             "quest": {
               "item_id": 12752,
-              "rank": 13,
+              "rank": 14,
               "source": "Cap of the Scarlet Savant",
               "dps_delta": -12.19
             },
@@ -3984,7 +3984,7 @@
             },
             "world": {
               "item_id": 18546,
-              "rank": 22,
+              "rank": 23,
               "source": "Lord Kazzak",
               "dps_delta": -14.76
             }
@@ -4740,26 +4740,26 @@
             },
             "pvp": {
               "item_id": 223077,
-              "rank": 121,
+              "rank": 122,
               "source": "PvP rank 5 · Sergeant Major · Alliance",
               "dps_delta": -17.52
             },
             "quest": {
               "item_id": 20641,
-              "rank": 50,
+              "rank": 51,
               "source": "Southsea Shakedown",
               "dps_delta": -12.46
             },
             "rep": {
               "item_id": 20054,
-              "rank": 33,
+              "rank": 34,
               "source": "The League of Arathor",
               "dps_delta": -10.5,
               "standing": "revered"
             },
             "vendor": {
               "item_id": 20054,
-              "rank": 33,
+              "rank": 34,
               "source": "Samuel Hawke",
               "dps_delta": -10.5,
               "standing": "revered"
@@ -5460,7 +5460,7 @@
           "changed_slots": 7
         }
       },
-      "no_source_count": 2260,
+      "no_source_count": 2257,
       "unconfirmed_within_error_held": 2,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -5479,8 +5479,8 @@
         "4196 Feathered Mantle",
         "4642 Star of Xil'yeh"
       ],
-      "weights_run_seconds": 3.34929046,
-      "verify_run_seconds": 49.461605588999994,
+      "weights_run_seconds": 5.287271546,
+      "verify_run_seconds": 62.512041855999996,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -5494,7 +5494,7 @@
         },
         "feet": {
           "eligible": 630,
-          "sourced": 482,
+          "sourced": 483,
           "rare_spawn_skipped": 14
         },
         "finger1": {
@@ -5514,7 +5514,7 @@
         },
         "head": {
           "eligible": 486,
-          "sourced": 364,
+          "sourced": 365,
           "rare_spawn_skipped": 10
         },
         "legs": {
@@ -5543,7 +5543,7 @@
         },
         "shoulder": {
           "eligible": 483,
-          "sourced": 354,
+          "sourced": 355,
           "rare_spawn_skipped": 5
         },
         "trinket1": {
@@ -5748,7 +5748,7 @@
             },
             "world": {
               "item_id": 18546,
-              "rank": 24,
+              "rank": 25,
               "source": "Lord Kazzak",
               "dps_delta": -14.76
             }
@@ -6489,26 +6489,26 @@
             },
             "pvp": {
               "item_id": 220846,
-              "rank": 44,
+              "rank": 45,
               "source": "PvP rank 5 · First Sergeant · Horde",
               "dps_delta": -12.13
             },
             "quest": {
               "item_id": 20641,
-              "rank": 51,
+              "rank": 52,
               "source": "Southsea Shakedown",
               "dps_delta": -12.46
             },
             "rep": {
               "item_id": 20159,
-              "rank": 33,
+              "rank": 34,
               "source": "The Defilers",
               "dps_delta": -10.5,
               "standing": "revered"
             },
             "vendor": {
               "item_id": 20159,
-              "rank": 33,
+              "rank": 34,
               "source": "Rutherford Twing",
               "dps_delta": -10.5,
               "standing": "revered"
@@ -7304,7 +7304,7 @@
           "changed_slots": 6
         }
       },
-      "no_source_count": 2211,
+      "no_source_count": 2208,
       "unconfirmed_within_error_held": 1,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -7323,8 +7323,8 @@
         "4081 Blackforge Leggings",
         "4196 Feathered Mantle"
       ],
-      "weights_run_seconds": 3.34929046,
-      "verify_run_seconds": 50.407693081,
+      "weights_run_seconds": 5.287271546,
+      "verify_run_seconds": 64.807670462,
       "coverage": {
         "back": {
           "eligible": 485,
@@ -7338,7 +7338,7 @@
         },
         "feet": {
           "eligible": 635,
-          "sourced": 487,
+          "sourced": 488,
           "rare_spawn_skipped": 14
         },
         "finger1": {
@@ -7358,7 +7358,7 @@
         },
         "head": {
           "eligible": 489,
-          "sourced": 374,
+          "sourced": 375,
           "rare_spawn_skipped": 10
         },
         "legs": {
@@ -7387,7 +7387,7 @@
         },
         "shoulder": {
           "eligible": 485,
-          "sourced": 364,
+          "sourced": 365,
           "rare_spawn_skipped": 5
         },
         "trinket1": {

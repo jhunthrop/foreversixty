@@ -2,7 +2,7 @@
   "spec": "shaman-enhancement",
   "build": "1.60.1.71346",
   "engine_version": "78d1f00bf",
-  "generated_at": "2026-12-12T00:05:00Z",
+  "generated_at": "2026-12-12T22:51:33Z",
   "bands": [
     {
       "spec": "shaman-enhancement",
@@ -1684,7 +1684,7 @@
           "changed_slots": 11
         }
       },
-      "no_source_count": 2260,
+      "no_source_count": 2257,
       "unconfirmed_within_error_held": 1,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -1703,8 +1703,8 @@
         "4196 Feathered Mantle",
         "4642 Star of Xil'yeh"
       ],
-      "weights_run_seconds": 5.127787228,
-      "verify_run_seconds": 60.872944965,
+      "weights_run_seconds": 8.125215071,
+      "verify_run_seconds": 80.05622527199999,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -1718,7 +1718,7 @@
         },
         "feet": {
           "eligible": 630,
-          "sourced": 482,
+          "sourced": 483,
           "rare_spawn_skipped": 14
         },
         "finger1": {
@@ -1738,7 +1738,7 @@
         },
         "head": {
           "eligible": 486,
-          "sourced": 364,
+          "sourced": 365,
           "rare_spawn_skipped": 10
         },
         "legs": {
@@ -1767,7 +1767,7 @@
         },
         "shoulder": {
           "eligible": 483,
-          "sourced": 354,
+          "sourced": 355,
           "rare_spawn_skipped": 5
         },
         "trinket1": {
@@ -2708,13 +2708,13 @@
             },
             "pvp": {
               "item_id": 220835,
-              "rank": 46,
+              "rank": 47,
               "source": "PvP rank 5 · First Sergeant · Horde",
               "dps_delta": -5.41
             },
             "quest": {
               "item_id": 11908,
-              "rank": 41,
+              "rank": 42,
               "source": "Roll the Bones",
               "dps_delta": -5.27
             },
@@ -2726,14 +2726,14 @@
             },
             "rep": {
               "item_id": 20167,
-              "rank": 25,
+              "rank": 26,
               "source": "The Defilers",
               "dps_delta": -4.5,
               "standing": "revered"
             },
             "vendor": {
               "item_id": 20167,
-              "rank": 25,
+              "rank": 26,
               "source": "Rutherford Twing",
               "dps_delta": -4.5,
               "standing": "revered"
@@ -3524,7 +3524,7 @@
           "changed_slots": 10
         }
       },
-      "no_source_count": 2211,
+      "no_source_count": 2208,
       "no_source_sample": [
         "1189 Overseer's Ring",
         "1216 Frost Bracers",
@@ -3542,8 +3542,8 @@
         "4081 Blackforge Leggings",
         "4196 Feathered Mantle"
       ],
-      "weights_run_seconds": 5.127787228,
-      "verify_run_seconds": 64.18755543099999,
+      "weights_run_seconds": 8.125215071,
+      "verify_run_seconds": 86.294058768,
       "coverage": {
         "back": {
           "eligible": 485,
@@ -3557,7 +3557,7 @@
         },
         "feet": {
           "eligible": 635,
-          "sourced": 487,
+          "sourced": 488,
           "rare_spawn_skipped": 14
         },
         "finger1": {
@@ -3577,7 +3577,7 @@
         },
         "head": {
           "eligible": 489,
-          "sourced": 374,
+          "sourced": 375,
           "rare_spawn_skipped": 10
         },
         "legs": {
@@ -3606,7 +3606,7 @@
         },
         "shoulder": {
           "eligible": 485,
-          "sourced": 364,
+          "sourced": 365,
           "rare_spawn_skipped": 5
         },
         "trinket1": {
@@ -4566,13 +4566,13 @@
             },
             "pvp": {
               "item_id": 223077,
-              "rank": 43,
+              "rank": 44,
               "source": "PvP rank 5 · Sergeant Major · Alliance",
               "dps_delta": -8.74
             },
             "quest": {
               "item_id": 15861,
-              "rank": 52,
+              "rank": 53,
               "source": "Delivery to Ridgewell",
               "dps_delta": -9.29
             },
@@ -5330,7 +5330,7 @@
           "changed_slots": 9
         }
       },
-      "no_source_count": 2260,
+      "no_source_count": 2257,
       "no_source_sample": [
         "1189 Overseer's Ring",
         "1216 Frost Bracers",
@@ -5348,8 +5348,8 @@
         "4196 Feathered Mantle",
         "4642 Star of Xil'yeh"
       ],
-      "weights_run_seconds": 4.305833789,
-      "verify_run_seconds": 60.429709312,
+      "weights_run_seconds": 6.823677053,
+      "verify_run_seconds": 80.931298713,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -5363,7 +5363,7 @@
         },
         "feet": {
           "eligible": 630,
-          "sourced": 482,
+          "sourced": 483,
           "rare_spawn_skipped": 14
         },
         "finger1": {
@@ -5383,7 +5383,7 @@
         },
         "head": {
           "eligible": 486,
-          "sourced": 364,
+          "sourced": 365,
           "rare_spawn_skipped": 10
         },
         "legs": {
@@ -5412,7 +5412,7 @@
         },
         "shoulder": {
           "eligible": 483,
-          "sourced": 354,
+          "sourced": 355,
           "rare_spawn_skipped": 5
         },
         "trinket1": {
@@ -6365,13 +6365,13 @@
             },
             "pvp": {
               "item_id": 220835,
-              "rank": 43,
+              "rank": 44,
               "source": "PvP rank 5 · First Sergeant · Horde",
               "dps_delta": -8.74
             },
             "quest": {
               "item_id": 15861,
-              "rank": 52,
+              "rank": 53,
               "source": "The Darkstone Tablet",
               "dps_delta": -9.29
             },
@@ -7148,7 +7148,7 @@
           "changed_slots": 10
         }
       },
-      "no_source_count": 2211,
+      "no_source_count": 2208,
       "no_source_sample": [
         "1189 Overseer's Ring",
         "1216 Frost Bracers",
@@ -7166,8 +7166,8 @@
         "4081 Blackforge Leggings",
         "4196 Feathered Mantle"
       ],
-      "weights_run_seconds": 4.305833789,
-      "verify_run_seconds": 64.052682984,
+      "weights_run_seconds": 6.823677053,
+      "verify_run_seconds": 85.235406742,
       "coverage": {
         "back": {
           "eligible": 485,
@@ -7181,7 +7181,7 @@
         },
         "feet": {
           "eligible": 635,
-          "sourced": 487,
+          "sourced": 488,
           "rare_spawn_skipped": 14
         },
         "finger1": {
@@ -7201,7 +7201,7 @@
         },
         "head": {
           "eligible": 489,
-          "sourced": 374,
+          "sourced": 375,
           "rare_spawn_skipped": 10
         },
         "legs": {
@@ -7230,7 +7230,7 @@
         },
         "shoulder": {
           "eligible": 485,
-          "sourced": 364,
+          "sourced": 365,
           "rare_spawn_skipped": 5
         },
         "trinket1": {

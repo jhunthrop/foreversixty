@@ -2,7 +2,7 @@
   "spec": "shaman-restoration",
   "build": "1.60.1.71346",
   "engine_version": "78d1f00bf",
-  "generated_at": "2026-12-12T00:21:22Z",
+  "generated_at": "2026-12-12T23:19:43Z",
   "bands": [
     {
       "spec": "shaman-restoration",
@@ -288,7 +288,7 @@
             },
             "quest": {
               "item_id": 13961,
-              "rank": 16,
+              "rank": 17,
               "source": "Maxwell's Mission",
               "dps_delta": -4.82
             },
@@ -1657,7 +1657,7 @@
           "changed_slots": 12
         }
       },
-      "no_source_count": 2260,
+      "no_source_count": 2257,
       "unconfirmed_within_error_held": 3,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -1676,8 +1676,8 @@
         "4196 Feathered Mantle",
         "4642 Star of Xil'yeh"
       ],
-      "weights_run_seconds": 10.97730216,
-      "verify_run_seconds": 518.3361855620001,
+      "weights_run_seconds": 19.079299366,
+      "verify_run_seconds": 907.220873657,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -1691,7 +1691,7 @@
         },
         "feet": {
           "eligible": 630,
-          "sourced": 482,
+          "sourced": 483,
           "rare_spawn_skipped": 14
         },
         "finger1": {
@@ -1711,7 +1711,7 @@
         },
         "head": {
           "eligible": 486,
-          "sourced": 364,
+          "sourced": 365,
           "rare_spawn_skipped": 10
         },
         "legs": {
@@ -1740,7 +1740,7 @@
         },
         "shoulder": {
           "eligible": 483,
-          "sourced": 354,
+          "sourced": 355,
           "rare_spawn_skipped": 5
         },
         "trinket1": {
@@ -2087,7 +2087,7 @@
             },
             "quest": {
               "item_id": 13961,
-              "rank": 16,
+              "rank": 17,
               "source": "Warlord's Command",
               "dps_delta": -4.82
             },
@@ -3457,7 +3457,7 @@
           "changed_slots": 13
         }
       },
-      "no_source_count": 2211,
+      "no_source_count": 2208,
       "unconfirmed_within_error_held": 3,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -3476,8 +3476,8 @@
         "4081 Blackforge Leggings",
         "4196 Feathered Mantle"
       ],
-      "weights_run_seconds": 10.97730216,
-      "verify_run_seconds": 538.89842031,
+      "weights_run_seconds": 19.079299366,
+      "verify_run_seconds": 938.721569552,
       "coverage": {
         "back": {
           "eligible": 485,
@@ -3491,7 +3491,7 @@
         },
         "feet": {
           "eligible": 635,
-          "sourced": 487,
+          "sourced": 488,
           "rare_spawn_skipped": 14
         },
         "finger1": {
@@ -3511,7 +3511,7 @@
         },
         "head": {
           "eligible": 489,
-          "sourced": 374,
+          "sourced": 375,
           "rare_spawn_skipped": 10
         },
         "legs": {
@@ -3540,7 +3540,7 @@
         },
         "shoulder": {
           "eligible": 485,
-          "sourced": 364,
+          "sourced": 365,
           "rare_spawn_skipped": 5
         },
         "trinket1": {
@@ -3847,11 +3847,11 @@
               "dps_delta": -2.325478361
             },
             {
-              "item_id": 272957,
-              "item_name": "Theramore Shoulderguards",
-              "source_kind": "rep",
-              "source": "Theramore Expeditionary Force",
-              "dps_delta": -2.607935236
+              "item_id": 279487,
+              "item_name": "Shoulders of the First Priestess",
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Anara Chillwind",
+              "dps_delta": -2.381894712
             },
             {
               "item_id": 278607,
@@ -3869,47 +3869,47 @@
               "source": "Hyjal Summit: Vaelorian"
             },
             {
-              "item_id": 272957,
-              "source_kind": "rep",
-              "source": "Theramore Expeditionary Force"
+              "item_id": 279487,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Anara Chillwind"
             }
           ],
           "by_kind": {
             "crafted": {
               "item_id": 273938,
-              "rank": 5,
+              "rank": 6,
               "source": "Leatherworking",
               "dps_delta": -2.71
             },
             "dungeon": {
               "item_id": 22234,
-              "rank": 6,
+              "rank": 7,
               "source": "Blackrock Depths: Lord Roccor",
               "dps_delta": -2.97
             },
             "quest": {
               "item_id": 13961,
-              "rank": 24,
+              "rank": 25,
               "source": "Maxwell's Mission",
               "dps_delta": -5.36
             },
             "rep": {
               "item_id": 272957,
-              "rank": 4,
+              "rank": 5,
               "source": "Theramore Expeditionary Force",
               "dps_delta": -2.61,
               "standing": "exalted"
             },
             "vendor": {
               "item_id": 20061,
-              "rank": 16,
+              "rank": 17,
               "source": "Samuel Hawke",
               "dps_delta": -4.53,
               "standing": "exalted"
             },
             "world": {
               "item_id": 18720,
-              "rank": 17,
+              "rank": 18,
               "source": "Balnazzar",
               "dps_delta": -4.53
             }
@@ -5261,7 +5261,7 @@
           "changed_slots": 11
         }
       },
-      "no_source_count": 2260,
+      "no_source_count": 2257,
       "unconfirmed_within_error_held": 3,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -5280,8 +5280,8 @@
         "4196 Feathered Mantle",
         "4642 Star of Xil'yeh"
       ],
-      "weights_run_seconds": 14.795151234,
-      "verify_run_seconds": 255.036095336,
+      "weights_run_seconds": 25.80027822,
+      "verify_run_seconds": 429.43381918600005,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -5295,7 +5295,7 @@
         },
         "feet": {
           "eligible": 630,
-          "sourced": 482,
+          "sourced": 483,
           "rare_spawn_skipped": 14
         },
         "finger1": {
@@ -5315,7 +5315,7 @@
         },
         "head": {
           "eligible": 486,
-          "sourced": 364,
+          "sourced": 365,
           "rare_spawn_skipped": 10
         },
         "legs": {
@@ -5344,7 +5344,7 @@
         },
         "shoulder": {
           "eligible": 483,
-          "sourced": 354,
+          "sourced": 355,
           "rare_spawn_skipped": 5
         },
         "trinket1": {
@@ -5683,39 +5683,39 @@
           "by_kind": {
             "crafted": {
               "item_id": 273938,
-              "rank": 5,
+              "rank": 6,
               "source": "Leatherworking",
               "dps_delta": -2.71
             },
             "dungeon": {
               "item_id": 22234,
-              "rank": 6,
+              "rank": 7,
               "source": "Blackrock Depths: Lord Roccor",
               "dps_delta": -2.97
             },
             "quest": {
               "item_id": 13961,
-              "rank": 24,
+              "rank": 25,
               "source": "Warlord's Command",
               "dps_delta": -5.36
             },
             "rep": {
               "item_id": 20176,
-              "rank": 16,
+              "rank": 17,
               "source": "The Defilers",
               "dps_delta": -4.53,
               "standing": "exalted"
             },
             "vendor": {
               "item_id": 272958,
-              "rank": 4,
+              "rank": 5,
               "source": "Creeg Bothunk",
               "dps_delta": -2.61,
               "standing": "exalted"
             },
             "world": {
               "item_id": 18720,
-              "rank": 17,
+              "rank": 18,
               "source": "Balnazzar",
               "dps_delta": -4.53
             }
@@ -7069,7 +7069,7 @@
           "changed_slots": 12
         }
       },
-      "no_source_count": 2211,
+      "no_source_count": 2208,
       "unconfirmed_within_error_held": 1,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -7088,8 +7088,8 @@
         "4081 Blackforge Leggings",
         "4196 Feathered Mantle"
       ],
-      "weights_run_seconds": 14.795151234,
-      "verify_run_seconds": 259.598068028,
+      "weights_run_seconds": 25.80027822,
+      "verify_run_seconds": 437.005785184,
       "coverage": {
         "back": {
           "eligible": 485,
@@ -7103,7 +7103,7 @@
         },
         "feet": {
           "eligible": 635,
-          "sourced": 487,
+          "sourced": 488,
           "rare_spawn_skipped": 14
         },
         "finger1": {
@@ -7123,7 +7123,7 @@
         },
         "head": {
           "eligible": 489,
-          "sourced": 374,
+          "sourced": 375,
           "rare_spawn_skipped": 10
         },
         "legs": {
@@ -7152,7 +7152,7 @@
         },
         "shoulder": {
           "eligible": 485,
-          "sourced": 364,
+          "sourced": 365,
           "rare_spawn_skipped": 5
         },
         "trinket1": {

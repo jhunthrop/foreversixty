@@ -8,7 +8,7 @@ Forever unifies melee, ranged and spell hit into one stat. An item's crit rating
 
 ### Band 60 (dwarf, 0000000000000000-055000000000000000-5530003315513151)
 
-Set DPS (verified): 421.0. Weights run: 11.0s. Verify run: 518.3s. 2260 eligible items had no known source.
+Set DPS (verified): 421.0. Weights run: 19.1s. Verify run: 907.2s. 2257 eligible items had no known source.
 
 Race sweep: dwarf 420.9 ± 0.2 (heal_score); the guide race dwarf is best.
 
@@ -36,11 +36,11 @@ Stat weights (normalized to healing_power = 1.0, error under 25% of the weight t
 | off_hand | - | - |  |  |  |
 | ranged | Tidal Totem (272431) | Pix Xizzix [vendor] | sim-decided (no score - a real sim tournament chose this pick) | yes | Totem of Urgency (279249, -5.95 DPS, sim-verified) [crafted] |
 
-No-known-source sample (15 of 2260, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings; 4196 Feathered Mantle; 4642 Star of Xil'yeh
+No-known-source sample (15 of 2257, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings; 4196 Feathered Mantle; 4642 Star of Xil'yeh
 
 ### Band 60, raid preset (dwarf, 0000000000000000-055000000000000000-5530003315513151)
 
-Set DPS (verified): 1004.9. Weights run: 14.8s. Verify run: 255.0s. 2260 eligible items had no known source.
+Set DPS (verified): 1004.9. Weights run: 25.8s. Verify run: 429.4s. 2257 eligible items had no known source.
 
 Race sweep: dwarf 1004.5 ± 0.7 (heal_score); the guide race dwarf is best.
 
@@ -52,7 +52,7 @@ Stat weights (normalized to healing_power = 1.0, error under 25% of the weight t
 |---|---|---|---|---|---|
 | head | Living Crown (252561) | Leatherworking [crafted] | sim-decided (no score - a real sim tournament chose this pick) | yes | Crystal Adorned Crown (19132, +0.00 DPS) [world]; Deviate Growth Cap (20628, +0.00 DPS) [world]; Crystalheart Skullcap (278914, -1.03 DPS) [raid] |
 | neck | Jeweled Amulet of Cainwyn (1443) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | Tooth of Gnarr (13141, -2.96 DPS) [dungeon]; Lady Maye's Pendant (14558, -3.08 DPS) [world_drop]; Animated Chain Necklace (18723, -7.74 DPS, sim-verified) [dungeon] |
-| shoulder | Gravesilk Mantle (278942) | The Barrow Deeps: Khalith the Dreadspinner [raid] | 61.1 healing_power points (14.99 DPS) | yes | Spritewing Mantle (278263, -2.33 DPS) [raid]; Theramore Shoulderguards (272957, -2.61 DPS) [rep]; Auroral Epaulets (278607, -5.19 DPS, sim-verified) [raid] |
+| shoulder | Gravesilk Mantle (278942) | The Barrow Deeps: Khalith the Dreadspinner [raid] | 61.1 healing_power points (14.99 DPS) | yes | Spritewing Mantle (278263, -2.33 DPS) [raid]; Shoulders of the First Priestess (279487, -2.38 DPS) [raid]; Auroral Epaulets (278607, -5.19 DPS, sim-verified) [raid] |
 | back | Shroud of Vitality (278317) | Hyjal Summit: Elder Minderel [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | Drape of Benediction (18208, -0.11 DPS) [world]; Drape of Recovery (272413, -3.32 DPS) [vendor]; Sapphiron Drape (17078, -4.56 DPS) [raid] |
 | chest | Gloomhide Chestguard (278422) | Hyjal Summit: Old Gloomlurker [raid] | 96.0 healing_power points (23.57 DPS) | yes | Echoesworn Brigandine (278255, -5.21 DPS) [raid]; Jade Inlaid Vestments (20635, -5.79 DPS) [world]; Robe of Unseen Whispers (278420, -13.12 DPS, sim-verified) [raid] |
 | wrist | Shackles of Lost Sisters (278505) | Hyjal Summit: Kathris [raid] | 50.9 healing_power points (12.49 DPS) | yes | Spiritbound Wristguards (278257, -2.35 DPS) [raid]; Vambraces of Echoing Stone (279494, -2.41 DPS) [raid]; Loomguard Armbraces (13969, -5.12 DPS, sim-verified) [dungeon] |
@@ -68,13 +68,13 @@ Stat weights (normalized to healing_power = 1.0, error under 25% of the weight t
 | off_hand | - | - |  |  |  |
 | ranged | Tidal Totem (272431) | Pix Xizzix [vendor] | sim-decided (no score - a real sim tournament chose this pick) | yes | Totem of Sustaining (23200, -7.34 DPS, sim-verified) [dungeon] |
 
-No-known-source sample (15 of 2260, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings; 4196 Feathered Mantle; 4642 Star of Xil'yeh
+No-known-source sample (15 of 2257, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings; 4196 Feathered Mantle; 4642 Star of Xil'yeh
 
 ## Horde
 
 ### Band 60 (orc, 0000000000000000-055000000000000000-5530003315513151)
 
-Set DPS (verified): 424.4. Weights run: 11.0s. Verify run: 538.9s. 2211 eligible items had no known source.
+Set DPS (verified): 424.4. Weights run: 19.1s. Verify run: 938.7s. 2208 eligible items had no known source.
 
 Race sweep: orc 424.1 ± 0.2, windshaper-skyborne 423.1 ± 0.2, troll 420.6 ± 0.2, tauren 419.6 ± 0.2 (heal_score); the guide race orc is best.
 
@@ -102,11 +102,11 @@ Stat weights (normalized to healing_power = 1.0, error under 25% of the weight t
 | off_hand | - | - |  |  |  |
 | ranged | Tidal Totem (272431) | Pix Xizzix [vendor] | sim-decided (no score - a real sim tournament chose this pick) | yes | Totem of Urgency (279249, -6.19 DPS, sim-verified) [crafted] |
 
-No-known-source sample (15 of 2211, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings; 4196 Feathered Mantle
+No-known-source sample (15 of 2208, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings; 4196 Feathered Mantle
 
 ### Band 60, raid preset (orc, 0000000000000000-055000000000000000-5530003315513151)
 
-Set DPS (verified): 1020.4. Weights run: 14.8s. Verify run: 259.6s. 2211 eligible items had no known source.
+Set DPS (verified): 1020.4. Weights run: 25.8s. Verify run: 437.0s. 2208 eligible items had no known source.
 
 Race sweep: windshaper-skyborne 1023.5 ± 0.7, orc 1019.7 ± 0.7, troll 1016.2 ± 0.7, tauren 1008.8 ± 0.7 (heal_score); windshaper-skyborne beats the guide race orc by 3.8 (0.37%) ± 1.0, beyond error.
 
@@ -134,5 +134,5 @@ Stat weights (normalized to healing_power = 1.0, error under 25% of the weight t
 | off_hand | - | - |  |  |  |
 | ranged | Tidal Totem (272431) | Pix Xizzix [vendor] | sim-decided (no score - a real sim tournament chose this pick) | yes | Totem of Sustaining (23200, -9.48 DPS, sim-verified) [dungeon] |
 
-No-known-source sample (15 of 2211, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings; 4196 Feathered Mantle
+No-known-source sample (15 of 2208, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings; 4196 Feathered Mantle
 

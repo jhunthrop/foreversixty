@@ -8,7 +8,7 @@ Forever unifies melee, ranged and spell hit into one stat. An item's crit rating
 
 ### Band 60 (dwarf, 5500331220001351-055000000000000000-0530020000000000)
 
-Set DPS (verified): 331.6. Weights run: 4.4s. Verify run: 56.6s. 2260 eligible items had no known source.
+Set DPS (verified): 331.6. Weights run: 7.4s. Verify run: 71.7s. 2257 eligible items had no known source.
 
 Race sweep: dwarf 331.6 ± 0.5 (dps); the guide race dwarf is best.
 
@@ -34,11 +34,11 @@ Stat weights (normalized to spell_power = 1.0, error under 25% of the weight to 
 | off_hand | Ancient Cornerstone Grimoire (17067) | Onyxia's Lair: Onyxia [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | Grand Marshal's Tome of Power (234589, -0.07 DPS) [pvp]; Trance Stone (20582, -0.41 DPS) [world]; Grand Marshal's Barricade (235473, -1.59 DPS) [vendor] |
 | ranged | Totem of the Storm (23199) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | Burning Totem (272433, -6.77 DPS, sim-verified) [vendor] |
 
-No-known-source sample (15 of 2260, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings; 4196 Feathered Mantle; 4642 Star of Xil'yeh
+No-known-source sample (15 of 2257, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings; 4196 Feathered Mantle; 4642 Star of Xil'yeh
 
 ### Band 60, raid preset (dwarf, 5500331220001351-055000000000000000-0530020000000000)
 
-Set DPS (verified): 823.3. Weights run: 3.3s. Verify run: 49.5s. 2260 eligible items had no known source.
+Set DPS (verified): 823.3. Weights run: 5.3s. Verify run: 62.5s. 2257 eligible items had no known source.
 
 Race sweep: dwarf 823.3 ± 0.6 (dps); the guide race dwarf is best.
 
@@ -66,13 +66,13 @@ Stat weights (normalized to spell_power = 1.0, error under 25% of the weight to 
 | off_hand | - | - |  |  |  |
 | ranged | Totem of the Storm (23199) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | Totem of Thunder (228176, -12.54 DPS, sim-verified) [vendor] |
 
-No-known-source sample (15 of 2260, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings; 4196 Feathered Mantle; 4642 Star of Xil'yeh
+No-known-source sample (15 of 2257, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings; 4196 Feathered Mantle; 4642 Star of Xil'yeh
 
 ## Horde
 
 ### Band 60 (orc, 5500331220001351-055000000000000000-0530020000000000)
 
-Set DPS (verified): 330.0. Weights run: 4.4s. Verify run: 60.7s. 2211 eligible items had no known source.
+Set DPS (verified): 330.0. Weights run: 7.4s. Verify run: 77.0s. 2208 eligible items had no known source.
 
 Race sweep: orc 330.0 ± 0.5, windshaper-skyborne 329.8 ± 0.6, tauren 327.0 ± 0.5, troll 326.5 ± 0.5 (dps); the guide race orc is best.
 
@@ -98,11 +98,11 @@ Stat weights (normalized to spell_power = 1.0, error under 25% of the weight to 
 | off_hand | Ancient Cornerstone Grimoire (17067) | Onyxia's Lair: Onyxia [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | High Warlord's Tome of Destruction (234563, -0.07 DPS) [pvp]; Trance Stone (20582, -0.41 DPS) [world]; High Warlord's Barricade (235474, -1.59 DPS) [vendor] |
 | ranged | Totem of the Storm (23199) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | Burning Totem (272433, -5.84 DPS, sim-verified) [vendor] |
 
-No-known-source sample (15 of 2211, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings; 4196 Feathered Mantle
+No-known-source sample (15 of 2208, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings; 4196 Feathered Mantle
 
 ### Band 60, raid preset (orc, 5500331220001351-055000000000000000-0530020000000000)
 
-Set DPS (verified): 826.1. Weights run: 3.3s. Verify run: 50.4s. 2211 eligible items had no known source.
+Set DPS (verified): 826.1. Weights run: 5.3s. Verify run: 64.8s. 2208 eligible items had no known source.
 
 Race sweep: windshaper-skyborne 828.1 ± 0.6, orc 826.1 ± 0.6, troll 823.5 ± 0.6, tauren 817.1 ± 0.6 (dps); windshaper-skyborne beats the guide race orc by 2.1 (0.25%) ± 0.9, beyond error.
 
@@ -130,5 +130,5 @@ Stat weights (normalized to spell_power = 1.0, error under 25% of the weight to 
 | off_hand | - | - |  |  |  |
 | ranged | Totem of the Storm (23199) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | Totem of Thunder (228176, -12.38 DPS, sim-verified) [vendor] |
 
-No-known-source sample (15 of 2211, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings; 4196 Feathered Mantle
+No-known-source sample (15 of 2208, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings; 4196 Feathered Mantle
 
