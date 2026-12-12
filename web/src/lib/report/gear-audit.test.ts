@@ -63,4 +63,17 @@ describe('the At pull audit', () => {
     ]);
     expect(order.map((audit) => audit.guid)).toEqual(['bare', 'clean']);
   });
+
+  // AI-slop r6 MUST 2: "No world buffs" on every row says nothing about one player.
+  it('never calls a player out for world buffs', () => {
+    const audit = auditCombatant(
+      combatant('W', sheet({}), { prep: { known: true, present: {}, missing: ['world_buffs'] } }),
+    );
+    expect(audit.missing).toEqual([]);
+    expect(flagged(audit)).toBe(false);
+    const both = auditCombatant(
+      combatant('F', sheet({}), { prep: { known: true, present: {}, missing: ['flask', 'world_buffs'] } }),
+    );
+    expect(auditLine(both)).toBe('No flask');
+  });
 });

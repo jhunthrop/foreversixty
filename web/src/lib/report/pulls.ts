@@ -10,12 +10,20 @@ import type { StatFigure } from '../ui/stat-table';
 import type { Death, FightEntry, Summary } from './types';
 
 /**
- * A reset, not an attempt: a pull shorter than RESET_MS that lost at most RESET_MAX_DEATHS
- * players and left the boss at RESET_MIN_BOSS_PCT or above (or showed no boss health at all).
- * Pulled and dropped, someone caught on the way out: Priestess of the Eclipse pulls of 3 to 7 s
- * on report intw7rravd2v. One rule for the pull table, the select, the night counts and the
- * Discord post.
+ * A reset, not an attempt. A wipe is the raid dying, so a pull that was not a kill is a reset when
+ * either holds:
+ *  - nobody died and it ran under RESET_NO_DEATH_MS, whatever the boss was left at (the raid
+ *    dropped the boss and walked away: Old Gloomlurker pulls of 0:20 at 97.9% and 0:40 at 82.0%
+ *    on report intw7rravd2v), or
+ *  - it was shorter than RESET_MS, lost at most RESET_MAX_DEATHS players and left the boss at
+ *    RESET_MIN_BOSS_PCT or above, or showed no boss health at all (pulled and dropped, someone
+ *    caught on the way out: Priestess of the Eclipse pulls of 3 to 7 s on the same report).
+ * One rule for every boss and every source (an addon upload and a Warcraft Logs import run the
+ * same engine and reach this function with the same fields): the pull table, the select, the
+ * night counts and the Discord post all read it. A long pull with no death in the log stays a
+ * wipe: the log lost the raid, which says nothing of how the pull ended.
  */
+export const RESET_NO_DEATH_MS = 60_000;
 export const RESET_MS = 20_000;
 export const RESET_MAX_DEATHS = 1;
 export const RESET_MIN_BOSS_PCT = 99.5;
@@ -78,6 +86,7 @@ export function pullResult(
 ): PullResult {
   if (fight.in_progress) return 'live';
   if (fight.kill) return 'kill';
+  if (fight.deaths === 0 && fight.duration_ms < RESET_NO_DEATH_MS) return 'reset';
   const boss = wipeBossPct(fight);
   const untouched = boss === undefined || boss >= RESET_MIN_BOSS_PCT;
   const short = fight.duration_ms < RESET_MS && (fight.deaths ?? 0) <= RESET_MAX_DEATHS;
@@ -254,20 +263,19 @@ export function singlePull(history: Pick<BossHistory, 'pulls'>): boolean {
   return history.pulls.length === 1;
 }
 
-/** The night's pull panels: a boss pulled more than once gets its own; a run of bosses pulled once
- *  shares one light panel, in the order they were first pulled (AI-slop r5 items 1 and 2). */
+/** The night's pull groups: a boss pulled more than once is its own group; every boss pulled once
+ *  shares one group, set where the first of them was pulled (AI-slop r6 MUST 1: no single pull
+ *  stands alone). */
 export type PullPanel =
   { kind: 'boss'; history: BossHistory } | { kind: 'singles'; histories: BossHistory[] };
 
 export function pullPanels(histories: readonly BossHistory[]): PullPanel[] {
-  const out: PullPanel[] = [];
-  for (const history of histories) {
-    const last = out.at(-1);
-    if (!singlePull(history)) out.push({ kind: 'boss', history });
-    else if (last?.kind === 'singles') last.histories.push(history);
-    else out.push({ kind: 'singles', histories: [history] });
-  }
-  return out;
+  const singles = histories.filter(singlePull);
+  const first = singles[0];
+  return histories.flatMap((history): PullPanel[] => {
+    if (!singlePull(history)) return [{ kind: 'boss', history }];
+    return history === first ? [{ kind: 'singles', histories: singles }] : [];
+  });
 }
 
 /** A boss panel's anchor id, for the night ribbon's jump. */

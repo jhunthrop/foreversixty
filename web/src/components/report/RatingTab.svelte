@@ -6,14 +6,29 @@
      one-line definition, a score Meter (green from 75), `Of 100`, `Weight`, `Basis`; an excluded
      part reads `ratingCopy.excludedReason` with dashes. A part's moments link into the tab that
      shows them. The rail's rated players and The cap live in RatingRail.svelte; `onRatings`
-     hands this tab's fetch to it so the page fetches once. -->
+     hands this tab's fetch to it so the page fetches once.
+     A fight nobody could be rated on (too few logged kills, a wipe) says so in one line and shows
+     the pull's standings instead (info-density r6 MUST 1): each player's rank within the role by
+     DPS or HPS, the gap to the pull's median for the spec, and the spec's logged kills. -->
 <script lang="ts">
   import CharacterName from '../ui/CharacterName.svelte';
   import { splitUnitName } from '../../lib/characters';
   import { classColorVar } from '../../lib/report/format';
   import { classSlugOf } from '../../lib/report/combatant-gear';
   import { SOURCE_ENEMIES, SOURCE_FRIENDLIES } from '../../lib/report/url';
-  import { createReportRatingsFetch, type ReportRatingsStatus } from '../../lib/rating/report-ratings.svelte';
+  import {
+    createReportRatingsFetch,
+    type ReportRatingsFetch,
+    type ReportRatingsStatus,
+  } from '../../lib/rating/report-ratings.svelte';
+  import { formatRate } from '../../lib/report/frame';
+  import {
+    deltaText,
+    pullStandings,
+    sampleText,
+    STANDING_ROLE_LABEL,
+    type Standing,
+  } from '../../lib/report/standings';
   import { ratingCopy, componentLabel } from '../../lib/rating/copy';
   import { momentHref } from '../../lib/rating/moments';
   import { classForPlayer, guidForPlayer } from '../../lib/rating/roster-join';
@@ -31,6 +46,8 @@
   } from '../../lib/report/rating-card';
   import type { RatingCardPlayer, RatingComponent, ReportRatings } from '../../lib/rating/types';
   import type { StatColumn, StatFigure } from '../../lib/ui/stat-table';
+  import type { SpecSample } from '../../lib/report/percentile';
+  import type { RosterRow } from '../../lib/report/types';
   import Crest from '../ui/Crest.svelte';
   import Divided from '../ui/Divided.svelte';
   import Figure from '../ui/Figure.svelte';
@@ -49,6 +66,9 @@
     onSelectPlayer,
     apiBase = undefined,
     onRatings = undefined,
+    standingsRoster = [],
+    samples = [],
+    fetcher: sharedFetch = undefined,
   }: {
     reportId: string;
     fightIndex: number;
@@ -60,9 +80,16 @@
     apiBase?: string;
     /** The fetch's state on every change, for the rail (RatingRail's `ratings` and `status`). */
     onRatings?: (state: { data: ReportRatings | null; status: ReportRatingsStatus }) => void;
+    /** The pull's roster and each spec's logged kills: the standings (lib/report/standings) a
+     *  fight nobody is rated on shows. */
+    standingsRoster?: readonly RosterRow[];
+    samples?: readonly SpecSample[];
+    /** The page's own ratings fetch, shared with the rail; the tab makes one when given none. */
+    fetcher?: ReportRatingsFetch;
   } = $props();
 
-  const fetcher = createReportRatingsFetch(apiBase);
+  // svelte-ignore state_referenced_locally
+  const fetcher = sharedFetch ?? createReportRatingsFetch(apiBase);
   $effect(() => {
     fetcher.load(reportId, fightIndex);
   });
@@ -90,6 +117,8 @@
     { id: 'basis', label: 'Basis' },
   ];
   const DASH: StatFigure = { value: '–', muted: true };
+  /** The tab's title over a fight nobody is rated on: what the table under it is. */
+  const STANDINGS_TITLE = 'Rank in this pull';
 
   function figuresOf(part: RatingComponent): StatFigure[] {
     if (part.excluded) return [DASH, DASH, DASH];
@@ -102,6 +131,49 @@
 
   const classOf = (player: RatingCardPlayer, guid: string): string | undefined =>
     classForPlayer(guid, player.class, roster);
+
+  const standings = $derived(pullStandings(standingsRoster, samples));
+  /** The standings in the source scope: one player's row keeps its rank among the whole role. */
+  const shownStandings = $derived(
+    source === SOURCE_FRIENDLIES ? standings : standings.filter((entry) => entry.guid === source),
+  );
+  const minSample = $derived(fetcher.data?.min_sample ?? 0);
+  /** The kills column only where the rankings counted any spec's kills (a kill, never a wipe). */
+  const showKills = $derived(minSample > 0 && standings.some((entry) => entry.sample !== undefined));
+  const STANDING_COLUMNS = $derived<StatColumn[]>([
+    { id: 'rank', label: 'Rank in role' },
+    { id: 'rate', label: 'DPS / HPS' },
+    { id: 'spec', label: 'Against spec' },
+    ...(showKills ? [{ id: 'kills', label: 'Kills logged' }] : []),
+  ]);
+  const unrated = $derived(notRated !== null && shownStandings.length > 0);
+
+  function standingFigures(entry: Standing): StatFigure[] {
+    const delta = entry.specDeltaPct;
+    return [
+      { value: `${entry.rank} of ${entry.of}` },
+      { value: formatRate(entry.rate), label: `${formatRate(entry.rate)} ${entry.metric.toUpperCase()}` },
+      // `label`, not `note`: a note marks a figure as a low performer's (stat-table.css).
+      delta === undefined
+        ? { ...DASH, label: `No other ${entry.spec ?? 'player of the spec'} on this pull` }
+        : {
+            value: deltaText(delta),
+            tone: Math.round(delta) > 0 ? 'kill' : Math.round(delta) < 0 ? 'wipe' : undefined,
+            label:
+              `${deltaText(delta)} against the median of this pull's ${entry.specCount} ${entry.spec ?? ''}`.trim(),
+          },
+      ...(showKills
+        ? [
+            entry.sample === undefined
+              ? {
+                  ...DASH,
+                  label: entry.role === 'tank' ? 'Tanks are not parsed' : 'No count from the rankings',
+                }
+              : { value: sampleText(entry.sample, minSample), muted: true },
+          ]
+        : []),
+    ];
+  }
 </script>
 
 {#snippet line(text: string, testid: string, alert = false)}
@@ -208,7 +280,7 @@
 {/snippet}
 
 <Section
-  title={ratingCopy.panelHeading}
+  title={unrated ? STANDINGS_TITLE : ratingCopy.panelHeading}
   action={{ label: ratingCopy.explainLink, href: '/ratings' }}
   testid="rating-tab"
   panel
@@ -227,6 +299,38 @@
       {@render line(ratingCopy.enemiesHaveNone, 'rating-tab-enemies')}
     {:else if notRated !== null}
       {@render line(notRated, 'rating-tab-not-rated')}
+      {#if shownStandings.length > 0}
+        <!-- No rating yet: the pull's own standings in its place, never a blank tab. -->
+        <StatTable
+          columns={STANDING_COLUMNS}
+          nameHead="Player"
+          bar={false}
+          dense
+          label={STANDINGS_TITLE}
+          testid="rating-standings"
+        >
+          {#each shownStandings as entry (entry.guid)}
+            <StatRow
+              bar={false}
+              figures={standingFigures(entry)}
+              phone={`${formatRate(entry.rate)} ${entry.metric.toUpperCase()}`}
+              testid={`rating-standing-${entry.guid}`}
+            >
+              {#snippet icon()}<Crest cls={classSlugOf(entry.class) ?? ''} size={28} />{/snippet}
+              {#snippet name()}<button
+                  type="button"
+                  class="text-left font-bold hover:underline"
+                  style:color={classColorVar(entry.class)}
+                  title="Show only this player"
+                  onclick={() => onSelectPlayer(entry.guid)}>{entry.name}</button
+                >{/snippet}
+              {#snippet sub()}{[entry.spec, STANDING_ROLE_LABEL[entry.role]]
+                  .filter((part) => part !== undefined && part !== '')
+                  .join(' · ')}{/snippet}
+            </StatRow>
+          {/each}
+        </StatTable>
+      {/if}
     {:else if visible.length === 0 && withGuids.length === 0}
       {@render line(ratingCopy.tabEmpty, 'rating-tab-empty')}
     {:else if visible.length === 0}

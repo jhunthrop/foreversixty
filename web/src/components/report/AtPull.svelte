@@ -1,8 +1,9 @@
 <!-- web/src/components/report/AtPull.svelte -->
 <!-- The Summary rail's At pull (raid log spec 2026-12-09 section 7; info-density r5 MUSTs 1 and 2):
-     the pull's gear and preparation check. The players with something to fix lead, each one line
-     (no flask or food the engine proved missing, unenchanted slots, pieces far under their own item
-     level) with Gear ›; every player, with ilvl and the Gear and Sim links, folds under it. -->
+     the pull's gear and preparation check. Only the players with something to fix are listed, each
+     one line (no flask or food the engine proved missing, unenchanted slots, pieces far under their
+     own item level) with Gear ›, under a one-line count of them and of the clean players (AI-slop r6
+     MUST 2). Every player, with ilvl and the Gear and Sim links, stays folded under it. -->
 <script lang="ts">
   import { unitLabel } from '../../lib/report/names.svelte';
   import { itemLevelSpan } from '../../lib/report/format';
@@ -32,6 +33,7 @@
   const byGuid = $derived(new Map(combatants.map((row) => [row.guid, row])));
   const audits = $derived(auditPull(combatants));
   const toFix = $derived(audits.filter(flagged));
+  const clean = $derived(audits.length - toFix.length);
 </script>
 
 <Section title="At pull" meta={itemLevelSpan(combatants)} panel testid="at-pull-card">
@@ -40,6 +42,11 @@
       Every sheet enchanted, nothing far under its wearer's item level.
     </p>
   {:else}
+    <p class="text-muted pb-1 text-[14px]" data-testid="at-pull-count">
+      {toFix.length} of {counted(combatants.length, 'player')} with something to fix{clean > 0
+        ? `, ${clean} clean`
+        : ''}
+    </p>
     <div data-testid="at-pull-audit">
       {#each toFix as audit (audit.guid)}
         {@const combatant = byGuid.get(audit.guid)}

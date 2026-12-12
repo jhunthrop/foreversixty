@@ -75,6 +75,7 @@
   } from '../../lib/report/window';
   import ActorTable from '../coach/GatedActorTable.svelte';
   import DeathsTab from './DeathsTab.svelte';
+  import { createReportRatingsFetch } from '../../lib/rating/report-ratings.svelte';
   import NightView from './NightView.svelte';
   import { bossHistories, nightPost, pullPost } from '../../lib/report/pulls';
   import { wipeRead } from '../../lib/report/wipe';
@@ -82,14 +83,12 @@
   import PullCompare from './PullCompare.svelte';
   import { compareRows, raidDps } from '../../lib/report/pull-compare';
   import PlayerView from './PlayerView.svelte';
-  import RatingPanel from './RatingPanel.svelte';
   import ReportBar from './ReportBar.svelte';
   import ReportHead from './ReportHead.svelte';
   import SummaryPanels from './SummaryPanels.svelte';
   import ThisPull from './ThisPull.svelte';
   import SummaryDeaths from './SummaryDeaths.svelte';
   import KeyMechanics from './KeyMechanics.svelte';
-  import GroupBuffs from './GroupBuffs.svelte';
   import TargetsRail from './TargetsRail.svelte';
   import CastsRail from './CastsRail.svelte';
   import DispelsRail from './DispelsRail.svelte';
@@ -139,6 +138,9 @@
   const compareModeLazy = createLazyComponent(() => import('./CompareMode.svelte'));
   /** The rail's At pull audit: below the fold, so off the startup closure. */
   const atPullLazy = createLazyComponent(() => import('./AtPull.svelte'));
+  const nightRailLazy = createLazyComponent(() => import('./NightRail.svelte'));
+  const groupBuffsLazy = createLazyComponent(() => import('./GroupBuffs.svelte'));
+  const ratingPanelLazy = createLazyComponent(() => import('./RatingPanel.svelte'));
   const mechanicsModeLazy = createLazyComponent(() => import('./MechanicsMode.svelte'));
   const timelinesViewLazy = createLazyComponent(() => import('./TimelinesView.svelte'));
   const eventsViewLazy = createLazyComponent(() => import('./EventsView.svelte'));
@@ -1035,7 +1037,8 @@
       percentilesPending = false;
       return;
     }
-    const tab = state.tab;
+    // The Rating tab asks what Summary asks: its standings carry each spec's logged kills.
+    const tab = state.tab === 'rating' ? 'summary' : state.tab;
     // The API files a ranking row under the phase the fight happened in, so the lookup
     // has to name that phase: a report's own `phase` when the API sends one, otherwise
     // the fight's start read against the same boundaries. Asking for `launch` on a beta
@@ -1484,6 +1487,9 @@
   $effect(() => {
     if (state.tab === 'compare' && summary !== null && !nightMode) compareModeLazy.load();
     if (state.tab === 'summary' && !nightMode && fight?.kind === 'encounter') atPullLazy.load();
+    if (state.tab === 'summary' && nightMode && !trashMode) nightRailLazy.load();
+    if (state.tab === 'summary' && !nightMode) groupBuffsLazy.load();
+    if (state.tab === 'summary' && !nightMode && rateable) ratingPanelLazy.load();
   });
   $effect(() => {
     if (state.tab === 'mechanics' && base !== null) mechanicsModeLazy.load();
@@ -1573,7 +1579,9 @@
       fight.kill &&
       !percentilesUnavailable &&
       !reportFlagged &&
-      !noParses,
+      !noParses &&
+      ratingsSettled &&
+      !fightUnrated,
   );
   /** A kill where every bracket asked is under the minimum sample: no column of dashes; the rating
    *  panel says how far each spec is (raid leader r4 N1, AI-slop r5 item 3). */
@@ -1722,6 +1730,22 @@
   });
   /** A pull a rating can exist for: a boss pull of a report the API keeps (never the bundled sample). */
   const rateable = $derived(!isTrashPull && !isSampleReport(reportId) && !reportFlagged);
+  /** The pull's ratings, fetched once for the Summary rail, the Rating tab and the Parse column. */
+  const fightRatings = createReportRatingsFetch();
+  $effect(() => {
+    if (rateable && !nightMode && fight?.kind === 'encounter') fightRatings.load(reportId, state.fight);
+  });
+  /** The fetch answered for the pull on screen (or will not be asked: a sample, a flagged report). */
+  const ratingsSettled = $derived(
+    !rateable || (fightRatings.status !== 'idle' && fightRatings.status !== 'loading'),
+  );
+  /** Nobody on the fight could be rated. One state for the page (wow-player r6 MUST 1): the rail
+   *  and the Rating tab say so, and the tables print no Parse column beside them. */
+  const fightUnrated = $derived(
+    fightRatings.status === 'ready' &&
+      (fightRatings.data?.players.length ?? 0) > 0 &&
+      (fightRatings.data?.players ?? []).every((player) => player.insufficient),
+  );
   const live = $derived<'live' | 'quiet' | null>(fightIsLive ? (quiet === null ? 'live' : 'quiet') : null);
   // The player on screen when one is the Source, else the fight's own first-DPS rule.
   const simHref = $derived(
@@ -1813,6 +1837,17 @@
       simHref={null}
       post={trashMode ? undefined : () => nightPost(heading, night?.histories ?? [], reportUrl())}
     />
+    {#if !trashMode && combined !== null && state.tab === 'summary' && nightRailLazy.current}
+      <nightRailLazy.current
+        {night}
+        fights={combined}
+        {summaries}
+        {classOf}
+        {playerHref}
+        pullHref={(index) => hrefWith({ fight: index })}
+        {spellIcon}
+      />
+    {/if}
   {:else if fight !== null && !nightMode}
     <ThisPull facts={pullFacts} {simHref} post={thisPullPost()} />
   {/if}
@@ -1966,14 +2001,9 @@
        it moves in place (followInPage). -->
   <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
   <div class="reveal" onclick={followInPage}>
-    <!-- The night card leads on a phone (UX r5 MUST 3) and follows the scroll beside 37 pulls (SHOULD 6). -->
-    <Page
-      layout="split"
-      panels
-      railFirst={nightMode && state.tab === 'summary'}
-      stickyRail={nightMode}
-      testid="report-page"
-    >
+    <!-- The night card leads on a phone (UX r5 MUST 3); its rail runs the column's length (prep,
+         deaths, first deaths: info-density r6 MUST 2), so it scrolls with the page. -->
+    <Page layout="split" panels railFirst={nightMode && state.tab === 'summary'} testid="report-page">
       {#snippet header()}
         <ReportHead
           title={heading}
@@ -2046,26 +2076,29 @@
             {#if scoped.deaths.length > 0}
               <SummaryDeaths summary={scoped} tabHref={hrefWith({ tab: 'deaths' })} />
             {/if}
-            {#if rateable}
-              <RatingPanel
+            {#if rateable && ratingPanelLazy.current}
+              <ratingPanelLazy.current
                 {reportId}
                 fightIndex={state.fight}
                 boss={fight?.name ?? ''}
                 roster={scoped.roster.map((row) => ({ guid: row.guid, name: row.name, class: row.class }))}
                 tabHref={hrefWith({ tab: 'rating' })}
                 {samples}
+                fetcher={fightRatings}
               />
             {/if}
             {#if !isTrashPull && summary !== null}
               <KeyMechanics {summary} {spellIcon} tabHref={hrefWith({ tab: 'mechanics' })} />
             {/if}
-            <GroupBuffs
-              summary={scoped}
-              durationMs={scoped.duration_ms}
-              players={playerSet}
-              {spellIcon}
-              tabHref={hrefWith({ tab: 'buffs' })}
-            />
+            {#if groupBuffsLazy.current}
+              <groupBuffsLazy.current
+                summary={scoped}
+                durationMs={scoped.duration_ms}
+                players={playerSet}
+                {spellIcon}
+                tabHref={hrefWith({ tab: 'buffs' })}
+              />
+            {/if}
             {#if fight?.kind === 'encounter' && scoped.combatants.length > 0}
               {#if atPullLazy.current}
                 <atPullLazy.current
@@ -2479,6 +2512,9 @@
               source={scopeKey}
               onSelectPlayer={(guid) => patch({ source: guid })}
               onRatings={(next) => (ratingState = next)}
+              standingsRoster={summary?.roster ?? []}
+              {samples}
+              fetcher={fightRatings}
             />
           {:else}
             {@render lazyFallback(ratingTabLazy, REPORT_LAZY_MIN_H.rating)}
@@ -2589,8 +2625,11 @@
 <style>
   /* Below 768 the tab strip is one line that scrolls sideways: its right edge fades out, so the
      cut tab reads as more to scroll, not as a broken label (logs lane review 2026-11-09). */
+  /* Below 768 the tab strip is one line that scrolls sideways: while tabs are cut at its right
+     (scroll-fade's data-fade-end) that edge fades out under the strip's own chevron; scrolled to
+     its end, the last tab reads whole. */
   @media (max-width: 767px) {
-    .report-tabs :global(.ui-tsm-strip) {
+    .report-tabs :global(.ui-tsm-edge[data-fade-end] .ui-tsm-strip) {
       mask-image: linear-gradient(to right, var(--color-bg) calc(100% - 120px), transparent);
     }
   }

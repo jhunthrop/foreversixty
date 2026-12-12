@@ -1,10 +1,13 @@
 <!-- web/src/components/report/GroupBuffs.svelte -->
-<!-- The Summary rail's buffs (owner review 2026-11-09): the group's buffs over the pull, compact, with
-     the Buffs › link. One row per buff the scope's players held: its uptime on the players
-     who had it, the pull's full length counting as 100%. The buffs most of the group held
-     come first (flasks, food, the class buffs), then by uptime. The top eight. -->
+<!-- The Summary rail's buffs (owner review 2026-11-09; wow-player r6 MUST 2): what the raid brought,
+     compact, with the Buffs › link. Consumables and raid-wide auras only (lib/report/raid-buffs),
+     one row per buff: who held it and its uptime on them, the pull's full length counting as 100%,
+     the longest held first. Heals over time, shields and procs are the Buffs tab's. The top eight. -->
 <script lang="ts">
-  import { percent } from '../../lib/format/number';
+  import activeBuild from '../../data/active-build.json';
+  import { counted, percent } from '../../lib/format/number';
+  import { loadSharedSpellNames, nameAuras, type SpellNames } from '../../lib/report/aura-names';
+  import { raidBuffRows } from '../../lib/report/raid-buffs';
   import type { SpellIconOf } from '../../lib/guild/report-spell-icons';
   import type { Summary } from '../../lib/report/types';
   import Meter from '../ui/Meter.svelte';
@@ -31,52 +34,18 @@
   const ROWS = 8;
   const COLUMNS = [{ id: 'uptime', label: 'Uptime' }] as const;
 
-  interface BuffRow {
-    spellId: number;
-    name: string;
-    school?: number;
-    holders: number;
-    uptimeMs: number;
-  }
-
   /** The pull's roster in the scope: the players the uptime is counted over. */
   const scope = $derived(
     new Set(summary.roster.map((row) => row.guid).filter((guid) => players.size === 0 || players.has(guid))),
   );
-  const rows = $derived.by(() => {
-    // eslint-disable-next-line svelte/prefer-svelte-reactivity
-    const byName = new Map<string, BuffRow & { guids: Set<string> }>();
-    for (const track of summary.auras) {
-      if (track.type !== 'BUFF' || !scope.has(track.target_guid) || track.name.startsWith('Spell #'))
-        continue;
-      const found = byName.get(track.name);
-      if (found === undefined)
-        byName.set(track.name, {
-          spellId: track.spell_id,
-          name: track.name,
-          school: track.school,
-          holders: 0,
-          uptimeMs: track.uptime_ms,
-          guids: new Set([track.target_guid]),
-        });
-      else {
-        found.uptimeMs += track.uptime_ms;
-        found.guids.add(track.target_guid);
-      }
-    }
-    return (
-      [...byName.values()]
-        .map((row) => ({
-          ...row,
-          holders: row.guids.size,
-          share: Math.min(1, row.uptimeMs / (Math.max(durationMs, 1) * row.guids.size)),
-        }))
-        // A buff the log saw only as held from before the pull carries no time: no figure to show.
-        .filter((row) => row.uptimeMs > 0)
-        .sort((a, b) => b.holders - a.holders || b.share - a.share || a.name.localeCompare(b.name))
-        .slice(0, ROWS)
-    );
+  /** An aura up from before the pull can reach the summary unnamed: the build's spell table names it. */
+  let spellNames = $state<SpellNames>({});
+  $effect(() => {
+    void loadSharedSpellNames(activeBuild.build).then((loaded) => {
+      spellNames = loaded;
+    });
   });
+  const rows = $derived(raidBuffRows(nameAuras(summary.auras, spellNames), scope, durationMs).slice(0, ROWS));
 </script>
 
 {#if rows.length > 0}
@@ -98,6 +67,7 @@
                 url={spellIcon(row.spellId, row.name, row.school)}
               />{/snippet}
             {#snippet name()}<b class="text-strong">{row.name}</b>{/snippet}
+            {#snippet sub()}{counted(row.holders, 'player')}{/snippet}
             {#snippet meter()}<Meter value={row.share} tone="gold" />{/snippet}
           </StatRow>
         {/each}

@@ -272,9 +272,11 @@ describe('aggregateNight', () => {
   });
 
   it('the night tally counts wipes as the pull history does, resets apart, and the card leaves it to the ribbon', () => {
-    // Pull 1 (10 s, nobody died, no boss health) is a reset too; take the boss to 60% to
-    // make it the one wipe.
-    const pulls = bossPulls.map((entry) => (entry.index === 1 ? { ...entry, boss_health_pct: 60 } : entry));
+    // Pull 1 (10 s, nobody died, no boss health) is a reset too; take the boss to 60% with
+    // three dead to make it the one wipe.
+    const pulls = bossPulls.map((entry) =>
+      entry.index === 1 ? { ...entry, boss_health_pct: 60, deaths: 3 } : entry,
+    );
     const reset = { ...fight(5, 'Kaal', false, 8000), deaths: 0 };
     const night = aggregateNight([...pulls, reset], summaries);
     expect(nightTally(night.histories)).toMatch(/1 wipe · 1 reset$/);

@@ -1,6 +1,6 @@
 <!-- web/src/components/report/NightRibbon.svelte -->
 <!-- The night at a glance (UX r5 MUST 4, after the Warcraft Logs fight list's ribbon): the tally,
-     then one group per boss in the order first pulled, its name (which scrolls to its pull panel)
+     then one group per boss in the order first pulled, its whole name (which scrolls to its pulls)
      and a 12 px pip per pull, kill, wipe or reset, each opening its pull. Wraps on a phone. -->
 <script lang="ts">
   import {
@@ -38,8 +38,7 @@
       <li class="flex min-w-0 items-center gap-2">
         <button
           type="button"
-          class="text-strong max-w-[160px] truncate text-[14px] font-semibold hover:underline"
-          title={history.name}
+          class="text-strong text-left text-[14px] font-semibold hover:underline"
           data-testid="night-ribbon-boss"
           onclick={() => jump(history.name)}>{history.name}</button
         >
@@ -67,7 +66,12 @@
     height: 12px;
     border-radius: 2px;
     background: var(--color-trough);
+    /* A reset's dark pip keeps an edge on the leather (UX r6 SHOULD 3). */
+    box-shadow: inset 0 0 0 1px var(--color-muted);
     cursor: pointer;
+  }
+  .ribbon-pip:is([data-result='kill'], [data-result='wipe'], [data-result='live']) {
+    box-shadow: none;
   }
   .ribbon-pip[data-result='kill'] {
     background: var(--color-kill);

@@ -132,10 +132,12 @@
         >
       {/each}
     </nav>
-    <div class={TAB_STRIP.fadeStart} aria-hidden="true" data-testid={fades.start}>
+    <div class={`${TAB_STRIP.fadeStart} ui-tsm-fade`} aria-hidden="true" data-testid={fades.start}>
       {TAB_STRIP_CHEVRON.start}
     </div>
-    <div class={TAB_STRIP.fadeEnd} aria-hidden="true" data-testid={fades.end}>{TAB_STRIP_CHEVRON.end}</div>
+    <div class={`${TAB_STRIP.fadeEnd} ui-tsm-fade`} aria-hidden="true" data-testid={fades.end}>
+      {TAB_STRIP_CHEVRON.end}
+    </div>
   </div>
   {#if open !== null}
     <div class="ui-tsm-menu">
@@ -183,6 +185,12 @@
     }
     .ui-tsm-strip {
       padding-inline: calc(var(--page-inset) - 14px);
+    }
+    /* The strip bleeds to the screen's edges there, and a chevron flush on the glass was half cut
+       (wow-player r6 SHOULD 7): each edge's chevron sits a few px inside it. */
+    .ui-tsm-fade {
+      padding-inline: 6px;
+      color: var(--color-gold);
     }
   }
   .ui-tsm-menu {

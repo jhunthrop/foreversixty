@@ -35,6 +35,13 @@ export const PREP_LABEL: Readonly<Record<PrepCategory, string>> = {
   combat_potion: 'potion',
 };
 
+/**
+ * The categories a player is called out for. World buffs are left out: a raid either walks in with
+ * them or does not, so "no world buffs" on every row says nothing about one player (AI-slop r6
+ * MUST 2).
+ */
+const FLAGGED_PREP: ReadonlySet<PrepCategory> = new Set(['flask', 'food', 'weapon_enchant', 'combat_potion']);
+
 export interface LowPiece {
   slot: string;
   level: number;
@@ -74,7 +81,9 @@ export function auditCombatant(combatant: CombatantRow): GearAudit {
     guid: combatant.guid,
     unenchanted,
     low,
-    missing: prep?.known ? prep.missing.map((category) => PREP_LABEL[category]) : [],
+    missing: prep?.known
+      ? prep.missing.filter((category) => FLAGGED_PREP.has(category)).map((category) => PREP_LABEL[category])
+      : [],
     brought: Object.values(prep?.present ?? {}).flat(),
   };
 }

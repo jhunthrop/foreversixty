@@ -24,6 +24,7 @@
   import type { StatFigure } from '../../lib/ui/stat-table';
   import Meter from '../ui/Meter.svelte';
   import Tag from '../ui/Tag.svelte';
+  import { deathKey, deathOrdinals, repeatDeathLabel } from '../../lib/report/death-order';
   import Row from '../ui/Row.svelte';
   import Section from '../ui/Section.svelte';
   import StatRow from '../ui/StatRow.svelte';
@@ -61,6 +62,8 @@
   } = $props();
 
   const ordered = $derived([...deaths].sort((a, b) => a.at_ms - b.at_ms));
+  /** Which death of the player's in its pull each row is: the second on is marked. */
+  const ordinals = $derived(deathOrdinals(deaths));
   /** The build's spell names, for the auras held the log never named; empty until read. */
   let spellNames = $state<SpellNames>({});
   $effect(() => {
@@ -360,7 +363,13 @@
               >{#if death.label}{death.label} ·
               {/if}{clockDuration(inPull(death))}</span
             ><Crest cls={death.class ?? classOf.get(death.guid)} size={32} />{/snippet}
-          {#snippet titleContent()}<span style:color={colour}>{unitLabel(death.name).text}</span>{/snippet}
+          {#snippet titleContent()}{@const again = repeatDeathLabel(ordinals.get(deathKey(death)))}<span
+              style:color={colour}>{unitLabel(death.name).text}</span
+            >{#if again !== null}<span class="ml-2 align-middle"
+                ><Tag tone="muted" title="Raised in combat, then died again" testid="death-repeat"
+                  >{again}</Tag
+                ></span
+              >{/if}{/snippet}
           {#snippet trail()}
             <!-- One control a row: Open on a folded card, the window on the open one. -->
             {#if isOpen(death)}
