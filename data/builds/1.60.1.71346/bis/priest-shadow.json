@@ -2,7 +2,7 @@
   "spec": "priest-shadow",
   "build": "1.60.1.71346",
   "engine_version": "78d1f00bf",
-  "generated_at": "2026-12-12T00:55:41Z",
+  "generated_at": "2026-12-12T23:37:21Z",
   "bands": [
     {
       "spec": "priest-shadow",
@@ -327,7 +327,7 @@
             },
             "quest": {
               "item_id": 15812,
-              "rank": 33,
+              "rank": 34,
               "source": "A Matter of Time",
               "dps_delta": -9.15
             },
@@ -1789,7 +1789,7 @@
           "changed_slots": 6
         }
       },
-      "no_source_count": 1441,
+      "no_source_count": 1440,
       "unconfirmed_within_error_held": 2,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -1808,8 +1808,8 @@
         "5000 Coral Band",
         "5004 Mark of the Kirin Tor"
       ],
-      "weights_run_seconds": 2.504180322,
-      "verify_run_seconds": 18.501697383000003,
+      "weights_run_seconds": 2.714713327,
+      "verify_run_seconds": 22.733540862,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -1873,7 +1873,7 @@
         },
         "shoulder": {
           "eligible": 184,
-          "sourced": 131,
+          "sourced": 132,
           "rare_spawn_skipped": 2
         },
         "trinket1": {
@@ -2234,7 +2234,7 @@
             },
             "quest": {
               "item_id": 12109,
-              "rank": 25,
+              "rank": 26,
               "source": "The Rise of the Machines",
               "dps_delta": -6.75
             },
@@ -3664,7 +3664,7 @@
           "changed_slots": 6
         }
       },
-      "no_source_count": 1436,
+      "no_source_count": 1435,
       "unconfirmed_within_error_held": 2,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -3683,8 +3683,8 @@
         "5005 Emberspark Pendant",
         "5008 Quicksilver Ring"
       ],
-      "weights_run_seconds": 2.504180322,
-      "verify_run_seconds": 17.610154181,
+      "weights_run_seconds": 2.714713327,
+      "verify_run_seconds": 21.525952342,
       "coverage": {
         "back": {
           "eligible": 484,
@@ -3748,7 +3748,7 @@
         },
         "shoulder": {
           "eligible": 183,
-          "sourced": 131,
+          "sourced": 132,
           "rare_spawn_skipped": 2
         },
         "trinket1": {
@@ -4091,7 +4091,7 @@
             },
             "quest": {
               "item_id": 4197,
-              "rank": 35,
+              "rank": 36,
               "source": "The Crone of the Kraul",
               "dps_delta": -11.82
             },
@@ -5494,7 +5494,7 @@
           "changed_slots": 3
         }
       },
-      "no_source_count": 1441,
+      "no_source_count": 1440,
       "unconfirmed_within_error_held": 4,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -5513,8 +5513,8 @@
         "5000 Coral Band",
         "5004 Mark of the Kirin Tor"
       ],
-      "weights_run_seconds": 2.665955985,
-      "verify_run_seconds": 24.817800614,
+      "weights_run_seconds": 2.778900221,
+      "verify_run_seconds": 30.422257109,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -5578,7 +5578,7 @@
         },
         "shoulder": {
           "eligible": 184,
-          "sourced": 131,
+          "sourced": 132,
           "rare_spawn_skipped": 2
         },
         "trinket1": {
@@ -7299,7 +7299,7 @@
           "changed_slots": 4
         }
       },
-      "no_source_count": 1436,
+      "no_source_count": 1435,
       "unconfirmed_within_error_held": 4,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -7318,8 +7318,8 @@
         "5005 Emberspark Pendant",
         "5008 Quicksilver Ring"
       ],
-      "weights_run_seconds": 2.665955985,
-      "verify_run_seconds": 23.9393805,
+      "weights_run_seconds": 2.778900221,
+      "verify_run_seconds": 29.384880953,
       "coverage": {
         "back": {
           "eligible": 484,
@@ -7383,7 +7383,7 @@
         },
         "shoulder": {
           "eligible": 183,
-          "sourced": 131,
+          "sourced": 132,
           "rare_spawn_skipped": 2
         },
         "trinket1": {
