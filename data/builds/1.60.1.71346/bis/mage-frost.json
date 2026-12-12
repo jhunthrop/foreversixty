@@ -2,7 +2,7 @@
   "spec": "mage-frost",
   "build": "1.60.1.71346",
   "engine_version": "78d1f00bf",
-  "generated_at": "2026-12-12T00:05:47Z",
+  "generated_at": "2026-12-12T22:49:45Z",
   "bands": [
     {
       "spec": "mage-frost",
@@ -309,39 +309,39 @@
           "by_kind": {
             "dungeon": {
               "item_id": 18681,
-              "rank": 3,
+              "rank": 4,
               "source": "Scholomance",
               "dps_delta": -1.1
             },
             "quest": {
               "item_id": 4197,
-              "rank": 37,
+              "rank": 38,
               "source": "The Crone of the Kraul",
               "dps_delta": -5.77
             },
             "raid": {
-              "item_id": 278312,
-              "rank": 5,
-              "source": "Hyjal Summit: Elder Minderel",
-              "dps_delta": -1.22
+              "item_id": 279487,
+              "rank": 3,
+              "source": "Hyjal Summit: Anara Chillwind",
+              "dps_delta": -1.05
             },
             "rep": {
               "item_id": 271953,
-              "rank": 10,
+              "rank": 11,
               "source": "Theramore Expeditionary Force",
               "dps_delta": -2.42,
               "standing": "exalted"
             },
             "vendor": {
               "item_id": 20061,
-              "rank": 12,
+              "rank": 13,
               "source": "Samuel Hawke",
               "dps_delta": -2.73,
               "standing": "exalted"
             },
             "world": {
               "item_id": 18720,
-              "rank": 7,
+              "rank": 8,
               "source": "Balnazzar",
               "dps_delta": -2.16
             }
@@ -1791,7 +1791,7 @@
           "changed_slots": 3
         }
       },
-      "no_source_count": 1384,
+      "no_source_count": 1382,
       "unconfirmed_within_error_held": 4,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -1810,8 +1810,8 @@
         "4990 Scorched Bands",
         "5000 Coral Band"
       ],
-      "weights_run_seconds": 2.5715192780000002,
-      "verify_run_seconds": 27.441823566,
+      "weights_run_seconds": 3.620588665,
+      "verify_run_seconds": 31.008803272999998,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -1855,7 +1855,7 @@
         },
         "main_hand": {
           "eligible": 631,
-          "sourced": 387,
+          "sourced": 388,
           "rare_spawn_skipped": 29
         },
         "neck": {
@@ -1875,7 +1875,7 @@
         },
         "shoulder": {
           "eligible": 173,
-          "sourced": 128,
+          "sourced": 129,
           "rare_spawn_skipped": 2
         },
         "trinket1": {
@@ -2215,39 +2215,39 @@
           "by_kind": {
             "dungeon": {
               "item_id": 18681,
-              "rank": 3,
+              "rank": 4,
               "source": "Scholomance",
               "dps_delta": -1.1
             },
             "quest": {
               "item_id": 12109,
-              "rank": 28,
+              "rank": 29,
               "source": "The Rise of the Machines",
               "dps_delta": -4.62
             },
             "raid": {
-              "item_id": 278312,
-              "rank": 5,
-              "source": "Hyjal Summit: Elder Minderel",
-              "dps_delta": -1.22
+              "item_id": 279487,
+              "rank": 3,
+              "source": "Hyjal Summit: Anara Chillwind",
+              "dps_delta": -1.05
             },
             "rep": {
               "item_id": 20176,
-              "rank": 12,
+              "rank": 13,
               "source": "The Defilers",
               "dps_delta": -2.73,
               "standing": "exalted"
             },
             "vendor": {
               "item_id": 272103,
-              "rank": 10,
+              "rank": 11,
               "source": "Creeg Bothunk",
               "dps_delta": -2.42,
               "standing": "exalted"
             },
             "world": {
               "item_id": 18720,
-              "rank": 7,
+              "rank": 8,
               "source": "Balnazzar",
               "dps_delta": -2.16
             }
@@ -3645,7 +3645,7 @@
           "changed_slots": 4
         }
       },
-      "no_source_count": 1378,
+      "no_source_count": 1376,
       "unconfirmed_within_error_held": 5,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -3664,8 +3664,8 @@
         "5004 Mark of the Kirin Tor",
         "5005 Emberspark Pendant"
       ],
-      "weights_run_seconds": 2.5715192780000002,
-      "verify_run_seconds": 28.054879588000002,
+      "weights_run_seconds": 3.620588665,
+      "verify_run_seconds": 31.072066174,
       "coverage": {
         "back": {
           "eligible": 484,
@@ -3709,7 +3709,7 @@
         },
         "main_hand": {
           "eligible": 634,
-          "sourced": 397,
+          "sourced": 398,
           "rare_spawn_skipped": 29
         },
         "neck": {
@@ -3729,7 +3729,7 @@
         },
         "shoulder": {
           "eligible": 172,
-          "sourced": 128,
+          "sourced": 129,
           "rare_spawn_skipped": 2
         },
         "trinket1": {
@@ -4078,7 +4078,7 @@
             },
             "quest": {
               "item_id": 4197,
-              "rank": 34,
+              "rank": 35,
               "source": "The Crone of the Kraul",
               "dps_delta": -10.73
             },
@@ -5510,7 +5510,7 @@
           "changed_slots": 2
         }
       },
-      "no_source_count": 1384,
+      "no_source_count": 1382,
       "unconfirmed_within_error_held": 2,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -5529,8 +5529,8 @@
         "4990 Scorched Bands",
         "5000 Coral Band"
       ],
-      "weights_run_seconds": 2.747602437,
-      "verify_run_seconds": 27.41528178,
+      "weights_run_seconds": 3.976293362,
+      "verify_run_seconds": 31.740794437,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -5574,7 +5574,7 @@
         },
         "main_hand": {
           "eligible": 631,
-          "sourced": 387,
+          "sourced": 388,
           "rare_spawn_skipped": 29
         },
         "neck": {
@@ -5594,7 +5594,7 @@
         },
         "shoulder": {
           "eligible": 173,
-          "sourced": 128,
+          "sourced": 129,
           "rare_spawn_skipped": 2
         },
         "trinket1": {
@@ -5943,7 +5943,7 @@
             },
             "quest": {
               "item_id": 12109,
-              "rank": 22,
+              "rank": 23,
               "source": "The Rise of the Machines",
               "dps_delta": -6.43
             },
@@ -7275,7 +7275,7 @@
           "changed_slots": 5
         }
       },
-      "no_source_count": 1378,
+      "no_source_count": 1376,
       "unconfirmed_within_error_held": 4,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -7294,8 +7294,8 @@
         "5004 Mark of the Kirin Tor",
         "5005 Emberspark Pendant"
       ],
-      "weights_run_seconds": 2.747602437,
-      "verify_run_seconds": 28.194958208,
+      "weights_run_seconds": 3.976293362,
+      "verify_run_seconds": 32.397085334,
       "coverage": {
         "back": {
           "eligible": 484,
@@ -7339,7 +7339,7 @@
         },
         "main_hand": {
           "eligible": 634,
-          "sourced": 397,
+          "sourced": 398,
           "rare_spawn_skipped": 29
         },
         "neck": {
@@ -7359,7 +7359,7 @@
         },
         "shoulder": {
           "eligible": 172,
-          "sourced": 128,
+          "sourced": 129,
           "rare_spawn_skipped": 2
         },
         "trinket1": {
