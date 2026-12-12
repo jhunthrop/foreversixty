@@ -2,7 +2,7 @@
   "spec": "warlock-affliction",
   "build": "1.60.1.71346",
   "engine_version": "78d1f00bf",
-  "generated_at": "2026-12-12T00:04:51Z",
+  "generated_at": "2026-12-12T22:45:36Z",
   "bands": [
     {
       "spec": "warlock-affliction",
@@ -319,7 +319,7 @@
             },
             "quest": {
               "item_id": 4197,
-              "rank": 35,
+              "rank": 36,
               "source": "The Crone of the Kraul",
               "dps_delta": -9.94
             },
@@ -1764,7 +1764,7 @@
           "changed_slots": 7
         }
       },
-      "no_source_count": 1388,
+      "no_source_count": 1386,
       "unconfirmed_within_error_held": 4,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -1783,8 +1783,8 @@
         "4990 Scorched Bands",
         "5000 Coral Band"
       ],
-      "weights_run_seconds": 5.243535326,
-      "verify_run_seconds": 32.679897278,
+      "weights_run_seconds": 5.480798181,
+      "verify_run_seconds": 33.215997656,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -1828,7 +1828,7 @@
         },
         "main_hand": {
           "eligible": 629,
-          "sourced": 386,
+          "sourced": 387,
           "rare_spawn_skipped": 29
         },
         "neck": {
@@ -1848,7 +1848,7 @@
         },
         "shoulder": {
           "eligible": 171,
-          "sourced": 127,
+          "sourced": 128,
           "rare_spawn_skipped": 2
         },
         "trinket1": {
@@ -2198,7 +2198,7 @@
             },
             "quest": {
               "item_id": 12109,
-              "rank": 22,
+              "rank": 23,
               "source": "The Rise of the Machines",
               "dps_delta": -8.18
             },
@@ -3654,7 +3654,7 @@
           "changed_slots": 7
         }
       },
-      "no_source_count": 1382,
+      "no_source_count": 1380,
       "unconfirmed_within_error_held": 4,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -3673,8 +3673,8 @@
         "5000 Coral Band",
         "5004 Mark of the Kirin Tor"
       ],
-      "weights_run_seconds": 5.243535326,
-      "verify_run_seconds": 33.795718789,
+      "weights_run_seconds": 5.480798181,
+      "verify_run_seconds": 34.116189548,
       "coverage": {
         "back": {
           "eligible": 484,
@@ -3718,7 +3718,7 @@
         },
         "main_hand": {
           "eligible": 632,
-          "sourced": 396,
+          "sourced": 397,
           "rare_spawn_skipped": 29
         },
         "neck": {
@@ -3738,7 +3738,7 @@
         },
         "shoulder": {
           "eligible": 170,
-          "sourced": 127,
+          "sourced": 128,
           "rare_spawn_skipped": 2
         },
         "trinket1": {
@@ -4090,7 +4090,7 @@
             },
             "quest": {
               "item_id": 4197,
-              "rank": 33,
+              "rank": 34,
               "source": "The Crone of the Kraul",
               "dps_delta": -10.31
             },
@@ -5492,7 +5492,7 @@
           "changed_slots": 5
         }
       },
-      "no_source_count": 1388,
+      "no_source_count": 1386,
       "unconfirmed_within_error_held": 4,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -5511,8 +5511,8 @@
         "4990 Scorched Bands",
         "5000 Coral Band"
       ],
-      "weights_run_seconds": 5.828978938,
-      "verify_run_seconds": 36.730676790000004,
+      "weights_run_seconds": 5.935362628,
+      "verify_run_seconds": 38.310757327000005,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -5556,7 +5556,7 @@
         },
         "main_hand": {
           "eligible": 629,
-          "sourced": 386,
+          "sourced": 387,
           "rare_spawn_skipped": 29
         },
         "neck": {
@@ -5576,7 +5576,7 @@
         },
         "shoulder": {
           "eligible": 171,
-          "sourced": 127,
+          "sourced": 128,
           "rare_spawn_skipped": 2
         },
         "trinket1": {
@@ -7285,7 +7285,7 @@
           "changed_slots": 4
         }
       },
-      "no_source_count": 1382,
+      "no_source_count": 1380,
       "unconfirmed_within_error_held": 5,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -7304,8 +7304,8 @@
         "5000 Coral Band",
         "5004 Mark of the Kirin Tor"
       ],
-      "weights_run_seconds": 5.828978938,
-      "verify_run_seconds": 36.44275737,
+      "weights_run_seconds": 5.935362628,
+      "verify_run_seconds": 37.257312903999996,
       "coverage": {
         "back": {
           "eligible": 484,
@@ -7349,7 +7349,7 @@
         },
         "main_hand": {
           "eligible": 632,
-          "sourced": 396,
+          "sourced": 397,
           "rare_spawn_skipped": 29
         },
         "neck": {
@@ -7369,7 +7369,7 @@
         },
         "shoulder": {
           "eligible": 170,
-          "sourced": 127,
+          "sourced": 128,
           "rare_spawn_skipped": 2
         },
         "trinket1": {

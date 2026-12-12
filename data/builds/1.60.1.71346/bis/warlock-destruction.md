@@ -8,7 +8,7 @@ Forever unifies melee, ranged and spell hit into one stat. An item's crit rating
 
 ### Band 60 (human, 25500000033000000-0000000000000000000-0050355103101351)
 
-Set DPS (verified): 535.0. Weights run: 10.6s. Verify run: 38.5s. 1388 eligible items had no known source.
+Set DPS (verified): 535.0. Weights run: 10.6s. Verify run: 37.8s. 1386 eligible items had no known source.
 
 Race sweep: human 535.0 ± 0.4, gnome 534.1 ± 0.4 (dps); the guide race human is best.
 
@@ -36,11 +36,11 @@ Stat weights (normalized to spell_power = 1.0, error under 25% of the weight to 
 | off_hand | Therazane's Touch (19315) | Stormpike Guard [rep] | 29.0 spell_power points (14.15 DPS) | yes | Trance Stone (20582, -1.95 DPS) [world]; Grand Marshal's Tome of Power (234589, -1.95 DPS) [pvp]; Tome of Fiery Arcana (19311, -3.70 DPS) [rep] |
 | ranged | Wand of Forgotten Wails (278226) | Hyjal Summit: Old Gloomlurker [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | Ritssyn's Wand of Bad Mojo (22408, -0.98 DPS) [dungeon]; Sorrow's Reflection (278667, -1.95 DPS) [raid]; Bonecreeper Stylus (13938, -3.71 DPS, sim-verified) [dungeon] |
 
-No-known-source sample (15 of 1388, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 3222 Wicked Dagger; 3738 Brewing Rod; 4116 Olmann Sewar; 4642 Star of Xil'yeh; 4797 Fiery Cloak; 4798 Heavy Runed Cloak; 4799 Antiquated Cloak; 4988 Burning Obsidian Band; 4989 Mage Dragon Robe; 4990 Scorched Bands; 5000 Coral Band
+No-known-source sample (15 of 1386, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 3222 Wicked Dagger; 3738 Brewing Rod; 4116 Olmann Sewar; 4642 Star of Xil'yeh; 4797 Fiery Cloak; 4798 Heavy Runed Cloak; 4799 Antiquated Cloak; 4988 Burning Obsidian Band; 4989 Mage Dragon Robe; 4990 Scorched Bands; 5000 Coral Band
 
 ### Band 60, raid preset (human, 25500000033000000-0000000000000000000-0050355103101351)
 
-Set DPS (verified): 919.5. Weights run: 6.2s. Verify run: 40.4s. 1388 eligible items had no known source.
+Set DPS (verified): 919.5. Weights run: 6.5s. Verify run: 40.7s. 1386 eligible items had no known source.
 
 Race sweep: human 919.5 ± 0.7, gnome 914.8 ± 0.7 (dps); the guide race human is best.
 
@@ -68,13 +68,13 @@ Stat weights (normalized to spell_power = 1.0, error under 25% of the weight to 
 | off_hand | - | - |  |  |  |
 | ranged | Wand of Forgotten Wails (278226) | Hyjal Summit: Old Gloomlurker [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | Bonecreeper Stylus (13938, -1.87 DPS) [dungeon]; Sorrow's Reflection (278667, -2.15 DPS) [raid]; Oblivion's Touch (18761, -2.83 DPS) [dungeon] |
 
-No-known-source sample (15 of 1388, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 3222 Wicked Dagger; 3738 Brewing Rod; 4116 Olmann Sewar; 4642 Star of Xil'yeh; 4797 Fiery Cloak; 4798 Heavy Runed Cloak; 4799 Antiquated Cloak; 4988 Burning Obsidian Band; 4989 Mage Dragon Robe; 4990 Scorched Bands; 5000 Coral Band
+No-known-source sample (15 of 1386, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 3222 Wicked Dagger; 3738 Brewing Rod; 4116 Olmann Sewar; 4642 Star of Xil'yeh; 4797 Fiery Cloak; 4798 Heavy Runed Cloak; 4799 Antiquated Cloak; 4988 Burning Obsidian Band; 4989 Mage Dragon Robe; 4990 Scorched Bands; 5000 Coral Band
 
 ## Horde
 
 ### Band 60 (orc, 25500000033000000-0000000000000000000-0050355103101351)
 
-Set DPS (verified): 521.9. Weights run: 10.6s. Verify run: 37.6s. 1382 eligible items had no known source.
+Set DPS (verified): 521.9. Weights run: 10.6s. Verify run: 38.0s. 1380 eligible items had no known source.
 
 Race sweep: undead 522.0 ± 0.4, orc 521.9 ± 0.4, troll 518.9 ± 0.4 (dps); undead beats the guide race orc by 0.2 (0.03%) ± 0.6, inside error.
 
@@ -102,11 +102,11 @@ Stat weights (normalized to spell_power = 1.0, error under 25% of the weight to 
 | off_hand | Therazane's Touch (19315) | Frostwolf Clan [rep] | 29.0 spell_power points (14.15 DPS) | yes | High Warlord's Tome of Destruction (234563, -1.95 DPS) [pvp]; Trance Stone (20582, -2.16 DPS, sim-verified) [world]; Tome of Fiery Arcana (19311, -3.70 DPS) [rep] |
 | ranged | Wand of Forgotten Wails (278226) | Hyjal Summit: Old Gloomlurker [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | Bonecreeper Stylus (13938, -0.98 DPS) [dungeon]; Sorrow's Reflection (278667, -1.95 DPS) [raid]; Ritssyn's Wand of Bad Mojo (22408, -4.51 DPS, sim-verified) [dungeon] |
 
-No-known-source sample (15 of 1382, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 3222 Wicked Dagger; 3556 Dread Mage Hat; 3738 Brewing Rod; 4116 Olmann Sewar; 4642 Star of Xil'yeh; 4988 Burning Obsidian Band; 4989 Mage Dragon Robe; 4990 Scorched Bands; 5000 Coral Band; 5004 Mark of the Kirin Tor
+No-known-source sample (15 of 1380, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 3222 Wicked Dagger; 3556 Dread Mage Hat; 3738 Brewing Rod; 4116 Olmann Sewar; 4642 Star of Xil'yeh; 4988 Burning Obsidian Band; 4989 Mage Dragon Robe; 4990 Scorched Bands; 5000 Coral Band; 5004 Mark of the Kirin Tor
 
 ### Band 60, raid preset (orc, 25500000033000000-0000000000000000000-0050355103101351)
 
-Set DPS (verified): 908.7. Weights run: 6.2s. Verify run: 40.6s. 1382 eligible items had no known source.
+Set DPS (verified): 908.7. Weights run: 6.5s. Verify run: 40.5s. 1380 eligible items had no known source.
 
 Race sweep: orc 908.7 ± 0.7, undead 906.2 ± 0.7, troll 897.7 ± 0.7 (dps); the guide race orc is best.
 
@@ -134,5 +134,5 @@ Stat weights (normalized to spell_power = 1.0, error under 25% of the weight to 
 | off_hand | - | - |  |  |  |
 | ranged | Wand of Forgotten Wails (278226) | Hyjal Summit: Old Gloomlurker [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | Bonecreeper Stylus (13938, -1.87 DPS) [dungeon]; Sorrow's Reflection (278667, -2.15 DPS) [raid]; Oblivion's Touch (18761, -2.83 DPS) [dungeon] |
 
-No-known-source sample (15 of 1382, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 3222 Wicked Dagger; 3556 Dread Mage Hat; 3738 Brewing Rod; 4116 Olmann Sewar; 4642 Star of Xil'yeh; 4988 Burning Obsidian Band; 4989 Mage Dragon Robe; 4990 Scorched Bands; 5000 Coral Band; 5004 Mark of the Kirin Tor
+No-known-source sample (15 of 1380, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 3222 Wicked Dagger; 3556 Dread Mage Hat; 3738 Brewing Rod; 4116 Olmann Sewar; 4642 Star of Xil'yeh; 4988 Burning Obsidian Band; 4989 Mage Dragon Robe; 4990 Scorched Bands; 5000 Coral Band; 5004 Mark of the Kirin Tor
 

@@ -2,7 +2,7 @@
   "spec": "warlock-destruction",
   "build": "1.60.1.71346",
   "engine_version": "78d1f00bf",
-  "generated_at": "2026-12-12T00:09:34Z",
+  "generated_at": "2026-12-12T22:50:18Z",
   "bands": [
     {
       "spec": "warlock-destruction",
@@ -299,7 +299,7 @@
             },
             "quest": {
               "item_id": 11884,
-              "rank": 35,
+              "rank": 36,
               "source": "Return to Vahlarriel",
               "dps_delta": -7.17
             },
@@ -318,14 +318,14 @@
             },
             "vendor": {
               "item_id": 20061,
-              "rank": 13,
+              "rank": 14,
               "source": "Samuel Hawke",
               "dps_delta": -4.73,
               "standing": "exalted"
             },
             "world": {
               "item_id": 18720,
-              "rank": 14,
+              "rank": 15,
               "source": "Balnazzar",
               "dps_delta": -5.2
             }
@@ -1685,7 +1685,7 @@
           "changed_slots": 3
         }
       },
-      "no_source_count": 1388,
+      "no_source_count": 1386,
       "unconfirmed_within_error_held": 2,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -1704,8 +1704,8 @@
         "4990 Scorched Bands",
         "5000 Coral Band"
       ],
-      "weights_run_seconds": 10.580844877,
-      "verify_run_seconds": 38.517203874,
+      "weights_run_seconds": 10.592176926,
+      "verify_run_seconds": 37.768366078,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -1749,7 +1749,7 @@
         },
         "main_hand": {
           "eligible": 629,
-          "sourced": 386,
+          "sourced": 387,
           "rare_spawn_skipped": 29
         },
         "neck": {
@@ -1769,7 +1769,7 @@
         },
         "shoulder": {
           "eligible": 171,
-          "sourced": 127,
+          "sourced": 128,
           "rare_spawn_skipped": 2
         },
         "trinket1": {
@@ -2099,7 +2099,7 @@
             },
             "quest": {
               "item_id": 12109,
-              "rank": 20,
+              "rank": 21,
               "source": "The Rise of the Machines",
               "dps_delta": -7.81
             },
@@ -2111,7 +2111,7 @@
             },
             "rep": {
               "item_id": 20176,
-              "rank": 13,
+              "rank": 14,
               "source": "The Defilers",
               "dps_delta": -6.34,
               "standing": "exalted"
@@ -2125,7 +2125,7 @@
             },
             "world": {
               "item_id": 18720,
-              "rank": 14,
+              "rank": 15,
               "source": "Balnazzar",
               "dps_delta": -6.82
             }
@@ -3519,7 +3519,7 @@
           "changed_slots": 4
         }
       },
-      "no_source_count": 1382,
+      "no_source_count": 1380,
       "unconfirmed_within_error_held": 2,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -3538,8 +3538,8 @@
         "5000 Coral Band",
         "5004 Mark of the Kirin Tor"
       ],
-      "weights_run_seconds": 10.580844877,
-      "verify_run_seconds": 37.643642653,
+      "weights_run_seconds": 10.592176926,
+      "verify_run_seconds": 37.960020543,
       "coverage": {
         "back": {
           "eligible": 484,
@@ -3583,7 +3583,7 @@
         },
         "main_hand": {
           "eligible": 632,
-          "sourced": 396,
+          "sourced": 397,
           "rare_spawn_skipped": 29
         },
         "neck": {
@@ -3603,7 +3603,7 @@
         },
         "shoulder": {
           "eligible": 170,
-          "sourced": 127,
+          "sourced": 128,
           "rare_spawn_skipped": 2
         },
         "trinket1": {
@@ -3954,7 +3954,7 @@
             },
             "quest": {
               "item_id": 4197,
-              "rank": 35,
+              "rank": 36,
               "source": "The Crone of the Kraul",
               "dps_delta": -20.08
             },
@@ -5348,7 +5348,7 @@
           "changed_slots": 3
         }
       },
-      "no_source_count": 1388,
+      "no_source_count": 1386,
       "unconfirmed_within_error_held": 2,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -5367,8 +5367,8 @@
         "4990 Scorched Bands",
         "5000 Coral Band"
       ],
-      "weights_run_seconds": 6.201615257,
-      "verify_run_seconds": 40.386971712000005,
+      "weights_run_seconds": 6.52813174,
+      "verify_run_seconds": 40.742523065,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -5412,7 +5412,7 @@
         },
         "main_hand": {
           "eligible": 629,
-          "sourced": 386,
+          "sourced": 387,
           "rare_spawn_skipped": 29
         },
         "neck": {
@@ -5432,7 +5432,7 @@
         },
         "shoulder": {
           "eligible": 171,
-          "sourced": 127,
+          "sourced": 128,
           "rare_spawn_skipped": 2
         },
         "trinket1": {
@@ -5781,7 +5781,7 @@
             },
             "quest": {
               "item_id": 12109,
-              "rank": 21,
+              "rank": 22,
               "source": "The Rise of the Machines",
               "dps_delta": -17.52
             },
@@ -7176,7 +7176,7 @@
           "changed_slots": 3
         }
       },
-      "no_source_count": 1382,
+      "no_source_count": 1380,
       "unconfirmed_within_error_held": 3,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -7195,8 +7195,8 @@
         "5000 Coral Band",
         "5004 Mark of the Kirin Tor"
       ],
-      "weights_run_seconds": 6.201615257,
-      "verify_run_seconds": 40.614265574,
+      "weights_run_seconds": 6.52813174,
+      "verify_run_seconds": 40.509267657,
       "coverage": {
         "back": {
           "eligible": 484,
@@ -7240,7 +7240,7 @@
         },
         "main_hand": {
           "eligible": 632,
-          "sourced": 396,
+          "sourced": 397,
           "rare_spawn_skipped": 29
         },
         "neck": {
@@ -7260,7 +7260,7 @@
         },
         "shoulder": {
           "eligible": 170,
-          "sourced": 127,
+          "sourced": 128,
           "rare_spawn_skipped": 2
         },
         "trinket1": {
