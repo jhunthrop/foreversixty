@@ -8,7 +8,7 @@ Forever unifies melee, ranged and spell hit into one stat. An item's crit rating
 
 ### Band 60 (night-elf, 5420001505001251-0052350001400000-000000000000000000)
 
-Set DPS (verified): 495.4. Weights run: 8.8s. Verify run: 94.7s. 2203 eligible items had no known source.
+Set DPS (verified): 495.4. Weights run: 6.7s. Verify run: 74.6s. 2199 eligible items had no known source.
 
 Race sweep: night-elf 495.4 ± 0.3, high-order-skyborne 493.4 ± 0.3, human 492.8 ± 0.3, dwarf 490.3 ± 0.3 (dps); the guide race night-elf is best.
 
@@ -36,11 +36,11 @@ Stat weights (normalized to ranged_attack_power = 1.0, error under 25% of the we
 | off_hand | - | - |  |  |  |
 | ranged | Crystalstring Hornbow (278666) | The Barrow Deeps: Chillhowl [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | Grand Marshal's Bullseye (234585, +0.00 DPS) [pvp]; Grand Marshal's Repeater (234586, +0.00 DPS) [pvp]; Grand Marshal's Hand Cannon (234587, +0.00 DPS) [pvp] |
 
-No-known-source sample (15 of 2203, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3038 Archer's Longbow; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings
+No-known-source sample (15 of 2199, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3038 Archer's Longbow; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings
 
 ### Band 60, raid preset (night-elf, 5420001505001251-0052350001400000-000000000000000000)
 
-Set DPS (verified): 1000.3. Weights run: 8.9s. Verify run: 99.8s. 2203 eligible items had no known source.
+Set DPS (verified): 1000.3. Weights run: 6.9s. Verify run: 77.5s. 2199 eligible items had no known source.
 
 Race sweep: night-elf 1000.3 ± 0.6, high-order-skyborne 995.8 ± 0.6, human 994.2 ± 0.6, dwarf 983.7 ± 0.6 (dps); the guide race night-elf is best.
 
@@ -66,13 +66,13 @@ Stat weights (normalized to ranged_attack_power = 1.0, error under 25% of the we
 | off_hand | - | - |  |  |  |
 | ranged | Polished Ironwood Crossbow (20599) | Emeriss [world] | sim-decided (no score - a real sim tournament chose this pick) | yes | Grand Marshal's Bullseye (234585, +0.00 DPS) [pvp]; Grand Marshal's Repeater (234586, +0.00 DPS) [pvp]; Crystalstring Hornbow (278666, -14.57 DPS, sim-verified) [raid] |
 
-No-known-source sample (15 of 2203, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3038 Archer's Longbow; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings
+No-known-source sample (15 of 2199, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3038 Archer's Longbow; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings
 
 ## Horde
 
 ### Band 60 (orc, 5420001505001251-0052350001400000-000000000000000000)
 
-Set DPS (verified): 491.3. Weights run: 8.8s. Verify run: 95.0s. 2202 eligible items had no known source.
+Set DPS (verified): 491.3. Weights run: 6.7s. Verify run: 74.4s. 2198 eligible items had no known source.
 
 Race sweep: orc 491.3 ± 0.3, windshaper-skyborne 488.4 ± 0.3, troll 485.7 ± 0.3, tauren 479.4 ± 0.3 (dps); the guide race orc is best.
 
@@ -100,11 +100,11 @@ Stat weights (normalized to ranged_attack_power = 1.0, error under 25% of the we
 | off_hand | - | - |  |  |  |
 | ranged | Crystalstring Hornbow (278666) | The Barrow Deeps: Chillhowl [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | High Warlord's Recurve (234559, +0.00 DPS) [pvp]; High Warlord's Crossbow (234560, +0.00 DPS) [pvp]; High Warlord's Street Sweeper (234561, +0.00 DPS) [pvp] |
 
-No-known-source sample (15 of 2202, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3038 Archer's Longbow; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod
+No-known-source sample (15 of 2198, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3038 Archer's Longbow; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod
 
 ### Band 60, raid preset (orc, 5420001505001251-0052350001400000-000000000000000000)
 
-Set DPS (verified): 984.4. Weights run: 8.9s. Verify run: 103.0s. 2202 eligible items had no known source.
+Set DPS (verified): 984.4. Weights run: 6.9s. Verify run: 80.2s. 2198 eligible items had no known source.
 
 Race sweep: orc 984.4 ± 0.6, windshaper-skyborne 980.9 ± 0.5, troll 975.5 ± 0.6, tauren 964.0 ± 0.5 (dps); the guide race orc is best.
 
@@ -132,5 +132,5 @@ Stat weights (normalized to ranged_attack_power = 1.0, error under 25% of the we
 | off_hand | - | - |  |  |  |
 | ranged | Crystalstring Hornbow (278666) | The Barrow Deeps: Chillhowl [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | High Warlord's Recurve (234559, +0.00 DPS) [pvp]; High Warlord's Crossbow (234560, +0.00 DPS) [pvp]; High Warlord's Street Sweeper (234561, +0.00 DPS) [pvp] |
 
-No-known-source sample (15 of 2202, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3038 Archer's Longbow; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod
+No-known-source sample (15 of 2198, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3038 Archer's Longbow; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod
 

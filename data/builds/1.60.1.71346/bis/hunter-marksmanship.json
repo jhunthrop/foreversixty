@@ -2,7 +2,7 @@
   "spec": "hunter-marksmanship",
   "build": "1.60.1.71346",
   "engine_version": "78d1f00bf",
-  "generated_at": "2026-12-12T00:07:35Z",
+  "generated_at": "2026-12-12T22:52:09Z",
   "bands": [
     {
       "spec": "hunter-marksmanship",
@@ -1669,7 +1669,7 @@
           "changed_slots": 7
         }
       },
-      "no_source_count": 2203,
+      "no_source_count": 2199,
       "no_source_sample": [
         "913 Huge Ogre Sword",
         "1189 Overseer's Ring",
@@ -1687,8 +1687,8 @@
         "3738 Brewing Rod",
         "4081 Blackforge Leggings"
       ],
-      "weights_run_seconds": 6.052717425,
-      "verify_run_seconds": 72.153451035,
+      "weights_run_seconds": 4.460229601,
+      "verify_run_seconds": 56.899749088,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -1702,7 +1702,7 @@
         },
         "feet": {
           "eligible": 620,
-          "sourced": 487,
+          "sourced": 488,
           "rare_spawn_skipped": 14
         },
         "finger1": {
@@ -1722,7 +1722,7 @@
         },
         "head": {
           "eligible": 478,
-          "sourced": 370,
+          "sourced": 371,
           "rare_spawn_skipped": 10
         },
         "legs": {
@@ -1732,7 +1732,7 @@
         },
         "main_hand": {
           "eligible": 1120,
-          "sourced": 715,
+          "sourced": 716,
           "rare_spawn_skipped": 55
         },
         "neck": {
@@ -1752,7 +1752,7 @@
         },
         "shoulder": {
           "eligible": 471,
-          "sourced": 358,
+          "sourced": 359,
           "rare_spawn_skipped": 5
         },
         "trinket1": {
@@ -3462,7 +3462,7 @@
           "changed_slots": 8
         }
       },
-      "no_source_count": 2202,
+      "no_source_count": 2198,
       "no_source_sample": [
         "913 Huge Ogre Sword",
         "1189 Overseer's Ring",
@@ -3480,8 +3480,8 @@
         "3579 Ornate Copper Shoulders",
         "3738 Brewing Rod"
       ],
-      "weights_run_seconds": 6.052717425,
-      "verify_run_seconds": 72.590692571,
+      "weights_run_seconds": 4.460229601,
+      "verify_run_seconds": 57.867531999,
       "coverage": {
         "back": {
           "eligible": 484,
@@ -3495,7 +3495,7 @@
         },
         "feet": {
           "eligible": 623,
-          "sourced": 482,
+          "sourced": 483,
           "rare_spawn_skipped": 14
         },
         "finger1": {
@@ -3515,7 +3515,7 @@
         },
         "head": {
           "eligible": 478,
-          "sourced": 371,
+          "sourced": 372,
           "rare_spawn_skipped": 10
         },
         "legs": {
@@ -3525,7 +3525,7 @@
         },
         "main_hand": {
           "eligible": 1118,
-          "sourced": 723,
+          "sourced": 724,
           "rare_spawn_skipped": 55
         },
         "neck": {
@@ -3545,7 +3545,7 @@
         },
         "shoulder": {
           "eligible": 471,
-          "sourced": 358,
+          "sourced": 359,
           "rare_spawn_skipped": 5
         },
         "trinket1": {
@@ -5236,7 +5236,7 @@
           "changed_slots": 8
         }
       },
-      "no_source_count": 2203,
+      "no_source_count": 2199,
       "no_source_sample": [
         "913 Huge Ogre Sword",
         "1189 Overseer's Ring",
@@ -5254,8 +5254,8 @@
         "3738 Brewing Rod",
         "4081 Blackforge Leggings"
       ],
-      "weights_run_seconds": 5.4043589579999995,
-      "verify_run_seconds": 71.31873466399999,
+      "weights_run_seconds": 4.12657833,
+      "verify_run_seconds": 56.495371705000004,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -5269,7 +5269,7 @@
         },
         "feet": {
           "eligible": 620,
-          "sourced": 487,
+          "sourced": 488,
           "rare_spawn_skipped": 14
         },
         "finger1": {
@@ -5289,7 +5289,7 @@
         },
         "head": {
           "eligible": 478,
-          "sourced": 370,
+          "sourced": 371,
           "rare_spawn_skipped": 10
         },
         "legs": {
@@ -5299,7 +5299,7 @@
         },
         "main_hand": {
           "eligible": 1120,
-          "sourced": 715,
+          "sourced": 716,
           "rare_spawn_skipped": 55
         },
         "neck": {
@@ -5319,7 +5319,7 @@
         },
         "shoulder": {
           "eligible": 471,
-          "sourced": 358,
+          "sourced": 359,
           "rare_spawn_skipped": 5
         },
         "trinket1": {
@@ -7013,7 +7013,7 @@
           "changed_slots": 8
         }
       },
-      "no_source_count": 2202,
+      "no_source_count": 2198,
       "no_source_sample": [
         "913 Huge Ogre Sword",
         "1189 Overseer's Ring",
@@ -7031,8 +7031,8 @@
         "3579 Ornate Copper Shoulders",
         "3738 Brewing Rod"
       ],
-      "weights_run_seconds": 5.4043589579999995,
-      "verify_run_seconds": 71.8287499,
+      "weights_run_seconds": 4.12657833,
+      "verify_run_seconds": 58.435478578,
       "coverage": {
         "back": {
           "eligible": 484,
@@ -7046,7 +7046,7 @@
         },
         "feet": {
           "eligible": 623,
-          "sourced": 482,
+          "sourced": 483,
           "rare_spawn_skipped": 14
         },
         "finger1": {
@@ -7066,7 +7066,7 @@
         },
         "head": {
           "eligible": 478,
-          "sourced": 371,
+          "sourced": 372,
           "rare_spawn_skipped": 10
         },
         "legs": {
@@ -7076,7 +7076,7 @@
         },
         "main_hand": {
           "eligible": 1118,
-          "sourced": 723,
+          "sourced": 724,
           "rare_spawn_skipped": 55
         },
         "neck": {
@@ -7096,7 +7096,7 @@
         },
         "shoulder": {
           "eligible": 471,
-          "sourced": 358,
+          "sourced": 359,
           "rare_spawn_skipped": 5
         },
         "trinket1": {

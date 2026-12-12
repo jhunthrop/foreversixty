@@ -7880,9 +7880,9 @@
                   "source": "PvP rank 14 · Grand Marshal · Alliance"
                 },
                 {
-                  "item_id": 278220,
+                  "item_id": 278447,
                   "source_kind": "raid",
-                  "source": "Hyjal Summit: Sylvestris Dusksong"
+                  "source": "Hyjal Summit: Mave Whisperwind"
                 }
               ]
             },
@@ -8188,9 +8188,9 @@
                   "source": "PvP rank 14 · High Warlord · Horde"
                 },
                 {
-                  "item_id": 278220,
+                  "item_id": 278447,
                   "source_kind": "raid",
-                  "source": "Hyjal Summit: Sylvestris Dusksong"
+                  "source": "Hyjal Summit: Mave Whisperwind"
                 }
               ]
             },
@@ -43084,7 +43084,6 @@
     "278212": "Mantle of the Greatstag",
     "278215": "Drape of the Black Thorn",
     "278216": "Bulwark of Lost Seasons",
-    "278218": "Rumination",
     "278220": "Stormwraith's Talon",
     "278221": "Eventide Blade",
     "278226": "Wand of Forgotten Wails",
@@ -43161,6 +43160,7 @@
     "278440": "Totem of The Undergrove",
     "278442": "Sunken Spaulders",
     "278445": "Vambraces of Bound Spirit",
+    "278447": "Sacred Glade Talwar",
     "278449": "Tunic of the Restless",
     "278453": "Whisperchain Amulet",
     "278464": "Gloves of Bitter Service",
@@ -43417,7 +43417,6 @@
     "273043": 31.2,
     "276069": 37.6,
     "276403": 51.4,
-    "278218": 47.2,
     "278220": 47.1,
     "278221": 31.4,
     "278226": 76.5,
@@ -43425,6 +43424,7 @@
     "278229": 45.6,
     "278260": 42.5,
     "278305": 76.8,
+    "278447": 47.0,
     "278477": 61.3,
     "278555": 47.2,
     "278614": 61.5,

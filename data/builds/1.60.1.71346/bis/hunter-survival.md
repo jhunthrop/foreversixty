@@ -8,7 +8,7 @@ Forever unifies melee, ranged and spell hit into one stat. An item's crit rating
 
 ### Band 60 (night-elf, 5000000000000000-0050052010000000-500230230050222151)
 
-Set DPS (verified): 402.1. Weights run: 7.6s. Verify run: 93.1s. 2203 eligible items had no known source.
+Set DPS (verified): 402.1. Weights run: 5.9s. Verify run: 74.1s. 2199 eligible items had no known source.
 
 Race sweep: night-elf 402.1 ± 0.4, high-order-skyborne 401.1 ± 0.4, human 400.1 ± 0.4, dwarf 399.8 ± 0.4 (dps); the guide race night-elf is best.
 
@@ -33,14 +33,14 @@ Stat weights (normalized to attack_power = 1.0, error under 25% of the weight to
 | trinket1 | Heart of Wyrmthalak (22321) | Blackrock Spire: Overlord Wyrmthalak [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Prism of Duality (278304, +0.00 DPS) [raid]; The Hanging Thread (278939, +0.00 DPS) [raid]; Behemoth Bones (280065, +0.00 DPS) [dungeon] |
 | trinket2 | Blackhand's Breadth (13965) | General Drakkisath's Demise [quest] | sim-decided (no score - a real sim tournament chose this pick) | yes | Prism of Duality (278304, +0.00 DPS) [raid]; The Hanging Thread (278939, +0.00 DPS) [raid]; Behemoth Bones (280065, +0.00 DPS) [dungeon] |
 | main_hand | Teebu's Blazing Longsword (1728) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | Deathbringer (17068, +0.00 DPS) [raid]; Grand Marshal's Swiftblade (234579, +0.00 DPS) [pvp]; Grand Marshal's Hacker (235481, +0.00 DPS) [vendor] |
-| off_hand | Eskhandar's Left Claw (18202) | Azuregos [world] | sim-decided (no score - a real sim tournament chose this pick) | yes | Grand Marshal's Left Hand Blade (234584, +0.00 DPS) [pvp]; Stormwraith's Talon (278220, -10.38 DPS, sim-verified) [raid]; Dal'Rend's Tribal Guardian (12939, -12.39 DPS) [dungeon] |
+| off_hand | Eskhandar's Left Claw (18202) | Azuregos [world] | sim-decided (no score - a real sim tournament chose this pick) | yes | Grand Marshal's Left Hand Blade (234584, +0.00 DPS) [pvp]; Sacred Glade Talwar (278447, -10.68 DPS, sim-verified) [raid]; Dal'Rend's Tribal Guardian (12939, -12.39 DPS) [dungeon] |
 | ranged | Crystalstring Hornbow (278666) | The Barrow Deeps: Chillhowl [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | Blackcrow (12651, -1.10 DPS) [dungeon]; Bloodseeker (19107, -1.40 DPS) [quest]; Precisely Calibrated Boomstick (2100, -2.00 DPS, sim-verified) [world_drop] |
 
-No-known-source sample (15 of 2203, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3038 Archer's Longbow; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings
+No-known-source sample (15 of 2199, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3038 Archer's Longbow; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings
 
 ### Band 60, raid preset (night-elf, 5000000000000000-0050052010000000-500230230050222151)
 
-Set DPS (verified): 1027.6. Weights run: 6.6s. Verify run: 89.3s. 2203 eligible items had no known source.
+Set DPS (verified): 1027.6. Weights run: 5.0s. Verify run: 69.4s. 2199 eligible items had no known source.
 
 Race sweep: high-order-skyborne 1030.0 ± 1.0, night-elf 1027.6 ± 1.0, dwarf 1027.4 ± 1.0, human 1027.3 ± 1.0 (dps); high-order-skyborne beats the guide race night-elf by 2.3 (0.23%) ± 1.4, beyond error.
 
@@ -68,13 +68,13 @@ Stat weights (normalized to attack_power = 1.0, error under 25% of the weight to
 | off_hand | Eskhandar's Left Claw (18202) | Azuregos [world] | sim-decided (no score - a real sim tournament chose this pick) | yes | Grand Marshal's Left Hand Blade (234584, +0.00 DPS) [pvp]; Ironwood Blade (279259, -15.62 DPS, sim-verified) [crafted]; Dal'Rend's Tribal Guardian (12939, -28.05 DPS) [dungeon] |
 | ranged | Crystalstring Hornbow (278666) | The Barrow Deeps: Chillhowl [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | Bloodseeker (19107, -1.76 DPS) [quest]; Ancient Bone Bow (18680, -1.98 DPS) [dungeon]; Precisely Calibrated Boomstick (2100, -12.88 DPS, sim-verified) [world_drop] |
 
-No-known-source sample (15 of 2203, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3038 Archer's Longbow; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings
+No-known-source sample (15 of 2199, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3038 Archer's Longbow; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings
 
 ## Horde
 
 ### Band 60 (orc, 5000000000000000-0050052010000000-500230230050222151)
 
-Set DPS (verified): 395.0. Weights run: 7.6s. Verify run: 93.2s. 2202 eligible items had no known source.
+Set DPS (verified): 395.0. Weights run: 5.9s. Verify run: 73.2s. 2198 eligible items had no known source.
 
 Race sweep: windshaper-skyborne 397.2 ± 0.4, troll 395.9 ± 0.4, orc 395.0 ± 0.4, tauren 390.7 ± 0.4 (dps); windshaper-skyborne beats the guide race orc by 2.1 (0.54%) ± 0.5, beyond error.
 
@@ -99,14 +99,14 @@ Stat weights (normalized to attack_power = 1.0, error under 25% of the weight to
 | trinket1 | Heart of Wyrmthalak (22321) | Blackrock Spire: Overlord Wyrmthalak [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Rune of the Guard Captain (19120, +0.00 DPS) [quest]; The Hanging Thread (278939, +0.00 DPS) [raid]; Behemoth Bones (280065, +0.00 DPS) [dungeon] |
 | trinket2 | Blackhand's Breadth (13965) | For The Horde! [quest] | sim-decided (no score - a real sim tournament chose this pick) | yes | Rune of the Guard Captain (19120, +0.00 DPS) [quest]; The Hanging Thread (278939, +0.00 DPS) [raid]; Behemoth Bones (280065, +0.00 DPS) [dungeon] |
 | main_hand | Teebu's Blazing Longsword (1728) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | Deathbringer (17068, +0.00 DPS) [raid]; High Warlord's Quickblade (234553, +0.00 DPS) [pvp]; High Warlord's Hacker (235476, +0.00 DPS) [vendor] |
-| off_hand | Eskhandar's Left Claw (18202) | Azuregos [world] | sim-decided (no score - a real sim tournament chose this pick) | yes | High Warlord's Left Claw (234558, +0.00 DPS) [pvp]; Stormwraith's Talon (278220, -9.82 DPS, sim-verified) [raid]; Dal'Rend's Tribal Guardian (12939, -12.39 DPS) [dungeon] |
+| off_hand | Eskhandar's Left Claw (18202) | Azuregos [world] | sim-decided (no score - a real sim tournament chose this pick) | yes | High Warlord's Left Claw (234558, +0.00 DPS) [pvp]; Sacred Glade Talwar (278447, -10.19 DPS, sim-verified) [raid]; Dal'Rend's Tribal Guardian (12939, -12.39 DPS) [dungeon] |
 | ranged | Crystalstring Hornbow (278666) | The Barrow Deeps: Chillhowl [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | Precisely Calibrated Boomstick (2100, -0.74 DPS) [world_drop]; Blackcrow (12651, -1.10 DPS) [dungeon]; Bloodseeker (19107, -1.40 DPS) [quest] |
 
-No-known-source sample (15 of 2202, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3038 Archer's Longbow; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod
+No-known-source sample (15 of 2198, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3038 Archer's Longbow; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod
 
 ### Band 60, raid preset (orc, 5000000000000000-0050052010000000-500230230050222151)
 
-Set DPS (verified): 1021.4. Weights run: 6.6s. Verify run: 86.3s. 2202 eligible items had no known source.
+Set DPS (verified): 1021.4. Weights run: 5.0s. Verify run: 68.0s. 2198 eligible items had no known source.
 
 Race sweep: windshaper-skyborne 1024.0 ± 1.0, orc 1021.4 ± 1.0, troll 1018.6 ± 1.0, tauren 1008.0 ± 1.0 (dps); windshaper-skyborne beats the guide race orc by 2.6 (0.25%) ± 1.4, beyond error.
 
@@ -134,5 +134,5 @@ Stat weights (normalized to attack_power = 1.0, error under 25% of the weight to
 | off_hand | Eskhandar's Left Claw (18202) | Azuregos [world] | sim-decided (no score - a real sim tournament chose this pick) | yes | High Warlord's Left Claw (234558, +0.00 DPS) [pvp]; Ironwood Blade (279259, -20.18 DPS, sim-verified) [crafted]; Dal'Rend's Tribal Guardian (12939, -28.05 DPS) [dungeon] |
 | ranged | Crystalstring Hornbow (278666) | The Barrow Deeps: Chillhowl [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | Bloodseeker (19107, -1.76 DPS) [quest]; Ancient Bone Bow (18680, -1.98 DPS) [dungeon]; Precisely Calibrated Boomstick (2100, -13.00 DPS, sim-verified) [world_drop] |
 
-No-known-source sample (15 of 2202, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3038 Archer's Longbow; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod
+No-known-source sample (15 of 2198, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3038 Archer's Longbow; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod
 

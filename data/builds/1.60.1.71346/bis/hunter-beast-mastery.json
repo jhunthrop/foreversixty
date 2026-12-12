@@ -2,7 +2,7 @@
   "spec": "hunter-beast-mastery",
   "build": "1.60.1.71346",
   "engine_version": "78d1f00bf",
-  "generated_at": "2026-12-12T00:04:04Z",
+  "generated_at": "2026-12-12T22:49:20Z",
   "bands": [
     {
       "spec": "hunter-beast-mastery",
@@ -1678,7 +1678,7 @@
           "changed_slots": 8
         }
       },
-      "no_source_count": 2203,
+      "no_source_count": 2199,
       "unconfirmed_within_error_held": 1,
       "no_source_sample": [
         "913 Huge Ogre Sword",
@@ -1697,8 +1697,8 @@
         "3738 Brewing Rod",
         "4081 Blackforge Leggings"
       ],
-      "weights_run_seconds": 8.785050775,
-      "verify_run_seconds": 94.698770344,
+      "weights_run_seconds": 6.703504329,
+      "verify_run_seconds": 74.58723884899999,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -1712,7 +1712,7 @@
         },
         "feet": {
           "eligible": 620,
-          "sourced": 487,
+          "sourced": 488,
           "rare_spawn_skipped": 14
         },
         "finger1": {
@@ -1732,7 +1732,7 @@
         },
         "head": {
           "eligible": 478,
-          "sourced": 370,
+          "sourced": 371,
           "rare_spawn_skipped": 10
         },
         "legs": {
@@ -1742,7 +1742,7 @@
         },
         "main_hand": {
           "eligible": 1120,
-          "sourced": 715,
+          "sourced": 716,
           "rare_spawn_skipped": 55
         },
         "neck": {
@@ -1762,7 +1762,7 @@
         },
         "shoulder": {
           "eligible": 471,
-          "sourced": 358,
+          "sourced": 359,
           "rare_spawn_skipped": 5
         },
         "trinket1": {
@@ -3469,7 +3469,7 @@
           "changed_slots": 9
         }
       },
-      "no_source_count": 2202,
+      "no_source_count": 2198,
       "unconfirmed_within_error_held": 1,
       "no_source_sample": [
         "913 Huge Ogre Sword",
@@ -3488,8 +3488,8 @@
         "3579 Ornate Copper Shoulders",
         "3738 Brewing Rod"
       ],
-      "weights_run_seconds": 8.785050775,
-      "verify_run_seconds": 95.030834787,
+      "weights_run_seconds": 6.703504329,
+      "verify_run_seconds": 74.371518567,
       "coverage": {
         "back": {
           "eligible": 484,
@@ -3503,7 +3503,7 @@
         },
         "feet": {
           "eligible": 623,
-          "sourced": 482,
+          "sourced": 483,
           "rare_spawn_skipped": 14
         },
         "finger1": {
@@ -3523,7 +3523,7 @@
         },
         "head": {
           "eligible": 478,
-          "sourced": 371,
+          "sourced": 372,
           "rare_spawn_skipped": 10
         },
         "legs": {
@@ -3533,7 +3533,7 @@
         },
         "main_hand": {
           "eligible": 1118,
-          "sourced": 723,
+          "sourced": 724,
           "rare_spawn_skipped": 55
         },
         "neck": {
@@ -3553,7 +3553,7 @@
         },
         "shoulder": {
           "eligible": 471,
-          "sourced": 358,
+          "sourced": 359,
           "rare_spawn_skipped": 5
         },
         "trinket1": {
@@ -4506,13 +4506,13 @@
             },
             "pvp": {
               "item_id": 220837,
-              "rank": 31,
+              "rank": 32,
               "source": "PvP rank 5 · Sergeant Major · Alliance",
               "dps_delta": -13.65
             },
             "quest": {
               "item_id": 15861,
-              "rank": 38,
+              "rank": 39,
               "source": "Delivery to Ridgewell",
               "dps_delta": -14.25
             },
@@ -5271,7 +5271,7 @@
           "changed_slots": 6
         }
       },
-      "no_source_count": 2203,
+      "no_source_count": 2199,
       "no_source_sample": [
         "913 Huge Ogre Sword",
         "1189 Overseer's Ring",
@@ -5289,8 +5289,8 @@
         "3738 Brewing Rod",
         "4081 Blackforge Leggings"
       ],
-      "weights_run_seconds": 8.915741337,
-      "verify_run_seconds": 99.79835663399999,
+      "weights_run_seconds": 6.888055203,
+      "verify_run_seconds": 77.511871582,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -5304,7 +5304,7 @@
         },
         "feet": {
           "eligible": 620,
-          "sourced": 487,
+          "sourced": 488,
           "rare_spawn_skipped": 14
         },
         "finger1": {
@@ -5324,7 +5324,7 @@
         },
         "head": {
           "eligible": 478,
-          "sourced": 370,
+          "sourced": 371,
           "rare_spawn_skipped": 10
         },
         "legs": {
@@ -5334,7 +5334,7 @@
         },
         "main_hand": {
           "eligible": 1120,
-          "sourced": 715,
+          "sourced": 716,
           "rare_spawn_skipped": 55
         },
         "neck": {
@@ -5354,7 +5354,7 @@
         },
         "shoulder": {
           "eligible": 471,
-          "sourced": 358,
+          "sourced": 359,
           "rare_spawn_skipped": 5
         },
         "trinket1": {
@@ -6297,13 +6297,13 @@
             },
             "pvp": {
               "item_id": 220836,
-              "rank": 31,
+              "rank": 32,
               "source": "PvP rank 5 · First Sergeant · Horde",
               "dps_delta": -13.65
             },
             "quest": {
               "item_id": 15861,
-              "rank": 38,
+              "rank": 39,
               "source": "The Darkstone Tablet",
               "dps_delta": -14.25
             },
@@ -7079,7 +7079,7 @@
           "changed_slots": 8
         }
       },
-      "no_source_count": 2202,
+      "no_source_count": 2198,
       "unconfirmed_within_error_held": 1,
       "no_source_sample": [
         "913 Huge Ogre Sword",
@@ -7098,8 +7098,8 @@
         "3579 Ornate Copper Shoulders",
         "3738 Brewing Rod"
       ],
-      "weights_run_seconds": 8.915741337,
-      "verify_run_seconds": 103.02332915800001,
+      "weights_run_seconds": 6.888055203,
+      "verify_run_seconds": 80.171137329,
       "coverage": {
         "back": {
           "eligible": 484,
@@ -7113,7 +7113,7 @@
         },
         "feet": {
           "eligible": 623,
-          "sourced": 482,
+          "sourced": 483,
           "rare_spawn_skipped": 14
         },
         "finger1": {
@@ -7133,7 +7133,7 @@
         },
         "head": {
           "eligible": 478,
-          "sourced": 371,
+          "sourced": 372,
           "rare_spawn_skipped": 10
         },
         "legs": {
@@ -7143,7 +7143,7 @@
         },
         "main_hand": {
           "eligible": 1118,
-          "sourced": 723,
+          "sourced": 724,
           "rare_spawn_skipped": 55
         },
         "neck": {
@@ -7163,7 +7163,7 @@
         },
         "shoulder": {
           "eligible": 471,
-          "sourced": 358,
+          "sourced": 359,
           "rare_spawn_skipped": 5
         },
         "trinket1": {
