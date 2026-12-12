@@ -228,10 +228,11 @@
     }
   }
   /* The wide head (dark ledger reference at 2576): the title and its meta about 1.2x, the title a
-     step lower under the torn bar. */
+     step lower under the torn bar. The step adds to the gutter: the gutter is opaque leather, so
+     anything less than it puts the title's top under the tear. */
   @media (min-width: 1760px) {
     .ui-page-header {
-      padding-top: 10px;
+      padding-top: calc(var(--tear-gutter) + 6px);
     }
     .ui-title {
       font-size: 31px;
