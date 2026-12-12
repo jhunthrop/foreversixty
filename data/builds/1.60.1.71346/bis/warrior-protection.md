@@ -8,7 +8,7 @@ Forever unifies melee, ranged and spell hit into one stat. An item's crit rating
 
 ### Band 60 (night-elf, 35300003000000000-000000000000000000-250533120330001351)
 
-Set DPS (verified): 206.6. Weights run: 7.1s. Verify run: 81.9s. 2591 eligible items had no known source.
+Set DPS (verified): 206.6. Weights run: 6.9s. Verify run: 67.3s. 2585 eligible items had no known source.
 
 Race sweep: dwarf 970.6 ± 0.8, human 966.9 ± 0.8, night-elf 964.7 ± 0.8, high-order-skyborne 963.4 ± 0.8, gnome 963.4 ± 0.8 (threat_per_second); dwarf beats the guide race night-elf by 5.9 (0.61%) ± 1.2, beyond error.
 
@@ -16,7 +16,7 @@ Stat weights (normalized to stamina = 1.0, error under 25% of the weight to publ
 
 | Slot | Item | Source | Score (stamina points) | Verified | Alternatives |
 |---|---|---|---|---|---|
-| head | Helm of Wrath (16963) | Onyxia's Lair: Onyxia [raid] | 86.3 stamina points (8843.18 DPS) | yes | Field Marshal's Plate Helm (231538, -107.14 DPS) [pvp]; Lieutenant Commander's Plate Helm (227044, -1972.25 DPS) [vendor]; Enchanted Thorium Helm (12620, -2842.62 DPS, sim-verified) [crafted] |
+| head | Helm of Wrath (16963) | Onyxia's Lair: Onyxia [raid] | 86.3 stamina points (8843.18 DPS) | yes | Field Marshal's Plate Helm (231538, -107.14 DPS) [pvp]; Helm of the Unbreakable (278315, -1103.96 DPS, sim-verified) [raid]; Lieutenant Commander's Plate Helm (227044, -1972.25 DPS) [vendor] |
 | neck | Oath of Elune (278538) | Hyjal Summit: Anara Chillwind [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | Dragonheart Necklace (20622, -1086.18 DPS) [world]; Blazefury Medallion (17111, -1215.81 DPS) [world]; Eskhandar's Collar (18205, -1285.16 DPS, sim-verified) [raid] |
 | shoulder | Pauldrons of Glory (273950) | Blacksmithing [crafted] | 59.7 stamina points (6115.74 DPS) | yes | Field Marshal's Plate Shoulderguards (231537, +0.00 DPS) [pvp]; Drake Root Pauldrons (278394, -440.99 DPS) [raid]; Thundercrest Pauldrons (278297, -572.40 DPS, sim-verified) [raid] |
 | back | Omenfur Pelt (278962) | The Barrow Deeps: Elder Tangleclaw [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | Bloodmoon Cloak (12967, -559.19 DPS, sim-verified) [dungeon]; The Emperor's New Cape (11930, -612.05 DPS) [dungeon]; Drape of the Black Thorn (278215, -646.18 DPS) [raid] |
@@ -34,11 +34,11 @@ Stat weights (normalized to stamina = 1.0, error under 25% of the weight to publ
 | off_hand | The Immovable Object (19321) | Stormpike Guard [rep] | sim-decided (no score - a real sim tournament chose this pick) | yes | Grand Marshal's Aegis (234588, +0.00 DPS) [pvp]; Grand Marshal's Barricade (235473, +0.00 DPS) [vendor]; Evergreen Shield (279262, -279.03 DPS) [crafted] |
 | ranged | Outrunner's Bow (19562) | Silverwing Sentinels [rep] | sim-decided (no score - a real sim tournament chose this pick) | yes | Carapace Spine Crossbow (18738, -50.28 DPS) [dungeon]; Grand Marshal's Bullseye (234585, -106.12 DPS) [pvp]; Grand Marshal's Repeater (234586, -106.12 DPS) [pvp] |
 
-No-known-source sample (15 of 2591, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings; 4110 Master Hunter's Bow
+No-known-source sample (15 of 2585, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings; 4110 Master Hunter's Bow
 
 ### Band 60, raid preset (night-elf, 35300003000000000-000000000000000000-250533120330001351)
 
-Set DPS (verified): 446.3. Weights run: 7.6s. Verify run: 92.0s. 2591 eligible items had no known source.
+Set DPS (verified): 446.3. Weights run: 7.2s. Verify run: 77.4s. 2585 eligible items had no known source.
 
 Race sweep: dwarf 1736.7 ± 1.5, gnome 1730.0 ± 1.6, night-elf 1729.6 ± 1.6, human 1728.3 ± 1.6, high-order-skyborne 1723.7 ± 1.6 (threat_per_second); dwarf beats the guide race night-elf by 7.1 (0.41%) ± 2.2, beyond error.
 
@@ -46,7 +46,7 @@ Stat weights (normalized to stamina = 1.0, error under 25% of the weight to publ
 
 | Slot | Item | Source | Score (stamina points) | Verified | Alternatives |
 |---|---|---|---|---|---|
-| head | Helm of Wrath (16963) | Onyxia's Lair: Onyxia [raid] | 100.2 stamina points (14934.36 DPS) | yes | Field Marshal's Plate Helm (231538, -285.97 DPS) [pvp]; Lieutenant Commander's Plate Helm (227044, -3153.36 DPS) [vendor]; Crown of the Blackmaw (278960, -4096.22 DPS, sim-verified) [raid] |
+| head | Helm of Wrath (16963) | Onyxia's Lair: Onyxia [raid] | 100.2 stamina points (14934.36 DPS) | yes | Field Marshal's Plate Helm (231538, -285.97 DPS) [pvp]; Helm of the Unbreakable (278315, -842.95 DPS) [raid]; Lieutenant Commander's Plate Helm (227044, -3153.36 DPS) [vendor] |
 | neck | Oath of Elune (278538) | Hyjal Summit: Anara Chillwind [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | Blazefury Medallion (17111, -1447.15 DPS, sim-verified) [world]; Eskhandar's Collar (18205, -1593.50 DPS) [raid]; Talisman of Evasion (13177, -1681.97 DPS) [dungeon] |
 | shoulder | Pauldrons of Glory (273950) | Blacksmithing [crafted] | 73.7 stamina points (10982.33 DPS) | yes | Field Marshal's Plate Shoulderguards (231537, +0.00 DPS) [pvp]; Drake Root Pauldrons (278394, -106.31 DPS) [raid]; Thundercrest Pauldrons (278297, -1988.20 DPS, sim-verified) [raid] |
 | back | Omenfur Pelt (278962) | The Barrow Deeps: Elder Tangleclaw [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | The Emperor's New Cape (11930, -1420.72 DPS) [dungeon]; Shadow Prowler's Cloak (22269, -1468.05 DPS) [dungeon]; Shroud of Bygone Thrones (278514, -1530.75 DPS, sim-verified) [raid] |
@@ -64,13 +64,13 @@ Stat weights (normalized to stamina = 1.0, error under 25% of the weight to publ
 | off_hand | The Immovable Object (19321) | Stormpike Guard [rep] | sim-decided (no score - a real sim tournament chose this pick) | yes | Grand Marshal's Aegis (234588, +0.00 DPS) [pvp]; Grand Marshal's Barricade (235473, +0.00 DPS) [vendor]; Evergreen Shield (279262, -1605.69 DPS, sim-verified) [crafted] |
 | ranged | Outrunner's Bow (19562) | Silverwing Sentinels [rep] | sim-decided (no score - a real sim tournament chose this pick) | yes | Carapace Spine Crossbow (18738, -26.85 DPS) [dungeon]; Eaglehorn Long Bow (13023, -161.12 DPS) [world_drop]; Gorewood Bow (16996, -227.55 DPS) [quest] |
 
-No-known-source sample (15 of 2591, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings; 4110 Master Hunter's Bow
+No-known-source sample (15 of 2585, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings; 4110 Master Hunter's Bow
 
 ## Horde
 
 ### Band 60 (undead, 35300003000000000-000000000000000000-250533120330001351)
 
-Set DPS (verified): 211.8. Weights run: 7.1s. Verify run: 86.7s. 2581 eligible items had no known source.
+Set DPS (verified): 211.8. Weights run: 6.9s. Verify run: 71.6s. 2575 eligible items had no known source.
 
 Race sweep: undead 973.2 ± 0.8, orc 952.6 ± 0.8, windshaper-skyborne 951.8 ± 0.8, troll 951.3 ± 0.8, tauren 949.4 ± 0.8 (threat_per_second); the guide race undead is best.
 
@@ -78,7 +78,7 @@ Stat weights (normalized to stamina = 1.0, error under 25% of the weight to publ
 
 | Slot | Item | Source | Score (stamina points) | Verified | Alternatives |
 |---|---|---|---|---|---|
-| head | Helm of Wrath (16963) | Onyxia's Lair: Onyxia [raid] | 86.3 stamina points (8843.18 DPS) | yes | Warlord's Plate Headpiece (231535, -107.14 DPS) [pvp]; Champion's Plate Helm (227043, -1972.25 DPS) [pvp]; Enchanted Thorium Helm (12620, -3042.01 DPS, sim-verified) [crafted] |
+| head | Helm of Wrath (16963) | Onyxia's Lair: Onyxia [raid] | 86.3 stamina points (8843.18 DPS) | yes | Warlord's Plate Headpiece (231535, -107.14 DPS) [pvp]; Helm of the Unbreakable (278315, -1160.50 DPS, sim-verified) [raid]; Champion's Plate Helm (227043, -1972.25 DPS) [pvp] |
 | neck | Oath of Elune (278538) | Hyjal Summit: Anara Chillwind [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | Eskhandar's Collar (18205, -1018.24 DPS) [raid]; Dragonheart Necklace (20622, -1086.18 DPS) [world]; Blazefury Medallion (17111, -1861.17 DPS, sim-verified) [world] |
 | shoulder | Pauldrons of Glory (273950) | Blacksmithing [crafted] | 59.7 stamina points (6115.74 DPS) | yes | Warlord's Plate Shoulders (231534, +0.00 DPS) [pvp]; Drake Root Pauldrons (278394, -440.99 DPS) [raid]; Thundercrest Pauldrons (278297, -1166.45 DPS, sim-verified) [raid] |
 | back | Omenfur Pelt (278962) | The Barrow Deeps: Elder Tangleclaw [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | The Emperor's New Cape (11930, -612.05 DPS) [dungeon]; Drape of the Black Thorn (278215, -646.18 DPS) [raid]; Bloodmoon Cloak (12967, -1288.49 DPS, sim-verified) [dungeon] |
@@ -96,19 +96,21 @@ Stat weights (normalized to stamina = 1.0, error under 25% of the weight to publ
 | off_hand | The Immovable Object (19321) | Frostwolf Clan [rep] | sim-decided (no score - a real sim tournament chose this pick) | yes | High Warlord's Shield Wall (234562, +0.00 DPS) [pvp]; High Warlord's Barricade (235474, +0.00 DPS) [vendor]; Evergreen Shield (279262, -608.67 DPS, sim-verified) [crafted] |
 | ranged | Outrider's Bow (19558) | Warsong Outriders [rep] | sim-decided (no score - a real sim tournament chose this pick) | yes | Carapace Spine Crossbow (18738, -50.28 DPS) [dungeon]; High Warlord's Recurve (234559, -106.12 DPS) [pvp]; High Warlord's Crossbow (234560, -106.12 DPS) [pvp] |
 
-No-known-source sample (15 of 2581, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings
+No-known-source sample (15 of 2575, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings
 
 ### Band 60, raid preset (undead, 35300003000000000-000000000000000000-250533120330001351)
 
-Set DPS (verified): 458.3. Weights run: 7.6s. Verify run: 92.7s. 2581 eligible items had no known source.
+Set DPS (verified): 475.9. Weights run: 7.2s. Verify run: 79.1s. 2575 eligible items had no known source.
 
-Race sweep: undead 1752.7 ± 1.6, orc 1730.8 ± 1.6, troll 1724.4 ± 1.5, windshaper-skyborne 1724.3 ± 1.6, tauren 1717.5 ± 1.6 (threat_per_second); the guide race undead is best.
+Race sweep: undead 1815.5 ± 1.5, orc 1786.4 ± 1.5, windshaper-skyborne 1785.7 ± 1.5, troll 1780.2 ± 1.5, tauren 1772.6 ± 1.5 (threat_per_second); the guide race undead is best.
+
+1 slot(s) kept a confirmed-stats item over one whose stats the client has not confirmed (within the sim error).
 
 Stat weights (normalized to stamina = 1.0, error under 25% of the weight to publish - see report.go's isWeightSignificant; a rating-family stat's weight is per RATING point, matching the item tooltip, not per 1% hit/crit/dodge/parry/block/defense): stamina=1.000 ± 0.000, armor=0.062 ± 0.003, defense=1.325 ± 0.259 per rating point (1 rating = 1%, 1.325 per %), dodge=0.931 ± 0.053 per rating point (12 rating = 1%, 11.169 per %), parry=0.731 ± 0.038 per rating point (15 rating = 1%, 10.961 per %), block=not significant (-0.010 ± 0.046) per rating point (5 rating = 1%, -0.049 per %), block_value=0.903 ± 0.201, strength=0.146 ± 0.011, agility=0.820 ± 0.033, attack_power=0.044 ± 0.000, hit=not significant (0.180 ± 0.063) per rating point (10 rating = 1%, 1.804 per %), crit=0.079 ± 0.014 per rating point (14 rating = 1%, 1.105 per %), expertise=10.791 ± 0.700
 
 | Slot | Item | Source | Score (stamina points) | Verified | Alternatives |
 |---|---|---|---|---|---|
-| head | Helm of Wrath (16963) | Onyxia's Lair: Onyxia [raid] | 100.2 stamina points (14934.36 DPS) | yes | Warlord's Plate Headpiece (231535, -285.97 DPS) [pvp]; Champion's Plate Helm (227043, -3153.36 DPS) [pvp]; Crown of the Blackmaw (278960, -4243.87 DPS, sim-verified) [raid] |
+| head | Helm of the Unbreakable (278315) | Hyjal Summit: Elder Minderel [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | Helm of Wrath (16963, +0.00 DPS) [raid]; Warlord's Plate Headpiece (231535, +0.00 DPS) [pvp]; Champion's Plate Helm (227043, -2310.41 DPS) [pvp] |
 | neck | Oath of Elune (278538) | Hyjal Summit: Anara Chillwind [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | Talisman of Evasion (13177, -1681.97 DPS) [dungeon]; Blazefury Medallion (17111, -1834.43 DPS) [world]; Eskhandar's Collar (18205, -2341.14 DPS, sim-verified) [raid] |
 | shoulder | Pauldrons of Glory (273950) | Blacksmithing [crafted] | 73.7 stamina points (10982.33 DPS) | yes | Warlord's Plate Shoulders (231534, +0.00 DPS) [pvp]; Drake Root Pauldrons (278394, -106.31 DPS) [raid]; Thundercrest Pauldrons (278297, -3166.46 DPS, sim-verified) [raid] |
 | back | Omenfur Pelt (278962) | The Barrow Deeps: Elder Tangleclaw [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | The Emperor's New Cape (11930, -1420.72 DPS) [dungeon]; Shadow Prowler's Cloak (22269, -1468.05 DPS) [dungeon]; Shroud of Bygone Thrones (278514, -1550.83 DPS, sim-verified) [raid] |
@@ -126,5 +128,5 @@ Stat weights (normalized to stamina = 1.0, error under 25% of the weight to publ
 | off_hand | The Immovable Object (19321) | Frostwolf Clan [rep] | sim-decided (no score - a real sim tournament chose this pick) | yes | High Warlord's Shield Wall (234562, +0.00 DPS) [pvp]; High Warlord's Barricade (235474, +0.00 DPS) [vendor]; Evergreen Shield (279262, -1264.56 DPS) [crafted] |
 | ranged | Outrider's Bow (19558) | Warsong Outriders [rep] | sim-decided (no score - a real sim tournament chose this pick) | yes | Carapace Spine Crossbow (18738, -26.85 DPS) [dungeon]; Eaglehorn Long Bow (13023, -161.12 DPS) [world_drop]; Gorewood Bow (16996, -227.55 DPS) [quest] |
 
-No-known-source sample (15 of 2581, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings
+No-known-source sample (15 of 2575, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings
 

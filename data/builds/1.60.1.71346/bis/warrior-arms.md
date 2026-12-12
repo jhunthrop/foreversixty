@@ -8,7 +8,7 @@ Forever unifies melee, ranged and spell hit into one stat. An item's crit rating
 
 ### Band 60 (night-elf, 30303213132215201-050500050120000000-100000000000000000)
 
-Set DPS (verified): 351.3. Weights run: 3.9s. Verify run: 92.0s. 2591 eligible items had no known source.
+Set DPS (verified): 351.3. Weights run: 3.6s. Verify run: 79.6s. 2585 eligible items had no known source.
 
 Race sweep: high-order-skyborne 351.9 ± 0.4, night-elf 351.3 ± 0.4, human 350.1 ± 0.4, gnome 348.9 ± 0.4, dwarf 346.3 ± 0.4 (dps); high-order-skyborne beats the guide race night-elf by 0.6 (0.17%) ± 0.5, beyond error.
 
@@ -34,11 +34,11 @@ Stat weights (normalized to attack_power = 1.0, error under 25% of the weight to
 | off_hand | - | - |  |  |  |
 | ranged | Crystalstring Hornbow (278666) | The Barrow Deeps: Chillhowl [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | Wraithfang Knives (278260, -0.38 DPS) [raid]; Blackcrow (12651, -1.06 DPS) [dungeon]; Precisely Calibrated Boomstick (2100, -1.27 DPS) [world_drop] |
 
-No-known-source sample (15 of 2591, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings; 4110 Master Hunter's Bow
+No-known-source sample (15 of 2585, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings; 4110 Master Hunter's Bow
 
 ### Band 60, raid preset (night-elf, 30303213132215201-050500050120000000-100000000000000000)
 
-Set DPS (verified): 981.1. Weights run: 3.4s. Verify run: 94.6s. 2591 eligible items had no known source.
+Set DPS (verified): 981.1. Weights run: 3.2s. Verify run: 79.7s. 2585 eligible items had no known source.
 
 Race sweep: high-order-skyborne 984.0 ± 1.1, night-elf 981.1 ± 1.1, human 979.0 ± 1.1, gnome 977.3 ± 1.1, dwarf 970.2 ± 1.1 (dps); high-order-skyborne beats the guide race night-elf by 3.0 (0.30%) ± 1.5, beyond error.
 
@@ -64,13 +64,13 @@ Stat weights (normalized to attack_power = 1.0, error under 25% of the weight to
 | off_hand | - | - |  |  |  |
 | ranged | Crystalstring Hornbow (278666) | The Barrow Deeps: Chillhowl [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | Wraithfang Knives (278260, -0.78 DPS) [raid]; Blackcrow (12651, -2.68 DPS) [dungeon]; Precisely Calibrated Boomstick (2100, -8.05 DPS) [world_drop] |
 
-No-known-source sample (15 of 2591, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings; 4110 Master Hunter's Bow
+No-known-source sample (15 of 2585, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings; 4110 Master Hunter's Bow
 
 ## Horde
 
 ### Band 60 (undead, 30303213132215201-050500050120000000-100000000000000000)
 
-Set DPS (verified): 351.0. Weights run: 3.9s. Verify run: 95.3s. 2581 eligible items had no known source.
+Set DPS (verified): 351.0. Weights run: 3.6s. Verify run: 83.0s. 2575 eligible items had no known source.
 
 Race sweep: undead 351.0 ± 0.4, windshaper-skyborne 348.7 ± 0.4, troll 347.0 ± 0.4, orc 346.1 ± 0.4, tauren 343.9 ± 0.4 (dps); the guide race undead is best.
 
@@ -96,11 +96,11 @@ Stat weights (normalized to attack_power = 1.0, error under 25% of the weight to
 | off_hand | - | - |  |  |  |
 | ranged | Crystalstring Hornbow (278666) | The Barrow Deeps: Chillhowl [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | Wraithfang Knives (278260, -0.38 DPS) [raid]; Blackcrow (12651, -1.06 DPS) [dungeon]; Precisely Calibrated Boomstick (2100, -1.27 DPS) [world_drop] |
 
-No-known-source sample (15 of 2581, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings
+No-known-source sample (15 of 2575, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings
 
 ### Band 60, raid preset (undead, 30303213132215201-050500050120000000-100000000000000000)
 
-Set DPS (verified): 975.6. Weights run: 3.4s. Verify run: 96.5s. 2581 eligible items had no known source.
+Set DPS (verified): 975.6. Weights run: 3.2s. Verify run: 81.9s. 2575 eligible items had no known source.
 
 Race sweep: undead 975.6 ± 1.1, windshaper-skyborne 974.1 ± 1.1, orc 971.7 ± 1.1, troll 968.9 ± 1.1, tauren 962.6 ± 1.1 (dps); the guide race undead is best.
 
@@ -126,5 +126,5 @@ Stat weights (normalized to attack_power = 1.0, error under 25% of the weight to
 | off_hand | - | - |  |  |  |
 | ranged | Crystalstring Hornbow (278666) | The Barrow Deeps: Chillhowl [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | Wraithfang Knives (278260, -0.78 DPS) [raid]; Blackcrow (12651, -2.68 DPS) [dungeon]; Precisely Calibrated Boomstick (2100, -8.05 DPS) [world_drop] |
 
-No-known-source sample (15 of 2581, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings
+No-known-source sample (15 of 2575, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings
 
