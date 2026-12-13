@@ -2,7 +2,7 @@
   "spec": "mage-frost",
   "build": "1.60.1.71346",
   "engine_version": "78d1f00bf",
-  "generated_at": "2026-12-12T22:49:45Z",
+  "generated_at": "2026-12-13T22:17:55Z",
   "bands": [
     {
       "spec": "mage-frost",
@@ -1539,7 +1539,7 @@
             },
             "quest": {
               "item_id": 15854,
-              "rank": 9,
+              "rank": 10,
               "source": "Dawn's Gambit",
               "dps_delta": -5.2,
               "two_hand": true
@@ -1569,7 +1569,7 @@
             },
             "world": {
               "item_id": 944,
-              "rank": 8,
+              "rank": 9,
               "source_kind": "world_drop",
               "source": "World drop",
               "dps_delta": -4.92,
@@ -1791,7 +1791,7 @@
           "changed_slots": 3
         }
       },
-      "no_source_count": 1382,
+      "no_source_count": 1381,
       "unconfirmed_within_error_held": 4,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -1810,8 +1810,8 @@
         "4990 Scorched Bands",
         "5000 Coral Band"
       ],
-      "weights_run_seconds": 3.620588665,
-      "verify_run_seconds": 31.008803272999998,
+      "weights_run_seconds": 3.683694804,
+      "verify_run_seconds": 30.556338631000003,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -1855,7 +1855,7 @@
         },
         "main_hand": {
           "eligible": 631,
-          "sourced": 388,
+          "sourced": 389,
           "rare_spawn_skipped": 29
         },
         "neck": {
@@ -1880,12 +1880,12 @@
         },
         "trinket1": {
           "eligible": 199,
-          "sourced": 106,
+          "sourced": 107,
           "rare_spawn_skipped": 1
         },
         "trinket2": {
           "eligible": 199,
-          "sourced": 106,
+          "sourced": 107,
           "rare_spawn_skipped": 1
         },
         "waist": {
@@ -1894,7 +1894,7 @@
           "rare_spawn_skipped": 5
         },
         "wrist": {
-          "eligible": 174,
+          "eligible": 175,
           "sourced": 119,
           "rare_spawn_skipped": 3
         }
@@ -3390,7 +3390,7 @@
             },
             "quest": {
               "item_id": 15854,
-              "rank": 9,
+              "rank": 10,
               "source": "Dawn's Gambit",
               "dps_delta": -5.2,
               "two_hand": true
@@ -3420,7 +3420,7 @@
             },
             "world": {
               "item_id": 944,
-              "rank": 8,
+              "rank": 9,
               "source_kind": "world_drop",
               "source": "World drop",
               "dps_delta": -4.92,
@@ -3645,7 +3645,7 @@
           "changed_slots": 4
         }
       },
-      "no_source_count": 1376,
+      "no_source_count": 1375,
       "unconfirmed_within_error_held": 5,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -3664,8 +3664,8 @@
         "5004 Mark of the Kirin Tor",
         "5005 Emberspark Pendant"
       ],
-      "weights_run_seconds": 3.620588665,
-      "verify_run_seconds": 31.072066174,
+      "weights_run_seconds": 3.683694804,
+      "verify_run_seconds": 30.897164461,
       "coverage": {
         "back": {
           "eligible": 484,
@@ -3709,7 +3709,7 @@
         },
         "main_hand": {
           "eligible": 634,
-          "sourced": 398,
+          "sourced": 399,
           "rare_spawn_skipped": 29
         },
         "neck": {
@@ -3734,12 +3734,12 @@
         },
         "trinket1": {
           "eligible": 199,
-          "sourced": 106,
+          "sourced": 107,
           "rare_spawn_skipped": 1
         },
         "trinket2": {
           "eligible": 199,
-          "sourced": 106,
+          "sourced": 107,
           "rare_spawn_skipped": 1
         },
         "waist": {
@@ -3748,7 +3748,7 @@
           "rare_spawn_skipped": 5
         },
         "wrist": {
-          "eligible": 175,
+          "eligible": 176,
           "sourced": 122,
           "rare_spawn_skipped": 3
         }
@@ -5510,7 +5510,7 @@
           "changed_slots": 2
         }
       },
-      "no_source_count": 1382,
+      "no_source_count": 1381,
       "unconfirmed_within_error_held": 2,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -5529,8 +5529,8 @@
         "4990 Scorched Bands",
         "5000 Coral Band"
       ],
-      "weights_run_seconds": 3.976293362,
-      "verify_run_seconds": 31.740794437,
+      "weights_run_seconds": 3.960946937,
+      "verify_run_seconds": 30.97611277,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -5574,7 +5574,7 @@
         },
         "main_hand": {
           "eligible": 631,
-          "sourced": 388,
+          "sourced": 389,
           "rare_spawn_skipped": 29
         },
         "neck": {
@@ -5599,12 +5599,12 @@
         },
         "trinket1": {
           "eligible": 199,
-          "sourced": 106,
+          "sourced": 107,
           "rare_spawn_skipped": 1
         },
         "trinket2": {
           "eligible": 199,
-          "sourced": 106,
+          "sourced": 107,
           "rare_spawn_skipped": 1
         },
         "waist": {
@@ -5613,7 +5613,7 @@
           "rare_spawn_skipped": 5
         },
         "wrist": {
-          "eligible": 174,
+          "eligible": 175,
           "sourced": 119,
           "rare_spawn_skipped": 3
         }
@@ -7275,7 +7275,7 @@
           "changed_slots": 5
         }
       },
-      "no_source_count": 1376,
+      "no_source_count": 1375,
       "unconfirmed_within_error_held": 4,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -7294,8 +7294,8 @@
         "5004 Mark of the Kirin Tor",
         "5005 Emberspark Pendant"
       ],
-      "weights_run_seconds": 3.976293362,
-      "verify_run_seconds": 32.397085334,
+      "weights_run_seconds": 3.960946937,
+      "verify_run_seconds": 31.318167484,
       "coverage": {
         "back": {
           "eligible": 484,
@@ -7339,7 +7339,7 @@
         },
         "main_hand": {
           "eligible": 634,
-          "sourced": 398,
+          "sourced": 399,
           "rare_spawn_skipped": 29
         },
         "neck": {
@@ -7364,12 +7364,12 @@
         },
         "trinket1": {
           "eligible": 199,
-          "sourced": 106,
+          "sourced": 107,
           "rare_spawn_skipped": 1
         },
         "trinket2": {
           "eligible": 199,
-          "sourced": 106,
+          "sourced": 107,
           "rare_spawn_skipped": 1
         },
         "waist": {
@@ -7378,7 +7378,7 @@
           "rare_spawn_skipped": 5
         },
         "wrist": {
-          "eligible": 175,
+          "eligible": 176,
           "sourced": 122,
           "rare_spawn_skipped": 3
         }
