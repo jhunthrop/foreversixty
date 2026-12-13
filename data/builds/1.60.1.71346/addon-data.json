@@ -6975,9 +6975,9 @@
                   "source": "Hyjal Summit: Sylvestris Dusksong"
                 },
                 {
-                  "item_id": 278546,
+                  "item_id": 278271,
                   "source_kind": "raid",
-                  "source": "Hyjal Summit: Sylvestris Dusksong"
+                  "source": "Hyjal Summit: Ancient of Decay"
                 }
               ]
             },
@@ -7018,9 +7018,9 @@
               ]
             },
             "chest": {
-              "item_id": 252483,
-              "source_kind": "crafted",
-              "source": "Leatherworking",
+              "item_id": 278544,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Elder Minderel",
               "chance": null,
               "alternatives": [
                 {
@@ -7060,12 +7060,12 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 279257,
+                  "item_id": 273901,
                   "source_kind": "crafted",
                   "source": "Leatherworking"
                 },
                 {
-                  "item_id": 273901,
+                  "item_id": 279257,
                   "source_kind": "crafted",
                   "source": "Leatherworking"
                 }
@@ -7155,9 +7155,9 @@
                   "source": "Lord Kazzak"
                 },
                 {
-                  "item_id": 278547,
-                  "source_kind": "raid",
-                  "source": "Hyjal Summit: Sylvestris Dusksong"
+                  "item_id": 19325,
+                  "source_kind": "rep",
+                  "source": "Stormpike Guard"
                 }
               ]
             },
@@ -7191,9 +7191,9 @@
                   "source": "Hyjal Summit: Anara Chillwind"
                 },
                 {
-                  "item_id": 278939,
-                  "source_kind": "raid",
-                  "source": "The Barrow Deeps: Khalith the Dreadspinner"
+                  "item_id": 280065,
+                  "source_kind": "dungeon",
+                  "source": "Blackmaw Hold: Blackmaw Behemoth"
                 }
               ]
             },
@@ -7209,8 +7209,8 @@
                   "source": "The Barrow Deeps: Elder Tangleclaw"
                 },
                 {
-                  "item_id": 234571,
-                  "source_kind": "pvp",
+                  "item_id": 234570,
+                  "source_kind": "vendor",
                   "source": "PvP rank 14 · Grand Marshal · Alliance"
                 }
               ]
@@ -7260,14 +7260,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 14558,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
-                },
-                {
                   "item_id": 278298,
                   "source_kind": "raid",
                   "source": "Hyjal Summit: Sylvestris Dusksong"
+                },
+                {
+                  "item_id": 278271,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Ancient of Decay"
                 }
               ]
             },
@@ -7296,21 +7296,21 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 278514,
-                  "source_kind": "raid",
-                  "source": "Hyjal Summit: Old Gloomlurker"
-                },
-                {
                   "item_id": 278962,
                   "source_kind": "raid",
                   "source": "The Barrow Deeps: Elder Tangleclaw"
+                },
+                {
+                  "item_id": 18541,
+                  "source_kind": "world",
+                  "source": "Azuregos"
                 }
               ]
             },
             "chest": {
-              "item_id": 252483,
-              "source_kind": "crafted",
-              "source": "Leatherworking",
+              "item_id": 278544,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Elder Minderel",
               "chance": null,
               "alternatives": [
                 {
@@ -7373,9 +7373,9 @@
                   "source": "PvP rank 12 · General · Horde"
                 },
                 {
-                  "item_id": 278295,
+                  "item_id": 278256,
                   "source_kind": "raid",
-                  "source": "Hyjal Summit: Sylvestris Dusksong"
+                  "source": "Hyjal Summit: Vaelorian"
                 }
               ]
             },
@@ -7476,14 +7476,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 19120,
+                  "source_kind": "quest",
+                  "source": "Job Opening: Guard Captain of Revantusk Village"
+                },
+                {
                   "item_id": 278304,
                   "source_kind": "raid",
                   "source": "Hyjal Summit: Anara Chillwind"
-                },
-                {
-                  "item_id": 280065,
-                  "source_kind": "dungeon",
-                  "source": "Blackmaw Hold: Blackmaw Behemoth"
                 }
               ]
             },
@@ -7499,8 +7499,8 @@
                   "source": "The Barrow Deeps: Elder Tangleclaw"
                 },
                 {
-                  "item_id": 234549,
-                  "source_kind": "pvp",
+                  "item_id": 234548,
+                  "source_kind": "vendor",
                   "source": "PvP rank 14 · High Warlord · Horde"
                 }
               ]
@@ -7531,7 +7531,7 @@
             18404,
             20055,
             278259,
-            252483,
+            278544,
             278473,
             278205,
             272397,
@@ -7549,7 +7549,7 @@
             18404,
             278410,
             278259,
-            252483,
+            278544,
             278473,
             278205,
             272397,
@@ -7565,11 +7565,11 @@
         },
         "weights": {
           "ranged_attack_power": 1.0,
-          "agility": 3.061,
-          "crit": 2.081,
-          "hit": 2.795,
-          "melee_haste": 18.138,
-          "intellect": 3.634
+          "agility": 3.128,
+          "crit": 2.153,
+          "hit": 2.706,
+          "melee_haste": 18.739,
+          "intellect": 3.572
         },
         "hit_to_cap": {
           "alliance": {
@@ -7623,14 +7623,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 17111,
+                  "source_kind": "world",
+                  "source": "Lord Kazzak"
+                },
+                {
                   "item_id": 278271,
                   "source_kind": "raid",
                   "source": "Hyjal Summit: Ancient of Decay"
-                },
-                {
-                  "item_id": 15411,
-                  "source_kind": "quest",
-                  "source": "In Dreams"
                 }
               ]
             },
@@ -7641,14 +7641,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 16468,
+                  "item_id": 231557,
                   "source_kind": "vendor",
                   "source": "PvP rank 13 · Field Marshal · Alliance"
                 },
                 {
-                  "item_id": 231557,
-                  "source_kind": "vendor",
-                  "source": "PvP rank 13 · Field Marshal · Alliance"
+                  "item_id": 271956,
+                  "source_kind": "rep",
+                  "source": "Theramore Expeditionary Force"
                 }
               ]
             },
@@ -7664,9 +7664,9 @@
                   "source": "Azuregos"
                 },
                 {
-                  "item_id": 278412,
-                  "source_kind": "raid",
-                  "source": "Hyjal Summit: Tracker Stillwind"
+                  "item_id": 13340,
+                  "source_kind": "dungeon",
+                  "source": "Stratholme: Baron Rivendare"
                 }
               ]
             },
@@ -7785,9 +7785,9 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 278426,
-                  "source_kind": "raid",
-                  "source": "Hyjal Summit: Old Gloomlurker"
+                  "item_id": 19325,
+                  "source_kind": "rep",
+                  "source": "Stormpike Guard"
                 },
                 {
                   "item_id": 272408,
@@ -7797,56 +7797,56 @@
               ]
             },
             "finger2": {
-              "item_id": 19325,
-              "source_kind": "rep",
-              "source": "Stormpike Guard",
+              "item_id": 278426,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Old Gloomlurker",
               "chance": null,
               "alternatives": [
-                {
-                  "item_id": 278426,
-                  "source_kind": "raid",
-                  "source": "Hyjal Summit: Old Gloomlurker"
-                },
                 {
                   "item_id": 272408,
                   "source_kind": "vendor",
                   "source": "Pix Xizzix"
+                },
+                {
+                  "item_id": 19325,
+                  "source_kind": "rep",
+                  "source": "Stormpike Guard"
                 }
               ]
             },
             "trinket1": {
-              "item_id": 22321,
-              "source_kind": "dungeon",
-              "source": "Blackrock Spire: Overlord Wyrmthalak",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 278304,
-                  "source_kind": "raid",
-                  "source": "Hyjal Summit: Anara Chillwind"
-                },
-                {
-                  "item_id": 278939,
-                  "source_kind": "raid",
-                  "source": "The Barrow Deeps: Khalith the Dreadspinner"
-                }
-              ]
-            },
-            "trinket2": {
               "item_id": 13965,
               "source_kind": "quest",
               "source": "General Drakkisath's Demise",
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 13213,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Spire: Mother Smolderweb"
+                },
+                {
                   "item_id": 278304,
                   "source_kind": "raid",
                   "source": "Hyjal Summit: Anara Chillwind"
-                },
+                }
+              ]
+            },
+            "trinket2": {
+              "item_id": 280065,
+              "source_kind": "dungeon",
+              "source": "Blackmaw Hold: Blackmaw Behemoth",
+              "chance": null,
+              "alternatives": [
                 {
                   "item_id": 278939,
                   "source_kind": "raid",
                   "source": "The Barrow Deeps: Khalith the Dreadspinner"
+                },
+                {
+                  "item_id": 278304,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Anara Chillwind"
                 }
               ]
             },
@@ -7857,13 +7857,13 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 17068,
-                  "source_kind": "raid",
-                  "source": "Onyxia's Lair: Onyxia"
-                },
-                {
                   "item_id": 234579,
                   "source_kind": "pvp",
+                  "source": "PvP rank 14 · Grand Marshal · Alliance"
+                },
+                {
+                  "item_id": 235481,
+                  "source_kind": "vendor",
                   "source": "PvP rank 14 · Grand Marshal · Alliance"
                 }
               ]
@@ -7880,9 +7880,9 @@
                   "source": "PvP rank 14 · Grand Marshal · Alliance"
                 },
                 {
-                  "item_id": 278447,
-                  "source_kind": "raid",
-                  "source": "Hyjal Summit: Mave Whisperwind"
+                  "item_id": 279259,
+                  "source_kind": "crafted",
+                  "source": "Blacksmithing"
                 }
               ]
             },
@@ -7893,14 +7893,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 12651,
-                  "source_kind": "dungeon",
-                  "source": "Blackrock Spire: Shadow Hunter Vosh'gajin"
-                },
-                {
                   "item_id": 19107,
                   "source_kind": "quest",
                   "source": "Korrak the Bloodrager"
+                },
+                {
+                  "item_id": 18680,
+                  "source_kind": "dungeon",
+                  "source": "Scholomance"
                 }
               ]
             }
@@ -7931,14 +7931,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 17111,
+                  "source_kind": "world",
+                  "source": "Lord Kazzak"
+                },
+                {
                   "item_id": 278271,
                   "source_kind": "raid",
                   "source": "Hyjal Summit: Ancient of Decay"
-                },
-                {
-                  "item_id": 15411,
-                  "source_kind": "quest",
-                  "source": "In Dreams"
                 }
               ]
             },
@@ -7954,9 +7954,9 @@
                   "source": "PvP rank 13 · Warlord · Horde"
                 },
                 {
-                  "item_id": 231572,
-                  "source_kind": "pvp",
-                  "source": "PvP rank 13 · Warlord · Horde"
+                  "item_id": 272106,
+                  "source_kind": "vendor",
+                  "source": "Creeg Bothunk"
                 }
               ]
             },
@@ -7972,9 +7972,9 @@
                   "source": "Azuregos"
                 },
                 {
-                  "item_id": 278412,
-                  "source_kind": "raid",
-                  "source": "Hyjal Summit: Tracker Stillwind"
+                  "item_id": 13340,
+                  "source_kind": "dungeon",
+                  "source": "Stratholme: Baron Rivendare"
                 }
               ]
             },
@@ -8021,12 +8021,12 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 867,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
+                  "item_id": 231569,
+                  "source_kind": "vendor",
+                  "source": "PvP rank 12 · General · Horde"
                 },
                 {
-                  "item_id": 231569,
+                  "item_id": 16571,
                   "source_kind": "vendor",
                   "source": "PvP rank 12 · General · Horde"
                 }
@@ -8062,9 +8062,9 @@
                   "source": "PvP rank 12 · General · Horde"
                 },
                 {
-                  "item_id": 278436,
-                  "source_kind": "raid",
-                  "source": "Hyjal Summit: Gharalis the Abyssal"
+                  "item_id": 231574,
+                  "source_kind": "pvp",
+                  "source": "PvP rank 12 · General · Horde"
                 }
               ]
             },
@@ -8123,24 +8123,6 @@
               ]
             },
             "trinket1": {
-              "item_id": 22321,
-              "source_kind": "dungeon",
-              "source": "Blackrock Spire: Overlord Wyrmthalak",
-              "chance": null,
-              "alternatives": [
-                {
-                  "item_id": 19120,
-                  "source_kind": "quest",
-                  "source": "Job Opening: Guard Captain of Revantusk Village"
-                },
-                {
-                  "item_id": 278939,
-                  "source_kind": "raid",
-                  "source": "The Barrow Deeps: Khalith the Dreadspinner"
-                }
-              ]
-            },
-            "trinket2": {
               "item_id": 13965,
               "source_kind": "quest",
               "source": "For The Horde!",
@@ -8152,9 +8134,27 @@
                   "source": "Job Opening: Guard Captain of Revantusk Village"
                 },
                 {
+                  "item_id": 22321,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Spire: Overlord Wyrmthalak"
+                }
+              ]
+            },
+            "trinket2": {
+              "item_id": 280065,
+              "source_kind": "dungeon",
+              "source": "Blackmaw Hold: Blackmaw Behemoth",
+              "chance": null,
+              "alternatives": [
+                {
                   "item_id": 278939,
                   "source_kind": "raid",
                   "source": "The Barrow Deeps: Khalith the Dreadspinner"
+                },
+                {
+                  "item_id": 19120,
+                  "source_kind": "quest",
+                  "source": "Job Opening: Guard Captain of Revantusk Village"
                 }
               ]
             },
@@ -8165,13 +8165,13 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 17068,
-                  "source_kind": "raid",
-                  "source": "Onyxia's Lair: Onyxia"
-                },
-                {
                   "item_id": 234553,
                   "source_kind": "pvp",
+                  "source": "PvP rank 14 · High Warlord · Horde"
+                },
+                {
+                  "item_id": 235476,
+                  "source_kind": "vendor",
                   "source": "PvP rank 14 · High Warlord · Horde"
                 }
               ]
@@ -8188,9 +8188,9 @@
                   "source": "PvP rank 14 · High Warlord · Horde"
                 },
                 {
-                  "item_id": 278447,
-                  "source_kind": "raid",
-                  "source": "Hyjal Summit: Mave Whisperwind"
+                  "item_id": 279259,
+                  "source_kind": "crafted",
+                  "source": "Blacksmithing"
                 }
               ]
             },
@@ -8201,14 +8201,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 2100,
-                  "source_kind": "world_drop",
-                  "source": "World drop"
+                  "item_id": 19107,
+                  "source_kind": "quest",
+                  "source": "The Legend of Korrak"
                 },
                 {
-                  "item_id": 12651,
+                  "item_id": 18680,
                   "source_kind": "dungeon",
-                  "source": "Blackrock Spire: Shadow Hunter Vosh'gajin"
+                  "source": "Scholomance"
                 }
               ]
             }
@@ -8227,9 +8227,9 @@
             237819,
             278919,
             278433,
-            19325,
-            22321,
+            278426,
             13965,
+            280065,
             1728,
             18202,
             278666
@@ -8247,8 +8247,8 @@
             278919,
             278433,
             19325,
-            22321,
             13965,
+            280065,
             1728,
             18202,
             278666
@@ -8256,25 +8256,25 @@
         },
         "weights": {
           "attack_power": 1.0,
-          "agility": 2.332,
+          "agility": 2.319,
           "strength": 1.21,
-          "crit": 2.185,
-          "hit": 2.398,
-          "melee_haste": 17.501,
-          "intellect": 1.337
+          "crit": 2.235,
+          "hit": 2.021,
+          "melee_haste": 19.029,
+          "intellect": 1.331
         },
         "hit_to_cap": {
           "alliance": {
             "hit": [
-              1.0,
+              0.5,
               9.0
             ],
             "white": [
-              20.0,
+              19.5,
               28.0
             ],
             "spell": [
-              8.0,
+              7.5,
               16.0
             ],
             "school": null
@@ -25616,9 +25616,9 @@
                   "source": "PvP rank 13 · Field Marshal · Alliance"
                 },
                 {
-                  "item_id": 231562,
-                  "source_kind": "vendor",
-                  "source": "PvP rank 13 · Field Marshal · Alliance"
+                  "item_id": 227066,
+                  "source_kind": "pvp",
+                  "source": "PvP rank 10 · Lieutenant Commander · Alliance"
                 }
               ]
             },
@@ -26063,14 +26063,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 231570,
-                  "source_kind": "vendor",
-                  "source": "PvP rank 12 · General · Horde"
-                },
-                {
                   "item_id": 278480,
                   "source_kind": "raid",
                   "source": "Hyjal Summit: Elder Minderel"
+                },
+                {
+                  "item_id": 231570,
+                  "source_kind": "vendor",
+                  "source": "PvP rank 12 · General · Horde"
                 }
               ]
             },
@@ -26224,10 +26224,10 @@
         },
         "weights": {
           "ranged_attack_power": 1.0,
-          "agility": 3.259,
-          "crit": 2.589,
-          "melee_haste": 28.621,
-          "intellect": 1.225
+          "agility": 3.265,
+          "crit": 2.644,
+          "melee_haste": 28.912,
+          "intellect": 1.205
         },
         "hit_to_cap": {
           "alliance": {
@@ -26263,14 +26263,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 16939,
+                  "source_kind": "raid",
+                  "source": "Onyxia's Lair: Onyxia"
+                },
+                {
                   "item_id": 231562,
                   "source_kind": "vendor",
                   "source": "PvP rank 13 · Field Marshal · Alliance"
-                },
-                {
-                  "item_id": 227086,
-                  "source_kind": "vendor",
-                  "source": "PvP rank 10 · Lieutenant Commander · Alliance"
                 }
               ]
             },
@@ -26443,9 +26443,9 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 19325,
-                  "source_kind": "rep",
-                  "source": "Stormpike Guard"
+                  "item_id": 278426,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Old Gloomlurker"
                 },
                 {
                   "item_id": 272408,
@@ -26455,27 +26455,27 @@
               ]
             },
             "finger2": {
-              "item_id": 278426,
-              "source_kind": "raid",
-              "source": "Hyjal Summit: Old Gloomlurker",
+              "item_id": 19325,
+              "source_kind": "rep",
+              "source": "Stormpike Guard",
               "chance": null,
               "alternatives": [
+                {
+                  "item_id": 278426,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Old Gloomlurker"
+                },
                 {
                   "item_id": 272408,
                   "source_kind": "vendor",
                   "source": "Pix Xizzix"
-                },
-                {
-                  "item_id": 278311,
-                  "source_kind": "raid",
-                  "source": "Hyjal Summit: Anara Chillwind"
                 }
               ]
             },
             "trinket1": {
-              "item_id": 13213,
-              "source_kind": "dungeon",
-              "source": "Blackrock Spire: Mother Smolderweb",
+              "item_id": 278304,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Anara Chillwind",
               "chance": null,
               "alternatives": [
                 {
@@ -26484,22 +26484,22 @@
                   "source": "The Barrow Deeps: Khalith the Dreadspinner"
                 },
                 {
-                  "item_id": 280065,
+                  "item_id": 280074,
                   "source_kind": "dungeon",
-                  "source": "Blackmaw Hold: Blackmaw Behemoth"
+                  "source": "Blackmaw Hold: Varrox Bleakhoof"
                 }
               ]
             },
             "trinket2": {
-              "item_id": 13965,
-              "source_kind": "quest",
-              "source": "General Drakkisath's Demise",
+              "item_id": 13213,
+              "source_kind": "dungeon",
+              "source": "Blackrock Spire: Mother Smolderweb",
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 278304,
-                  "source_kind": "raid",
-                  "source": "Hyjal Summit: Anara Chillwind"
+                  "item_id": 11815,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Depths: Emperor Dagran Thaurissan"
                 },
                 {
                   "item_id": 278939,
@@ -26509,19 +26509,19 @@
               ]
             },
             "main_hand": {
-              "item_id": 1728,
-              "source_kind": "world_drop",
-              "source": "World drop",
-              "chance": null,
+              "item_id": 17068,
+              "source_kind": "raid",
+              "source": "Onyxia's Lair: Onyxia",
+              "chance": 0.08,
               "alternatives": [
+                {
+                  "item_id": 1728,
+                  "source_kind": "world_drop",
+                  "source": "World drop"
+                },
                 {
                   "item_id": 234579,
                   "source_kind": "pvp",
-                  "source": "PvP rank 14 · Grand Marshal · Alliance"
-                },
-                {
-                  "item_id": 235481,
-                  "source_kind": "vendor",
                   "source": "PvP rank 14 · Grand Marshal · Alliance"
                 }
               ]
@@ -26538,9 +26538,9 @@
                   "source": "PvP rank 14 · Grand Marshal · Alliance"
                 },
                 {
-                  "item_id": 279259,
-                  "source_kind": "crafted",
-                  "source": "Blacksmithing"
+                  "item_id": 280207,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Valdrus Blackthorne"
                 }
               ]
             },
@@ -26571,14 +26571,14 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 16939,
-                  "source_kind": "raid",
-                  "source": "Onyxia's Lair: Onyxia"
-                },
-                {
                   "item_id": 231568,
                   "source_kind": "vendor",
                   "source": "PvP rank 13 · Warlord · Horde"
+                },
+                {
+                  "item_id": 227080,
+                  "source_kind": "vendor",
+                  "source": "PvP rank 10 · Champion · Horde"
                 }
               ]
             },
@@ -26787,32 +26787,32 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 13213,
+                  "source_kind": "dungeon",
+                  "source": "Blackrock Spire: Mother Smolderweb"
+                },
+                {
                   "item_id": 278939,
                   "source_kind": "raid",
                   "source": "The Barrow Deeps: Khalith the Dreadspinner"
-                },
-                {
-                  "item_id": 280065,
-                  "source_kind": "dungeon",
-                  "source": "Blackmaw Hold: Blackmaw Behemoth"
                 }
               ]
             },
             "trinket2": {
-              "item_id": 19120,
+              "item_id": 13965,
               "source_kind": "quest",
-              "source": "Job Opening: Guard Captain of Revantusk Village",
+              "source": "For The Horde!",
               "chance": null,
               "alternatives": [
+                {
+                  "item_id": 19120,
+                  "source_kind": "quest",
+                  "source": "Job Opening: Guard Captain of Revantusk Village"
+                },
                 {
                   "item_id": 278939,
                   "source_kind": "raid",
                   "source": "The Barrow Deeps: Khalith the Dreadspinner"
-                },
-                {
-                  "item_id": 280065,
-                  "source_kind": "dungeon",
-                  "source": "Blackmaw Hold: Blackmaw Behemoth"
                 }
               ]
             },
@@ -26846,9 +26846,9 @@
                   "source": "PvP rank 14 · High Warlord · Horde"
                 },
                 {
-                  "item_id": 279259,
-                  "source_kind": "crafted",
-                  "source": "Blacksmithing"
+                  "item_id": 280207,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Valdrus Blackthorne"
                 }
               ]
             },
@@ -26885,10 +26885,10 @@
             237819,
             278919,
             278433,
-            278426,
+            19325,
+            278304,
             13213,
-            13965,
-            1728,
+            17068,
             18202,
             278666
           ],
@@ -26906,7 +26906,7 @@
             278433,
             19325,
             278304,
-            19120,
+            13965,
             17068,
             18202,
             278666
@@ -26924,15 +26924,15 @@
         "hit_to_cap": {
           "alliance": {
             "hit": [
-              0.5,
+              0.0,
               9.0
             ],
             "white": [
-              19.5,
+              18.8,
               28.0
             ],
             "spell": [
-              7.5,
+              6.8,
               16.0
             ],
             "school": null
@@ -26943,11 +26943,11 @@
               9.0
             ],
             "white": [
-              18.1,
+              18.8,
               28.0
             ],
             "spell": [
-              6.1,
+              6.8,
               16.0
             ],
             "school": null
@@ -42172,7 +42172,6 @@
     "16571": "General's Chain Gloves",
     "16572": "General's Chain Girdle",
     "16674": "Beaststalker's Tunic",
-    "16675": "Beaststalker's Boots",
     "16677": "Beaststalker's Cap",
     "16681": "Beaststalker's Bindings",
     "16685": "Magister's Belt",
@@ -42250,7 +42249,6 @@
     "18205": "Eskhandar's Collar",
     "18208": "Drape of Benediction",
     "18400": "Ring of Living Stone",
-    "18402": "Glowing Crystal Ring",
     "18403": "Dragonslayer's Signet",
     "18404": "Onyxia Tooth Pendant",
     "18406": "Onyxia Blood Talisman",
@@ -42672,7 +42670,7 @@
     "227057": "Champion's Leather Helm",
     "227059": "Legionnaire's Leather Legguards",
     "227066": "Lieutenant Commander's Chain Helm",
-    "227086": "Lieutenant Commander's Chain Greathelm",
+    "227080": "Champion's Chain Greathelm",
     "227091": "Lieutenant Commander's Dreadweave Spaulders",
     "227097": "Legionnaire's Dreadweave Legguards",
     "227102": "Lieutenant Commander's Silk Mantle",
@@ -43176,6 +43174,7 @@
     "278538": "Oath of Elune",
     "278539": "Astral Veil",
     "278542": "Dreamsap Wristguards",
+    "278544": "Wildfang Chainmail",
     "278545": "Dawnbloom Bracers",
     "278546": "Shockseed Amulet",
     "278547": "Nighthunt Signet",
@@ -43260,6 +43259,7 @@
     "280082": "Staff of Sorrow",
     "280084": "Furbolg Rib Protector",
     "280086": "Octofinger Gauntlets",
+    "280207": "Amalgamation Splitter",
     "280213": "Darkened Apotheosis Signet",
     "285281": "Arcanite Blacksmith Hammer"
   },
@@ -43427,6 +43427,7 @@
     "279273": 36.8,
     "280056": 50.6,
     "280082": 36.2,
+    "280207": 47.2,
     "285281": 32.0
   }
 }

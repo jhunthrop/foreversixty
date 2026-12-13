@@ -2,7 +2,7 @@
   "spec": "hunter-marksmanship",
   "build": "1.60.1.71346",
   "engine_version": "78d1f00bf",
-  "generated_at": "2026-12-12T22:52:09Z",
+  "generated_at": "2026-12-13T22:22:13Z",
   "bands": [
     {
       "spec": "hunter-marksmanship",
@@ -16,66 +16,66 @@
         {
           "stat": "ranged_attack_power",
           "weight": 1,
-          "error": 0.0012155583683447126,
+          "error": 0.0011580893334683,
           "insignificant": false,
           "weight_per_percent": 1,
-          "scale_factor": 0.3266626571475413,
-          "dps_per_point": 0.15627417741272967,
-          "scale_error": 0.00039707752652141357
+          "scale_factor": 0.3196756682023319,
+          "dps_per_point": 0.1566942600596937,
+          "scale_error": 0.000370212981514472
         },
         {
           "stat": "agility",
-          "weight": 3.0612620638432433,
-          "error": 0.021325871090599333,
+          "weight": 3.1281705161466067,
+          "error": 0.02294092224566714,
           "insignificant": false,
-          "weight_per_percent": 3.0612620638432433,
+          "weight_per_percent": 3.1281705161466067,
           "scale_factor": 1,
-          "dps_per_point": 0.478396210871898,
-          "scale_error": 0.006966365716441113
+          "dps_per_point": 0.49016636436814265,
+          "scale_error": 0.007333654648061383
         },
         {
           "stat": "crit",
-          "weight": 2.0810447981849607,
-          "error": 0.044045386301852,
+          "weight": 2.152652227797784,
+          "error": 0.04694276850835881,
           "insignificant": false,
           "unit": "rating",
           "rating_factor": 14,
-          "weight_per_percent": 29.134627174589447,
-          "scale_factor": 0.679799623418168,
-          "dps_per_point": 0.32521356399539475,
-          "scale_error": 0.014387982924452892
+          "weight_per_percent": 30.137131189168976,
+          "scale_factor": 0.688150539328495,
+          "dps_per_point": 0.337308248000625,
+          "scale_error": 0.015006460890176985
         },
         {
           "stat": "hit",
-          "weight": 2.7953012801752255,
-          "error": 0.13428040291652127,
+          "weight": 2.7057441909762074,
+          "error": 0.13337710435549507,
           "insignificant": false,
           "unit": "rating",
           "rating_factor": 10,
-          "weight_per_percent": 27.953012801752255,
-          "scale_factor": 0.9131205437099629,
-          "dps_per_point": 0.43683340818013355,
-          "scale_error": 0.04386439321955329
+          "weight_per_percent": 27.057441909762073,
+          "scale_factor": 0.8649605822348971,
+          "dps_per_point": 0.42397458391583137,
+          "scale_error": 0.04263741495773504
         },
         {
           "stat": "melee_haste",
-          "weight": 18.13821537078227,
-          "error": 1.4418530765188247,
+          "weight": 18.738578452599818,
+          "error": 1.3998689901097519,
           "insignificant": false,
-          "weight_per_percent": 18.13821537078227,
-          "scale_factor": 5.925077628934112,
-          "dps_per_point": 2.8345346868039285,
-          "scale_error": 0.47099955719199643
+          "weight_per_percent": 18.738578452599818,
+          "scale_factor": 5.990267587996666,
+          "dps_per_point": 2.9362276852006484,
+          "scale_error": 0.44750405480905847
         },
         {
           "stat": "intellect",
-          "weight": 3.6343974472196514,
-          "error": 0.043651811284954545,
+          "weight": 3.572222659484125,
+          "error": 0.043201884287841566,
           "insignificant": false,
-          "weight_per_percent": 3.6343974472196514,
-          "scale_factor": 1.1872219272390123,
-          "dps_per_point": 0.5679624714551756,
-          "scale_error": 0.014259416663646279
+          "weight_per_percent": 3.572222659484125,
+          "scale_factor": 1.141952665638099,
+          "dps_per_point": 0.5597467863963361,
+          "scale_error": 0.013810591227315577
         },
         {
           "stat": "spell_power",
@@ -95,7 +95,7 @@
           "item_name": "Black Dragonscale Helm",
           "source": "Leatherworking",
           "source_kind": "crafted",
-          "score": 231.52823351,
+          "score": 231.573173089,
           "verified": true,
           "alternatives": [
             {
@@ -103,14 +103,14 @@
               "item_name": "Field Marshal's Chain Helm",
               "source_kind": "pvp",
               "source": "PvP rank 13 · Field Marshal · Alliance",
-              "dps_delta": -8.547873517
+              "dps_delta": -8.18125371
             },
             {
               "item_id": 16939,
               "item_name": "Dragonstalker's Helm",
               "source_kind": "raid",
               "source": "Onyxia's Lair: Onyxia",
-              "dps_delta": -10.568441778,
+              "dps_delta": -8.870767253,
               "verified": true
             },
             {
@@ -118,7 +118,7 @@
               "item_name": "Field Marshal's Chain Greathelm",
               "source_kind": "vendor",
               "source": "PvP rank 13 · Field Marshal · Alliance",
-              "dps_delta": -11.054738714
+              "dps_delta": -10.873088542
             }
           ],
           "runners_up": [
@@ -138,26 +138,26 @@
               "item_id": 11839,
               "rank": 8,
               "source": "Blackrock Depths: Fineous Darkvire",
-              "dps_delta": -18.18
+              "dps_delta": -18.61
             },
             "quest": {
               "item_id": 226887,
-              "rank": 3,
+              "rank": 4,
               "source": "Saving the Best for Last",
-              "dps_delta": -12.86
+              "dps_delta": -12.94
             },
             "raid": {
               "item_id": 16939,
               "rank": 2,
               "source": "Onyxia's Lair: Onyxia",
-              "dps_delta": -10.57
+              "dps_delta": -8.87
             },
             "world": {
               "item_id": 12549,
-              "rank": 14,
+              "rank": 15,
               "source_kind": "world_drop",
               "source": "World drop",
-              "dps_delta": -20.45
+              "dps_delta": -20.85
             }
           }
         },
@@ -174,21 +174,21 @@
               "item_name": "Skywarden Pendant",
               "source_kind": "raid",
               "source": "Hyjal Summit: Sylvestris Dusksong",
-              "dps_delta": -1.682612631
+              "dps_delta": -1.781317286
             },
             {
-              "item_id": 278546,
-              "item_name": "Shockseed Amulet",
+              "item_id": 278271,
+              "item_name": "Seed of Unreason",
               "source_kind": "raid",
-              "source": "Hyjal Summit: Sylvestris Dusksong",
-              "dps_delta": -2.037482843
+              "source": "Hyjal Summit: Ancient of Decay",
+              "dps_delta": -2.029917028
             },
             {
               "item_id": 14558,
               "item_name": "Lady Maye's Pendant",
               "source_kind": "world_drop",
               "source": "World drop",
-              "dps_delta": -3.942108448,
+              "dps_delta": -5.217121669,
               "verified": true
             }
           ],
@@ -199,9 +199,9 @@
               "source": "Hyjal Summit: Sylvestris Dusksong"
             },
             {
-              "item_id": 278546,
+              "item_id": 278271,
               "source_kind": "raid",
-              "source": "Hyjal Summit: Sylvestris Dusksong"
+              "source": "Hyjal Summit: Ancient of Decay"
             }
           ],
           "by_kind": {
@@ -209,26 +209,26 @@
               "item_id": 12103,
               "rank": 7,
               "source": "Stratholme: Balnazzar",
-              "dps_delta": -2.62
+              "dps_delta": -2.96
             },
             "raid": {
               "item_id": 278298,
               "rank": 3,
               "source": "Hyjal Summit: Sylvestris Dusksong",
-              "dps_delta": -1.68
+              "dps_delta": -1.78
             },
             "rep": {
               "item_id": 19538,
-              "rank": 14,
+              "rank": 13,
               "source": "Silverwing Sentinels",
-              "dps_delta": -5.09,
+              "dps_delta": -5.04,
               "standing": "honored"
             },
             "vendor": {
               "item_id": 19538,
-              "rank": 14,
+              "rank": 13,
               "source": "Illiyana Moonblaze",
-              "dps_delta": -5.09,
+              "dps_delta": -5.04,
               "standing": "honored"
             },
             "world": {
@@ -236,7 +236,7 @@
               "rank": 2,
               "source_kind": "world_drop",
               "source": "World drop",
-              "dps_delta": -3.94
+              "dps_delta": -5.22
             }
           }
         },
@@ -246,7 +246,7 @@
           "item_name": "Highlander's Chain Pauldrons",
           "source": "The League of Arathor",
           "source_kind": "rep",
-          "score": 123.00999788,
+          "score": 123.291195534,
           "verified": true,
           "alternatives": [
             {
@@ -268,7 +268,7 @@
               "item_name": "Spaulders of the King's Hunt",
               "source_kind": "raid",
               "source": "Hyjal Summit: Tracker Stillwind",
-              "dps_delta": -2.467554999,
+              "dps_delta": -2.795638101,
               "verified": true
             }
           ],
@@ -298,31 +298,31 @@
               "item_id": 273902,
               "rank": 14,
               "source": "Leatherworking",
-              "dps_delta": -4.52
+              "dps_delta": -4.49
             },
             "dungeon": {
               "item_id": 13374,
               "rank": 7,
               "source": "Stratholme: Ramstein the Gorger",
-              "dps_delta": -2.36
+              "dps_delta": -2.76
             },
             "quest": {
               "item_id": 13961,
-              "rank": 31,
+              "rank": 32,
               "source": "Maxwell's Mission",
-              "dps_delta": -8.43
+              "dps_delta": -8.68
             },
             "raid": {
               "item_id": 278410,
               "rank": 2,
               "source": "Hyjal Summit: Tracker Stillwind",
-              "dps_delta": -2.47
+              "dps_delta": -2.8
             },
             "world": {
               "item_id": 18720,
               "rank": 17,
               "source": "Balnazzar",
-              "dps_delta": -5.58
+              "dps_delta": -5.64
             }
           }
         },
@@ -340,21 +340,21 @@
               "item_name": "Shroud of Bygone Thrones",
               "source_kind": "raid",
               "source": "Hyjal Summit: Old Gloomlurker",
-              "dps_delta": -0.577512908
+              "dps_delta": -0.801557958
             },
             {
               "item_id": 278962,
               "item_name": "Omenfur Pelt",
               "source_kind": "raid",
               "source": "The Barrow Deeps: Elder Tangleclaw",
-              "dps_delta": -1.292159577
+              "dps_delta": -1.407735138
             },
             {
               "item_id": 18541,
               "item_name": "Puissant Cape",
               "source_kind": "world",
               "source": "Azuregos",
-              "dps_delta": -1.468157235
+              "dps_delta": -1.843086375
             }
           ],
           "runners_up": [
@@ -374,54 +374,54 @@
               "item_id": 8216,
               "rank": 37,
               "source": "Leatherworking",
-              "dps_delta": -6.98
+              "dps_delta": -7.31
             },
             "dungeon": {
               "item_id": 13340,
-              "rank": 6,
+              "rank": 5,
               "source": "Stratholme: Baron Rivendare",
-              "dps_delta": -1.79
+              "dps_delta": -1.86
             },
             "pvp": {
               "item_id": 16337,
               "rank": 13,
               "source": "PvP rank 5 · Sergeant Major · Alliance",
-              "dps_delta": -3.72
+              "dps_delta": -3.95
             },
             "quest": {
               "item_id": 15804,
               "rank": 24,
               "source": "Glyphed Oaken Branch",
-              "dps_delta": -5.81
+              "dps_delta": -6.05
             },
             "rep": {
               "item_id": 271907,
-              "rank": 7,
+              "rank": 8,
               "source": "Theramore Expeditionary Force",
-              "dps_delta": -3,
+              "dps_delta": -3.39,
               "standing": "honored"
             },
             "vendor": {
               "item_id": 272411,
               "rank": 10,
               "source": "Pix Xizzix",
-              "dps_delta": -3.18
+              "dps_delta": -3.63
             },
             "world": {
               "item_id": 18541,
               "rank": 4,
               "source": "Azuregos",
-              "dps_delta": -1.47
+              "dps_delta": -1.84
             }
           }
         },
         {
           "slot": "chest",
-          "item_id": 252483,
-          "item_name": "Dawn Armor",
-          "source": "Leatherworking",
-          "source_kind": "crafted",
-          "score": 170.354336339,
+          "item_id": 278544,
+          "item_name": "Wildfang Chainmail",
+          "source": "Hyjal Summit: Elder Minderel",
+          "source_kind": "raid",
+          "score": 177.59426229,
           "verified": true,
           "alternatives": [
             {
@@ -439,12 +439,11 @@
               "dps_delta": 0
             },
             {
-              "item_id": 278275,
-              "item_name": "Cuirass of the Broken Oath",
-              "source_kind": "raid",
-              "source": "Hyjal Summit: Sylvestris Dusksong",
-              "dps_delta": -3.404129186,
-              "verified": true
+              "item_id": 252483,
+              "item_name": "Dawn Armor",
+              "source_kind": "crafted",
+              "source": "Leatherworking",
+              "dps_delta": -0.729784728
             }
           ],
           "runners_up": [
@@ -460,42 +459,42 @@
             }
           ],
           "by_kind": {
+            "crafted": {
+              "item_id": 252483,
+              "rank": 2,
+              "source": "Leatherworking",
+              "dps_delta": -0.73
+            },
             "dungeon": {
               "item_id": 16674,
-              "rank": 9,
+              "rank": 12,
               "source": "Blackrock Spire: General Drakkisath",
-              "dps_delta": -9.19
+              "dps_delta": -10.26
             },
             "pvp": {
               "item_id": 220828,
-              "rank": 10,
+              "rank": 11,
               "source": "PvP rank 6 · Knight · Alliance",
-              "dps_delta": -9.21
+              "dps_delta": -10.16
             },
             "quest": {
               "item_id": 226886,
-              "rank": 4,
+              "rank": 5,
               "source": "Saving the Best for Last",
-              "dps_delta": -2.73
-            },
-            "raid": {
-              "item_id": 278275,
-              "rank": 2,
-              "source": "Hyjal Summit: Sylvestris Dusksong",
-              "dps_delta": -3.4
+              "dps_delta": -3.57
             },
             "vendor": {
               "item_id": 220828,
-              "rank": 10,
+              "rank": 11,
               "source": "PvP rank 6 · Knight · Alliance",
-              "dps_delta": -9.21
+              "dps_delta": -10.16
             },
             "world": {
               "item_id": 1981,
               "rank": 17,
               "source_kind": "world_drop",
               "source": "World drop",
-              "dps_delta": -10.77
+              "dps_delta": -11.82
             }
           }
         },
@@ -505,7 +504,7 @@
           "item_name": "Sky-Shorn Bracers",
           "source": "Hyjal Summit: Nythus the Dreambound",
           "source_kind": "raid",
-          "score": 86.47043826,
+          "score": 86.66105914,
           "verified": true,
           "alternatives": [
             {
@@ -520,14 +519,14 @@
               "item_name": "Blacklight Bracer",
               "source_kind": "world",
               "source": "Lord Kazzak",
-              "dps_delta": -1.576594585
+              "dps_delta": -1.580266843
             },
             {
               "item_id": 226885,
               "item_name": "Beastmaster's Bindings",
               "source_kind": "quest",
               "source": "An Earnest Proposition",
-              "dps_delta": -1.883019935
+              "dps_delta": -1.818401203
             }
           ],
           "runners_up": [
@@ -547,38 +546,38 @@
               "item_id": 20481,
               "rank": 9,
               "source": "Leatherworking",
-              "dps_delta": -4.1
+              "dps_delta": -4.13
             },
             "dungeon": {
               "item_id": 8302,
-              "rank": 12,
+              "rank": 14,
               "source": "Blackrock Depths: Dark Coffer",
-              "dps_delta": -4.78
+              "dps_delta": -4.9
             },
             "pvp": {
               "item_id": 18448,
-              "rank": 77,
+              "rank": 83,
               "source": "PvP rank 5 · Sergeant Major · Alliance",
-              "dps_delta": -9.54
+              "dps_delta": -9.66
             },
             "quest": {
               "item_id": 226885,
               "rank": 3,
               "source": "An Earnest Proposition",
-              "dps_delta": -1.88
+              "dps_delta": -1.82
             },
             "rep": {
               "item_id": 19582,
               "rank": 5,
               "source": "Silverwing Sentinels",
-              "dps_delta": -3.03,
+              "dps_delta": -3.15,
               "standing": "exalted"
             },
             "vendor": {
               "item_id": 19582,
               "rank": 5,
               "source": "Illiyana Moonblaze",
-              "dps_delta": -3.03,
+              "dps_delta": -3.15,
               "standing": "exalted"
             },
             "world": {
@@ -598,36 +597,36 @@
           "verified": true,
           "alternatives": [
             {
-              "item_id": 279257,
-              "item_name": "Mourning Handguards",
-              "source_kind": "crafted",
-              "source": "Leatherworking",
-              "dps_delta": -7.188448353,
-              "verified": true
-            },
-            {
               "item_id": 273901,
               "item_name": "Wildstalker's Gauntlets",
               "source_kind": "crafted",
               "source": "Leatherworking",
-              "dps_delta": -7.265509424
+              "dps_delta": -7.422075887
             },
             {
-              "item_id": 279485,
-              "item_name": "Gloves of Unbound Thought",
-              "source_kind": "raid",
-              "source": "Hyjal Summit: Ancient of Decay",
-              "dps_delta": -7.809680513
+              "item_id": 279257,
+              "item_name": "Mourning Handguards",
+              "source_kind": "crafted",
+              "source": "Leatherworking",
+              "dps_delta": -7.53321199,
+              "verified": true
+            },
+            {
+              "item_id": 231578,
+              "item_name": "Marshal's Chain Vices",
+              "source_kind": "vendor",
+              "source": "PvP rank 12 · Marshal · Alliance",
+              "dps_delta": -7.978719264
             }
           ],
           "runners_up": [
             {
-              "item_id": 279257,
+              "item_id": 273901,
               "source_kind": "crafted",
               "source": "Leatherworking"
             },
             {
-              "item_id": 273901,
+              "item_id": 279257,
               "source_kind": "crafted",
               "source": "Leatherworking"
             }
@@ -637,45 +636,45 @@
               "item_id": 279257,
               "rank": 2,
               "source": "Leatherworking",
-              "dps_delta": -7.19
+              "dps_delta": -7.53
             },
             "dungeon": {
               "item_id": 8305,
               "rank": 7,
               "source": "Blackrock Depths: Dark Coffer",
-              "dps_delta": -11.25
+              "dps_delta": -11.58
             },
             "pvp": {
               "item_id": 220829,
-              "rank": 48,
+              "rank": 44,
               "source": "PvP rank 5 · Sergeant Major · Alliance",
-              "dps_delta": -17.2
+              "dps_delta": -17.39
             },
             "quest": {
               "item_id": 11918,
               "rank": 13,
               "source": "Beware of Pterrordax",
-              "dps_delta": -12.3
+              "dps_delta": -12.63
             },
             "rep": {
               "item_id": 271945,
               "rank": 6,
               "source": "Theramore Expeditionary Force",
-              "dps_delta": -9.52,
+              "dps_delta": -10.12,
               "standing": "exalted"
             },
             "vendor": {
               "item_id": 220829,
-              "rank": 48,
+              "rank": 44,
               "source": "PvP rank 5 · Sergeant Major · Alliance",
-              "dps_delta": -17.2
+              "dps_delta": -17.39
             },
             "world": {
               "item_id": 8305,
               "rank": 7,
               "source_kind": "world_drop",
               "source": "World drop",
-              "dps_delta": -11.25
+              "dps_delta": -11.58
             }
           }
         },
@@ -685,7 +684,7 @@
           "item_name": "Ranger's Belt",
           "source": "Pix Xizzix",
           "source_kind": "vendor",
-          "score": 124.351853793,
+          "score": 125.08720962,
           "verified": true,
           "alternatives": [
             {
@@ -693,21 +692,21 @@
               "item_name": "Marshal's Chain Girdle",
               "source_kind": "pvp",
               "source": "PvP rank 12 · Marshal · Alliance",
-              "dps_delta": -0.598527379
+              "dps_delta": -0.702011041
             },
             {
               "item_id": 278256,
               "item_name": "Belt of Endless Marches",
               "source_kind": "raid",
               "source": "Hyjal Summit: Vaelorian",
-              "dps_delta": -2.450982407
+              "dps_delta": -2.37814799
             },
             {
               "item_id": 278295,
               "item_name": "Girdle of Soothing Winds",
               "source_kind": "raid",
               "source": "Hyjal Summit: Sylvestris Dusksong",
-              "dps_delta": -2.919254708,
+              "dps_delta": -2.516962843,
               "verified": true
             }
           ],
@@ -728,38 +727,38 @@
               "item_id": 252588,
               "rank": 15,
               "source": "Leatherworking",
-              "dps_delta": -7.06
+              "dps_delta": -7.14
             },
             "dungeon": {
-              "item_id": 13956,
+              "item_id": 22207,
               "rank": 4,
-              "source": "Scholomance: Kirtonos the Herald",
-              "dps_delta": -4.27
+              "source": "Blackrock Depths: Emperor Dagran Thaurissan",
+              "dps_delta": -4.65
             },
             "quest": {
               "item_id": 226888,
               "rank": 12,
               "source": "Just Compensation",
-              "dps_delta": -6.1
+              "dps_delta": -6.16
             },
             "raid": {
               "item_id": 278295,
               "rank": 2,
               "source": "Hyjal Summit: Sylvestris Dusksong",
-              "dps_delta": -2.92
+              "dps_delta": -2.52
             },
             "rep": {
               "item_id": 20046,
-              "rank": 10,
+              "rank": 9,
               "source": "The League of Arathor",
-              "dps_delta": -5.22,
+              "dps_delta": -5.36,
               "standing": "honored"
             },
             "world": {
               "item_id": 19134,
               "rank": 6,
               "source": "Lord Kazzak",
-              "dps_delta": -4.66
+              "dps_delta": -4.8
             }
           }
         },
@@ -769,7 +768,7 @@
           "item_name": "Leggings of Borrowed Flesh",
           "source": "Hyjal Summit: Gharalis the Abyssal",
           "source_kind": "raid",
-          "score": 200.356097545,
+          "score": 202.127093039,
           "verified": true,
           "effect_unmodelled": true,
           "alternatives": [
@@ -778,14 +777,14 @@
               "item_name": "Marshal's Chain Legguards",
               "source_kind": "pvp",
               "source": "PvP rank 12 · Marshal · Alliance",
-              "dps_delta": -3.67647361
+              "dps_delta": -3.567221984
             },
             {
               "item_id": 237819,
               "item_name": "Sentinel's Chain Leggings",
               "source_kind": "vendor",
               "source": "Illiyana Moonblaze",
-              "dps_delta": -5.281545901,
+              "dps_delta": -4.549759055,
               "verified": true
             }
           ],
@@ -806,44 +805,44 @@
               "item_id": 273900,
               "rank": 5,
               "source": "Leatherworking",
-              "dps_delta": -6.97
+              "dps_delta": -7.07
             },
             "dungeon": {
               "item_id": 18736,
               "rank": 9,
               "source": "Stratholme: Fleshflayer Ghoul",
-              "dps_delta": -12.59
+              "dps_delta": -12.73
             },
             "pvp": {
               "item_id": 220832,
-              "rank": 19,
+              "rank": 18,
               "source": "PvP rank 6 · Knight · Alliance",
-              "dps_delta": -14.38
+              "dps_delta": -14.49
             },
             "quest": {
               "item_id": 12903,
               "rank": 8,
               "source": "Legplates of the Chromatic Defier",
-              "dps_delta": -12.5
+              "dps_delta": -12.56
             },
             "rep": {
               "item_id": 22748,
               "rank": 3,
               "source": "Silverwing Sentinels",
-              "dps_delta": -5.65,
+              "dps_delta": -5.55,
               "standing": "exalted"
             },
             "vendor": {
               "item_id": 237819,
               "rank": 2,
               "source": "Illiyana Moonblaze",
-              "dps_delta": -5.28
+              "dps_delta": -4.55
             },
             "world": {
               "item_id": 20617,
               "rank": 4,
               "source": "Emeriss",
-              "dps_delta": -6.44
+              "dps_delta": -6.54
             }
           }
         },
@@ -853,7 +852,7 @@
           "item_name": "Wildstalker's Greaves",
           "source": "Leatherworking",
           "source_kind": "crafted",
-          "score": 107.420616951,
+          "score": 106.996482056,
           "verified": true,
           "alternatives": [
             {
@@ -871,11 +870,11 @@
               "dps_delta": 0
             },
             {
-              "item_id": 13967,
-              "item_name": "Windreaver Greaves",
-              "source_kind": "dungeon",
-              "source": "Scholomance: Kirtonos the Herald",
-              "dps_delta": -3.596360127,
+              "item_id": 278919,
+              "item_name": "Pulsewalker Boots",
+              "source_kind": "raid",
+              "source": "The Barrow Deeps: Amethrax",
+              "dps_delta": -5.137844207,
               "verified": true
             }
           ],
@@ -894,47 +893,47 @@
           "by_kind": {
             "dungeon": {
               "item_id": 13967,
-              "rank": 2,
+              "rank": 3,
               "source": "Scholomance: Kirtonos the Herald",
-              "dps_delta": -3.6
+              "dps_delta": -0.48
             },
             "pvp": {
               "item_id": 220837,
-              "rank": 50,
+              "rank": 49,
               "source": "PvP rank 5 · Sergeant Major · Alliance",
-              "dps_delta": -9.61
+              "dps_delta": -9.41
             },
             "quest": {
               "item_id": 11908,
               "rank": 30,
               "source": "Roll the Bones",
-              "dps_delta": -7.37
+              "dps_delta": -7.32
             },
             "raid": {
               "item_id": 278919,
-              "rank": 3,
+              "rank": 2,
               "source": "The Barrow Deeps: Amethrax",
-              "dps_delta": -0.75
+              "dps_delta": -5.14
             },
             "rep": {
               "item_id": 20050,
               "rank": 13,
               "source": "The League of Arathor",
-              "dps_delta": -5.07,
+              "dps_delta": -4.94,
               "standing": "revered"
             },
             "vendor": {
               "item_id": 20050,
               "rank": 13,
               "source": "Samuel Hawke",
-              "dps_delta": -5.07,
+              "dps_delta": -4.94,
               "standing": "revered"
             },
             "world": {
               "item_id": 20631,
               "rank": 9,
               "source": "Taerar",
-              "dps_delta": -3.72
+              "dps_delta": -3.89
             }
           }
         },
@@ -951,21 +950,21 @@
               "item_name": "Channeler's Ring",
               "source_kind": "vendor",
               "source": "Pix Xizzix",
-              "dps_delta": -2.402751372
+              "dps_delta": -2.765082277
             },
             {
               "item_id": 18543,
               "item_name": "Ring of Entropy",
               "source_kind": "world",
               "source": "Lord Kazzak",
-              "dps_delta": -2.78605803
+              "dps_delta": -2.84225943
             },
             {
               "item_id": 11669,
               "item_name": "Naglering",
               "source_kind": "dungeon",
               "source": "Blackrock Depths: Golem Lord Argelmach",
-              "dps_delta": -16.091659943,
+              "dps_delta": -16.52925183,
               "verified": true
             }
           ],
@@ -986,32 +985,32 @@
               "item_id": 13345,
               "rank": 10,
               "source": "Stratholme: Baron Rivendare",
-              "dps_delta": -5.07
+              "dps_delta": -5.33
             },
             "quest": {
               "item_id": 18403,
               "rank": 8,
               "source": "Celebrating Good Times",
-              "dps_delta": -3.92
+              "dps_delta": -3.96
             },
             "rep": {
               "item_id": 19325,
-              "rank": 6,
+              "rank": 5,
               "source": "Stormpike Guard",
-              "dps_delta": -3.61,
+              "dps_delta": -3.69,
               "standing": "exalted"
             },
             "vendor": {
               "item_id": 272406,
               "rank": 3,
               "source": "Pix Xizzix",
-              "dps_delta": -2.4
+              "dps_delta": -2.77
             },
             "world": {
               "item_id": 18543,
               "rank": 4,
               "source": "Lord Kazzak",
-              "dps_delta": -2.79
+              "dps_delta": -2.84
             }
           }
         },
@@ -1028,21 +1027,21 @@
               "item_name": "Ring of Entropy",
               "source_kind": "world",
               "source": "Lord Kazzak",
-              "dps_delta": -0.835149839
+              "dps_delta": -0.732757801
             },
             {
-              "item_id": 278547,
-              "item_name": "Nighthunt Signet",
-              "source_kind": "raid",
-              "source": "Hyjal Summit: Sylvestris Dusksong",
-              "dps_delta": -1.650536309
+              "item_id": 19325,
+              "item_name": "Don Julio's Band",
+              "source_kind": "rep",
+              "source": "Stormpike Guard",
+              "dps_delta": -1.576000544
             },
             {
               "item_id": 272406,
               "item_name": "Channeler's Ring",
               "source_kind": "vendor",
               "source": "Pix Xizzix",
-              "dps_delta": -2.434704428,
+              "dps_delta": -2.831958503,
               "verified": true
             }
           ],
@@ -1053,9 +1052,9 @@
               "source": "Lord Kazzak"
             },
             {
-              "item_id": 278547,
-              "source_kind": "raid",
-              "source": "Hyjal Summit: Sylvestris Dusksong"
+              "item_id": 19325,
+              "source_kind": "rep",
+              "source": "Stormpike Guard"
             }
           ],
           "by_kind": {
@@ -1063,7 +1062,7 @@
               "item_id": 13345,
               "rank": 10,
               "source": "Stratholme: Baron Rivendare",
-              "dps_delta": -3.12,
+              "dps_delta": -3.22,
               "not_with": [
                 13345
               ],
@@ -1071,22 +1070,22 @@
                 "item_id": 10634,
                 "rank": 11,
                 "source": "Sunken Temple: Atal'ai Warrior",
-                "dps_delta": -3.77
+                "dps_delta": -3.89
               }
             },
             "quest": {
               "item_id": 18403,
               "rank": 8,
               "source": "Celebrating Good Times",
-              "dps_delta": -1.97,
+              "dps_delta": -1.85,
               "not_with": [
                 18403
               ],
               "next": {
-                "item_id": 18402,
+                "item_id": 9533,
                 "rank": 16,
-                "source": "Uncovering Past Secrets",
-                "dps_delta": -5.96
+                "source": "Divino-matic Rod",
+                "dps_delta": -5.87
               }
             },
             "raid": {
@@ -1099,16 +1098,16 @@
               ],
               "next": {
                 "item_id": 278547,
-                "rank": 5,
+                "rank": 6,
                 "source": "Hyjal Summit: Sylvestris Dusksong",
-                "dps_delta": -1.65
+                "dps_delta": -1.6
               }
             },
             "rep": {
               "item_id": 19325,
-              "rank": 6,
+              "rank": 5,
               "source": "Stormpike Guard",
-              "dps_delta": -1.66,
+              "dps_delta": -1.58,
               "standing": "exalted",
               "not_with": [
                 19325
@@ -1117,7 +1116,7 @@
                 "item_id": 19514,
                 "rank": 30,
                 "source": "Silverwing Sentinels",
-                "dps_delta": -7.51,
+                "dps_delta": -7.34,
                 "standing": "honored"
               }
             },
@@ -1125,7 +1124,7 @@
               "item_id": 272406,
               "rank": 3,
               "source": "Pix Xizzix",
-              "dps_delta": -2.43,
+              "dps_delta": -2.83,
               "not_with": [
                 272406
               ],
@@ -1133,22 +1132,22 @@
                 "item_id": 272408,
                 "rank": 7,
                 "source": "Pix Xizzix",
-                "dps_delta": -1.71
+                "dps_delta": -1.63
               }
             },
             "world": {
               "item_id": 18543,
               "rank": 4,
               "source": "Lord Kazzak",
-              "dps_delta": -0.84,
+              "dps_delta": -0.73,
               "not_with": [
                 18543
               ],
               "next": {
                 "item_id": 19325,
-                "rank": 6,
+                "rank": 5,
                 "source": "Grunnda Wolfheart",
-                "dps_delta": -1.66,
+                "dps_delta": -1.58,
                 "not_with": [
                   19325
                 ]
@@ -1184,7 +1183,7 @@
               "item_name": "Second Wind",
               "source_kind": "dungeon",
               "source": "Blackrock Depths: Golem Lord Argelmach",
-              "dps_delta": -3.841450166,
+              "dps_delta": -3.307415384,
               "verified": true
             }
           ],
@@ -1224,42 +1223,42 @@
             {
               "item_id": 11819,
               "source_kind": "dungeon",
-              "dps_delta": -3.74
+              "dps_delta": -2.72
             },
             {
               "item_id": 13965,
               "source_kind": "quest",
-              "dps_delta": -9.8
-            },
-            {
-              "item_id": 22321,
-              "source_kind": "dungeon",
-              "dps_delta": -10.46
-            },
-            {
-              "item_id": 280074,
-              "source_kind": "dungeon",
-              "dps_delta": -10.74
+              "dps_delta": -7.19
             },
             {
               "item_id": 280065,
               "source_kind": "dungeon",
-              "dps_delta": -11.79
+              "dps_delta": -8.54
             },
             {
               "item_id": 278939,
               "source_kind": "raid",
-              "dps_delta": -12.41
+              "dps_delta": -9.16
+            },
+            {
+              "item_id": 280074,
+              "source_kind": "dungeon",
+              "dps_delta": -9.45
+            },
+            {
+              "item_id": 22321,
+              "source_kind": "dungeon",
+              "dps_delta": -9.68
             },
             {
               "item_id": 744,
               "source_kind": "quest",
-              "dps_delta": -12.75
+              "dps_delta": -10.07
             },
             {
               "item_id": 278304,
               "source_kind": "raid",
-              "dps_delta": -12.83
+              "dps_delta": -10.32
             }
           ]
         },
@@ -1279,18 +1278,19 @@
               "dps_delta": 0
             },
             {
-              "item_id": 278939,
-              "item_name": "The Hanging Thread",
-              "source_kind": "raid",
-              "source": "The Barrow Deeps: Khalith the Dreadspinner",
-              "dps_delta": 0
-            },
-            {
               "item_id": 280065,
               "item_name": "Behemoth Bones",
               "source_kind": "dungeon",
               "source": "Blackmaw Hold: Blackmaw Behemoth",
               "dps_delta": 0
+            },
+            {
+              "item_id": 11819,
+              "item_name": "Second Wind",
+              "source_kind": "dungeon",
+              "source": "Blackrock Depths: Golem Lord Argelmach",
+              "dps_delta": -3.104176659,
+              "verified": true
             }
           ],
           "runners_up": [
@@ -1300,9 +1300,9 @@
               "source": "Hyjal Summit: Anara Chillwind"
             },
             {
-              "item_id": 278939,
-              "source_kind": "raid",
-              "source": "The Barrow Deeps: Khalith the Dreadspinner"
+              "item_id": 280065,
+              "source_kind": "dungeon",
+              "source": "Blackmaw Hold: Blackmaw Behemoth"
             }
           ],
           "by_kind": {
@@ -1354,44 +1354,44 @@
           },
           "ranking": [
             {
-              "item_id": 280065,
-              "source_kind": "dungeon",
-              "dps_delta": -2.02
-            },
-            {
-              "item_id": 278939,
-              "source_kind": "raid",
-              "dps_delta": -2.66
-            },
-            {
               "item_id": 11819,
               "source_kind": "dungeon",
-              "dps_delta": -3.4
-            },
-            {
-              "item_id": 19992,
-              "source_kind": "quest",
-              "dps_delta": -4.09
+              "dps_delta": -0.71
             },
             {
               "item_id": 280074,
               "source_kind": "dungeon",
-              "dps_delta": -4.24
+              "dps_delta": -1.18
             },
             {
-              "item_id": 19991,
-              "source_kind": "quest",
-              "dps_delta": -4.89
+              "item_id": 280065,
+              "source_kind": "dungeon",
+              "dps_delta": -1.37
+            },
+            {
+              "item_id": 278939,
+              "source_kind": "raid",
+              "dps_delta": -2.01
             },
             {
               "item_id": 22321,
               "source_kind": "dungeon",
-              "dps_delta": -5.12
+              "dps_delta": -2.73
             },
             {
-              "item_id": 275009,
-              "source_kind": "dungeon",
-              "dps_delta": -5.21
+              "item_id": 19992,
+              "source_kind": "quest",
+              "dps_delta": -3.35
+            },
+            {
+              "item_id": 744,
+              "source_kind": "quest",
+              "dps_delta": -3.45
+            },
+            {
+              "item_id": 278304,
+              "source_kind": "raid",
+              "dps_delta": -4.2
             }
           ]
         },
@@ -1408,21 +1408,21 @@
               "item_name": "Blackmaw Chopper",
               "source_kind": "raid",
               "source": "The Barrow Deeps: Elder Tangleclaw",
-              "dps_delta": -0.200210948
+              "dps_delta": -0.393227824
             },
             {
-              "item_id": 234571,
-              "item_name": "Grand Marshal's Stave",
-              "source_kind": "pvp",
+              "item_id": 234570,
+              "item_name": "Grand Marshal's Polearm",
+              "source_kind": "vendor",
               "source": "PvP rank 14 · Grand Marshal · Alliance",
-              "dps_delta": -6.928519165
+              "dps_delta": -6.681361522
             },
             {
               "item_id": 2163,
               "item_name": "Shadowblade",
               "source_kind": "world_drop",
               "source": "World drop",
-              "dps_delta": -12.038656173,
+              "dps_delta": -11.654180866,
               "verified": true
             }
           ],
@@ -1433,8 +1433,8 @@
               "source": "The Barrow Deeps: Elder Tangleclaw"
             },
             {
-              "item_id": 234571,
-              "source_kind": "pvp",
+              "item_id": 234570,
+              "source_kind": "vendor",
               "source": "PvP rank 14 · Grand Marshal · Alliance"
             }
           ],
@@ -1444,45 +1444,45 @@
               "item_id": 250619,
               "rank": 3,
               "source": "Blacksmithing",
-              "dps_delta": -8.64,
+              "dps_delta": -8.82,
               "two_hand": true
             },
             "dungeon": {
               "item_id": 22335,
               "rank": 10,
               "source": "Blackrock Spire: Lord Valthalak",
-              "dps_delta": -12.8,
+              "dps_delta": -13.37,
               "two_hand": true
             },
             "quest": {
               "item_id": 13249,
               "rank": 8,
               "source": "The Argent Hold",
-              "dps_delta": -12.06,
+              "dps_delta": -12.57,
               "two_hand": true
             },
             "rep": {
               "item_id": 20069,
-              "rank": 6,
+              "rank": 5,
               "source": "The League of Arathor",
-              "dps_delta": -11.47,
+              "dps_delta": -11.52,
               "two_hand": true,
               "standing": "exalted"
             },
             "vendor": {
               "item_id": 20069,
-              "rank": 6,
+              "rank": 5,
               "source": "Samuel Hawke",
-              "dps_delta": -11.47,
+              "dps_delta": -11.52,
               "two_hand": true,
               "standing": "exalted"
             },
             "world": {
               "item_id": 873,
-              "rank": 5,
+              "rank": 6,
               "source_kind": "world_drop",
               "source": "World drop",
-              "dps_delta": -11.19,
+              "dps_delta": -11.81,
               "two_hand": true
             }
           }
@@ -1507,9 +1507,9 @@
               "source": "Kirtonos the Herald"
             },
             "raid": {
-              "item_id": 278220,
-              "rank": 12,
-              "source": "Hyjal Summit: Sylvestris Dusksong"
+              "item_id": 280207,
+              "rank": 7,
+              "source": "Hyjal Summit: Valdrus Blackthorne"
             },
             "rep": {
               "item_id": 19546,
@@ -1558,7 +1558,7 @@
               "item_name": "Crystalstring Hornbow",
               "source_kind": "raid",
               "source": "The Barrow Deeps: Chillhowl",
-              "dps_delta": -8.491045372,
+              "dps_delta": -8.621806762,
               "verified": true
             }
           ],
@@ -1579,45 +1579,45 @@
               "item_id": 279273,
               "rank": 3,
               "source": "Engineering",
-              "dps_delta": -9.59
+              "dps_delta": -9.61
             },
             "dungeon": {
               "item_id": 18680,
               "rank": 7,
               "source": "Scholomance",
-              "dps_delta": -19.75
+              "dps_delta": -19.69
             },
             "quest": {
               "item_id": 19107,
               "rank": 6,
               "source": "Korrak the Bloodrager",
-              "dps_delta": -19.43
+              "dps_delta": -19.4
             },
             "raid": {
               "item_id": 278666,
               "rank": 2,
               "source": "The Barrow Deeps: Chillhowl",
-              "dps_delta": -8.49
+              "dps_delta": -8.62
             },
             "rep": {
               "item_id": 19562,
               "rank": 8,
               "source": "Silverwing Sentinels",
-              "dps_delta": -20.82,
+              "dps_delta": -20.83,
               "standing": "revered"
             },
             "vendor": {
               "item_id": 19562,
               "rank": 8,
               "source": "Illiyana Moonblaze",
-              "dps_delta": -20.82,
+              "dps_delta": -20.83,
               "standing": "revered"
             }
           }
         }
       ],
-      "set_dps": 467.98433844608275,
-      "set_dps_error": 0.44754435169697904,
+      "set_dps": 468.5941410627486,
+      "set_dps_error": 0.4407420284494608,
       "race_sweep": {
         "guide_race": "night-elf",
         "best_race": "night-elf",
@@ -1631,45 +1631,45 @@
         "races": [
           {
             "race": "human",
-            "score": 465.730689158897,
-            "error": 0.4519880367401645
+            "score": 466.3798878868464,
+            "error": 0.4480701368594888
           },
           {
             "race": "dwarf",
-            "score": 461.88680843548144,
-            "error": 0.4381920460709588
+            "score": 462.2516030705173,
+            "error": 0.43436937550909266
           },
           {
             "race": "night-elf",
-            "score": 467.98433844608275,
-            "error": 0.44754435169697904
+            "score": 468.5941410627486,
+            "error": 0.4407420284494608
           },
           {
             "race": "high-order-skyborne",
-            "score": 465.82375998017443,
-            "error": 0.4631948714038358
+            "score": 466.08794554780127,
+            "error": 0.45836265829769945
           }
         ]
       },
       "target_level": 63,
       "filtered_set_dps": {
         "all": {
-          "dps": 468,
+          "dps": 468.6,
           "error": 0.4,
           "changed_slots": 0
         },
         "dungeon": {
-          "dps": 352,
+          "dps": 352.4,
           "error": 0.3,
           "changed_slots": 15
         },
         "pre_raid": {
           "dps": 441.1,
           "error": 0.4,
-          "changed_slots": 7
+          "changed_slots": 8
         }
       },
-      "no_source_count": 2199,
+      "no_source_count": 2192,
       "no_source_sample": [
         "913 Huge Ogre Sword",
         "1189 Overseer's Ring",
@@ -1687,8 +1687,8 @@
         "3738 Brewing Rod",
         "4081 Blackforge Leggings"
       ],
-      "weights_run_seconds": 4.460229601,
-      "verify_run_seconds": 56.899749088,
+      "weights_run_seconds": 5.579719736,
+      "verify_run_seconds": 64.199680189,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -1697,7 +1697,7 @@
         },
         "chest": {
           "eligible": 751,
-          "sourced": 615,
+          "sourced": 617,
           "rare_spawn_skipped": 20
         },
         "feet": {
@@ -1732,7 +1732,7 @@
         },
         "main_hand": {
           "eligible": 1120,
-          "sourced": 716,
+          "sourced": 718,
           "rare_spawn_skipped": 55
         },
         "neck": {
@@ -1752,17 +1752,17 @@
         },
         "shoulder": {
           "eligible": 471,
-          "sourced": 359,
+          "sourced": 361,
           "rare_spawn_skipped": 5
         },
         "trinket1": {
           "eligible": 201,
-          "sourced": 107,
+          "sourced": 108,
           "rare_spawn_skipped": 1
         },
         "trinket2": {
           "eligible": 201,
-          "sourced": 107,
+          "sourced": 108,
           "rare_spawn_skipped": 1
         },
         "waist": {
@@ -1771,15 +1771,15 @@
           "rare_spawn_skipped": 14
         },
         "wrist": {
-          "eligible": 496,
-          "sourced": 367,
+          "eligible": 497,
+          "sourced": 368,
           "rare_spawn_skipped": 9
         }
       },
-      "reference_dps_per_point": 0.15627417741272967,
+      "reference_dps_per_point": 0.1566942600596937,
       "score_unit": "reference_stat_points",
       "scale_reference_stat": "agility",
-      "haste_scale_factor": 5.925077628934112,
+      "haste_scale_factor": 5.990267587996666,
       "hit_to_cap": {
         "baseline": 7.4,
         "specials": 1.5999999999999996
@@ -1798,66 +1798,66 @@
         {
           "stat": "ranged_attack_power",
           "weight": 1,
-          "error": 0.0012155583683447126,
+          "error": 0.0011580893334683,
           "insignificant": false,
           "weight_per_percent": 1,
-          "scale_factor": 0.3266626571475413,
-          "dps_per_point": 0.15627417741272967,
-          "scale_error": 0.00039707752652141357
+          "scale_factor": 0.3196756682023319,
+          "dps_per_point": 0.1566942600596937,
+          "scale_error": 0.000370212981514472
         },
         {
           "stat": "agility",
-          "weight": 3.0612620638432433,
-          "error": 0.021325871090599333,
+          "weight": 3.1281705161466067,
+          "error": 0.02294092224566714,
           "insignificant": false,
-          "weight_per_percent": 3.0612620638432433,
+          "weight_per_percent": 3.1281705161466067,
           "scale_factor": 1,
-          "dps_per_point": 0.478396210871898,
-          "scale_error": 0.006966365716441113
+          "dps_per_point": 0.49016636436814265,
+          "scale_error": 0.007333654648061383
         },
         {
           "stat": "crit",
-          "weight": 2.0810447981849607,
-          "error": 0.044045386301852,
+          "weight": 2.152652227797784,
+          "error": 0.04694276850835881,
           "insignificant": false,
           "unit": "rating",
           "rating_factor": 14,
-          "weight_per_percent": 29.134627174589447,
-          "scale_factor": 0.679799623418168,
-          "dps_per_point": 0.32521356399539475,
-          "scale_error": 0.014387982924452892
+          "weight_per_percent": 30.137131189168976,
+          "scale_factor": 0.688150539328495,
+          "dps_per_point": 0.337308248000625,
+          "scale_error": 0.015006460890176985
         },
         {
           "stat": "hit",
-          "weight": 2.7953012801752255,
-          "error": 0.13428040291652127,
+          "weight": 2.7057441909762074,
+          "error": 0.13337710435549507,
           "insignificant": false,
           "unit": "rating",
           "rating_factor": 10,
-          "weight_per_percent": 27.953012801752255,
-          "scale_factor": 0.9131205437099629,
-          "dps_per_point": 0.43683340818013355,
-          "scale_error": 0.04386439321955329
+          "weight_per_percent": 27.057441909762073,
+          "scale_factor": 0.8649605822348971,
+          "dps_per_point": 0.42397458391583137,
+          "scale_error": 0.04263741495773504
         },
         {
           "stat": "melee_haste",
-          "weight": 18.13821537078227,
-          "error": 1.4418530765188247,
+          "weight": 18.738578452599818,
+          "error": 1.3998689901097519,
           "insignificant": false,
-          "weight_per_percent": 18.13821537078227,
-          "scale_factor": 5.925077628934112,
-          "dps_per_point": 2.8345346868039285,
-          "scale_error": 0.47099955719199643
+          "weight_per_percent": 18.738578452599818,
+          "scale_factor": 5.990267587996666,
+          "dps_per_point": 2.9362276852006484,
+          "scale_error": 0.44750405480905847
         },
         {
           "stat": "intellect",
-          "weight": 3.6343974472196514,
-          "error": 0.043651811284954545,
+          "weight": 3.572222659484125,
+          "error": 0.043201884287841566,
           "insignificant": false,
-          "weight_per_percent": 3.6343974472196514,
-          "scale_factor": 1.1872219272390123,
-          "dps_per_point": 0.5679624714551756,
-          "scale_error": 0.014259416663646279
+          "weight_per_percent": 3.572222659484125,
+          "scale_factor": 1.141952665638099,
+          "dps_per_point": 0.5597467863963361,
+          "scale_error": 0.013810591227315577
         },
         {
           "stat": "spell_power",
@@ -1877,7 +1877,7 @@
           "item_name": "Black Dragonscale Helm",
           "source": "Leatherworking",
           "source_kind": "crafted",
-          "score": 231.52823351,
+          "score": 231.573173089,
           "verified": true,
           "alternatives": [
             {
@@ -1885,21 +1885,21 @@
               "item_name": "Warlord's Chain Helmet",
               "source_kind": "vendor",
               "source": "PvP rank 13 · Warlord · Horde",
-              "dps_delta": -8.547873517
+              "dps_delta": -8.18125371
             },
             {
               "item_id": 231571,
               "item_name": "Warlord's Chain Helm",
               "source_kind": "vendor",
               "source": "PvP rank 13 · Warlord · Horde",
-              "dps_delta": -8.547873517
+              "dps_delta": -8.18125371
             },
             {
               "item_id": 16939,
               "item_name": "Dragonstalker's Helm",
               "source_kind": "raid",
               "source": "Onyxia's Lair: Onyxia",
-              "dps_delta": -8.854747358,
+              "dps_delta": -9.345664229,
               "verified": true
             }
           ],
@@ -1920,26 +1920,26 @@
               "item_id": 11839,
               "rank": 8,
               "source": "Blackrock Depths: Fineous Darkvire",
-              "dps_delta": -18.18
+              "dps_delta": -18.61
             },
             "quest": {
               "item_id": 226887,
-              "rank": 3,
+              "rank": 4,
               "source": "Saving the Best for Last",
-              "dps_delta": -12.86
+              "dps_delta": -12.94
             },
             "raid": {
               "item_id": 16939,
               "rank": 2,
               "source": "Onyxia's Lair: Onyxia",
-              "dps_delta": -8.85
+              "dps_delta": -9.35
             },
             "world": {
               "item_id": 12549,
-              "rank": 14,
+              "rank": 15,
               "source_kind": "world_drop",
               "source": "World drop",
-              "dps_delta": -20.45
+              "dps_delta": -20.85
             }
           }
         },
@@ -1952,37 +1952,38 @@
           "verified": true,
           "alternatives": [
             {
-              "item_id": 14558,
-              "item_name": "Lady Maye's Pendant",
-              "source_kind": "world_drop",
-              "source": "World drop",
-              "dps_delta": -1.478810496
-            },
-            {
               "item_id": 278298,
               "item_name": "Skywarden Pendant",
               "source_kind": "raid",
               "source": "Hyjal Summit: Sylvestris Dusksong",
-              "dps_delta": -1.682612631
+              "dps_delta": -1.781317286
             },
             {
-              "item_id": 278546,
-              "item_name": "Shockseed Amulet",
+              "item_id": 278271,
+              "item_name": "Seed of Unreason",
               "source_kind": "raid",
-              "source": "Hyjal Summit: Sylvestris Dusksong",
-              "dps_delta": -2.037482843
+              "source": "Hyjal Summit: Ancient of Decay",
+              "dps_delta": -2.029917028
+            },
+            {
+              "item_id": 14558,
+              "item_name": "Lady Maye's Pendant",
+              "source_kind": "world_drop",
+              "source": "World drop",
+              "dps_delta": -2.286857956,
+              "verified": true
             }
           ],
           "runners_up": [
             {
-              "item_id": 14558,
-              "source_kind": "world_drop",
-              "source": "World drop"
-            },
-            {
               "item_id": 278298,
               "source_kind": "raid",
               "source": "Hyjal Summit: Sylvestris Dusksong"
+            },
+            {
+              "item_id": 278271,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Ancient of Decay"
             }
           ],
           "by_kind": {
@@ -1990,26 +1991,26 @@
               "item_id": 12103,
               "rank": 7,
               "source": "Stratholme: Balnazzar",
-              "dps_delta": -2.62
+              "dps_delta": -2.96
             },
             "raid": {
               "item_id": 278298,
               "rank": 3,
               "source": "Hyjal Summit: Sylvestris Dusksong",
-              "dps_delta": -1.68
+              "dps_delta": -1.78
             },
             "rep": {
               "item_id": 19534,
               "rank": 13,
               "source": "Warsong Outriders",
-              "dps_delta": -5.09,
+              "dps_delta": -5.04,
               "standing": "honored"
             },
             "vendor": {
               "item_id": 19534,
               "rank": 13,
               "source": "Kelm Hargunth",
-              "dps_delta": -5.09,
+              "dps_delta": -5.04,
               "standing": "honored"
             },
             "world": {
@@ -2017,7 +2018,7 @@
               "rank": 2,
               "source_kind": "world_drop",
               "source": "World drop",
-              "dps_delta": -1.48
+              "dps_delta": -2.29
             }
           }
         },
@@ -2028,8 +2029,8 @@
           "source": "Hyjal Summit: Tracker Stillwind",
           "source_kind": "raid",
           "verified": true,
-          "swap_note": "beat the scored pick Defiler's Chain Pauldrons (id 20158) in the sim: +0.8 DPS over it",
-          "dps_delta": 0.8314383881515255,
+          "swap_note": "beat the scored pick Defiler's Chain Pauldrons (id 20158) in the sim: +1.1 DPS over it",
+          "dps_delta": 1.0708095531240929,
           "alternatives": [
             {
               "item_id": 231565,
@@ -2050,7 +2051,7 @@
               "item_name": "Defiler's Chain Pauldrons",
               "source_kind": "rep",
               "source": "The Defilers",
-              "dps_delta": -0.831438388,
+              "dps_delta": -1.070809553,
               "verified": true
             }
           ],
@@ -2071,39 +2072,39 @@
               "item_id": 273902,
               "rank": 14,
               "source": "Leatherworking",
-              "dps_delta": -4.31
+              "dps_delta": -4.11
             },
             "dungeon": {
               "item_id": 13374,
               "rank": 7,
               "source": "Stratholme: Ramstein the Gorger",
-              "dps_delta": -2.15
+              "dps_delta": -2.38
             },
             "quest": {
               "item_id": 13961,
-              "rank": 31,
+              "rank": 32,
               "source": "Warlord's Command",
-              "dps_delta": -8.23
+              "dps_delta": -8.3
             },
             "rep": {
               "item_id": 20158,
               "rank": 1,
               "source": "The Defilers",
-              "dps_delta": -0.83,
+              "dps_delta": -1.07,
               "standing": "exalted"
             },
             "vendor": {
               "item_id": 20158,
               "rank": 1,
               "source": "Rutherford Twing",
-              "dps_delta": -0.83,
+              "dps_delta": -1.07,
               "standing": "exalted"
             },
             "world": {
               "item_id": 18720,
               "rank": 17,
               "source": "Balnazzar",
-              "dps_delta": -5.38
+              "dps_delta": -5.26
             }
           }
         },
@@ -2117,37 +2118,38 @@
           "effect_unmodelled": true,
           "alternatives": [
             {
-              "item_id": 278514,
-              "item_name": "Shroud of Bygone Thrones",
-              "source_kind": "raid",
-              "source": "Hyjal Summit: Old Gloomlurker",
-              "dps_delta": -0.577512908
-            },
-            {
               "item_id": 278962,
               "item_name": "Omenfur Pelt",
               "source_kind": "raid",
               "source": "The Barrow Deeps: Elder Tangleclaw",
-              "dps_delta": -1.292159577
+              "dps_delta": -1.407735138
             },
             {
               "item_id": 18541,
               "item_name": "Puissant Cape",
               "source_kind": "world",
               "source": "Azuregos",
-              "dps_delta": -1.468157235
+              "dps_delta": -1.843086375
+            },
+            {
+              "item_id": 278514,
+              "item_name": "Shroud of Bygone Thrones",
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Old Gloomlurker",
+              "dps_delta": -1.924863739,
+              "verified": true
             }
           ],
           "runners_up": [
             {
-              "item_id": 278514,
-              "source_kind": "raid",
-              "source": "Hyjal Summit: Old Gloomlurker"
-            },
-            {
               "item_id": 278962,
               "source_kind": "raid",
               "source": "The Barrow Deeps: Elder Tangleclaw"
+            },
+            {
+              "item_id": 18541,
+              "source_kind": "world",
+              "source": "Azuregos"
             }
           ],
           "by_kind": {
@@ -2155,49 +2157,49 @@
               "item_id": 8216,
               "rank": 35,
               "source": "Leatherworking",
-              "dps_delta": -6.98
+              "dps_delta": -7.31
             },
             "dungeon": {
               "item_id": 13340,
-              "rank": 6,
+              "rank": 5,
               "source": "Stratholme: Baron Rivendare",
-              "dps_delta": -1.79
+              "dps_delta": -1.86
             },
             "quest": {
               "item_id": 15804,
               "rank": 23,
               "source": "Glyphed Oaken Branch",
-              "dps_delta": -5.81
+              "dps_delta": -6.05
             },
             "rep": {
               "item_id": 20068,
               "rank": 15,
               "source": "The Defilers",
-              "dps_delta": -4.38,
+              "dps_delta": -4.57,
               "standing": "exalted"
             },
             "vendor": {
               "item_id": 272063,
-              "rank": 7,
+              "rank": 8,
               "source": "Creeg Bothunk",
-              "dps_delta": -3,
+              "dps_delta": -3.39,
               "standing": "honored"
             },
             "world": {
               "item_id": 18541,
               "rank": 4,
               "source": "Azuregos",
-              "dps_delta": -1.47
+              "dps_delta": -1.84
             }
           }
         },
         {
           "slot": "chest",
-          "item_id": 252483,
-          "item_name": "Dawn Armor",
-          "source": "Leatherworking",
-          "source_kind": "crafted",
-          "score": 170.354336339,
+          "item_id": 278544,
+          "item_name": "Wildfang Chainmail",
+          "source": "Hyjal Summit: Elder Minderel",
+          "source_kind": "raid",
+          "score": 177.59426229,
           "verified": true,
           "alternatives": [
             {
@@ -2215,11 +2217,11 @@
               "dps_delta": 0
             },
             {
-              "item_id": 278275,
-              "item_name": "Cuirass of the Broken Oath",
-              "source_kind": "raid",
-              "source": "Hyjal Summit: Sylvestris Dusksong",
-              "dps_delta": -0.543292858
+              "item_id": 252483,
+              "item_name": "Dawn Armor",
+              "source_kind": "crafted",
+              "source": "Leatherworking",
+              "dps_delta": -0.729784728
             }
           ],
           "runners_up": [
@@ -2235,42 +2237,42 @@
             }
           ],
           "by_kind": {
+            "crafted": {
+              "item_id": 252483,
+              "rank": 2,
+              "source": "Leatherworking",
+              "dps_delta": -0.73
+            },
             "dungeon": {
               "item_id": 16674,
-              "rank": 9,
+              "rank": 12,
               "source": "Blackrock Spire: General Drakkisath",
-              "dps_delta": -9.19
+              "dps_delta": -10.26
             },
             "pvp": {
               "item_id": 220827,
-              "rank": 10,
+              "rank": 11,
               "source": "PvP rank 6 · Stone Guard · Horde",
-              "dps_delta": -9.21
+              "dps_delta": -10.16
             },
             "quest": {
               "item_id": 226886,
-              "rank": 4,
+              "rank": 5,
               "source": "Saving the Best for Last",
-              "dps_delta": -2.73
-            },
-            "raid": {
-              "item_id": 278275,
-              "rank": 2,
-              "source": "Hyjal Summit: Sylvestris Dusksong",
-              "dps_delta": -0.54
+              "dps_delta": -3.57
             },
             "vendor": {
               "item_id": 220827,
-              "rank": 10,
+              "rank": 11,
               "source": "PvP rank 6 · Stone Guard · Horde",
-              "dps_delta": -9.21
+              "dps_delta": -10.16
             },
             "world": {
               "item_id": 1981,
               "rank": 17,
               "source_kind": "world_drop",
               "source": "World drop",
-              "dps_delta": -10.77
+              "dps_delta": -11.82
             }
           }
         },
@@ -2280,7 +2282,7 @@
           "item_name": "Sky-Shorn Bracers",
           "source": "Hyjal Summit: Nythus the Dreambound",
           "source_kind": "raid",
-          "score": 86.47043826,
+          "score": 86.66105914,
           "verified": true,
           "alternatives": [
             {
@@ -2295,14 +2297,14 @@
               "item_name": "Blacklight Bracer",
               "source_kind": "world",
               "source": "Lord Kazzak",
-              "dps_delta": -1.576594585
+              "dps_delta": -1.580266843
             },
             {
               "item_id": 226885,
               "item_name": "Beastmaster's Bindings",
               "source_kind": "quest",
               "source": "An Earnest Proposition",
-              "dps_delta": -1.883019935
+              "dps_delta": -1.818401203
             }
           ],
           "runners_up": [
@@ -2322,38 +2324,38 @@
               "item_id": 20481,
               "rank": 9,
               "source": "Leatherworking",
-              "dps_delta": -4.1
+              "dps_delta": -4.13
             },
             "dungeon": {
               "item_id": 8302,
-              "rank": 12,
+              "rank": 14,
               "source": "Blackrock Depths: Dark Coffer",
-              "dps_delta": -4.78
+              "dps_delta": -4.9
             },
             "pvp": {
               "item_id": 16532,
-              "rank": 76,
+              "rank": 82,
               "source": "PvP rank 5 · First Sergeant · Horde",
-              "dps_delta": -9.54
+              "dps_delta": -9.66
             },
             "quest": {
               "item_id": 226885,
               "rank": 3,
               "source": "An Earnest Proposition",
-              "dps_delta": -1.88
+              "dps_delta": -1.82
             },
             "rep": {
               "item_id": 19582,
               "rank": 5,
               "source": "Warsong Outriders",
-              "dps_delta": -3.03,
+              "dps_delta": -3.15,
               "standing": "exalted"
             },
             "vendor": {
               "item_id": 16532,
-              "rank": 76,
+              "rank": 82,
               "source": "PvP rank 5 · First Sergeant · Horde",
-              "dps_delta": -9.54
+              "dps_delta": -9.66
             },
             "world": {
               "item_id": 19135,
@@ -2376,22 +2378,22 @@
               "item_name": "Wildstalker's Gauntlets",
               "source_kind": "crafted",
               "source": "Leatherworking",
-              "dps_delta": -7.265509424
+              "dps_delta": -7.422075887
             },
             {
               "item_id": 279257,
               "item_name": "Mourning Handguards",
               "source_kind": "crafted",
               "source": "Leatherworking",
-              "dps_delta": -7.457076342,
+              "dps_delta": -7.763877304,
               "verified": true
             },
             {
-              "item_id": 279485,
-              "item_name": "Gloves of Unbound Thought",
-              "source_kind": "raid",
-              "source": "Hyjal Summit: Ancient of Decay",
-              "dps_delta": -7.809680513
+              "item_id": 16571,
+              "item_name": "General's Chain Gloves",
+              "source_kind": "vendor",
+              "source": "PvP rank 12 · General · Horde",
+              "dps_delta": -7.978719264
             }
           ],
           "runners_up": [
@@ -2411,31 +2413,31 @@
               "item_id": 279257,
               "rank": 2,
               "source": "Leatherworking",
-              "dps_delta": -7.46
+              "dps_delta": -7.76
             },
             "dungeon": {
               "item_id": 8305,
               "rank": 7,
               "source": "Blackrock Depths: Dark Coffer",
-              "dps_delta": -11.25
+              "dps_delta": -11.58
             },
             "pvp": {
               "item_id": 220830,
-              "rank": 50,
+              "rank": 45,
               "source": "PvP rank 5 · First Sergeant · Horde",
-              "dps_delta": -17.2
+              "dps_delta": -17.39
             },
             "quest": {
               "item_id": 11918,
               "rank": 13,
               "source": "Beware of Pterrordax",
-              "dps_delta": -12.3
+              "dps_delta": -12.63
             },
             "vendor": {
               "item_id": 272097,
               "rank": 6,
               "source": "Creeg Bothunk",
-              "dps_delta": -9.52,
+              "dps_delta": -10.12,
               "standing": "exalted"
             },
             "world": {
@@ -2443,7 +2445,7 @@
               "rank": 7,
               "source_kind": "world_drop",
               "source": "World drop",
-              "dps_delta": -11.25
+              "dps_delta": -11.58
             }
           }
         },
@@ -2453,7 +2455,7 @@
           "item_name": "Ranger's Belt",
           "source": "Pix Xizzix",
           "source_kind": "vendor",
-          "score": 124.351853793,
+          "score": 125.08720962,
           "verified": true,
           "alternatives": [
             {
@@ -2461,21 +2463,22 @@
               "item_name": "General's Chain Girdle",
               "source_kind": "pvp",
               "source": "PvP rank 12 · General · Horde",
-              "dps_delta": -0.598527379
-            },
-            {
-              "item_id": 278295,
-              "item_name": "Girdle of Soothing Winds",
-              "source_kind": "raid",
-              "source": "Hyjal Summit: Sylvestris Dusksong",
-              "dps_delta": -1.24889445
+              "dps_delta": -0.702011041
             },
             {
               "item_id": 278256,
               "item_name": "Belt of Endless Marches",
               "source_kind": "raid",
               "source": "Hyjal Summit: Vaelorian",
-              "dps_delta": -2.450982407
+              "dps_delta": -2.37814799
+            },
+            {
+              "item_id": 278295,
+              "item_name": "Girdle of Soothing Winds",
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Sylvestris Dusksong",
+              "dps_delta": -2.584635054,
+              "verified": true
             }
           ],
           "runners_up": [
@@ -2485,9 +2488,9 @@
               "source": "PvP rank 12 · General · Horde"
             },
             {
-              "item_id": 278295,
+              "item_id": 278256,
               "source_kind": "raid",
-              "source": "Hyjal Summit: Sylvestris Dusksong"
+              "source": "Hyjal Summit: Vaelorian"
             }
           ],
           "by_kind": {
@@ -2495,38 +2498,38 @@
               "item_id": 252588,
               "rank": 15,
               "source": "Leatherworking",
-              "dps_delta": -7.06
+              "dps_delta": -7.14
             },
             "dungeon": {
-              "item_id": 13956,
+              "item_id": 22207,
               "rank": 4,
-              "source": "Scholomance: Kirtonos the Herald",
-              "dps_delta": -4.27
+              "source": "Blackrock Depths: Emperor Dagran Thaurissan",
+              "dps_delta": -4.65
             },
             "quest": {
               "item_id": 226888,
               "rank": 12,
               "source": "Just Compensation",
-              "dps_delta": -6.1
+              "dps_delta": -6.16
             },
             "raid": {
               "item_id": 278295,
               "rank": 2,
               "source": "Hyjal Summit: Sylvestris Dusksong",
-              "dps_delta": -1.25
+              "dps_delta": -2.58
             },
             "rep": {
               "item_id": 20171,
-              "rank": 9,
+              "rank": 8,
               "source": "The Defilers",
-              "dps_delta": -5.22,
+              "dps_delta": -5.36,
               "standing": "honored"
             },
             "world": {
               "item_id": 19134,
               "rank": 6,
               "source": "Lord Kazzak",
-              "dps_delta": -4.66
+              "dps_delta": -4.8
             }
           }
         },
@@ -2536,7 +2539,7 @@
           "item_name": "Leggings of Borrowed Flesh",
           "source": "Hyjal Summit: Gharalis the Abyssal",
           "source_kind": "raid",
-          "score": 200.356097545,
+          "score": 202.127093039,
           "verified": true,
           "effect_unmodelled": true,
           "alternatives": [
@@ -2545,21 +2548,21 @@
               "item_name": "General's Chain Legguards",
               "source_kind": "pvp",
               "source": "PvP rank 12 · General · Horde",
-              "dps_delta": -3.67647361
+              "dps_delta": -3.567221984
             },
             {
               "item_id": 231567,
               "item_name": "General's Chain Legplates",
               "source_kind": "vendor",
               "source": "PvP rank 12 · General · Horde",
-              "dps_delta": -6.183338808
+              "dps_delta": -6.259056817
             },
             {
               "item_id": 22673,
               "item_name": "Outrider's Chain Leggings",
               "source_kind": "rep",
               "source": "Warsong Outriders",
-              "dps_delta": -6.277662579,
+              "dps_delta": -6.754047505,
               "verified": true
             }
           ],
@@ -2580,45 +2583,45 @@
               "item_id": 273900,
               "rank": 4,
               "source": "Leatherworking",
-              "dps_delta": -6.97
+              "dps_delta": -7.07
             },
             "dungeon": {
               "item_id": 18736,
               "rank": 7,
               "source": "Stratholme: Fleshflayer Ghoul",
-              "dps_delta": -12.59
+              "dps_delta": -12.73
             },
             "pvp": {
               "item_id": 220833,
-              "rank": 18,
+              "rank": 16,
               "source": "PvP rank 6 · Stone Guard · Horde",
-              "dps_delta": -14.38
+              "dps_delta": -14.49
             },
             "quest": {
               "item_id": 12903,
               "rank": 6,
               "source": "Legplates of the Chromatic Defier",
-              "dps_delta": -12.5
+              "dps_delta": -12.56
             },
             "rep": {
               "item_id": 22673,
               "rank": 2,
               "source": "Warsong Outriders",
-              "dps_delta": -6.28,
+              "dps_delta": -6.75,
               "standing": "exalted"
             },
             "vendor": {
               "item_id": 22673,
               "rank": 2,
               "source": "Kelm Hargunth",
-              "dps_delta": -6.28,
+              "dps_delta": -6.75,
               "standing": "exalted"
             },
             "world": {
               "item_id": 20617,
               "rank": 3,
               "source": "Emeriss",
-              "dps_delta": -6.44
+              "dps_delta": -6.54
             }
           }
         },
@@ -2628,7 +2631,7 @@
           "item_name": "Wildstalker's Greaves",
           "source": "Leatherworking",
           "source_kind": "crafted",
-          "score": 107.420616951,
+          "score": 106.996482056,
           "verified": true,
           "alternatives": [
             {
@@ -2646,11 +2649,11 @@
               "dps_delta": 0
             },
             {
-              "item_id": 13967,
-              "item_name": "Windreaver Greaves",
-              "source_kind": "dungeon",
-              "source": "Scholomance: Kirtonos the Herald",
-              "dps_delta": -0.578960366
+              "item_id": 278919,
+              "item_name": "Pulsewalker Boots",
+              "source_kind": "raid",
+              "source": "The Barrow Deeps: Amethrax",
+              "dps_delta": -0.279426368
             }
           ],
           "runners_up": [
@@ -2668,47 +2671,47 @@
           "by_kind": {
             "dungeon": {
               "item_id": 13967,
-              "rank": 2,
+              "rank": 3,
               "source": "Scholomance: Kirtonos the Herald",
-              "dps_delta": -0.58
+              "dps_delta": -0.48
             },
             "pvp": {
               "item_id": 220836,
-              "rank": 50,
+              "rank": 49,
               "source": "PvP rank 5 · First Sergeant · Horde",
-              "dps_delta": -9.61
+              "dps_delta": -9.41
             },
             "quest": {
               "item_id": 11908,
               "rank": 30,
               "source": "Roll the Bones",
-              "dps_delta": -7.37
+              "dps_delta": -7.32
             },
             "raid": {
               "item_id": 278919,
-              "rank": 3,
+              "rank": 2,
               "source": "The Barrow Deeps: Amethrax",
-              "dps_delta": -0.75
+              "dps_delta": -0.28
             },
             "rep": {
               "item_id": 20154,
               "rank": 13,
               "source": "The Defilers",
-              "dps_delta": -5.07,
+              "dps_delta": -4.94,
               "standing": "revered"
             },
             "vendor": {
               "item_id": 20154,
               "rank": 13,
               "source": "Rutherford Twing",
-              "dps_delta": -5.07,
+              "dps_delta": -4.94,
               "standing": "revered"
             },
             "world": {
               "item_id": 20631,
               "rank": 9,
               "source": "Taerar",
-              "dps_delta": -3.72
+              "dps_delta": -3.89
             }
           }
         },
@@ -2725,21 +2728,21 @@
               "item_name": "Channeler's Ring",
               "source_kind": "vendor",
               "source": "Pix Xizzix",
-              "dps_delta": -2.402751372
+              "dps_delta": -2.765082277
             },
             {
               "item_id": 18543,
               "item_name": "Ring of Entropy",
               "source_kind": "world",
               "source": "Lord Kazzak",
-              "dps_delta": -2.78605803
+              "dps_delta": -2.84225943
             },
             {
               "item_id": 11669,
               "item_name": "Naglering",
               "source_kind": "dungeon",
               "source": "Blackrock Depths: Golem Lord Argelmach",
-              "dps_delta": -14.835278434,
+              "dps_delta": -15.503400319,
               "verified": true
             }
           ],
@@ -2760,32 +2763,32 @@
               "item_id": 13345,
               "rank": 10,
               "source": "Stratholme: Baron Rivendare",
-              "dps_delta": -5.07
+              "dps_delta": -5.33
             },
             "quest": {
               "item_id": 18403,
               "rank": 8,
               "source": "For All To See",
-              "dps_delta": -3.92
+              "dps_delta": -3.96
             },
             "rep": {
               "item_id": 19325,
-              "rank": 6,
+              "rank": 5,
               "source": "Frostwolf Clan",
-              "dps_delta": -3.61,
+              "dps_delta": -3.69,
               "standing": "exalted"
             },
             "vendor": {
               "item_id": 272406,
               "rank": 3,
               "source": "Pix Xizzix",
-              "dps_delta": -2.4
+              "dps_delta": -2.77
             },
             "world": {
               "item_id": 18543,
               "rank": 4,
               "source": "Lord Kazzak",
-              "dps_delta": -2.79
+              "dps_delta": -2.84
             }
           }
         },
@@ -2802,21 +2805,21 @@
               "item_name": "Channeler's Ring",
               "source_kind": "vendor",
               "source": "Pix Xizzix",
-              "dps_delta": -0.451843182
+              "dps_delta": -0.655580647
             },
             {
               "item_id": 18543,
               "item_name": "Ring of Entropy",
               "source_kind": "world",
               "source": "Lord Kazzak",
-              "dps_delta": -0.835149839
+              "dps_delta": -0.732757801
             },
             {
-              "item_id": 278547,
-              "item_name": "Nighthunt Signet",
-              "source_kind": "raid",
-              "source": "Hyjal Summit: Sylvestris Dusksong",
-              "dps_delta": -1.650536309
+              "item_id": 19325,
+              "item_name": "Don Julio's Band",
+              "source_kind": "rep",
+              "source": "Frostwolf Clan",
+              "dps_delta": -1.576000544
             }
           ],
           "runners_up": [
@@ -2836,7 +2839,7 @@
               "item_id": 13345,
               "rank": 10,
               "source": "Stratholme: Baron Rivendare",
-              "dps_delta": -3.12,
+              "dps_delta": -3.22,
               "not_with": [
                 13345
               ],
@@ -2844,22 +2847,22 @@
                 "item_id": 10634,
                 "rank": 11,
                 "source": "Sunken Temple: Atal'ai Warrior",
-                "dps_delta": -3.77
+                "dps_delta": -3.89
               }
             },
             "quest": {
               "item_id": 18403,
               "rank": 8,
               "source": "For All To See",
-              "dps_delta": -1.97,
+              "dps_delta": -1.85,
               "not_with": [
                 18403
               ],
               "next": {
-                "item_id": 18402,
+                "item_id": 9533,
                 "rank": 16,
-                "source": "Uncovering Past Secrets",
-                "dps_delta": -5.96
+                "source": "Divino-matic Rod",
+                "dps_delta": -5.87
               }
             },
             "raid": {
@@ -2872,16 +2875,16 @@
               ],
               "next": {
                 "item_id": 278547,
-                "rank": 5,
+                "rank": 6,
                 "source": "Hyjal Summit: Sylvestris Dusksong",
-                "dps_delta": -1.65
+                "dps_delta": -1.6
               }
             },
             "rep": {
               "item_id": 19325,
-              "rank": 6,
+              "rank": 5,
               "source": "Frostwolf Clan",
-              "dps_delta": -1.66,
+              "dps_delta": -1.58,
               "standing": "exalted",
               "not_with": [
                 19325
@@ -2890,7 +2893,7 @@
                 "item_id": 19510,
                 "rank": 31,
                 "source": "Warsong Outriders",
-                "dps_delta": -7.51,
+                "dps_delta": -7.34,
                 "standing": "honored"
               }
             },
@@ -2898,15 +2901,15 @@
               "item_id": 272406,
               "rank": 3,
               "source": "Pix Xizzix",
-              "dps_delta": -0.45,
+              "dps_delta": -0.66,
               "not_with": [
                 272406
               ],
               "next": {
                 "item_id": 19325,
-                "rank": 6,
+                "rank": 5,
                 "source": "Gaelden Hammersmith",
-                "dps_delta": -1.66,
+                "dps_delta": -1.58,
                 "standing": "exalted",
                 "not_with": [
                   19325
@@ -2917,15 +2920,15 @@
               "item_id": 18543,
               "rank": 4,
               "source": "Lord Kazzak",
-              "dps_delta": -0.84,
+              "dps_delta": -0.73,
               "not_with": [
                 18543
               ],
               "next": {
                 "item_id": 19325,
-                "rank": 6,
+                "rank": 5,
                 "source": "Grunnda Wolfheart",
-                "dps_delta": -1.66,
+                "dps_delta": -1.58,
                 "not_with": [
                   19325
                 ]
@@ -2961,7 +2964,7 @@
               "item_name": "Second Wind",
               "source_kind": "dungeon",
               "source": "Blackrock Depths: Golem Lord Argelmach",
-              "dps_delta": -3.080745592,
+              "dps_delta": -3.563554659,
               "verified": true
             }
           ],
@@ -3007,42 +3010,42 @@
             {
               "item_id": 11819,
               "source_kind": "dungeon",
-              "dps_delta": -2.32
-            },
-            {
-              "item_id": 278304,
-              "source_kind": "raid",
-              "dps_delta": -7.89
-            },
-            {
-              "item_id": 19120,
-              "source_kind": "quest",
-              "dps_delta": -7.9
+              "dps_delta": -3.81
             },
             {
               "item_id": 13965,
               "source_kind": "quest",
-              "dps_delta": -8.31
-            },
-            {
-              "item_id": 280074,
-              "source_kind": "dungeon",
-              "dps_delta": -8.8
-            },
-            {
-              "item_id": 249469,
-              "source_kind": "crafted",
-              "dps_delta": -9.1
-            },
-            {
-              "item_id": 13213,
-              "source_kind": "dungeon",
-              "dps_delta": -9.3
+              "dps_delta": -5.89
             },
             {
               "item_id": 280065,
               "source_kind": "dungeon",
-              "dps_delta": -10.41
+              "dps_delta": -8.22
+            },
+            {
+              "item_id": 19120,
+              "source_kind": "quest",
+              "dps_delta": -8.58
+            },
+            {
+              "item_id": 278939,
+              "source_kind": "raid",
+              "dps_delta": -8.84
+            },
+            {
+              "item_id": 278304,
+              "source_kind": "raid",
+              "dps_delta": -9.54
+            },
+            {
+              "item_id": 280074,
+              "source_kind": "dungeon",
+              "dps_delta": -9.9
+            },
+            {
+              "item_id": 19992,
+              "source_kind": "quest",
+              "dps_delta": -9.95
             }
           ]
         },
@@ -3055,6 +3058,13 @@
           "verified": true,
           "alternatives": [
             {
+              "item_id": 19120,
+              "item_name": "Rune of the Guard Captain",
+              "source_kind": "quest",
+              "source": "Job Opening: Guard Captain of Revantusk Village",
+              "dps_delta": 0
+            },
+            {
               "item_id": 278304,
               "item_name": "Prism of Duality",
               "source_kind": "raid",
@@ -3066,27 +3076,20 @@
               "item_name": "Behemoth Bones",
               "source_kind": "dungeon",
               "source": "Blackmaw Hold: Blackmaw Behemoth",
-              "dps_delta": 0
-            },
-            {
-              "item_id": 19120,
-              "item_name": "Rune of the Guard Captain",
-              "source_kind": "quest",
-              "source": "Job Opening: Guard Captain of Revantusk Village",
-              "dps_delta": -2.059447096,
+              "dps_delta": -2.084889317,
               "verified": true
             }
           ],
           "runners_up": [
             {
+              "item_id": 19120,
+              "source_kind": "quest",
+              "source": "Job Opening: Guard Captain of Revantusk Village"
+            },
+            {
               "item_id": 278304,
               "source_kind": "raid",
               "source": "Hyjal Summit: Anara Chillwind"
-            },
-            {
-              "item_id": 280065,
-              "source_kind": "dungeon",
-              "source": "Blackmaw Hold: Blackmaw Behemoth"
             }
           ],
           "by_kind": {
@@ -3103,13 +3106,13 @@
               "item_id": 280065,
               "rank": 1,
               "source": "Blackmaw Hold: Blackmaw Behemoth",
-              "dps_delta": 0
+              "dps_delta": -2.08
             },
             "quest": {
               "item_id": 19120,
               "rank": 2,
               "source": "Job Opening: Guard Captain of Revantusk Village",
-              "dps_delta": -2.06,
+              "dps_delta": 0,
               "not_with": [
                 19120
               ],
@@ -3139,7 +3142,7 @@
               "item_id": 19120,
               "rank": 2,
               "source": "Primal Torntusk",
-              "dps_delta": -2.06,
+              "dps_delta": 0,
               "not_with": [
                 19120
               ]
@@ -3147,44 +3150,44 @@
           },
           "ranking": [
             {
-              "item_id": 19120,
-              "source_kind": "quest",
-              "dps_delta": -2.03
-            },
-            {
               "item_id": 280065,
               "source_kind": "dungeon",
-              "dps_delta": -2.22
+              "dps_delta": -2.35
             },
             {
-              "item_id": 278304,
-              "source_kind": "raid",
-              "dps_delta": -2.75
-            },
-            {
-              "item_id": 11819,
-              "source_kind": "dungeon",
-              "dps_delta": -2.75
+              "item_id": 19120,
+              "source_kind": "quest",
+              "dps_delta": -2.55
             },
             {
               "item_id": 278939,
               "source_kind": "raid",
-              "dps_delta": -2.85
+              "dps_delta": -2.99
+            },
+            {
+              "item_id": 11819,
+              "source_kind": "dungeon",
+              "dps_delta": -3.92
             },
             {
               "item_id": 249469,
               "source_kind": "crafted",
-              "dps_delta": -3.28
+              "dps_delta": -4.1
+            },
+            {
+              "item_id": 19992,
+              "source_kind": "quest",
+              "dps_delta": -4.31
             },
             {
               "item_id": 280074,
               "source_kind": "dungeon",
-              "dps_delta": -3.33
+              "dps_delta": -4.55
             },
             {
               "item_id": 13213,
               "source_kind": "dungeon",
-              "dps_delta": -3.83
+              "dps_delta": -4.7
             }
           ]
         },
@@ -3201,21 +3204,21 @@
               "item_name": "Blackmaw Chopper",
               "source_kind": "raid",
               "source": "The Barrow Deeps: Elder Tangleclaw",
-              "dps_delta": -0.200210948
+              "dps_delta": -0.393227824
             },
             {
-              "item_id": 234549,
-              "item_name": "High Warlord's War Staff",
-              "source_kind": "pvp",
+              "item_id": 234548,
+              "item_name": "High Warlord's Pig Poker",
+              "source_kind": "vendor",
               "source": "PvP rank 14 · High Warlord · Horde",
-              "dps_delta": -6.928519165
+              "dps_delta": -6.681361522
             },
             {
               "item_id": 2163,
               "item_name": "Shadowblade",
               "source_kind": "world_drop",
               "source": "World drop",
-              "dps_delta": -8.979641852,
+              "dps_delta": -9.560946145,
               "verified": true
             }
           ],
@@ -3226,8 +3229,8 @@
               "source": "The Barrow Deeps: Elder Tangleclaw"
             },
             {
-              "item_id": 234549,
-              "source_kind": "pvp",
+              "item_id": 234548,
+              "source_kind": "vendor",
               "source": "PvP rank 14 · High Warlord · Horde"
             }
           ],
@@ -3237,45 +3240,45 @@
               "item_id": 250619,
               "rank": 3,
               "source": "Blacksmithing",
-              "dps_delta": -8.64,
+              "dps_delta": -8.82,
               "two_hand": true
             },
             "dungeon": {
               "item_id": 22335,
               "rank": 10,
               "source": "Blackrock Spire: Lord Valthalak",
-              "dps_delta": -12.8,
+              "dps_delta": -13.37,
               "two_hand": true
             },
             "quest": {
               "item_id": 13249,
               "rank": 8,
               "source": "The Argent Hold",
-              "dps_delta": -12.06,
+              "dps_delta": -12.57,
               "two_hand": true
             },
             "rep": {
               "item_id": 20220,
-              "rank": 6,
+              "rank": 5,
               "source": "The Defilers",
-              "dps_delta": -11.47,
+              "dps_delta": -11.52,
               "two_hand": true,
               "standing": "exalted"
             },
             "vendor": {
               "item_id": 20220,
-              "rank": 6,
+              "rank": 5,
               "source": "Rutherford Twing",
-              "dps_delta": -11.47,
+              "dps_delta": -11.52,
               "two_hand": true,
               "standing": "exalted"
             },
             "world": {
               "item_id": 873,
-              "rank": 5,
+              "rank": 6,
               "source_kind": "world_drop",
               "source": "World drop",
-              "dps_delta": -11.19,
+              "dps_delta": -11.81,
               "two_hand": true
             }
           }
@@ -3300,9 +3303,9 @@
               "source": "Kirtonos the Herald"
             },
             "raid": {
-              "item_id": 278220,
-              "rank": 12,
-              "source": "Hyjal Summit: Sylvestris Dusksong"
+              "item_id": 280207,
+              "rank": 7,
+              "source": "Hyjal Summit: Valdrus Blackthorne"
             },
             "rep": {
               "item_id": 19542,
@@ -3351,7 +3354,7 @@
               "item_name": "Crystalstring Hornbow",
               "source_kind": "raid",
               "source": "The Barrow Deeps: Chillhowl",
-              "dps_delta": -5.339531547,
+              "dps_delta": -5.748752847,
               "verified": true
             }
           ],
@@ -3372,51 +3375,51 @@
               "item_id": 279273,
               "rank": 3,
               "source": "Engineering",
-              "dps_delta": -9.59
+              "dps_delta": -9.61
             },
             "dungeon": {
               "item_id": 18680,
               "rank": 7,
               "source": "Scholomance",
-              "dps_delta": -19.75
+              "dps_delta": -19.69
             },
             "quest": {
               "item_id": 19107,
               "rank": 6,
               "source": "The Legend of Korrak",
-              "dps_delta": -19.43
+              "dps_delta": -19.4
             },
             "raid": {
               "item_id": 278666,
               "rank": 2,
               "source": "The Barrow Deeps: Chillhowl",
-              "dps_delta": -5.34
+              "dps_delta": -5.75
             },
             "rep": {
               "item_id": 19558,
               "rank": 8,
               "source": "Warsong Outriders",
-              "dps_delta": -20.82,
+              "dps_delta": -20.83,
               "standing": "revered"
             },
             "vendor": {
               "item_id": 19558,
               "rank": 8,
               "source": "Kelm Hargunth",
-              "dps_delta": -20.82,
+              "dps_delta": -20.83,
               "standing": "revered"
             }
           }
         }
       ],
-      "set_dps": 462.2732519557506,
-      "set_dps_error": 0.4328654975254734,
+      "set_dps": 463.1321661034258,
+      "set_dps_error": 0.42977088021946896,
       "race_sweep": {
         "guide_race": "troll",
         "best_race": "windshaper-skyborne",
-        "margin": 4.546473459153276,
-        "margin_pct": 0.9835034668171695,
-        "error": 0.6191598462441956,
+        "margin": 4.023737279291879,
+        "margin_pct": 0.8688097208072794,
+        "error": 0.6170917441871235,
         "beyond_error": true,
         "score_unit": "dps",
         "iterations": 3000,
@@ -3424,45 +3427,45 @@
         "races": [
           {
             "race": "orc",
-            "score": 462.7414189788656,
-            "error": 0.44108514413305155
+            "score": 462.9136379073828,
+            "error": 0.4364594353166483
           },
           {
             "race": "tauren",
-            "score": 455.6528482080206,
-            "error": 0.4268146672183446
+            "score": 456.02651004618605,
+            "error": 0.4224030693635765
           },
           {
             "race": "troll",
-            "score": 462.2732519557506,
-            "error": 0.4328654975254734
+            "score": 463.1321661034258,
+            "error": 0.42977088021946896
           },
           {
             "race": "windshaper-skyborne",
-            "score": 466.81972541490387,
-            "error": 0.44270348570251894
+            "score": 467.15590338271767,
+            "error": 0.44283090594411895
           }
         ]
       },
       "target_level": 63,
       "filtered_set_dps": {
         "all": {
-          "dps": 462.3,
+          "dps": 463.1,
           "error": 0.4,
           "changed_slots": 0
         },
         "dungeon": {
-          "dps": 346.8,
+          "dps": 347.2,
           "error": 0.3,
           "changed_slots": 15
         },
         "pre_raid": {
           "dps": 429.5,
           "error": 0.4,
-          "changed_slots": 8
+          "changed_slots": 9
         }
       },
-      "no_source_count": 2198,
+      "no_source_count": 2191,
       "no_source_sample": [
         "913 Huge Ogre Sword",
         "1189 Overseer's Ring",
@@ -3480,8 +3483,8 @@
         "3579 Ornate Copper Shoulders",
         "3738 Brewing Rod"
       ],
-      "weights_run_seconds": 4.460229601,
-      "verify_run_seconds": 57.867531999,
+      "weights_run_seconds": 5.579719736,
+      "verify_run_seconds": 65.66666671,
       "coverage": {
         "back": {
           "eligible": 484,
@@ -3490,7 +3493,7 @@
         },
         "chest": {
           "eligible": 747,
-          "sourced": 609,
+          "sourced": 611,
           "rare_spawn_skipped": 20
         },
         "feet": {
@@ -3525,7 +3528,7 @@
         },
         "main_hand": {
           "eligible": 1118,
-          "sourced": 724,
+          "sourced": 726,
           "rare_spawn_skipped": 55
         },
         "neck": {
@@ -3545,17 +3548,17 @@
         },
         "shoulder": {
           "eligible": 471,
-          "sourced": 359,
+          "sourced": 361,
           "rare_spawn_skipped": 5
         },
         "trinket1": {
           "eligible": 201,
-          "sourced": 107,
+          "sourced": 108,
           "rare_spawn_skipped": 1
         },
         "trinket2": {
           "eligible": 201,
-          "sourced": 107,
+          "sourced": 108,
           "rare_spawn_skipped": 1
         },
         "waist": {
@@ -3564,15 +3567,15 @@
           "rare_spawn_skipped": 14
         },
         "wrist": {
-          "eligible": 500,
-          "sourced": 380,
+          "eligible": 501,
+          "sourced": 381,
           "rare_spawn_skipped": 9
         }
       },
-      "reference_dps_per_point": 0.15627417741272967,
+      "reference_dps_per_point": 0.1566942600596937,
       "score_unit": "reference_stat_points",
       "scale_reference_stat": "agility",
-      "haste_scale_factor": 5.925077628934112,
+      "haste_scale_factor": 5.990267587996666,
       "hit_to_cap": {
         "baseline": 8.4,
         "specials": 0.5999999999999996
@@ -3591,34 +3594,34 @@
         {
           "stat": "ranged_attack_power",
           "weight": 1,
-          "error": 0.0011122352222195375,
+          "error": 0.0010861733077033753,
           "insignificant": false,
           "weight_per_percent": 1,
-          "scale_factor": 0.306817413793671,
-          "dps_per_point": 0.26510895890057556,
-          "scale_error": 0.00034125313441162747
+          "scale_factor": 0.3062669348504613,
+          "dps_per_point": 0.2616597188824013,
+          "scale_error": 0.0003326589696666997
         },
         {
           "stat": "agility",
-          "weight": 3.2592674178281205,
-          "error": 0.02607194363583193,
+          "weight": 3.265125569262848,
+          "error": 0.026396958245829032,
           "insignificant": false,
-          "weight_per_percent": 3.2592674178281205,
+          "weight_per_percent": 3.265125569262848,
           "scale_factor": 1,
-          "dps_per_point": 0.8640609919189802,
-          "scale_error": 0.007999326318920311
+          "dps_per_point": 0.8543518385690573,
+          "scale_error": 0.008084515491325668
         },
         {
           "stat": "crit",
-          "weight": 2.589062725239251,
-          "error": 0.052804837888234875,
+          "weight": 2.643885404203717,
+          "error": 0.05570867773466021,
           "insignificant": false,
           "unit": "rating",
           "rating_factor": 14,
-          "weight_per_percent": 36.24687815334951,
-          "scale_factor": 0.7943695295075008,
-          "dps_per_point": 0.6863837236164648,
-          "scale_error": 0.016201443796662274
+          "weight_per_percent": 37.01439565885204,
+          "scale_factor": 0.8097346788413454,
+          "dps_per_point": 0.6917983116212286,
+          "scale_error": 0.017061725974366525
         },
         {
           "stat": "hit",
@@ -3634,23 +3637,23 @@
         },
         {
           "stat": "melee_haste",
-          "weight": 28.620874863613594,
-          "error": 1.836751969021364,
+          "weight": 28.912278363051488,
+          "error": 1.8193785341359554,
           "insignificant": false,
-          "weight_per_percent": 28.620874863613594,
-          "scale_factor": 8.781382806166208,
-          "dps_per_point": 7.587650337916252,
-          "scale_error": 0.5635474889155678
+          "weight_per_percent": 28.912278363051488,
+          "scale_factor": 8.854874873795092,
+          "dps_per_point": 7.5651786287257865,
+          "scale_error": 0.5572154869825444
         },
         {
           "stat": "intellect",
-          "weight": 1.2246779963685281,
-          "error": 0.013988939656179524,
+          "weight": 1.2052179376818843,
+          "error": 0.008463461874857407,
           "insignificant": false,
-          "weight_per_percent": 1.2246779963685281,
-          "scale_factor": 0.3757525355758066,
-          "dps_per_point": 0.32467310860570336,
-          "scale_error": 0.004292050287024726
+          "weight_per_percent": 1.2052179376818843,
+          "scale_factor": 0.36911840360062503,
+          "dps_per_point": 0.3153569867658693,
+          "scale_error": 0.002592078526636317
         },
         {
           "stat": "spell_power",
@@ -3671,7 +3674,7 @@
           "source": "Leatherworking",
           "source_kind": "crafted",
           "enchant_id": 1508,
-          "score": 151.22925779,
+          "score": 151.380314245,
           "verified": true,
           "alternatives": [
             {
@@ -3682,11 +3685,11 @@
               "dps_delta": 0
             },
             {
-              "item_id": 231562,
-              "item_name": "Field Marshal's Chain Greathelm",
-              "source_kind": "vendor",
-              "source": "PvP rank 13 · Field Marshal · Alliance",
-              "dps_delta": -2.353822271
+              "item_id": 227066,
+              "item_name": "Lieutenant Commander's Chain Helm",
+              "source_kind": "pvp",
+              "source": "PvP rank 10 · Lieutenant Commander · Alliance",
+              "dps_delta": -2.023231769
             },
             {
               "item_id": 16939,
@@ -3704,9 +3707,9 @@
               "source": "PvP rank 13 · Field Marshal · Alliance"
             },
             {
-              "item_id": 231562,
-              "source_kind": "vendor",
-              "source": "PvP rank 13 · Field Marshal · Alliance"
+              "item_id": 227066,
+              "source_kind": "pvp",
+              "source": "PvP rank 10 · Lieutenant Commander · Alliance"
             }
           ],
           "by_kind": {
@@ -3714,13 +3717,13 @@
               "item_id": 16677,
               "rank": 10,
               "source": "Scholomance: Darkmaster Gandling",
-              "dps_delta": -18.59
+              "dps_delta": -18.42
             },
             "quest": {
               "item_id": 226887,
               "rank": 7,
               "source": "Saving the Best for Last",
-              "dps_delta": -15.67
+              "dps_delta": -15.55
             },
             "raid": {
               "item_id": 16939,
@@ -3733,7 +3736,7 @@
               "rank": 11,
               "source_kind": "world_drop",
               "source": "World drop",
-              "dps_delta": -18.71
+              "dps_delta": -18.48
             }
           }
         },
@@ -3751,21 +3754,21 @@
               "item_name": "Mark of Fordring",
               "source_kind": "quest",
               "source": "In Dreams",
-              "dps_delta": -2.651089589
+              "dps_delta": -2.616597189
             },
             {
               "item_id": 18404,
               "item_name": "Onyxia Tooth Pendant",
               "source_kind": "quest",
               "source": "Celebrating Good Times",
-              "dps_delta": -3.495495577
+              "dps_delta": -3.43928701
             },
             {
-              "item_id": 19538,
-              "item_name": "Sentinel's Medallion",
-              "source_kind": "rep",
-              "source": "Silverwing Sentinels",
-              "dps_delta": -6.192379772
+              "item_id": 278546,
+              "item_name": "Shockseed Amulet",
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Sylvestris Dusksong",
+              "dps_delta": -6.266180012
             }
           ],
           "runners_up": [
@@ -3785,33 +3788,33 @@
               "item_id": 12929,
               "rank": 14,
               "source": "Blackrock Spire: Pyroguard Emberseer",
-              "dps_delta": -9.54
+              "dps_delta": -9.42
             },
             "quest": {
               "item_id": 15411,
               "rank": 2,
               "source": "In Dreams",
-              "dps_delta": -2.65
+              "dps_delta": -2.62
             },
             "rep": {
               "item_id": 19538,
-              "rank": 4,
+              "rank": 5,
               "source": "Silverwing Sentinels",
-              "dps_delta": -6.19,
+              "dps_delta": -6.29,
               "standing": "honored"
             },
             "vendor": {
               "item_id": 19538,
-              "rank": 4,
+              "rank": 5,
               "source": "Illiyana Moonblaze",
-              "dps_delta": -6.19,
+              "dps_delta": -6.29,
               "standing": "honored"
             },
             "world": {
               "item_id": 17111,
               "rank": 6,
               "source": "Lord Kazzak",
-              "dps_delta": -7.92
+              "dps_delta": -8
             }
           }
         },
@@ -3821,7 +3824,7 @@
           "item_name": "Theramore Pauldrons",
           "source": "Theramore Expeditionary Force",
           "source_kind": "rep",
-          "score": 124.247098435,
+          "score": 125.172786029,
           "verified": true,
           "ties": [
             {
@@ -3842,14 +3845,14 @@
               "item_name": "Field Marshal's Chain Spaulders",
               "source_kind": "vendor",
               "source": "PvP rank 13 · Field Marshal · Alliance",
-              "dps_delta": -7.226702037
+              "dps_delta": -7.385958334
             },
             {
               "item_id": 231576,
               "item_name": "Field Marshal's Chain Shoulders",
               "source_kind": "vendor",
               "source": "PvP rank 13 · Field Marshal · Alliance",
-              "dps_delta": -7.226702037
+              "dps_delta": -7.385958334
             }
           ],
           "runners_up": [
@@ -3873,39 +3876,39 @@
               "item_id": 273902,
               "rank": 11,
               "source": "Leatherworking",
-              "dps_delta": -13.99
+              "dps_delta": -14.07
             },
             "dungeon": {
               "item_id": 18742,
               "rank": 6,
               "source": "Stratholme: Crimson Sorcerer",
-              "dps_delta": -11.98
+              "dps_delta": -12.06
             },
             "quest": {
               "item_id": 15822,
               "rank": 14,
               "source": "Runecloth",
-              "dps_delta": -17.39
+              "dps_delta": -17.37
             },
             "raid": {
               "item_id": 278410,
               "rank": 12,
               "source": "Hyjal Summit: Tracker Stillwind",
-              "dps_delta": -16.3
+              "dps_delta": -16.38
             },
             "vendor": {
               "item_id": 20059,
               "rank": 3,
               "source": "Samuel Hawke",
-              "dps_delta": -9.43,
+              "dps_delta": -9.52,
               "standing": "exalted"
             },
             "world": {
               "item_id": 13116,
-              "rank": 8,
+              "rank": 7,
               "source_kind": "world_drop",
               "source": "World drop",
-              "dps_delta": -12.63
+              "dps_delta": -12.7
             }
           }
         },
@@ -3924,21 +3927,21 @@
               "item_name": "Cape of the Black Baron",
               "source_kind": "dungeon",
               "source": "Stratholme: Baron Rivendare",
-              "dps_delta": -3.397337354
+              "dps_delta": -3.363865681
             },
             {
               "item_id": 278962,
               "item_name": "Omenfur Pelt",
               "source_kind": "raid",
               "source": "The Barrow Deeps: Elder Tangleclaw",
-              "dps_delta": -6.107333557
+              "dps_delta": -6.034004543
             },
             {
               "item_id": 22269,
               "item_name": "Shadow Prowler's Cloak",
               "source_kind": "dungeon",
               "source": "Blackrock Spire: General Drakkisath",
-              "dps_delta": -7.835455541
+              "dps_delta": -7.74270822
             }
           ],
           "runners_up": [
@@ -3958,38 +3961,38 @@
               "item_id": 279269,
               "rank": 15,
               "source": "Tailoring",
-              "dps_delta": -12.05
+              "dps_delta": -11.73
             },
             "dungeon": {
               "item_id": 13340,
               "rank": 2,
               "source": "Stratholme: Baron Rivendare",
-              "dps_delta": -3.4
+              "dps_delta": -3.36
             },
             "pvp": {
               "item_id": 16337,
-              "rank": 16,
+              "rank": 18,
               "source": "PvP rank 5 · Sergeant Major · Alliance",
-              "dps_delta": -12.15
+              "dps_delta": -12.05
             },
             "quest": {
               "item_id": 15789,
-              "rank": 17,
+              "rank": 16,
               "source": "Strange Sources",
-              "dps_delta": -12.16
+              "dps_delta": -12.01
             },
             "rep": {
               "item_id": 20073,
-              "rank": 5,
+              "rank": 6,
               "source": "The League of Arathor",
-              "dps_delta": -8.33,
+              "dps_delta": -8.24,
               "standing": "exalted"
             },
             "vendor": {
               "item_id": 20073,
-              "rank": 5,
+              "rank": 6,
               "source": "Samuel Hawke",
-              "dps_delta": -8.33,
+              "dps_delta": -8.24,
               "standing": "exalted"
             },
             "world": {
@@ -3997,7 +4000,7 @@
               "rank": 8,
               "source_kind": "world_drop",
               "source": "World drop",
-              "dps_delta": -8.7
+              "dps_delta": -8.6
             }
           }
         },
@@ -4008,7 +4011,7 @@
           "source": "Leatherworking",
           "source_kind": "crafted",
           "enchant_id": 1891,
-          "score": 156.839772613,
+          "score": 157.824041722,
           "verified": true,
           "alternatives": [
             {
@@ -4049,15 +4052,15 @@
           "by_kind": {
             "dungeon": {
               "item_id": 11726,
-              "rank": 6,
+              "rank": 7,
               "source": "Blackrock Depths: Gorosh the Dervish",
-              "dps_delta": -15.07
+              "dps_delta": -14.81
             },
             "pvp": {
               "item_id": 220828,
               "rank": 8,
               "source": "PvP rank 6 · Knight · Alliance",
-              "dps_delta": -15.76
+              "dps_delta": -15.64
             },
             "quest": {
               "item_id": 226886,
@@ -4075,14 +4078,14 @@
               "item_id": 220828,
               "rank": 8,
               "source": "PvP rank 6 · Knight · Alliance",
-              "dps_delta": -15.76
+              "dps_delta": -15.64
             },
             "world": {
               "item_id": 14670,
-              "rank": 15,
+              "rank": 17,
               "source_kind": "world_drop",
               "source": "World drop",
-              "dps_delta": -20.84
+              "dps_delta": -20.79
             }
           }
         },
@@ -4093,7 +4096,7 @@
           "source": "Hyjal Summit: Gharalis the Abyssal",
           "source_kind": "raid",
           "enchant_id": 1883,
-          "score": 68.148278685,
+          "score": 68.242009108,
           "verified": true,
           "alternatives": [
             {
@@ -4108,14 +4111,14 @@
               "item_name": "Forest Stalker's Bracers",
               "source_kind": "rep",
               "source": "Silverwing Sentinels",
-              "dps_delta": -1.649560367
+              "dps_delta": -1.623499986
             },
             {
               "item_id": 226885,
               "item_name": "Beastmaster's Bindings",
               "source_kind": "quest",
               "source": "An Earnest Proposition",
-              "dps_delta": -1.969031582
+              "dps_delta": -1.979056595
             }
           ],
           "runners_up": [
@@ -4135,45 +4138,45 @@
               "item_id": 20481,
               "rank": 15,
               "source": "Leatherworking",
-              "dps_delta": -7.37
+              "dps_delta": -7.33
             },
             "dungeon": {
               "item_id": 16681,
               "rank": 8,
               "source": "Stratholme: Fleshflayer Ghoul",
-              "dps_delta": -5.11
+              "dps_delta": -5.04
             },
             "pvp": {
               "item_id": 18448,
-              "rank": 107,
+              "rank": 108,
               "source": "PvP rank 5 · Sergeant Major · Alliance",
-              "dps_delta": -15.79
+              "dps_delta": -15.65
             },
             "quest": {
               "item_id": 226885,
               "rank": 3,
               "source": "An Earnest Proposition",
-              "dps_delta": -1.97
+              "dps_delta": -1.98
             },
             "rep": {
               "item_id": 19587,
               "rank": 2,
               "source": "Silverwing Sentinels",
-              "dps_delta": -1.65,
+              "dps_delta": -1.62,
               "standing": "exalted"
             },
             "vendor": {
               "item_id": 19587,
               "rank": 2,
               "source": "Illiyana Moonblaze",
-              "dps_delta": -1.65,
+              "dps_delta": -1.62,
               "standing": "exalted"
             },
             "world": {
               "item_id": 19135,
               "rank": 6,
               "source": "Lord Kazzak",
-              "dps_delta": -4.24
+              "dps_delta": -4.07
             }
           }
         },
@@ -4191,14 +4194,14 @@
               "item_name": "Marshal's Chain Vices",
               "source_kind": "vendor",
               "source": "PvP rank 12 · Marshal · Alliance",
-              "dps_delta": -8.106423929
+              "dps_delta": -7.964323912
             },
             {
               "item_id": 231560,
               "item_name": "Marshal's Chain Grips",
               "source_kind": "pvp",
               "source": "PvP rank 12 · Marshal · Alliance",
-              "dps_delta": -11.778697744
+              "dps_delta": -11.605680321
             },
             {
               "item_id": 273901,
@@ -4232,38 +4235,38 @@
               "item_id": 22410,
               "rank": 7,
               "source": "Stratholme: Baron Rivendare",
-              "dps_delta": -17.93
+              "dps_delta": -17.87
             },
             "pvp": {
               "item_id": 220829,
               "rank": 20,
               "source": "PvP rank 5 · Sergeant Major · Alliance",
-              "dps_delta": -23.33
+              "dps_delta": -23.18
             },
             "quest": {
               "item_id": 226883,
               "rank": 10,
               "source": "Just Compensation",
-              "dps_delta": -21.82
+              "dps_delta": -21.74
             },
             "rep": {
               "item_id": 271948,
               "rank": 3,
               "source": "Theramore Expeditionary Force",
-              "dps_delta": -13.83,
+              "dps_delta": -13.78,
               "standing": "exalted"
             },
             "vendor": {
               "item_id": 220829,
               "rank": 20,
               "source": "PvP rank 5 · Sergeant Major · Alliance",
-              "dps_delta": -23.33
+              "dps_delta": -23.18
             },
             "world": {
               "item_id": 18544,
               "rank": 4,
               "source": "Lord Kazzak",
-              "dps_delta": -13.93
+              "dps_delta": -13.9
             }
           }
         },
@@ -4273,7 +4276,7 @@
           "item_name": "Ranger's Belt",
           "source": "Pix Xizzix",
           "source_kind": "vendor",
-          "score": 95.367909977,
+          "score": 95.23606479,
           "verified": true,
           "alternatives": [
             {
@@ -4281,21 +4284,21 @@
               "item_name": "Belt of Endless Marches",
               "source_kind": "raid",
               "source": "Hyjal Summit: Vaelorian",
-              "dps_delta": -0.219916668
+              "dps_delta": -0.183438244
             },
             {
               "item_id": 16464,
               "item_name": "Marshal's Chain Girdle",
               "source_kind": "pvp",
               "source": "PvP rank 12 · Marshal · Alliance",
-              "dps_delta": -3.885673517
+              "dps_delta": -3.864683084
             },
             {
               "item_id": 22325,
               "item_name": "Belt of the Trickster",
               "source_kind": "dungeon",
               "source": "Blackrock Spire: Mor Grayhoof",
-              "dps_delta": -6.273545504
+              "dps_delta": -6.123701492
             }
           ],
           "runners_up": [
@@ -4315,38 +4318,38 @@
               "item_id": 252588,
               "rank": 11,
               "source": "Leatherworking",
-              "dps_delta": -9.94
+              "dps_delta": -9.8
             },
             "dungeon": {
               "item_id": 22325,
               "rank": 3,
               "source": "Blackrock Spire: Mor Grayhoof",
-              "dps_delta": -6.27
+              "dps_delta": -6.12
             },
             "quest": {
               "item_id": 226888,
               "rank": 8,
               "source": "Just Compensation",
-              "dps_delta": -8.21
+              "dps_delta": -8.1
             },
             "raid": {
               "item_id": 278256,
               "rank": 2,
               "source": "Hyjal Summit: Vaelorian",
-              "dps_delta": -0.22
+              "dps_delta": -0.18
             },
             "rep": {
               "item_id": 20043,
               "rank": 4,
               "source": "The League of Arathor",
-              "dps_delta": -6.66,
+              "dps_delta": -6.34,
               "standing": "honored"
             },
             "world": {
               "item_id": 19134,
-              "rank": 10,
+              "rank": 9,
               "source": "Lord Kazzak",
-              "dps_delta": -9.83
+              "dps_delta": -9.56
             }
           }
         },
@@ -4357,7 +4360,7 @@
           "source": "Illiyana Moonblaze",
           "source_kind": "vendor",
           "enchant_id": 1508,
-          "score": 186.568115931,
+          "score": 188.308186242,
           "verified": true,
           "alternatives": [
             {
@@ -4365,14 +4368,14 @@
               "item_name": "Marshal's Chain Legguards",
               "source_kind": "pvp",
               "source": "PvP rank 12 · Marshal · Alliance",
-              "dps_delta": -6.577355819
+              "dps_delta": -6.75524436
             },
             {
               "item_id": 237818,
               "item_name": "Sentinel's Leather Pants",
               "source_kind": "vendor",
               "source": "Illiyana Moonblaze",
-              "dps_delta": -6.912487935
+              "dps_delta": -6.834814709
             },
             {
               "item_id": 278436,
@@ -4400,25 +4403,25 @@
               "item_id": 273900,
               "rank": 7,
               "source": "Leatherworking",
-              "dps_delta": -16.73
+              "dps_delta": -16.82
             },
             "dungeon": {
               "item_id": 18736,
               "rank": 11,
               "source": "Stratholme: Fleshflayer Ghoul",
-              "dps_delta": -23.54
+              "dps_delta": -23.64
             },
             "pvp": {
               "item_id": 220832,
               "rank": 13,
               "source": "PvP rank 6 · Knight · Alliance",
-              "dps_delta": -24.51
+              "dps_delta": -24.47
             },
             "quest": {
               "item_id": 12903,
               "rank": 10,
               "source": "Legplates of the Chromatic Defier",
-              "dps_delta": -20.4
+              "dps_delta": -20.58
             },
             "raid": {
               "item_id": 278436,
@@ -4430,14 +4433,14 @@
               "item_id": 22748,
               "rank": 4,
               "source": "Silverwing Sentinels",
-              "dps_delta": -9.61,
+              "dps_delta": -9.69,
               "standing": "exalted"
             },
             "world": {
               "item_id": 20617,
               "rank": 6,
               "source": "Emeriss",
-              "dps_delta": -15.75
+              "dps_delta": -16.03
             }
           }
         },
@@ -4448,7 +4451,7 @@
           "source": "The Barrow Deeps: Amethrax",
           "source_kind": "raid",
           "enchant_id": 1887,
-          "score": 114.469296181,
+          "score": 115.377409321,
           "verified": true,
           "alternatives": [
             {
@@ -4464,14 +4467,14 @@
               "item_name": "Marshal's Chain Boots",
               "source_kind": "vendor",
               "source": "PvP rank 12 · Marshal · Alliance",
-              "dps_delta": -4.959192169
+              "dps_delta": -5.138259805
             },
             {
               "item_id": 231579,
               "item_name": "Marshal's Chain Greaves",
               "source_kind": "vendor",
               "source": "PvP rank 12 · Marshal · Alliance",
-              "dps_delta": -4.959192169
+              "dps_delta": -5.138259805
             }
           ],
           "runners_up": [
@@ -4491,46 +4494,46 @@
               "item_id": 275618,
               "rank": 14,
               "source": "Leatherworking",
-              "dps_delta": -13.36
+              "dps_delta": -13.41
             },
             "dungeon": {
-              "item_id": 16675,
+              "item_id": 280078,
               "rank": 4,
-              "source": "Stratholme: Nerub'enkan",
-              "dps_delta": -11.23
+              "source": "Blackmaw Hold: Gortek the Apprentice",
+              "dps_delta": -11.11
             },
             "pvp": {
               "item_id": 220837,
               "rank": 26,
               "source": "PvP rank 5 · Sergeant Major · Alliance",
-              "dps_delta": -17.39
+              "dps_delta": -17.37
             },
             "quest": {
               "item_id": 15861,
               "rank": 33,
               "source": "Delivery to Ridgewell",
-              "dps_delta": -18.25
+              "dps_delta": -18.23
             },
             "rep": {
               "item_id": 20050,
-              "rank": 17,
+              "rank": 18,
               "source": "The League of Arathor",
-              "dps_delta": -14.79,
+              "dps_delta": -14.85,
               "standing": "revered"
             },
             "vendor": {
               "item_id": 20050,
-              "rank": 17,
+              "rank": 18,
               "source": "Samuel Hawke",
-              "dps_delta": -14.79,
+              "dps_delta": -14.85,
               "standing": "revered"
             },
             "world": {
               "item_id": 13125,
-              "rank": 19,
+              "rank": 17,
               "source_kind": "world_drop",
               "source": "World drop",
-              "dps_delta": -14.79
+              "dps_delta": -14.81
             }
           }
         },
@@ -4547,14 +4550,14 @@
               "item_name": "Ring of Entropy",
               "source_kind": "world",
               "source": "Lord Kazzak",
-              "dps_delta": -7.920556977
+              "dps_delta": -7.842964946
             },
             {
               "item_id": 19325,
               "item_name": "Don Julio's Band",
               "source_kind": "rep",
               "source": "Stormpike Guard",
-              "dps_delta": -8.429781965
+              "dps_delta": -8.279369709
             },
             {
               "item_id": 11669,
@@ -4579,35 +4582,35 @@
           ],
           "by_kind": {
             "dungeon": {
-              "item_id": 18701,
+              "item_id": 13098,
               "rank": 6,
-              "source": "Scholomance: Scholomance Handler",
-              "dps_delta": -8.79
+              "source": "Blackrock Spire: General Drakkisath",
+              "dps_delta": -8.8
             },
             "quest": {
               "item_id": 18403,
               "rank": 5,
               "source": "Celebrating Good Times",
-              "dps_delta": -8.57
+              "dps_delta": -8.47
             },
             "rep": {
               "item_id": 19325,
               "rank": 4,
               "source": "Stormpike Guard",
-              "dps_delta": -8.43,
+              "dps_delta": -8.28,
               "standing": "exalted"
             },
             "vendor": {
               "item_id": 272408,
               "rank": 9,
               "source": "Pix Xizzix",
-              "dps_delta": -9.65
+              "dps_delta": -9.67
             },
             "world": {
               "item_id": 20624,
               "rank": 2,
               "source": "Emeriss",
-              "dps_delta": -3.61
+              "dps_delta": -3.69
             }
           }
         },
@@ -4632,14 +4635,14 @@
               "item_name": "Don Julio's Band",
               "source_kind": "rep",
               "source": "Stormpike Guard",
-              "dps_delta": -4.824383275
+              "dps_delta": -4.592976183
             },
             {
               "item_id": 18403,
               "item_name": "Dragonslayer's Signet",
               "source_kind": "quest",
               "source": "Celebrating Good Times",
-              "dps_delta": -4.964504505
+              "dps_delta": -4.787285393
             }
           ],
           "runners_up": [
@@ -4659,25 +4662,25 @@
           ],
           "by_kind": {
             "dungeon": {
-              "item_id": 18701,
+              "item_id": 13098,
               "rank": 6,
-              "source": "Scholomance: Scholomance Handler",
-              "dps_delta": -5.18,
+              "source": "Blackrock Spire: General Drakkisath",
+              "dps_delta": -5.12,
               "not_with": [
-                18701
+                13098
               ],
               "next": {
-                "item_id": 13098,
+                "item_id": 18701,
                 "rank": 7,
-                "source": "Blackrock Spire: General Drakkisath",
-                "dps_delta": -5.35
+                "source": "Scholomance: Scholomance Handler",
+                "dps_delta": -5.13
               }
             },
             "quest": {
               "item_id": 18403,
               "rank": 5,
               "source": "Celebrating Good Times",
-              "dps_delta": -4.96,
+              "dps_delta": -4.79,
               "not_with": [
                 18403
               ],
@@ -4685,7 +4688,7 @@
                 "item_id": 9533,
                 "rank": 8,
                 "source": "Divino-matic Rod",
-                "dps_delta": -6.05
+                "dps_delta": -5.98
               }
             },
             "raid": {
@@ -4698,7 +4701,7 @@
               ],
               "next": {
                 "item_id": 278547,
-                "rank": 10,
+                "rank": 12,
                 "source": "Hyjal Summit: Sylvestris Dusksong",
                 "dps_delta": -6.47
               }
@@ -4707,7 +4710,7 @@
               "item_id": 19325,
               "rank": 4,
               "source": "Stormpike Guard",
-              "dps_delta": -4.82,
+              "dps_delta": -4.59,
               "standing": "exalted",
               "not_with": [
                 19325
@@ -4716,7 +4719,7 @@
                 "item_id": 19514,
                 "rank": 22,
                 "source": "Silverwing Sentinels",
-                "dps_delta": -8.64,
+                "dps_delta": -8.54,
                 "standing": "honored"
               }
             },
@@ -4724,7 +4727,7 @@
               "item_id": 272408,
               "rank": 9,
               "source": "Pix Xizzix",
-              "dps_delta": -6.05,
+              "dps_delta": -5.98,
               "not_with": [
                 272408
               ],
@@ -4732,7 +4735,7 @@
                 "item_id": 19514,
                 "rank": 22,
                 "source": "Illiyana Moonblaze",
-                "dps_delta": -8.64,
+                "dps_delta": -8.54,
                 "standing": "honored"
               }
             },
@@ -4982,7 +4985,7 @@
               "item_name": "Blackmaw Chopper",
               "source_kind": "raid",
               "source": "The Barrow Deeps: Elder Tangleclaw",
-              "dps_delta": -6.483003165
+              "dps_delta": -6.542926374
             },
             {
               "item_id": 20578,
@@ -5011,28 +5014,28 @@
               "item_id": 250619,
               "rank": 3,
               "source": "Blacksmithing",
-              "dps_delta": -9.67,
+              "dps_delta": -9.64,
               "two_hand": true
             },
             "dungeon": {
               "item_id": 18725,
               "rank": 5,
               "source": "Stratholme: Magistrate Barthilas",
-              "dps_delta": -13.36,
+              "dps_delta": -13.1,
               "two_hand": true
             },
             "quest": {
               "item_id": 19106,
               "rank": 10,
               "source": "Korrak the Bloodrager",
-              "dps_delta": -19.67,
+              "dps_delta": -19.5,
               "two_hand": true
             },
             "rep": {
               "item_id": 20069,
               "rank": 6,
               "source": "The League of Arathor",
-              "dps_delta": -13.73,
+              "dps_delta": -13.34,
               "two_hand": true,
               "standing": "exalted"
             },
@@ -5040,7 +5043,7 @@
               "item_id": 20069,
               "rank": 6,
               "source": "Samuel Hawke",
-              "dps_delta": -13.73,
+              "dps_delta": -13.34,
               "two_hand": true,
               "standing": "exalted"
             },
@@ -5048,7 +5051,7 @@
               "item_id": 18542,
               "rank": 11,
               "source": "Azuregos",
-              "dps_delta": -20.53,
+              "dps_delta": -20.36,
               "two_hand": true
             }
           }
@@ -5069,13 +5072,13 @@
             },
             "quest": {
               "item_id": 15806,
-              "rank": 18,
+              "rank": 19,
               "source": "Kirtonos the Herald"
             },
             "raid": {
-              "item_id": 278220,
-              "rank": 9,
-              "source": "Hyjal Summit: Sylvestris Dusksong"
+              "item_id": 280207,
+              "rank": 6,
+              "source": "Hyjal Summit: Valdrus Blackthorne"
             },
             "rep": {
               "item_id": 19546,
@@ -5152,32 +5155,32 @@
               "item_id": 18680,
               "rank": 7,
               "source": "Scholomance",
-              "dps_delta": -32.93
+              "dps_delta": -32.48
             },
             "quest": {
               "item_id": 19107,
               "rank": 6,
               "source": "Korrak the Bloodrager",
-              "dps_delta": -32.59
+              "dps_delta": -32.15
             },
             "raid": {
               "item_id": 278666,
               "rank": 3,
               "source": "The Barrow Deeps: Chillhowl",
-              "dps_delta": -17.93
+              "dps_delta": -17.69
             },
             "rep": {
               "item_id": 19562,
               "rank": 8,
               "source": "Silverwing Sentinels",
-              "dps_delta": -35.11,
+              "dps_delta": -34.64,
               "standing": "revered"
             },
             "vendor": {
               "item_id": 19562,
               "rank": 8,
               "source": "Illiyana Moonblaze",
-              "dps_delta": -35.11,
+              "dps_delta": -34.64,
               "standing": "revered"
             }
           }
@@ -5226,17 +5229,17 @@
           "changed_slots": 0
         },
         "dungeon": {
-          "dps": 850.7,
-          "error": 0.8,
+          "dps": 841.1,
+          "error": 0.7,
           "changed_slots": 15
         },
         "pre_raid": {
-          "dps": 1015.5,
+          "dps": 1014.9,
           "error": 0.8,
           "changed_slots": 8
         }
       },
-      "no_source_count": 2199,
+      "no_source_count": 2192,
       "no_source_sample": [
         "913 Huge Ogre Sword",
         "1189 Overseer's Ring",
@@ -5254,8 +5257,8 @@
         "3738 Brewing Rod",
         "4081 Blackforge Leggings"
       ],
-      "weights_run_seconds": 4.12657833,
-      "verify_run_seconds": 56.495371705000004,
+      "weights_run_seconds": 5.205658719,
+      "verify_run_seconds": 64.994475529,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -5264,7 +5267,7 @@
         },
         "chest": {
           "eligible": 751,
-          "sourced": 615,
+          "sourced": 617,
           "rare_spawn_skipped": 20
         },
         "feet": {
@@ -5299,7 +5302,7 @@
         },
         "main_hand": {
           "eligible": 1120,
-          "sourced": 716,
+          "sourced": 718,
           "rare_spawn_skipped": 55
         },
         "neck": {
@@ -5319,17 +5322,17 @@
         },
         "shoulder": {
           "eligible": 471,
-          "sourced": 359,
+          "sourced": 361,
           "rare_spawn_skipped": 5
         },
         "trinket1": {
           "eligible": 201,
-          "sourced": 107,
+          "sourced": 108,
           "rare_spawn_skipped": 1
         },
         "trinket2": {
           "eligible": 201,
-          "sourced": 107,
+          "sourced": 108,
           "rare_spawn_skipped": 1
         },
         "waist": {
@@ -5338,15 +5341,15 @@
           "rare_spawn_skipped": 14
         },
         "wrist": {
-          "eligible": 496,
-          "sourced": 367,
+          "eligible": 497,
+          "sourced": 368,
           "rare_spawn_skipped": 9
         }
       },
-      "reference_dps_per_point": 0.26510895890057556,
+      "reference_dps_per_point": 0.2616597188824013,
       "score_unit": "reference_stat_points",
       "scale_reference_stat": "agility",
-      "haste_scale_factor": 8.781382806166208,
+      "haste_scale_factor": 8.854874873795092,
       "hit_to_cap": {
         "baseline": 6,
         "specials": 3
@@ -5365,34 +5368,34 @@
         {
           "stat": "ranged_attack_power",
           "weight": 1,
-          "error": 0.0011122352222195375,
+          "error": 0.0010861733077033753,
           "insignificant": false,
           "weight_per_percent": 1,
-          "scale_factor": 0.306817413793671,
-          "dps_per_point": 0.26510895890057556,
-          "scale_error": 0.00034125313441162747
+          "scale_factor": 0.3062669348504613,
+          "dps_per_point": 0.2616597188824013,
+          "scale_error": 0.0003326589696666997
         },
         {
           "stat": "agility",
-          "weight": 3.2592674178281205,
-          "error": 0.02607194363583193,
+          "weight": 3.265125569262848,
+          "error": 0.026396958245829032,
           "insignificant": false,
-          "weight_per_percent": 3.2592674178281205,
+          "weight_per_percent": 3.265125569262848,
           "scale_factor": 1,
-          "dps_per_point": 0.8640609919189802,
-          "scale_error": 0.007999326318920311
+          "dps_per_point": 0.8543518385690573,
+          "scale_error": 0.008084515491325668
         },
         {
           "stat": "crit",
-          "weight": 2.589062725239251,
-          "error": 0.052804837888234875,
+          "weight": 2.643885404203717,
+          "error": 0.05570867773466021,
           "insignificant": false,
           "unit": "rating",
           "rating_factor": 14,
-          "weight_per_percent": 36.24687815334951,
-          "scale_factor": 0.7943695295075008,
-          "dps_per_point": 0.6863837236164648,
-          "scale_error": 0.016201443796662274
+          "weight_per_percent": 37.01439565885204,
+          "scale_factor": 0.8097346788413454,
+          "dps_per_point": 0.6917983116212286,
+          "scale_error": 0.017061725974366525
         },
         {
           "stat": "hit",
@@ -5408,23 +5411,23 @@
         },
         {
           "stat": "melee_haste",
-          "weight": 28.620874863613594,
-          "error": 1.836751969021364,
+          "weight": 28.912278363051488,
+          "error": 1.8193785341359554,
           "insignificant": false,
-          "weight_per_percent": 28.620874863613594,
-          "scale_factor": 8.781382806166208,
-          "dps_per_point": 7.587650337916252,
-          "scale_error": 0.5635474889155678
+          "weight_per_percent": 28.912278363051488,
+          "scale_factor": 8.854874873795092,
+          "dps_per_point": 7.5651786287257865,
+          "scale_error": 0.5572154869825444
         },
         {
           "stat": "intellect",
-          "weight": 1.2246779963685281,
-          "error": 0.013988939656179524,
+          "weight": 1.2052179376818843,
+          "error": 0.008463461874857407,
           "insignificant": false,
-          "weight_per_percent": 1.2246779963685281,
-          "scale_factor": 0.3757525355758066,
-          "dps_per_point": 0.32467310860570336,
-          "scale_error": 0.004292050287024726
+          "weight_per_percent": 1.2052179376818843,
+          "scale_factor": 0.36911840360062503,
+          "dps_per_point": 0.3153569867658693,
+          "scale_error": 0.002592078526636317
         },
         {
           "stat": "spell_power",
@@ -5445,7 +5448,7 @@
           "source": "Leatherworking",
           "source_kind": "crafted",
           "enchant_id": 1508,
-          "score": 151.22925779,
+          "score": 151.380314245,
           "verified": true,
           "alternatives": [
             {
@@ -5488,13 +5491,13 @@
               "item_id": 16677,
               "rank": 10,
               "source": "Scholomance: Darkmaster Gandling",
-              "dps_delta": -18.59
+              "dps_delta": -18.42
             },
             "quest": {
               "item_id": 226887,
               "rank": 7,
               "source": "Saving the Best for Last",
-              "dps_delta": -15.67
+              "dps_delta": -15.55
             },
             "raid": {
               "item_id": 16939,
@@ -5507,7 +5510,7 @@
               "rank": 11,
               "source_kind": "world_drop",
               "source": "World drop",
-              "dps_delta": -18.71
+              "dps_delta": -18.48
             }
           }
         },
@@ -5525,21 +5528,21 @@
               "item_name": "Mark of Fordring",
               "source_kind": "quest",
               "source": "In Dreams",
-              "dps_delta": -2.651089589
+              "dps_delta": -2.616597189
             },
             {
               "item_id": 18404,
               "item_name": "Onyxia Tooth Pendant",
               "source_kind": "quest",
               "source": "For All To See",
-              "dps_delta": -3.495495577
+              "dps_delta": -3.43928701
             },
             {
-              "item_id": 19534,
-              "item_name": "Scout's Medallion",
-              "source_kind": "rep",
-              "source": "Warsong Outriders",
-              "dps_delta": -6.192379772
+              "item_id": 278546,
+              "item_name": "Shockseed Amulet",
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Sylvestris Dusksong",
+              "dps_delta": -6.266180012
             }
           ],
           "runners_up": [
@@ -5559,33 +5562,33 @@
               "item_id": 12929,
               "rank": 14,
               "source": "Blackrock Spire: Pyroguard Emberseer",
-              "dps_delta": -9.54
+              "dps_delta": -9.42
             },
             "quest": {
               "item_id": 15411,
               "rank": 2,
               "source": "In Dreams",
-              "dps_delta": -2.65
+              "dps_delta": -2.62
             },
             "rep": {
               "item_id": 19534,
-              "rank": 4,
+              "rank": 5,
               "source": "Warsong Outriders",
-              "dps_delta": -6.19,
+              "dps_delta": -6.29,
               "standing": "honored"
             },
             "vendor": {
               "item_id": 19534,
-              "rank": 4,
+              "rank": 5,
               "source": "Kelm Hargunth",
-              "dps_delta": -6.19,
+              "dps_delta": -6.29,
               "standing": "honored"
             },
             "world": {
               "item_id": 17111,
               "rank": 6,
               "source": "Lord Kazzak",
-              "dps_delta": -7.92
+              "dps_delta": -8
             }
           }
         },
@@ -5595,7 +5598,7 @@
           "item_name": "Darkspear Pauldrons",
           "source": "Creeg Bothunk",
           "source_kind": "vendor",
-          "score": 124.247098435,
+          "score": 125.172786029,
           "verified": true,
           "ties": [
             {
@@ -5616,14 +5619,14 @@
               "item_name": "Warlord's Chain Shoulders",
               "source_kind": "pvp",
               "source": "PvP rank 13 · Warlord · Horde",
-              "dps_delta": -7.226702037
+              "dps_delta": -7.385958334
             },
             {
               "item_id": 227069,
               "item_name": "Champion's Chain Shoulders",
               "source_kind": "pvp",
               "source": "PvP rank 10 · Champion · Horde",
-              "dps_delta": -7.776548927
+              "dps_delta": -7.689166547
             }
           ],
           "runners_up": [
@@ -5647,39 +5650,39 @@
               "item_id": 273902,
               "rank": 11,
               "source": "Leatherworking",
-              "dps_delta": -13.99
+              "dps_delta": -14.07
             },
             "dungeon": {
               "item_id": 18742,
               "rank": 6,
               "source": "Stratholme: Crimson Sorcerer",
-              "dps_delta": -11.98
+              "dps_delta": -12.06
             },
             "quest": {
               "item_id": 15822,
               "rank": 14,
               "source": "Runecloth",
-              "dps_delta": -17.39
+              "dps_delta": -17.37
             },
             "raid": {
               "item_id": 278410,
               "rank": 12,
               "source": "Hyjal Summit: Tracker Stillwind",
-              "dps_delta": -16.3
+              "dps_delta": -16.38
             },
             "rep": {
               "item_id": 20194,
               "rank": 3,
               "source": "The Defilers",
-              "dps_delta": -9.43,
+              "dps_delta": -9.52,
               "standing": "exalted"
             },
             "world": {
               "item_id": 13116,
-              "rank": 8,
+              "rank": 7,
               "source_kind": "world_drop",
               "source": "World drop",
-              "dps_delta": -12.63
+              "dps_delta": -12.7
             }
           }
         },
@@ -5698,21 +5701,21 @@
               "item_name": "Cape of the Black Baron",
               "source_kind": "dungeon",
               "source": "Stratholme: Baron Rivendare",
-              "dps_delta": -3.397337354
+              "dps_delta": -3.363865681
             },
             {
               "item_id": 278962,
               "item_name": "Omenfur Pelt",
               "source_kind": "raid",
               "source": "The Barrow Deeps: Elder Tangleclaw",
-              "dps_delta": -6.107333557
+              "dps_delta": -6.034004543
             },
             {
               "item_id": 22269,
               "item_name": "Shadow Prowler's Cloak",
               "source_kind": "dungeon",
               "source": "Blackrock Spire: General Drakkisath",
-              "dps_delta": -7.835455541
+              "dps_delta": -7.74270822
             }
           ],
           "runners_up": [
@@ -5732,32 +5735,32 @@
               "item_id": 279269,
               "rank": 15,
               "source": "Tailoring",
-              "dps_delta": -12.05
+              "dps_delta": -11.73
             },
             "dungeon": {
               "item_id": 13340,
               "rank": 2,
               "source": "Stratholme: Baron Rivendare",
-              "dps_delta": -3.4
+              "dps_delta": -3.36
             },
             "quest": {
               "item_id": 15789,
               "rank": 16,
               "source": "Strange Sources",
-              "dps_delta": -12.16
+              "dps_delta": -12.01
             },
             "rep": {
               "item_id": 20068,
-              "rank": 5,
+              "rank": 6,
               "source": "The Defilers",
-              "dps_delta": -8.33,
+              "dps_delta": -8.24,
               "standing": "exalted"
             },
             "vendor": {
               "item_id": 20068,
-              "rank": 5,
+              "rank": 6,
               "source": "Rutherford Twing",
-              "dps_delta": -8.33,
+              "dps_delta": -8.24,
               "standing": "exalted"
             },
             "world": {
@@ -5765,7 +5768,7 @@
               "rank": 8,
               "source_kind": "world_drop",
               "source": "World drop",
-              "dps_delta": -8.7
+              "dps_delta": -8.6
             }
           }
         },
@@ -5776,7 +5779,7 @@
           "source": "Leatherworking",
           "source_kind": "crafted",
           "enchant_id": 1891,
-          "score": 156.839772613,
+          "score": 157.824041722,
           "verified": true,
           "alternatives": [
             {
@@ -5817,15 +5820,15 @@
           "by_kind": {
             "dungeon": {
               "item_id": 11726,
-              "rank": 6,
+              "rank": 7,
               "source": "Blackrock Depths: Gorosh the Dervish",
-              "dps_delta": -15.07
+              "dps_delta": -14.81
             },
             "pvp": {
               "item_id": 220827,
               "rank": 8,
               "source": "PvP rank 6 · Stone Guard · Horde",
-              "dps_delta": -15.76
+              "dps_delta": -15.64
             },
             "quest": {
               "item_id": 226886,
@@ -5843,14 +5846,14 @@
               "item_id": 220827,
               "rank": 8,
               "source": "PvP rank 6 · Stone Guard · Horde",
-              "dps_delta": -15.76
+              "dps_delta": -15.64
             },
             "world": {
               "item_id": 14670,
-              "rank": 15,
+              "rank": 17,
               "source_kind": "world_drop",
               "source": "World drop",
-              "dps_delta": -20.84
+              "dps_delta": -20.79
             }
           }
         },
@@ -5861,7 +5864,7 @@
           "source": "Hyjal Summit: Gharalis the Abyssal",
           "source_kind": "raid",
           "enchant_id": 1883,
-          "score": 68.148278685,
+          "score": 68.242009108,
           "verified": true,
           "alternatives": [
             {
@@ -5876,14 +5879,14 @@
               "item_name": "Forest Stalker's Bracers",
               "source_kind": "rep",
               "source": "Warsong Outriders",
-              "dps_delta": -1.649560367
+              "dps_delta": -1.623499986
             },
             {
               "item_id": 226885,
               "item_name": "Beastmaster's Bindings",
               "source_kind": "quest",
               "source": "An Earnest Proposition",
-              "dps_delta": -1.969031582
+              "dps_delta": -1.979056595
             }
           ],
           "runners_up": [
@@ -5903,44 +5906,44 @@
               "item_id": 20481,
               "rank": 15,
               "source": "Leatherworking",
-              "dps_delta": -7.37
+              "dps_delta": -7.33
             },
             "dungeon": {
               "item_id": 16681,
               "rank": 8,
               "source": "Stratholme: Fleshflayer Ghoul",
-              "dps_delta": -5.11
+              "dps_delta": -5.04
             },
             "pvp": {
               "item_id": 16532,
-              "rank": 104,
+              "rank": 105,
               "source": "PvP rank 5 · First Sergeant · Horde",
-              "dps_delta": -15.79
+              "dps_delta": -15.65
             },
             "quest": {
               "item_id": 226885,
               "rank": 3,
               "source": "An Earnest Proposition",
-              "dps_delta": -1.97
+              "dps_delta": -1.98
             },
             "rep": {
               "item_id": 19587,
               "rank": 2,
               "source": "Warsong Outriders",
-              "dps_delta": -1.65,
+              "dps_delta": -1.62,
               "standing": "exalted"
             },
             "vendor": {
               "item_id": 4794,
-              "rank": 71,
+              "rank": 72,
               "source": "Bernard Brubaker",
-              "dps_delta": -14.61
+              "dps_delta": -14.44
             },
             "world": {
               "item_id": 19135,
               "rank": 6,
               "source": "Lord Kazzak",
-              "dps_delta": -4.24
+              "dps_delta": -4.07
             }
           }
         },
@@ -5958,14 +5961,14 @@
               "item_name": "General's Chain Gloves",
               "source_kind": "vendor",
               "source": "PvP rank 12 · General · Horde",
-              "dps_delta": -8.106423929
+              "dps_delta": -7.964323912
             },
             {
               "item_id": 231575,
               "item_name": "General's Chain Vices",
               "source_kind": "vendor",
               "source": "PvP rank 12 · General · Horde",
-              "dps_delta": -8.106423929
+              "dps_delta": -7.964323912
             },
             {
               "item_id": 273901,
@@ -5999,32 +6002,32 @@
               "item_id": 22410,
               "rank": 7,
               "source": "Stratholme: Baron Rivendare",
-              "dps_delta": -17.93
+              "dps_delta": -17.87
             },
             "pvp": {
               "item_id": 220830,
               "rank": 20,
               "source": "PvP rank 5 · First Sergeant · Horde",
-              "dps_delta": -23.33
+              "dps_delta": -23.18
             },
             "quest": {
               "item_id": 226883,
               "rank": 10,
               "source": "Just Compensation",
-              "dps_delta": -21.82
+              "dps_delta": -21.74
             },
             "vendor": {
               "item_id": 272099,
               "rank": 3,
               "source": "Creeg Bothunk",
-              "dps_delta": -13.83,
+              "dps_delta": -13.78,
               "standing": "exalted"
             },
             "world": {
               "item_id": 18544,
               "rank": 4,
               "source": "Lord Kazzak",
-              "dps_delta": -13.93
+              "dps_delta": -13.9
             }
           }
         },
@@ -6034,7 +6037,7 @@
           "item_name": "Ranger's Belt",
           "source": "Pix Xizzix",
           "source_kind": "vendor",
-          "score": 95.367909977,
+          "score": 95.23606479,
           "verified": true,
           "alternatives": [
             {
@@ -6042,21 +6045,21 @@
               "item_name": "Belt of Endless Marches",
               "source_kind": "raid",
               "source": "Hyjal Summit: Vaelorian",
-              "dps_delta": -0.219916668
+              "dps_delta": -0.183438244
             },
             {
               "item_id": 16572,
               "item_name": "General's Chain Girdle",
               "source_kind": "pvp",
               "source": "PvP rank 12 · General · Horde",
-              "dps_delta": -3.885673517
+              "dps_delta": -3.864683084
             },
             {
               "item_id": 22325,
               "item_name": "Belt of the Trickster",
               "source_kind": "dungeon",
               "source": "Blackrock Spire: Mor Grayhoof",
-              "dps_delta": -6.273545504
+              "dps_delta": -6.123701492
             }
           ],
           "runners_up": [
@@ -6076,38 +6079,38 @@
               "item_id": 252588,
               "rank": 11,
               "source": "Leatherworking",
-              "dps_delta": -9.94
+              "dps_delta": -9.8
             },
             "dungeon": {
               "item_id": 22325,
               "rank": 3,
               "source": "Blackrock Spire: Mor Grayhoof",
-              "dps_delta": -6.27
+              "dps_delta": -6.12
             },
             "quest": {
               "item_id": 226888,
               "rank": 8,
               "source": "Just Compensation",
-              "dps_delta": -8.21
+              "dps_delta": -8.1
             },
             "raid": {
               "item_id": 278256,
               "rank": 2,
               "source": "Hyjal Summit: Vaelorian",
-              "dps_delta": -0.22
+              "dps_delta": -0.18
             },
             "rep": {
               "item_id": 20150,
               "rank": 4,
               "source": "The Defilers",
-              "dps_delta": -6.66,
+              "dps_delta": -6.34,
               "standing": "honored"
             },
             "world": {
               "item_id": 19134,
-              "rank": 10,
+              "rank": 9,
               "source": "Lord Kazzak",
-              "dps_delta": -9.83
+              "dps_delta": -9.56
             }
           }
         },
@@ -6134,7 +6137,7 @@
               "item_name": "General's Chain Legplates",
               "source_kind": "vendor",
               "source": "PvP rank 12 · General · Horde",
-              "dps_delta": -2.113098031
+              "dps_delta": -2.174299373
             },
             {
               "item_id": 278436,
@@ -6171,25 +6174,25 @@
               "item_id": 273900,
               "rank": 5,
               "source": "Leatherworking",
-              "dps_delta": -7.12
+              "dps_delta": -7.14
             },
             "dungeon": {
               "item_id": 18736,
               "rank": 9,
               "source": "Stratholme: Fleshflayer Ghoul",
-              "dps_delta": -13.93
+              "dps_delta": -13.96
             },
             "pvp": {
               "item_id": 220833,
               "rank": 11,
               "source": "PvP rank 6 · Stone Guard · Horde",
-              "dps_delta": -14.9
+              "dps_delta": -14.79
             },
             "quest": {
               "item_id": 12903,
               "rank": 8,
               "source": "Legplates of the Chromatic Defier",
-              "dps_delta": -10.79
+              "dps_delta": -10.9
             },
             "raid": {
               "item_id": 278436,
@@ -6201,7 +6204,7 @@
               "item_id": 20617,
               "rank": 4,
               "source": "Emeriss",
-              "dps_delta": -6.14
+              "dps_delta": -6.35
             }
           }
         },
@@ -6212,16 +6215,9 @@
           "source": "The Barrow Deeps: Amethrax",
           "source_kind": "raid",
           "enchant_id": 1887,
-          "score": 114.469296181,
+          "score": 115.377409321,
           "verified": true,
           "alternatives": [
-            {
-              "item_id": 231570,
-              "item_name": "General's Chain Greaves",
-              "source_kind": "vendor",
-              "source": "PvP rank 12 · General · Horde",
-              "dps_delta": -4.959192169
-            },
             {
               "item_id": 278480,
               "item_name": "Foreststalker Treads",
@@ -6231,23 +6227,30 @@
               "verified": true
             },
             {
+              "item_id": 231570,
+              "item_name": "General's Chain Greaves",
+              "source_kind": "vendor",
+              "source": "PvP rank 12 · General · Horde",
+              "dps_delta": -5.138259805
+            },
+            {
               "item_id": 231564,
               "item_name": "General's Chain Sabatons",
               "source_kind": "pvp",
               "source": "PvP rank 12 · General · Horde",
-              "dps_delta": -8.768934215
+              "dps_delta": -8.918361577
             }
           ],
           "runners_up": [
             {
-              "item_id": 231570,
-              "source_kind": "vendor",
-              "source": "PvP rank 12 · General · Horde"
-            },
-            {
               "item_id": 278480,
               "source_kind": "raid",
               "source": "Hyjal Summit: Elder Minderel"
+            },
+            {
+              "item_id": 231570,
+              "source_kind": "vendor",
+              "source": "PvP rank 12 · General · Horde"
             }
           ],
           "by_kind": {
@@ -6255,46 +6258,46 @@
               "item_id": 275618,
               "rank": 14,
               "source": "Leatherworking",
-              "dps_delta": -13.36
+              "dps_delta": -13.41
             },
             "dungeon": {
-              "item_id": 16675,
+              "item_id": 280078,
               "rank": 4,
-              "source": "Stratholme: Nerub'enkan",
-              "dps_delta": -11.23
+              "source": "Blackmaw Hold: Gortek the Apprentice",
+              "dps_delta": -11.11
             },
             "pvp": {
               "item_id": 220836,
               "rank": 26,
               "source": "PvP rank 5 · First Sergeant · Horde",
-              "dps_delta": -17.39
+              "dps_delta": -17.37
             },
             "quest": {
               "item_id": 15861,
               "rank": 33,
               "source": "The Darkstone Tablet",
-              "dps_delta": -18.25
+              "dps_delta": -18.23
             },
             "rep": {
               "item_id": 20154,
-              "rank": 17,
+              "rank": 18,
               "source": "The Defilers",
-              "dps_delta": -14.79,
+              "dps_delta": -14.85,
               "standing": "revered"
             },
             "vendor": {
               "item_id": 20154,
-              "rank": 17,
+              "rank": 18,
               "source": "Rutherford Twing",
-              "dps_delta": -14.79,
+              "dps_delta": -14.85,
               "standing": "revered"
             },
             "world": {
               "item_id": 13125,
-              "rank": 19,
+              "rank": 17,
               "source_kind": "world_drop",
               "source": "World drop",
-              "dps_delta": -14.79
+              "dps_delta": -14.81
             }
           }
         },
@@ -6311,14 +6314,14 @@
               "item_name": "Ring of Entropy",
               "source_kind": "world",
               "source": "Lord Kazzak",
-              "dps_delta": -7.920556977
+              "dps_delta": -7.842964946
             },
             {
               "item_id": 19325,
               "item_name": "Don Julio's Band",
               "source_kind": "rep",
               "source": "Frostwolf Clan",
-              "dps_delta": -8.429781965
+              "dps_delta": -8.279369709
             },
             {
               "item_id": 11669,
@@ -6343,36 +6346,36 @@
           ],
           "by_kind": {
             "dungeon": {
-              "item_id": 18701,
+              "item_id": 13098,
               "rank": 6,
-              "source": "Scholomance: Scholomance Handler",
-              "dps_delta": -8.79
+              "source": "Blackrock Spire: General Drakkisath",
+              "dps_delta": -8.8
             },
             "quest": {
               "item_id": 18403,
               "rank": 5,
               "source": "For All To See",
-              "dps_delta": -8.57
+              "dps_delta": -8.47
             },
             "rep": {
               "item_id": 19325,
               "rank": 4,
               "source": "Frostwolf Clan",
-              "dps_delta": -8.43,
+              "dps_delta": -8.28,
               "standing": "exalted"
             },
             "vendor": {
               "item_id": 19325,
               "rank": 4,
               "source": "Gaelden Hammersmith",
-              "dps_delta": -8.43,
+              "dps_delta": -8.28,
               "standing": "exalted"
             },
             "world": {
               "item_id": 20624,
               "rank": 2,
               "source": "Emeriss",
-              "dps_delta": -3.61
+              "dps_delta": -3.69
             }
           }
         },
@@ -6389,21 +6392,21 @@
               "item_name": "Ring of Entropy",
               "source_kind": "world",
               "source": "Lord Kazzak",
-              "dps_delta": -4.315158288
+              "dps_delta": -4.156571419
             },
             {
               "item_id": 19325,
               "item_name": "Don Julio's Band",
               "source_kind": "rep",
               "source": "Frostwolf Clan",
-              "dps_delta": -4.824383275
+              "dps_delta": -4.592976183
             },
             {
               "item_id": 18403,
               "item_name": "Dragonslayer's Signet",
               "source_kind": "quest",
               "source": "For All To See",
-              "dps_delta": -4.964504505
+              "dps_delta": -4.787285393
             }
           ],
           "runners_up": [
@@ -6423,25 +6426,25 @@
           ],
           "by_kind": {
             "dungeon": {
-              "item_id": 18701,
+              "item_id": 13098,
               "rank": 6,
-              "source": "Scholomance: Scholomance Handler",
-              "dps_delta": -5.18,
+              "source": "Blackrock Spire: General Drakkisath",
+              "dps_delta": -5.12,
               "not_with": [
-                18701
+                13098
               ],
               "next": {
-                "item_id": 13098,
+                "item_id": 18701,
                 "rank": 7,
-                "source": "Blackrock Spire: General Drakkisath",
-                "dps_delta": -5.35
+                "source": "Scholomance: Scholomance Handler",
+                "dps_delta": -5.13
               }
             },
             "quest": {
               "item_id": 18403,
               "rank": 5,
               "source": "For All To See",
-              "dps_delta": -4.96,
+              "dps_delta": -4.79,
               "not_with": [
                 18403
               ],
@@ -6449,7 +6452,7 @@
                 "item_id": 9533,
                 "rank": 8,
                 "source": "Divino-matic Rod",
-                "dps_delta": -6.05
+                "dps_delta": -5.98
               }
             },
             "raid": {
@@ -6462,7 +6465,7 @@
               ],
               "next": {
                 "item_id": 278547,
-                "rank": 10,
+                "rank": 12,
                 "source": "Hyjal Summit: Sylvestris Dusksong",
                 "dps_delta": -6.47
               }
@@ -6471,7 +6474,7 @@
               "item_id": 19325,
               "rank": 4,
               "source": "Frostwolf Clan",
-              "dps_delta": -4.82,
+              "dps_delta": -4.59,
               "standing": "exalted",
               "not_with": [
                 19325
@@ -6480,7 +6483,7 @@
                 "item_id": 19510,
                 "rank": 21,
                 "source": "Warsong Outriders",
-                "dps_delta": -8.64,
+                "dps_delta": -8.54,
                 "standing": "honored"
               }
             },
@@ -6488,7 +6491,7 @@
               "item_id": 19325,
               "rank": 4,
               "source": "Gaelden Hammersmith",
-              "dps_delta": -4.82,
+              "dps_delta": -4.59,
               "standing": "exalted",
               "not_with": [
                 19325
@@ -6497,14 +6500,14 @@
                 "item_id": 272408,
                 "rank": 9,
                 "source": "Pix Xizzix",
-                "dps_delta": -6.05
+                "dps_delta": -5.98
               }
             },
             "world": {
               "item_id": 18543,
               "rank": 3,
               "source": "Lord Kazzak",
-              "dps_delta": -4.32
+              "dps_delta": -4.16
             }
           }
         },
@@ -6759,7 +6762,7 @@
               "item_name": "Blackmaw Chopper",
               "source_kind": "raid",
               "source": "The Barrow Deeps: Elder Tangleclaw",
-              "dps_delta": -6.483003165
+              "dps_delta": -6.542926374
             },
             {
               "item_id": 20578,
@@ -6788,28 +6791,28 @@
               "item_id": 250619,
               "rank": 3,
               "source": "Blacksmithing",
-              "dps_delta": -9.67,
+              "dps_delta": -9.64,
               "two_hand": true
             },
             "dungeon": {
               "item_id": 18725,
               "rank": 5,
               "source": "Stratholme: Magistrate Barthilas",
-              "dps_delta": -13.36,
+              "dps_delta": -13.1,
               "two_hand": true
             },
             "quest": {
               "item_id": 19106,
               "rank": 10,
               "source": "The Legend of Korrak",
-              "dps_delta": -19.67,
+              "dps_delta": -19.5,
               "two_hand": true
             },
             "rep": {
               "item_id": 20220,
               "rank": 6,
               "source": "The Defilers",
-              "dps_delta": -13.73,
+              "dps_delta": -13.34,
               "two_hand": true,
               "standing": "exalted"
             },
@@ -6817,7 +6820,7 @@
               "item_id": 20220,
               "rank": 6,
               "source": "Rutherford Twing",
-              "dps_delta": -13.73,
+              "dps_delta": -13.34,
               "two_hand": true,
               "standing": "exalted"
             },
@@ -6825,7 +6828,7 @@
               "item_id": 18542,
               "rank": 11,
               "source": "Azuregos",
-              "dps_delta": -20.53,
+              "dps_delta": -20.36,
               "two_hand": true
             }
           }
@@ -6846,13 +6849,13 @@
             },
             "quest": {
               "item_id": 15806,
-              "rank": 18,
+              "rank": 19,
               "source": "Kirtonos the Herald"
             },
             "raid": {
-              "item_id": 278220,
-              "rank": 9,
-              "source": "Hyjal Summit: Sylvestris Dusksong"
+              "item_id": 280207,
+              "rank": 6,
+              "source": "Hyjal Summit: Valdrus Blackthorne"
             },
             "rep": {
               "item_id": 19542,
@@ -6929,32 +6932,32 @@
               "item_id": 18680,
               "rank": 7,
               "source": "Scholomance",
-              "dps_delta": -32.93
+              "dps_delta": -32.48
             },
             "quest": {
               "item_id": 19107,
               "rank": 6,
               "source": "The Legend of Korrak",
-              "dps_delta": -32.59
+              "dps_delta": -32.15
             },
             "raid": {
               "item_id": 278666,
               "rank": 3,
               "source": "The Barrow Deeps: Chillhowl",
-              "dps_delta": -17.93
+              "dps_delta": -17.69
             },
             "rep": {
               "item_id": 19558,
               "rank": 8,
               "source": "Warsong Outriders",
-              "dps_delta": -35.11,
+              "dps_delta": -34.64,
               "standing": "revered"
             },
             "vendor": {
               "item_id": 19558,
               "rank": 8,
               "source": "Kelm Hargunth",
-              "dps_delta": -35.11,
+              "dps_delta": -34.64,
               "standing": "revered"
             }
           }
@@ -7003,17 +7006,17 @@
           "changed_slots": 0
         },
         "dungeon": {
-          "dps": 839.4,
-          "error": 0.8,
+          "dps": 830.2,
+          "error": 0.7,
           "changed_slots": 16
         },
         "pre_raid": {
-          "dps": 994.8,
+          "dps": 993.9,
           "error": 0.9,
           "changed_slots": 8
         }
       },
-      "no_source_count": 2198,
+      "no_source_count": 2191,
       "no_source_sample": [
         "913 Huge Ogre Sword",
         "1189 Overseer's Ring",
@@ -7031,8 +7034,8 @@
         "3579 Ornate Copper Shoulders",
         "3738 Brewing Rod"
       ],
-      "weights_run_seconds": 4.12657833,
-      "verify_run_seconds": 58.435478578,
+      "weights_run_seconds": 5.205658719,
+      "verify_run_seconds": 66.057222513,
       "coverage": {
         "back": {
           "eligible": 484,
@@ -7041,7 +7044,7 @@
         },
         "chest": {
           "eligible": 747,
-          "sourced": 609,
+          "sourced": 611,
           "rare_spawn_skipped": 20
         },
         "feet": {
@@ -7076,7 +7079,7 @@
         },
         "main_hand": {
           "eligible": 1118,
-          "sourced": 724,
+          "sourced": 726,
           "rare_spawn_skipped": 55
         },
         "neck": {
@@ -7096,17 +7099,17 @@
         },
         "shoulder": {
           "eligible": 471,
-          "sourced": 359,
+          "sourced": 361,
           "rare_spawn_skipped": 5
         },
         "trinket1": {
           "eligible": 201,
-          "sourced": 107,
+          "sourced": 108,
           "rare_spawn_skipped": 1
         },
         "trinket2": {
           "eligible": 201,
-          "sourced": 107,
+          "sourced": 108,
           "rare_spawn_skipped": 1
         },
         "waist": {
@@ -7115,15 +7118,15 @@
           "rare_spawn_skipped": 14
         },
         "wrist": {
-          "eligible": 500,
-          "sourced": 380,
+          "eligible": 501,
+          "sourced": 381,
           "rare_spawn_skipped": 9
         }
       },
-      "reference_dps_per_point": 0.26510895890057556,
+      "reference_dps_per_point": 0.2616597188824013,
       "score_unit": "reference_stat_points",
       "scale_reference_stat": "agility",
-      "haste_scale_factor": 8.781382806166208,
+      "haste_scale_factor": 8.854874873795092,
       "hit_to_cap": {
         "baseline": 5.7,
         "specials": 3.3
