@@ -2,7 +2,7 @@
   "spec": "paladin-holy",
   "build": "1.60.1.71346",
   "engine_version": "78d1f00bf",
-  "generated_at": "2026-12-12T23:08:47Z",
+  "generated_at": "2026-12-13T22:41:50Z",
   "bands": [
     {
       "spec": "paladin-holy",
@@ -242,6 +242,13 @@
           "verified": true,
           "alternatives": [
             {
+              "item_id": 278481,
+              "item_name": "Final Bloom Spaulders",
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Valdrus Blackthorne",
+              "dps_delta": -0.557557672
+            },
+            {
               "item_id": 227148,
               "item_name": "Lieutenant Commander's Lamellar Pauldrons",
               "source_kind": "vendor",
@@ -253,65 +260,57 @@
               "item_name": "Mantle of Lost Hope",
               "source_kind": "dungeon",
               "source": "Blackrock Depths: Lord Roccor",
-              "dps_delta": -2.660661422,
-              "verified": true
-            },
-            {
-              "item_id": 231645,
-              "item_name": "Field Marshal's Lamellar Pauldrons",
-              "source_kind": "pvp",
-              "source": "PvP rank 13 · Field Marshal · Alliance",
-              "dps_delta": -3.408816685
+              "dps_delta": -3.057295861
             }
           ],
           "runners_up": [
             {
+              "item_id": 278481,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Valdrus Blackthorne"
+            },
+            {
               "item_id": 227148,
               "source_kind": "vendor",
               "source": "PvP rank 10 · Lieutenant Commander · Alliance"
-            },
-            {
-              "item_id": 22234,
-              "source_kind": "dungeon",
-              "source": "Blackrock Depths: Lord Roccor"
             }
           ],
           "by_kind": {
             "crafted": {
               "item_id": 273914,
-              "rank": 8,
+              "rank": 9,
               "source": "Blacksmithing",
               "dps_delta": -4.95
             },
             "dungeon": {
               "item_id": 22234,
-              "rank": 2,
+              "rank": 3,
               "source": "Blackrock Depths: Lord Roccor",
-              "dps_delta": -2.66
+              "dps_delta": -3.06
             },
             "quest": {
               "item_id": 13961,
-              "rank": 31,
+              "rank": 33,
               "source": "Maxwell's Mission",
               "dps_delta": -8.72
             },
             "rep": {
               "item_id": 20061,
-              "rank": 3,
+              "rank": 4,
               "source": "The League of Arathor",
               "dps_delta": -4.25,
               "standing": "exalted"
             },
             "vendor": {
               "item_id": 20061,
-              "rank": 3,
+              "rank": 4,
               "source": "Samuel Hawke",
               "dps_delta": -4.25,
               "standing": "exalted"
             },
             "world": {
               "item_id": 18720,
-              "rank": 12,
+              "rank": 14,
               "source": "Balnazzar",
               "dps_delta": -6.15
             }
@@ -535,7 +534,7 @@
           "by_kind": {
             "crafted": {
               "item_id": 252543,
-              "rank": 17,
+              "rank": 18,
               "source": "Leatherworking",
               "dps_delta": -7.13
             },
@@ -547,27 +546,27 @@
             },
             "quest": {
               "item_id": 13958,
-              "rank": 20,
+              "rank": 21,
               "source": "Maxwell's Mission",
               "dps_delta": -7.17
             },
             "rep": {
               "item_id": 19595,
-              "rank": 13,
+              "rank": 14,
               "source": "Silverwing Sentinels",
               "dps_delta": -5.83,
               "standing": "exalted"
             },
             "vendor": {
               "item_id": 19595,
-              "rank": 13,
+              "rank": 14,
               "source": "Illiyana Moonblaze",
               "dps_delta": -5.83,
               "standing": "exalted"
             },
             "world": {
               "item_id": 19135,
-              "rank": 10,
+              "rank": 11,
               "source": "Lord Kazzak",
               "dps_delta": -5.44
             }
@@ -1509,7 +1508,7 @@
             },
             "rep": {
               "item_id": 19323,
-              "rank": 28,
+              "rank": 29,
               "source": "Stormpike Guard",
               "dps_delta": -37.96,
               "two_hand": true,
@@ -1517,7 +1516,7 @@
             },
             "vendor": {
               "item_id": 16769,
-              "rank": 80,
+              "rank": 81,
               "source": "Gorn One Eye",
               "dps_delta": -43.65,
               "standing": "honored"
@@ -1683,7 +1682,7 @@
           "changed_slots": 11
         }
       },
-      "no_source_count": 2306,
+      "no_source_count": 2299,
       "no_source_sample": [
         "913 Huge Ogre Sword",
         "1189 Overseer's Ring",
@@ -1701,8 +1700,8 @@
         "4642 Star of Xil'yeh",
         "4797 Fiery Cloak"
       ],
-      "weights_run_seconds": 13.380082747,
-      "verify_run_seconds": 712.908866129,
+      "weights_run_seconds": 17.620990056,
+      "verify_run_seconds": 935.797610316,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -1711,7 +1710,7 @@
         },
         "chest": {
           "eligible": 842,
-          "sourced": 678,
+          "sourced": 680,
           "rare_spawn_skipped": 21
         },
         "feet": {
@@ -1746,7 +1745,7 @@
         },
         "main_hand": {
           "eligible": 1006,
-          "sourced": 665,
+          "sourced": 667,
           "rare_spawn_skipped": 46
         },
         "neck": {
@@ -1765,17 +1764,17 @@
         },
         "shoulder": {
           "eligible": 568,
-          "sourced": 430,
+          "sourced": 432,
           "rare_spawn_skipped": 5
         },
         "trinket1": {
           "eligible": 197,
-          "sourced": 106,
+          "sourced": 107,
           "rare_spawn_skipped": 1
         },
         "trinket2": {
           "eligible": 197,
-          "sourced": 106,
+          "sourced": 107,
           "rare_spawn_skipped": 1
         },
         "waist": {
@@ -1784,8 +1783,8 @@
           "rare_spawn_skipped": 16
         },
         "wrist": {
-          "eligible": 587,
-          "sourced": 430,
+          "eligible": 588,
+          "sourced": 431,
           "rare_spawn_skipped": 9
         }
       },
@@ -2065,12 +2064,18 @@
           "verified": true,
           "alternatives": [
             {
+              "item_id": 278481,
+              "item_name": "Final Bloom Spaulders",
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Valdrus Blackthorne",
+              "dps_delta": -0.557557672
+            },
+            {
               "item_id": 22234,
               "item_name": "Mantle of Lost Hope",
               "source_kind": "dungeon",
               "source": "Blackrock Depths: Lord Roccor",
-              "dps_delta": -3.168870075,
-              "verified": true
+              "dps_delta": -3.057295861
             },
             {
               "item_id": 20176,
@@ -2078,63 +2083,56 @@
               "source_kind": "rep",
               "source": "The Defilers",
               "dps_delta": -4.249274107
-            },
-            {
-              "item_id": 278425,
-              "item_name": "Patient Terror Pauldrons",
-              "source_kind": "raid",
-              "source": "Hyjal Summit: Old Gloomlurker",
-              "dps_delta": -4.471386648
             }
           ],
           "runners_up": [
             {
+              "item_id": 278481,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Valdrus Blackthorne"
+            },
+            {
               "item_id": 22234,
               "source_kind": "dungeon",
               "source": "Blackrock Depths: Lord Roccor"
-            },
-            {
-              "item_id": 20176,
-              "source_kind": "rep",
-              "source": "The Defilers"
             }
           ],
           "by_kind": {
             "crafted": {
               "item_id": 273914,
-              "rank": 8,
+              "rank": 9,
               "source": "Blacksmithing",
               "dps_delta": -4.95
             },
             "dungeon": {
               "item_id": 22234,
-              "rank": 2,
+              "rank": 3,
               "source": "Blackrock Depths: Lord Roccor",
-              "dps_delta": -3.17
+              "dps_delta": -3.06
             },
             "quest": {
               "item_id": 13961,
-              "rank": 31,
+              "rank": 33,
               "source": "Warlord's Command",
               "dps_delta": -8.72
             },
             "rep": {
               "item_id": 20176,
-              "rank": 3,
+              "rank": 4,
               "source": "The Defilers",
               "dps_delta": -4.25,
               "standing": "exalted"
             },
             "vendor": {
               "item_id": 20176,
-              "rank": 3,
+              "rank": 4,
               "source": "Rutherford Twing",
               "dps_delta": -4.25,
               "standing": "exalted"
             },
             "world": {
               "item_id": 18720,
-              "rank": 12,
+              "rank": 14,
               "source": "Balnazzar",
               "dps_delta": -6.15
             }
@@ -2281,7 +2279,7 @@
             },
             "pvp": {
               "item_id": 220801,
-              "rank": 164,
+              "rank": 166,
               "source": "PvP rank 6 · Stone Guard · Horde",
               "dps_delta": -23.65
             },
@@ -2293,7 +2291,7 @@
             },
             "vendor": {
               "item_id": 220801,
-              "rank": 164,
+              "rank": 166,
               "source": "PvP rank 6 · Stone Guard · Horde",
               "dps_delta": -23.65
             },
@@ -2352,7 +2350,7 @@
           "by_kind": {
             "crafted": {
               "item_id": 252543,
-              "rank": 17,
+              "rank": 18,
               "source": "Leatherworking",
               "dps_delta": -7.13
             },
@@ -2364,26 +2362,26 @@
             },
             "quest": {
               "item_id": 13958,
-              "rank": 20,
+              "rank": 21,
               "source": "Warlord's Command",
               "dps_delta": -7.17
             },
             "rep": {
               "item_id": 19595,
-              "rank": 13,
+              "rank": 14,
               "source": "Warsong Outriders",
               "dps_delta": -5.83,
               "standing": "exalted"
             },
             "vendor": {
               "item_id": 4796,
-              "rank": 103,
+              "rank": 104,
               "source": "Bernard Brubaker",
               "dps_delta": -13.77
             },
             "world": {
               "item_id": 19135,
-              "rank": 10,
+              "rank": 11,
               "source": "Lord Kazzak",
               "dps_delta": -5.44
             }
@@ -3300,7 +3298,7 @@
             },
             "rep": {
               "item_id": 19323,
-              "rank": 28,
+              "rank": 29,
               "source": "Frostwolf Clan",
               "dps_delta": -37.96,
               "two_hand": true,
@@ -3308,7 +3306,7 @@
             },
             "vendor": {
               "item_id": 19323,
-              "rank": 28,
+              "rank": 29,
               "source": "Gaelden Hammersmith",
               "dps_delta": -37.96,
               "two_hand": true,
@@ -3471,7 +3469,7 @@
           "changed_slots": 10
         }
       },
-      "no_source_count": 2339,
+      "no_source_count": 2332,
       "no_source_sample": [
         "913 Huge Ogre Sword",
         "1189 Overseer's Ring",
@@ -3489,8 +3487,8 @@
         "4196 Feathered Mantle",
         "4642 Star of Xil'yeh"
       ],
-      "weights_run_seconds": 13.380082747,
-      "verify_run_seconds": 704.406008816,
+      "weights_run_seconds": 17.620990056,
+      "verify_run_seconds": 923.907245981,
       "coverage": {
         "back": {
           "eligible": 483,
@@ -3499,7 +3497,7 @@
         },
         "chest": {
           "eligible": 836,
-          "sourced": 664,
+          "sourced": 666,
           "rare_spawn_skipped": 21
         },
         "feet": {
@@ -3534,7 +3532,7 @@
         },
         "main_hand": {
           "eligible": 999,
-          "sourced": 668,
+          "sourced": 670,
           "rare_spawn_skipped": 46
         },
         "neck": {
@@ -3553,17 +3551,17 @@
         },
         "shoulder": {
           "eligible": 565,
-          "sourced": 423,
+          "sourced": 425,
           "rare_spawn_skipped": 5
         },
         "trinket1": {
           "eligible": 196,
-          "sourced": 103,
+          "sourced": 104,
           "rare_spawn_skipped": 1
         },
         "trinket2": {
           "eligible": 196,
-          "sourced": 103,
+          "sourced": 104,
           "rare_spawn_skipped": 1
         },
         "waist": {
@@ -3572,8 +3570,8 @@
           "rare_spawn_skipped": 16
         },
         "wrist": {
-          "eligible": 590,
-          "sourced": 437,
+          "eligible": 591,
+          "sourced": 438,
           "rare_spawn_skipped": 9
         }
       },
@@ -3892,39 +3890,39 @@
           "by_kind": {
             "crafted": {
               "item_id": 273914,
-              "rank": 3,
+              "rank": 5,
               "source": "Blacksmithing",
               "dps_delta": -3.29
             },
             "dungeon": {
               "item_id": 18720,
-              "rank": 8,
+              "rank": 10,
               "source": "Stratholme: Balnazzar",
               "dps_delta": -5.1
             },
             "quest": {
               "item_id": 13961,
-              "rank": 24,
+              "rank": 26,
               "source": "Maxwell's Mission",
               "dps_delta": -9.23
             },
             "rep": {
               "item_id": 272957,
-              "rank": 5,
+              "rank": 7,
               "source": "Theramore Expeditionary Force",
               "dps_delta": -3.65,
               "standing": "exalted"
             },
             "vendor": {
               "item_id": 20061,
-              "rank": 17,
+              "rank": 19,
               "source": "Samuel Hawke",
               "dps_delta": -7.55,
               "standing": "exalted"
             },
             "world": {
               "item_id": 18720,
-              "rank": 8,
+              "rank": 10,
               "source": "Balnazzar",
               "dps_delta": -5.1
             }
@@ -4150,7 +4148,7 @@
           "by_kind": {
             "crafted": {
               "item_id": 250584,
-              "rank": 13,
+              "rank": 14,
               "source": "Blacksmithing",
               "dps_delta": -7.38
             },
@@ -4162,27 +4160,27 @@
             },
             "quest": {
               "item_id": 11962,
-              "rank": 23,
+              "rank": 24,
               "source": "The Love Potion",
               "dps_delta": -9.6
             },
             "rep": {
               "item_id": 19595,
-              "rank": 10,
+              "rank": 11,
               "source": "Silverwing Sentinels",
               "dps_delta": -6.32,
               "standing": "exalted"
             },
             "vendor": {
               "item_id": 19595,
-              "rank": 10,
+              "rank": 11,
               "source": "Illiyana Moonblaze",
               "dps_delta": -6.32,
               "standing": "exalted"
             },
             "world": {
               "item_id": 19135,
-              "rank": 6,
+              "rank": 7,
               "source": "Lord Kazzak",
               "dps_delta": -4.4
             }
@@ -5098,14 +5096,14 @@
           "by_kind": {
             "crafted": {
               "item_id": 250617,
-              "rank": 12,
+              "rank": 13,
               "source": "Blacksmithing",
               "dps_delta": -63.76,
               "two_hand": true
             },
             "quest": {
               "item_id": 9604,
-              "rank": 24,
+              "rank": 25,
               "source": "Data Rescue",
               "dps_delta": -69.49,
               "two_hand": true
@@ -5127,7 +5125,7 @@
             },
             "vendor": {
               "item_id": 12250,
-              "rank": 133,
+              "rank": 134,
               "source": "Vharr",
               "dps_delta": -77.24,
               "two_hand": true
@@ -5290,7 +5288,7 @@
           "changed_slots": 10
         }
       },
-      "no_source_count": 2306,
+      "no_source_count": 2299,
       "unconfirmed_within_error_held": 1,
       "no_source_sample": [
         "913 Huge Ogre Sword",
@@ -5309,8 +5307,8 @@
         "4642 Star of Xil'yeh",
         "4797 Fiery Cloak"
       ],
-      "weights_run_seconds": 7.283259945,
-      "verify_run_seconds": 342.770925819,
+      "weights_run_seconds": 9.271668871,
+      "verify_run_seconds": 442.02177393,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -5319,7 +5317,7 @@
         },
         "chest": {
           "eligible": 842,
-          "sourced": 678,
+          "sourced": 680,
           "rare_spawn_skipped": 21
         },
         "feet": {
@@ -5354,7 +5352,7 @@
         },
         "main_hand": {
           "eligible": 1006,
-          "sourced": 665,
+          "sourced": 667,
           "rare_spawn_skipped": 46
         },
         "neck": {
@@ -5373,17 +5371,17 @@
         },
         "shoulder": {
           "eligible": 568,
-          "sourced": 430,
+          "sourced": 432,
           "rare_spawn_skipped": 5
         },
         "trinket1": {
           "eligible": 197,
-          "sourced": 106,
+          "sourced": 107,
           "rare_spawn_skipped": 1
         },
         "trinket2": {
           "eligible": 197,
-          "sourced": 106,
+          "sourced": 107,
           "rare_spawn_skipped": 1
         },
         "waist": {
@@ -5392,8 +5390,8 @@
           "rare_spawn_skipped": 16
         },
         "wrist": {
-          "eligible": 587,
-          "sourced": 430,
+          "eligible": 588,
+          "sourced": 431,
           "rare_spawn_skipped": 9
         }
       },
@@ -5675,6 +5673,13 @@
           "verified": true,
           "alternatives": [
             {
+              "item_id": 278263,
+              "item_name": "Spritewing Mantle",
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Vaelorian",
+              "dps_delta": -1.418350362
+            },
+            {
               "item_id": 273914,
               "item_name": "Justice Epaulets",
               "source_kind": "crafted",
@@ -5682,69 +5687,62 @@
               "dps_delta": -2.151759713
             },
             {
-              "item_id": 272958,
-              "item_name": "Darkspear Shoulderguards",
-              "source_kind": "vendor",
-              "source": "Creeg Bothunk",
-              "dps_delta": -2.410398457
-            },
-            {
-              "item_id": 278263,
-              "item_name": "Spritewing Mantle",
+              "item_id": 278481,
+              "item_name": "Final Bloom Spaulders",
               "source_kind": "raid",
-              "source": "Hyjal Summit: Vaelorian",
-              "dps_delta": -3.079241269,
+              "source": "Hyjal Summit: Valdrus Blackthorne",
+              "dps_delta": -3.111131115,
               "verified": true
             }
           ],
           "runners_up": [
             {
+              "item_id": 278263,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Vaelorian"
+            },
+            {
               "item_id": 273914,
               "source_kind": "crafted",
               "source": "Blacksmithing"
-            },
-            {
-              "item_id": 272958,
-              "source_kind": "vendor",
-              "source": "Creeg Bothunk"
             }
           ],
           "by_kind": {
             "crafted": {
               "item_id": 273914,
-              "rank": 3,
+              "rank": 4,
               "source": "Blacksmithing",
               "dps_delta": -2.15
             },
             "dungeon": {
               "item_id": 22234,
-              "rank": 6,
+              "rank": 8,
               "source": "Blackrock Depths: Lord Roccor",
               "dps_delta": -2.62
             },
             "quest": {
               "item_id": 13961,
-              "rank": 22,
+              "rank": 24,
               "source": "Warlord's Command",
               "dps_delta": -5.27
             },
             "rep": {
               "item_id": 20176,
-              "rank": 13,
+              "rank": 15,
               "source": "The Defilers",
               "dps_delta": -3.17,
               "standing": "exalted"
             },
             "vendor": {
               "item_id": 272958,
-              "rank": 4,
+              "rank": 6,
               "source": "Creeg Bothunk",
               "dps_delta": -2.41,
               "standing": "exalted"
             },
             "world": {
               "item_id": 18720,
-              "rank": 7,
+              "rank": 9,
               "source": "Balnazzar",
               "dps_delta": -2.67
             }
@@ -5892,7 +5890,7 @@
             },
             "pvp": {
               "item_id": 220801,
-              "rank": 117,
+              "rank": 119,
               "source": "PvP rank 6 · Stone Guard · Horde",
               "dps_delta": -18.03
             },
@@ -5904,7 +5902,7 @@
             },
             "vendor": {
               "item_id": 220801,
-              "rank": 117,
+              "rank": 119,
               "source": "PvP rank 6 · Stone Guard · Horde",
               "dps_delta": -18.03
             },
@@ -5963,7 +5961,7 @@
           "by_kind": {
             "crafted": {
               "item_id": 250584,
-              "rank": 17,
+              "rank": 18,
               "source": "Blacksmithing",
               "dps_delta": -4.53
             },
@@ -5975,20 +5973,20 @@
             },
             "quest": {
               "item_id": 11962,
-              "rank": 24,
+              "rank": 25,
               "source": "The Love Potion",
               "dps_delta": -5.12
             },
             "rep": {
               "item_id": 19595,
-              "rank": 12,
+              "rank": 13,
               "source": "Warsong Outriders",
               "dps_delta": -3.67,
               "standing": "exalted"
             },
             "vendor": {
               "item_id": 4796,
-              "rank": 100,
+              "rank": 101,
               "source": "Bernard Brubaker",
               "dps_delta": -9.74
             },
@@ -6876,14 +6874,14 @@
           "by_kind": {
             "crafted": {
               "item_id": 250617,
-              "rank": 14,
+              "rank": 15,
               "source": "Blacksmithing",
               "dps_delta": -30.05,
               "two_hand": true
             },
             "quest": {
               "item_id": 267369,
-              "rank": 30,
+              "rank": 31,
               "source": "Old Fire-Eye",
               "dps_delta": -32.56,
               "two_hand": true
@@ -7065,7 +7063,7 @@
           "changed_slots": 10
         }
       },
-      "no_source_count": 2339,
+      "no_source_count": 2332,
       "unconfirmed_within_error_held": 1,
       "no_source_sample": [
         "913 Huge Ogre Sword",
@@ -7084,8 +7082,8 @@
         "4196 Feathered Mantle",
         "4642 Star of Xil'yeh"
       ],
-      "weights_run_seconds": 7.283259945,
-      "verify_run_seconds": 332.046729826,
+      "weights_run_seconds": 9.271668871,
+      "verify_run_seconds": 426.488820842,
       "coverage": {
         "back": {
           "eligible": 483,
@@ -7094,7 +7092,7 @@
         },
         "chest": {
           "eligible": 836,
-          "sourced": 664,
+          "sourced": 666,
           "rare_spawn_skipped": 21
         },
         "feet": {
@@ -7129,7 +7127,7 @@
         },
         "main_hand": {
           "eligible": 999,
-          "sourced": 668,
+          "sourced": 670,
           "rare_spawn_skipped": 46
         },
         "neck": {
@@ -7148,17 +7146,17 @@
         },
         "shoulder": {
           "eligible": 565,
-          "sourced": 423,
+          "sourced": 425,
           "rare_spawn_skipped": 5
         },
         "trinket1": {
           "eligible": 196,
-          "sourced": 103,
+          "sourced": 104,
           "rare_spawn_skipped": 1
         },
         "trinket2": {
           "eligible": 196,
-          "sourced": 103,
+          "sourced": 104,
           "rare_spawn_skipped": 1
         },
         "waist": {
@@ -7167,8 +7165,8 @@
           "rare_spawn_skipped": 16
         },
         "wrist": {
-          "eligible": 590,
-          "sourced": 437,
+          "eligible": 591,
+          "sourced": 438,
           "rare_spawn_skipped": 9
         }
       },
