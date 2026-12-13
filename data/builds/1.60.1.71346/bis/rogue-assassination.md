@@ -8,7 +8,7 @@ Forever unifies melee, ranged and spell hit into one stat. An item's crit rating
 
 ### Band 60 (night-elf, 00530311251051031-3023030202012200000-000000000000000000)
 
-Set DPS (verified): 386.5. Weights run: 5.2s. Verify run: 58.6s. 1827 eligible items had no known source.
+Set DPS (verified): 386.5. Weights run: 7.9s. Verify run: 79.3s. 1824 eligible items had no known source.
 
 Race sweep: gnome 387.8 ± 0.3, night-elf 386.5 ± 0.3, high-order-skyborne 385.9 ± 0.3, human 385.6 ± 0.3, dwarf 385.5 ± 0.3 (dps); gnome beats the guide race night-elf by 1.3 (0.33%) ± 0.5, beyond error.
 
@@ -36,11 +36,11 @@ Stat weights (normalized to attack_power = 1.0, error under 25% of the weight to
 | off_hand | Felstriker (12590) | Blackrock Spire: Warchief Rend Blackhand [dungeon] | 638.2 attack_power points (94.20 DPS) | yes | Alcor's Sunrazor (14555, -12.43 DPS, sim-verified) [world_drop] |
 | ranged | Crystalstring Hornbow (278666) | The Barrow Deeps: Chillhowl [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | Riphook (12653, -0.35 DPS) [dungeon]; Precisely Calibrated Boomstick (2100, -0.39 DPS) [world_drop]; Polished Ironwood Crossbow (20599, -3.27 DPS, sim-verified) [world] |
 
-No-known-source sample (15 of 1827, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2314 Toughened Leather Armor; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 4110 Master Hunter's Bow; 4111 Master Hunter's Rifle; 4116 Olmann Sewar; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4763 Blackwood Recurve Bow; 4797 Fiery Cloak; 4798 Heavy Runed Cloak
+No-known-source sample (15 of 1824, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2314 Toughened Leather Armor; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 4110 Master Hunter's Bow; 4111 Master Hunter's Rifle; 4116 Olmann Sewar; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4763 Blackwood Recurve Bow; 4797 Fiery Cloak; 4798 Heavy Runed Cloak
 
 ### Band 60, raid preset (night-elf, 00530311251051031-3023030202012200000-000000000000000000)
 
-Set DPS (verified): 956.0. Weights run: 5.8s. Verify run: 58.8s. 1827 eligible items had no known source.
+Set DPS (verified): 956.0. Weights run: 8.6s. Verify run: 83.9s. 1824 eligible items had no known source.
 
 Race sweep: gnome 961.3 ± 0.7, high-order-skyborne 956.2 ± 0.8, night-elf 956.0 ± 0.8, human 953.6 ± 0.7, dwarf 949.5 ± 0.7 (dps); gnome beats the guide race night-elf by 5.3 (0.55%) ± 1.1, beyond error.
 
@@ -68,13 +68,13 @@ Stat weights (normalized to attack_power = 1.0, error under 25% of the weight to
 | off_hand | Felstriker (12590) | Blackrock Spire: Warchief Rend Blackhand [dungeon] | 638.2 attack_power points (72.68 DPS) | yes | Alcor's Sunrazor (14555, -23.67 DPS, sim-verified) [world_drop] |
 | ranged | Crystalstring Hornbow (278666) | The Barrow Deeps: Chillhowl [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | Wraithfang Knives (278260, -0.46 DPS) [raid]; Blackcrow (12651, -1.44 DPS) [dungeon]; Dark Iron Rifle (16004, -7.52 DPS, sim-verified) [crafted] |
 
-No-known-source sample (15 of 1827, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2314 Toughened Leather Armor; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 4110 Master Hunter's Bow; 4111 Master Hunter's Rifle; 4116 Olmann Sewar; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4763 Blackwood Recurve Bow; 4797 Fiery Cloak; 4798 Heavy Runed Cloak
+No-known-source sample (15 of 1824, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2314 Toughened Leather Armor; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 4110 Master Hunter's Bow; 4111 Master Hunter's Rifle; 4116 Olmann Sewar; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4763 Blackwood Recurve Bow; 4797 Fiery Cloak; 4798 Heavy Runed Cloak
 
 ## Horde
 
 ### Band 60 (undead, 00530311251051031-3023030202012200000-000000000000000000)
 
-Set DPS (verified): 387.6. Weights run: 5.2s. Verify run: 65.9s. 1830 eligible items had no known source.
+Set DPS (verified): 387.6. Weights run: 7.9s. Verify run: 89.7s. 1827 eligible items had no known source.
 
 Race sweep: undead 387.6 ± 0.3, windshaper-skyborne 382.2 ± 0.3, troll 381.7 ± 0.3, orc 380.4 ± 0.3 (dps); the guide race undead is best.
 
@@ -102,11 +102,11 @@ Stat weights (normalized to attack_power = 1.0, error under 25% of the weight to
 | off_hand | Felstriker (12590) | Blackrock Spire: Warchief Rend Blackhand [dungeon] | 638.2 attack_power points (40.05 DPS) | yes | Alcor's Sunrazor (14555, -14.50 DPS, sim-verified) [world_drop] |
 | ranged | Crystalstring Hornbow (278666) | The Barrow Deeps: Chillhowl [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | Wraithfang Knives (278260, -0.25 DPS) [raid]; Blackcrow (12651, -0.81 DPS) [dungeon]; Precisely Calibrated Boomstick (2100, -1.91 DPS) [world_drop] |
 
-No-known-source sample (15 of 1830, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2314 Toughened Leather Armor; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 4110 Master Hunter's Bow; 4111 Master Hunter's Rifle; 4116 Olmann Sewar; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4763 Blackwood Recurve Bow; 4988 Burning Obsidian Band
+No-known-source sample (15 of 1827, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2314 Toughened Leather Armor; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 4110 Master Hunter's Bow; 4111 Master Hunter's Rifle; 4116 Olmann Sewar; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4763 Blackwood Recurve Bow; 4988 Burning Obsidian Band
 
 ### Band 60, raid preset (undead, 00530311251051031-3023030202012200000-000000000000000000)
 
-Set DPS (verified): 962.7. Weights run: 5.8s. Verify run: 56.4s. 1830 eligible items had no known source.
+Set DPS (verified): 962.7. Weights run: 8.6s. Verify run: 80.1s. 1827 eligible items had no known source.
 
 Race sweep: undead 962.7 ± 0.7, windshaper-skyborne 958.5 ± 0.7, orc 956.6 ± 0.7, troll 956.1 ± 0.7 (dps); the guide race undead is best.
 
@@ -134,5 +134,5 @@ Stat weights (normalized to attack_power = 1.0, error under 25% of the weight to
 | off_hand | Felstriker (12590) | Blackrock Spire: Warchief Rend Blackhand [dungeon] | 638.2 attack_power points (72.68 DPS) | yes | Alcor's Sunrazor (14555, -29.37 DPS, sim-verified) [world_drop] |
 | ranged | Crystalstring Hornbow (278666) | The Barrow Deeps: Chillhowl [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | Wraithfang Knives (278260, -0.46 DPS) [raid]; Blackcrow (12651, -1.44 DPS) [dungeon]; Precisely Calibrated Boomstick (2100, -4.02 DPS) [world_drop] |
 
-No-known-source sample (15 of 1830, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2314 Toughened Leather Armor; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 4110 Master Hunter's Bow; 4111 Master Hunter's Rifle; 4116 Olmann Sewar; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4763 Blackwood Recurve Bow; 4988 Burning Obsidian Band
+No-known-source sample (15 of 1827, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2314 Toughened Leather Armor; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 4110 Master Hunter's Bow; 4111 Master Hunter's Rifle; 4116 Olmann Sewar; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4763 Blackwood Recurve Bow; 4988 Burning Obsidian Band
 

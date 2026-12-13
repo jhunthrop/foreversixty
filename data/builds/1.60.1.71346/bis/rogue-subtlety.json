@@ -2,7 +2,7 @@
   "spec": "rogue-subtlety",
   "build": "1.60.1.71346",
   "engine_version": "78d1f00bf",
-  "generated_at": "2026-12-12T22:53:03Z",
+  "generated_at": "2026-12-13T22:25:10Z",
   "bands": [
     {
       "spec": "rogue-subtlety",
@@ -1449,6 +1449,12 @@
               "source": "The Lich, Ras Frostwhisper",
               "dps_delta": -27.22
             },
+            "raid": {
+              "item_id": 278454,
+              "rank": 40,
+              "source": "Hyjal Summit: Lady Starsong",
+              "dps_delta": -48.07
+            },
             "rep": {
               "item_id": 19100,
               "rank": 5,
@@ -1726,7 +1732,7 @@
           "changed_slots": 3
         }
       },
-      "no_source_count": 1827,
+      "no_source_count": 1824,
       "unconfirmed_within_error_held": 2,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -1745,8 +1751,8 @@
         "4797 Fiery Cloak",
         "4798 Heavy Runed Cloak"
       ],
-      "weights_run_seconds": 6.236661964,
-      "verify_run_seconds": 66.16866034,
+      "weights_run_seconds": 8.828701203,
+      "verify_run_seconds": 91.01521693000001,
       "coverage": {
         "back": {
           "eligible": 479,
@@ -1790,7 +1796,7 @@
         },
         "main_hand": {
           "eligible": 806,
-          "sourced": 516,
+          "sourced": 518,
           "rare_spawn_skipped": 14
         },
         "neck": {
@@ -1810,17 +1816,17 @@
         },
         "shoulder": {
           "eligible": 325,
-          "sourced": 248,
+          "sourced": 249,
           "rare_spawn_skipped": 3
         },
         "trinket1": {
           "eligible": 198,
-          "sourced": 105,
+          "sourced": 106,
           "rare_spawn_skipped": 1
         },
         "trinket2": {
           "eligible": 198,
-          "sourced": 105,
+          "sourced": 106,
           "rare_spawn_skipped": 1
         },
         "waist": {
@@ -1829,7 +1835,7 @@
           "rare_spawn_skipped": 8
         },
         "wrist": {
-          "eligible": 339,
+          "eligible": 340,
           "sourced": 243,
           "rare_spawn_skipped": 7
         }
@@ -3300,6 +3306,12 @@
               "source": "The Lich, Ras Frostwhisper",
               "dps_delta": -27.22
             },
+            "raid": {
+              "item_id": 278454,
+              "rank": 40,
+              "source": "Hyjal Summit: Lady Starsong",
+              "dps_delta": -48.07
+            },
             "rep": {
               "item_id": 19099,
               "rank": 5,
@@ -3572,7 +3584,7 @@
           "changed_slots": 5
         }
       },
-      "no_source_count": 1830,
+      "no_source_count": 1827,
       "unconfirmed_within_error_held": 2,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -3591,8 +3603,8 @@
         "4763 Blackwood Recurve Bow",
         "4988 Burning Obsidian Band"
       ],
-      "weights_run_seconds": 6.236661964,
-      "verify_run_seconds": 65.38824389,
+      "weights_run_seconds": 8.828701203,
+      "verify_run_seconds": 89.539246021,
       "coverage": {
         "back": {
           "eligible": 485,
@@ -3636,7 +3648,7 @@
         },
         "main_hand": {
           "eligible": 805,
-          "sourced": 524,
+          "sourced": 526,
           "rare_spawn_skipped": 14
         },
         "neck": {
@@ -3656,17 +3668,17 @@
         },
         "shoulder": {
           "eligible": 323,
-          "sourced": 247,
+          "sourced": 248,
           "rare_spawn_skipped": 3
         },
         "trinket1": {
           "eligible": 198,
-          "sourced": 105,
+          "sourced": 106,
           "rare_spawn_skipped": 1
         },
         "trinket2": {
           "eligible": 198,
-          "sourced": 105,
+          "sourced": 106,
           "rare_spawn_skipped": 1
         },
         "waist": {
@@ -3675,7 +3687,7 @@
           "rare_spawn_skipped": 8
         },
         "wrist": {
-          "eligible": 342,
+          "eligible": 343,
           "sourced": 247,
           "rare_spawn_skipped": 7
         }
@@ -5137,6 +5149,12 @@
               "source": "The Lich, Ras Frostwhisper",
               "dps_delta": -53.82
             },
+            "raid": {
+              "item_id": 278454,
+              "rank": 40,
+              "source": "Hyjal Summit: Lady Starsong",
+              "dps_delta": -95.25
+            },
             "rep": {
               "item_id": 19100,
               "rank": 4,
@@ -5415,7 +5433,7 @@
           "changed_slots": 6
         }
       },
-      "no_source_count": 1827,
+      "no_source_count": 1824,
       "unconfirmed_within_error_held": 3,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -5434,8 +5452,8 @@
         "4797 Fiery Cloak",
         "4798 Heavy Runed Cloak"
       ],
-      "weights_run_seconds": 6.343969966,
-      "verify_run_seconds": 62.72075969,
+      "weights_run_seconds": 9.224407888,
+      "verify_run_seconds": 84.336093353,
       "coverage": {
         "back": {
           "eligible": 479,
@@ -5479,7 +5497,7 @@
         },
         "main_hand": {
           "eligible": 806,
-          "sourced": 516,
+          "sourced": 518,
           "rare_spawn_skipped": 14
         },
         "neck": {
@@ -5499,17 +5517,17 @@
         },
         "shoulder": {
           "eligible": 325,
-          "sourced": 248,
+          "sourced": 249,
           "rare_spawn_skipped": 3
         },
         "trinket1": {
           "eligible": 198,
-          "sourced": 105,
+          "sourced": 106,
           "rare_spawn_skipped": 1
         },
         "trinket2": {
           "eligible": 198,
-          "sourced": 105,
+          "sourced": 106,
           "rare_spawn_skipped": 1
         },
         "waist": {
@@ -5518,7 +5536,7 @@
           "rare_spawn_skipped": 8
         },
         "wrist": {
-          "eligible": 339,
+          "eligible": 340,
           "sourced": 243,
           "rare_spawn_skipped": 7
         }
@@ -6985,6 +7003,12 @@
               "source": "The Lich, Ras Frostwhisper",
               "dps_delta": -53.82
             },
+            "raid": {
+              "item_id": 278454,
+              "rank": 40,
+              "source": "Hyjal Summit: Lady Starsong",
+              "dps_delta": -95.25
+            },
             "rep": {
               "item_id": 19099,
               "rank": 4,
@@ -7258,7 +7282,7 @@
           "changed_slots": 6
         }
       },
-      "no_source_count": 1830,
+      "no_source_count": 1827,
       "unconfirmed_within_error_held": 4,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -7277,8 +7301,8 @@
         "4763 Blackwood Recurve Bow",
         "4988 Burning Obsidian Band"
       ],
-      "weights_run_seconds": 6.343969966,
-      "verify_run_seconds": 61.968061493,
+      "weights_run_seconds": 9.224407888,
+      "verify_run_seconds": 82.578318271,
       "coverage": {
         "back": {
           "eligible": 485,
@@ -7322,7 +7346,7 @@
         },
         "main_hand": {
           "eligible": 805,
-          "sourced": 524,
+          "sourced": 526,
           "rare_spawn_skipped": 14
         },
         "neck": {
@@ -7342,17 +7366,17 @@
         },
         "shoulder": {
           "eligible": 323,
-          "sourced": 247,
+          "sourced": 248,
           "rare_spawn_skipped": 3
         },
         "trinket1": {
           "eligible": 198,
-          "sourced": 105,
+          "sourced": 106,
           "rare_spawn_skipped": 1
         },
         "trinket2": {
           "eligible": 198,
-          "sourced": 105,
+          "sourced": 106,
           "rare_spawn_skipped": 1
         },
         "waist": {
@@ -7361,7 +7385,7 @@
           "rare_spawn_skipped": 8
         },
         "wrist": {
-          "eligible": 342,
+          "eligible": 343,
           "sourced": 247,
           "rare_spawn_skipped": 7
         }
