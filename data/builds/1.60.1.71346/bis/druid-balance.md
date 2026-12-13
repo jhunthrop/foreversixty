@@ -8,7 +8,7 @@ Forever unifies melee, ranged and spell hit into one stat. An item's crit rating
 
 ### Band 60 (night-elf, 5532220115001351-00000000000000000000-5250030000000000)
 
-Set DPS (verified): 443.2. Weights run: 5.2s. Verify run: 48.0s. 1890 eligible items had no known source.
+Set DPS (verified): 443.2. Weights run: 6.8s. Verify run: 50.8s. 1887 eligible items had no known source.
 
 Race sweep: night-elf 443.2 ± 0.4, high-order-skyborne 442.2 ± 0.4 (dps); the guide race night-elf is best.
 
@@ -20,7 +20,7 @@ Stat weights (normalized to spell_power = 1.0, error under 25% of the weight to 
 |---|---|---|---|---|---|
 | head | Spellweaver's Turban (22267) | Blackrock Spire: General Drakkisath [dungeon] | sim-verified (+1.1 DPS vs the runner-up, not corroborated against the finished set) | yes | Feralheart Cowl (226773, -1.10 DPS, sim-verified) [quest]; Field Marshal's Dragonhide Helm (231695, -1.51 DPS) [vendor]; Living Crown (252561, -2.36 DPS) [crafted] |
 | neck | Nacreous Shell Necklace (22403) | Stratholme: Cannon Master Willey [dungeon] | sim-verified (+1.4 DPS vs the runner-up, not corroborated against the finished set) | yes | Jeweled Amulet of Cainwyn (1443, -0.33 DPS) [world_drop]; Beads of Ogre Mojo (22149, -1.36 DPS) [quest]; Lady Maye's Pendant (14558, -1.43 DPS, sim-verified) [world_drop] |
-| shoulder | Auroral Epaulets (278607) | The Barrow Deeps: Chillhowl [raid] | 49.8 spell_power points (27.36 DPS) | yes | Field Marshal's Dragonhide Spaulders (231699, -6.41 DPS) [pvp]; Ironfeather Shoulders (15067, -9.43 DPS, sim-verified) [crafted]; Highlander's Epaulets (20061, -9.69 DPS) [rep] |
+| shoulder | Auroral Epaulets (278607) | The Barrow Deeps: Chillhowl [raid] | 49.8 spell_power points (27.36 DPS) | yes | Mantle of Malignant Ascension (279482, -3.17 DPS, sim-verified) [raid]; Field Marshal's Dragonhide Spaulders (231699, -6.41 DPS) [pvp]; Ironfeather Shoulders (15067, -9.44 DPS) [crafted] |
 | back | Astral Veil (278539) | Hyjal Summit: Vaelorian [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | Arcanoweave Cloak (272411, -2.37 DPS) [vendor]; Sapphiron Drape (17078, -4.81 DPS) [raid]; Shroud of Vitality (278317, -6.41 DPS) [raid] |
 | chest | Jade Inlaid Vestments (20635) | Ysondre [world] | 60.2 spell_power points (33.10 DPS) | yes | Field Marshal's Dragonhide Armor (231696, -8.03 DPS) [vendor]; Starshaper Vestments (278307, -9.67 DPS, sim-verified) [raid]; Ironfeather Breastplate (15066, -9.76 DPS) [crafted] |
 | wrist | Dreamsap Wristguards (278542) | Hyjal Summit: Elder Minderel [raid] | 33.4 spell_power points (18.32 DPS) | yes | Dryad's Wrist Bindings (19595, -1.38 DPS) [rep]; Black Bark Wristbands (20626, -2.03 DPS) [world]; Moonwake Bands (278210, -3.17 DPS) [raid] |
@@ -36,11 +36,11 @@ Stat weights (normalized to spell_power = 1.0, error under 25% of the weight to 
 | off_hand | Ancient Cornerstone Grimoire (17067) | Onyxia's Lair: Onyxia [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | Trance Stone (20582, +0.00 DPS) [world]; Grand Marshal's Tome of Power (234589, +0.00 DPS) [pvp]; Therazane's Touch (19315, -2.20 DPS) [rep] |
 | ranged | Talons of Wrath (249441) | Enchanting [crafted] | sim-decided (no score - a real sim tournament chose this pick) | yes | Idol of the Moon (23197, -20.41 DPS, sim-verified) [world_drop] |
 
-No-known-source sample (15 of 1890, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2314 Toughened Leather Armor; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3738 Brewing Rod; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4797 Fiery Cloak; 4798 Heavy Runed Cloak; 4799 Antiquated Cloak; 4964 Goblin Smasher; 4988 Burning Obsidian Band
+No-known-source sample (15 of 1887, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2314 Toughened Leather Armor; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3738 Brewing Rod; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4797 Fiery Cloak; 4798 Heavy Runed Cloak; 4799 Antiquated Cloak; 4964 Goblin Smasher; 4988 Burning Obsidian Band
 
 ### Band 60, raid preset (night-elf, 5532220115001351-00000000000000000000-5250030000000000)
 
-Set DPS (verified): 818.4. Weights run: 3.8s. Verify run: 42.2s. 1890 eligible items had no known source.
+Set DPS (verified): 818.4. Weights run: 4.7s. Verify run: 45.1s. 1887 eligible items had no known source.
 
 Race sweep: night-elf 818.4 ± 0.7, high-order-skyborne 817.8 ± 0.7 (dps); the guide race night-elf is best.
 
@@ -52,7 +52,7 @@ Stat weights (normalized to spell_power = 1.0, error under 25% of the weight to 
 |---|---|---|---|---|---|
 | head | Spellweaver's Turban (22267) | Blackrock Spire: General Drakkisath [dungeon] | 43.2 spell_power points (29.44 DPS) | yes | Field Marshal's Dragonhide Helm (231695, -2.80 DPS) [vendor]; Lieutenant Commander's Dragonhide Helm (227192, -4.54 DPS) [vendor]; Feralheart Cowl (226773, -5.36 DPS, sim-verified) [quest] |
 | neck | Nacreous Shell Necklace (22403) | Stratholme: Cannon Master Willey [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Whisperchain Amulet (278453, -2.58 DPS) [raid]; Emberfury Talisman (12929, -3.26 DPS) [dungeon]; Onyxia Tooth Pendant (18404, -3.44 DPS, sim-verified) [quest] |
-| shoulder | Auroral Epaulets (278607) | The Barrow Deeps: Chillhowl [raid] | 41.9 spell_power points (28.59 DPS) | yes | Field Marshal's Dragonhide Spaulders (231699, -3.07 DPS) [pvp]; Lieutenant Commander's Dragonhide Spaulders (227190, -9.09 DPS) [vendor]; Mantle of the Timbermaw (19050, -10.69 DPS, sim-verified) [crafted] |
+| shoulder | Auroral Epaulets (278607) | The Barrow Deeps: Chillhowl [raid] | 41.9 spell_power points (28.59 DPS) | yes | Field Marshal's Dragonhide Spaulders (231699, -3.07 DPS) [pvp]; Mantle of Malignant Ascension (279482, -5.33 DPS, sim-verified) [raid]; Mantle of the Timbermaw (19050, -7.35 DPS) [crafted] |
 | back | Astral Veil (278539) | Hyjal Summit: Vaelorian [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | Arcanoweave Cloak (272411, -2.43 DPS) [vendor]; Sapphiron Drape (17078, -5.20 DPS) [raid]; Crystalline Threaded Cape (20697, -7.39 DPS) [world] |
 | chest | Jade Inlaid Vestments (20635) | Ysondre [world] | 48.9 spell_power points (33.36 DPS) | yes | Field Marshal's Dragonhide Armor (231696, -7.09 DPS) [vendor]; Starshaper Vestments (278307, -8.07 DPS) [raid]; Robes of Dark Summons (280057, -12.42 DPS, sim-verified) [dungeon] |
 | wrist | Dreamsap Wristguards (278542) | Hyjal Summit: Elder Minderel [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | Black Bark Wristbands (20626, +0.00 DPS) [world]; Dryad's Wrist Bindings (19595, -0.50 DPS) [rep] |
@@ -68,13 +68,13 @@ Stat weights (normalized to spell_power = 1.0, error under 25% of the weight to 
 | off_hand | - | - |  |  |  |
 | ranged | Idol of the Moon (23197) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | Idol of Brutality (23198, +0.00 DPS) [dungeon] |
 
-No-known-source sample (15 of 1890, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2314 Toughened Leather Armor; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3738 Brewing Rod; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4797 Fiery Cloak; 4798 Heavy Runed Cloak; 4799 Antiquated Cloak; 4964 Goblin Smasher; 4988 Burning Obsidian Band
+No-known-source sample (15 of 1887, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2314 Toughened Leather Armor; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3738 Brewing Rod; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4797 Fiery Cloak; 4798 Heavy Runed Cloak; 4799 Antiquated Cloak; 4964 Goblin Smasher; 4988 Burning Obsidian Band
 
 ## Horde
 
 ### Band 60 (tauren, 5532220115001351-00000000000000000000-5250030000000000)
 
-Set DPS (verified): 436.9. Weights run: 5.2s. Verify run: 46.9s. 1894 eligible items had no known source.
+Set DPS (verified): 436.9. Weights run: 6.8s. Verify run: 49.7s. 1891 eligible items had no known source.
 
 Race sweep: windshaper-skyborne 440.1 ± 0.5, tauren 436.9 ± 0.5 (dps); windshaper-skyborne beats the guide race tauren by 3.3 (0.75%) ± 0.7, beyond error.
 
@@ -86,7 +86,7 @@ Stat weights (normalized to spell_power = 1.0, error under 25% of the weight to 
 |---|---|---|---|---|---|
 | head | Spellweaver's Turban (22267) | Blackrock Spire: General Drakkisath [dungeon] | sim-verified (+1.6 DPS vs the runner-up, not corroborated against the finished set) | yes | Living Crown (252561, -0.39 DPS) [crafted]; Crimson Felt Hat (18727, -0.95 DPS) [dungeon]; Feralheart Cowl (226773, -1.58 DPS, sim-verified) [quest] |
 | neck | Lady Maye's Pendant (14558) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | Jeweled Amulet of Cainwyn (1443, -0.02 DPS) [world_drop]; Beads of Ogre Mojo (22149, -0.66 DPS) [quest]; Archlight Talisman (15856, -1.41 DPS) [quest] |
-| shoulder | Auroral Epaulets (278607) | The Barrow Deeps: Chillhowl [raid] | 41.0 spell_power points (14.66 DPS) | yes | Warlord's Dragonhide Spaulders (231681, -2.88 DPS) [vendor]; Warlord's Dragonhide Epaulets (16551, -3.92 DPS) [vendor]; Ironfeather Shoulders (15067, -11.03 DPS, sim-verified) [crafted] |
+| shoulder | Auroral Epaulets (278607) | The Barrow Deeps: Chillhowl [raid] | 41.0 spell_power points (14.66 DPS) | yes | Mantle of Malignant Ascension (279482, -2.75 DPS) [raid]; Warlord's Dragonhide Spaulders (231681, -2.88 DPS) [vendor]; Ironfeather Shoulders (15067, -3.81 DPS) [crafted] |
 | back | Astral Veil (278539) | Hyjal Summit: Vaelorian [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | Arcanoweave Cloak (272411, -1.23 DPS) [vendor]; Shroud of Vitality (278317, -1.37 DPS) [raid]; Sapphiron Drape (17078, -1.49 DPS) [raid] |
 | chest | Jade Inlaid Vestments (20635) | Ysondre [world] | 58.3 spell_power points (20.82 DPS) | yes | Warlord's Dragonhide Armor (231679, -6.29 DPS) [vendor]; Robe of Withered Boughs (278236, -6.77 DPS) [raid]; Ironfeather Breastplate (15066, -12.61 DPS, sim-verified) [crafted] |
 | wrist | Dryad's Wrist Bindings (19595) | Warsong Outriders [rep] | sim-decided (no score - a real sim tournament chose this pick) | yes | Black Bark Wristbands (20626, -0.30 DPS) [world]; Moonwake Bands (278210, -1.13 DPS) [raid]; Dreamsap Wristguards (278542, -1.14 DPS) [raid] |
@@ -102,11 +102,11 @@ Stat weights (normalized to spell_power = 1.0, error under 25% of the weight to 
 | off_hand | Ancient Cornerstone Grimoire (17067) | Onyxia's Lair: Onyxia [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | Trance Stone (20582, +0.00 DPS) [world]; High Warlord's Tome of Destruction (234563, +0.00 DPS) [pvp]; Therazane's Touch (19315, -0.90 DPS) [rep] |
 | ranged | Talons of Wrath (249441) | Enchanting [crafted] | sim-decided (no score - a real sim tournament chose this pick) | yes | Idol of the Moon (23197, -21.34 DPS, sim-verified) [world_drop] |
 
-No-known-source sample (15 of 1894, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2314 Toughened Leather Armor; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3738 Brewing Rod; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4988 Burning Obsidian Band; 4989 Mage Dragon Robe; 4990 Scorched Bands; 5000 Coral Band
+No-known-source sample (15 of 1891, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2314 Toughened Leather Armor; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3738 Brewing Rod; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4988 Burning Obsidian Band; 4989 Mage Dragon Robe; 4990 Scorched Bands; 5000 Coral Band
 
 ### Band 60, raid preset (tauren, 5532220115001351-00000000000000000000-5250030000000000)
 
-Set DPS (verified): 807.6. Weights run: 3.8s. Verify run: 43.1s. 1894 eligible items had no known source.
+Set DPS (verified): 807.6. Weights run: 4.7s. Verify run: 46.8s. 1891 eligible items had no known source.
 
 Race sweep: windshaper-skyborne 816.1 ± 0.7, tauren 807.6 ± 0.7 (dps); windshaper-skyborne beats the guide race tauren by 8.5 (1.05%) ± 1.0, beyond error.
 
@@ -118,7 +118,7 @@ Stat weights (normalized to spell_power = 1.0, error under 25% of the weight to 
 |---|---|---|---|---|---|
 | head | Spellweaver's Turban (22267) | Blackrock Spire: General Drakkisath [dungeon] | 43.2 spell_power points (29.44 DPS) | yes | Feralheart Cowl (226773, -1.13 DPS) [quest]; Warlord's Dragonhide Helm (231678, -2.80 DPS) [vendor]; Champion's Dragonhide Helm (227186, -4.54 DPS) [pvp] |
 | neck | Nacreous Shell Necklace (22403) | Stratholme: Cannon Master Willey [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Onyxia Tooth Pendant (18404, -0.41 DPS) [quest]; Whisperchain Amulet (278453, -2.58 DPS) [raid]; Emberfury Talisman (12929, -3.26 DPS) [dungeon] |
-| shoulder | Auroral Epaulets (278607) | The Barrow Deeps: Chillhowl [raid] | 41.9 spell_power points (28.59 DPS) | yes | Warlord's Dragonhide Spaulders (231681, -3.07 DPS) [vendor]; Mantle of the Timbermaw (19050, -4.51 DPS, sim-verified) [crafted]; Champion's Dragonhide Spaulders (227184, -9.09 DPS) [pvp] |
+| shoulder | Auroral Epaulets (278607) | The Barrow Deeps: Chillhowl [raid] | 41.9 spell_power points (28.59 DPS) | yes | Mantle of Malignant Ascension (279482, -2.50 DPS, sim-verified) [raid]; Warlord's Dragonhide Spaulders (231681, -3.07 DPS) [vendor]; Mantle of the Timbermaw (19050, -7.35 DPS) [crafted] |
 | back | Astral Veil (278539) | Hyjal Summit: Vaelorian [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | Arcanoweave Cloak (272411, -2.43 DPS) [vendor]; Sapphiron Drape (17078, -5.20 DPS) [raid]; Crystalline Threaded Cape (20697, -7.39 DPS) [world] |
 | chest | Jade Inlaid Vestments (20635) | Ysondre [world] | 48.9 spell_power points (33.36 DPS) | yes | Warlord's Dragonhide Armor (231679, -7.09 DPS) [vendor]; Starshaper Vestments (278307, -8.07 DPS) [raid]; Robes of Dark Summons (280057, -11.75 DPS, sim-verified) [dungeon] |
 | wrist | Dreamsap Wristguards (278542) | Hyjal Summit: Elder Minderel [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | Black Bark Wristbands (20626, +0.00 DPS) [world]; Dryad's Wrist Bindings (19595, -0.50 DPS) [rep] |
@@ -134,5 +134,5 @@ Stat weights (normalized to spell_power = 1.0, error under 25% of the weight to 
 | off_hand | - | - |  |  |  |
 | ranged | Idol of the Moon (23197) | World drop [world_drop] | sim-decided (no score - a real sim tournament chose this pick) | yes | Talons of Wrath (249441, -3.23 DPS, sim-verified) [crafted] |
 
-No-known-source sample (15 of 1894, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2314 Toughened Leather Armor; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3738 Brewing Rod; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4988 Burning Obsidian Band; 4989 Mage Dragon Robe; 4990 Scorched Bands; 5000 Coral Band
+No-known-source sample (15 of 1891, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2314 Toughened Leather Armor; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3738 Brewing Rod; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4988 Burning Obsidian Band; 4989 Mage Dragon Robe; 4990 Scorched Bands; 5000 Coral Band
 

@@ -2,7 +2,7 @@
   "spec": "druid-balance",
   "build": "1.60.1.71346",
   "engine_version": "78d1f00bf",
-  "generated_at": "2026-12-12T22:45:41Z",
+  "generated_at": "2026-12-13T22:13:53Z",
   "bands": [
     {
       "spec": "druid-balance",
@@ -288,6 +288,14 @@
           "verified": true,
           "alternatives": [
             {
+              "item_id": 279482,
+              "item_name": "Mantle of Malignant Ascension",
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Valdrus Blackthorne",
+              "dps_delta": -3.166769453,
+              "verified": true
+            },
+            {
               "item_id": 231699,
               "item_name": "Field Marshal's Dragonhide Spaulders",
               "source_kind": "pvp",
@@ -299,65 +307,57 @@
               "item_name": "Ironfeather Shoulders",
               "source_kind": "crafted",
               "source": "Leatherworking",
-              "dps_delta": -9.432929664,
-              "verified": true
-            },
-            {
-              "item_id": 20061,
-              "item_name": "Highlander's Epaulets",
-              "source_kind": "rep",
-              "source": "The League of Arathor",
-              "dps_delta": -9.686152589
+              "dps_delta": -9.437042598
             }
           ],
           "runners_up": [
             {
+              "item_id": 279482,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Valdrus Blackthorne"
+            },
+            {
               "item_id": 231699,
               "source_kind": "pvp",
               "source": "PvP rank 13 · Field Marshal · Alliance"
-            },
-            {
-              "item_id": 15067,
-              "source_kind": "crafted",
-              "source": "Leatherworking"
             }
           ],
           "by_kind": {
             "crafted": {
               "item_id": 15067,
-              "rank": 2,
+              "rank": 3,
               "source": "Leatherworking",
-              "dps_delta": -9.43
+              "dps_delta": -9.44
             },
             "dungeon": {
               "item_id": 18681,
-              "rank": 5,
+              "rank": 6,
               "source": "Scholomance",
               "dps_delta": -10.28
             },
             "quest": {
               "item_id": 13961,
-              "rank": 10,
+              "rank": 11,
               "source": "Maxwell's Mission",
               "dps_delta": -11.88
             },
             "rep": {
               "item_id": 20061,
-              "rank": 3,
+              "rank": 4,
               "source": "The League of Arathor",
               "dps_delta": -9.69,
               "standing": "exalted"
             },
             "vendor": {
               "item_id": 20061,
-              "rank": 3,
+              "rank": 4,
               "source": "Samuel Hawke",
               "dps_delta": -9.69,
               "standing": "exalted"
             },
             "world": {
               "item_id": 18720,
-              "rank": 12,
+              "rank": 13,
               "source": "Balnazzar",
               "dps_delta": -12.37
             }
@@ -1556,7 +1556,7 @@
           "by_kind": {
             "crafted": {
               "item_id": 249453,
-              "rank": 30,
+              "rank": 31,
               "source": "Enchanting",
               "dps_delta": -18.97,
               "two_hand": true
@@ -1570,7 +1570,7 @@
             },
             "quest": {
               "item_id": 15854,
-              "rank": 13,
+              "rank": 14,
               "source": "Dawn's Gambit",
               "dps_delta": -7.56,
               "two_hand": true
@@ -1822,7 +1822,7 @@
           "changed_slots": 6
         }
       },
-      "no_source_count": 1890,
+      "no_source_count": 1887,
       "unconfirmed_within_error_held": 1,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -1841,8 +1841,8 @@
         "4964 Goblin Smasher",
         "4988 Burning Obsidian Band"
       ],
-      "weights_run_seconds": 5.200751442,
-      "verify_run_seconds": 47.959163314,
+      "weights_run_seconds": 6.846253705,
+      "verify_run_seconds": 50.784504084,
       "coverage": {
         "back": {
           "eligible": 479,
@@ -1886,7 +1886,7 @@
         },
         "main_hand": {
           "eligible": 803,
-          "sourced": 501,
+          "sourced": 503,
           "rare_spawn_skipped": 41
         },
         "neck": {
@@ -1905,17 +1905,17 @@
         },
         "shoulder": {
           "eligible": 355,
-          "sourced": 257,
+          "sourced": 258,
           "rare_spawn_skipped": 3
         },
         "trinket1": {
           "eligible": 198,
-          "sourced": 105,
+          "sourced": 106,
           "rare_spawn_skipped": 1
         },
         "trinket2": {
           "eligible": 198,
-          "sourced": 105,
+          "sourced": 106,
           "rare_spawn_skipped": 1
         },
         "waist": {
@@ -1924,7 +1924,7 @@
           "rare_spawn_skipped": 8
         },
         "wrist": {
-          "eligible": 353,
+          "eligible": 354,
           "sourced": 243,
           "rare_spawn_skipped": 7
         }
@@ -2221,6 +2221,13 @@
           "verified": true,
           "alternatives": [
             {
+              "item_id": 279482,
+              "item_name": "Mantle of Malignant Ascension",
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Valdrus Blackthorne",
+              "dps_delta": -2.752573325
+            },
+            {
               "item_id": 231681,
               "item_name": "Warlord's Dragonhide Spaulders",
               "source_kind": "vendor",
@@ -2228,29 +2235,21 @@
               "dps_delta": -2.878491928
             },
             {
-              "item_id": 16551,
-              "item_name": "Warlord's Dragonhide Epaulets",
-              "source_kind": "vendor",
-              "source": "PvP rank 13 · Warlord · Horde",
-              "dps_delta": -3.917042147
-            },
-            {
               "item_id": 15067,
               "item_name": "Ironfeather Shoulders",
               "source_kind": "crafted",
               "source": "Leatherworking",
-              "dps_delta": -11.025348142,
-              "verified": true
+              "dps_delta": -3.811537365
             }
           ],
           "runners_up": [
             {
-              "item_id": 231681,
-              "source_kind": "vendor",
-              "source": "PvP rank 13 · Warlord · Horde"
+              "item_id": 279482,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Valdrus Blackthorne"
             },
             {
-              "item_id": 16551,
+              "item_id": 231681,
               "source_kind": "vendor",
               "source": "PvP rank 13 · Warlord · Horde"
             }
@@ -2258,39 +2257,39 @@
           "by_kind": {
             "crafted": {
               "item_id": 15067,
-              "rank": 2,
+              "rank": 3,
               "source": "Leatherworking",
-              "dps_delta": -11.03
+              "dps_delta": -3.81
             },
             "dungeon": {
               "item_id": 18681,
-              "rank": 4,
+              "rank": 5,
               "source": "Scholomance",
               "dps_delta": -4.38
             },
             "quest": {
               "item_id": 13961,
-              "rank": 9,
+              "rank": 10,
               "source": "Warlord's Command",
               "dps_delta": -5.58
             },
             "rep": {
               "item_id": 20176,
-              "rank": 8,
+              "rank": 9,
               "source": "The Defilers",
               "dps_delta": -5.49,
               "standing": "exalted"
             },
             "vendor": {
               "item_id": 272103,
-              "rank": 5,
+              "rank": 6,
               "source": "Creeg Bothunk",
               "dps_delta": -5.08,
               "standing": "exalted"
             },
             "world": {
               "item_id": 18720,
-              "rank": 15,
+              "rank": 16,
               "source": "Balnazzar",
               "dps_delta": -6.63
             }
@@ -3418,7 +3417,7 @@
           "by_kind": {
             "crafted": {
               "item_id": 249453,
-              "rank": 29,
+              "rank": 30,
               "source": "Enchanting",
               "dps_delta": -12.93,
               "two_hand": true
@@ -3432,7 +3431,7 @@
             },
             "quest": {
               "item_id": 15854,
-              "rank": 8,
+              "rank": 9,
               "source": "Dawn's Gambit",
               "dps_delta": -4.33,
               "two_hand": true
@@ -3685,7 +3684,7 @@
           "changed_slots": 5
         }
       },
-      "no_source_count": 1894,
+      "no_source_count": 1891,
       "unconfirmed_within_error_held": 2,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -3704,8 +3703,8 @@
         "4990 Scorched Bands",
         "5000 Coral Band"
       ],
-      "weights_run_seconds": 5.200751442,
-      "verify_run_seconds": 46.856497528,
+      "weights_run_seconds": 6.846253705,
+      "verify_run_seconds": 49.658030441,
       "coverage": {
         "back": {
           "eligible": 485,
@@ -3749,7 +3748,7 @@
         },
         "main_hand": {
           "eligible": 808,
-          "sourced": 512,
+          "sourced": 514,
           "rare_spawn_skipped": 41
         },
         "neck": {
@@ -3768,17 +3767,17 @@
         },
         "shoulder": {
           "eligible": 353,
-          "sourced": 256,
+          "sourced": 257,
           "rare_spawn_skipped": 3
         },
         "trinket1": {
           "eligible": 198,
-          "sourced": 105,
+          "sourced": 106,
           "rare_spawn_skipped": 1
         },
         "trinket2": {
           "eligible": 198,
-          "sourced": 105,
+          "sourced": 106,
           "rare_spawn_skipped": 1
         },
         "waist": {
@@ -3787,7 +3786,7 @@
           "rare_spawn_skipped": 8
         },
         "wrist": {
-          "eligible": 356,
+          "eligible": 357,
           "sourced": 248,
           "rare_spawn_skipped": 7
         }
@@ -4088,19 +4087,19 @@
               "dps_delta": -3.072377162
             },
             {
-              "item_id": 227190,
-              "item_name": "Lieutenant Commander's Dragonhide Spaulders",
-              "source_kind": "vendor",
-              "source": "PvP rank 10 · Lieutenant Commander · Alliance",
-              "dps_delta": -9.086419748
+              "item_id": 279482,
+              "item_name": "Mantle of Malignant Ascension",
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Valdrus Blackthorne",
+              "dps_delta": -5.325961603,
+              "verified": true
             },
             {
               "item_id": 19050,
               "item_name": "Mantle of the Timbermaw",
               "source_kind": "crafted",
               "source": "Tailoring",
-              "dps_delta": -10.687949161,
-              "verified": true
+              "dps_delta": -7.349436016
             }
           ],
           "runners_up": [
@@ -4110,47 +4109,47 @@
               "source": "PvP rank 13 · Field Marshal · Alliance"
             },
             {
-              "item_id": 227190,
-              "source_kind": "vendor",
-              "source": "PvP rank 10 · Lieutenant Commander · Alliance"
+              "item_id": 279482,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Valdrus Blackthorne"
             }
           ],
           "by_kind": {
             "crafted": {
               "item_id": 19050,
-              "rank": 2,
+              "rank": 3,
               "source": "Tailoring",
-              "dps_delta": -10.69
+              "dps_delta": -7.35
             },
             "dungeon": {
               "item_id": 18681,
-              "rank": 4,
+              "rank": 5,
               "source": "Scholomance",
               "dps_delta": -11.97
             },
             "quest": {
               "item_id": 13961,
-              "rank": 8,
+              "rank": 9,
               "source": "Maxwell's Mission",
               "dps_delta": -14.81
             },
             "rep": {
               "item_id": 271953,
-              "rank": 10,
+              "rank": 11,
               "source": "Theramore Expeditionary Force",
               "dps_delta": -15.37,
               "standing": "exalted"
             },
             "vendor": {
               "item_id": 20061,
-              "rank": 15,
+              "rank": 16,
               "source": "Samuel Hawke",
               "dps_delta": -16.63,
               "standing": "exalted"
             },
             "world": {
               "item_id": 18720,
-              "rank": 6,
+              "rank": 7,
               "source": "Balnazzar",
               "dps_delta": -13.61
             }
@@ -5543,7 +5542,7 @@
           "changed_slots": 3
         }
       },
-      "no_source_count": 1890,
+      "no_source_count": 1887,
       "unconfirmed_within_error_held": 3,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -5562,8 +5561,8 @@
         "4964 Goblin Smasher",
         "4988 Burning Obsidian Band"
       ],
-      "weights_run_seconds": 3.825043142,
-      "verify_run_seconds": 42.205989687,
+      "weights_run_seconds": 4.714907898,
+      "verify_run_seconds": 45.123261683,
       "coverage": {
         "back": {
           "eligible": 479,
@@ -5607,7 +5606,7 @@
         },
         "main_hand": {
           "eligible": 803,
-          "sourced": 501,
+          "sourced": 503,
           "rare_spawn_skipped": 41
         },
         "neck": {
@@ -5626,17 +5625,17 @@
         },
         "shoulder": {
           "eligible": 355,
-          "sourced": 257,
+          "sourced": 258,
           "rare_spawn_skipped": 3
         },
         "trinket1": {
           "eligible": 198,
-          "sourced": 105,
+          "sourced": 106,
           "rare_spawn_skipped": 1
         },
         "trinket2": {
           "eligible": 198,
-          "sourced": 105,
+          "sourced": 106,
           "rare_spawn_skipped": 1
         },
         "waist": {
@@ -5645,7 +5644,7 @@
           "rare_spawn_skipped": 8
         },
         "wrist": {
-          "eligible": 353,
+          "eligible": 354,
           "sourced": 243,
           "rare_spawn_skipped": 7
         }
@@ -5937,6 +5936,14 @@
           "verified": true,
           "alternatives": [
             {
+              "item_id": 279482,
+              "item_name": "Mantle of Malignant Ascension",
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Valdrus Blackthorne",
+              "dps_delta": -2.498094418,
+              "verified": true
+            },
+            {
               "item_id": 231681,
               "item_name": "Warlord's Dragonhide Spaulders",
               "source_kind": "vendor",
@@ -5948,65 +5955,57 @@
               "item_name": "Mantle of the Timbermaw",
               "source_kind": "crafted",
               "source": "Tailoring",
-              "dps_delta": -4.506289628,
-              "verified": true
-            },
-            {
-              "item_id": 227184,
-              "item_name": "Champion's Dragonhide Spaulders",
-              "source_kind": "pvp",
-              "source": "PvP rank 10 · Champion · Horde",
-              "dps_delta": -9.086419748
+              "dps_delta": -7.349436016
             }
           ],
           "runners_up": [
             {
+              "item_id": 279482,
+              "source_kind": "raid",
+              "source": "Hyjal Summit: Valdrus Blackthorne"
+            },
+            {
               "item_id": 231681,
               "source_kind": "vendor",
               "source": "PvP rank 13 · Warlord · Horde"
-            },
-            {
-              "item_id": 19050,
-              "source_kind": "crafted",
-              "source": "Tailoring"
             }
           ],
           "by_kind": {
             "crafted": {
               "item_id": 19050,
-              "rank": 2,
+              "rank": 3,
               "source": "Tailoring",
-              "dps_delta": -4.51
+              "dps_delta": -7.35
             },
             "dungeon": {
               "item_id": 18681,
-              "rank": 4,
+              "rank": 5,
               "source": "Scholomance",
               "dps_delta": -11.97
             },
             "quest": {
               "item_id": 13961,
-              "rank": 8,
+              "rank": 9,
               "source": "Warlord's Command",
               "dps_delta": -14.81
             },
             "rep": {
               "item_id": 20176,
-              "rank": 15,
+              "rank": 16,
               "source": "The Defilers",
               "dps_delta": -16.63,
               "standing": "exalted"
             },
             "vendor": {
               "item_id": 272103,
-              "rank": 10,
+              "rank": 11,
               "source": "Creeg Bothunk",
               "dps_delta": -15.37,
               "standing": "exalted"
             },
             "world": {
               "item_id": 18720,
-              "rank": 6,
+              "rank": 7,
               "source": "Balnazzar",
               "dps_delta": -13.61
             }
@@ -7364,7 +7363,7 @@
           "changed_slots": 4
         }
       },
-      "no_source_count": 1894,
+      "no_source_count": 1891,
       "unconfirmed_within_error_held": 3,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -7383,8 +7382,8 @@
         "4990 Scorched Bands",
         "5000 Coral Band"
       ],
-      "weights_run_seconds": 3.825043142,
-      "verify_run_seconds": 43.111120690999996,
+      "weights_run_seconds": 4.714907898,
+      "verify_run_seconds": 46.82799345,
       "coverage": {
         "back": {
           "eligible": 485,
@@ -7428,7 +7427,7 @@
         },
         "main_hand": {
           "eligible": 808,
-          "sourced": 512,
+          "sourced": 514,
           "rare_spawn_skipped": 41
         },
         "neck": {
@@ -7447,17 +7446,17 @@
         },
         "shoulder": {
           "eligible": 353,
-          "sourced": 256,
+          "sourced": 257,
           "rare_spawn_skipped": 3
         },
         "trinket1": {
           "eligible": 198,
-          "sourced": 105,
+          "sourced": 106,
           "rare_spawn_skipped": 1
         },
         "trinket2": {
           "eligible": 198,
-          "sourced": 105,
+          "sourced": 106,
           "rare_spawn_skipped": 1
         },
         "waist": {
@@ -7466,7 +7465,7 @@
           "rare_spawn_skipped": 8
         },
         "wrist": {
-          "eligible": 356,
+          "eligible": 357,
           "sourced": 248,
           "rare_spawn_skipped": 7
         }

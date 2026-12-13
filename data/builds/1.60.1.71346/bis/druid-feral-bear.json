@@ -2,7 +2,7 @@
   "spec": "druid-feral-bear",
   "build": "1.60.1.71346",
   "engine_version": "78d1f00bf",
-  "generated_at": "2026-12-12T22:52:20Z",
+  "generated_at": "2026-12-13T22:21:57Z",
   "bands": [
     {
       "spec": "druid-feral-bear",
@@ -347,7 +347,7 @@
             },
             "quest": {
               "item_id": 11963,
-              "rank": 40,
+              "rank": 41,
               "source": "Ribbly Screwspigot",
               "dps_delta": -4729.9
             },
@@ -1549,12 +1549,11 @@
               "dps_delta": 0
             },
             {
-              "item_id": 278477,
-              "item_name": "Sorlandris, Branch of a Thousand Shapes",
+              "item_id": 278427,
+              "item_name": "Worldspine Maul",
               "source_kind": "raid",
-              "source": "Hyjal Summit: The Wild King",
-              "dps_delta": -767.156283475,
-              "verified": true
+              "source": "Hyjal Summit: Valdrus Blackthorne",
+              "dps_delta": 0
             }
           ],
           "runners_up": [
@@ -1573,27 +1572,27 @@
           "by_kind": {
             "crafted": {
               "item_id": 279261,
-              "rank": 18,
+              "rank": 19,
               "source": "Blacksmithing",
               "dps_delta": -5101.14
             },
             "dungeon": {
               "item_id": 276403,
-              "rank": 5,
+              "rank": 6,
               "source": "Stratholme: Crimson Hammersmith",
               "dps_delta": -3701.85,
               "two_hand": true
             },
             "quest": {
               "item_id": 15418,
-              "rank": 54,
+              "rank": 55,
               "source": "In Dreams",
               "dps_delta": -7060.28,
               "two_hand": true
             },
             "rep": {
               "item_id": 19323,
-              "rank": 4,
+              "rank": 5,
               "source": "Stormpike Guard",
               "dps_delta": -3271.37,
               "two_hand": true,
@@ -1601,7 +1600,7 @@
             },
             "vendor": {
               "item_id": 19570,
-              "rank": 7,
+              "rank": 8,
               "source": "Illiyana Moonblaze",
               "dps_delta": -3879.46,
               "two_hand": true,
@@ -1609,7 +1608,7 @@
             },
             "world": {
               "item_id": 19323,
-              "rank": 4,
+              "rank": 5,
               "source": "Grunnda Wolfheart",
               "dps_delta": -3271.37,
               "two_hand": true
@@ -1789,7 +1788,7 @@
           "changed_slots": 11
         }
       },
-      "no_source_count": 1890,
+      "no_source_count": 1887,
       "no_source_sample": [
         "1189 Overseer's Ring",
         "1216 Frost Bracers",
@@ -1807,8 +1806,8 @@
         "4964 Goblin Smasher",
         "4988 Burning Obsidian Band"
       ],
-      "weights_run_seconds": 8.071292735,
-      "verify_run_seconds": 53.83485056,
+      "weights_run_seconds": 10.551595369,
+      "verify_run_seconds": 64.67528702199999,
       "coverage": {
         "back": {
           "eligible": 479,
@@ -1852,7 +1851,7 @@
         },
         "main_hand": {
           "eligible": 803,
-          "sourced": 501,
+          "sourced": 503,
           "rare_spawn_skipped": 41
         },
         "neck": {
@@ -1871,17 +1870,17 @@
         },
         "shoulder": {
           "eligible": 355,
-          "sourced": 257,
+          "sourced": 258,
           "rare_spawn_skipped": 3
         },
         "trinket1": {
           "eligible": 198,
-          "sourced": 105,
+          "sourced": 106,
           "rare_spawn_skipped": 1
         },
         "trinket2": {
           "eligible": 198,
-          "sourced": 105,
+          "sourced": 106,
           "rare_spawn_skipped": 1
         },
         "waist": {
@@ -1890,7 +1889,7 @@
           "rare_spawn_skipped": 8
         },
         "wrist": {
-          "eligible": 353,
+          "eligible": 354,
           "sourced": 243,
           "rare_spawn_skipped": 7
         }
@@ -2266,7 +2265,7 @@
             },
             "quest": {
               "item_id": 16995,
-              "rank": 30,
+              "rank": 31,
               "source": "Duskwing, Oh How I Hate Thee...",
               "dps_delta": -2345.02
             },
@@ -3437,11 +3436,11 @@
               "dps_delta": 0
             },
             {
-              "item_id": 278477,
-              "item_name": "Sorlandris, Branch of a Thousand Shapes",
+              "item_id": 278427,
+              "item_name": "Worldspine Maul",
               "source_kind": "raid",
-              "source": "Hyjal Summit: The Wild King",
-              "dps_delta": -529.85987127,
+              "source": "Hyjal Summit: Valdrus Blackthorne",
+              "dps_delta": -444.646835989,
               "verified": true
             }
           ],
@@ -3461,27 +3460,27 @@
           "by_kind": {
             "crafted": {
               "item_id": 279261,
-              "rank": 20,
+              "rank": 21,
               "source": "Blacksmithing",
               "dps_delta": -2575.77
             },
             "dungeon": {
               "item_id": 276403,
-              "rank": 5,
+              "rank": 6,
               "source": "Stratholme: Crimson Hammersmith",
               "dps_delta": -1698.6,
               "two_hand": true
             },
             "quest": {
               "item_id": 11265,
-              "rank": 26,
+              "rank": 27,
               "source": "Nothing But The Truth",
               "dps_delta": -2680.97,
               "two_hand": true
             },
             "rep": {
               "item_id": 19323,
-              "rank": 4,
+              "rank": 5,
               "source": "Frostwolf Clan",
               "dps_delta": -1560.24,
               "two_hand": true,
@@ -3489,7 +3488,7 @@
             },
             "vendor": {
               "item_id": 19323,
-              "rank": 4,
+              "rank": 5,
               "source": "Gaelden Hammersmith",
               "dps_delta": -1560.24,
               "two_hand": true,
@@ -3497,7 +3496,7 @@
             },
             "world": {
               "item_id": 19323,
-              "rank": 4,
+              "rank": 5,
               "source": "Grunnda Wolfheart",
               "dps_delta": -1560.24,
               "two_hand": true
@@ -3632,7 +3631,7 @@
           "changed_slots": 12
         }
       },
-      "no_source_count": 1894,
+      "no_source_count": 1891,
       "unconfirmed_within_error_held": 1,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -3651,8 +3650,8 @@
         "4990 Scorched Bands",
         "5000 Coral Band"
       ],
-      "weights_run_seconds": 8.071292735,
-      "verify_run_seconds": 57.503047845999994,
+      "weights_run_seconds": 10.551595369,
+      "verify_run_seconds": 68.40259751500001,
       "coverage": {
         "back": {
           "eligible": 485,
@@ -3696,7 +3695,7 @@
         },
         "main_hand": {
           "eligible": 808,
-          "sourced": 512,
+          "sourced": 514,
           "rare_spawn_skipped": 41
         },
         "neck": {
@@ -3715,17 +3714,17 @@
         },
         "shoulder": {
           "eligible": 353,
-          "sourced": 256,
+          "sourced": 257,
           "rare_spawn_skipped": 3
         },
         "trinket1": {
           "eligible": 198,
-          "sourced": 105,
+          "sourced": 106,
           "rare_spawn_skipped": 1
         },
         "trinket2": {
           "eligible": 198,
-          "sourced": 105,
+          "sourced": 106,
           "rare_spawn_skipped": 1
         },
         "waist": {
@@ -3734,7 +3733,7 @@
           "rare_spawn_skipped": 8
         },
         "wrist": {
-          "eligible": 356,
+          "eligible": 357,
           "sourced": 248,
           "rare_spawn_skipped": 7
         }
@@ -4106,7 +4105,7 @@
             },
             "quest": {
               "item_id": 15822,
-              "rank": 34,
+              "rank": 35,
               "source": "Runecloth",
               "dps_delta": -7860.73
             },
@@ -5351,27 +5350,27 @@
           "by_kind": {
             "crafted": {
               "item_id": 279261,
-              "rank": 11,
+              "rank": 12,
               "source": "Blacksmithing",
               "dps_delta": -7790.6
             },
             "dungeon": {
               "item_id": 276403,
-              "rank": 5,
+              "rank": 6,
               "source": "Stratholme: Crimson Hammersmith",
               "dps_delta": -6213.21,
               "two_hand": true
             },
             "quest": {
               "item_id": 15418,
-              "rank": 58,
+              "rank": 59,
               "source": "In Dreams",
               "dps_delta": -11837.68,
               "two_hand": true
             },
             "rep": {
               "item_id": 19323,
-              "rank": 4,
+              "rank": 5,
               "source": "Stormpike Guard",
               "dps_delta": -5375.85,
               "two_hand": true,
@@ -5379,7 +5378,7 @@
             },
             "vendor": {
               "item_id": 19570,
-              "rank": 7,
+              "rank": 8,
               "source": "Illiyana Moonblaze",
               "dps_delta": -6518.38,
               "two_hand": true,
@@ -5387,7 +5386,7 @@
             },
             "world": {
               "item_id": 19323,
-              "rank": 4,
+              "rank": 5,
               "source": "Grunnda Wolfheart",
               "dps_delta": -5375.85,
               "two_hand": true
@@ -5572,7 +5571,7 @@
           "changed_slots": 9
         }
       },
-      "no_source_count": 1890,
+      "no_source_count": 1887,
       "unconfirmed_within_error_held": 1,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -5591,8 +5590,8 @@
         "4964 Goblin Smasher",
         "4988 Burning Obsidian Band"
       ],
-      "weights_run_seconds": 8.771025142,
-      "verify_run_seconds": 60.799914918000006,
+      "weights_run_seconds": 11.425684298,
+      "verify_run_seconds": 71.123160602,
       "coverage": {
         "back": {
           "eligible": 479,
@@ -5636,7 +5635,7 @@
         },
         "main_hand": {
           "eligible": 803,
-          "sourced": 501,
+          "sourced": 503,
           "rare_spawn_skipped": 41
         },
         "neck": {
@@ -5655,17 +5654,17 @@
         },
         "shoulder": {
           "eligible": 355,
-          "sourced": 257,
+          "sourced": 258,
           "rare_spawn_skipped": 3
         },
         "trinket1": {
           "eligible": 198,
-          "sourced": 105,
+          "sourced": 106,
           "rare_spawn_skipped": 1
         },
         "trinket2": {
           "eligible": 198,
-          "sourced": 105,
+          "sourced": 106,
           "rare_spawn_skipped": 1
         },
         "waist": {
@@ -5674,7 +5673,7 @@
           "rare_spawn_skipped": 8
         },
         "wrist": {
-          "eligible": 353,
+          "eligible": 354,
           "sourced": 243,
           "rare_spawn_skipped": 7
         }
@@ -6045,7 +6044,7 @@
             },
             "quest": {
               "item_id": 16995,
-              "rank": 26,
+              "rank": 27,
               "source": "Duskwing, Oh How I Hate Thee...",
               "dps_delta": -3466.03
             },
@@ -7263,11 +7262,12 @@
               "dps_delta": 0
             },
             {
-              "item_id": 278477,
-              "item_name": "Sorlandris, Branch of a Thousand Shapes",
+              "item_id": 278427,
+              "item_name": "Worldspine Maul",
               "source_kind": "raid",
-              "source": "Hyjal Summit: The Wild King",
-              "dps_delta": 0
+              "source": "Hyjal Summit: Valdrus Blackthorne",
+              "dps_delta": -1103.617070608,
+              "verified": true
             }
           ],
           "runners_up": [
@@ -7286,27 +7286,27 @@
           "by_kind": {
             "crafted": {
               "item_id": 279261,
-              "rank": 16,
+              "rank": 17,
               "source": "Blacksmithing",
               "dps_delta": -4189.1
             },
             "dungeon": {
               "item_id": 276403,
-              "rank": 5,
+              "rank": 6,
               "source": "Stratholme: Crimson Hammersmith",
               "dps_delta": -3029.05,
               "two_hand": true
             },
             "quest": {
               "item_id": 11265,
-              "rank": 26,
+              "rank": 27,
               "source": "Nothing But The Truth",
               "dps_delta": -4700.55,
               "two_hand": true
             },
             "rep": {
               "item_id": 19323,
-              "rank": 4,
+              "rank": 5,
               "source": "Frostwolf Clan",
               "dps_delta": -2613.84,
               "two_hand": true,
@@ -7314,7 +7314,7 @@
             },
             "vendor": {
               "item_id": 19323,
-              "rank": 4,
+              "rank": 5,
               "source": "Gaelden Hammersmith",
               "dps_delta": -2613.84,
               "two_hand": true,
@@ -7322,7 +7322,7 @@
             },
             "world": {
               "item_id": 19323,
-              "rank": 4,
+              "rank": 5,
               "source": "Grunnda Wolfheart",
               "dps_delta": -2613.84,
               "two_hand": true
@@ -7457,7 +7457,7 @@
           "changed_slots": 10
         }
       },
-      "no_source_count": 1894,
+      "no_source_count": 1891,
       "unconfirmed_within_error_held": 1,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -7476,8 +7476,8 @@
         "4990 Scorched Bands",
         "5000 Coral Band"
       ],
-      "weights_run_seconds": 8.771025142,
-      "verify_run_seconds": 62.180391148,
+      "weights_run_seconds": 11.425684298,
+      "verify_run_seconds": 72.44744522,
       "coverage": {
         "back": {
           "eligible": 485,
@@ -7521,7 +7521,7 @@
         },
         "main_hand": {
           "eligible": 808,
-          "sourced": 512,
+          "sourced": 514,
           "rare_spawn_skipped": 41
         },
         "neck": {
@@ -7540,17 +7540,17 @@
         },
         "shoulder": {
           "eligible": 353,
-          "sourced": 256,
+          "sourced": 257,
           "rare_spawn_skipped": 3
         },
         "trinket1": {
           "eligible": 198,
-          "sourced": 105,
+          "sourced": 106,
           "rare_spawn_skipped": 1
         },
         "trinket2": {
           "eligible": 198,
-          "sourced": 105,
+          "sourced": 106,
           "rare_spawn_skipped": 1
         },
         "waist": {
@@ -7559,7 +7559,7 @@
           "rare_spawn_skipped": 8
         },
         "wrist": {
-          "eligible": 356,
+          "eligible": 357,
           "sourced": 248,
           "rare_spawn_skipped": 7
         }

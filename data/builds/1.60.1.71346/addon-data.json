@@ -3746,14 +3746,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 279482,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Valdrus Blackthorne"
+                },
+                {
                   "item_id": 231699,
                   "source_kind": "pvp",
                   "source": "PvP rank 13 · Field Marshal · Alliance"
-                },
-                {
-                  "item_id": 15067,
-                  "source_kind": "crafted",
-                  "source": "Leatherworking"
                 }
               ]
             },
@@ -4049,12 +4049,12 @@
               "chance": null,
               "alternatives": [
                 {
-                  "item_id": 231681,
-                  "source_kind": "vendor",
-                  "source": "PvP rank 13 · Warlord · Horde"
+                  "item_id": 279482,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Valdrus Blackthorne"
                 },
                 {
-                  "item_id": 16551,
+                  "item_id": 231681,
                   "source_kind": "vendor",
                   "source": "PvP rank 13 · Warlord · Horde"
                 }
@@ -22449,9 +22449,9 @@
                   "source": "PvP rank 13 · Field Marshal · Alliance"
                 },
                 {
-                  "item_id": 227190,
-                  "source_kind": "vendor",
-                  "source": "PvP rank 10 · Lieutenant Commander · Alliance"
+                  "item_id": 279482,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Valdrus Blackthorne"
                 }
               ]
             },
@@ -22729,14 +22729,14 @@
               "chance": null,
               "alternatives": [
                 {
+                  "item_id": 279482,
+                  "source_kind": "raid",
+                  "source": "Hyjal Summit: Valdrus Blackthorne"
+                },
+                {
                   "item_id": 231681,
                   "source_kind": "vendor",
                   "source": "PvP rank 13 · Warlord · Horde"
-                },
-                {
-                  "item_id": 19050,
-                  "source_kind": "crafted",
-                  "source": "Tailoring"
                 }
               ]
             },
@@ -42163,7 +42163,6 @@
     "16546": "General's Plate Armguards",
     "16547": "General's Plate Girdle",
     "16550": "Warlord's Dragonhide Helmet",
-    "16551": "Warlord's Dragonhide Epaulets",
     "16557": "General's Leather Girdle",
     "16559": "General's Leather Armsplints",
     "16565": "Warlord's Chain Chestpiece",
@@ -42689,7 +42688,6 @@
     "227166": "Champion's Mail Epaulets",
     "227177": "Legionnaire's Dragonhide Leggings",
     "227182": "Knight-Lieutenant's Dragonhide Treads",
-    "227190": "Lieutenant Commander's Dragonhide Spaulders",
     "227192": "Lieutenant Commander's Dragonhide Helm",
     "227200": "Knight-Captain's Dragonhide Legguards",
     "227201": "Lieutenant Commander's Dragonhide Pauldrons",
@@ -43234,6 +43232,7 @@
     "279269": "Fel Cape",
     "279270": "Cloak of Earth and Sky",
     "279273": "Hyper Deluxe Sniper Rifle Mk XVII",
+    "279482": "Mantle of Malignant Ascension",
     "279484": "Shawl of the Seventh Vision",
     "279485": "Gloves of Unbound Thought",
     "279486": "Dynastic Breastplate",

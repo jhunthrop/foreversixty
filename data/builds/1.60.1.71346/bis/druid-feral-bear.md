@@ -8,7 +8,7 @@ Forever unifies melee, ranged and spell hit into one stat. An item's crit rating
 
 ### Band 60 (night-elf, 0000000000000000-51230332023102125510-0550000000000000)
 
-Set DPS (verified): 250.7. Weights run: 8.1s. Verify run: 53.8s. 1890 eligible items had no known source.
+Set DPS (verified): 250.7. Weights run: 10.6s. Verify run: 64.7s. 1887 eligible items had no known source.
 
 Race sweep: high-order-skyborne 1002.2 ± 0.9, night-elf 999.9 ± 0.9 (threat_per_second); high-order-skyborne beats the guide race night-elf by 2.2 (0.22%) ± 1.3, beyond error.
 
@@ -30,15 +30,15 @@ Stat weights (normalized to stamina = 1.0, error under 25% of the weight to publ
 | finger2 | Basaltus' Seal (278269) | Hyjal Summit: Vaelorian [raid] | sim-verified (-533.1 DPS vs the runner-up, not corroborated against the finished set) | yes | Ring of the Unliving (20624, +0.00 DPS) [world]; Ring of Awareness (272409, -378.53 DPS) [vendor]; Band of the Steadfast Hero (22331, -552.72 DPS) [dungeon] |
 | trinket1 | Seed of Eternity (278208) | Hyjal Summit: Bandalar, Summit Guardian [raid] | sim-verified (+1687.5 DPS vs the runner-up, not corroborated against the finished set) | yes | Stormpike Insignia Rank 6 (17904, -1182.90 DPS) [quest]; The Lion Horn of Stormwind (14557, -1967.47 DPS) [world_drop]; Onyxia Blood Talisman (18406, -1967.47 DPS) [quest] |
 | trinket2 | Defender's Grip Stabilizer (272440) | Pix Xizzix [vendor] | sim-decided (no score - a real sim tournament chose this pick) | yes | Stormpike Insignia Rank 6 (17904, -714.43 DPS, sim-verified) [quest]; The Lion Horn of Stormwind (14557, -1145.89 DPS) [world_drop]; Onyxia Blood Talisman (18406, -1145.89 DPS) [quest] |
-| main_hand | Ancient Verdict (278991) | The Barrow Deeps: Enslaved Felhunter [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | Grand Marshal's Battle Hammer (234567, +0.00 DPS) [pvp]; Grand Marshal's Demolisher (234568, +0.00 DPS) [pvp]; Sorlandris, Branch of a Thousand Shapes (278477, -767.16 DPS, sim-verified) [raid] |
+| main_hand | Ancient Verdict (278991) | The Barrow Deeps: Enslaved Felhunter [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | Grand Marshal's Battle Hammer (234567, +0.00 DPS) [pvp]; Grand Marshal's Demolisher (234568, +0.00 DPS) [pvp]; Worldspine Maul (278427, +0.00 DPS) [raid] |
 | off_hand | - | - |  |  |  |
 | ranged | Idol of Brutality (23198) | Stratholme: Magistrate Barthilas [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Idol of the Moon (23197, +0.00 DPS) [world_drop] |
 
-No-known-source sample (15 of 1890, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2314 Toughened Leather Armor; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3738 Brewing Rod; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4797 Fiery Cloak; 4798 Heavy Runed Cloak; 4799 Antiquated Cloak; 4964 Goblin Smasher; 4988 Burning Obsidian Band
+No-known-source sample (15 of 1887, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2314 Toughened Leather Armor; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3738 Brewing Rod; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4797 Fiery Cloak; 4798 Heavy Runed Cloak; 4799 Antiquated Cloak; 4964 Goblin Smasher; 4988 Burning Obsidian Band
 
 ### Band 60, raid preset (night-elf, 0000000000000000-51230332023102125510-0550000000000000)
 
-Set DPS (verified): 565.7. Weights run: 8.8s. Verify run: 60.8s. 1890 eligible items had no known source.
+Set DPS (verified): 565.7. Weights run: 11.4s. Verify run: 71.1s. 1887 eligible items had no known source.
 
 Race sweep: high-order-skyborne 2097.0 ± 2.1, night-elf 2097.0 ± 2.1 (threat_per_second); high-order-skyborne beats the guide race night-elf by 0.1 (0.00%) ± 3.0, inside error.
 
@@ -66,13 +66,13 @@ Stat weights (normalized to stamina = 1.0, error under 25% of the weight to publ
 | off_hand | - | - |  |  |  |
 | ranged | Idol of Brutality (23198) | Stratholme: Magistrate Barthilas [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Idol of the Moon (23197, -2229.76 DPS, sim-verified) [world_drop] |
 
-No-known-source sample (15 of 1890, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2314 Toughened Leather Armor; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3738 Brewing Rod; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4797 Fiery Cloak; 4798 Heavy Runed Cloak; 4799 Antiquated Cloak; 4964 Goblin Smasher; 4988 Burning Obsidian Band
+No-known-source sample (15 of 1887, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2314 Toughened Leather Armor; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3738 Brewing Rod; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4797 Fiery Cloak; 4798 Heavy Runed Cloak; 4799 Antiquated Cloak; 4964 Goblin Smasher; 4988 Burning Obsidian Band
 
 ## Horde
 
 ### Band 60 (tauren, 0000000000000000-51230332023102125510-0550000000000000)
 
-Set DPS (verified): 231.8. Weights run: 8.1s. Verify run: 57.5s. 1894 eligible items had no known source.
+Set DPS (verified): 231.8. Weights run: 10.6s. Verify run: 68.4s. 1891 eligible items had no known source.
 
 Race sweep: windshaper-skyborne 917.6 ± 0.8, tauren 914.0 ± 0.8 (threat_per_second); windshaper-skyborne beats the guide race tauren by 3.6 (0.39%) ± 1.1, beyond error.
 
@@ -96,15 +96,15 @@ Stat weights (normalized to stamina = 1.0, error under 25% of the weight to publ
 | finger2 | Basaltus' Seal (278269) | Hyjal Summit: Vaelorian [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | Ring of the Unliving (20624, +0.00 DPS) [world]; Myrmidon's Signet (2246, -172.15 DPS) [world_drop]; Gloomrunner's Ring (278426, -241.62 DPS) [raid] |
 | trinket1 | Seed of Eternity (278208) | Hyjal Summit: Bandalar, Summit Guardian [raid] | sim-verified (+903.4 DPS vs the runner-up, not corroborated against the finished set) | yes | Frostwolf Insignia Rank 6 (17909, -527.36 DPS) [quest]; Defiler's Talisman (21115, -792.51 DPS) [rep] |
 | trinket2 | Defender's Grip Stabilizer (272440) | Pix Xizzix [vendor] | sim-decided (no score - a real sim tournament chose this pick) | yes | Defiler's Talisman (20072, -41.74 DPS) [rep]; Frostwolf Insignia Rank 6 (17909, -413.76 DPS, sim-verified) [quest] |
-| main_hand | Ancient Verdict (278991) | The Barrow Deeps: Enslaved Felhunter [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | High Warlord's Pulverizer (234545, +0.00 DPS) [pvp]; High Warlord's Destroyer (234546, +0.00 DPS) [pvp]; Sorlandris, Branch of a Thousand Shapes (278477, -529.86 DPS, sim-verified) [raid] |
+| main_hand | Ancient Verdict (278991) | The Barrow Deeps: Enslaved Felhunter [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | High Warlord's Pulverizer (234545, +0.00 DPS) [pvp]; High Warlord's Destroyer (234546, +0.00 DPS) [pvp]; Worldspine Maul (278427, -444.65 DPS, sim-verified) [raid] |
 | off_hand | - | - |  |  |  |
 | ranged | - | - |  |  |  |
 
-No-known-source sample (15 of 1894, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2314 Toughened Leather Armor; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3738 Brewing Rod; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4988 Burning Obsidian Band; 4989 Mage Dragon Robe; 4990 Scorched Bands; 5000 Coral Band
+No-known-source sample (15 of 1891, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2314 Toughened Leather Armor; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3738 Brewing Rod; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4988 Burning Obsidian Band; 4989 Mage Dragon Robe; 4990 Scorched Bands; 5000 Coral Band
 
 ### Band 60, raid preset (tauren, 0000000000000000-51230332023102125510-0550000000000000)
 
-Set DPS (verified): 555.1. Weights run: 8.8s. Verify run: 62.2s. 1894 eligible items had no known source.
+Set DPS (verified): 555.1. Weights run: 11.4s. Verify run: 72.4s. 1891 eligible items had no known source.
 
 Race sweep: windshaper-skyborne 2029.1 ± 2.0, tauren 2013.3 ± 2.0 (threat_per_second); windshaper-skyborne beats the guide race tauren by 15.9 (0.79%) ± 2.8, beyond error.
 
@@ -128,9 +128,9 @@ Stat weights (normalized to stamina = 1.0, error under 25% of the weight to publ
 | finger2 | Naglering (11669) | Blackrock Depths: Golem Lord Argelmach [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Myrmidon's Signet (2246, +0.00 DPS) [world_drop]; Gloomrunner's Ring (278426, +0.00 DPS) [raid]; Basaltus' Seal (278269, -1681.03 DPS, sim-verified) [raid] |
 | trinket1 | Defender's Grip Stabilizer (272440) | Pix Xizzix [vendor] | sim-verified (+3568.9 DPS vs the runner-up, not corroborated against the finished set) | yes | Frostwolf Insignia Rank 6 (17909, +0.00 DPS) [quest]; Defiler's Talisman (20072, -291.03 DPS) [rep]; Adaptive Combat Assistant (272437, -498.79 DPS) [vendor] |
 | trinket2 | Seed of Eternity (278208) | Hyjal Summit: Bandalar, Summit Guardian [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | Frostwolf Insignia Rank 6 (17909, -832.75 DPS) [quest]; Defiler's Talisman (20072, -1231.01 DPS) [rep]; Fingerbreaker Stamp (276743, -1981.74 DPS, sim-verified) [dungeon] |
-| main_hand | Ancient Verdict (278991) | The Barrow Deeps: Enslaved Felhunter [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | High Warlord's Pulverizer (234545, +0.00 DPS) [pvp]; High Warlord's Destroyer (234546, +0.00 DPS) [pvp]; Sorlandris, Branch of a Thousand Shapes (278477, +0.00 DPS) [raid] |
+| main_hand | Ancient Verdict (278991) | The Barrow Deeps: Enslaved Felhunter [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | High Warlord's Pulverizer (234545, +0.00 DPS) [pvp]; High Warlord's Destroyer (234546, +0.00 DPS) [pvp]; Worldspine Maul (278427, -1103.62 DPS, sim-verified) [raid] |
 | off_hand | - | - |  |  |  |
 | ranged | - | - |  |  |  |
 
-No-known-source sample (15 of 1894, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2314 Toughened Leather Armor; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3738 Brewing Rod; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4988 Burning Obsidian Band; 4989 Mage Dragon Robe; 4990 Scorched Bands; 5000 Coral Band
+No-known-source sample (15 of 1891, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2314 Toughened Leather Armor; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3738 Brewing Rod; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4988 Burning Obsidian Band; 4989 Mage Dragon Robe; 4990 Scorched Bands; 5000 Coral Band
 

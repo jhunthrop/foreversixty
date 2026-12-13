@@ -8,7 +8,7 @@ Forever unifies melee, ranged and spell hit into one stat. An item's crit rating
 
 ### Band 60 (night-elf, 0500220000000000-50230032023012125001-0550000000000000)
 
-Set DPS (verified): 494.6. Weights run: 9.5s. Verify run: 48.7s. 1890 eligible items had no known source.
+Set DPS (verified): 494.6. Weights run: 12.3s. Verify run: 59.2s. 1887 eligible items had no known source.
 
 Race sweep: night-elf 494.6 ± 0.3, high-order-skyborne 490.5 ± 0.3 (dps); the guide race night-elf is best.
 
@@ -30,15 +30,15 @@ Stat weights (normalized to attack_power = 1.0, error under 25% of the weight to
 | finger2 | Ring of Last Light (278311) | Hyjal Summit: Anara Chillwind [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | Protector's Band (19514, -1.09 DPS) [rep]; Don Julio's Band (19325, -1.36 DPS) [rep]; Gloomrunner's Ring (278426, -1.96 DPS) [raid] |
 | trinket1 | Blackhand's Breadth (13965) | General Drakkisath's Demise [quest] | sim-verified (+7.8 DPS vs the runner-up, not corroborated against the finished set) | yes | The Hanging Thread (278939, +0.00 DPS) [raid]; Lucky Shovelnose Tuft (280060, +0.00 DPS) [dungeon]; Scalding Flamehoof (280074, +0.00 DPS) [dungeon] |
 | trinket2 | Behemoth Bones (280065) | Blackmaw Hold: Blackmaw Behemoth [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | The Hanging Thread (278939, -0.73 DPS) [raid]; Lucky Shovelnose Tuft (280060, -1.78 DPS) [dungeon]; Scalding Flamehoof (280074, -3.01 DPS) [dungeon] |
-| main_hand | Sorlandris, Branch of a Thousand Shapes (278477) | Hyjal Summit: The Wild King [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | Grand Marshal's Battle Hammer (234567, +0.00 DPS) [pvp]; Grand Marshal's Demolisher (234568, +0.00 DPS) [pvp]; Abysswalker Greathammer (280206, -6.78 DPS, sim-verified) [raid] |
+| main_hand | Sorlandris, Branch of a Thousand Shapes (278477) | Hyjal Summit: The Wild King [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | Grand Marshal's Battle Hammer (234567, +0.00 DPS) [pvp]; Grand Marshal's Demolisher (234568, +0.00 DPS) [pvp]; Worldspine Maul (278427, -4.17 DPS, sim-verified) [raid] |
 | off_hand | - | - |  |  |  |
 | ranged | Idol of the Dream (220606) | The Temple of Atal'Hakkar: Hazzas [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Idol of Ferocity (22397, -11.42 DPS, sim-verified) [dungeon] |
 
-No-known-source sample (15 of 1890, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2314 Toughened Leather Armor; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3738 Brewing Rod; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4797 Fiery Cloak; 4798 Heavy Runed Cloak; 4799 Antiquated Cloak; 4964 Goblin Smasher; 4988 Burning Obsidian Band
+No-known-source sample (15 of 1887, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2314 Toughened Leather Armor; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3738 Brewing Rod; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4797 Fiery Cloak; 4798 Heavy Runed Cloak; 4799 Antiquated Cloak; 4964 Goblin Smasher; 4988 Burning Obsidian Band
 
 ### Band 60, raid preset (night-elf, 0500220000000000-50230032023012125001-0550000000000000)
 
-Set DPS (verified): 1139.0. Weights run: 9.0s. Verify run: 88.6s. 1890 eligible items had no known source.
+Set DPS (verified): 1139.0. Weights run: 11.8s. Verify run: 110.4s. 1887 eligible items had no known source.
 
 Race sweep: night-elf 1139.0 ± 0.7, high-order-skyborne 1134.2 ± 0.7 (dps); the guide race night-elf is best.
 
@@ -60,17 +60,17 @@ Stat weights (normalized to attack_power = 1.0, error under 25% of the weight to
 | finger2 | Gloomrunner's Ring (278426) | Hyjal Summit: Old Gloomlurker [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | Loop of Lingering Echoes (278433, -0.07 DPS) [raid]; Don Julio's Band (19325, -0.75 DPS) [rep]; Protector's Band (19514, -1.78 DPS) [rep] |
 | trinket1 | Blackhand's Breadth (13965) | General Drakkisath's Demise [quest] | sim-decided (no score - a real sim tournament chose this pick) | yes | Prism of Duality (278304, +0.00 DPS) [raid]; The Hanging Thread (278939, +0.00 DPS) [raid]; Lucky Shovelnose Tuft (280060, +0.00 DPS) [dungeon] |
 | trinket2 | Behemoth Bones (280065) | Blackmaw Hold: Blackmaw Behemoth [dungeon] | sim-verified (+2.9 DPS vs the runner-up, not corroborated against the finished set) | yes | The Hanging Thread (278939, -1.24 DPS) [raid]; Lucky Shovelnose Tuft (280060, -2.28 DPS) [dungeon]; Hand of Justice (11815, -2.94 DPS, sim-verified) [dungeon] |
-| main_hand | Sorlandris, Branch of a Thousand Shapes (278477) | Hyjal Summit: The Wild King [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | Grand Marshal's Battle Hammer (234567, +0.00 DPS) [pvp]; Grand Marshal's Demolisher (234568, +0.00 DPS) [pvp]; Abysswalker Greathammer (280206, -10.83 DPS, sim-verified) [raid] |
+| main_hand | Sorlandris, Branch of a Thousand Shapes (278477) | Hyjal Summit: The Wild King [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | Grand Marshal's Battle Hammer (234567, +0.00 DPS) [pvp]; Grand Marshal's Demolisher (234568, +0.00 DPS) [pvp]; Worldspine Maul (278427, -4.80 DPS, sim-verified) [raid] |
 | off_hand | - | - |  |  |  |
 | ranged | Idol of the Dream (220606) | The Temple of Atal'Hakkar: Hazzas [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Idol of Ferocity (22397, -13.23 DPS, sim-verified) [dungeon] |
 
-No-known-source sample (15 of 1890, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2314 Toughened Leather Armor; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3738 Brewing Rod; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4797 Fiery Cloak; 4798 Heavy Runed Cloak; 4799 Antiquated Cloak; 4964 Goblin Smasher; 4988 Burning Obsidian Band
+No-known-source sample (15 of 1887, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2314 Toughened Leather Armor; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3738 Brewing Rod; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4797 Fiery Cloak; 4798 Heavy Runed Cloak; 4799 Antiquated Cloak; 4964 Goblin Smasher; 4988 Burning Obsidian Band
 
 ## Horde
 
 ### Band 60 (tauren, 0500220000000000-50230032023012125001-0550000000000000)
 
-Set DPS (verified): 486.6. Weights run: 9.5s. Verify run: 47.1s. 1894 eligible items had no known source.
+Set DPS (verified): 486.6. Weights run: 12.3s. Verify run: 56.9s. 1891 eligible items had no known source.
 
 Race sweep: windshaper-skyborne 488.7 ± 0.3, tauren 486.6 ± 0.4 (dps); windshaper-skyborne beats the guide race tauren by 2.0 (0.42%) ± 0.5, beyond error.
 
@@ -92,15 +92,15 @@ Stat weights (normalized to attack_power = 1.0, error under 25% of the weight to
 | finger2 | Ring of Last Light (278311) | Hyjal Summit: Anara Chillwind [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | Legionnaire's Band (19510, -1.09 DPS) [rep]; Don Julio's Band (19325, -1.36 DPS) [rep]; Gloomrunner's Ring (278426, -1.96 DPS) [raid] |
 | trinket1 | Blackhand's Breadth (13965) | For The Horde! [quest] | sim-verified (+8.0 DPS vs the runner-up, not corroborated against the finished set) | yes | Rune of the Guard Captain (19120, +0.00 DPS) [quest]; The Hanging Thread (278939, +0.00 DPS) [raid]; Lucky Shovelnose Tuft (280060, +0.00 DPS) [dungeon] |
 | trinket2 | Behemoth Bones (280065) | Blackmaw Hold: Blackmaw Behemoth [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | The Hanging Thread (278939, -0.73 DPS) [raid]; Lucky Shovelnose Tuft (280060, -2.05 DPS, sim-verified) [dungeon]; Rune of the Guard Captain (19120, -2.17 DPS) [quest] |
-| main_hand | Sorlandris, Branch of a Thousand Shapes (278477) | Hyjal Summit: The Wild King [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | High Warlord's Pulverizer (234545, +0.00 DPS) [pvp]; High Warlord's Destroyer (234546, +0.00 DPS) [pvp]; Abysswalker Greathammer (280206, -6.39 DPS, sim-verified) [raid] |
+| main_hand | Sorlandris, Branch of a Thousand Shapes (278477) | Hyjal Summit: The Wild King [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | High Warlord's Pulverizer (234545, +0.00 DPS) [pvp]; High Warlord's Destroyer (234546, +0.00 DPS) [pvp]; Worldspine Maul (278427, -2.98 DPS, sim-verified) [raid] |
 | off_hand | - | - |  |  |  |
 | ranged | Idol of the Dream (220606) | The Temple of Atal'Hakkar: Hazzas [dungeon] | sim-decided (no score - a real sim tournament chose this pick) | yes | Idol of Ferocity (22397, -12.20 DPS, sim-verified) [dungeon] |
 
-No-known-source sample (15 of 1894, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2314 Toughened Leather Armor; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3738 Brewing Rod; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4988 Burning Obsidian Band; 4989 Mage Dragon Robe; 4990 Scorched Bands; 5000 Coral Band
+No-known-source sample (15 of 1891, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2314 Toughened Leather Armor; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3738 Brewing Rod; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4988 Burning Obsidian Band; 4989 Mage Dragon Robe; 4990 Scorched Bands; 5000 Coral Band
 
 ### Band 60, raid preset (tauren, 0500220000000000-50230032023012125001-0550000000000000)
 
-Set DPS (verified): 1121.3. Weights run: 9.0s. Verify run: 84.6s. 1894 eligible items had no known source.
+Set DPS (verified): 1121.3. Weights run: 11.8s. Verify run: 104.4s. 1891 eligible items had no known source.
 
 Race sweep: windshaper-skyborne 1128.8 ± 0.7, tauren 1121.3 ± 0.7 (dps); windshaper-skyborne beats the guide race tauren by 7.5 (0.67%) ± 0.9, beyond error.
 
@@ -122,9 +122,9 @@ Stat weights (normalized to attack_power = 1.0, error under 25% of the weight to
 | finger2 | Gloomrunner's Ring (278426) | Hyjal Summit: Old Gloomlurker [raid] | sim-verified (1121.3 DPS) | yes | Loop of Lingering Echoes (278433, -0.07 DPS) [raid]; Don Julio's Band (19325, -0.75 DPS) [rep]; Legionnaire's Band (19510, -1.78 DPS) [rep] |
 | trinket1 | Blackhand's Breadth (13965) | For The Horde! [quest] | sim-verified (1121.3 DPS) | yes | Rune of the Guard Captain (19120, +0.00 DPS) [quest]; The Hanging Thread (278939, +0.00 DPS) [raid]; Lucky Shovelnose Tuft (280060, +0.00 DPS) [dungeon] |
 | trinket2 | Behemoth Bones (280065) | Blackmaw Hold: Blackmaw Behemoth [dungeon] | sim-verified (1121.3 DPS) | yes | The Hanging Thread (278939, -1.24 DPS) [raid]; Rune of the Guard Captain (19120, -1.90 DPS) [quest]; Lucky Shovelnose Tuft (280060, -2.28 DPS) [dungeon] |
-| main_hand | Sorlandris, Branch of a Thousand Shapes (278477) | Hyjal Summit: The Wild King [raid] | sim-verified (1121.3 DPS) | yes | High Warlord's Pulverizer (234545, +0.00 DPS) [pvp]; High Warlord's Destroyer (234546, +0.00 DPS) [pvp]; Abysswalker Greathammer (280206, -12.06 DPS, sim-verified) [raid] |
+| main_hand | Sorlandris, Branch of a Thousand Shapes (278477) | Hyjal Summit: The Wild King [raid] | sim-verified (1121.3 DPS) | yes | High Warlord's Pulverizer (234545, +0.00 DPS) [pvp]; High Warlord's Destroyer (234546, +0.00 DPS) [pvp]; Worldspine Maul (278427, -8.10 DPS, sim-verified) [raid] |
 | off_hand | - | - |  |  |  |
 | ranged | Idol of the Dream (220606) | The Temple of Atal'Hakkar: Hazzas [dungeon] | sim-verified (1121.3 DPS) | yes | Idol of Ferocity (22397, -11.32 DPS, sim-verified) [dungeon] |
 
-No-known-source sample (15 of 1894, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2314 Toughened Leather Armor; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3738 Brewing Rod; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4988 Burning Obsidian Band; 4989 Mage Dragon Robe; 4990 Scorched Bands; 5000 Coral Band
+No-known-source sample (15 of 1891, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2314 Toughened Leather Armor; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3738 Brewing Rod; 4196 Feathered Mantle; 4642 Star of Xil'yeh; 4988 Burning Obsidian Band; 4989 Mage Dragon Robe; 4990 Scorched Bands; 5000 Coral Band
 

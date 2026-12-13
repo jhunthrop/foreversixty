@@ -2,7 +2,7 @@
   "spec": "druid-restoration",
   "build": "1.60.1.71346",
   "engine_version": "78d1f00bf",
-  "generated_at": "2026-12-12T23:02:21Z",
+  "generated_at": "2026-12-13T22:35:45Z",
   "bands": [
     {
       "spec": "druid-restoration",
@@ -1712,7 +1712,7 @@
           "changed_slots": 9
         }
       },
-      "no_source_count": 1890,
+      "no_source_count": 1887,
       "no_source_sample": [
         "1189 Overseer's Ring",
         "1216 Frost Bracers",
@@ -1730,8 +1730,8 @@
         "4964 Goblin Smasher",
         "4988 Burning Obsidian Band"
       ],
-      "weights_run_seconds": 9.127623585,
-      "verify_run_seconds": 252.46577338600002,
+      "weights_run_seconds": 12.566066729,
+      "verify_run_seconds": 348.47203455799996,
       "coverage": {
         "back": {
           "eligible": 479,
@@ -1775,7 +1775,7 @@
         },
         "main_hand": {
           "eligible": 803,
-          "sourced": 501,
+          "sourced": 503,
           "rare_spawn_skipped": 41
         },
         "neck": {
@@ -1794,17 +1794,17 @@
         },
         "shoulder": {
           "eligible": 355,
-          "sourced": 257,
+          "sourced": 258,
           "rare_spawn_skipped": 3
         },
         "trinket1": {
           "eligible": 198,
-          "sourced": 105,
+          "sourced": 106,
           "rare_spawn_skipped": 1
         },
         "trinket2": {
           "eligible": 198,
-          "sourced": 105,
+          "sourced": 106,
           "rare_spawn_skipped": 1
         },
         "waist": {
@@ -1813,7 +1813,7 @@
           "rare_spawn_skipped": 8
         },
         "wrist": {
-          "eligible": 353,
+          "eligible": 354,
           "sourced": 243,
           "rare_spawn_skipped": 7
         }
@@ -3547,7 +3547,7 @@
           "changed_slots": 9
         }
       },
-      "no_source_count": 1894,
+      "no_source_count": 1891,
       "no_source_sample": [
         "1189 Overseer's Ring",
         "1216 Frost Bracers",
@@ -3565,8 +3565,8 @@
         "4990 Scorched Bands",
         "5000 Coral Band"
       ],
-      "weights_run_seconds": 9.127623585,
-      "verify_run_seconds": 254.80123523,
+      "weights_run_seconds": 12.566066729,
+      "verify_run_seconds": 351.103581899,
       "coverage": {
         "back": {
           "eligible": 485,
@@ -3610,7 +3610,7 @@
         },
         "main_hand": {
           "eligible": 808,
-          "sourced": 512,
+          "sourced": 514,
           "rare_spawn_skipped": 41
         },
         "neck": {
@@ -3629,17 +3629,17 @@
         },
         "shoulder": {
           "eligible": 353,
-          "sourced": 256,
+          "sourced": 257,
           "rare_spawn_skipped": 3
         },
         "trinket1": {
           "eligible": 198,
-          "sourced": 105,
+          "sourced": 106,
           "rare_spawn_skipped": 1
         },
         "trinket2": {
           "eligible": 198,
-          "sourced": 105,
+          "sourced": 106,
           "rare_spawn_skipped": 1
         },
         "waist": {
@@ -3648,7 +3648,7 @@
           "rare_spawn_skipped": 8
         },
         "wrist": {
-          "eligible": 356,
+          "eligible": 357,
           "sourced": 248,
           "rare_spawn_skipped": 7
         }
@@ -3978,7 +3978,7 @@
             },
             "quest": {
               "item_id": 13961,
-              "rank": 25,
+              "rank": 26,
               "source": "Maxwell's Mission",
               "dps_delta": -13.38
             },
@@ -5396,7 +5396,7 @@
           "changed_slots": 10
         }
       },
-      "no_source_count": 1890,
+      "no_source_count": 1887,
       "unconfirmed_within_error_held": 1,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -5415,8 +5415,8 @@
         "4964 Goblin Smasher",
         "4988 Burning Obsidian Band"
       ],
-      "weights_run_seconds": 8.501706327,
-      "verify_run_seconds": 182.81797598699998,
+      "weights_run_seconds": 11.573624926,
+      "verify_run_seconds": 250.60315094400002,
       "coverage": {
         "back": {
           "eligible": 479,
@@ -5460,7 +5460,7 @@
         },
         "main_hand": {
           "eligible": 803,
-          "sourced": 501,
+          "sourced": 503,
           "rare_spawn_skipped": 41
         },
         "neck": {
@@ -5479,17 +5479,17 @@
         },
         "shoulder": {
           "eligible": 355,
-          "sourced": 257,
+          "sourced": 258,
           "rare_spawn_skipped": 3
         },
         "trinket1": {
           "eligible": 198,
-          "sourced": 105,
+          "sourced": 106,
           "rare_spawn_skipped": 1
         },
         "trinket2": {
           "eligible": 198,
-          "sourced": 105,
+          "sourced": 106,
           "rare_spawn_skipped": 1
         },
         "waist": {
@@ -5498,7 +5498,7 @@
           "rare_spawn_skipped": 8
         },
         "wrist": {
-          "eligible": 353,
+          "eligible": 354,
           "sourced": 243,
           "rare_spawn_skipped": 7
         }
@@ -5828,7 +5828,7 @@
             },
             "quest": {
               "item_id": 13961,
-              "rank": 25,
+              "rank": 26,
               "source": "Warlord's Command",
               "dps_delta": -13.38
             },
@@ -7231,7 +7231,7 @@
           "changed_slots": 10
         }
       },
-      "no_source_count": 1894,
+      "no_source_count": 1891,
       "unconfirmed_within_error_held": 1,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -7250,8 +7250,8 @@
         "4990 Scorched Bands",
         "5000 Coral Band"
       ],
-      "weights_run_seconds": 8.501706327,
-      "verify_run_seconds": 181.604812652,
+      "weights_run_seconds": 11.573624926,
+      "verify_run_seconds": 248.081338946,
       "coverage": {
         "back": {
           "eligible": 485,
@@ -7295,7 +7295,7 @@
         },
         "main_hand": {
           "eligible": 808,
-          "sourced": 512,
+          "sourced": 514,
           "rare_spawn_skipped": 41
         },
         "neck": {
@@ -7314,17 +7314,17 @@
         },
         "shoulder": {
           "eligible": 353,
-          "sourced": 256,
+          "sourced": 257,
           "rare_spawn_skipped": 3
         },
         "trinket1": {
           "eligible": 198,
-          "sourced": 105,
+          "sourced": 106,
           "rare_spawn_skipped": 1
         },
         "trinket2": {
           "eligible": 198,
-          "sourced": 105,
+          "sourced": 106,
           "rare_spawn_skipped": 1
         },
         "waist": {
@@ -7333,7 +7333,7 @@
           "rare_spawn_skipped": 8
         },
         "wrist": {
-          "eligible": 356,
+          "eligible": 357,
           "sourced": 248,
           "rare_spawn_skipped": 7
         }
