@@ -2,7 +2,7 @@
   "spec": "warlock-affliction",
   "build": "1.60.1.71346",
   "engine_version": "78d1f00bf",
-  "generated_at": "2026-12-12T22:45:36Z",
+  "generated_at": "2026-12-13T22:12:47Z",
   "bands": [
     {
       "spec": "warlock-affliction",
@@ -1515,14 +1515,14 @@
             },
             "dungeon": {
               "item_id": 13937,
-              "rank": 6,
+              "rank": 7,
               "source": "Scholomance: Darkmaster Gandling",
               "dps_delta": -5.14,
               "two_hand": true
             },
             "quest": {
               "item_id": 15854,
-              "rank": 14,
+              "rank": 15,
               "source": "Dawn's Gambit",
               "dps_delta": -14.92,
               "two_hand": true
@@ -1545,7 +1545,7 @@
             },
             "world": {
               "item_id": 873,
-              "rank": 13,
+              "rank": 14,
               "source_kind": "world_drop",
               "source": "World drop",
               "dps_delta": -14.87,
@@ -1764,7 +1764,7 @@
           "changed_slots": 7
         }
       },
-      "no_source_count": 1386,
+      "no_source_count": 1385,
       "unconfirmed_within_error_held": 4,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -1783,8 +1783,8 @@
         "4990 Scorched Bands",
         "5000 Coral Band"
       ],
-      "weights_run_seconds": 5.480798181,
-      "verify_run_seconds": 33.215997656,
+      "weights_run_seconds": 3.443230509,
+      "verify_run_seconds": 25.425654023,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -1828,7 +1828,7 @@
         },
         "main_hand": {
           "eligible": 629,
-          "sourced": 387,
+          "sourced": 388,
           "rare_spawn_skipped": 29
         },
         "neck": {
@@ -1853,12 +1853,12 @@
         },
         "trinket1": {
           "eligible": 200,
-          "sourced": 105,
+          "sourced": 106,
           "rare_spawn_skipped": 1
         },
         "trinket2": {
           "eligible": 200,
-          "sourced": 105,
+          "sourced": 106,
           "rare_spawn_skipped": 1
         },
         "waist": {
@@ -1867,7 +1867,7 @@
           "rare_spawn_skipped": 5
         },
         "wrist": {
-          "eligible": 175,
+          "eligible": 176,
           "sourced": 119,
           "rare_spawn_skipped": 3
         }
@@ -3397,14 +3397,14 @@
             },
             "dungeon": {
               "item_id": 13937,
-              "rank": 6,
+              "rank": 7,
               "source": "Scholomance: Darkmaster Gandling",
               "dps_delta": -5.14,
               "two_hand": true
             },
             "quest": {
               "item_id": 15854,
-              "rank": 14,
+              "rank": 15,
               "source": "Dawn's Gambit",
               "dps_delta": -14.92,
               "two_hand": true
@@ -3427,7 +3427,7 @@
             },
             "world": {
               "item_id": 19101,
-              "rank": 8,
+              "rank": 9,
               "source": "Grunnda Wolfheart",
               "dps_delta": -11.4,
               "two_hand": true
@@ -3654,7 +3654,7 @@
           "changed_slots": 7
         }
       },
-      "no_source_count": 1380,
+      "no_source_count": 1379,
       "unconfirmed_within_error_held": 4,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -3673,8 +3673,8 @@
         "5000 Coral Band",
         "5004 Mark of the Kirin Tor"
       ],
-      "weights_run_seconds": 5.480798181,
-      "verify_run_seconds": 34.116189548,
+      "weights_run_seconds": 3.443230509,
+      "verify_run_seconds": 26.07283179,
       "coverage": {
         "back": {
           "eligible": 484,
@@ -3718,7 +3718,7 @@
         },
         "main_hand": {
           "eligible": 632,
-          "sourced": 397,
+          "sourced": 398,
           "rare_spawn_skipped": 29
         },
         "neck": {
@@ -3743,12 +3743,12 @@
         },
         "trinket1": {
           "eligible": 200,
-          "sourced": 105,
+          "sourced": 106,
           "rare_spawn_skipped": 1
         },
         "trinket2": {
           "eligible": 200,
-          "sourced": 105,
+          "sourced": 106,
           "rare_spawn_skipped": 1
         },
         "waist": {
@@ -3757,7 +3757,7 @@
           "rare_spawn_skipped": 5
         },
         "wrist": {
-          "eligible": 176,
+          "eligible": 177,
           "sourced": 123,
           "rare_spawn_skipped": 3
         }
@@ -5492,7 +5492,7 @@
           "changed_slots": 5
         }
       },
-      "no_source_count": 1386,
+      "no_source_count": 1385,
       "unconfirmed_within_error_held": 4,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -5511,8 +5511,8 @@
         "4990 Scorched Bands",
         "5000 Coral Band"
       ],
-      "weights_run_seconds": 5.935362628,
-      "verify_run_seconds": 38.310757327000005,
+      "weights_run_seconds": 4.059290659,
+      "verify_run_seconds": 29.187475311,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -5556,7 +5556,7 @@
         },
         "main_hand": {
           "eligible": 629,
-          "sourced": 387,
+          "sourced": 388,
           "rare_spawn_skipped": 29
         },
         "neck": {
@@ -5581,12 +5581,12 @@
         },
         "trinket1": {
           "eligible": 200,
-          "sourced": 105,
+          "sourced": 106,
           "rare_spawn_skipped": 1
         },
         "trinket2": {
           "eligible": 200,
-          "sourced": 105,
+          "sourced": 106,
           "rare_spawn_skipped": 1
         },
         "waist": {
@@ -5595,7 +5595,7 @@
           "rare_spawn_skipped": 5
         },
         "wrist": {
-          "eligible": 175,
+          "eligible": 176,
           "sourced": 119,
           "rare_spawn_skipped": 3
         }
@@ -7285,7 +7285,7 @@
           "changed_slots": 4
         }
       },
-      "no_source_count": 1380,
+      "no_source_count": 1379,
       "unconfirmed_within_error_held": 5,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -7304,8 +7304,8 @@
         "5000 Coral Band",
         "5004 Mark of the Kirin Tor"
       ],
-      "weights_run_seconds": 5.935362628,
-      "verify_run_seconds": 37.257312903999996,
+      "weights_run_seconds": 4.059290659,
+      "verify_run_seconds": 28.332729723,
       "coverage": {
         "back": {
           "eligible": 484,
@@ -7349,7 +7349,7 @@
         },
         "main_hand": {
           "eligible": 632,
-          "sourced": 397,
+          "sourced": 398,
           "rare_spawn_skipped": 29
         },
         "neck": {
@@ -7374,12 +7374,12 @@
         },
         "trinket1": {
           "eligible": 200,
-          "sourced": 105,
+          "sourced": 106,
           "rare_spawn_skipped": 1
         },
         "trinket2": {
           "eligible": 200,
-          "sourced": 105,
+          "sourced": 106,
           "rare_spawn_skipped": 1
         },
         "waist": {
@@ -7388,7 +7388,7 @@
           "rare_spawn_skipped": 5
         },
         "wrist": {
-          "eligible": 176,
+          "eligible": 177,
           "sourced": 123,
           "rare_spawn_skipped": 3
         }

@@ -19927,9 +19927,9 @@
                   "source": "The League of Arathor"
                 },
                 {
-                  "item_id": 278229,
+                  "item_id": 278454,
                   "source_kind": "raid",
-                  "source": "Hyjal Summit: Kathris"
+                  "source": "Hyjal Summit: Lady Starsong"
                 }
               ]
             },
@@ -20235,9 +20235,9 @@
                   "source": "The Defilers"
                 },
                 {
-                  "item_id": 278229,
+                  "item_id": 278454,
                   "source_kind": "raid",
-                  "source": "Hyjal Summit: Kathris"
+                  "source": "Hyjal Summit: Lady Starsong"
                 }
               ]
             },
@@ -43154,6 +43154,7 @@
     "278447": "Sacred Glade Talwar",
     "278449": "Tunic of the Restless",
     "278453": "Whisperchain Amulet",
+    "278454": "Astralthorn Dagger",
     "278464": "Gloves of Bitter Service",
     "278473": "Sky-Shorn Bracers",
     "278474": "Legplates of Mourning",
@@ -43410,6 +43411,7 @@
     "278260": 42.5,
     "278305": 76.8,
     "278447": 47.0,
+    "278454": 31.5,
     "278477": 61.3,
     "278555": 47.2,
     "278614": 61.5,
