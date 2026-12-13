@@ -1,7 +1,7 @@
 {
   "build": "1.60.1.71346",
   "seeded_from": "1.60.1.71346",
-  "live": 12286,
+  "live": 12287,
   "carried": [
     4116,
     23173,
@@ -11520,6 +11520,7 @@
   "280205": {"class": 4, "icon": "inv_misc_cape_03", "id": 280205, "inventoryType": 16, "itemLevel": 65, "name": "Cloak of Wild Majesty", "quality": 4, "requiredLevel": 60, "stats": {"armor": 50, "hastepct": 1, "reqlevel": 60, "spi": 10, "splheal": 21, "splpwr": 10, "sta": 12}, "subclass": -6, "versionNum": 16001},
   "280206": {"class": 2, "icon": "inv_mace_2h_raidbarrowc60_d_01", "id": 280206, "inventoryType": 17, "itemLevel": 65, "name": "Abysswalker Greathammer", "quality": 4, "requiredLevel": 60, "stats": {"atkpwrvsundead": 33, "damageMaxAll": 266, "damageMinAll": 177, "dmgmax1": 266, "dmgmin1": 177, "dmgrange": 0.4, "dmgtype1": 0, "dps": 61.53, "mledmgmax": 266, "mledmgmin": 177, "mledps": 61.53, "mlespeed": 3.6, "reqlevel": 60, "speed": 3.6, "sta": 24, "str": 26}, "subclass": 5, "versionNum": 16001},
   "280207": {"class": 2, "icon": "spell_fire_enchantweapon", "id": 280207, "inventoryType": 13, "itemLevel": 65, "name": "Amalgamation Splitter", "quality": 4, "requiredLevel": 60, "stats": {"agi": 13, "damageMaxAll": 123, "damageMinAll": 66, "dmgmax1": 123, "dmgmin1": 66, "dmgrange": 0.6, "dmgtype1": 0, "dps": 47.25, "mledmgmax": 123, "mledmgmin": 66, "mledps": 47.25, "mlespeed": 2, "reqlevel": 60, "speed": 2, "sta": 9}, "subclass": 0, "versionNum": 16001},
+  "280208": {"class": 4, "icon": "inv_bracer_cloth_raidmagehyjalc60_d_01", "id": 280208, "inventoryType": 9, "itemLevel": 65, "name": "Bracers of the Unmade King", "quality": 4, "requiredLevel": 60, "stats": {"armor": 44, "int": 11, "reqlevel": 60, "splpen": 3, "splpwr": 13, "sta": 14}, "subclass": 1, "versionNum": 16001},
   "280209": {"class": 4, "icon": "inv_gauntlets_25", "id": 280209, "inventoryType": 10, "itemLevel": 65, "name": "Gloves of Stolen Divinity", "quality": 4, "requiredLevel": 60, "stats": {"agi": 21, "armor": 123, "critstrkpct": 1, "reqlevel": 60, "sta": 11, "str": 11}, "subclass": 2, "versionNum": 16001},
   "280210": {"class": 4, "icon": "inv_chest_leather_08", "id": 280210, "inventoryType": 5, "itemLevel": 65, "name": "Ritualforged Breastplate", "quality": 4, "requiredLevel": 60, "stats": {"agi": 19, "armor": 416, "reqlevel": 60, "splpwr": 22, "sta": 20, "str": 20}, "subclass": 3, "versionNum": 16001},
   "280211": {"class": 4, "icon": "inv_bracer_plate_raidpaladinhyjalc60_d_01", "id": 280211, "inventoryType": 9, "itemLevel": 65, "name": "Bracers of Borrowed Power", "quality": 4, "requiredLevel": 60, "stats": {"agi": 8, "armor": 323, "holsplpwr": 11, "int": 8, "reqlevel": 60, "sta": 11, "str": 15}, "subclass": 4, "versionNum": 16001},

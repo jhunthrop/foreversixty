@@ -2383,6 +2383,25 @@
           }
         },
         {
+          "id": "raid:hyjal-summit:250079",
+          "name": "Valdrus Blackthorne",
+          "npc_id": 250079,
+          "items": [
+            278427,
+            278481,
+            279482,
+            280207,
+            291869
+          ],
+          "item_source_origin": {
+            "278427": "wowhead",
+            "278481": "wowhead",
+            "279482": "wowhead",
+            "280207": "wowhead",
+            "291869": "wowhead"
+          }
+        },
+        {
           "id": "raid:hyjal-summit:250081",
           "name": "Vaelorian",
           "npc_id": 250081,
@@ -2439,10 +2458,12 @@
           "name": "Lady Starsong",
           "npc_id": 250083,
           "items": [
+            278454,
             278457,
             279488
           ],
           "item_source_origin": {
+            "278454": "wowhead",
             "278457": "wowhead",
             "279488": "wowhead"
           }
@@ -2470,31 +2491,37 @@
             278222,
             278312,
             278313,
+            278314,
             278315,
             278317,
             278318,
             278319,
             278320,
+            278321,
             278322,
             278480,
             278501,
             278541,
-            278542
+            278542,
+            278544
           ],
           "item_source_origin": {
             "278222": "wowhead",
             "278312": "wowhead",
             "278313": "wowhead",
+            "278314": "wowhead",
             "278315": "wowhead",
             "278317": "wowhead",
             "278318": "wowhead",
             "278319": "wowhead",
             "278320": "wowhead",
+            "278321": "wowhead",
             "278322": "wowhead",
             "278480": "wowhead",
             "278501": "wowhead",
             "278541": "wowhead",
-            "278542": "wowhead"
+            "278542": "wowhead",
+            "278544": "wowhead"
           }
         },
         {
