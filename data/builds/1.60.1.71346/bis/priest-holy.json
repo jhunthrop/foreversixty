@@ -2,7 +2,7 @@
   "spec": "priest-holy",
   "build": "1.60.1.71346",
   "engine_version": "78d1f00bf",
-  "generated_at": "2026-12-12T23:35:55Z",
+  "generated_at": "2026-12-13T23:22:43Z",
   "bands": [
     {
       "spec": "priest-holy",
@@ -1680,7 +1680,7 @@
           "changed_slots": 8
         }
       },
-      "no_source_count": 1440,
+      "no_source_count": 1439,
       "no_source_sample": [
         "1189 Overseer's Ring",
         "1216 Frost Bracers",
@@ -1698,8 +1698,8 @@
         "5000 Coral Band",
         "5004 Mark of the Kirin Tor"
       ],
-      "weights_run_seconds": 30.127731787,
-      "verify_run_seconds": 846.859576394,
+      "weights_run_seconds": 39.652085224,
+      "verify_run_seconds": 1112.9281677170002,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -1743,7 +1743,7 @@
         },
         "main_hand": {
           "eligible": 624,
-          "sourced": 387,
+          "sourced": 388,
           "rare_spawn_skipped": 32
         },
         "neck": {
@@ -1768,12 +1768,12 @@
         },
         "trinket1": {
           "eligible": 199,
-          "sourced": 106,
+          "sourced": 107,
           "rare_spawn_skipped": 1
         },
         "trinket2": {
           "eligible": 199,
-          "sourced": 106,
+          "sourced": 107,
           "rare_spawn_skipped": 1
         },
         "waist": {
@@ -1782,7 +1782,7 @@
           "rare_spawn_skipped": 5
         },
         "wrist": {
-          "eligible": 180,
+          "eligible": 181,
           "sourced": 119,
           "rare_spawn_skipped": 3
         }
@@ -3512,7 +3512,7 @@
           "changed_slots": 9
         }
       },
-      "no_source_count": 1435,
+      "no_source_count": 1434,
       "no_source_sample": [
         "1189 Overseer's Ring",
         "1216 Frost Bracers",
@@ -3530,8 +3530,8 @@
         "5005 Emberspark Pendant",
         "5008 Quicksilver Ring"
       ],
-      "weights_run_seconds": 30.127731787,
-      "verify_run_seconds": 812.60907695,
+      "weights_run_seconds": 39.652085224,
+      "verify_run_seconds": 1073.588053674,
       "coverage": {
         "back": {
           "eligible": 484,
@@ -3575,7 +3575,7 @@
         },
         "main_hand": {
           "eligible": 629,
-          "sourced": 398,
+          "sourced": 399,
           "rare_spawn_skipped": 32
         },
         "neck": {
@@ -3600,12 +3600,12 @@
         },
         "trinket1": {
           "eligible": 199,
-          "sourced": 106,
+          "sourced": 107,
           "rare_spawn_skipped": 1
         },
         "trinket2": {
           "eligible": 199,
-          "sourced": 106,
+          "sourced": 107,
           "rare_spawn_skipped": 1
         },
         "waist": {
@@ -3614,7 +3614,7 @@
           "rare_spawn_skipped": 5
         },
         "wrist": {
-          "eligible": 181,
+          "eligible": 182,
           "sourced": 123,
           "rare_spawn_skipped": 3
         }
@@ -5312,7 +5312,7 @@
           "trinket1"
         ]
       },
-      "no_source_count": 1440,
+      "no_source_count": 1439,
       "no_source_sample": [
         "1189 Overseer's Ring",
         "1216 Frost Bracers",
@@ -5330,8 +5330,8 @@
         "5000 Coral Band",
         "5004 Mark of the Kirin Tor"
       ],
-      "weights_run_seconds": 45.002003939,
-      "verify_run_seconds": 230.233661241,
+      "weights_run_seconds": 58.984918315,
+      "verify_run_seconds": 299.436273149,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -5375,7 +5375,7 @@
         },
         "main_hand": {
           "eligible": 624,
-          "sourced": 387,
+          "sourced": 388,
           "rare_spawn_skipped": 32
         },
         "neck": {
@@ -5400,12 +5400,12 @@
         },
         "trinket1": {
           "eligible": 199,
-          "sourced": 106,
+          "sourced": 107,
           "rare_spawn_skipped": 1
         },
         "trinket2": {
           "eligible": 199,
-          "sourced": 106,
+          "sourced": 107,
           "rare_spawn_skipped": 1
         },
         "waist": {
@@ -5414,7 +5414,7 @@
           "rare_spawn_skipped": 5
         },
         "wrist": {
-          "eligible": 180,
+          "eligible": 181,
           "sourced": 119,
           "rare_spawn_skipped": 3
         }
@@ -7102,7 +7102,7 @@
           "changed_slots": 9
         }
       },
-      "no_source_count": 1435,
+      "no_source_count": 1434,
       "no_source_sample": [
         "1189 Overseer's Ring",
         "1216 Frost Bracers",
@@ -7120,8 +7120,8 @@
         "5005 Emberspark Pendant",
         "5008 Quicksilver Ring"
       ],
-      "weights_run_seconds": 45.002003939,
-      "verify_run_seconds": 226.84074103499998,
+      "weights_run_seconds": 58.984918315,
+      "verify_run_seconds": 291.091534215,
       "coverage": {
         "back": {
           "eligible": 484,
@@ -7165,7 +7165,7 @@
         },
         "main_hand": {
           "eligible": 629,
-          "sourced": 398,
+          "sourced": 399,
           "rare_spawn_skipped": 32
         },
         "neck": {
@@ -7190,12 +7190,12 @@
         },
         "trinket1": {
           "eligible": 199,
-          "sourced": 106,
+          "sourced": 107,
           "rare_spawn_skipped": 1
         },
         "trinket2": {
           "eligible": 199,
-          "sourced": 106,
+          "sourced": 107,
           "rare_spawn_skipped": 1
         },
         "waist": {
@@ -7204,7 +7204,7 @@
           "rare_spawn_skipped": 5
         },
         "wrist": {
-          "eligible": 181,
+          "eligible": 182,
           "sourced": 123,
           "rare_spawn_skipped": 3
         }

@@ -2,7 +2,7 @@
   "spec": "priest-shadow",
   "build": "1.60.1.71346",
   "engine_version": "78d1f00bf",
-  "generated_at": "2026-12-12T23:37:21Z",
+  "generated_at": "2026-12-13T23:23:59Z",
   "bands": [
     {
       "spec": "priest-shadow",
@@ -1531,7 +1531,7 @@
           "by_kind": {
             "crafted": {
               "item_id": 249453,
-              "rank": 25,
+              "rank": 26,
               "source": "Enchanting",
               "dps_delta": -12.84,
               "two_hand": true
@@ -1789,7 +1789,7 @@
           "changed_slots": 6
         }
       },
-      "no_source_count": 1440,
+      "no_source_count": 1439,
       "unconfirmed_within_error_held": 2,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -1808,8 +1808,8 @@
         "5000 Coral Band",
         "5004 Mark of the Kirin Tor"
       ],
-      "weights_run_seconds": 2.714713327,
-      "verify_run_seconds": 22.733540862,
+      "weights_run_seconds": 2.996192487,
+      "verify_run_seconds": 19.3890495,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -1853,7 +1853,7 @@
         },
         "main_hand": {
           "eligible": 624,
-          "sourced": 387,
+          "sourced": 388,
           "rare_spawn_skipped": 32
         },
         "neck": {
@@ -1878,12 +1878,12 @@
         },
         "trinket1": {
           "eligible": 199,
-          "sourced": 106,
+          "sourced": 107,
           "rare_spawn_skipped": 1
         },
         "trinket2": {
           "eligible": 199,
-          "sourced": 106,
+          "sourced": 107,
           "rare_spawn_skipped": 1
         },
         "waist": {
@@ -1892,7 +1892,7 @@
           "rare_spawn_skipped": 5
         },
         "wrist": {
-          "eligible": 180,
+          "eligible": 181,
           "sourced": 119,
           "rare_spawn_skipped": 3
         }
@@ -3415,7 +3415,7 @@
           "by_kind": {
             "crafted": {
               "item_id": 249453,
-              "rank": 25,
+              "rank": 26,
               "source": "Enchanting",
               "dps_delta": -12.84,
               "two_hand": true
@@ -3664,7 +3664,7 @@
           "changed_slots": 6
         }
       },
-      "no_source_count": 1435,
+      "no_source_count": 1434,
       "unconfirmed_within_error_held": 2,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -3683,8 +3683,8 @@
         "5005 Emberspark Pendant",
         "5008 Quicksilver Ring"
       ],
-      "weights_run_seconds": 2.714713327,
-      "verify_run_seconds": 21.525952342,
+      "weights_run_seconds": 2.996192487,
+      "verify_run_seconds": 18.456711878,
       "coverage": {
         "back": {
           "eligible": 484,
@@ -3728,7 +3728,7 @@
         },
         "main_hand": {
           "eligible": 629,
-          "sourced": 398,
+          "sourced": 399,
           "rare_spawn_skipped": 32
         },
         "neck": {
@@ -3753,12 +3753,12 @@
         },
         "trinket1": {
           "eligible": 199,
-          "sourced": 106,
+          "sourced": 107,
           "rare_spawn_skipped": 1
         },
         "trinket2": {
           "eligible": 199,
-          "sourced": 106,
+          "sourced": 107,
           "rare_spawn_skipped": 1
         },
         "waist": {
@@ -3767,7 +3767,7 @@
           "rare_spawn_skipped": 5
         },
         "wrist": {
-          "eligible": 181,
+          "eligible": 182,
           "sourced": 123,
           "rare_spawn_skipped": 3
         }
@@ -5494,7 +5494,7 @@
           "changed_slots": 3
         }
       },
-      "no_source_count": 1440,
+      "no_source_count": 1439,
       "unconfirmed_within_error_held": 4,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -5513,8 +5513,8 @@
         "5000 Coral Band",
         "5004 Mark of the Kirin Tor"
       ],
-      "weights_run_seconds": 2.778900221,
-      "verify_run_seconds": 30.422257109,
+      "weights_run_seconds": 3.072039892,
+      "verify_run_seconds": 24.969159621,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -5558,7 +5558,7 @@
         },
         "main_hand": {
           "eligible": 624,
-          "sourced": 387,
+          "sourced": 388,
           "rare_spawn_skipped": 32
         },
         "neck": {
@@ -5583,12 +5583,12 @@
         },
         "trinket1": {
           "eligible": 199,
-          "sourced": 106,
+          "sourced": 107,
           "rare_spawn_skipped": 1
         },
         "trinket2": {
           "eligible": 199,
-          "sourced": 106,
+          "sourced": 107,
           "rare_spawn_skipped": 1
         },
         "waist": {
@@ -5597,7 +5597,7 @@
           "rare_spawn_skipped": 5
         },
         "wrist": {
-          "eligible": 180,
+          "eligible": 181,
           "sourced": 119,
           "rare_spawn_skipped": 3
         }
@@ -7299,7 +7299,7 @@
           "changed_slots": 4
         }
       },
-      "no_source_count": 1435,
+      "no_source_count": 1434,
       "unconfirmed_within_error_held": 4,
       "no_source_sample": [
         "1189 Overseer's Ring",
@@ -7318,8 +7318,8 @@
         "5005 Emberspark Pendant",
         "5008 Quicksilver Ring"
       ],
-      "weights_run_seconds": 2.778900221,
-      "verify_run_seconds": 29.384880953,
+      "weights_run_seconds": 3.072039892,
+      "verify_run_seconds": 24.756573597,
       "coverage": {
         "back": {
           "eligible": 484,
@@ -7363,7 +7363,7 @@
         },
         "main_hand": {
           "eligible": 629,
-          "sourced": 398,
+          "sourced": 399,
           "rare_spawn_skipped": 32
         },
         "neck": {
@@ -7388,12 +7388,12 @@
         },
         "trinket1": {
           "eligible": 199,
-          "sourced": 106,
+          "sourced": 107,
           "rare_spawn_skipped": 1
         },
         "trinket2": {
           "eligible": 199,
-          "sourced": 106,
+          "sourced": 107,
           "rare_spawn_skipped": 1
         },
         "waist": {
@@ -7402,7 +7402,7 @@
           "rare_spawn_skipped": 5
         },
         "wrist": {
-          "eligible": 181,
+          "eligible": 182,
           "sourced": 123,
           "rare_spawn_skipped": 3
         }

@@ -8,7 +8,7 @@ Forever unifies melee, ranged and spell hit into one stat. An item's crit rating
 
 ### Band 60 (human, 005005031030000000-33505003030121431-00000000000000000)
 
-Set DPS (verified): 476.4. Weights run: 30.1s. Verify run: 846.9s. 1440 eligible items had no known source.
+Set DPS (verified): 476.4. Weights run: 39.7s. Verify run: 1112.9s. 1439 eligible items had no known source.
 
 Race sweep: human 476.6 ± 0.3, gnome 454.4 ± 0.3, night-elf 441.6 ± 0.3, dwarf 438.0 ± 0.3 (heal_score); the guide race human is best.
 
@@ -34,11 +34,11 @@ Stat weights (normalized to healing_power = 1.0, error under 25% of the weight t
 | off_hand | - | - |  |  |  |
 | ranged | Torch of Light (279246) | Enchanting [crafted] | 54.6 healing_power points (9.93 DPS) | yes | Sorrow's Reflection (278667, -5.51 DPS) [raid]; Cairnstone Sliver (9654, -5.77 DPS) [quest]; Wand of Eternal Light (22254, -5.78 DPS, sim-verified) [dungeon] |
 
-No-known-source sample (15 of 1440, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 3222 Wicked Dagger; 3738 Brewing Rod; 4642 Star of Xil'yeh; 4797 Fiery Cloak; 4798 Heavy Runed Cloak; 4799 Antiquated Cloak; 4988 Burning Obsidian Band; 4989 Mage Dragon Robe; 4990 Scorched Bands; 5000 Coral Band; 5004 Mark of the Kirin Tor
+No-known-source sample (15 of 1439, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 3222 Wicked Dagger; 3738 Brewing Rod; 4642 Star of Xil'yeh; 4797 Fiery Cloak; 4798 Heavy Runed Cloak; 4799 Antiquated Cloak; 4988 Burning Obsidian Band; 4989 Mage Dragon Robe; 4990 Scorched Bands; 5000 Coral Band; 5004 Mark of the Kirin Tor
 
 ### Band 60, raid preset (human, 005005031030000000-33505003030121431-00000000000000000)
 
-Set DPS (verified): 955.6. Weights run: 45.0s. Verify run: 230.2s. 1440 eligible items had no known source.
+Set DPS (verified): 955.6. Weights run: 59.0s. Verify run: 299.4s. 1439 eligible items had no known source.
 
 Race sweep: human 955.3 ± 0.5, gnome 941.6 ± 0.5, night-elf 926.5 ± 0.5, dwarf 925.7 ± 0.5 (heal_score); the guide race human is best.
 
@@ -64,13 +64,13 @@ Stat weights (normalized to healing_power = 1.0, error under 25% of the weight t
 | off_hand | - | - |  |  |  |
 | ranged | Torch of Light (279246) | Enchanting [crafted] | 27.8 healing_power points (14.44 DPS) | yes | Sorrow's Reflection (278667, -0.97 DPS) [raid]; Wand of Pale Light (278305, -3.01 DPS) [raid]; Wand of Forgotten Wails (278226, -4.81 DPS) [raid] |
 
-No-known-source sample (15 of 1440, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 3222 Wicked Dagger; 3738 Brewing Rod; 4642 Star of Xil'yeh; 4797 Fiery Cloak; 4798 Heavy Runed Cloak; 4799 Antiquated Cloak; 4988 Burning Obsidian Band; 4989 Mage Dragon Robe; 4990 Scorched Bands; 5000 Coral Band; 5004 Mark of the Kirin Tor
+No-known-source sample (15 of 1439, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 3222 Wicked Dagger; 3738 Brewing Rod; 4642 Star of Xil'yeh; 4797 Fiery Cloak; 4798 Heavy Runed Cloak; 4799 Antiquated Cloak; 4988 Burning Obsidian Band; 4989 Mage Dragon Robe; 4990 Scorched Bands; 5000 Coral Band; 5004 Mark of the Kirin Tor
 
 ## Horde
 
 ### Band 60 (undead, 005005031030000000-33505003030121431-00000000000000000)
 
-Set DPS (verified): 489.3. Weights run: 30.1s. Verify run: 812.6s. 1435 eligible items had no known source.
+Set DPS (verified): 489.3. Weights run: 39.7s. Verify run: 1073.6s. 1434 eligible items had no known source.
 
 Race sweep: undead 488.6 ± 0.3, troll 444.9 ± 0.3 (heal_score); the guide race undead is best.
 
@@ -96,11 +96,11 @@ Stat weights (normalized to healing_power = 1.0, error under 25% of the weight t
 | off_hand | - | - |  |  |  |
 | ranged | Torch of Light (279246) | Enchanting [crafted] | 54.6 healing_power points (9.93 DPS) | yes | Sorrow's Reflection (278667, -5.51 DPS) [raid]; Wand of Pale Light (278305, -5.93 DPS) [raid]; Wand of Eternal Light (22254, -6.03 DPS, sim-verified) [dungeon] |
 
-No-known-source sample (15 of 1435, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 3222 Wicked Dagger; 3738 Brewing Rod; 4642 Star of Xil'yeh; 4988 Burning Obsidian Band; 4989 Mage Dragon Robe; 4990 Scorched Bands; 5000 Coral Band; 5004 Mark of the Kirin Tor; 5005 Emberspark Pendant; 5008 Quicksilver Ring
+No-known-source sample (15 of 1434, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 3222 Wicked Dagger; 3738 Brewing Rod; 4642 Star of Xil'yeh; 4988 Burning Obsidian Band; 4989 Mage Dragon Robe; 4990 Scorched Bands; 5000 Coral Band; 5004 Mark of the Kirin Tor; 5005 Emberspark Pendant; 5008 Quicksilver Ring
 
 ### Band 60, raid preset (undead, 005005031030000000-33505003030121431-00000000000000000)
 
-Set DPS (verified): 968.6. Weights run: 45.0s. Verify run: 226.8s. 1435 eligible items had no known source.
+Set DPS (verified): 968.6. Weights run: 59.0s. Verify run: 291.1s. 1434 eligible items had no known source.
 
 Race sweep: undead 968.5 ± 0.5, troll 923.8 ± 0.5 (heal_score); the guide race undead is best.
 
@@ -126,5 +126,5 @@ Stat weights (normalized to healing_power = 1.0, error under 25% of the weight t
 | off_hand | - | - |  |  |  |
 | ranged | Torch of Light (279246) | Enchanting [crafted] | 27.8 healing_power points (14.44 DPS) | yes | Wand of Pale Light (278305, -3.01 DPS) [raid]; Sorrow's Reflection (278667, -3.09 DPS, sim-verified) [raid]; Wand of Forgotten Wails (278226, -4.81 DPS) [raid] |
 
-No-known-source sample (15 of 1435, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 3222 Wicked Dagger; 3738 Brewing Rod; 4642 Star of Xil'yeh; 4988 Burning Obsidian Band; 4989 Mage Dragon Robe; 4990 Scorched Bands; 5000 Coral Band; 5004 Mark of the Kirin Tor; 5005 Emberspark Pendant; 5008 Quicksilver Ring
+No-known-source sample (15 of 1434, see the JSON for more): 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 3222 Wicked Dagger; 3738 Brewing Rod; 4642 Star of Xil'yeh; 4988 Burning Obsidian Band; 4989 Mage Dragon Robe; 4990 Scorched Bands; 5000 Coral Band; 5004 Mark of the Kirin Tor; 5005 Emberspark Pendant; 5008 Quicksilver Ring
 
