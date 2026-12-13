@@ -8,7 +8,7 @@ Forever unifies melee, ranged and spell hit into one stat. An item's crit rating
 
 ### Band 60 (night-elf, 35300003000000000-000000000000000000-250533120330001351)
 
-Set DPS (verified): 206.6. Weights run: 6.9s. Verify run: 67.3s. 2585 eligible items had no known source.
+Set DPS (verified): 206.6. Weights run: 8.3s. Verify run: 73.0s. 2577 eligible items had no known source.
 
 Race sweep: dwarf 970.6 ± 0.8, human 966.9 ± 0.8, night-elf 964.7 ± 0.8, high-order-skyborne 963.4 ± 0.8, gnome 963.4 ± 0.8 (threat_per_second); dwarf beats the guide race night-elf by 5.9 (0.61%) ± 1.2, beyond error.
 
@@ -34,11 +34,11 @@ Stat weights (normalized to stamina = 1.0, error under 25% of the weight to publ
 | off_hand | The Immovable Object (19321) | Stormpike Guard [rep] | sim-decided (no score - a real sim tournament chose this pick) | yes | Grand Marshal's Aegis (234588, +0.00 DPS) [pvp]; Grand Marshal's Barricade (235473, +0.00 DPS) [vendor]; Evergreen Shield (279262, -279.03 DPS) [crafted] |
 | ranged | Outrunner's Bow (19562) | Silverwing Sentinels [rep] | sim-decided (no score - a real sim tournament chose this pick) | yes | Carapace Spine Crossbow (18738, -50.28 DPS) [dungeon]; Grand Marshal's Bullseye (234585, -106.12 DPS) [pvp]; Grand Marshal's Repeater (234586, -106.12 DPS) [pvp] |
 
-No-known-source sample (15 of 2585, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings; 4110 Master Hunter's Bow
+No-known-source sample (15 of 2577, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings; 4110 Master Hunter's Bow
 
 ### Band 60, raid preset (night-elf, 35300003000000000-000000000000000000-250533120330001351)
 
-Set DPS (verified): 446.3. Weights run: 7.2s. Verify run: 77.4s. 2585 eligible items had no known source.
+Set DPS (verified): 446.3. Weights run: 8.8s. Verify run: 86.2s. 2577 eligible items had no known source.
 
 Race sweep: dwarf 1736.7 ± 1.5, gnome 1730.0 ± 1.6, night-elf 1729.6 ± 1.6, human 1728.3 ± 1.6, high-order-skyborne 1723.7 ± 1.6 (threat_per_second); dwarf beats the guide race night-elf by 7.1 (0.41%) ± 2.2, beyond error.
 
@@ -64,13 +64,13 @@ Stat weights (normalized to stamina = 1.0, error under 25% of the weight to publ
 | off_hand | The Immovable Object (19321) | Stormpike Guard [rep] | sim-decided (no score - a real sim tournament chose this pick) | yes | Grand Marshal's Aegis (234588, +0.00 DPS) [pvp]; Grand Marshal's Barricade (235473, +0.00 DPS) [vendor]; Evergreen Shield (279262, -1605.69 DPS, sim-verified) [crafted] |
 | ranged | Outrunner's Bow (19562) | Silverwing Sentinels [rep] | sim-decided (no score - a real sim tournament chose this pick) | yes | Carapace Spine Crossbow (18738, -26.85 DPS) [dungeon]; Eaglehorn Long Bow (13023, -161.12 DPS) [world_drop]; Gorewood Bow (16996, -227.55 DPS) [quest] |
 
-No-known-source sample (15 of 2585, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings; 4110 Master Hunter's Bow
+No-known-source sample (15 of 2577, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings; 4110 Master Hunter's Bow
 
 ## Horde
 
 ### Band 60 (undead, 35300003000000000-000000000000000000-250533120330001351)
 
-Set DPS (verified): 211.8. Weights run: 6.9s. Verify run: 71.6s. 2575 eligible items had no known source.
+Set DPS (verified): 211.8. Weights run: 8.3s. Verify run: 78.1s. 2567 eligible items had no known source.
 
 Race sweep: undead 973.2 ± 0.8, orc 952.6 ± 0.8, windshaper-skyborne 951.8 ± 0.8, troll 951.3 ± 0.8, tauren 949.4 ± 0.8 (threat_per_second); the guide race undead is best.
 
@@ -96,11 +96,11 @@ Stat weights (normalized to stamina = 1.0, error under 25% of the weight to publ
 | off_hand | The Immovable Object (19321) | Frostwolf Clan [rep] | sim-decided (no score - a real sim tournament chose this pick) | yes | High Warlord's Shield Wall (234562, +0.00 DPS) [pvp]; High Warlord's Barricade (235474, +0.00 DPS) [vendor]; Evergreen Shield (279262, -608.67 DPS, sim-verified) [crafted] |
 | ranged | Outrider's Bow (19558) | Warsong Outriders [rep] | sim-decided (no score - a real sim tournament chose this pick) | yes | Carapace Spine Crossbow (18738, -50.28 DPS) [dungeon]; High Warlord's Recurve (234559, -106.12 DPS) [pvp]; High Warlord's Crossbow (234560, -106.12 DPS) [pvp] |
 
-No-known-source sample (15 of 2575, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings
+No-known-source sample (15 of 2567, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings
 
 ### Band 60, raid preset (undead, 35300003000000000-000000000000000000-250533120330001351)
 
-Set DPS (verified): 475.9. Weights run: 7.2s. Verify run: 79.1s. 2575 eligible items had no known source.
+Set DPS (verified): 475.9. Weights run: 8.8s. Verify run: 86.9s. 2567 eligible items had no known source.
 
 Race sweep: undead 1815.5 ± 1.5, orc 1786.4 ± 1.5, windshaper-skyborne 1785.7 ± 1.5, troll 1780.2 ± 1.5, tauren 1772.6 ± 1.5 (threat_per_second); the guide race undead is best.
 
@@ -128,5 +128,5 @@ Stat weights (normalized to stamina = 1.0, error under 25% of the weight to publ
 | off_hand | The Immovable Object (19321) | Frostwolf Clan [rep] | sim-decided (no score - a real sim tournament chose this pick) | yes | High Warlord's Shield Wall (234562, +0.00 DPS) [pvp]; High Warlord's Barricade (235474, +0.00 DPS) [vendor]; Evergreen Shield (279262, -1264.56 DPS) [crafted] |
 | ranged | Outrider's Bow (19558) | Warsong Outriders [rep] | sim-decided (no score - a real sim tournament chose this pick) | yes | Carapace Spine Crossbow (18738, -26.85 DPS) [dungeon]; Eaglehorn Long Bow (13023, -161.12 DPS) [world_drop]; Gorewood Bow (16996, -227.55 DPS) [quest] |
 
-No-known-source sample (15 of 2575, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings
+No-known-source sample (15 of 2567, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings
 

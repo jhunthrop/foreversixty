@@ -2,7 +2,7 @@
   "spec": "warrior-arms",
   "build": "1.60.1.71346",
   "engine_version": "78d1f00bf",
-  "generated_at": "2026-12-12T22:48:00Z",
+  "generated_at": "2026-12-13T22:15:30Z",
   "bands": [
     {
       "spec": "warrior-arms",
@@ -446,7 +446,7 @@
             },
             "pvp": {
               "item_id": 220794,
-              "rank": 18,
+              "rank": 20,
               "source": "PvP rank 6 · Knight · Alliance",
               "dps_delta": -6.87
             },
@@ -464,13 +464,13 @@
             },
             "vendor": {
               "item_id": 220794,
-              "rank": 18,
+              "rank": 20,
               "source": "PvP rank 6 · Knight · Alliance",
               "dps_delta": -6.87
             },
             "world": {
               "item_id": 1981,
-              "rank": 14,
+              "rank": 15,
               "source_kind": "world_drop",
               "source": "World drop",
               "dps_delta": -5.67
@@ -529,7 +529,7 @@
             },
             "pvp": {
               "item_id": 18445,
-              "rank": 74,
+              "rank": 75,
               "source": "PvP rank 5 · Sergeant Major · Alliance",
               "dps_delta": -5.8
             },
@@ -1426,21 +1426,21 @@
           "by_kind": {
             "crafted": {
               "item_id": 279260,
-              "rank": 11,
+              "rank": 12,
               "source": "Blacksmithing",
               "dps_delta": -7.25,
               "two_hand": true
             },
             "dungeon": {
               "item_id": 280056,
-              "rank": 15,
+              "rank": 16,
               "source": "Blackmaw Hold: Impaan the Imprisoner",
               "dps_delta": -12.76,
               "two_hand": true
             },
             "quest": {
               "item_id": 19106,
-              "rank": 19,
+              "rank": 20,
               "source": "Korrak the Bloodrager",
               "dps_delta": -14.18,
               "two_hand": true
@@ -1454,7 +1454,7 @@
             },
             "rep": {
               "item_id": 19323,
-              "rank": 9,
+              "rank": 10,
               "source": "Stormpike Guard",
               "dps_delta": -6.08,
               "two_hand": true,
@@ -1462,7 +1462,7 @@
             },
             "vendor": {
               "item_id": 19570,
-              "rank": 39,
+              "rank": 40,
               "source": "Illiyana Moonblaze",
               "dps_delta": -20.58,
               "two_hand": true,
@@ -1656,7 +1656,7 @@
           "changed_slots": 6
         }
       },
-      "no_source_count": 2585,
+      "no_source_count": 2577,
       "no_source_sample": [
         "913 Huge Ogre Sword",
         "1189 Overseer's Ring",
@@ -1674,8 +1674,8 @@
         "4081 Blackforge Leggings",
         "4110 Master Hunter's Bow"
       ],
-      "weights_run_seconds": 3.600627332,
-      "verify_run_seconds": 79.596795089,
+      "weights_run_seconds": 4.364555971,
+      "verify_run_seconds": 88.15291743,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -1684,7 +1684,7 @@
         },
         "chest": {
           "eligible": 836,
-          "sourced": 674,
+          "sourced": 676,
           "rare_spawn_skipped": 21
         },
         "feet": {
@@ -1719,7 +1719,7 @@
         },
         "main_hand": {
           "eligible": 1475,
-          "sourced": 955,
+          "sourced": 958,
           "rare_spawn_skipped": 71
         },
         "neck": {
@@ -1739,17 +1739,17 @@
         },
         "shoulder": {
           "eligible": 561,
-          "sourced": 425,
+          "sourced": 427,
           "rare_spawn_skipped": 5
         },
         "trinket1": {
           "eligible": 199,
-          "sourced": 106,
+          "sourced": 107,
           "rare_spawn_skipped": 1
         },
         "trinket2": {
           "eligible": 199,
-          "sourced": 106,
+          "sourced": 107,
           "rare_spawn_skipped": 1
         },
         "waist": {
@@ -1758,8 +1758,8 @@
           "rare_spawn_skipped": 16
         },
         "wrist": {
-          "eligible": 588,
-          "sourced": 430,
+          "eligible": 589,
+          "sourced": 431,
           "rare_spawn_skipped": 9
         }
       },
@@ -2218,7 +2218,7 @@
             },
             "pvp": {
               "item_id": 220801,
-              "rank": 18,
+              "rank": 20,
               "source": "PvP rank 6 · Stone Guard · Horde",
               "dps_delta": -6.87
             },
@@ -2236,13 +2236,13 @@
             },
             "vendor": {
               "item_id": 220801,
-              "rank": 18,
+              "rank": 20,
               "source": "PvP rank 6 · Stone Guard · Horde",
               "dps_delta": -6.87
             },
             "world": {
               "item_id": 1981,
-              "rank": 14,
+              "rank": 15,
               "source_kind": "world_drop",
               "source": "World drop",
               "dps_delta": -5.67
@@ -2309,7 +2309,7 @@
             },
             "pvp": {
               "item_id": 18429,
-              "rank": 74,
+              "rank": 75,
               "source": "PvP rank 5 · First Sergeant · Horde",
               "dps_delta": -5
             },
@@ -2328,7 +2328,7 @@
             },
             "vendor": {
               "item_id": 18429,
-              "rank": 74,
+              "rank": 75,
               "source": "PvP rank 5 · First Sergeant · Horde",
               "dps_delta": -5
             },
@@ -3208,21 +3208,21 @@
           "by_kind": {
             "crafted": {
               "item_id": 279260,
-              "rank": 11,
+              "rank": 12,
               "source": "Blacksmithing",
               "dps_delta": -7.25,
               "two_hand": true
             },
             "dungeon": {
               "item_id": 280056,
-              "rank": 15,
+              "rank": 16,
               "source": "Blackmaw Hold: Impaan the Imprisoner",
               "dps_delta": -12.76,
               "two_hand": true
             },
             "quest": {
               "item_id": 19106,
-              "rank": 19,
+              "rank": 20,
               "source": "The Legend of Korrak",
               "dps_delta": -14.18,
               "two_hand": true
@@ -3236,7 +3236,7 @@
             },
             "rep": {
               "item_id": 19323,
-              "rank": 9,
+              "rank": 10,
               "source": "Frostwolf Clan",
               "dps_delta": -6.08,
               "two_hand": true,
@@ -3244,7 +3244,7 @@
             },
             "vendor": {
               "item_id": 19323,
-              "rank": 9,
+              "rank": 10,
               "source": "Gaelden Hammersmith",
               "dps_delta": -6.08,
               "two_hand": true,
@@ -3438,7 +3438,7 @@
           "changed_slots": 7
         }
       },
-      "no_source_count": 2575,
+      "no_source_count": 2567,
       "no_source_sample": [
         "913 Huge Ogre Sword",
         "1189 Overseer's Ring",
@@ -3456,8 +3456,8 @@
         "3738 Brewing Rod",
         "4081 Blackforge Leggings"
       ],
-      "weights_run_seconds": 3.600627332,
-      "verify_run_seconds": 82.988185502,
+      "weights_run_seconds": 4.364555971,
+      "verify_run_seconds": 92.41303321999999,
       "coverage": {
         "back": {
           "eligible": 484,
@@ -3466,7 +3466,7 @@
         },
         "chest": {
           "eligible": 832,
-          "sourced": 669,
+          "sourced": 671,
           "rare_spawn_skipped": 21
         },
         "feet": {
@@ -3501,7 +3501,7 @@
         },
         "main_hand": {
           "eligible": 1470,
-          "sourced": 962,
+          "sourced": 965,
           "rare_spawn_skipped": 71
         },
         "neck": {
@@ -3521,17 +3521,17 @@
         },
         "shoulder": {
           "eligible": 560,
-          "sourced": 426,
+          "sourced": 428,
           "rare_spawn_skipped": 5
         },
         "trinket1": {
           "eligible": 199,
-          "sourced": 106,
+          "sourced": 107,
           "rare_spawn_skipped": 1
         },
         "trinket2": {
           "eligible": 199,
-          "sourced": 106,
+          "sourced": 107,
           "rare_spawn_skipped": 1
         },
         "waist": {
@@ -3540,8 +3540,8 @@
           "rare_spawn_skipped": 16
         },
         "wrist": {
-          "eligible": 592,
-          "sourced": 443,
+          "eligible": 593,
+          "sourced": 444,
           "rare_spawn_skipped": 9
         }
       },
@@ -4017,7 +4017,7 @@
             },
             "pvp": {
               "item_id": 220794,
-              "rank": 22,
+              "rank": 24,
               "source": "PvP rank 6 · Knight · Alliance",
               "dps_delta": -10.35
             },
@@ -4035,7 +4035,7 @@
             },
             "vendor": {
               "item_id": 220794,
-              "rank": 22,
+              "rank": 24,
               "source": "PvP rank 6 · Knight · Alliance",
               "dps_delta": -10.35
             },
@@ -4102,7 +4102,7 @@
             },
             "pvp": {
               "item_id": 18445,
-              "rank": 73,
+              "rank": 74,
               "source": "PvP rank 5 · Sergeant Major · Alliance",
               "dps_delta": -17.14
             },
@@ -4939,14 +4939,14 @@
           "by_kind": {
             "crafted": {
               "item_id": 250619,
-              "rank": 11,
+              "rank": 12,
               "source": "Blacksmithing",
               "dps_delta": 0,
               "two_hand": true
             },
             "quest": {
               "item_id": 19106,
-              "rank": 19,
+              "rank": 20,
               "source": "Korrak the Bloodrager",
               "dps_delta": -0.62,
               "two_hand": true
@@ -4960,7 +4960,7 @@
             },
             "rep": {
               "item_id": 19323,
-              "rank": 9,
+              "rank": 10,
               "source": "Stormpike Guard",
               "dps_delta": 0,
               "two_hand": true,
@@ -4968,7 +4968,7 @@
             },
             "vendor": {
               "item_id": 19570,
-              "rank": 42,
+              "rank": 43,
               "source": "Illiyana Moonblaze",
               "dps_delta": -14.96,
               "two_hand": true,
@@ -5169,7 +5169,7 @@
           "changed_slots": 5
         }
       },
-      "no_source_count": 2585,
+      "no_source_count": 2577,
       "no_source_sample": [
         "913 Huge Ogre Sword",
         "1189 Overseer's Ring",
@@ -5187,8 +5187,8 @@
         "4081 Blackforge Leggings",
         "4110 Master Hunter's Bow"
       ],
-      "weights_run_seconds": 3.216050097,
-      "verify_run_seconds": 79.70571100400001,
+      "weights_run_seconds": 3.847490961,
+      "verify_run_seconds": 89.034698475,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -5197,7 +5197,7 @@
         },
         "chest": {
           "eligible": 836,
-          "sourced": 674,
+          "sourced": 676,
           "rare_spawn_skipped": 21
         },
         "feet": {
@@ -5232,7 +5232,7 @@
         },
         "main_hand": {
           "eligible": 1475,
-          "sourced": 955,
+          "sourced": 958,
           "rare_spawn_skipped": 71
         },
         "neck": {
@@ -5252,17 +5252,17 @@
         },
         "shoulder": {
           "eligible": 561,
-          "sourced": 425,
+          "sourced": 427,
           "rare_spawn_skipped": 5
         },
         "trinket1": {
           "eligible": 199,
-          "sourced": 106,
+          "sourced": 107,
           "rare_spawn_skipped": 1
         },
         "trinket2": {
           "eligible": 199,
-          "sourced": 106,
+          "sourced": 107,
           "rare_spawn_skipped": 1
         },
         "waist": {
@@ -5271,8 +5271,8 @@
           "rare_spawn_skipped": 16
         },
         "wrist": {
-          "eligible": 588,
-          "sourced": 430,
+          "eligible": 589,
+          "sourced": 431,
           "rare_spawn_skipped": 9
         }
       },
@@ -5738,7 +5738,7 @@
             },
             "pvp": {
               "item_id": 220801,
-              "rank": 22,
+              "rank": 24,
               "source": "PvP rank 6 · Stone Guard · Horde",
               "dps_delta": -21.58
             },
@@ -5756,7 +5756,7 @@
             },
             "vendor": {
               "item_id": 220801,
-              "rank": 22,
+              "rank": 24,
               "source": "PvP rank 6 · Stone Guard · Horde",
               "dps_delta": -21.58
             },
@@ -5823,7 +5823,7 @@
             },
             "pvp": {
               "item_id": 18429,
-              "rank": 74,
+              "rank": 75,
               "source": "PvP rank 5 · First Sergeant · Horde",
               "dps_delta": -17.14
             },
@@ -5848,7 +5848,7 @@
             },
             "vendor": {
               "item_id": 18429,
-              "rank": 74,
+              "rank": 75,
               "source": "PvP rank 5 · First Sergeant · Horde",
               "dps_delta": -17.14
             },
@@ -6724,14 +6724,14 @@
           "by_kind": {
             "crafted": {
               "item_id": 250619,
-              "rank": 11,
+              "rank": 12,
               "source": "Blacksmithing",
               "dps_delta": 0,
               "two_hand": true
             },
             "quest": {
               "item_id": 19106,
-              "rank": 19,
+              "rank": 20,
               "source": "The Legend of Korrak",
               "dps_delta": -0.62,
               "two_hand": true
@@ -6745,7 +6745,7 @@
             },
             "rep": {
               "item_id": 19323,
-              "rank": 9,
+              "rank": 10,
               "source": "Frostwolf Clan",
               "dps_delta": 0,
               "two_hand": true,
@@ -6753,7 +6753,7 @@
             },
             "vendor": {
               "item_id": 19323,
-              "rank": 9,
+              "rank": 10,
               "source": "Gaelden Hammersmith",
               "dps_delta": 0,
               "two_hand": true,
@@ -6954,7 +6954,7 @@
           "changed_slots": 6
         }
       },
-      "no_source_count": 2575,
+      "no_source_count": 2567,
       "no_source_sample": [
         "913 Huge Ogre Sword",
         "1189 Overseer's Ring",
@@ -6972,8 +6972,8 @@
         "3738 Brewing Rod",
         "4081 Blackforge Leggings"
       ],
-      "weights_run_seconds": 3.216050097,
-      "verify_run_seconds": 81.922366299,
+      "weights_run_seconds": 3.847490961,
+      "verify_run_seconds": 91.102055425,
       "coverage": {
         "back": {
           "eligible": 484,
@@ -6982,7 +6982,7 @@
         },
         "chest": {
           "eligible": 832,
-          "sourced": 669,
+          "sourced": 671,
           "rare_spawn_skipped": 21
         },
         "feet": {
@@ -7017,7 +7017,7 @@
         },
         "main_hand": {
           "eligible": 1470,
-          "sourced": 962,
+          "sourced": 965,
           "rare_spawn_skipped": 71
         },
         "neck": {
@@ -7037,17 +7037,17 @@
         },
         "shoulder": {
           "eligible": 560,
-          "sourced": 426,
+          "sourced": 428,
           "rare_spawn_skipped": 5
         },
         "trinket1": {
           "eligible": 199,
-          "sourced": 106,
+          "sourced": 107,
           "rare_spawn_skipped": 1
         },
         "trinket2": {
           "eligible": 199,
-          "sourced": 106,
+          "sourced": 107,
           "rare_spawn_skipped": 1
         },
         "waist": {
@@ -7056,8 +7056,8 @@
           "rare_spawn_skipped": 16
         },
         "wrist": {
-          "eligible": 592,
-          "sourced": 443,
+          "eligible": 593,
+          "sourced": 444,
           "rare_spawn_skipped": 9
         }
       },

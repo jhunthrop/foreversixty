@@ -2,7 +2,7 @@
   "spec": "warrior-protection",
   "build": "1.60.1.71346",
   "engine_version": "78d1f00bf",
-  "generated_at": "2026-12-12T22:56:03Z",
+  "generated_at": "2026-12-13T22:24:35Z",
   "bands": [
     {
       "spec": "warrior-protection",
@@ -371,7 +371,7 @@
             },
             "quest": {
               "item_id": 20517,
-              "rank": 48,
+              "rank": 49,
               "source": "Voodoo Feathers",
               "dps_delta": -2981.06
             },
@@ -551,7 +551,7 @@
             },
             "pvp": {
               "item_id": 220794,
-              "rank": 27,
+              "rank": 28,
               "source": "PvP rank 6 · Knight · Alliance",
               "dps_delta": -3588.05
             },
@@ -563,7 +563,7 @@
             },
             "vendor": {
               "item_id": 220794,
-              "rank": 27,
+              "rank": 28,
               "source": "PvP rank 6 · Knight · Alliance",
               "dps_delta": -3588.05
             },
@@ -1586,13 +1586,13 @@
           "by_kind": {
             "dungeon": {
               "item_id": 18044,
-              "rank": 10,
+              "rank": 11,
               "source": "Blackrock Depths: Guzzler",
               "dps_delta": -790.38
             },
             "quest": {
               "item_id": 10750,
-              "rank": 26,
+              "rank": 27,
               "source": "The God Hakkar",
               "dps_delta": -1240.81
             },
@@ -1604,14 +1604,14 @@
             },
             "rep": {
               "item_id": 271936,
-              "rank": 8,
+              "rank": 9,
               "source": "Theramore Expeditionary Force",
               "dps_delta": -708.5,
               "standing": "revered"
             },
             "vendor": {
               "item_id": 19546,
-              "rank": 15,
+              "rank": 16,
               "source": "Illiyana Moonblaze",
               "dps_delta": -885.55,
               "standing": "revered"
@@ -1865,7 +1865,7 @@
           "changed_slots": 11
         }
       },
-      "no_source_count": 2585,
+      "no_source_count": 2577,
       "no_source_sample": [
         "913 Huge Ogre Sword",
         "1189 Overseer's Ring",
@@ -1883,8 +1883,8 @@
         "4081 Blackforge Leggings",
         "4110 Master Hunter's Bow"
       ],
-      "weights_run_seconds": 6.889614615,
-      "verify_run_seconds": 67.340495772,
+      "weights_run_seconds": 8.334699876,
+      "verify_run_seconds": 73.034151554,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -1893,7 +1893,7 @@
         },
         "chest": {
           "eligible": 836,
-          "sourced": 674,
+          "sourced": 676,
           "rare_spawn_skipped": 21
         },
         "feet": {
@@ -1928,7 +1928,7 @@
         },
         "main_hand": {
           "eligible": 1475,
-          "sourced": 955,
+          "sourced": 958,
           "rare_spawn_skipped": 41
         },
         "neck": {
@@ -1948,17 +1948,17 @@
         },
         "shoulder": {
           "eligible": 561,
-          "sourced": 425,
+          "sourced": 427,
           "rare_spawn_skipped": 5
         },
         "trinket1": {
           "eligible": 199,
-          "sourced": 106,
+          "sourced": 107,
           "rare_spawn_skipped": 1
         },
         "trinket2": {
           "eligible": 199,
-          "sourced": 106,
+          "sourced": 107,
           "rare_spawn_skipped": 1
         },
         "waist": {
@@ -1967,8 +1967,8 @@
           "rare_spawn_skipped": 16
         },
         "wrist": {
-          "eligible": 588,
-          "sourced": 430,
+          "eligible": 589,
+          "sourced": 431,
           "rare_spawn_skipped": 9
         }
       },
@@ -2363,7 +2363,7 @@
             },
             "quest": {
               "item_id": 20517,
-              "rank": 48,
+              "rank": 49,
               "source": "Voodoo Feathers",
               "dps_delta": -2981.06
             },
@@ -2543,7 +2543,7 @@
             },
             "pvp": {
               "item_id": 220801,
-              "rank": 27,
+              "rank": 28,
               "source": "PvP rank 6 · Stone Guard · Horde",
               "dps_delta": -3588.05
             },
@@ -2555,7 +2555,7 @@
             },
             "vendor": {
               "item_id": 220801,
-              "rank": 27,
+              "rank": 28,
               "source": "PvP rank 6 · Stone Guard · Horde",
               "dps_delta": -3588.05
             },
@@ -3588,13 +3588,13 @@
           "by_kind": {
             "dungeon": {
               "item_id": 18044,
-              "rank": 10,
+              "rank": 11,
               "source": "Blackrock Depths: Guzzler",
               "dps_delta": -790.38
             },
             "quest": {
               "item_id": 10750,
-              "rank": 26,
+              "rank": 27,
               "source": "The God Hakkar",
               "dps_delta": -1240.81
             },
@@ -3606,14 +3606,14 @@
             },
             "rep": {
               "item_id": 19542,
-              "rank": 15,
+              "rank": 16,
               "source": "Warsong Outriders",
               "dps_delta": -885.55,
               "standing": "revered"
             },
             "vendor": {
               "item_id": 272091,
-              "rank": 8,
+              "rank": 9,
               "source": "Creeg Bothunk",
               "dps_delta": -704.73,
               "standing": "revered"
@@ -3870,7 +3870,7 @@
           "changed_slots": 9
         }
       },
-      "no_source_count": 2575,
+      "no_source_count": 2567,
       "no_source_sample": [
         "913 Huge Ogre Sword",
         "1189 Overseer's Ring",
@@ -3888,8 +3888,8 @@
         "3738 Brewing Rod",
         "4081 Blackforge Leggings"
       ],
-      "weights_run_seconds": 6.889614615,
-      "verify_run_seconds": 71.574464245,
+      "weights_run_seconds": 8.334699876,
+      "verify_run_seconds": 78.069963621,
       "coverage": {
         "back": {
           "eligible": 484,
@@ -3898,7 +3898,7 @@
         },
         "chest": {
           "eligible": 832,
-          "sourced": 669,
+          "sourced": 671,
           "rare_spawn_skipped": 21
         },
         "feet": {
@@ -3933,7 +3933,7 @@
         },
         "main_hand": {
           "eligible": 1470,
-          "sourced": 962,
+          "sourced": 965,
           "rare_spawn_skipped": 41
         },
         "neck": {
@@ -3953,17 +3953,17 @@
         },
         "shoulder": {
           "eligible": 560,
-          "sourced": 426,
+          "sourced": 428,
           "rare_spawn_skipped": 5
         },
         "trinket1": {
           "eligible": 199,
-          "sourced": 106,
+          "sourced": 107,
           "rare_spawn_skipped": 1
         },
         "trinket2": {
           "eligible": 199,
-          "sourced": 106,
+          "sourced": 107,
           "rare_spawn_skipped": 1
         },
         "waist": {
@@ -3972,8 +3972,8 @@
           "rare_spawn_skipped": 16
         },
         "wrist": {
-          "eligible": 592,
-          "sourced": 443,
+          "eligible": 593,
+          "sourced": 444,
           "rare_spawn_skipped": 9
         }
       },
@@ -4551,7 +4551,7 @@
             },
             "pvp": {
               "item_id": 220794,
-              "rank": 32,
+              "rank": 33,
               "source": "PvP rank 6 · Knight · Alliance",
               "dps_delta": -5806.4
             },
@@ -4563,7 +4563,7 @@
             },
             "vendor": {
               "item_id": 220794,
-              "rank": 32,
+              "rank": 33,
               "source": "PvP rank 6 · Knight · Alliance",
               "dps_delta": -5806.4
             },
@@ -5607,13 +5607,13 @@
           "by_kind": {
             "dungeon": {
               "item_id": 18737,
-              "rank": 12,
+              "rank": 13,
               "source": "Stratholme: Maleki the Pallid",
               "dps_delta": -1322.91
             },
             "quest": {
               "item_id": 15806,
-              "rank": 30,
+              "rank": 31,
               "source": "Kirtonos the Herald",
               "dps_delta": -2414.06
             },
@@ -5625,21 +5625,21 @@
             },
             "rep": {
               "item_id": 19546,
-              "rank": 11,
+              "rank": 12,
               "source": "Silverwing Sentinels",
               "dps_delta": -1242.28,
               "standing": "revered"
             },
             "vendor": {
               "item_id": 19546,
-              "rank": 11,
+              "rank": 12,
               "source": "Illiyana Moonblaze",
               "dps_delta": -1242.28,
               "standing": "revered"
             },
             "world": {
               "item_id": 20580,
-              "rank": 3,
+              "rank": 4,
               "source": "Emeriss",
               "dps_delta": -507.71
             }
@@ -5888,7 +5888,7 @@
           "changed_slots": 8
         }
       },
-      "no_source_count": 2585,
+      "no_source_count": 2577,
       "no_source_sample": [
         "913 Huge Ogre Sword",
         "1189 Overseer's Ring",
@@ -5906,8 +5906,8 @@
         "4081 Blackforge Leggings",
         "4110 Master Hunter's Bow"
       ],
-      "weights_run_seconds": 7.233051923,
-      "verify_run_seconds": 77.435190208,
+      "weights_run_seconds": 8.816440108,
+      "verify_run_seconds": 86.151075611,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -5916,7 +5916,7 @@
         },
         "chest": {
           "eligible": 836,
-          "sourced": 674,
+          "sourced": 676,
           "rare_spawn_skipped": 21
         },
         "feet": {
@@ -5951,7 +5951,7 @@
         },
         "main_hand": {
           "eligible": 1475,
-          "sourced": 955,
+          "sourced": 958,
           "rare_spawn_skipped": 41
         },
         "neck": {
@@ -5971,17 +5971,17 @@
         },
         "shoulder": {
           "eligible": 561,
-          "sourced": 425,
+          "sourced": 427,
           "rare_spawn_skipped": 5
         },
         "trinket1": {
           "eligible": 199,
-          "sourced": 106,
+          "sourced": 107,
           "rare_spawn_skipped": 1
         },
         "trinket2": {
           "eligible": 199,
-          "sourced": 106,
+          "sourced": 107,
           "rare_spawn_skipped": 1
         },
         "waist": {
@@ -5990,8 +5990,8 @@
           "rare_spawn_skipped": 16
         },
         "wrist": {
-          "eligible": 588,
-          "sourced": 430,
+          "eligible": 589,
+          "sourced": 431,
           "rare_spawn_skipped": 9
         }
       },
@@ -6568,7 +6568,7 @@
             },
             "pvp": {
               "item_id": 220801,
-              "rank": 32,
+              "rank": 33,
               "source": "PvP rank 6 · Stone Guard · Horde",
               "dps_delta": -5806.4
             },
@@ -6580,7 +6580,7 @@
             },
             "vendor": {
               "item_id": 220801,
-              "rank": 32,
+              "rank": 33,
               "source": "PvP rank 6 · Stone Guard · Horde",
               "dps_delta": -5806.4
             },
@@ -7533,13 +7533,13 @@
           "by_kind": {
             "dungeon": {
               "item_id": 18737,
-              "rank": 12,
+              "rank": 13,
               "source": "Stratholme: Maleki the Pallid",
               "dps_delta": -1322.91
             },
             "quest": {
               "item_id": 15806,
-              "rank": 30,
+              "rank": 31,
               "source": "Kirtonos the Herald",
               "dps_delta": -2414.06
             },
@@ -7551,21 +7551,21 @@
             },
             "rep": {
               "item_id": 19542,
-              "rank": 11,
+              "rank": 12,
               "source": "Warsong Outriders",
               "dps_delta": -1242.28,
               "standing": "revered"
             },
             "vendor": {
               "item_id": 19542,
-              "rank": 11,
+              "rank": 12,
               "source": "Kelm Hargunth",
               "dps_delta": -1242.28,
               "standing": "revered"
             },
             "world": {
               "item_id": 20580,
-              "rank": 3,
+              "rank": 4,
               "source": "Emeriss",
               "dps_delta": -507.71
             }
@@ -7815,7 +7815,7 @@
           "changed_slots": 9
         }
       },
-      "no_source_count": 2575,
+      "no_source_count": 2567,
       "unconfirmed_within_error_held": 1,
       "no_source_sample": [
         "913 Huge Ogre Sword",
@@ -7834,8 +7834,8 @@
         "3738 Brewing Rod",
         "4081 Blackforge Leggings"
       ],
-      "weights_run_seconds": 7.233051923,
-      "verify_run_seconds": 79.13109948,
+      "weights_run_seconds": 8.816440108,
+      "verify_run_seconds": 86.91666557799999,
       "coverage": {
         "back": {
           "eligible": 484,
@@ -7844,7 +7844,7 @@
         },
         "chest": {
           "eligible": 832,
-          "sourced": 669,
+          "sourced": 671,
           "rare_spawn_skipped": 21
         },
         "feet": {
@@ -7879,7 +7879,7 @@
         },
         "main_hand": {
           "eligible": 1470,
-          "sourced": 962,
+          "sourced": 965,
           "rare_spawn_skipped": 41
         },
         "neck": {
@@ -7899,17 +7899,17 @@
         },
         "shoulder": {
           "eligible": 560,
-          "sourced": 426,
+          "sourced": 428,
           "rare_spawn_skipped": 5
         },
         "trinket1": {
           "eligible": 199,
-          "sourced": 106,
+          "sourced": 107,
           "rare_spawn_skipped": 1
         },
         "trinket2": {
           "eligible": 199,
-          "sourced": 106,
+          "sourced": 107,
           "rare_spawn_skipped": 1
         },
         "waist": {
@@ -7918,8 +7918,8 @@
           "rare_spawn_skipped": 16
         },
         "wrist": {
-          "eligible": 592,
-          "sourced": 443,
+          "eligible": 593,
+          "sourced": 444,
           "rare_spawn_skipped": 9
         }
       },

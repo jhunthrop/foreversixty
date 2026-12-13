@@ -8,7 +8,7 @@ Forever unifies melee, ranged and spell hit into one stat. An item's crit rating
 
 ### Band 60 (night-elf, 30323013002000000-050530025122100231-200000000000000000)
 
-Set DPS (verified): 386.0. Weights run: 5.4s. Verify run: 100.9s. 2585 eligible items had no known source.
+Set DPS (verified): 386.0. Weights run: 6.3s. Verify run: 115.3s. 2577 eligible items had no known source.
 
 Race sweep: night-elf 386.0 ± 0.4, human 384.7 ± 0.4, high-order-skyborne 384.6 ± 0.4, gnome 382.0 ± 0.4, dwarf 381.8 ± 0.4 (dps); the guide race night-elf is best.
 
@@ -36,11 +36,11 @@ Stat weights (normalized to attack_power = 1.0, error under 25% of the weight to
 | off_hand | Eskhandar's Left Claw (18202) | Azuregos [world] | sim-decided (no score - a real sim tournament chose this pick) | yes | Grand Marshal's Left Hand Blade (234584, +0.00 DPS) [pvp]; Dal'Rend's Tribal Guardian (12939, -16.04 DPS) [dungeon]; Claw of Celebras (17738, -31.18 DPS) [dungeon] |
 | ranged | Crystalstring Hornbow (278666) | The Barrow Deeps: Chillhowl [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | Wraithfang Knives (278260, -0.62 DPS) [raid]; Bloodseeker (19107, -0.98 DPS) [quest]; Polished Ironwood Crossbow (20599, -1.16 DPS) [world] |
 
-No-known-source sample (15 of 2585, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings; 4110 Master Hunter's Bow
+No-known-source sample (15 of 2577, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings; 4110 Master Hunter's Bow
 
 ### Band 60, raid preset (night-elf, 30323013002000000-050530025122100231-200000000000000000)
 
-Set DPS (verified): 1130.6. Weights run: 4.6s. Verify run: 98.2s. 2585 eligible items had no known source.
+Set DPS (verified): 1130.6. Weights run: 5.6s. Verify run: 112.0s. 2577 eligible items had no known source.
 
 Race sweep: high-order-skyborne 1136.9 ± 1.1, night-elf 1130.6 ± 1.1, human 1129.8 ± 1.1, gnome 1128.9 ± 1.2, dwarf 1126.2 ± 1.1 (dps); high-order-skyborne beats the guide race night-elf by 6.3 (0.55%) ± 1.6, beyond error.
 
@@ -66,13 +66,13 @@ Stat weights (normalized to attack_power = 1.0, error under 25% of the weight to
 | off_hand | Eskhandar's Left Claw (18202) | Azuregos [world] | sim-decided (no score - a real sim tournament chose this pick) | yes | Grand Marshal's Left Hand Blade (234584, +0.00 DPS) [pvp]; Emerald Dragonfang (20578, -7.59 DPS, sim-verified) [world]; Dal'Rend's Tribal Guardian (12939, -31.42 DPS) [dungeon] |
 | ranged | Crystalstring Hornbow (278666) | The Barrow Deeps: Chillhowl [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | Wraithfang Knives (278260, -1.22 DPS) [raid]; Blackcrow (12651, -4.22 DPS) [dungeon]; Bloodseeker (19107, -6.55 DPS) [quest] |
 
-No-known-source sample (15 of 2585, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings; 4110 Master Hunter's Bow
+No-known-source sample (15 of 2577, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings; 4110 Master Hunter's Bow
 
 ## Horde
 
 ### Band 60 (undead, 30323013002000000-050530025122100231-200000000000000000)
 
-Set DPS (verified): 386.1. Weights run: 5.4s. Verify run: 101.2s. 2575 eligible items had no known source.
+Set DPS (verified): 386.1. Weights run: 6.3s. Verify run: 114.6s. 2567 eligible items had no known source.
 
 Race sweep: undead 386.1 ± 0.4, windshaper-skyborne 382.4 ± 0.4, troll 380.2 ± 0.4, orc 379.3 ± 0.4, tauren 376.7 ± 0.4 (dps); the guide race undead is best.
 
@@ -98,11 +98,11 @@ Stat weights (normalized to attack_power = 1.0, error under 25% of the weight to
 | off_hand | Ironwood Blade (279259) | Blacksmithing [crafted] | sim-verified (+2.2 DPS vs the runner-up, not corroborated against the finished set) | yes | High Warlord's Left Claw (234558, +0.00 DPS) [pvp]; Eskhandar's Left Claw (18202, -2.04 DPS) [world]; Emerald Dragonfang (20578, -2.24 DPS, sim-verified) [world] |
 | ranged | Crystalstring Hornbow (278666) | The Barrow Deeps: Chillhowl [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | Wraithfang Knives (278260, -0.62 DPS) [raid]; Bloodseeker (19107, -0.98 DPS) [quest]; Polished Ironwood Crossbow (20599, -1.16 DPS) [world] |
 
-No-known-source sample (15 of 2575, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings
+No-known-source sample (15 of 2567, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings
 
 ### Band 60, raid preset (undead, 30323013002000000-050530025122100231-200000000000000000)
 
-Set DPS (verified): 1121.1. Weights run: 4.6s. Verify run: 98.3s. 2575 eligible items had no known source.
+Set DPS (verified): 1121.1. Weights run: 5.6s. Verify run: 109.4s. 2567 eligible items had no known source.
 
 Race sweep: windshaper-skyborne 1124.5 ± 1.1, undead 1121.1 ± 1.1, orc 1120.7 ± 1.2, troll 1120.5 ± 1.1, tauren 1107.7 ± 1.1 (dps); windshaper-skyborne beats the guide race undead by 3.4 (0.30%) ± 1.6, beyond error.
 
@@ -130,5 +130,5 @@ Stat weights (normalized to attack_power = 1.0, error under 25% of the weight to
 | off_hand | Eskhandar's Left Claw (18202) | Azuregos [world] | sim-decided (no score - a real sim tournament chose this pick) | yes | High Warlord's Left Claw (234558, +0.00 DPS) [pvp]; Dal'Rend's Tribal Guardian (12939, -31.42 DPS) [dungeon]; Claw of Celebras (17738, -61.01 DPS) [dungeon] |
 | ranged | Crystalstring Hornbow (278666) | The Barrow Deeps: Chillhowl [raid] | sim-decided (no score - a real sim tournament chose this pick) | yes | Wraithfang Knives (278260, -1.22 DPS) [raid]; Blackcrow (12651, -4.22 DPS) [dungeon]; Bloodseeker (19107, -6.55 DPS) [quest] |
 
-No-known-source sample (15 of 2575, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings
+No-known-source sample (15 of 2567, see the JSON for more): 913 Huge Ogre Sword; 1189 Overseer's Ring; 1216 Frost Bracers; 1832 Lucky Trousers; 2016 Dusty Chain Armor; 2273 Guerrilla Armor; 2314 Toughened Leather Armor; 2543 Militia Pants; 2664 Spinner Fang; 2944 Cursed Eye of Paleth; 2952 Fine Light Hide Jerkin; 3222 Wicked Dagger; 3579 Ornate Copper Shoulders; 3738 Brewing Rod; 4081 Blackforge Leggings
 

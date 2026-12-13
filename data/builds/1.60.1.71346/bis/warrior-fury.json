@@ -2,7 +2,7 @@
   "spec": "warrior-fury",
   "build": "1.60.1.71346",
   "engine_version": "78d1f00bf",
-  "generated_at": "2026-12-12T22:52:40Z",
+  "generated_at": "2026-12-13T22:20:49Z",
   "bands": [
     {
       "spec": "warrior-fury",
@@ -450,7 +450,7 @@
             },
             "pvp": {
               "item_id": 220794,
-              "rank": 17,
+              "rank": 18,
               "source": "PvP rank 6 · Knight · Alliance",
               "dps_delta": -9.26
             },
@@ -468,13 +468,13 @@
             },
             "vendor": {
               "item_id": 220794,
-              "rank": 17,
+              "rank": 18,
               "source": "PvP rank 6 · Knight · Alliance",
               "dps_delta": -9.26
             },
             "world": {
               "item_id": 1981,
-              "rank": 26,
+              "rank": 27,
               "source_kind": "world_drop",
               "source": "World drop",
               "dps_delta": -10.42
@@ -1441,13 +1441,13 @@
             },
             "dungeon": {
               "item_id": 12590,
-              "rank": 16,
+              "rank": 17,
               "source": "Blackrock Spire: Warchief Rend Blackhand",
               "dps_delta": -5.34
             },
             "quest": {
               "item_id": 15806,
-              "rank": 38,
+              "rank": 39,
               "source": "Kirtonos the Herald",
               "dps_delta": -12.89
             },
@@ -1459,14 +1459,14 @@
             },
             "rep": {
               "item_id": 19104,
-              "rank": 18,
+              "rank": 19,
               "source": "Stormpike Guard",
               "dps_delta": -7.19,
               "standing": "revered"
             },
             "vendor": {
               "item_id": 19104,
-              "rank": 18,
+              "rank": 19,
               "source": "Gaelden Hammersmith",
               "dps_delta": -7.19,
               "standing": "revered"
@@ -1533,7 +1533,7 @@
             },
             "dungeon": {
               "item_id": 12590,
-              "rank": 14,
+              "rank": 15,
               "source": "Blackrock Spire: Warchief Rend Blackhand",
               "dps_delta": -6.88,
               "not_with": [
@@ -1541,14 +1541,14 @@
               ],
               "next": {
                 "item_id": 13368,
-                "rank": 22,
+                "rank": 23,
                 "source": "Stratholme: Baron Rivendare",
                 "dps_delta": -12.84
               }
             },
             "quest": {
               "item_id": 15806,
-              "rank": 30,
+              "rank": 31,
               "source": "Kirtonos the Herald",
               "dps_delta": -14.43,
               "not_with": [
@@ -1556,7 +1556,7 @@
               ],
               "next": {
                 "item_id": 13246,
-                "rank": 33,
+                "rank": 34,
                 "source": "The Argent Hold",
                 "dps_delta": -15.4
               }
@@ -1578,7 +1578,7 @@
             },
             "rep": {
               "item_id": 19104,
-              "rank": 16,
+              "rank": 17,
               "source": "Stormpike Guard",
               "dps_delta": -8.74,
               "standing": "revered",
@@ -1587,7 +1587,7 @@
               ],
               "next": {
                 "item_id": 19100,
-                "rank": 19,
+                "rank": 20,
                 "source": "Stormpike Guard",
                 "dps_delta": -11.58,
                 "standing": "revered"
@@ -1595,7 +1595,7 @@
             },
             "vendor": {
               "item_id": 19104,
-              "rank": 16,
+              "rank": 17,
               "source": "Gaelden Hammersmith",
               "dps_delta": -8.74,
               "standing": "revered",
@@ -1604,7 +1604,7 @@
               ],
               "next": {
                 "item_id": 19100,
-                "rank": 19,
+                "rank": 20,
                 "source": "Gaelden Hammersmith",
                 "dps_delta": -11.58,
                 "standing": "revered"
@@ -1760,7 +1760,7 @@
           "changed_slots": 8
         }
       },
-      "no_source_count": 2585,
+      "no_source_count": 2577,
       "unconfirmed_within_error_held": 2,
       "no_source_sample": [
         "913 Huge Ogre Sword",
@@ -1779,8 +1779,8 @@
         "4081 Blackforge Leggings",
         "4110 Master Hunter's Bow"
       ],
-      "weights_run_seconds": 5.419811414,
-      "verify_run_seconds": 100.881054718,
+      "weights_run_seconds": 6.347411488,
+      "verify_run_seconds": 115.317765825,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -1789,7 +1789,7 @@
         },
         "chest": {
           "eligible": 836,
-          "sourced": 674,
+          "sourced": 676,
           "rare_spawn_skipped": 21
         },
         "feet": {
@@ -1824,7 +1824,7 @@
         },
         "main_hand": {
           "eligible": 1475,
-          "sourced": 955,
+          "sourced": 958,
           "rare_spawn_skipped": 71
         },
         "neck": {
@@ -1844,17 +1844,17 @@
         },
         "shoulder": {
           "eligible": 561,
-          "sourced": 425,
+          "sourced": 427,
           "rare_spawn_skipped": 5
         },
         "trinket1": {
           "eligible": 199,
-          "sourced": 106,
+          "sourced": 107,
           "rare_spawn_skipped": 1
         },
         "trinket2": {
           "eligible": 199,
-          "sourced": 106,
+          "sourced": 107,
           "rare_spawn_skipped": 1
         },
         "waist": {
@@ -1863,8 +1863,8 @@
           "rare_spawn_skipped": 16
         },
         "wrist": {
-          "eligible": 588,
-          "sourced": 430,
+          "eligible": 589,
+          "sourced": 431,
           "rare_spawn_skipped": 9
         }
       },
@@ -2330,7 +2330,7 @@
             },
             "pvp": {
               "item_id": 220801,
-              "rank": 17,
+              "rank": 18,
               "source": "PvP rank 6 · Stone Guard · Horde",
               "dps_delta": -9.26
             },
@@ -2348,13 +2348,13 @@
             },
             "vendor": {
               "item_id": 220801,
-              "rank": 17,
+              "rank": 18,
               "source": "PvP rank 6 · Stone Guard · Horde",
               "dps_delta": -9.26
             },
             "world": {
               "item_id": 1981,
-              "rank": 26,
+              "rank": 27,
               "source_kind": "world_drop",
               "source": "World drop",
               "dps_delta": -10.42
@@ -3310,13 +3310,13 @@
             },
             "dungeon": {
               "item_id": 12590,
-              "rank": 16,
+              "rank": 17,
               "source": "Blackrock Spire: Warchief Rend Blackhand",
               "dps_delta": -5.34
             },
             "quest": {
               "item_id": 15806,
-              "rank": 38,
+              "rank": 39,
               "source": "Kirtonos the Herald",
               "dps_delta": -12.89
             },
@@ -3328,14 +3328,14 @@
             },
             "rep": {
               "item_id": 19103,
-              "rank": 18,
+              "rank": 19,
               "source": "Frostwolf Clan",
               "dps_delta": -7.19,
               "standing": "revered"
             },
             "vendor": {
               "item_id": 19103,
-              "rank": 18,
+              "rank": 19,
               "source": "Grunnda Wolfheart",
               "dps_delta": -7.19,
               "standing": "revered"
@@ -3399,7 +3399,7 @@
             },
             "dungeon": {
               "item_id": 12590,
-              "rank": 14,
+              "rank": 15,
               "source": "Blackrock Spire: Warchief Rend Blackhand",
               "dps_delta": -8.92,
               "not_with": [
@@ -3407,14 +3407,14 @@
               ],
               "next": {
                 "item_id": 13368,
-                "rank": 22,
+                "rank": 23,
                 "source": "Stratholme: Baron Rivendare",
                 "dps_delta": -14.87
               }
             },
             "quest": {
               "item_id": 15806,
-              "rank": 30,
+              "rank": 31,
               "source": "Kirtonos the Herald",
               "dps_delta": -16.47,
               "not_with": [
@@ -3422,7 +3422,7 @@
               ],
               "next": {
                 "item_id": 13246,
-                "rank": 33,
+                "rank": 34,
                 "source": "The Argent Hold",
                 "dps_delta": -17.44
               }
@@ -3444,7 +3444,7 @@
             },
             "rep": {
               "item_id": 19103,
-              "rank": 16,
+              "rank": 17,
               "source": "Frostwolf Clan",
               "dps_delta": -10.78,
               "standing": "revered",
@@ -3453,7 +3453,7 @@
               ],
               "next": {
                 "item_id": 19099,
-                "rank": 19,
+                "rank": 20,
                 "source": "Frostwolf Clan",
                 "dps_delta": -13.62,
                 "standing": "revered"
@@ -3461,7 +3461,7 @@
             },
             "vendor": {
               "item_id": 19103,
-              "rank": 16,
+              "rank": 17,
               "source": "Grunnda Wolfheart",
               "dps_delta": -10.78,
               "standing": "revered",
@@ -3470,7 +3470,7 @@
               ],
               "next": {
                 "item_id": 19099,
-                "rank": 19,
+                "rank": 20,
                 "source": "Grunnda Wolfheart",
                 "dps_delta": -13.62,
                 "standing": "revered"
@@ -3626,7 +3626,7 @@
           "changed_slots": 7
         }
       },
-      "no_source_count": 2575,
+      "no_source_count": 2567,
       "no_source_sample": [
         "913 Huge Ogre Sword",
         "1189 Overseer's Ring",
@@ -3644,8 +3644,8 @@
         "3738 Brewing Rod",
         "4081 Blackforge Leggings"
       ],
-      "weights_run_seconds": 5.419811414,
-      "verify_run_seconds": 101.16895581600001,
+      "weights_run_seconds": 6.347411488,
+      "verify_run_seconds": 114.58442664200001,
       "coverage": {
         "back": {
           "eligible": 484,
@@ -3654,7 +3654,7 @@
         },
         "chest": {
           "eligible": 832,
-          "sourced": 669,
+          "sourced": 671,
           "rare_spawn_skipped": 21
         },
         "feet": {
@@ -3689,7 +3689,7 @@
         },
         "main_hand": {
           "eligible": 1470,
-          "sourced": 962,
+          "sourced": 965,
           "rare_spawn_skipped": 71
         },
         "neck": {
@@ -3709,17 +3709,17 @@
         },
         "shoulder": {
           "eligible": 560,
-          "sourced": 426,
+          "sourced": 428,
           "rare_spawn_skipped": 5
         },
         "trinket1": {
           "eligible": 199,
-          "sourced": 106,
+          "sourced": 107,
           "rare_spawn_skipped": 1
         },
         "trinket2": {
           "eligible": 199,
-          "sourced": 106,
+          "sourced": 107,
           "rare_spawn_skipped": 1
         },
         "waist": {
@@ -3728,8 +3728,8 @@
           "rare_spawn_skipped": 16
         },
         "wrist": {
-          "eligible": 592,
-          "sourced": 443,
+          "eligible": 593,
+          "sourced": 444,
           "rare_spawn_skipped": 9
         }
       },
@@ -4195,7 +4195,7 @@
             },
             "pvp": {
               "item_id": 220794,
-              "rank": 23,
+              "rank": 25,
               "source": "PvP rank 6 · Knight · Alliance",
               "dps_delta": -18.38
             },
@@ -4213,13 +4213,13 @@
             },
             "vendor": {
               "item_id": 220794,
-              "rank": 23,
+              "rank": 25,
               "source": "PvP rank 6 · Knight · Alliance",
               "dps_delta": -18.38
             },
             "world": {
               "item_id": 1981,
-              "rank": 17,
+              "rank": 18,
               "source_kind": "world_drop",
               "source": "World drop",
               "dps_delta": -16.18
@@ -5141,13 +5141,13 @@
             },
             "dungeon": {
               "item_id": 12590,
-              "rank": 16,
+              "rank": 17,
               "source": "Blackrock Spire: Warchief Rend Blackhand",
               "dps_delta": -10.43
             },
             "quest": {
               "item_id": 15806,
-              "rank": 37,
+              "rank": 38,
               "source": "Kirtonos the Herald",
               "dps_delta": -25.06
             },
@@ -5159,14 +5159,14 @@
             },
             "rep": {
               "item_id": 19104,
-              "rank": 18,
+              "rank": 19,
               "source": "Stormpike Guard",
               "dps_delta": -13.15,
               "standing": "revered"
             },
             "vendor": {
               "item_id": 19104,
-              "rank": 18,
+              "rank": 19,
               "source": "Gaelden Hammersmith",
               "dps_delta": -13.15,
               "standing": "revered"
@@ -5235,7 +5235,7 @@
             },
             "dungeon": {
               "item_id": 12590,
-              "rank": 14,
+              "rank": 15,
               "source": "Blackrock Spire: Warchief Rend Blackhand",
               "dps_delta": -13.52,
               "not_with": [
@@ -5243,14 +5243,14 @@
               ],
               "next": {
                 "item_id": 13368,
-                "rank": 22,
+                "rank": 23,
                 "source": "Stratholme: Baron Rivendare",
                 "dps_delta": -25.16
               }
             },
             "quest": {
               "item_id": 15806,
-              "rank": 30,
+              "rank": 31,
               "source": "Kirtonos the Herald",
               "dps_delta": -28.15,
               "not_with": [
@@ -5258,7 +5258,7 @@
               ],
               "next": {
                 "item_id": 13246,
-                "rank": 31,
+                "rank": 32,
                 "source": "The Argent Hold",
                 "dps_delta": -30.17
               }
@@ -5280,7 +5280,7 @@
             },
             "rep": {
               "item_id": 19104,
-              "rank": 16,
+              "rank": 17,
               "source": "Stormpike Guard",
               "dps_delta": -16.24,
               "standing": "revered",
@@ -5289,7 +5289,7 @@
               ],
               "next": {
                 "item_id": 19554,
-                "rank": 17,
+                "rank": 18,
                 "source": "Silverwing Sentinels",
                 "dps_delta": -22.31,
                 "standing": "revered"
@@ -5297,7 +5297,7 @@
             },
             "vendor": {
               "item_id": 19104,
-              "rank": 16,
+              "rank": 17,
               "source": "Gaelden Hammersmith",
               "dps_delta": -16.24,
               "standing": "revered",
@@ -5306,7 +5306,7 @@
               ],
               "next": {
                 "item_id": 19554,
-                "rank": 17,
+                "rank": 18,
                 "source": "Illiyana Moonblaze",
                 "dps_delta": -22.31,
                 "standing": "revered"
@@ -5462,7 +5462,7 @@
           "changed_slots": 5
         }
       },
-      "no_source_count": 2585,
+      "no_source_count": 2577,
       "no_source_sample": [
         "913 Huge Ogre Sword",
         "1189 Overseer's Ring",
@@ -5480,8 +5480,8 @@
         "4081 Blackforge Leggings",
         "4110 Master Hunter's Bow"
       ],
-      "weights_run_seconds": 4.649342191,
-      "verify_run_seconds": 98.212263958,
+      "weights_run_seconds": 5.637660772,
+      "verify_run_seconds": 111.96464536,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -5490,7 +5490,7 @@
         },
         "chest": {
           "eligible": 836,
-          "sourced": 674,
+          "sourced": 676,
           "rare_spawn_skipped": 21
         },
         "feet": {
@@ -5525,7 +5525,7 @@
         },
         "main_hand": {
           "eligible": 1475,
-          "sourced": 955,
+          "sourced": 958,
           "rare_spawn_skipped": 71
         },
         "neck": {
@@ -5545,17 +5545,17 @@
         },
         "shoulder": {
           "eligible": 561,
-          "sourced": 425,
+          "sourced": 427,
           "rare_spawn_skipped": 5
         },
         "trinket1": {
           "eligible": 199,
-          "sourced": 106,
+          "sourced": 107,
           "rare_spawn_skipped": 1
         },
         "trinket2": {
           "eligible": 199,
-          "sourced": 106,
+          "sourced": 107,
           "rare_spawn_skipped": 1
         },
         "waist": {
@@ -5564,8 +5564,8 @@
           "rare_spawn_skipped": 16
         },
         "wrist": {
-          "eligible": 588,
-          "sourced": 430,
+          "eligible": 589,
+          "sourced": 431,
           "rare_spawn_skipped": 9
         }
       },
@@ -6032,7 +6032,7 @@
             },
             "pvp": {
               "item_id": 220801,
-              "rank": 23,
+              "rank": 25,
               "source": "PvP rank 6 · Stone Guard · Horde",
               "dps_delta": -18.38
             },
@@ -6050,13 +6050,13 @@
             },
             "vendor": {
               "item_id": 220801,
-              "rank": 23,
+              "rank": 25,
               "source": "PvP rank 6 · Stone Guard · Horde",
               "dps_delta": -18.38
             },
             "world": {
               "item_id": 1981,
-              "rank": 17,
+              "rank": 18,
               "source_kind": "world_drop",
               "source": "World drop",
               "dps_delta": -16.18
@@ -7032,13 +7032,13 @@
             },
             "dungeon": {
               "item_id": 12590,
-              "rank": 16,
+              "rank": 17,
               "source": "Blackrock Spire: Warchief Rend Blackhand",
               "dps_delta": -10.43
             },
             "quest": {
               "item_id": 15806,
-              "rank": 38,
+              "rank": 39,
               "source": "Kirtonos the Herald",
               "dps_delta": -25.06
             },
@@ -7050,14 +7050,14 @@
             },
             "rep": {
               "item_id": 19103,
-              "rank": 18,
+              "rank": 19,
               "source": "Frostwolf Clan",
               "dps_delta": -13.15,
               "standing": "revered"
             },
             "vendor": {
               "item_id": 19103,
-              "rank": 18,
+              "rank": 19,
               "source": "Grunnda Wolfheart",
               "dps_delta": -13.15,
               "standing": "revered"
@@ -7125,7 +7125,7 @@
             },
             "dungeon": {
               "item_id": 12590,
-              "rank": 14,
+              "rank": 15,
               "source": "Blackrock Spire: Warchief Rend Blackhand",
               "dps_delta": -13.52,
               "not_with": [
@@ -7133,14 +7133,14 @@
               ],
               "next": {
                 "item_id": 13368,
-                "rank": 22,
+                "rank": 23,
                 "source": "Stratholme: Baron Rivendare",
                 "dps_delta": -25.16
               }
             },
             "quest": {
               "item_id": 15806,
-              "rank": 30,
+              "rank": 31,
               "source": "Kirtonos the Herald",
               "dps_delta": -28.15,
               "not_with": [
@@ -7148,7 +7148,7 @@
               ],
               "next": {
                 "item_id": 13246,
-                "rank": 31,
+                "rank": 32,
                 "source": "The Argent Hold",
                 "dps_delta": -30.17
               }
@@ -7170,7 +7170,7 @@
             },
             "rep": {
               "item_id": 19103,
-              "rank": 16,
+              "rank": 17,
               "source": "Frostwolf Clan",
               "dps_delta": -16.24,
               "standing": "revered",
@@ -7179,7 +7179,7 @@
               ],
               "next": {
                 "item_id": 19550,
-                "rank": 17,
+                "rank": 18,
                 "source": "Warsong Outriders",
                 "dps_delta": -22.31,
                 "standing": "revered"
@@ -7187,7 +7187,7 @@
             },
             "vendor": {
               "item_id": 19103,
-              "rank": 16,
+              "rank": 17,
               "source": "Grunnda Wolfheart",
               "dps_delta": -16.24,
               "standing": "revered",
@@ -7196,7 +7196,7 @@
               ],
               "next": {
                 "item_id": 19550,
-                "rank": 17,
+                "rank": 18,
                 "source": "Kelm Hargunth",
                 "dps_delta": -22.31,
                 "standing": "revered"
@@ -7352,7 +7352,7 @@
           "changed_slots": 5
         }
       },
-      "no_source_count": 2575,
+      "no_source_count": 2567,
       "unconfirmed_within_error_held": 1,
       "no_source_sample": [
         "913 Huge Ogre Sword",
@@ -7371,8 +7371,8 @@
         "3738 Brewing Rod",
         "4081 Blackforge Leggings"
       ],
-      "weights_run_seconds": 4.649342191,
-      "verify_run_seconds": 98.275205117,
+      "weights_run_seconds": 5.637660772,
+      "verify_run_seconds": 109.44244226100001,
       "coverage": {
         "back": {
           "eligible": 484,
@@ -7381,7 +7381,7 @@
         },
         "chest": {
           "eligible": 832,
-          "sourced": 669,
+          "sourced": 671,
           "rare_spawn_skipped": 21
         },
         "feet": {
@@ -7416,7 +7416,7 @@
         },
         "main_hand": {
           "eligible": 1470,
-          "sourced": 962,
+          "sourced": 965,
           "rare_spawn_skipped": 71
         },
         "neck": {
@@ -7436,17 +7436,17 @@
         },
         "shoulder": {
           "eligible": 560,
-          "sourced": 426,
+          "sourced": 428,
           "rare_spawn_skipped": 5
         },
         "trinket1": {
           "eligible": 199,
-          "sourced": 106,
+          "sourced": 107,
           "rare_spawn_skipped": 1
         },
         "trinket2": {
           "eligible": 199,
-          "sourced": 106,
+          "sourced": 107,
           "rare_spawn_skipped": 1
         },
         "waist": {
@@ -7455,8 +7455,8 @@
           "rare_spawn_skipped": 16
         },
         "wrist": {
-          "eligible": 592,
-          "sourced": 443,
+          "eligible": 593,
+          "sourced": 444,
           "rare_spawn_skipped": 9
         }
       },
