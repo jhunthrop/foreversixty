@@ -2,7 +2,7 @@
   "spec": "shaman-restoration",
   "build": "1.60.1.71346",
   "engine_version": "78d1f00bf",
-  "generated_at": "2026-12-13T22:39:10Z",
+  "generated_at": "2026-12-15T03:04:50Z",
   "bands": [
     {
       "spec": "shaman-restoration",
@@ -1676,8 +1676,8 @@
         "4196 Feathered Mantle",
         "4642 Star of Xil'yeh"
       ],
-      "weights_run_seconds": 14.642542761,
-      "verify_run_seconds": 686.657439357,
+      "weights_run_seconds": 19.370227142,
+      "verify_run_seconds": 901.772365813,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -3476,8 +3476,8 @@
         "4081 Blackforge Leggings",
         "4196 Feathered Mantle"
       ],
-      "weights_run_seconds": 14.642542761,
-      "verify_run_seconds": 706.6695397450001,
+      "weights_run_seconds": 19.370227142,
+      "verify_run_seconds": 933.580047225,
       "coverage": {
         "back": {
           "eligible": 485,
@@ -5323,8 +5323,8 @@
         "4196 Feathered Mantle",
         "4642 Star of Xil'yeh"
       ],
-      "weights_run_seconds": 8.754842683,
-      "verify_run_seconds": 283.309637072,
+      "weights_run_seconds": 11.349863306,
+      "verify_run_seconds": 374.144305005,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -7129,8 +7129,8 @@
         "4081 Blackforge Leggings",
         "4196 Feathered Mantle"
       ],
-      "weights_run_seconds": 8.754842683,
-      "verify_run_seconds": 280.936982781,
+      "weights_run_seconds": 11.349863306,
+      "verify_run_seconds": 368.664506471,
       "coverage": {
         "back": {
           "eligible": 485,
