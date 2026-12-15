@@ -8,7 +8,7 @@ Forever unifies melee, ranged and spell hit into one stat. An item's crit rating
 
 ### Band 60 (dwarf, 05005000000000000-15302102513501031-50030000000000000)
 
-Set DPS (verified): 205.2. Weights run: 19.2s. Verify run: 147.2s. 2299 eligible items had no known source.
+Set DPS (verified): 205.2. Weights run: 15.8s. Verify run: 124.4s. 2299 eligible items had no known source.
 
 Race sweep: human 515.0 ± 0.7, dwarf 514.3 ± 0.7 (threat_per_second); human beats the guide race dwarf by 0.7 (0.14%) ± 1.0, inside error.
 
@@ -38,7 +38,7 @@ No-known-source sample (15 of 2299, see the JSON for more): 913 Huge Ogre Sword;
 
 ### Band 60, raid preset (dwarf, 05005000000000000-15302102513501031-50030000000000000)
 
-Set DPS (verified): 515.5. Weights run: 18.0s. Verify run: 130.0s. 2299 eligible items had no known source.
+Set DPS (verified): 515.5. Weights run: 13.7s. Verify run: 104.8s. 2299 eligible items had no known source.
 
 Race sweep: dwarf 1190.2 ± 0.9, human 1187.4 ± 0.9 (threat_per_second); the guide race dwarf is best.
 
@@ -70,7 +70,7 @@ No-known-source sample (15 of 2299, see the JSON for more): 913 Huge Ogre Sword;
 
 ### Band 60 (undead, 05005000000000000-15302102513501031-50030000000000000)
 
-Set DPS (verified): 209.8. Weights run: 19.2s. Verify run: 140.4s. 2332 eligible items had no known source.
+Set DPS (verified): 209.8. Weights run: 15.8s. Verify run: 118.9s. 2332 eligible items had no known source.
 
 Race sweep: undead 513.0 ± 0.7 (threat_per_second); the guide race undead is best.
 
@@ -100,7 +100,7 @@ No-known-source sample (15 of 2332, see the JSON for more): 913 Huge Ogre Sword;
 
 ### Band 60, raid preset (undead, 05005000000000000-15302102513501031-50030000000000000)
 
-Set DPS (verified): 510.8. Weights run: 18.0s. Verify run: 127.9s. 2332 eligible items had no known source.
+Set DPS (verified): 510.8. Weights run: 13.7s. Verify run: 103.2s. 2332 eligible items had no known source.
 
 Race sweep: undead 1170.7 ± 0.9 (threat_per_second); the guide race undead is best.
 
