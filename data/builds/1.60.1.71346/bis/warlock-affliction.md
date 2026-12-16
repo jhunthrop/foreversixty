@@ -8,7 +8,7 @@ Forever unifies melee, ranged and spell hit into one stat. An item's crit rating
 
 ### Band 60 (human, 05520020135201351-0050203001000000000-0500000000000000)
 
-Set DPS (verified): 460.1. Weights run: 4.1s. Verify run: 25.9s. 1385 eligible items had no known source.
+Set DPS (verified): 460.1. Weights run: 5.4s. Verify run: 31.7s. 1385 eligible items had no known source.
 
 Race sweep: human 460.1 ± 0.3, gnome 457.5 ± 0.3 (dps); the guide race human is best.
 
@@ -40,7 +40,7 @@ No-known-source sample (15 of 1385, see the JSON for more): 1189 Overseer's Ring
 
 ### Band 60, raid preset (human, 05520020135201351-0050203001000000000-0500000000000000)
 
-Set DPS (verified): 797.2. Weights run: 4.7s. Verify run: 29.9s. 1385 eligible items had no known source.
+Set DPS (verified): 797.2. Weights run: 5.9s. Verify run: 36.6s. 1385 eligible items had no known source.
 
 Race sweep: human 797.2 ± 0.5, gnome 795.4 ± 0.5 (dps); the guide race human is best.
 
@@ -74,7 +74,7 @@ No-known-source sample (15 of 1385, see the JSON for more): 1189 Overseer's Ring
 
 ### Band 60 (orc, 05520020135201351-0050203001000000000-0500000000000000)
 
-Set DPS (verified): 457.3. Weights run: 4.1s. Verify run: 26.3s. 1379 eligible items had no known source.
+Set DPS (verified): 457.3. Weights run: 5.4s. Verify run: 33.1s. 1379 eligible items had no known source.
 
 Race sweep: undead 460.6 ± 0.3, orc 457.3 ± 0.3, troll 453.2 ± 0.3 (dps); undead beats the guide race orc by 3.2 (0.71%) ± 0.4, beyond error.
 
@@ -106,7 +106,7 @@ No-known-source sample (15 of 1379, see the JSON for more): 1189 Overseer's Ring
 
 ### Band 60, raid preset (orc, 05520020135201351-0050203001000000000-0500000000000000)
 
-Set DPS (verified): 796.0. Weights run: 4.7s. Verify run: 29.4s. 1379 eligible items had no known source.
+Set DPS (verified): 796.0. Weights run: 5.9s. Verify run: 36.3s. 1379 eligible items had no known source.
 
 Race sweep: undead 796.8 ± 0.5, orc 796.0 ± 0.5, troll 787.2 ± 0.5 (dps); undead beats the guide race orc by 0.8 (0.10%) ± 0.7, beyond error.
 
