@@ -2,7 +2,7 @@
   "spec": "paladin-holy",
   "build": "1.60.1.71346",
   "engine_version": "78d1f00bf",
-  "generated_at": "2026-12-16T03:15:06Z",
+  "generated_at": "2026-12-16T17:56:38Z",
   "bands": [
     {
       "spec": "paladin-holy",
@@ -1700,8 +1700,8 @@
         "4642 Star of Xil'yeh",
         "4797 Fiery Cloak"
       ],
-      "weights_run_seconds": 18.048583923,
-      "verify_run_seconds": 973.00151161,
+      "weights_run_seconds": 10.124439405,
+      "verify_run_seconds": 555.458580949,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -3487,8 +3487,8 @@
         "4196 Feathered Mantle",
         "4642 Star of Xil'yeh"
       ],
-      "weights_run_seconds": 18.048583923,
-      "verify_run_seconds": 961.85035187,
+      "weights_run_seconds": 10.124439405,
+      "verify_run_seconds": 546.872118029,
       "coverage": {
         "back": {
           "eligible": 483,
@@ -5307,8 +5307,8 @@
         "4642 Star of Xil'yeh",
         "4797 Fiery Cloak"
       ],
-      "weights_run_seconds": 9.865997478,
-      "verify_run_seconds": 455.400073724,
+      "weights_run_seconds": 5.625188859,
+      "verify_run_seconds": 269.13748919700004,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -7082,8 +7082,8 @@
         "4196 Feathered Mantle",
         "4642 Star of Xil'yeh"
       ],
-      "weights_run_seconds": 9.865997478,
-      "verify_run_seconds": 443.076422326,
+      "weights_run_seconds": 5.625188859,
+      "verify_run_seconds": 259.091415364,
       "coverage": {
         "back": {
           "eligible": 483,
