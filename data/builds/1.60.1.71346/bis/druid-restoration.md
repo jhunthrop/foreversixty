@@ -8,7 +8,7 @@ Forever unifies melee, ranged and spell hit into one stat. An item's crit rating
 
 ### Band 60 (night-elf, 0530200100000000-00000000000000000000-5553005153113210)
 
-Set DPS (verified): 531.6. Weights run: 10.0s. Verify run: 274.6s. 1887 eligible items had no known source.
+Set DPS (verified): 531.6. Weights run: 12.5s. Verify run: 349.6s. 1887 eligible items had no known source.
 
 Race sweep: high-order-skyborne 539.0 ± 0.3, night-elf 531.7 ± 0.3 (heal_score); high-order-skyborne beats the guide race night-elf by 7.3 (1.37%) ± 0.4, beyond error.
 
@@ -38,7 +38,7 @@ No-known-source sample (15 of 1887, see the JSON for more): 1189 Overseer's Ring
 
 ### Band 60, raid preset (night-elf, 0530200100000000-00000000000000000000-5553005153113210)
 
-Set DPS (verified): 1110.0. Weights run: 9.3s. Verify run: 199.2s. 1887 eligible items had no known source.
+Set DPS (verified): 1110.0. Weights run: 11.6s. Verify run: 251.1s. 1887 eligible items had no known source.
 
 Race sweep: high-order-skyborne 1118.1 ± 0.3, night-elf 1110.5 ± 0.5 (heal_score); high-order-skyborne beats the guide race night-elf by 7.6 (0.68%) ± 0.6, beyond error.
 
@@ -72,7 +72,7 @@ No-known-source sample (15 of 1887, see the JSON for more): 1189 Overseer's Ring
 
 ### Band 60 (tauren, 0530200100000000-00000000000000000000-5553005153113210)
 
-Set DPS (verified): 529.5. Weights run: 10.0s. Verify run: 275.6s. 1891 eligible items had no known source.
+Set DPS (verified): 529.5. Weights run: 12.5s. Verify run: 352.8s. 1891 eligible items had no known source.
 
 Race sweep: windshaper-skyborne 529.7 ± 0.3, tauren 529.3 ± 0.3 (heal_score); windshaper-skyborne beats the guide race tauren by 0.4 (0.08%) ± 0.4, beyond error.
 
@@ -102,7 +102,7 @@ No-known-source sample (15 of 1891, see the JSON for more): 1189 Overseer's Ring
 
 ### Band 60, raid preset (tauren, 0530200100000000-00000000000000000000-5553005153113210)
 
-Set DPS (verified): 1109.2. Weights run: 9.3s. Verify run: 197.8s. 1891 eligible items had no known source.
+Set DPS (verified): 1109.2. Weights run: 11.6s. Verify run: 249.2s. 1891 eligible items had no known source.
 
 Race sweep: windshaper-skyborne 1109.7 ± 0.3, tauren 1109.0 ± 0.5 (heal_score); windshaper-skyborne beats the guide race tauren by 0.7 (0.07%) ± 0.6, beyond error.
 
