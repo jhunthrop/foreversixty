@@ -8,7 +8,7 @@ Forever unifies melee, ranged and spell hit into one stat. An item's crit rating
 
 ### Band 60 (gnome, 00520300200000000-3043030002012321451-005000000000000000)
 
-Set DPS (verified): 366.1. Weights run: 7.7s. Verify run: 76.7s. 1824 eligible items had no known source.
+Set DPS (verified): 366.1. Weights run: 6.0s. Verify run: 59.4s. 1824 eligible items had no known source.
 
 Race sweep: gnome 366.1 ± 0.3, night-elf 365.8 ± 0.3, high-order-skyborne 364.3 ± 0.3, human 364.3 ± 0.3, dwarf 362.6 ± 0.3 (dps); the guide race gnome is best.
 
@@ -40,7 +40,7 @@ No-known-source sample (15 of 1824, see the JSON for more): 1189 Overseer's Ring
 
 ### Band 60, raid preset (gnome, 00520300200000000-3043030002012321451-005000000000000000)
 
-Set DPS (verified): 955.4. Weights run: 8.2s. Verify run: 82.9s. 1824 eligible items had no known source.
+Set DPS (verified): 955.4. Weights run: 6.3s. Verify run: 64.3s. 1824 eligible items had no known source.
 
 Race sweep: gnome 955.4 ± 0.6, high-order-skyborne 955.0 ± 0.6, night-elf 950.8 ± 0.6, dwarf 948.2 ± 0.6, human 947.7 ± 0.6 (dps); the guide race gnome is best.
 
@@ -74,7 +74,7 @@ No-known-source sample (15 of 1824, see the JSON for more): 1189 Overseer's Ring
 
 ### Band 60 (undead, 00520300200000000-3043030002012321451-005000000000000000)
 
-Set DPS (verified): 368.0. Weights run: 7.7s. Verify run: 75.6s. 1827 eligible items had no known source.
+Set DPS (verified): 368.0. Weights run: 6.0s. Verify run: 58.8s. 1827 eligible items had no known source.
 
 Race sweep: undead 368.0 ± 0.3, troll 362.6 ± 0.3, windshaper-skyborne 362.6 ± 0.3, orc 361.5 ± 0.3 (dps); the guide race undead is best.
 
@@ -106,7 +106,7 @@ No-known-source sample (15 of 1827, see the JSON for more): 1189 Overseer's Ring
 
 ### Band 60, raid preset (undead, 00520300200000000-3043030002012321451-005000000000000000)
 
-Set DPS (verified): 958.5. Weights run: 8.2s. Verify run: 82.6s. 1827 eligible items had no known source.
+Set DPS (verified): 958.5. Weights run: 6.3s. Verify run: 63.4s. 1827 eligible items had no known source.
 
 Race sweep: undead 958.5 ± 0.6, windshaper-skyborne 956.2 ± 0.6, orc 955.3 ± 0.6, troll 954.7 ± 0.6 (dps); the guide race undead is best.
 
