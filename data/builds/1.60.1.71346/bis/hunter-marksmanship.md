@@ -8,7 +8,7 @@ Forever unifies melee, ranged and spell hit into one stat. An item's crit rating
 
 ### Band 60 (night-elf, 5000000000000000-0052550011503051-500050030000000000)
 
-Set DPS (verified): 468.6. Weights run: 3.9s. Verify run: 46.7s. 2192 eligible items had no known source.
+Set DPS (verified): 468.6. Weights run: 3.8s. Verify run: 45.3s. 2192 eligible items had no known source.
 
 Race sweep: night-elf 468.6 ± 0.4, human 466.4 ± 0.4, high-order-skyborne 466.1 ± 0.5, dwarf 462.3 ± 0.4 (dps); the guide race night-elf is best.
 
@@ -38,7 +38,7 @@ No-known-source sample (15 of 2192, see the JSON for more): 913 Huge Ogre Sword;
 
 ### Band 60, raid preset (night-elf, 5000000000000000-0052550011503051-500050030000000000)
 
-Set DPS (verified): 1058.8. Weights run: 3.6s. Verify run: 46.0s. 2192 eligible items had no known source.
+Set DPS (verified): 1058.8. Weights run: 3.5s. Verify run: 44.7s. 2192 eligible items had no known source.
 
 Race sweep: night-elf 1058.8 ± 0.9, high-order-skyborne 1057.3 ± 0.9, human 1053.9 ± 0.9, dwarf 1050.7 ± 0.9 (dps); the guide race night-elf is best.
 
@@ -70,7 +70,7 @@ No-known-source sample (15 of 2192, see the JSON for more): 913 Huge Ogre Sword;
 
 ### Band 60 (troll, 5000000000000000-0052550011503051-500050030000000000)
 
-Set DPS (verified): 463.1. Weights run: 3.9s. Verify run: 47.1s. 2191 eligible items had no known source.
+Set DPS (verified): 463.1. Weights run: 3.8s. Verify run: 45.6s. 2191 eligible items had no known source.
 
 Race sweep: windshaper-skyborne 467.2 ± 0.4, troll 463.1 ± 0.4, orc 462.9 ± 0.4, tauren 456.0 ± 0.4 (dps); windshaper-skyborne beats the guide race troll by 4.0 (0.87%) ± 0.6, beyond error.
 
@@ -100,7 +100,7 @@ No-known-source sample (15 of 2191, see the JSON for more): 913 Huge Ogre Sword;
 
 ### Band 60, raid preset (troll, 5000000000000000-0052550011503051-500050030000000000)
 
-Set DPS (verified): 1038.2. Weights run: 3.6s. Verify run: 47.3s. 2191 eligible items had no known source.
+Set DPS (verified): 1038.2. Weights run: 3.5s. Verify run: 45.3s. 2191 eligible items had no known source.
 
 Race sweep: windshaper-skyborne 1048.2 ± 0.9, orc 1040.1 ± 0.9, troll 1038.2 ± 0.9, tauren 1027.0 ± 0.9 (dps); windshaper-skyborne beats the guide race troll by 10.0 (0.96%) ± 1.2, beyond error.
 

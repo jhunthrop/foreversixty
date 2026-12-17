@@ -2,7 +2,7 @@
   "spec": "hunter-beast-mastery",
   "build": "1.60.1.71346",
   "engine_version": "78d1f00bf",
-  "generated_at": "2026-12-16T17:45:26Z",
+  "generated_at": "2026-12-17T13:47:21Z",
   "bands": [
     {
       "spec": "hunter-beast-mastery",
@@ -1697,8 +1697,8 @@
         "3738 Brewing Rod",
         "4081 Blackforge Leggings"
       ],
-      "weights_run_seconds": 5.652973956,
-      "verify_run_seconds": 60.394617109,
+      "weights_run_seconds": 5.482338803,
+      "verify_run_seconds": 59.439877251999995,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -3488,8 +3488,8 @@
         "3579 Ornate Copper Shoulders",
         "3738 Brewing Rod"
       ],
-      "weights_run_seconds": 5.652973956,
-      "verify_run_seconds": 60.548543477,
+      "weights_run_seconds": 5.482338803,
+      "verify_run_seconds": 58.918204102000004,
       "coverage": {
         "back": {
           "eligible": 484,
@@ -5289,8 +5289,8 @@
         "3738 Brewing Rod",
         "4081 Blackforge Leggings"
       ],
-      "weights_run_seconds": 5.686014233,
-      "verify_run_seconds": 62.548520303000004,
+      "weights_run_seconds": 5.640951309,
+      "verify_run_seconds": 61.79061109,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -7098,8 +7098,8 @@
         "3579 Ornate Copper Shoulders",
         "3738 Brewing Rod"
       ],
-      "weights_run_seconds": 5.686014233,
-      "verify_run_seconds": 64.456788011,
+      "weights_run_seconds": 5.640951309,
+      "verify_run_seconds": 64.680264749,
       "coverage": {
         "back": {
           "eligible": 484,
