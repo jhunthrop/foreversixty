@@ -8,7 +8,7 @@ Forever unifies melee, ranged and spell hit into one stat. An item's crit rating
 
 ### Band 60 (human, 25500000033000000-0000000000000000000-0050355103101351)
 
-Set DPS (verified): 535.0. Weights run: 10.7s. Verify run: 37.5s. 1385 eligible items had no known source.
+Set DPS (verified): 535.0. Weights run: 9.7s. Verify run: 36.0s. 1385 eligible items had no known source.
 
 Race sweep: human 535.0 ± 0.4, gnome 534.1 ± 0.4 (dps); the guide race human is best.
 
@@ -40,7 +40,7 @@ No-known-source sample (15 of 1385, see the JSON for more): 1189 Overseer's Ring
 
 ### Band 60, raid preset (human, 25500000033000000-0000000000000000000-0050355103101351)
 
-Set DPS (verified): 919.5. Weights run: 6.2s. Verify run: 39.9s. 1385 eligible items had no known source.
+Set DPS (verified): 919.5. Weights run: 5.8s. Verify run: 36.7s. 1385 eligible items had no known source.
 
 Race sweep: human 919.5 ± 0.7, gnome 914.8 ± 0.7 (dps); the guide race human is best.
 
@@ -74,7 +74,7 @@ No-known-source sample (15 of 1385, see the JSON for more): 1189 Overseer's Ring
 
 ### Band 60 (orc, 25500000033000000-0000000000000000000-0050355103101351)
 
-Set DPS (verified): 521.9. Weights run: 10.7s. Verify run: 36.8s. 1379 eligible items had no known source.
+Set DPS (verified): 521.9. Weights run: 9.7s. Verify run: 35.6s. 1379 eligible items had no known source.
 
 Race sweep: undead 522.0 ± 0.4, orc 521.9 ± 0.4, troll 518.9 ± 0.4 (dps); undead beats the guide race orc by 0.2 (0.03%) ± 0.6, inside error.
 
@@ -106,7 +106,7 @@ No-known-source sample (15 of 1379, see the JSON for more): 1189 Overseer's Ring
 
 ### Band 60, raid preset (orc, 25500000033000000-0000000000000000000-0050355103101351)
 
-Set DPS (verified): 908.7. Weights run: 6.2s. Verify run: 40.1s. 1379 eligible items had no known source.
+Set DPS (verified): 908.7. Weights run: 5.8s. Verify run: 37.8s. 1379 eligible items had no known source.
 
 Race sweep: orc 908.7 ± 0.7, undead 906.2 ± 0.7, troll 897.7 ± 0.7 (dps); the guide race orc is best.
 
