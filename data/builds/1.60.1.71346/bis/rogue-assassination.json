@@ -2,7 +2,7 @@
   "spec": "rogue-assassination",
   "build": "1.60.1.71346",
   "engine_version": "78d1f00bf",
-  "generated_at": "2026-12-17T13:46:27Z",
+  "generated_at": "2026-12-18T13:19:41Z",
   "bands": [
     {
       "spec": "rogue-assassination",
@@ -1734,8 +1734,8 @@
         "4797 Fiery Cloak",
         "4798 Heavy Runed Cloak"
       ],
-      "weights_run_seconds": 8.342286013,
-      "verify_run_seconds": 81.097883497,
+      "weights_run_seconds": 7.676410835,
+      "verify_run_seconds": 77.364902944,
       "coverage": {
         "back": {
           "eligible": 479,
@@ -3510,8 +3510,8 @@
         "4763 Blackwood Recurve Bow",
         "4988 Burning Obsidian Band"
       ],
-      "weights_run_seconds": 8.342286013,
-      "verify_run_seconds": 91.578616621,
+      "weights_run_seconds": 7.676410835,
+      "verify_run_seconds": 86.761199682,
       "coverage": {
         "back": {
           "eligible": 485,
@@ -5287,8 +5287,8 @@
         "4797 Fiery Cloak",
         "4798 Heavy Runed Cloak"
       ],
-      "weights_run_seconds": 8.465552539,
-      "verify_run_seconds": 83.105880725,
+      "weights_run_seconds": 8.242820994,
+      "verify_run_seconds": 78.92485646,
       "coverage": {
         "back": {
           "eligible": 479,
@@ -7149,8 +7149,8 @@
         "4763 Blackwood Recurve Bow",
         "4988 Burning Obsidian Band"
       ],
-      "weights_run_seconds": 8.465552539,
-      "verify_run_seconds": 79.143122282,
+      "weights_run_seconds": 8.242820994,
+      "verify_run_seconds": 75.31557063599999,
       "coverage": {
         "back": {
           "eligible": 485,
