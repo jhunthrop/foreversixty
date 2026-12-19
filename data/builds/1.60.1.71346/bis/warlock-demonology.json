@@ -2,7 +2,7 @@
   "spec": "warlock-demonology",
   "build": "1.60.1.71346",
   "engine_version": "78d1f00bf",
-  "generated_at": "2026-12-18T13:19:39Z",
+  "generated_at": "2026-12-19T12:50:54Z",
   "bands": [
     {
       "spec": "warlock-demonology",
@@ -1726,8 +1726,8 @@
         "4990 Scorched Bands",
         "5000 Coral Band"
       ],
-      "weights_run_seconds": 5.553911086,
-      "verify_run_seconds": 42.316453042,
+      "weights_run_seconds": 4.525315079,
+      "verify_run_seconds": 35.102973089,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -3572,8 +3572,8 @@
         "5000 Coral Band",
         "5004 Mark of the Kirin Tor"
       ],
-      "weights_run_seconds": 5.553911086,
-      "verify_run_seconds": 42.549479436,
+      "weights_run_seconds": 4.525315079,
+      "verify_run_seconds": 35.093009397,
       "coverage": {
         "back": {
           "eligible": 484,
@@ -5402,8 +5402,8 @@
         "4990 Scorched Bands",
         "5000 Coral Band"
       ],
-      "weights_run_seconds": 5.939021068,
-      "verify_run_seconds": 33.775071622,
+      "weights_run_seconds": 4.688906008,
+      "verify_run_seconds": 28.194303545,
       "coverage": {
         "back": {
           "eligible": 478,
@@ -7193,8 +7193,8 @@
         "5000 Coral Band",
         "5004 Mark of the Kirin Tor"
       ],
-      "weights_run_seconds": 5.939021068,
-      "verify_run_seconds": 35.104572607,
+      "weights_run_seconds": 4.688906008,
+      "verify_run_seconds": 28.830800301,
       "coverage": {
         "back": {
           "eligible": 484,
