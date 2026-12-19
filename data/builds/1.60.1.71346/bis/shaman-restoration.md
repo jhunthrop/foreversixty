@@ -8,7 +8,7 @@ Forever unifies melee, ranged and spell hit into one stat. An item's crit rating
 
 ### Band 60 (dwarf, 0000000000000000-055000000000000000-5530003315513151)
 
-Set DPS (verified): 421.0. Weights run: 14.7s. Verify run: 687.5s. 2249 eligible items had no known source.
+Set DPS (verified): 421.0. Weights run: 11.4s. Verify run: 527.1s. 2249 eligible items had no known source.
 
 Race sweep: dwarf 420.9 ± 0.2 (heal_score); the guide race dwarf is best.
 
@@ -40,7 +40,7 @@ No-known-source sample (15 of 2249, see the JSON for more): 1189 Overseer's Ring
 
 ### Band 60, raid preset (dwarf, 0000000000000000-055000000000000000-5530003315513151)
 
-Set DPS (verified): 1014.4. Weights run: 8.8s. Verify run: 288.1s. 2249 eligible items had no known source.
+Set DPS (verified): 1014.4. Weights run: 7.3s. Verify run: 235.0s. 2249 eligible items had no known source.
 
 Race sweep: dwarf 1014.0 ± 0.7 (heal_score); the guide race dwarf is best.
 
@@ -74,7 +74,7 @@ No-known-source sample (15 of 2249, see the JSON for more): 1189 Overseer's Ring
 
 ### Band 60 (orc, 0000000000000000-055000000000000000-5530003315513151)
 
-Set DPS (verified): 424.4. Weights run: 14.7s. Verify run: 708.2s. 2200 eligible items had no known source.
+Set DPS (verified): 424.4. Weights run: 11.4s. Verify run: 546.2s. 2200 eligible items had no known source.
 
 Race sweep: orc 424.1 ± 0.2, windshaper-skyborne 423.1 ± 0.2, troll 420.6 ± 0.2, tauren 419.6 ± 0.2 (heal_score); the guide race orc is best.
 
@@ -106,7 +106,7 @@ No-known-source sample (15 of 2200, see the JSON for more): 1189 Overseer's Ring
 
 ### Band 60, raid preset (orc, 0000000000000000-055000000000000000-5530003315513151)
 
-Set DPS (verified): 1021.1. Weights run: 8.8s. Verify run: 283.7s. 2200 eligible items had no known source.
+Set DPS (verified): 1021.1. Weights run: 7.3s. Verify run: 234.2s. 2200 eligible items had no known source.
 
 Race sweep: windshaper-skyborne 1024.3 ± 0.7, orc 1020.9 ± 0.7, troll 1018.1 ± 0.7, tauren 1012.2 ± 0.7 (heal_score); windshaper-skyborne beats the guide race orc by 3.4 (0.33%) ± 1.1, beyond error.
 
